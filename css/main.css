@@ -12,7 +12,8 @@
 @import url("components/hud-cues.css") layer(components);
 @import url("components/run-screens.css") layer(components);
 @import url("components/icon-buttons.css") layer(components);
-@import url("components/start-screen.css") layer(components);
+@import url("components/folds.css") layer(components);
+@import url("components/choice-popup.css") layer(cockpit);
 @import url("components/font-exo-2.css") layer(components);
 @import url("components/hud-rows.css") layer(components);
 @import url("components/rank-tag.css") layer(components);

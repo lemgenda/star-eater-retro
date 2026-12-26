@@ -49,12 +49,13 @@ import { connectRunNotices } from './modules/ui/run-notices.ts';
 import { RunSummary } from './modules/ui/run-summary.ts';
 import { wireFolds } from './modules/ui/folds.ts';
 import { LevelMap } from './modules/ui/level-map.ts';
-import { wireStartLayout } from './modules/ui/start-layout.ts';
 import { applyTouchLayout } from './modules/ui/touch-layout.ts';
-import { byId, labelOf, setText } from './modules/ui/dom.ts';
+import { byId } from './modules/ui/dom.ts';
 import { showFatal } from './modules/ui/fatal-error.ts';
 import { SurvivalGate } from './modules/ui/survival-gate.ts';
-import { EndlessRunView } from './modules/ui/endless-run-view.ts';
+import { ChoicePopup } from './modules/ui/choice-popup.ts';
+import { ModeLauncher } from './modules/ui/mode-launcher.ts';
+import type { StartWindow } from './modules/ui/cockpit/start-window.ts';
 import { hangarLevels, hangarView, loadEndlessRun } from './modules/endless/endless-run.ts';
 import { HighScoreModal } from './modules/ui/high-score-modal.ts';
 import { Hud } from './modules/ui/hud.ts';
@@ -63,7 +64,7 @@ import { LandscapeDialog } from './modules/app/landscape-dialog.ts';
 import { browserScreen, LandscapePlay, onChosenRun } from './modules/app/landscape-play.ts';
 import { AccountBar } from './modules/ui/account-bar.ts';
 import { IntroName } from './modules/ui/intro-name.ts';
-import { CloudProgressView, isSaveSlot } from './modules/ui/cloud-progress-view.ts';
+import { CloudProgressView, isSaveSlot, NO_SAVES } from './modules/ui/cloud-progress-view.ts';
 import { slotNumber } from './modules/ui/save-slots-view.ts';
 import { StatsApi } from './modules/accounts/stats-api.ts';
 import { drawnWeapons, loadShipLook, saveShipLook, type ShipLook } from './modules/accounts/ship-look.ts';
@@ -111,7 +112,7 @@ function devAutopilot(): Autopilot {
   });
 }
 
-export async function boot(intro: HTMLDialogElement): Promise<void> {
+export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): Promise<void> {
   const config = readConfig();
   if (config === null) {
     if (intro.open) intro.close();
@@ -150,29 +151,26 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   });
   const runSummary = new RunSummary();
   const phone = window.matchMedia('(width <= 30rem), (height <= 30rem)');
-  wireStartLayout(phone);
   wireFolds(phone);
   const levelMap = new LevelMap(config, byId('level-map', HTMLOListElement), byId('level-map-best', HTMLElement));
   const parallax = new Parallax(byId('starfield', HTMLElement));
   const modals = new ModalController();
+  const popup = new ChoicePopup(modals);
   const survivalGate = new SurvivalGate({
     modals,
     isGuest: () => accountBar !== null && accountBar.account === null,
     register: () => accountBar?.openSignUp(),
     signIn: () => accountBar?.openSignIn(),
   });
-  const endlessRun = new EndlessRunView({ storage, modals, intro, gate: survivalGate });
   /** Whether the player gets what a finished campaign gives: earned, or by the rank staff gave. */
   const hasCampaignRewards = (): boolean => campaignRewards(accountBar?.account?.givenRank ?? null, loadMeta(storage).endlessUnlocked);
+  const greet = (): void => {
+    startWindow.greet({ name: byId('intro-name', HTMLInputElement).value.trim(), rank: ownRank(), bestLevel: loadMeta(storage).bestLevel });
+  };
   const syncIntroProgress = (): void => {
-    const meta = loadMeta(storage);
-    endlessRun.sync(hasCampaignRewards());
     survivalGate.sync();
-    const campaignKey = meta.endlessUnlocked ? 'intro.restart' : 'intro.start';
-    const campaignButton = labelOf(byId('intro-start', HTMLButtonElement));
-    campaignButton.dataset['i18n'] = campaignKey;
-    setText(campaignButton, t(campaignKey));
-    levelMap.render(meta);
+    levelMap.render(loadMeta(storage));
+    greet();
   };
   const styles = new StylePresenter({
     sprites,
@@ -208,6 +206,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
             detach(styles.account(me?.tier ?? 'tourist', me !== null).then(renderStyles), 'style.accountRejected');
             detach(cloud?.accountChanged(me), 'cloud.accountChanged');
             introName?.sync();
+            greet();
             santa?.sync();
           },
           (profile) => {
@@ -217,6 +216,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
             }
             joinedAt = profile?.joinedAt ?? null;
             showProfileRank(ownRank());
+            greet();
             detach(accountBar?.syncEmailLocale(settings.locale), 'accounts.emailLocaleRejected');
             saveShipLook(storage, profile);
             shipLook = loadShipLook(storage);
@@ -231,6 +231,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       transport: accountBar.transport,
       storage,
       modals,
+      popup,
       account: () => accountBar.account,
       onMerged: () => {
         syncIntroProgress();
@@ -252,6 +253,8 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     board: () => santa?.board() ?? Promise.resolve([]),
   });
 
+  const consoleMusic = byId('console-mute-music', HTMLButtonElement);
+  const consoleSound = byId('console-mute-all', HTMLButtonElement);
   const applySettings = (): void => {
     applyTouchLayout(document.documentElement, settings);
     presentSettings(settings, {
@@ -259,11 +262,12 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       motion: [renderer, effects],
       muteButton: byId('btn-mute', HTMLButtonElement),
       muteIcon: byId('mute-icon', HTMLImageElement),
+      consoleMutes: { music: consoleMusic, all: consoleSound },
       relocalise: () => {
         levelMap.render(loadMeta(storage));
         accountBar?.render();
-        cloud?.render();
         introName?.sync();
+        greet();
       },
     });
   };
@@ -490,6 +494,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     detach(cloud.slots.save(point).then((slot) => {
       renderPauseSave();
       if (slot !== null) announcer.say(t('slots.saved', { slot: slotNumber(slot) }));
+      byId('pause-saved', HTMLElement).textContent = slot === null ? '' : t('slots.saved', { slot: slotNumber(slot) });
     }), 'slots.saveRejected');
   });
 
@@ -501,6 +506,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   const togglePause = (): void => {
     if (session.state !== 'playing') return;
     renderPauseSave();
+    byId('pause-saved', HTMLElement).textContent = '';
     pauseMuted.checked = settings.muted;
     session.pause();
     audio.setPaused(true);
@@ -566,6 +572,10 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
 
   byId('btn-pause', HTMLButtonElement).addEventListener('click', togglePause);
   byId('btn-mute', HTMLButtonElement).addEventListener('click', toggleMute);
+  consoleSound.addEventListener('click', toggleMute);
+  consoleMusic.addEventListener('click', () => {
+    changeSettings({ ...settings, musicMuted: !settings.musicMuted });
+  });
   byId('pause-settings', HTMLButtonElement).addEventListener('click', () => {
     settingsModal.render();
     detach(modals.open(settingsModal.dialog, { dismissable: true }), 'settings.openRejected');
@@ -616,27 +626,35 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   );
   introName = introNameField;
   const assistInput = byId('intro-assist', HTMLInputElement);
-  const introForm = byId('intro-form', HTMLFormElement);
   // The start tap is the moment the browser allows sound, fullscreen and the lock.
   const beginPlay = (): void => {
     detach(audio.unlock(), 'audio.unlockRejected');
     detach(landscape.enter(), 'play.enterRejected');
   };
-  introForm.addEventListener('submit', (event) => {
-    const raw = nameInput.value.trim();
-    if (raw !== '' && !playerNameSchema.safeParse(raw).success) {
-      event.preventDefault();
-      nameInput.setCustomValidity(t('intro.nameHint'));
-      nameInput.reportValidity();
-      return;
-    }
-    nameInput.setCustomValidity('');
-    beginPlay();
-  });
   onChosenRun(intro, landscape, beginPlay);
   nameInput.addEventListener('input', () => {
     nameInput.setCustomValidity('');
+    greet();
   });
+  const usableName = (): boolean => {
+    const raw = nameInput.value.trim();
+    if (raw === '' || playerNameSchema.safeParse(raw).success) return true;
+    startWindow.open('pilot');
+    nameInput.setCustomValidity(t('intro.nameHint'));
+    nameInput.reportValidity();
+    return false;
+  };
+  new ModeLauncher({
+    storage,
+    modals,
+    popup,
+    intro,
+    gate: survivalGate,
+    saves: () => cloud?.saves ?? NO_SAVES,
+    campaignFinished: hasCampaignRewards,
+    phone: () => intro.dataset['view'] !== 'desk',
+    ready: usableName,
+  }).wire();
   const openNested = (dialog: HTMLDialogElement): void => {
     detach(modals.open(dialog, { dismissable: true }), 'modal.openRejected');
   };
@@ -691,6 +709,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   const waitForIntro = (): Promise<string> => {
     syncIntroProgress();
     introNameField.sync();
+    greet();
     assistInput.checked = settings.assist;
     if (intro.open) {
       return new Promise((resolve) => {
@@ -730,11 +749,11 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     if (isSaveSlot(choice)) {
       const resumable = await cloud?.resume(choice);
       if (resumable === undefined || resumable === null) {
-        setText(byId('intro-saves-error', HTMLElement), t('saves.resumeFailed'));
+        startWindow.problem(t('saves.resumeFailed'));
         await showIntro();
         return;
       }
-      setText(byId('intro-saves-error', HTMLElement), '');
+      startWindow.problem('');
       warp.enabled = false;
       session.resumeFrom({ name, options: { disableInversion: settings.disableInversion }, ...resumable });
       return;

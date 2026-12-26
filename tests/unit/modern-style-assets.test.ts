@@ -16,7 +16,7 @@ describe('Modern style asset paths', () => {
   it('maps every button icon exactly once', () => {
     const folder = 'hud/icon-buttons';
     const icons = readdirSync(join(ROOT, MODERN, folder)).filter((name) => name.endsWith('.svg'));
-    expect(icons).toHaveLength(26);
+    expect(icons).toHaveLength(28);
     for (const icon of icons) {
       const url = `../../${MODERN}/${folder}/${icon}`;
       expect(urls.filter((entry) => entry === url), icon).toHaveLength(1);
@@ -25,7 +25,7 @@ describe('Modern style asset paths', () => {
   });
 
   it('resolves every icon URL and stays vector-only', () => {
-    expect(urls).toHaveLength(26);
+    expect(urls).toHaveLength(28);
     for (const url of urls) {
       expect(url.endsWith('.svg'), url).toBe(true);
       expect(existsSync(join(ROOT, 'css/components', url)), url).toBe(true);

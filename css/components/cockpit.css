@@ -1,0 +1,504 @@
+/*
+ * The start screen: the cockpit of the ship, with the start window in its
+ * holoscreen. js/modules/ui/cockpit/cockpit-layout.ts says where everything
+ * stands; without a picture (`data-view="list"`) the page is a plain list of
+ * named buttons. Loaded with the page, in a layer of its own over the
+ * components. The looks: cockpit-futuristic, -modern and -retro.css.
+ */
+.cockpit {
+  /* One pixel at the normal text size. */
+  --px: 0.0625rem;
+  --blue: #3fe0ff;
+  --gold: #ffc83d;
+  --holo-line: #59ff9b;
+  --holo-fill: #07311a;
+  --holo-title: #ffe45c;
+  --holo-note: #a6e8c0;
+
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: clip;
+  background: #05070b;
+  color: #e9f3f2;
+  font-size: calc(16 * var(--px));
+  line-height: 1.4;
+}
+
+.cockpit::backdrop {
+  background: #05070b;
+}
+
+body:is([data-style="futuristic"], [data-style="modern"]) .cockpit {
+  --px: 0.05rem;
+}
+
+.cockpit :is(button, a) {
+  color: inherit;
+  cursor: pointer;
+}
+
+/* The picture and what only decorates it */
+.cockpit-picture {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.cockpit-picture > :is(canvas, svg) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+}
+
+.cockpit-pixels,
+.cockpit-vector,
+.console-pixels,
+.cockpit[data-view="list"] :is(.cockpit-picture, .cockpit-side, .cockpit-plate, .start-close) {
+  display: none;
+}
+
+.console-toggle {
+  display: block;
+  background: center / contain no-repeat;
+}
+
+.cockpit-picture > .console-toggle {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.console-filler {
+  position: absolute;
+  display: grid;
+  grid-template: 1fr 1.6fr / minmax(0, 1fr);
+  padding: 4px 6px;
+  border: 2px solid #0a0a09;
+}
+
+.filler-lamps,
+.filler-switches {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.filler-lamps {
+  padding-inline: 2%;
+}
+
+.filler-lamps > span {
+  width: calc(9 * var(--px));
+  height: calc(9 * var(--px));
+  background: #33352f;
+}
+
+.filler-lamps > [data-lamp="green"] {
+  background: #b8ff6a;
+}
+
+.filler-lamps > [data-lamp="blue"] {
+  background: #7fc4ff;
+}
+
+.filler-lamps > [data-lamp="amber"] {
+  background: #ffc65c;
+}
+
+.filler-switches > .console-toggle {
+  flex: 0 1 auto;
+  min-width: 0;
+  height: 100%;
+  aspect-ratio: 1;
+}
+
+.cockpit-plate {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-size: calc(17 * var(--px));
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* The painted plate is small there. */
+.cockpit[data-view="phone"] .cockpit-plate {
+  font-size: calc(13 * var(--px));
+  letter-spacing: 0.08em;
+}
+
+/* The side screens: text that lies on the glass */
+.cockpit-side {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 360px;
+  height: 310px;
+  padding: 14px;
+  border: 0;
+  background: none;
+  font-size: 22px;
+  line-height: 1.25;
+  text-align: start;
+  transform-origin: 0 0;
+}
+
+.cockpit-side > * {
+  display: block;
+}
+
+.cockpit-side > b {
+  font-size: 30px;
+}
+
+.cockpit-side > span {
+  overflow-wrap: anywhere;
+}
+
+.cockpit[data-view="phone"] .cockpit-side {
+  font-size: 32px;
+}
+
+.cockpit[data-view="phone"] .cockpit-side > b {
+  font-size: 42px;
+}
+
+.cockpit-side[data-out] {
+  display: none;
+}
+
+#cockpit-map {
+  color: #bfeeff;
+}
+
+#cockpit-pilot {
+  color: #ffe08a;
+}
+
+/* The buttons of the console */
+.console-button {
+  position: relative;
+  display: grid;
+  grid-template: 100% / 100%;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  text-decoration: none;
+}
+
+.console-button::before {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  background: center / contain no-repeat;
+  content: "";
+}
+
+.cockpit .console-button[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+.console-button:is(:hover, :focus-visible) {
+  z-index: 4;
+}
+
+.console-group {
+  display: contents;
+}
+
+.cockpit:not([data-view="list"]) .console-button {
+  position: absolute;
+  transform: translate(-50%, -50%) rotate(var(--turn, 0deg));
+}
+
+.cockpit:not([data-view="list"]) .console-button:active:not([aria-disabled="true"]) {
+  transform: translate(-50%, -50%) rotate(var(--turn, 0deg)) scale(0.95);
+}
+
+.cockpit .console-button > .button-label {
+  position: absolute;
+  z-index: 5;
+  inset: auto auto calc(100% + 5px) 50%;
+  width: max-content;
+  max-width: none;
+  padding: 3px 9px;
+  border: 1px solid #6b665a;
+  border-radius: 3px;
+  background: #05070b;
+  color: #e9f3f2;
+  font-size: calc(15 * var(--px));
+  font-weight: 400;
+  line-height: 1.4;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) rotate(calc(-1 * var(--turn, 0deg)));
+}
+
+.cockpit .console-button:is(:hover, :focus-visible) > .button-label {
+  opacity: 1;
+}
+
+/* A phone has no pointer to ask with and room for three words: under the player's buttons. */
+.cockpit[data-view="phone"] .console-button > .button-label {
+  clip-path: inset(50%);
+}
+
+.cockpit[data-view="phone"] [data-console="player"] > .console-button > .button-label {
+  inset: 100% auto auto 50%;
+  padding: 0;
+  border: 0;
+  background: none;
+  clip-path: none;
+  font-size: calc(12 * var(--px));
+  line-height: 1.2;
+  opacity: 1;
+}
+
+/* What comes later has no button to press: a tap says so. */
+.cockpit[data-view="phone"] .console-button[aria-disabled="true"]:hover > .button-label {
+  clip-path: none;
+}
+
+/* The start window */
+.start-window {
+  position: absolute;
+  z-index: 3;
+  display: none;
+  grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr);
+  border: 1px solid var(--holo-line);
+  color: #dcffe9;
+}
+
+.start-window:focus {
+  outline: none;
+}
+
+.start-window[data-open],
+.cockpit[data-view="list"] .start-window {
+  display: grid;
+}
+
+.start-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 4px 6px 4px 20px;
+  border-block-end: 1px solid rgb(89 255 155 / 40%);
+}
+
+.start-head > h2 {
+  margin: 0;
+  overflow: hidden;
+  color: var(--holo-title);
+  font-size: calc(20 * var(--px));
+  letter-spacing: 0.08em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.start-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgb(89 255 155 / 53%);
+  background: #0a3a1f;
+}
+
+.start-close::before {
+  width: 16px;
+  height: 16px;
+  background: currentcolor;
+  clip-path: polygon(0 14%, 14% 0, 50% 36%, 86% 0, 100% 14%, 64% 50%, 100% 86%, 86% 100%, 50% 64%, 14% 100%, 0 86%, 36% 50%);
+  content: "";
+}
+
+.start-close:hover {
+  background: #13693a;
+}
+
+.start-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px 12px 0;
+}
+
+.start-tabs > button {
+  flex: 1;
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid rgb(89 255 155 / 33%);
+  border-radius: 0;
+  background: var(--holo-fill);
+}
+
+.start-tabs > button[aria-selected="true"] {
+  background: var(--holo-line);
+  color: #032312;
+  font-weight: 700;
+}
+
+.start-page {
+  padding: 12px 20px;
+  overflow: auto;
+}
+
+.start-page > p {
+  margin: 0 0 10px;
+}
+
+.start-name,
+.start-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+
+.start-name > input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid rgb(89 255 155 / 53%);
+  border-radius: 0;
+  background: var(--holo-fill);
+}
+
+.start-check > input,
+.choice > input {
+  appearance: none;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+}
+
+.start-check > input {
+  border: 1px solid var(--holo-line);
+  background: var(--holo-fill);
+}
+
+.start-check > input:checked {
+  background: var(--holo-line);
+  box-shadow: inset 0 0 0 5px var(--holo-fill);
+}
+
+.start-note > span:not([hidden]) {
+  display: block;
+}
+
+.start-santa {
+  min-height: 44px;
+  margin-block-end: 10px;
+  padding: 0 20px;
+  border: 1px solid var(--holo-title);
+  background: var(--holo-fill);
+  color: var(--holo-title);
+  font-weight: 700;
+}
+
+.start-page > .start-note {
+  margin: 0;
+  color: var(--holo-note);
+  font-size: calc(14 * var(--px));
+  line-height: 1.3;
+}
+
+.start-page > .level-map {
+  display: grid;
+  gap: 5px;
+  margin: 0 0 8px;
+  padding: 0;
+  font-size: inherit;
+  list-style: none;
+}
+
+.start-page .level-tier {
+  display: flex;
+  gap: 10px;
+  padding: 3px 12px;
+  border: 1px solid rgb(89 255 155 / 40%);
+  border-radius: 0;
+  color: inherit;
+}
+
+.start-page .level-tier-range {
+  width: 6.8em;
+}
+
+.start-page .level-tier-boss {
+  flex: 1;
+  font-weight: 700;
+}
+
+.start-page .level-tier-state {
+  color: var(--holo-title);
+}
+
+/* A phone held sideways: the pages at the left, what they show beside them */
+.cockpit[data-view="phone"] .start-window {
+  grid-template: auto minmax(0, 1fr) / 136px minmax(0, 1fr);
+  font-size: calc(14 * var(--px));
+  line-height: 1.25;
+}
+
+.cockpit[data-view="phone"] .start-head {
+  grid-column: 1 / -1;
+  padding-block: 0;
+}
+
+.cockpit[data-view="phone"] .start-head > h2 {
+  font-size: calc(17 * var(--px));
+}
+
+.cockpit[data-view="phone"] .start-tabs {
+  flex-flow: column nowrap;
+  padding: 6px;
+  overflow: auto;
+}
+
+.cockpit[data-view="phone"] .start-tabs > button {
+  flex: none;
+}
+
+.cockpit[data-view="phone"] .start-page {
+  padding: 4px 14px;
+}
+
+.cockpit[data-view="phone"] .start-page > p {
+  margin-block-end: 2px;
+}
+
+.cockpit[data-view="phone"] .start-page > .start-note {
+  font-size: calc(13 * var(--px));
+  line-height: 1.2;
+}
+
+.cockpit[data-view="phone"] .start-page > .level-map {
+  gap: 3px;
+  margin-block-end: 3px;
+}
+
+.cockpit[data-view="phone"] .start-page .level-tier {
+  padding-block: 1px;
+}

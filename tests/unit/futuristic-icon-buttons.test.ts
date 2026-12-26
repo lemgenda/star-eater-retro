@@ -7,14 +7,17 @@ const DIR = join(ROOT, 'assets/images/styles/futuristic/hud/icon-buttons');
 const URL_BASE = '../../assets/images/styles/futuristic/hud/icon-buttons';
 const css = readFileSync(join(ROOT, 'css/components/icon-buttons-futuristic.css'), 'utf8');
 const entry = readFileSync(join(ROOT, 'css/components/style-futuristic.css'), 'utf8');
-const names = ['admin-settings', 'campaign', 'close', 'continue', 'finish-game', 'game-manual', 'game-settings', 'game-specs', 'game-tips', 'hangar', 'high-scores', 'hotseat-coop', 'load-game', 'log-in', 'log-out', 'network-coop', 'profile', 'register', 'replay', 'reset', 'resume', 'save-game', 'skynet', 'skynet-home-team', 'skynet-team', 'survival'];
+/** Buttons of the windows. */
+const names = ['close', 'continue', 'finish-game', 'game-settings', 'hangar', 'log-in', 'log-out', 'register', 'replay', 'reset', 'resume', 'save-game', 'survival'];
+/** The start screen paints its own (cockpit-futuristic-buttons.css); these pictures wait for the owner's word. */
+const replaced = ['admin-settings', 'campaign', 'game-manual', 'game-specs', 'game-tips', 'high-scores', 'hotseat-coop', 'load-game', 'network-coop', 'profile', 'skynet', 'skynet-home-team', 'skynet-team'];
 
 describe('Futuristic HUD action buttons', () => {
   it('loads the icon-button stylesheet', () => {
     expect(entry).toContain('@import url("icon-buttons-futuristic.css");');
   });
   it('ships exactly one normal and one hover WebP per button, in kebab case', () => {
-    expect(readdirSync(DIR).sort()).toEqual(names.flatMap((name) => [`${name}.webp`, `${name}-hover.webp`]).sort());
+    expect(readdirSync(DIR).sort()).toEqual([...names, ...replaced].flatMap((name) => [`${name}.webp`, `${name}-hover.webp`]).sort());
   });
   it('maps every normal and hover WebP asset, and every URL resolves', () => {
     for (const name of names) {

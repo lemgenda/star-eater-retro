@@ -21,6 +21,11 @@ const FUTURISTIC_BUDGET_BYTES = 15 * 1024 * 1024;
 /** The six films of the hangar have a budget of their own (owner, 2026-12-25: 5.6 MB). */
 const HANGAR_FILMS_BUDGET_BYTES = 5.7 * 1000 * 1000;
 
+/** The pictures of the start screen in all styles have a third one (owner, 2026-12-26: 2 MB). */
+const COCKPIT_BUDGET_BYTES = 2 * 1000 * 1000;
+/** The popup frame is used by the start screen alone. */
+const ofCockpit = (asset: { readonly path: string }): boolean => asset.path.includes('/cockpit/') || asset.path.endsWith('/info-confirmation-popup.webp');
+
 const manifest = JSON.parse(read('docs', 'assets', 'asset-manifest.json')) as {
   assets: { path: string; fileSize: number; usageStatus: string }[];
 };
@@ -35,14 +40,20 @@ describe('the Futuristic style pack', () => {
     const files = walk(dir);
     const entries = manifest.assets.filter((asset) => asset.path.startsWith('assets/images/styles/futuristic/'));
     const relativePaths = files.map((file) => file.slice(ROOT.length + 1).replaceAll('\\', '/')).sort();
-    expect(entries).toHaveLength(283);
+    expect(entries).toHaveLength(323);
     expect(relativePaths).toEqual(entries.map((asset) => asset.path).sort());
     const totalBytes = files.reduce((sum, file) => sum + statSync(file).size, 0);
     expect(totalBytes).toBe(entries.reduce((sum, asset) => sum + asset.fileSize, 0));
     const active = entries.filter((asset) => asset.usageStatus === 'active');
-    expect(active).toHaveLength(265);
-    const activeBytes = active.reduce((sum, asset) => sum + asset.fileSize, 0);
+    expect(active).toHaveLength(292);
+    const activeBytes = active.filter((asset) => !ofCockpit(asset)).reduce((sum, asset) => sum + asset.fileSize, 0);
     expect(activeBytes).toBeLessThanOrEqual(FUTURISTIC_BUDGET_BYTES);
+  });
+
+  it('keeps the pictures of the start screen within their own budget', () => {
+    const pictures = manifest.assets.filter(ofCockpit);
+    expect(pictures.length).toBeGreaterThan(40);
+    expect(pictures.reduce((sum, asset) => sum + asset.fileSize, 0)).toBeLessThanOrEqual(COCKPIT_BUDGET_BYTES);
   });
 
   it('keeps the six films of the hangar within their own budget, one per ship', () => {

@@ -17365,8 +17365,10 @@
       "source": "Owner-confirmed on 2026-12-26: generated with Gemini (Nano Banana 3) from the prompts of the owner. No licence is recorded. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/choice-popup.css"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -17379,7 +17381,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. The statement of the owner was not checked independently; no licence is recorded."
+      "notes": "Frame of the popup of the start screen. The statement of the owner was not checked independently; no licence is recorded."
     },
     {
       "id": "images.styles.futuristic.hud.hud-elements.ion-pulse-cooldown-fill",
@@ -20538,11 +20540,8 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "css/components/icon-buttons-futuristic.css",
-        "index.html"
-      ],
+      "usageStatus": "unused",
+      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -20555,7 +20554,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
+      "notes": "Not used since the start screen has its own buttons (v0.82.0). Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.icon-buttons.admin-settings",
@@ -20581,11 +20580,8 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "css/components/icon-buttons-futuristic.css",
-        "index.html"
-      ],
+      "usageStatus": "unused",
+      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -20598,7 +20594,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
+      "notes": "Not used since the start screen has its own buttons (v0.82.0). Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.icon-buttons.campaign-hover",
@@ -20624,11 +20620,8 @@
       "source": "Owner-confirmed on 2026-12-26: generated with Gemini (Nano Banana 3) from the prompts of the owner. No licence is recorded. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "css/components/icon-buttons-futuristic.css",
-        "index.html"
-      ],
+      "usageStatus": "unused",
+      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -20641,7 +20634,7 @@
       "customizationDependency": null,
       "animationState": "hover",
       "replacementStatus": "needs-licence",
-      "notes": "The statement of the owner was not checked independently; no licence is recorded."
+      "notes": "Not used since the start screen has its own buttons (v0.82.0). The statement of the owner was not checked independently; no licence is recorded."
     },
     {
       "id": "images.styles.futuristic.hud.icon-buttons.campaign",
@@ -20667,11 +20660,8 @@
       "source": "Owner-confirmed on 2026-12-26: generated with Gemini (Nano Banana 3) from the prompts of the owner. No licence is recorded. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "css/components/icon-buttons-futuristic.css",
-        "index.html"
-      ],
+      "usageStatus": "unused",
+      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -20684,7 +20674,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "The statement of the owner was not checked independently; no licence is recorded."
+      "notes": "Not used since the start screen has its own buttons (v0.82.0). The statement of the owner was not checked independently; no licence is recorded."
     },
     {
       "id": "images.styles.futuristic.hud.icon-buttons.close-hover",
@@ -20796,11 +20786,8 @@
       "source": "Made in this project on 2026-12-24: the button plate of the owner-supplied set with the Iconify icon mdi:folder-open. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "css/components/icon-buttons-futuristic.css",
-        "index.html"
-      ],
+      "usageStatus": "unused",
+      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -20813,7 +20800,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "The icon collection states Apache-2.0; the plate comes from the owner-supplied buttons, whose licence is not recorded."
+      "notes": "Not used since the start screen has its own buttons (v0.82.0). The icon collection states Apache-2.0; the plate comes from the owner-supplied buttons, whose licence is not recorded."
     },
     {
       "id": "images.styles.futuristic.hud.icon-buttons.continue-hover",
@@ -20925,11 +20912,8 @@
       "source": "Made in this project on 2026-12-24: the button plate of the owner-supplied set with the Iconify icon mdi:trophy. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "css/components/icon-buttons-futuristic.css",
-        "index.html"
-      ],
+      "usageStatus": "unused",
+      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -20942,7 +20926,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "The icon collection states Apache-2.0; the plate comes from the owner-supplied buttons, whose licence is not recorded."
+      "notes": "Not used since the start screen has its own buttons (v0.82.0). The icon collection states Apache-2.0; the plate comes from the owner-supplied buttons, whose licence is not recorded."
     },
     {
       "id": "images.styles.futuristic.hud.icon-buttons.close",
@@ -21054,11 +21038,8 @@
       "source": "Made in this project on 2026-12-24: the button plate of the owner-supplied set with the Iconify icon mdi:folder-open. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "css/components/icon-buttons-futuristic.css",
-        "index.html"
-      ],
+      "usageStatus": "unused",
+      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -21071,7 +21052,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "The icon collection states Apache-2.0; the plate comes from the owner-supplied buttons, whose licence is not recorded."
+      "notes": "Not used since the start screen has its own buttons (v0.82.0). The icon collection states Apache-2.0; the plate comes from the owner-supplied buttons, whose licence is not recorded."
     },
     {
       "id": "images.styles.futuristic.hud.icon-buttons.continue",
@@ -21183,11 +21164,8 @@
       "source": "Made in this project on 2026-12-24: the button plate of the owner-supplied set with the Iconify icon mdi:trophy. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "css/components/icon-buttons-futuristic.css",
-        "index.html"
-      ],
+      "usageStatus": "unused",
+      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -21200,7 +21178,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "The icon collection states Apache-2.0; the plate comes from the owner-supplied buttons, whose licence is not recorded."
+      "notes": "Not used since the start screen has its own buttons (v0.82.0). The icon collection states Apache-2.0; the plate comes from the owner-supplied buttons, whose licence is not recorded."
     },
     {
       "id": "images.styles.futuristic.hud.icon-buttons.finish-game-hover",
@@ -21312,11 +21290,8 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "css/components/icon-buttons-futuristic.css",
-        "index.html"
-      ],
+      "usageStatus": "unused",
+      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -21329,7 +21304,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
+      "notes": "Not used since the start screen has its own buttons (v0.82.0). Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.icon-buttons.game-manual",
@@ -21355,11 +21330,8 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "css/components/icon-buttons-futuristic.css",
-        "index.html"
-      ],
+      "usageStatus": "unused",
+      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -21372,7 +21344,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
+      "notes": "Not used since the start screen has its own buttons (v0.82.0). Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.icon-buttons.game-settings-hover",
@@ -21484,10 +21456,8 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
-      ],
+      "usageStatus": "unused",
+      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -21500,7 +21470,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
+      "notes": "Not used since the start screen has its own buttons (v0.82.0). Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.icon-buttons.game-specs",
@@ -21526,10 +21496,8 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
-      ],
+      "usageStatus": "unused",
+      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -21542,7 +21510,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
+      "notes": "Not used since the start screen has its own buttons (v0.82.0). Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.icon-buttons.game-tips-hover",
@@ -21568,11 +21536,8 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "css/components/icon-buttons-futuristic.css",
-        "index.html"
-      ],
+      "usageStatus": "unused",
+      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -21585,7 +21550,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
+      "notes": "Not used since the start screen has its own buttons (v0.82.0). Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.icon-buttons.game-tips",
@@ -21611,11 +21576,8 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "css/components/icon-buttons-futuristic.css",
-        "index.html"
-      ],
+      "usageStatus": "unused",
+      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -21628,7 +21590,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
+      "notes": "Not used since the start screen has its own buttons (v0.82.0). Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.icon-buttons.hangar-hover",
@@ -21740,10 +21702,8 @@
       "source": "Owner-confirmed on 2026-12-26: generated with Gemini (Nano Banana 3) from the prompts of the owner. No licence is recorded. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
-      ],
+      "usageStatus": "unused",
+      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -21756,7 +21716,7 @@
       "customizationDependency": null,
       "animationState": "hover",
       "replacementStatus": "needs-licence",
-      "notes": "The statement of the owner was not checked independently; no licence is recorded."
+      "notes": "Not used since the start screen has its own buttons (v0.82.0). The statement of the owner was not checked independently; no licence is recorded."
     },
     {
       "id": "images.styles.futuristic.hud.icon-buttons.hotseat-coop",
@@ -21782,10 +21742,8 @@
       "source": "Owner-confirmed on 2026-12-26: generated with Gemini (Nano Banana 3) from the prompts of the owner. No licence is recorded. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
-      ],
+      "usageStatus": "unused",
+      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -21798,7 +21756,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "The statement of the owner was not checked independently; no licence is recorded."
+      "notes": "Not used since the start screen has its own buttons (v0.82.0). The statement of the owner was not checked independently; no licence is recorded."
     },
     {
       "id": "images.styles.futuristic.hud.icon-buttons.log-in-hover",
@@ -21996,10 +21954,8 @@
       "source": "Owner-confirmed on 2026-12-26: generated with Gemini (Nano Banana 3) from the prompts of the owner. No licence is recorded. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
-      ],
+      "usageStatus": "unused",
+      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -22012,7 +21968,7 @@
       "customizationDependency": null,
       "animationState": "hover",
       "replacementStatus": "needs-licence",
-      "notes": "The statement of the owner was not checked independently; no licence is recorded."
+      "notes": "Not used since the start screen has its own buttons (v0.82.0). The statement of the owner was not checked independently; no licence is recorded."
     },
     {
       "id": "images.styles.futuristic.hud.icon-buttons.network-coop",
@@ -22038,10 +21994,8 @@
       "source": "Owner-confirmed on 2026-12-26: generated with Gemini (Nano Banana 3) from the prompts of the owner. No licence is recorded. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
-      ],
+      "usageStatus": "unused",
+      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -22054,7 +22008,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "The statement of the owner was not checked independently; no licence is recorded."
+      "notes": "Not used since the start screen has its own buttons (v0.82.0). The statement of the owner was not checked independently; no licence is recorded."
     },
     {
       "id": "images.styles.futuristic.hud.icon-buttons.profile-hover",
@@ -22080,11 +22034,8 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "css/components/icon-buttons-futuristic.css",
-        "index.html"
-      ],
+      "usageStatus": "unused",
+      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -22097,7 +22048,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
+      "notes": "Not used since the start screen has its own buttons (v0.82.0). Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.icon-buttons.profile",
@@ -22123,11 +22074,8 @@
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "css/components/icon-buttons-futuristic.css",
-        "index.html"
-      ],
+      "usageStatus": "unused",
+      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -22140,7 +22088,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
+      "notes": "Not used since the start screen has its own buttons (v0.82.0). Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.icon-buttons.register-hover",
@@ -22424,10 +22372,8 @@
       "source": "Owner-confirmed on 2026-12-26: generated with Gemini (Nano Banana 3) from the prompts of the owner. No licence is recorded. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
-      ],
+      "usageStatus": "unused",
+      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -22440,7 +22386,7 @@
       "customizationDependency": null,
       "animationState": "hover",
       "replacementStatus": "needs-licence",
-      "notes": "The statement of the owner was not checked independently; no licence is recorded."
+      "notes": "Not used since the start screen has its own buttons (v0.82.0). The statement of the owner was not checked independently; no licence is recorded."
     },
     {
       "id": "images.styles.futuristic.hud.icon-buttons.skynet-home-team",
@@ -22466,10 +22412,8 @@
       "source": "Owner-confirmed on 2026-12-26: generated with Gemini (Nano Banana 3) from the prompts of the owner. No licence is recorded. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
-      ],
+      "usageStatus": "unused",
+      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -22482,7 +22426,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "The statement of the owner was not checked independently; no licence is recorded."
+      "notes": "Not used since the start screen has its own buttons (v0.82.0). The statement of the owner was not checked independently; no licence is recorded."
     },
     {
       "id": "images.styles.futuristic.hud.icon-buttons.skynet-hover",
@@ -22508,10 +22452,8 @@
       "source": "Owner-confirmed on 2026-12-26: generated with Gemini (Nano Banana 3) from the prompts of the owner. No licence is recorded. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
-      ],
+      "usageStatus": "unused",
+      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -22524,7 +22466,7 @@
       "customizationDependency": null,
       "animationState": "hover",
       "replacementStatus": "needs-licence",
-      "notes": "The statement of the owner was not checked independently; no licence is recorded."
+      "notes": "Not used since the start screen has its own buttons (v0.82.0). The statement of the owner was not checked independently; no licence is recorded."
     },
     {
       "id": "images.styles.futuristic.hud.icon-buttons.skynet-team-hover",
@@ -22550,10 +22492,8 @@
       "source": "Owner-confirmed on 2026-12-26: generated with Gemini (Nano Banana 3) from the prompts of the owner. No licence is recorded. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
-      ],
+      "usageStatus": "unused",
+      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -22566,7 +22506,7 @@
       "customizationDependency": null,
       "animationState": "hover",
       "replacementStatus": "needs-licence",
-      "notes": "The statement of the owner was not checked independently; no licence is recorded."
+      "notes": "Not used since the start screen has its own buttons (v0.82.0). The statement of the owner was not checked independently; no licence is recorded."
     },
     {
       "id": "images.styles.futuristic.hud.icon-buttons.skynet-team",
@@ -22592,10 +22532,8 @@
       "source": "Owner-confirmed on 2026-12-26: generated with Gemini (Nano Banana 3) from the prompts of the owner. No licence is recorded. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
-      ],
+      "usageStatus": "unused",
+      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -22608,7 +22546,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "The statement of the owner was not checked independently; no licence is recorded."
+      "notes": "Not used since the start screen has its own buttons (v0.82.0). The statement of the owner was not checked independently; no licence is recorded."
     },
     {
       "id": "images.styles.futuristic.hud.icon-buttons.skynet",
@@ -22634,10 +22572,8 @@
       "source": "Owner-confirmed on 2026-12-26: generated with Gemini (Nano Banana 3) from the prompts of the owner. No licence is recorded. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
-      ],
+      "usageStatus": "unused",
+      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -22650,7 +22586,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "The statement of the owner was not checked independently; no licence is recorded."
+      "notes": "Not used since the start screen has its own buttons (v0.82.0). The statement of the owner was not checked independently; no licence is recorded."
     },
     {
       "id": "images.styles.futuristic.hud.icon-buttons.survival-hover",
@@ -24198,10 +24134,9 @@
       "source": "Iconify icon mdi:folder-open (Material Design Icons by Pictogrammers). See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "active",
+      "usageStatus": "referenced",
       "usageReferences": [
-        "css/components/icons-modern.css",
-        "index.html"
+        "css/components/icons-modern.css"
       ],
       "gameModes": [
         "campaign",
@@ -24215,7 +24150,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Colour set to currentColor; geometry unchanged. The collection states Apache-2.0; see asset-provenance.json."
+      "notes": "Not used since a game mode offers its saved games (v0.82.0). Colour set to currentColor; geometry unchanged. The collection states Apache-2.0; see asset-provenance.json."
     },
     {
       "id": "images.styles.modern.hud.icon-buttons.continue",
@@ -24499,9 +24434,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icons-modern.css"
+        "css/components/icons-modern.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -24628,9 +24564,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. The file names the Iconify icon mdi:keyboard-variant; not verified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icons-modern.css"
+        "css/components/icons-modern.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -24756,9 +24693,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. The file names the Iconify icon mdi:earth; not verified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icons-modern.css"
+        "css/components/icons-modern.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -24970,9 +24908,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. The file names the Iconify icon mdi:account-supervisor; not verified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icons-modern.css"
+        "css/components/icons-modern.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -25012,9 +24951,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. The file names the Iconify icon mdi:lan-connect; not verified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icons-modern.css"
+        "css/components/icons-modern.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -25054,9 +24994,10 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. The file names the Iconify icon game-icons:robot-golem; not verified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "referenced",
+      "usageStatus": "active",
       "usageReferences": [
-        "css/components/icons-modern.css"
+        "css/components/icons-modern.css",
+        "index.html"
       ],
       "gameModes": [
         "campaign",
@@ -27483,6 +27424,2113 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "Converted from the owner's film: 960 x 540, H.264 at 24 frames per second, no sound, joined into a loop of 10 seconds with one keyframe. The owner stated its origin on 2026-12-26; no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.admin-settings-hover",
+      "name": "admin-settings-hover",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/admin-settings-hover.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, admin-settings-hover",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 4988,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-26: a drawn plate with the icon shape of hud/icon-buttons/admin-settings-hover.webp. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The origin and licence of the icon are those of that file; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.admin-settings",
+      "name": "admin-settings",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/admin-settings.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, admin-settings",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 4354,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-26: a drawn plate with the icon shape of hud/icon-buttons/admin-settings-hover.webp. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The origin and licence of the icon are those of that file; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.campaign-hover",
+      "name": "campaign-hover",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/campaign-hover.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, campaign-hover",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 3960,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.campaign",
+      "name": "campaign",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/campaign.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, campaign",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 3062,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.game-manual-hover",
+      "name": "game-manual-hover",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/game-manual-hover.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, game-manual-hover",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 4008,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-26: a drawn plate with the icon shape of hud/icon-buttons/game-manual-hover.webp. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The origin and licence of the icon are those of that file; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.game-manual",
+      "name": "game-manual",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/game-manual.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, game-manual",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 3362,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-26: a drawn plate with the icon shape of hud/icon-buttons/game-manual-hover.webp. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The origin and licence of the icon are those of that file; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.game-settings-hover",
+      "name": "game-settings-hover",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/game-settings-hover.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, game-settings-hover",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 4102,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-26: a drawn plate with the icon shape of hud/icon-buttons/game-settings-hover.webp. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The origin and licence of the icon are those of that file; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.game-settings",
+      "name": "game-settings",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/game-settings.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, game-settings",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 3552,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-26: a drawn plate with the icon shape of hud/icon-buttons/game-settings-hover.webp. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The origin and licence of the icon are those of that file; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.game-specs-hover",
+      "name": "game-specs-hover",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/game-specs-hover.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, game-specs-hover",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 4778,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-26: a drawn plate with the icon shape of hud/icon-buttons/game-specs-hover.webp. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The origin and licence of the icon are those of that file; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.game-specs",
+      "name": "game-specs",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/game-specs.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, game-specs",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 4252,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-26: a drawn plate with the icon shape of hud/icon-buttons/game-specs-hover.webp. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The origin and licence of the icon are those of that file; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.game-tips-hover",
+      "name": "game-tips-hover",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/game-tips-hover.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, game-tips-hover",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 4094,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-26: a drawn plate with the icon shape of hud/icon-buttons/game-tips-hover.webp. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The origin and licence of the icon are those of that file; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.game-tips",
+      "name": "game-tips",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/game-tips.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, game-tips",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 3482,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-26: a drawn plate with the icon shape of hud/icon-buttons/game-tips-hover.webp. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The origin and licence of the icon are those of that file; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.hangar-hover",
+      "name": "hangar-hover",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/hangar-hover.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, hangar-hover",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 4450,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-26: a drawn plate with the icon shape of hud/icon-buttons/hangar-hover.webp. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The origin and licence of the icon are those of that file; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.hangar",
+      "name": "hangar",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/hangar.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, hangar",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 3876,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-26: a drawn plate with the icon shape of hud/icon-buttons/hangar-hover.webp. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The origin and licence of the icon are those of that file; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.high-scores-hover",
+      "name": "high-scores-hover",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/high-scores-hover.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, high-scores-hover",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 3822,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-26: a drawn plate with the icon shape of hud/icon-buttons/high-scores-hover.webp. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The origin and licence of the icon are those of that file; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.high-scores",
+      "name": "high-scores",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/high-scores.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, high-scores",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 3122,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-26: a drawn plate with the icon shape of hud/icon-buttons/high-scores-hover.webp. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The origin and licence of the icon are those of that file; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.hotseat-coop-later",
+      "name": "hotseat-coop-later",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/hotseat-coop-later.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, hotseat-coop-later",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 2604,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.log-in-hover",
+      "name": "log-in-hover",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/log-in-hover.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, log-in-hover",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 3880,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-26: a drawn plate with the icon shape of hud/icon-buttons/log-in-hover.webp. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The origin and licence of the icon are those of that file; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.log-in",
+      "name": "log-in",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/log-in.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, log-in",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 3180,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-26: a drawn plate with the icon shape of hud/icon-buttons/log-in-hover.webp. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The origin and licence of the icon are those of that file; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.log-out-hover",
+      "name": "log-out-hover",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/log-out-hover.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, log-out-hover",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 4126,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-26: a drawn plate with the icon shape of hud/icon-buttons/log-out-hover.webp. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The origin and licence of the icon are those of that file; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.log-out",
+      "name": "log-out",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/log-out.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, log-out",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 3242,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-26: a drawn plate with the icon shape of hud/icon-buttons/log-out-hover.webp. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The origin and licence of the icon are those of that file; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.mute-all-hover",
+      "name": "mute-all-hover",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/mute-all-hover.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, mute-all-hover",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 4442,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.mute-all-on",
+      "name": "mute-all-on",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/mute-all-on.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, mute-all-on",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 4430,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.mute-all",
+      "name": "mute-all",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/mute-all.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, mute-all",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 3954,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.mute-music-hover",
+      "name": "mute-music-hover",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/mute-music-hover.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, mute-music-hover",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 4200,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.mute-music-on",
+      "name": "mute-music-on",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/mute-music-on.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, mute-music-on",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 4180,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.mute-music",
+      "name": "mute-music",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/mute-music.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, mute-music",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 3578,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.network-coop-later",
+      "name": "network-coop-later",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/network-coop-later.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, network-coop-later",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 2690,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.profile-hover",
+      "name": "profile-hover",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/profile-hover.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, profile-hover",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 4106,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-26: a drawn plate with the icon shape of hud/icon-buttons/profile-hover.webp. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The origin and licence of the icon are those of that file; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.profile",
+      "name": "profile",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/profile.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, profile",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 3492,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-26: a drawn plate with the icon shape of hud/icon-buttons/profile-hover.webp. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The origin and licence of the icon are those of that file; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.register-hover",
+      "name": "register-hover",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/register-hover.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, register-hover",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 3910,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-26: a drawn plate with the icon shape of hud/icon-buttons/register-hover.webp. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The origin and licence of the icon are those of that file; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.register",
+      "name": "register",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/register.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, register",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 3254,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-26: a drawn plate with the icon shape of hud/icon-buttons/register-hover.webp. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "The origin and licence of the icon are those of that file; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.skynet-home-team-later",
+      "name": "skynet-home-team-later",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/skynet-home-team-later.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, skynet-home-team-later",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 2870,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.skynet-later",
+      "name": "skynet-later",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/skynet-later.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, skynet-later",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 2474,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.skynet-team-later",
+      "name": "skynet-team-later",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/skynet-team-later.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, skynet-team-later",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 2970,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.survival-hover",
+      "name": "survival-hover",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/survival-hover.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, survival-hover",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 5168,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.survival",
+      "name": "survival",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/survival.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, survival",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 4576,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.cockpit",
+      "name": "cockpit",
+      "path": "assets/images/styles/futuristic/cockpit/cockpit.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: the empty cockpit behind the start screen",
+      "dimensions": {
+        "width": 1344,
+        "height": 756,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 69946,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Owner-confirmed on 2026-12-26: generated with Gemini (Nano Banana 3) from the prompts of the owner. No licence is recorded. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic.css",
+        "js/modules/ui/cockpit/cockpit-view.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Supplied by the owner on 2026-12-26 without buttons and converted to WebP. The statement of the owner was not checked independently; no licence is recorded."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.switch-off",
+      "name": "switch-off",
+      "path": "assets/images/styles/futuristic/cockpit/switch-off.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: decorative switch of the console, switch-off",
+      "dimensions": {
+        "width": 136,
+        "height": 136,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 2568,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic.css",
+        "js/modules/ui/cockpit/cockpit-view.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.switch-on",
+      "name": "switch-on",
+      "path": "assets/images/styles/futuristic/cockpit/switch-on.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: decorative switch of the console, switch-on",
+      "dimensions": {
+        "width": 136,
+        "height": 136,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 3520,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic.css",
+        "js/modules/ui/cockpit/cockpit-view.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.modern.cockpit.button-blue-lit",
+      "name": "button-blue-lit",
+      "path": "assets/images/styles/modern/cockpit/button-blue-lit.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Modern style: plate of a console button, button-blue-lit",
+      "dimensions": {
+        "width": 64,
+        "height": 64,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 177,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-modern.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.modern.cockpit.button-blue",
+      "name": "button-blue",
+      "path": "assets/images/styles/modern/cockpit/button-blue.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Modern style: plate of a console button, button-blue",
+      "dimensions": {
+        "width": 64,
+        "height": 64,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 177,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-modern.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.modern.cockpit.button-gold-lit",
+      "name": "button-gold-lit",
+      "path": "assets/images/styles/modern/cockpit/button-gold-lit.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Modern style: plate of a console button, button-gold-lit",
+      "dimensions": {
+        "width": 64,
+        "height": 64,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 177,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-modern.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.modern.cockpit.button-gold",
+      "name": "button-gold",
+      "path": "assets/images/styles/modern/cockpit/button-gold.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Modern style: plate of a console button, button-gold",
+      "dimensions": {
+        "width": 64,
+        "height": 64,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 177,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-modern.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.modern.cockpit.button-later",
+      "name": "button-later",
+      "path": "assets/images/styles/modern/cockpit/button-later.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Modern style: plate of a console button, button-later",
+      "dimensions": {
+        "width": 64,
+        "height": 64,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 177,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-modern.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.modern.cockpit.switch-off",
+      "name": "switch-off",
+      "path": "assets/images/styles/modern/cockpit/switch-off.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Modern style: decorative switch of the console, switch-off",
+      "dimensions": {
+        "width": 60,
+        "height": 60,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 262,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-modern.css",
+        "js/modules/ui/cockpit/cockpit-view.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.modern.cockpit.switch-on",
+      "name": "switch-on",
+      "path": "assets/images/styles/modern/cockpit/switch-on.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Modern style: decorative switch of the console, switch-on",
+      "dimensions": {
+        "width": 60,
+        "height": 60,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 262,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-modern.css",
+        "js/modules/ui/cockpit/cockpit-view.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.modern.hud.icon-buttons.mute-all",
+      "name": "mute-all",
+      "path": "assets/images/styles/modern/hud/icon-buttons/mute-all.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": null,
+      "description": "Modern style: icon of a console button, mute-all",
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 485,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/icons-modern.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.modern.hud.icon-buttons.mute-music",
+      "name": "mute-music",
+      "path": "assets/images/styles/modern/hud/icon-buttons/mute-music.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": null,
+      "description": "Modern style: icon of a console button, mute-music",
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 403,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/icons-modern.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
     }
   ]
 }

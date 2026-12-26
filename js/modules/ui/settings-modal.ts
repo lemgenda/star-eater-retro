@@ -50,6 +50,7 @@ export class SettingsModal {
   readonly #music = byId('set-music', HTMLInputElement);
   readonly #sfx = byId('set-sfx', HTMLInputElement);
   readonly #muted = byId('set-muted', HTMLInputElement);
+  readonly #musicMuted = byId('set-music-muted', HTMLInputElement);
   readonly #motion = byId('set-motion', HTMLInputElement);
   readonly #inversion = byId('set-inversion', HTMLInputElement);
   readonly #font = byId('set-font', HTMLInputElement);
@@ -109,6 +110,7 @@ export class SettingsModal {
       musicVolume: Number(this.#music.value) / 100,
       sfxVolume: Number(this.#sfx.value) / 100,
       muted: this.#muted.checked,
+      musicMuted: this.#musicMuted.checked,
       reducedMotion: this.#motion.checked,
       disableInversion: this.#inversion.checked,
       readableFont: this.#font.checked,
@@ -130,6 +132,7 @@ export class SettingsModal {
     this.#music.value = String(Math.round(s.musicVolume * 100));
     this.#sfx.value = String(Math.round(s.sfxVolume * 100));
     this.#muted.checked = s.muted;
+    this.#musicMuted.checked = s.musicMuted;
     this.#motion.checked = s.reducedMotion;
     this.#inversion.checked = s.disableInversion;
     this.#font.checked = s.readableFont;

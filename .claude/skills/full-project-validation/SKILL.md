@@ -82,7 +82,9 @@ Beyond unit and integration tests of the game and the Worker:
 - `scripts/validate-browser.ts` loads every built page in Chromium and
   fails on any console error or warning, page error, failed request, HTTP
   error or broken same-site link (`<a>` and `<link>`). It plays the game
-  in both languages (intro dialogs, a run, pause, quit) and runs axe with
+  in both languages (intro dialogs, a run, pause, quit), checks the start
+  screen in each style and shape of window (`scripts/start-screen.ts`) and
+  runs axe with
   colour contrast on each page and dialog. axe runs in a context that
   bypasses the page's CSP; the runtime checks run with the CSP on.
 - Vite runs as a multi-page app (`appType: 'mpa'`), so a missing file is

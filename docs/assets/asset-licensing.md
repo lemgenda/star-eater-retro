@@ -600,9 +600,18 @@ How to play. The Retro versions are pixel bitmaps in
 `js/modules/ui/retro-icons.ts`; most were reduced from the Modern icons, so they
 share their open questions.
 
+## Start screen of 2026-12-26
+
+The cockpit picture is the owner's, generated with Gemini from their own prompt
+and converted to WebP here. The console buttons are drawn plates. 22 of the 37
+carry an icon shape traced from a button of the owner's set, and keep the origin
+and the open questions of that file. The other 15, the Futuristic and Modern
+switches, the Modern button plates and the two Modern mute icons were drawn in
+this project. No licence is recorded for any of them.
+
 ## Futuristic group
 
-The 283 individual files are inventoried and hashed. Except for the ten button
+The 323 individual files are inventoried and hashed. Except for the ten button
 images and five mission icons of 2026-12-24, none has a source icon, collection
 or comparison record; only the mission icons have a licence record. For 142
 files the register records the owner-confirmed Gemini/Iconify statement and the
@@ -616,7 +625,7 @@ beside the earlier one.
 The mission icons (`hud-icons/mission-*.webp`) are metal renderings of
 crossed-swords, missile-swarm and crowned-skull by Lorc and of crosshair and
 heart-shield by Delapouite, from Game-icons.net under CC BY 3.0. The game credits
-both authors in its footer and in How to play. The group is not classified as 283
+both authors in its footer and in How to play. The group is not classified as 323
 independent original works.
 
 ## Audio group

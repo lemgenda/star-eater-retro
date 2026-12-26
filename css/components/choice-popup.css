@@ -1,0 +1,295 @@
+/*
+ * The popup over the cockpit that asks one question
+ * (js/modules/ui/choice-popup.ts): the prepared frame in Futuristic, drawn
+ * frames in Modern and Retro.
+ */
+.choice-popup {
+  --px: 0.0625rem;
+  --line: #3fe0ff;
+
+  width: min(calc(640 * var(--px)), calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 12px);
+  padding: 0;
+  border: 3px solid var(--line);
+  overflow: visible;
+  background: #0a0e20;
+  color: #e9f3f2;
+  font-size: calc(16 * var(--px));
+  line-height: 1.35;
+}
+
+.choice-popup::backdrop {
+  background: rgb(2 4 7 / 60%);
+}
+
+.choice-form {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  max-height: calc(100dvh - 20px);
+}
+
+.choice-popup h2 {
+  margin: 0;
+  padding: 10px 24px;
+  border-block-end: 3px solid var(--line);
+  background: #16305a;
+  font-size: calc(19 * var(--px));
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+.choice-body {
+  padding: 12px 24px;
+  overflow: auto;
+}
+
+.choice-body > p {
+  margin: 0 0 6px;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+
+.choice > input {
+  border: 2px solid var(--line);
+  border-radius: 0;
+  background: #0a0e20;
+}
+
+.choice > input:checked {
+  background: #ffd23f;
+  box-shadow: inset 0 0 0 5px #0a0e20;
+}
+
+.choice:has(> input:disabled) {
+  color: #a9b4c8;
+}
+
+.choice-words {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 0 10px;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.choice-words > small {
+  color: #ffcf7a;
+  font-size: calc(14 * var(--px));
+}
+
+.choice-body > .choice-warning {
+  color: #ffb4a8;
+  font-size: calc(14 * var(--px));
+}
+
+.choice-warning:empty {
+  display: none;
+}
+
+.choice-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  padding: 8px 24px 16px;
+}
+
+.choice-actions > button {
+  min-width: calc(150 * var(--px));
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid var(--line);
+  border-radius: 0;
+  background: #12264a;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.choice-actions > button:hover {
+  background: var(--line);
+  color: #0a0e20;
+}
+
+.choice-actions > button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+body[data-style="futuristic"] .choice > input {
+  border: 0;
+  background: url("../../assets/images/styles/futuristic/hud/hud-elements/checkbox-off.webp") center / 100% 100% no-repeat;
+  box-shadow: none;
+}
+
+body:is([data-style="modern"], [data-style="futuristic"]) .choice-popup {
+  --px: 0.05rem;
+}
+
+body[data-style="modern"] .choice-popup {
+  clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px);
+}
+
+body[data-style="modern"] .choice-popup::before {
+  position: absolute;
+  inset: -3px;
+  background: var(--line);
+  clip-path: polygon(0 22px, 22px 0, 27px 0, 0 27px, 100% calc(100% - 27px), 100% calc(100% - 22px), calc(100% - 22px) 100%, calc(100% - 27px) 100%, 100% calc(100% - 27px), 0 27px);
+  content: "";
+  pointer-events: none;
+}
+
+body[data-style="retro"] {
+  .choice-popup {
+    --line: #35d6ff;
+
+    border-width: 4px;
+    background: #05060f;
+    font-size: calc(11 * var(--px));
+    line-height: 1.6;
+  }
+
+  .choice-popup h2 {
+    border-block-end-width: 4px;
+    background: #10143c;
+    color: #ffd700;
+    font-size: calc(14 * var(--px));
+    font-weight: 400;
+  }
+
+  .choice-words > small,
+  .choice-body > .choice-warning {
+    font-size: calc(9 * var(--px));
+  }
+
+  .choice > input {
+    border-width: 3px;
+  }
+
+  .choice > input:checked {
+    background: #ffd700;
+    box-shadow: inset 0 0 0 4px #05060f;
+  }
+
+  .choice-actions > button {
+    border-width: 4px;
+    background: #10143c;
+    font-weight: 400;
+  }
+
+  .choice-actions > button:hover {
+    border-color: #ffd700;
+    background: #ffd700;
+    color: #05060f;
+  }
+}
+
+/* The frame is a picture of 448 by 276: the parts lie on its painted title, field and buttons. */
+@media (width >= 32rem) and (height >= 20rem) {
+  body[data-style="futuristic"] .choice-popup {
+    width: min(calc(760 * var(--px)), calc(100vw - 24px), calc((100dvh - 12px) * 1.623));
+    border: 0;
+    border-radius: 2px;
+    background: url("../../assets/images/styles/futuristic/hud/hud-elements/info-confirmation-popup.webp") center / 100% 100% no-repeat;
+    aspect-ratio: 448 / 276;
+  }
+
+  body[data-style="futuristic"] .choice-form {
+    position: absolute;
+    inset: 0;
+    display: block;
+    max-height: none;
+  }
+
+  body[data-style="futuristic"] .choice-popup h2 {
+    position: absolute;
+    inset: 4% 28% auto;
+    display: grid;
+    place-items: center;
+    height: 11.5%;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    background: none;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  body[data-style="futuristic"] .choice-body {
+    position: absolute;
+    inset: 23% 9% 32%;
+    display: flex;
+    flex-direction: column;
+    padding: 0 max(12px, 3.5%);
+  }
+
+  body[data-style="futuristic"] .choice {
+    min-height: 32px;
+  }
+
+  body[data-style="futuristic"] .choice-body > p {
+    margin-block-end: 2px;
+  }
+
+  body[data-style="futuristic"] .choice-body > .choice-warning {
+    font-size: calc(13 * var(--px));
+    line-height: 1.3;
+  }
+
+  /* In the middle while it fits; from the top when it scrolls. */
+  body[data-style="futuristic"] .choice-body::before,
+  body[data-style="futuristic"] .choice-body::after {
+    flex: 1 0 0;
+    content: "";
+  }
+
+  body[data-style="futuristic"] .choice-actions {
+    position: absolute;
+    inset: 73.5% 16% auto;
+    height: 15%;
+    padding: 0;
+    gap: 7.3%;
+  }
+
+  body[data-style="futuristic"] .choice-actions > button {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  body[data-style="futuristic"] .choice-actions > button:hover {
+    color: #8ff0ff;
+    text-shadow: 0 0 10px #4fd8ff;
+  }
+}
+
+body[data-style="futuristic"] .choice > input:checked {
+  background-image: url("../../assets/images/styles/futuristic/hud/hud-elements/checkbox-on.webp");
+}
+
+/* The lowest phones */
+@media (height < 24rem) {
+  .choice-body {
+    padding-block: 6px;
+  }
+
+  .choice {
+    min-height: 40px;
+  }
+
+  body[data-style="futuristic"] .choice-popup .choice {
+    min-height: 30px;
+  }
+
+  .choice-actions {
+    padding-block-end: 10px;
+  }
+}

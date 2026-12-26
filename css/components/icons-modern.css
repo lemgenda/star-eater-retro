@@ -37,6 +37,14 @@ body[data-style="modern"] {
     mask-image: url("../../assets/images/styles/modern/hud/icon-buttons/finish-game.svg");
   }
 
+  [data-icon="mute-all"]::before {
+    mask-image: url("../../assets/images/styles/modern/hud/icon-buttons/mute-all.svg");
+  }
+
+  [data-icon="mute-music"]::before {
+    mask-image: url("../../assets/images/styles/modern/hud/icon-buttons/mute-music.svg");
+  }
+
   [data-icon="game-manual"]::before {
     mask-image: url("../../assets/images/styles/modern/hud/icon-buttons/game-manual.svg");
   }

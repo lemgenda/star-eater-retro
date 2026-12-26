@@ -267,9 +267,9 @@ command.
 
 ## 4. Assets
 
-- 652 files; 586 are `active`, 15 unused. Totals are in
+- 701 files; 627 are `active`, 40 unused. Totals are in
   `docs/assets/README.md`.
-- 496 files have no recorded licence. The origin of 14 is unverified. An
+- 545 files have no recorded licence. The origin of 14 is unverified. An
   origin that the owner confirmed is not a licence.
 - The Futuristic files in use are just under 15 MiB; the owner set the budget to
   15 MiB on 2026-12-24. The six hangar films are 5.38 MiB, with a budget of
@@ -280,7 +280,7 @@ command.
 The full list is in `docs/implementation-plan.md`, Phase 10. Those that hold up
 the next steps:
 
-1. **Licences:** the 496 files above, and the origin of 14 of them.
+1. **Licences:** the 545 files above, and the origin of 14 of them.
 
 The rule that protects `main` on GitHub is on since 2026-12-26: changes come by
 pull request with a green full validation, and the branch cannot be deleted or
@@ -305,12 +305,11 @@ and removes nothing that an older version reads.
 
 **Accepted risks.**
 
-- 496 files have no recorded licence (Section 5).
+- 545 files have no recorded licence (Section 5).
 - Safari and Firefox were not tested; the owner tested Android.
 - The server trusts the lives that Santa Adventure reports between two
   midnights. Only staff play it now; look at this before it opens to everyone.
-- The Futuristic pictures are within 3 KiB of their budget, so a new picture
-  needs room first.
+- The Futuristic pictures are within 0.2 MiB of their budget.
 - The site and the Worker do not go live at the same moment. In between, Santa
   Adventure can say that the server does not answer.
 

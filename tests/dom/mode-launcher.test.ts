@@ -1,0 +1,211 @@
+/**
+ * @vitest-environment jsdom
+ *
+ * From a game mode on the console to a run (spec 20.2; owner, 2026-12-26).
+ */
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { SaveSummary } from '../../shared/progress-contract.ts';
+import { hasEndlessRun, saveEndlessRun } from '../../js/modules/endless/endless-run.ts';
+import { MemoryStore, VersionedStorage } from '../../js/modules/persistence/storage-port.ts';
+import { captureRun } from '../../js/modules/saves/run-snapshot.ts';
+import type { SaveState } from '../../js/modules/saves/save-writer.ts';
+import { ChoicePopup } from '../../js/modules/ui/choice-popup.ts';
+import { byId } from '../../js/modules/ui/dom.ts';
+import { setLocale } from '../../js/modules/ui/i18n.ts';
+import { ModalController } from '../../js/modules/ui/modal-controller.ts';
+import { ModeLauncher } from '../../js/modules/ui/mode-launcher.ts';
+import { startOptions } from '../../js/modules/ui/start-options.ts';
+import { SurvivalGate } from '../../js/modules/ui/survival-gate.ts';
+import { installDialogs, loadIndexHtml } from '../helpers/dom-doubles.ts';
+import { newWorld } from '../helpers/world.ts';
+
+const settle = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 0));
+const saved = (slot: SaveSummary['slot'], over: Partial<SaveSummary> = {}): SaveSummary => ({
+  slot, mode: 'campaign', revision: 1, format: 1, gameVer: '0.0.0', level: 16, score: 900, savedAt: 1, ...over,
+});
+const NOTHING: SaveState = { saves: [], tokens: { save: 0, load: 0 } };
+
+interface Setup {
+  readonly run?: boolean;
+  readonly finished?: boolean;
+  readonly signedIn?: boolean;
+  readonly phone?: boolean;
+  readonly ready?: boolean;
+  readonly saves?: SaveState;
+}
+
+function setup(o: Setup = {}) {
+  const storage = new VersionedStorage(new MemoryStore());
+  if (o.run === true) saveEndlessRun(storage, captureRun(newWorld({ mode: 'endless' })));
+  const intro = byId('dlg-intro', HTMLDialogElement);
+  intro.showModal();
+  const account = { signedIn: o.signedIn ?? true };
+  const modals = new ModalController();
+  const register = vi.fn();
+  const gate = new SurvivalGate({ modals, isGuest: () => !account.signedIn, register, signIn: vi.fn() });
+  const popup = new ChoicePopup(modals);
+  new ModeLauncher({
+    storage, modals, popup, intro, gate,
+    saves: () => o.saves ?? NOTHING,
+    campaignFinished: () => o.finished ?? true,
+    phone: () => o.phone ?? false,
+    ready: () => o.ready ?? true,
+  }).wire();
+  return { storage, intro, gate, popup, account, register };
+}
+
+const press = async (id: 'intro-start' | 'intro-endless'): Promise<void> => {
+  byId(id, HTMLButtonElement).click();
+  await settle();
+};
+const answers = (): HTMLInputElement[] => [...document.querySelectorAll<HTMLInputElement>('#choice-list input')];
+const pick = (value: string): void => {
+  const input = answers().find((node) => node.value === value);
+  if (input === undefined) throw new Error(`No answer "${value}"`);
+  input.checked = true;
+  input.dispatchEvent(new Event('change'));
+};
+const answer = async (popup: ChoicePopup, value = 'ok'): Promise<void> => {
+  popup.dialog.close(value);
+  await settle();
+};
+const optOut = (): HTMLDialogElement => byId('dlg-opt-out', HTMLDialogElement);
+
+beforeEach(() => {
+  loadIndexHtml();
+  installDialogs();
+  setLocale('en');
+});
+
+describe('starting a game mode', () => {
+  it('starts at once on a desktop when there is nothing to decide', async () => {
+    const { intro } = setup();
+    await press('intro-start');
+    expect([intro.open, intro.returnValue]).toEqual([false, 'campaign']);
+  });
+
+  it('always asks on a phone, with the name of the mode and assist mode', async () => {
+    const { intro, popup } = setup({ phone: true });
+    await press('intro-start');
+    expect(popup.dialog.open).toBe(true);
+    expect(byId('choice-title', HTMLElement).textContent).toBe('Campaign');
+    expect(byId('choice-assist', HTMLElement).hidden).toBe(false);
+    byId('choice-assist-on', HTMLInputElement).click();
+    expect(byId('intro-assist', HTMLInputElement).checked).toBe(true);
+    await answer(popup);
+    expect(intro.returnValue).toBe('campaign');
+  });
+
+  it('chooses going on beforehand, and does nothing when the player goes back', async () => {
+    const { intro, popup } = setup({ saves: { saves: [saved('auto-campaign')], tokens: { save: 0, load: 0 } } });
+    await press('intro-start');
+    expect(answers().map((node) => [node.value, node.checked])).toEqual([['auto-campaign', true], ['fresh', false]]);
+    expect(byId('choice-assist', HTMLElement).hidden).toBe(true);
+    await answer(popup, '');
+    expect(intro.open).toBe(true);
+    await press('intro-start');
+    await answer(popup);
+    expect(intro.returnValue).toBe('auto-campaign');
+  });
+
+  it('does not start while the name of the pilot cannot be used', async () => {
+    const { intro, popup } = setup({ ready: false });
+    await press('intro-start');
+    expect([intro.open, popup.dialog.open]).toEqual([true, false]);
+  });
+});
+
+describe('loading a saved game', () => {
+  const tokens = { save: 1, load: 2 };
+
+  it('loads the only saved game of the mode without a second question', async () => {
+    const { intro, popup } = setup({ saves: { saves: [saved('manual-2'), saved('manual-3', { mode: 'endless' })], tokens } });
+    await press('intro-start');
+    expect(byId('choice-list', HTMLElement).textContent).toContain('uses 1 of 2 Load Tokens');
+    pick('load');
+    await answer(popup);
+    expect(intro.returnValue).toBe('manual-2');
+  });
+
+  it('lists several saved games, the newest first and chosen, and goes back to the first question', async () => {
+    const { intro, popup } = setup({ saves: { saves: [saved('manual-1', { savedAt: 5 }), saved('manual-4', { savedAt: 9, level: 31 })], tokens } });
+    await press('intro-start');
+    pick('load');
+    await answer(popup);
+    expect(answers().map((node) => [node.value, node.checked])).toEqual([['manual-4', true], ['manual-1', false]]);
+    expect(byId('choice-list', HTMLElement).textContent).toContain('Campaign, level 31');
+    await answer(popup, '');
+    expect(answers().find((node) => node.checked)?.value).toBe('load');
+    await answer(popup);
+    pick('manual-1');
+    await answer(popup);
+    expect(intro.returnValue).toBe('manual-1');
+  });
+
+  it('switches loading off without a token and says why', () => {
+    const [load] = startOptions('campaign', { storedLevel: null, saves: [saved('manual-1')], tokens: { save: 1, load: 0 } });
+    expect([load?.value, load?.off]).toEqual(['load', true]);
+    expect(load?.note).toContain('no Load Token');
+  });
+});
+
+describe('Survival', () => {
+  it('goes on with the run on this device, or restarts it after naming the losses', async () => {
+    const { storage, intro, popup } = setup({ run: true, finished: false });
+    await press('intro-endless');
+    expect(optOut().open).toBe(false);
+    expect(byId('choice-warning', HTMLElement).textContent).toBe('');
+    pick('fresh');
+    for (const word of ['ship upgrades', 'capacities', 'weapon unlocks', 'perks', 'weapon mastery', 'badges', 'achievements', 'statistics', 'scores']) {
+      expect(byId('choice-warning', HTMLElement).textContent).toContain(word);
+    }
+    await answer(popup, '');
+    expect(hasEndlessRun(storage)).toBe(true);
+    await press('intro-endless');
+    await answer(popup);
+    expect([intro.returnValue, hasEndlessRun(storage)]).toEqual(['endless', true]);
+    intro.showModal();
+    await press('intro-endless');
+    pick('fresh');
+    await answer(popup);
+    expect([intro.returnValue, hasEndlessRun(storage)]).toEqual(['endless', false]);
+  });
+
+  it('offers the run of the account beside another one on this device', () => {
+    const inAccount = saved('auto-endless', { mode: 'endless', level: 90 });
+    const values = (storedLevel: number | null): string[] =>
+      startOptions('endless', { storedLevel, saves: [inAccount], tokens: { save: 0, load: 0 } }).map((choice) => choice.value);
+    expect(values(81)).toEqual(['resume', 'auto-endless', 'fresh']);
+    expect(values(90)).toEqual(['resume', 'fresh']);
+    expect(values(null)).toEqual(['auto-endless', 'fresh']);
+  });
+
+  it('says that the bonus perk is missing before the campaign is finished, once', async () => {
+    const { intro } = setup({ finished: false });
+    await press('intro-endless');
+    expect(optOut().textContent).toContain('without the bonus perk');
+    optOut().close('cancel');
+    await settle();
+    expect(intro.open).toBe(true);
+    await press('intro-endless');
+    optOut().close('confirm');
+    await settle();
+    expect(intro.returnValue).toBe('endless');
+    intro.showModal();
+    await press('intro-endless');
+    expect(optOut().open).toBe(false);
+  });
+
+  it('asks a guest for an account and keeps a stored run', async () => {
+    const { storage, intro, gate, account, popup, register } = setup({ run: true, signedIn: false });
+    await press('intro-endless');
+    expect([gate.dialog.open, popup.dialog.open]).toEqual([true, false]);
+    gate.dialog.close('register');
+    await settle();
+    expect(register).toHaveBeenCalledOnce();
+    expect([intro.open, hasEndlessRun(storage)]).toEqual([true, true]);
+    account.signedIn = true;
+    await press('intro-endless');
+    expect(popup.dialog.open).toBe(true);
+  });
+});

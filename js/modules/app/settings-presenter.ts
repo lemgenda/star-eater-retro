@@ -17,6 +17,8 @@ export interface SettingsTargets {
   readonly motion: readonly { reducedMotion: boolean }[];
   readonly muteButton: HTMLButtonElement;
   readonly muteIcon: HTMLImageElement;
+  /** The two sound buttons on the console of the start screen. */
+  readonly consoleMutes: { readonly music: HTMLButtonElement; readonly all: HTMLButtonElement };
   /** Views with text of their own, redrawn after a language change. */
   readonly relocalise: () => void;
 }
@@ -27,7 +29,7 @@ export function presentSettings(settings: Settings, targets: SettingsTargets): v
   document.documentElement.lang = locale;
   applyStaticText();
   targets.relocalise();
-  targets.audio.setVolume('music', settings.musicVolume);
+  targets.audio.setVolume('music', settings.musicMuted ? 0 : settings.musicVolume);
   targets.audio.setVolume('sfx', settings.sfxVolume);
   targets.audio.setMuted(settings.muted);
   // Opt-in only: a game's motion is the point, so the system setting is not followed.
@@ -35,6 +37,8 @@ export function presentSettings(settings: Settings, targets: SettingsTargets): v
   document.body.classList.toggle('readable-font', settings.readableFont);
   document.body.classList.toggle('reduced-motion', settings.reducedMotion);
   targets.muteButton.setAttribute('aria-pressed', String(settings.muted));
+  targets.consoleMutes.music.setAttribute('aria-pressed', String(settings.musicMuted));
+  targets.consoleMutes.all.setAttribute('aria-pressed', String(settings.muted));
   targets.muteButton.setAttribute('aria-label', t(settings.muted ? 'hud.unmute' : 'hud.mute'));
   const style = (document.body.dataset['style'] as VisualStyleId | undefined) ?? settings.visualStyle;
   setHudIcon(targets.muteIcon, settings.muted ? 'hud-controls-sound-off.svg' : 'hud-controls-sound-on.svg', style);

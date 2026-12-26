@@ -12,7 +12,9 @@ import { chooseRun } from '../../js/modules/ui/start-menu.ts';
 import { installDialogs, loadIndexHtml } from '../helpers/dom-doubles.ts';
 
 /** A dialog that asks for a decision and offers no way round it. */
-const WITHOUT_CLOSE = ['dlg-intro', 'dlg-perk', 'dlg-error'];
+const WITHOUT_CLOSE = ['dlg-perk', 'dlg-error'];
+/** A button of a window; those on the console are painted by the cockpit. */
+const WINDOW_BUTTON = '[data-icon]:not(.console-button)';
 
 beforeEach(() => {
   loadIndexHtml();
@@ -36,10 +38,14 @@ describe('icon buttons', () => {
   it('has a Retro bitmap, a Modern vector and two Futuristic images for every icon in use', () => {
     const vectors = readdirSync(join(process.cwd(), 'assets/images/styles/modern/hud/icon-buttons'));
     const images = readdirSync(join(process.cwd(), 'assets/images/styles/futuristic/hud/icon-buttons'));
-    const used = new Set([...document.querySelectorAll<HTMLElement>('[data-icon]')].map((node) => node.dataset['icon'] ?? ''));
+    const prepared = readdirSync(join(process.cwd(), 'assets/images/styles/futuristic/cockpit/buttons'));
+    const iconsOf = (selector: string): Set<string> => new Set([...document.querySelectorAll<HTMLElement>(selector)].map((node) => node.dataset['icon'] ?? ''));
+    const used = iconsOf('[data-icon]');
     expect(Object.keys(RETRO_ICONS).sort()).toEqual([...used].sort());
-    for (const name of used) {
-      expect(vectors).toContain(`${name}.svg`);
+    for (const name of used) expect(vectors).toContain(`${name}.svg`);
+    for (const name of iconsOf('.console-button:not([aria-disabled])')) expect(prepared).toEqual(expect.arrayContaining([`${name}.webp`, `${name}-hover.webp`]));
+    for (const name of iconsOf('.console-button[aria-disabled]')) expect(prepared).toContain(`${name}-later.webp`);
+    for (const name of iconsOf(WINDOW_BUTTON)) {
       expect(images).toEqual(expect.arrayContaining([`${name}.webp`, `${name}-hover.webp`]));
     }
   });
@@ -59,10 +65,10 @@ describe('icon buttons', () => {
     const painted = fillRect.mock.calls.length;
     paintRetroIcons();
     expect(fillRect.mock.calls).toHaveLength(painted);
-    const canvas = byId('intro-start', HTMLButtonElement).querySelector('canvas');
+    const canvas = byId('pause-save', HTMLButtonElement).querySelector('canvas');
     expect([canvas?.width, canvas?.height]).toEqual([FRAME, FRAME * 2]);
     expect(canvas?.getAttribute('aria-hidden')).toBe('true');
-    expect(byId('intro-start', HTMLButtonElement).querySelectorAll('canvas')).toHaveLength(1);
+    expect(byId('pause-save', HTMLButtonElement).querySelectorAll('canvas')).toHaveLength(1);
   });
 
   it('refuses an icon without a bitmap', () => {

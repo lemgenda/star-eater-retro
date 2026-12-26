@@ -77,22 +77,25 @@ describe('ready pilot navigation', () => {
     expect(link?.closest('dialog')?.id).toBe('dlg-staff');
   });
 
-  it('keeps the start-screen actions in the requested groups', () => {
+  it('keeps the buttons of the console in the groups and the order of the owner', () => {
     load('index.html');
-    const intro = document.querySelector('#intro-form');
-    const idsIn = (row: string): string[] =>
-      [...(intro?.querySelectorAll(`${row} .icon-action`) ?? [])].map((control) => control.id || (control.getAttribute('href') ?? ''));
-    expect(idsIn('.intro-head')).toEqual(['intro-profile', 'intro-register', 'intro-signin', 'intro-signout']);
-    expect(idsIn('.intro-modes')).toEqual([
-      'intro-start',
-      'intro-endless',
-      'intro-new-endless',
-      'intro-continue-campaign',
-      'intro-continue-endless',
-      'intro-load',
+    const idsIn = (group: string): string[] => [...document.querySelectorAll(`#dlg-intro [data-console="${group}"] > .console-button`)].map((node) => node.id);
+    expect(idsIn('modes')).toEqual([
+      'intro-start', 'intro-endless', 'console-home-team', 'console-team', 'console-skynet', 'console-skynet-home-team', 'console-skynet-team',
     ]);
-    expect(idsIn('.intro-tools > .intro-tool-row')).toEqual(['intro-settings', 'intro-staff', 'intro-hangar']);
-    expect(idsIn('.intro-tools > .intro-reference-row')).toEqual(['intro-rules', 'manual.html', 'intro-scores']);
+    expect(idsIn('player')).toEqual(['intro-profile', 'intro-hangar', 'intro-scores']);
+    expect(idsIn('account')).toEqual(['intro-register', 'intro-signin', 'intro-signout']);
+    expect(idsIn('help')).toEqual(['intro-rules', 'intro-manual', 'intro-specs']);
+    expect(idsIn('tools')).toEqual(['intro-settings', 'intro-staff']);
+    expect(idsIn('sound')).toEqual(['console-mute-music', 'console-mute-all']);
+    for (const group of document.querySelectorAll('#dlg-intro [data-console]')) expect(group.getAttribute('aria-label')).not.toBe('');
+  });
+
+  it('announces the later game modes as unavailable and says so in their names', () => {
+    load('index.html');
+    const later = [...document.querySelectorAll('#dlg-intro .console-button[aria-disabled="true"]')];
+    expect(later).toHaveLength(5);
+    for (const button of later) expect(button.textContent).toContain('coming later');
   });
 });
 

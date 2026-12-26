@@ -34,6 +34,7 @@ import { sandboxShowroom } from './sandbox-showroom.ts';
 import { reloadSandbox } from './sandbox-reload.ts';
 import { sandboxSite } from './sandbox-site.ts';
 import { serveGameSetup } from './serve-game-setup.ts';
+import { startCampaign, startScreen } from './start-screen.ts';
 
 const root = join(import.meta.dirname, '..');
 const AXE = join(root, 'node_modules', 'axe-core', 'axe.min.js');
@@ -46,7 +47,7 @@ const INTRO_DIALOGS = [
   ['#intro-profile', '#dlg-profile'],
 ] as const;
 
-/** Signed in, the hangar opens from the profile. */
+/** The way over the profile; the start screen has a button of its own too. */
 async function openHangar(page: Page): Promise<boolean> {
   await page.click('#intro-profile');
   if (!(await opened(page, '#dlg-profile'))) return false;
@@ -161,20 +162,22 @@ async function opened(page: Page, selector: string): Promise<boolean> {
 /** Checks the open dialog in `style` and saves a screenshot of it. */
 async function styled(page: Page, label: string, name: string, style: CheckedStyle): Promise<void> {
   const check = STYLE_CHECKS[style];
-  const found = await page.evaluate(async ({ minFontPx: minPx, font }) => {
+  const found = await page.evaluate(async ({ minFontPx: minPx, font, selector }) => {
     const shown = document.body.dataset['style'] ?? '';
-    const dialog = document.querySelector<HTMLDialogElement>('dialog[open]');
+    const dialog = document.querySelector<HTMLDialogElement>(`${selector}[open]`);
     const radius = dialog === null ? '0px' : getComputedStyle(dialog).borderTopLeftRadius;
     const small = [...(dialog?.querySelectorAll<HTMLElement>('*') ?? [])]
       .filter((el) => el.checkVisibility() && [...el.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && (n.textContent ?? '').trim() !== ''))
       .filter((el) => Number.parseFloat(getComputedStyle(el).fontSize) < minPx)
       .map((el) => (el.id === '' ? el.tagName.toLowerCase() : `#${el.id}`));
     const fontLoaded = font === null || (await document.fonts.load(font)).length > 0;
-    return { shown, radius, small, fontLoaded };
-  }, check);
+    return { shown, radius, small, fontLoaded, open: dialog !== null };
+  }, { ...check, selector: name });
   const where = `${label} ${style} ${name}`;
+  if (!found.open) problems.push(`${where}: the dialog is not open`);
   if (found.shown !== style) problems.push(`${where}: the style is "${found.shown}"`);
-  if ((found.radius === '0px') !== check.square) problems.push(`${where}: unexpected dialog corners (${found.radius})`);
+  // The start screen fills the window: it has no corners.
+  if (name !== '#dlg-intro' && (found.radius === '0px') !== check.square) problems.push(`${where}: unexpected dialog corners (${found.radius})`);
   if (!found.fontLoaded) problems.push(`${where}: the style font did not load`);
   for (const el of found.small) problems.push(`${where}: text below ${String(check.minFontPx)} px at ${el}`);
   await page.screenshot({ path: join(SHOTS, `${label.replace(/\W+/gu, '-')}-${style}-${name.replace(/\W+/gu, '')}.png`) });
@@ -1428,7 +1431,7 @@ async function startStage1Run(page: Page, origin: string): Promise<void> {
   await page.waitForSelector('#dlg-intro[open]');
   await chooseStyle(page, 'modern');
   await changeASetting(page);
-  await page.click('#intro-start');
+  await startCampaign(page);
   await page.waitForFunction(() => {
     const world = (window as unknown as StageWindow).__STAR_EATER_TEST__.world() as ReturnType<StageWindow['__STAR_EATER_TEST__']['world']> | null;
     return world?.bosses.some((boss) => !boss.dead) ?? false;
@@ -1895,6 +1898,31 @@ async function layoutFits(page: Page, label: string, style: CheckedStyle): Promi
   if (size !== null) await page.setViewportSize(size);
 }
 
+/** The start screen of a player who has a run and saved games, in a context where axe may run. */
+async function startScreens(browser: Browser, origin: string, locale: string, label: string): Promise<void> {
+  const context = await browser.newContext({ locale, viewport: { width: 1366, height: 768 }, bypassCSP: true });
+  try {
+    await mockAceAccount(context, locale);
+    const save = { mode: 'campaign', revision: 1, format: 1, gameVer: '0.0.0', level: 16, score: 900, savedAt: 1_760_000_000_000 };
+    await context.route('**/api/v1/me/saves', async (route) => {
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ saves: [...['auto-campaign', 'manual-1', 'manual-2'].map((slot) => ({ ...save, slot })), { ...save, slot: 'auto-endless', mode: 'endless', level: 81 }], tokens: { save: 1, load: 2 } }) });
+    });
+    const page = await context.newPage();
+    watch(page, `${label} start screen`);
+    await page.goto(origin, { waitUntil: 'networkidle' });
+    await opened(page, '#dlg-intro');
+    await startScreen(page, label, {
+      shots: SHOTS,
+      audit,
+      check: (condition, message) => {
+        if (!condition) problems.push(message);
+      },
+    });
+  } finally {
+    await context.close();
+  }
+}
+
 /** The phone layout: effects, notice and touch controls together, then a real tap on the shield. */
 async function stage1Touch(
   browser: Browser,
@@ -2002,7 +2030,10 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     await page.keyboard.press('Escape');
     if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: the intro did not return after ${dialog}`);
   }
-  if (await page.locator('#intro-hangar').isVisible()) problems.push(`${label}: the start screen shows the hangar button to a signed-in player`);
+  await page.click('#intro-hangar');
+  if (!(await opened(page, '#dlg-bay'))) problems.push(`${label}: the hangar did not open from the start screen`);
+  await page.keyboard.press('Escape');
+  if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: the intro did not return after the hangar`);
   if (!(await openHangar(page))) problems.push(`${label}: the hangar did not open from the profile`);
   if (!(await closeHangar(page))) problems.push(`${label}: the intro did not return after the hangar`);
   const nameInput = page.locator('#intro-name');
@@ -2016,7 +2047,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
       await chooseStyle(page, style);
       if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: the profile did not return to the intro after selecting ${style}`);
     }
-    await page.click('#intro-start');
+    await startCampaign(page);
     await page.waitForTimeout(1800);
 
     // Verify the live production background compositor, not only the DOM
@@ -2238,7 +2269,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     await bossPage.goto(origin + '?invincible&level=15', { waitUntil: 'networkidle' });
     if (!(await opened(bossPage, '#dlg-intro'))) problems.push(label + ': boss fixture intro did not open for ' + style);
     await chooseStyle(bossPage, style);
-    await bossPage.click('#intro-start');
+    await startCampaign(bossPage);
     const bossLoaded = await bossPage.waitForFunction(() => {
       const api = (window as unknown as { __STAR_EATER_TEST__?: { world: () => { bosses: { dead: boolean }[] } | null } }).__STAR_EATER_TEST__;
       return api?.world()?.bosses.some((boss) => !boss.dead) ?? false;
@@ -2270,7 +2301,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     await bossPage.goto(origin + '?invincible&level=' + String(level), { waitUntil: 'networkidle' });
     if (!(await opened(bossPage, '#dlg-intro'))) problems.push(label + ': boss fixture intro did not open for ' + bossId);
     await chooseStyle(bossPage, 'futuristic');
-    await bossPage.click('#intro-start');
+    await startCampaign(bossPage);
     const bossLoaded = await bossPage.waitForFunction((wanted) => {
       const api = (window as unknown as { __STAR_EATER_TEST__?: { world: () => { bosses: { dead: boolean; def: { id: string } }[] } | null } }).__STAR_EATER_TEST__;
       return api?.world()?.bosses.some((boss) => !boss.dead && boss.def.id === wanted) ?? false;
@@ -2341,7 +2372,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
   await axePage.evaluate(() => {
     document.body.dataset['style'] = 'retro';
   });
-  await axePage.click('#intro-start');
+  await startCampaign(axePage);
   await axePage.waitForTimeout(1000);
   await audit(axePage, `${label} playing`);
   await axePage.click('#btn-pause');
@@ -2376,7 +2407,10 @@ async function run(): Promise<void> {
     if (origin === undefined) throw new Error('Vite preview did not report a local URL.');
     process.stdout.write(`Preview server ready at ${origin}\n`);
     await documents(browser, origin);
-    for (const locale of ['en-US', 'hr-HR']) await game(browser, origin, locale);
+    for (const locale of ['en-US', 'hr-HR']) {
+      await startScreens(browser, origin, locale, `index.html (${locale})`);
+      await game(browser, origin, locale);
+    }
     await sandbox(browser);
     const tools = await browser.newPage();
     watch(tools, 'staff tools of the site');

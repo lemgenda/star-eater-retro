@@ -122,7 +122,7 @@ describe('Futuristic ship sheets', () => {
     for (let frame = 0; frame < 6000; frame++) {
       time += 100;
       sheets.request('comet');
-      if (frame < 200 || frame % 50 === 0) await new Promise((resolve) => { setTimeout(resolve, 0); });
+      if (frame < 200 || frame % 50 === 0) await new Promise((resolve) => { setImmediate(resolve); });
     }
     const asked = FakeImage.instances.length;
     expect(asked).toBeGreaterThan(20);

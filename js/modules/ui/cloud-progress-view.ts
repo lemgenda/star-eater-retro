@@ -1,29 +1,28 @@
 /**
- * Cloud progress on the title screen (design Sections 6 and 7.5): the
- * one-time import question, the "continue from level N" buttons for the
- * autosave slots, the Load button for the manual slots, and turning a
- * chosen slot into a resumable run.
+ * Cloud progress on the start screen (design Sections 6 and 7.5): the
+ * one-time import question, the saved games of the account, and turning a
+ * chosen one into a resumable run.
  */
 import type { Me } from '../../../shared/accounts-contract.ts';
 import type { RunTicket } from '../../../shared/leaderboard-contract.ts';
-import { SAVE_SLOTS, type AutosaveSlot, type SaveSlot, type SaveSummary, type TokenPurse } from '../../../shared/progress-contract.ts';
+import { SAVE_SLOTS, type SaveSlot, type TokenPurse } from '../../../shared/progress-contract.ts';
 import type { ApiTransport } from '../accounts/api-transport.ts';
 import { CloudSync } from '../accounts/cloud-sync.ts';
 import { ProgressApi } from '../accounts/progress-api.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import type { StoragePort } from '../persistence/storage-port.ts';
-import { SaveWriter } from '../saves/save-writer.ts';
+import { SaveWriter, type SaveState } from '../saves/save-writer.ts';
 import { runSnapshotSchema, snapshotFormatSchema, type RunSnapshot } from '../saves/run-snapshot.ts';
-import { byId, labelOf, setText } from './dom.ts';
-import { t } from './i18n.ts';
+import type { ChoicePopup } from './choice-popup.ts';
+import { byId } from './dom.ts';
 import type { ModalController } from './modal-controller.ts';
 import { SaveSlotsView } from './save-slots-view.ts';
-import { detach } from '../core/detach.ts';
 
 export interface CloudProgressOptions {
   readonly transport: ApiTransport;
   readonly storage: StoragePort;
   readonly modals: ModalController;
+  readonly popup: ChoicePopup;
   readonly account: () => Me | null;
   /** Local progress changed (for example Endless became unlocked). */
   readonly onMerged: () => void;
@@ -36,10 +35,7 @@ export interface ResumableRun {
   readonly tokens?: TokenPurse;
 }
 
-const BUTTON_OF_SLOT: Readonly<Record<AutosaveSlot, string>> = {
-  'auto-campaign': 'intro-continue-campaign',
-  'auto-endless': 'intro-continue-endless',
-};
+export const NO_SAVES: SaveState = { saves: [], tokens: { save: 0, load: 0 } };
 
 export const isSaveSlot = (value: string): value is SaveSlot => (SAVE_SLOTS as readonly string[]).includes(value);
 
@@ -48,22 +44,13 @@ export class CloudProgressView {
   readonly slots: SaveSlotsView;
   readonly sync: CloudSync;
   readonly #api: ProgressApi;
-  readonly #group = byId('intro-saves', HTMLElement);
-  #saves: readonly SaveSummary[] = [];
+  /** The last refresh failed, so what the writer still holds may belong to another account. */
+  #stale = false;
 
   constructor(o: CloudProgressOptions) {
     this.#api = new ProgressApi(o.transport);
     this.writer = new SaveWriter(this.#api, () => o.account()?.rights ?? []);
-    this.slots = new SaveSlotsView(this.writer, o.modals);
-    this.writer.onChange((state) => {
-      this.#saves = state.saves;
-      this.render();
-    });
-    byId('intro-load', HTMLButtonElement).addEventListener('click', () => {
-      detach(this.slots.load().then((slot) => {
-        if (slot !== null) o.modals.close(byId('dlg-intro', HTMLDialogElement), slot);
-      }), 'slots.loadRejected');
-    });
+    this.slots = new SaveSlotsView(this.writer, o.popup);
     this.sync = new CloudSync({
       api: this.#api,
       storage: o.storage,
@@ -72,30 +59,21 @@ export class CloudProgressView {
     });
   }
 
-  /** Every sign-in and sign-out: sync progress, then show the autosaves. */
+  /** What the account has to go on with, for the game modes of the start screen. */
+  get saves(): SaveState {
+    return this.#stale ? NO_SAVES : this.writer.state;
+  }
+
+  /** Every sign-in and sign-out: sync progress, then fetch the saved games. */
   async accountChanged(me: Me | null): Promise<void> {
     try {
       await this.sync.signedIn(me);
       await this.writer.refresh();
+      this.#stale = false;
     } catch (error) {
       logger.warning('cloudProgress.refreshFailed', errorContext(error));
-      this.#saves = [];
-      this.render();
+      this.#stale = true;
     }
-  }
-
-  /** Redraw the continue buttons; also after a language change. */
-  render(): void {
-    for (const [slot, id] of Object.entries(BUTTON_OF_SLOT) as [AutosaveSlot, string][]) {
-      const save = this.#saves.find((s) => s.slot === slot);
-      const button = byId(id, HTMLButtonElement);
-      button.hidden = save === undefined;
-      if (save !== undefined) {
-        setText(labelOf(button), t(slot === 'auto-campaign' ? 'saves.continueCampaign' : 'saves.continueEndless', { level: save.level }));
-      }
-    }
-    byId('intro-load', HTMLButtonElement).hidden = !this.slots.anySaved;
-    this.#group.hidden = this.#saves.length === 0;
   }
 
   /** The account's tokens for a new run, or undefined where tokens cannot drop. */
