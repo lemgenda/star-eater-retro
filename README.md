@@ -36,6 +36,20 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.77.1] - 2026-12-26
+
+#### Bug Fixes & Pathologies (v0.77.1)
+
+- **[PATHOLOGY-NEW] A Part Could Move on the Wrong Ship**
+  - **Symptom**: on a slow computer, moving a part right after choosing another
+    ship changed the ship chosen before.
+  - **Root Cause**: the part editor followed the choice of the ship with the next
+    drawn frame, not with the choice itself.
+  - **Remediation**: `sandbox/starship-sandbox.html` tells the editor in the same
+    step in which the ship or the style changes.
+  - **Verification**: `scripts/sandbox-round-trip.ts` chooses a ship and moves a
+    part before a frame can be drawn; it failed before the fix.
+
 ### [v0.77.0] - 2026-12-26
 
 #### Features & Architecture (v0.77.0)
