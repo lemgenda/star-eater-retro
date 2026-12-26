@@ -2,7 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
 <title>Game stage in the sandbox</title>
 <link rel="stylesheet" href="../css/above-the-fold.css">
@@ -13,8 +15,6 @@
   body[data-part="background"] .starfield { position: fixed; }
 </style>
 <script type="module" src="./game-stage.ts"></script>
-<!-- After the files of this page: the markup of the game names its own from the project folder. -->
-<base href="../">
 </head>
 <body>
 </body>

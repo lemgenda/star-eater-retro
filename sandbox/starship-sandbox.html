@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
 <title>Starship 0G Testing Sandbox</title>
 <style>
@@ -28,7 +31,7 @@
   }
   /* The sidebar scrolls: an open section must not squeeze the headings under it. */
   #sidebar > * { flex: none; }
-  h2 { font-size: 15px; color: #38bdf8; letter-spacing: 0.4px; margin-bottom: 2px; }
+  h1 { font-size: 15px; color: #38bdf8; letter-spacing: 0.4px; margin-bottom: 2px; }
   .acc-item {
     border: 1px solid #1e293b;
     border-radius: 6px;
@@ -142,6 +145,7 @@
     cursor: pointer;
   }
   .mini-btn.active { background: #0284c7; color: #fff; border-color: #38bdf8; }
+  main { display: contents; }
   #arena {
     flex: 1;
     position: relative;
@@ -240,8 +244,8 @@
 </head>
 <body>
 
-<div id="sidebar">
-  <h2>Starship 0G Sandbox</h2>
+<aside id="sidebar" aria-label="Settings">
+  <h1>Starship 0G Sandbox</h1>
 
   <div id="missingSheets" role="status" hidden>
     <p id="missingSheetsText"></p>
@@ -289,7 +293,7 @@
       <div class="row" id="decalColorRow">
         <label for="decalNone">Decal Colour (None)</label>
         <input type="checkbox" id="decalNone">
-        <input type="color" id="decalColor" value="#38bdf8">
+        <input type="color" id="decalColor" aria-label="Decal Colour" value="#38bdf8">
       </div>
       <div class="row weapon-colour-row">
         <label for="fireColorBlaster">StarBlaster Fire Colour</label>
@@ -327,32 +331,32 @@
         <input type="checkbox" id="zeroG" checked>
       </div>
       <div class="row">
-        <label>0G Linear Drift %</label>
+        <label for="driftPct">0G Linear Drift %</label>
         <input type="range" id="driftPct" min="0" max="98" step="0.1" value="57.9">
         <span class="val" id="val-driftPct">57.9</span>
       </div>
       <div class="row">
-        <label>Turn Speed (A/D)</label>
+        <label for="turnSpd">Turn Speed (A/D)</label>
         <input type="range" id="turnSpd" min="0.5" max="8.5" step="0.05" value="3">
         <span class="val" id="val-turnSpd">3</span>
       </div>
       <div class="row">
-        <label>Turn Spin Inertia %</label>
+        <label for="spinPct">Turn Spin Inertia %</label>
         <input type="range" id="spinPct" min="0" max="95" value="10">
         <span class="val" id="val-spinPct">10</span>
       </div>
       <div class="row">
-        <label>Forward Acceleration</label>
+        <label for="flightAcceleration">Forward Acceleration</label>
         <input type="range" id="flightAcceleration" min="100" max="2000" step="10" value="1500">
         <span class="val" id="val-flightAcceleration">1500</span>
       </div>
       <div class="row">
-        <label>Reverse Thruster Strength %</label>
+        <label for="flightBrakeRatio">Reverse Thruster Strength %</label>
         <input type="range" id="flightBrakeRatio" min="0" max="100" value="80">
         <span class="val" id="val-flightBrakeRatio">80</span>
       </div>
       <div class="row">
-        <label>Maximum Speed</label>
+        <label for="flightMaxSpeed">Maximum Speed</label>
         <input type="range" id="flightMaxSpeed" min="100" max="600" step="10" value="300">
         <span class="val" id="val-flightMaxSpeed">300</span>
       </div>
@@ -377,17 +381,17 @@
         </select>
       </div>
       <div class="row">
-        <label>Shield Y Fine-Tune</label>
+        <label for="shieldY">Shield Y Fine-Tune</label>
         <input type="range" id="shieldY" min="-60" max="60" value="0">
         <span class="val" id="val-shieldY">0</span>
       </div>
       <div class="row">
-        <label>Shield Scale %</label>
+        <label for="shieldScale">Shield Scale %</label>
         <input type="range" id="shieldScale" min="80" max="200" value="145">
         <span class="val" id="val-shieldScale">145</span>
       </div>
       <div class="row">
-        <label>Black Key Threshold</label>
+        <label for="keyThresh">Black Key Threshold</label>
         <input type="range" id="keyThresh" min="0" max="80" value="24">
         <span class="val" id="val-keyThresh">24</span>
       </div>
@@ -541,9 +545,10 @@
   </div>
 
   <div id="upgrade-accordions" style="display:flex;flex-direction:column;gap:8px;"></div>
-</div>
+</aside>
 
-<div id="arena" tabindex="0" aria-label="Starship game arena">
+<main>
+<div id="arena" tabindex="0" role="application" aria-label="Starship game arena">
   <iframe class="game-stage" id="stage-background" title="Background of the game" tabindex="-1" src="./game-stage.html?part=background" hidden></iframe>
   <div id="modern-glow"></div>
   <canvas id="gameCanvas"></canvas>
@@ -557,6 +562,7 @@
     <div id="telemetry" style="color:#94a3b8;margin-top:2px;"></div>
   </div>
 </div>
+</main>
 
 <script type="module">
 import { stepShipFlight } from '../shared/ship-flight-physics.js';
@@ -587,6 +593,7 @@ import { drawProjectileIcon, projectileIcon } from '../js/modules/render/project
 import { SpriteCache } from '../js/modules/render/sprite-cache.ts';
 import { PILOT_RANKS } from '../shared/pilot-rank.ts';
 import { drawBrakeJets, drawNozzle } from '../js/modules/render/ship-light-painter.ts';
+import { shipSheetUrl } from '../js/modules/render/futuristic-ship-sheets.ts';
 import { drawSheetCell, sheetRowCuts } from '../js/modules/render/ship-sheet-rows.ts';
 import { drawShipParts, PREPARED_SHIP_HULL } from '../js/modules/render/ship-parts-painter.ts';
 import { beamNumbers, blasterNumbers, pulseNumbers } from './weapon-numbers.ts';
@@ -639,7 +646,7 @@ SLIDERS.forEach(sec => {
     state[s.id] = s.val;
     const r = document.createElement('div');
     r.className = 'row';
-    r.innerHTML = `<label>${s.label}</label><input type="range" min="1" max="10" value="${s.val}" data-k="${s.id}"><span class="val" id="val-${s.id}">${s.val}</span>`;
+    r.innerHTML = `<label for="upgrade-${s.id}">${s.label}</label><input type="range" id="upgrade-${s.id}" min="1" max="10" value="${s.val}" data-k="${s.id}"><span class="val" id="val-${s.id}">${s.val}</span>`;
     body.appendChild(r);
   });
   item.appendChild(head);
@@ -1230,7 +1237,8 @@ function requestGameSheet(name) {
       showMissingSheets();
       console.error('Sandbox sprite sheet failed to load after retries', { name, attempts: loadAttempts });
     };
-    img.src = `../assets/images/styles/futuristic/ships/${name}`;
+    // The website gives every picture a new name, so the address comes from the build.
+    img.src = shipSheetUrl(name) ?? name;
   };
   load();
 }

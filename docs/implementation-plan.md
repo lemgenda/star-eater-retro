@@ -273,14 +273,16 @@ is still open here.
 - [x] Boss showroom: every boss, phase and attack in three styles (v0.78.0).
 - [x] Enemy showroom: every enemy, its movement and attack in three styles
       (v0.78.0).
-- [ ] Sandbox button for signed-in staff, in a new tab.
+- [x] Sandbox button for signed-in staff, in a new tab (v0.79.0). The sandbox is
+      part of the website, with a build of its own (`vite.tools.config.ts`).
 - [ ] Saving a configuration for the game: checked on the server, admins only,
       with a log and a way back.
 - [x] Links to documents and files open in a new tab, safely (v0.76.11).
 - [ ] Layout on desktop and phone, and long tasks in the console.
 - [ ] Moderators and admins set the rank of a player in Staff tools (owner,
-      2026-12-26). To decide: whether a rank set by hand also unlocks what an
-      earned one does.
+      2026-12-26): Automatic, Pilot, Ace, Elite Ace or Veteran. Decided by the
+      owner: a rank set by hand also unlocks what an earned one does, and
+      Automatic brings the earned rank back.
 
 **Done when** each tool uses the game's own data and drawing code.
 

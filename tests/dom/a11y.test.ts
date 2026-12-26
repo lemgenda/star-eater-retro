@@ -5,7 +5,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import axe from 'axe-core';
 import { beforeEach, describe, expect, it } from 'vitest';
-import { PAGES } from '../../tooling/pages.ts';
+import { PAGES, TOOL_PAGES } from '../../tooling/pages.ts';
 import { applyStaticText } from '../../js/modules/ui/dom.ts';
 import { setLocale } from '../../js/modules/ui/i18n.ts';
 import { installDialogs } from '../helpers/dom-doubles.ts';
@@ -33,7 +33,7 @@ beforeEach(() => {
 });
 
 describe('accessibility (axe-core)', () => {
-  it.each(Object.values(PAGES).filter((page) => page !== 'index.html'))('%s has no violations', async (page) => {
+  it.each([...Object.values(PAGES), ...Object.values(TOOL_PAGES)].filter((page) => page !== 'index.html'))('%s has no violations', async (page) => {
     load(page);
     expect(await violations()).toEqual([]);
   }, 30_000);
@@ -63,11 +63,18 @@ describe('ready pilot navigation', () => {
   it('opens every link to another page in a safe new tab, so that no run or form is lost', () => {
     load('index.html');
     const links = [...document.querySelectorAll('a[href$=".html"]')];
-    expect(links.map((link) => link.getAttribute('href'))).toContain('legal.html');
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(expect.arrayContaining(['legal.html', TOOL_PAGES.sandbox]));
     for (const link of links) {
       expect(link.getAttribute('target'), link.outerHTML).toBe('_blank');
       expect(link.getAttribute('rel')?.split(/\s+/), link.outerHTML).toContain('noopener');
     }
+  });
+
+  it('shows the sandbox to staff only, after their second factor', () => {
+    load('index.html');
+    const link = document.querySelector('#staff-sandbox');
+    expect(link?.closest('[hidden]')?.id).toBe('staff-tools');
+    expect(link?.closest('dialog')?.id).toBe('dlg-staff');
   });
 
   it('keeps the start-screen actions in the requested groups', () => {

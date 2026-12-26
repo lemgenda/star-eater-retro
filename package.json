@@ -1,6 +1,6 @@
 {
   "name": "star-eater-retro",
-  "version": "0.78.0",
+  "version": "0.79.0",
   "private": true,
   "description": "Retro arcade space survival and star collection game.",
   "license": "UNLICENSED",
@@ -10,7 +10,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "npm run typecheck && vite build",
+    "build": "npm run typecheck && vite build && vite build --config vite.tools.config.ts",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p server/leaderboard/tsconfig.json && tsc --noEmit -p server/leaderboard/test/tsconfig.json",
     "lint": "eslint . --max-warnings 0",

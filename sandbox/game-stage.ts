@@ -22,7 +22,7 @@ import { showPilotTag } from '../js/modules/ui/pilot-tag.ts';
 import { ionPulseStats } from '../js/modules/powerups/power-stats.ts';
 import { beamStats } from '../js/modules/weapons/weapon-stats.ts';
 import type { GameMode, Mission, World } from '../js/modules/world/types.ts';
-import page from '../index.html?raw';
+import { gameMarkup } from './game-markup.ts';
 
 /** What the sandbox tells the stage each frame. Shares run from 0 to 1. */
 export interface StageState {
@@ -100,11 +100,7 @@ function apply(world: World, state: StageState): void {
   player.pos = { x: state.ship.x * config.rules.arena.width, y: state.ship.y * config.rules.arena.height };
 }
 
-const source = new DOMParser().parseFromString(page, 'text/html');
-const game = byId('game', HTMLElement, source);
-// The icons' own addresses are relative to the game's page: give them the bundled ones before they load.
-syncHudIcons(game, 'retro');
-document.body.append(document.adoptNode(game));
+document.body.append(gameMarkup());
 const part = new URLSearchParams(location.search).get('part') ?? 'hud';
 document.body.dataset['part'] = part;
 applyStaticText();

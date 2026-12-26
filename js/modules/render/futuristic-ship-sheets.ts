@@ -20,9 +20,11 @@ function filename(design: FuturisticShipDesign): string {
   return shipAppearanceConfig.futuristic.sheets[design];
 }
 
+/** The address of a sheet of the game, or undefined for a name it does not have. */
+export const shipSheetUrl = (name: string): string | undefined => Object.entries(FILES).find(([path]) => path.endsWith(`/${name}`))?.[1];
+
 function imageUrl(name: string): string {
-  const entry = Object.entries(FILES).find(([path]) => path.endsWith(`/${name}`));
-  const url = entry?.[1];
+  const url = shipSheetUrl(name);
   if (url === undefined) throw new Error(`Missing Futuristic ship sheet: ${name}`);
   return url;
 }

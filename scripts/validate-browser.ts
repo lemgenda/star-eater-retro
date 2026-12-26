@@ -31,6 +31,7 @@ import { FUTURISTIC_SHEET_LAYER_ORDER } from '../shared/ship-presentation.ts';
 import { sandboxBots } from './sandbox-bots.ts';
 import { sandboxRoundTrip } from './sandbox-round-trip.ts';
 import { sandboxShowroom } from './sandbox-showroom.ts';
+import { sandboxSite } from './sandbox-site.ts';
 
 const root = join(import.meta.dirname, '..');
 const AXE = join(root, 'node_modules', 'axe-core', 'axe.min.js');
@@ -2359,6 +2360,7 @@ async function run(): Promise<void> {
   process.stdout.write(`Playwright ${packageInfo.version}; browser ${relative(root, chromium.executablePath())}\n`);
   try {
     await build({ root, mode: 'browser-test', build: { outDir: buildDir, emptyOutDir: true } });
+    await build({ root, configFile: join(root, 'vite.tools.config.ts'), build: { outDir: buildDir } });
     server = await preview({
       root,
       mode: 'browser-test',
@@ -2373,6 +2375,12 @@ async function run(): Promise<void> {
     await documents(browser, origin);
     for (const locale of ['en-US', 'hr-HR']) await game(browser, origin, locale);
     await sandbox(browser);
+    const tools = await browser.newPage();
+    watch(tools, 'staff tools of the site');
+    await sandboxSite(tools, origin, SHOTS, (condition, message) => {
+      if (!condition) problems.push(`staff tools of the site: ${message}`);
+    });
+    await tools.close();
   } catch (error) {
     problems.push(`Browser gate aborted: ${error instanceof Error ? error.stack ?? error.message : String(error)}`);
   } finally {

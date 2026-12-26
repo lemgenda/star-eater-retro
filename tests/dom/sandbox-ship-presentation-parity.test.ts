@@ -18,7 +18,7 @@ describe('sandbox ship presentation contract integration', () => {
   it('gates shared component painters and Futuristic sheet rows by canonical layer visibility', () => {
     expect(sandbox).toContain('if (!layer.visible) continue');
     expect(sandbox).toContain('drawShipShield(');
-    expect(sandbox).toContain('img.src = `../assets/images/styles/futuristic/ships/${name}`');
+    expect(sandbox).toContain('img.src = shipSheetUrl(name) ?? name');
   });
 
   it('uses the production canvas shield painter for the Futuristic missing-sheet fallback', () => {
