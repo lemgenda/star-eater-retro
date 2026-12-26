@@ -334,6 +334,8 @@ Look:
       pictures (2026-12-25).
 - [x] The bigger ships and the brighter background on a real phone: no fault found
       (2026-12-25).
+- [x] New shapes of the enemies and bosses in Modern, and the same as pixel art
+      in Retro, chosen and approved by the owner (2026-12-26, v0.84.0).
 - [x] Origin of the six hangar films and their stills: made in Canva from images
       generated with Gemini, from the prompts of the owner (2026-12-26).
 - [x] The statement of 2026-12-26 covers all images the owner supplied, the ship

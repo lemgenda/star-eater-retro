@@ -5705,20 +5705,20 @@
       "subcategory": "biohazard-titan",
       "description": "Boss sprite: biohazard titan",
       "dimensions": {
-        "width": 640,
-        "height": 640,
+        "width": 512,
+        "height": 512,
         "unit": "viewBox"
       },
       "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 2085,
+      "fileSize": 2880,
       "transparency": true,
       "colourSpace": "sRGB",
-      "source": "Font Awesome Free 7.1.0",
-      "license": "CC-BY-4.0",
-      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
+      "source": "Game-icons.net, icon poison-gas by Lorc",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon poison-gas by Lorc, game-icons.net, CC BY 3.0 (credited in the game, legal.html and legal-hr.html)",
       "usageStatus": "active",
       "usageReferences": [
         "data/bosses.json",
@@ -5735,8 +5735,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "adapt",
-      "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time."
+      "replacementStatus": "keep",
+      "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged."
     },
     {
       "id": "images.boss-cosmic-horror",
@@ -5748,20 +5748,20 @@
       "subcategory": "cosmic-horror",
       "description": "Boss sprite: cosmic horror",
       "dimensions": {
-        "width": 640,
-        "height": 640,
+        "width": 512,
+        "height": 512,
         "unit": "viewBox"
       },
       "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 957,
+      "fileSize": 1399,
       "transparency": true,
       "colourSpace": "sRGB",
-      "source": "Font Awesome Free 7.1.0",
-      "license": "CC-BY-4.0",
-      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
+      "source": "Game-icons.net, icon tentacles-skull by Lorc",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon tentacles-skull by Lorc, game-icons.net, CC BY 3.0 (credited in the game, legal.html and legal-hr.html)",
       "usageStatus": "active",
       "usageReferences": [
         "data/bosses.json",
@@ -5778,8 +5778,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "adapt",
-      "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time."
+      "replacementStatus": "keep",
+      "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged."
     },
     {
       "id": "images.boss-meteor-commander",
@@ -5791,20 +5791,20 @@
       "subcategory": "meteor-commander",
       "description": "Boss sprite: meteor commander",
       "dimensions": {
-        "width": 640,
-        "height": 640,
+        "width": 512,
+        "height": 512,
         "unit": "viewBox"
       },
       "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 1839,
+      "fileSize": 1040,
       "transparency": true,
       "colourSpace": "sRGB",
-      "source": "Font Awesome Free 7.1.0",
-      "license": "CC-BY-4.0",
-      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
+      "source": "Game-icons.net, icon burning-meteor by Lorc",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon burning-meteor by Lorc, game-icons.net, CC BY 3.0 (credited in the game, legal.html and legal-hr.html)",
       "usageStatus": "active",
       "usageReferences": [
         "data/bosses.json",
@@ -5821,8 +5821,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "adapt",
-      "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time."
+      "replacementStatus": "keep",
+      "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged."
     },
     {
       "id": "images.boss-skull-reaper",
@@ -5834,20 +5834,20 @@
       "subcategory": "skull-reaper",
       "description": "Boss sprite: skull reaper",
       "dimensions": {
-        "width": 640,
-        "height": 640,
+        "width": 512,
+        "height": 512,
         "unit": "viewBox"
       },
       "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 876,
+      "fileSize": 667,
       "transparency": true,
       "colourSpace": "sRGB",
-      "source": "Font Awesome Free 7.1.0",
-      "license": "CC-BY-4.0",
-      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
+      "source": "Game-icons.net, icon grim-reaper by Lorc",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon grim-reaper by Lorc, game-icons.net, CC BY 3.0 (credited in the game, legal.html and legal-hr.html)",
       "usageStatus": "active",
       "usageReferences": [
         "data/bosses.json",
@@ -5864,8 +5864,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "adapt",
-      "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time."
+      "replacementStatus": "keep",
+      "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged."
     },
     {
       "id": "images.boss-the-machine",
@@ -5877,20 +5877,20 @@
       "subcategory": "the-machine",
       "description": "Boss sprite: the machine",
       "dimensions": {
-        "width": 640,
-        "height": 640,
+        "width": 512,
+        "height": 512,
         "unit": "viewBox"
       },
       "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 1382,
+      "fileSize": 3374,
       "transparency": true,
       "colourSpace": "sRGB",
-      "source": "Font Awesome Free 7.1.0",
-      "license": "CC-BY-4.0",
-      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
+      "source": "Game-icons.net, icon missile-mech by Lorc",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon missile-mech by Lorc, game-icons.net, CC BY 3.0 (credited in the game, legal.html and legal-hr.html)",
       "usageStatus": "active",
       "usageReferences": [
         "data/bosses.json",
@@ -5907,8 +5907,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "adapt",
-      "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time."
+      "replacementStatus": "keep",
+      "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged."
     },
     {
       "id": "images.collectable-alien-laser",
@@ -6983,20 +6983,20 @@
       "subcategory": "beam-shooter",
       "description": "Enemy sprite: beam shooter blue",
       "dimensions": {
-        "width": 640,
-        "height": 640,
+        "width": 512,
+        "height": 512,
         "unit": "viewBox"
       },
       "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 1016,
+      "fileSize": 2280,
       "transparency": true,
       "colourSpace": "sRGB",
-      "source": "Font Awesome Free 7.1.0",
-      "license": "CC-BY-4.0",
-      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
+      "source": "Game-icons.net, icon defense-satellite by Delapouite",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon defense-satellite by Delapouite, game-icons.net, CC BY 3.0 (credited in the game, legal.html and legal-hr.html)",
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
@@ -7013,8 +7013,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "adapt",
-      "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time. Colour family blue tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
+      "replacementStatus": "keep",
+      "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged. Turned by a quarter so that it flies to the right. Colour family blue tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
     },
     {
       "id": "images.enemy-beam-shooter-pink",
@@ -7026,20 +7026,20 @@
       "subcategory": "beam-shooter",
       "description": "Enemy sprite: beam shooter pink",
       "dimensions": {
-        "width": 640,
-        "height": 640,
+        "width": 512,
+        "height": 512,
         "unit": "viewBox"
       },
       "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 1016,
+      "fileSize": 2280,
       "transparency": true,
       "colourSpace": "sRGB",
-      "source": "Font Awesome Free 7.1.0",
-      "license": "CC-BY-4.0",
-      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
+      "source": "Game-icons.net, icon defense-satellite by Delapouite",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon defense-satellite by Delapouite, game-icons.net, CC BY 3.0 (credited in the game, legal.html and legal-hr.html)",
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
@@ -7056,8 +7056,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "adapt",
-      "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time. Colour family pink tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
+      "replacementStatus": "keep",
+      "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged. Turned by a quarter so that it flies to the right. Colour family pink tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
     },
     {
       "id": "images.enemy-beam-shooter-silver",
@@ -7069,20 +7069,20 @@
       "subcategory": "beam-shooter",
       "description": "Enemy sprite: beam shooter silver",
       "dimensions": {
-        "width": 640,
-        "height": 640,
+        "width": 512,
+        "height": 512,
         "unit": "viewBox"
       },
       "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 1016,
+      "fileSize": 2280,
       "transparency": true,
       "colourSpace": "sRGB",
-      "source": "Font Awesome Free 7.1.0",
-      "license": "CC-BY-4.0",
-      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
+      "source": "Game-icons.net, icon defense-satellite by Delapouite",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon defense-satellite by Delapouite, game-icons.net, CC BY 3.0 (credited in the game, legal.html and legal-hr.html)",
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
@@ -7099,8 +7099,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "adapt",
-      "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time. Colour family silver tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
+      "replacementStatus": "keep",
+      "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged. Turned by a quarter so that it flies to the right. Colour family silver tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
     },
     {
       "id": "images.enemy-beam-shooter-teal",
@@ -7112,20 +7112,20 @@
       "subcategory": "beam-shooter",
       "description": "Enemy sprite: beam shooter teal",
       "dimensions": {
-        "width": 640,
-        "height": 640,
+        "width": 512,
+        "height": 512,
         "unit": "viewBox"
       },
       "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 1016,
+      "fileSize": 2280,
       "transparency": true,
       "colourSpace": "sRGB",
-      "source": "Font Awesome Free 7.1.0",
-      "license": "CC-BY-4.0",
-      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
+      "source": "Game-icons.net, icon defense-satellite by Delapouite",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon defense-satellite by Delapouite, game-icons.net, CC BY 3.0 (credited in the game, legal.html and legal-hr.html)",
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
@@ -7142,8 +7142,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "adapt",
-      "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time. Colour family teal tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
+      "replacementStatus": "keep",
+      "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged. Turned by a quarter so that it flies to the right. Colour family teal tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
     },
     {
       "id": "images.enemy-destroyer-blue",
@@ -7155,20 +7155,20 @@
       "subcategory": "destroyer",
       "description": "Enemy sprite: destroyer blue",
       "dimensions": {
-        "width": 640,
-        "height": 640,
+        "width": 512,
+        "height": 512,
         "unit": "viewBox"
       },
       "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 726,
+      "fileSize": 1628,
       "transparency": true,
       "colourSpace": "sRGB",
-      "source": "Font Awesome Free 7.1.0",
-      "license": "CC-BY-4.0",
-      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
+      "source": "Game-icons.net, icon spider-bot by Delapouite",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon spider-bot by Delapouite, game-icons.net, CC BY 3.0 (credited in the game, legal.html and legal-hr.html)",
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
@@ -7185,8 +7185,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "adapt",
-      "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time. Colour family blue tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
+      "replacementStatus": "keep",
+      "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged. Turned by a quarter so that it flies to the right. Colour family blue tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
     },
     {
       "id": "images.enemy-destroyer-pink",
@@ -7198,20 +7198,20 @@
       "subcategory": "destroyer",
       "description": "Enemy sprite: destroyer pink",
       "dimensions": {
-        "width": 640,
-        "height": 640,
+        "width": 512,
+        "height": 512,
         "unit": "viewBox"
       },
       "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 726,
+      "fileSize": 1628,
       "transparency": true,
       "colourSpace": "sRGB",
-      "source": "Font Awesome Free 7.1.0",
-      "license": "CC-BY-4.0",
-      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
+      "source": "Game-icons.net, icon spider-bot by Delapouite",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon spider-bot by Delapouite, game-icons.net, CC BY 3.0 (credited in the game, legal.html and legal-hr.html)",
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
@@ -7228,8 +7228,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "adapt",
-      "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time. Colour family pink tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
+      "replacementStatus": "keep",
+      "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged. Turned by a quarter so that it flies to the right. Colour family pink tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
     },
     {
       "id": "images.enemy-destroyer-silver",
@@ -7241,20 +7241,20 @@
       "subcategory": "destroyer",
       "description": "Enemy sprite: destroyer silver",
       "dimensions": {
-        "width": 640,
-        "height": 640,
+        "width": 512,
+        "height": 512,
         "unit": "viewBox"
       },
       "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 726,
+      "fileSize": 1628,
       "transparency": true,
       "colourSpace": "sRGB",
-      "source": "Font Awesome Free 7.1.0",
-      "license": "CC-BY-4.0",
-      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
+      "source": "Game-icons.net, icon spider-bot by Delapouite",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon spider-bot by Delapouite, game-icons.net, CC BY 3.0 (credited in the game, legal.html and legal-hr.html)",
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
@@ -7271,8 +7271,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "adapt",
-      "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time. Colour family silver tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
+      "replacementStatus": "keep",
+      "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged. Turned by a quarter so that it flies to the right. Colour family silver tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
     },
     {
       "id": "images.enemy-destroyer-teal",
@@ -7284,20 +7284,20 @@
       "subcategory": "destroyer",
       "description": "Enemy sprite: destroyer teal",
       "dimensions": {
-        "width": 640,
-        "height": 640,
+        "width": 512,
+        "height": 512,
         "unit": "viewBox"
       },
       "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 726,
+      "fileSize": 1628,
       "transparency": true,
       "colourSpace": "sRGB",
-      "source": "Font Awesome Free 7.1.0",
-      "license": "CC-BY-4.0",
-      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
+      "source": "Game-icons.net, icon spider-bot by Delapouite",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon spider-bot by Delapouite, game-icons.net, CC BY 3.0 (credited in the game, legal.html and legal-hr.html)",
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
@@ -7314,8 +7314,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "adapt",
-      "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time. Colour family teal tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
+      "replacementStatus": "keep",
+      "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged. Turned by a quarter so that it flies to the right. Colour family teal tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
     },
     {
       "id": "images.enemy-rammer-blue",
@@ -7327,20 +7327,20 @@
       "subcategory": "rammer",
       "description": "Enemy sprite: rammer blue",
       "dimensions": {
-        "width": 640,
-        "height": 640,
+        "width": 512,
+        "height": 512,
         "unit": "viewBox"
       },
       "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 703,
+      "fileSize": 3701,
       "transparency": true,
       "colourSpace": "sRGB",
-      "source": "Font Awesome Free 7.1.0",
-      "license": "CC-BY-4.0",
-      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
+      "source": "Game-icons.net, icon asteroid by Delapouite",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon asteroid by Delapouite, game-icons.net, CC BY 3.0 (credited in the game, legal.html and legal-hr.html)",
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
@@ -7357,8 +7357,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "adapt",
-      "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time. Colour family blue tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
+      "replacementStatus": "keep",
+      "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged. Colour family blue tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
     },
     {
       "id": "images.enemy-rammer-pink",
@@ -7370,20 +7370,20 @@
       "subcategory": "rammer",
       "description": "Enemy sprite: rammer pink",
       "dimensions": {
-        "width": 640,
-        "height": 640,
+        "width": 512,
+        "height": 512,
         "unit": "viewBox"
       },
       "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 703,
+      "fileSize": 3701,
       "transparency": true,
       "colourSpace": "sRGB",
-      "source": "Font Awesome Free 7.1.0",
-      "license": "CC-BY-4.0",
-      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
+      "source": "Game-icons.net, icon asteroid by Delapouite",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon asteroid by Delapouite, game-icons.net, CC BY 3.0 (credited in the game, legal.html and legal-hr.html)",
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
@@ -7400,8 +7400,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "adapt",
-      "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time. Colour family pink tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
+      "replacementStatus": "keep",
+      "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged. Colour family pink tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
     },
     {
       "id": "images.enemy-rammer-silver",
@@ -7413,20 +7413,20 @@
       "subcategory": "rammer",
       "description": "Enemy sprite: rammer silver",
       "dimensions": {
-        "width": 640,
-        "height": 640,
+        "width": 512,
+        "height": 512,
         "unit": "viewBox"
       },
       "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 703,
+      "fileSize": 3701,
       "transparency": true,
       "colourSpace": "sRGB",
-      "source": "Font Awesome Free 7.1.0",
-      "license": "CC-BY-4.0",
-      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
+      "source": "Game-icons.net, icon asteroid by Delapouite",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon asteroid by Delapouite, game-icons.net, CC BY 3.0 (credited in the game, legal.html and legal-hr.html)",
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
@@ -7443,8 +7443,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "adapt",
-      "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time. Colour family silver tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
+      "replacementStatus": "keep",
+      "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged. Colour family silver tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
     },
     {
       "id": "images.enemy-rammer-teal",
@@ -7456,20 +7456,20 @@
       "subcategory": "rammer",
       "description": "Enemy sprite: rammer teal",
       "dimensions": {
-        "width": 640,
-        "height": 640,
+        "width": 512,
+        "height": 512,
         "unit": "viewBox"
       },
       "frameCount": 1,
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 703,
+      "fileSize": 3701,
       "transparency": true,
       "colourSpace": "sRGB",
-      "source": "Font Awesome Free 7.1.0",
-      "license": "CC-BY-4.0",
-      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
+      "source": "Game-icons.net, icon asteroid by Delapouite",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon asteroid by Delapouite, game-icons.net, CC BY 3.0 (credited in the game, legal.html and legal-hr.html)",
       "usageStatus": "active",
       "usageReferences": [
         "data/enemies.json",
@@ -7486,8 +7486,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "adapt",
-      "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time. Colour family teal tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
+      "replacementStatus": "keep",
+      "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged. Colour family teal tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
     },
     {
       "id": "images.enemy-shooter-blue",
@@ -7507,10 +7507,10 @@
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 964,
+      "fileSize": 691,
       "transparency": true,
       "colourSpace": "sRGB",
-      "source": "Font Awesome Free 7.1.0",
+      "source": "Font Awesome Free 6, icon shuttle-space (Iconify fa6-solid:shuttle-space)",
       "license": "CC-BY-4.0",
       "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
       "usageStatus": "active",
@@ -7529,8 +7529,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "adapt",
-      "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time. Colour family blue tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
+      "replacementStatus": "keep",
+      "notes": "Chosen by the owner (2026-12-26). Single-colour Font Awesome icon, tinted at run time; geometry unchanged. Colour family blue tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
     },
     {
       "id": "images.enemy-shooter-pink",
@@ -7550,10 +7550,10 @@
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 964,
+      "fileSize": 691,
       "transparency": true,
       "colourSpace": "sRGB",
-      "source": "Font Awesome Free 7.1.0",
+      "source": "Font Awesome Free 6, icon shuttle-space (Iconify fa6-solid:shuttle-space)",
       "license": "CC-BY-4.0",
       "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
       "usageStatus": "active",
@@ -7572,8 +7572,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "adapt",
-      "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time. Colour family pink tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
+      "replacementStatus": "keep",
+      "notes": "Chosen by the owner (2026-12-26). Single-colour Font Awesome icon, tinted at run time; geometry unchanged. Colour family pink tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
     },
     {
       "id": "images.enemy-shooter-silver",
@@ -7593,10 +7593,10 @@
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 964,
+      "fileSize": 691,
       "transparency": true,
       "colourSpace": "sRGB",
-      "source": "Font Awesome Free 7.1.0",
+      "source": "Font Awesome Free 6, icon shuttle-space (Iconify fa6-solid:shuttle-space)",
       "license": "CC-BY-4.0",
       "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
       "usageStatus": "active",
@@ -7615,8 +7615,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "adapt",
-      "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time. Colour family silver tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
+      "replacementStatus": "keep",
+      "notes": "Chosen by the owner (2026-12-26). Single-colour Font Awesome icon, tinted at run time; geometry unchanged. Colour family silver tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
     },
     {
       "id": "images.enemy-shooter-teal",
@@ -7636,10 +7636,10 @@
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 964,
+      "fileSize": 691,
       "transparency": true,
       "colourSpace": "sRGB",
-      "source": "Font Awesome Free 7.1.0",
+      "source": "Font Awesome Free 6, icon shuttle-space (Iconify fa6-solid:shuttle-space)",
       "license": "CC-BY-4.0",
       "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
       "usageStatus": "active",
@@ -7658,8 +7658,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
-      "replacementStatus": "adapt",
-      "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time. Colour family teal tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
+      "replacementStatus": "keep",
+      "notes": "Chosen by the owner (2026-12-26). Single-colour Font Awesome icon, tinted at run time; geometry unchanged. Colour family teal tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
     },
     {
       "id": "images.player-avatar",

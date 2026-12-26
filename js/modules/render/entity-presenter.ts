@@ -6,8 +6,9 @@
 import type { EnemyState, World } from '../world/types.ts';
 import { CollectablePainter, isBlinkedOut } from './collectable-painter.ts';
 import { drawSummonPod } from './futuristic-boss-art.ts';
-import { dot, type DrawFrame, type Presenter, TELEGRAPH } from './presenter.ts';
+import { type DrawFrame, type Presenter, TELEGRAPH } from './presenter.ts';
 import type { SpriteCache } from './sprite-cache.ts';
+import { enemyTurn, paintUnit } from './unit-painter.ts';
 
 /**
  * Base enemy art points along +x. Futuristic top-down avatar art points
@@ -87,11 +88,10 @@ export class EntityPresenter implements Presenter {
         continue;
       }
       const color = enemyColour(e, world);
-      const sprite = this.#sprites.get(e.def.sprite, color, e.def.size);
       // Base/Modern sprites point +x; Futuristic top-down avatars point +y.
-      ctx.rotate(enemySpriteRotation(e.heading, this.#sprites.style));
-      if (sprite !== null) ctx.drawImage(sprite, -e.def.size / 2, -e.def.size / 2, e.def.size, e.def.size);
-      else dot(ctx, { x: 0, y: 0 }, e.def.size / 2, color);
+      const { style } = this.#sprites;
+      ctx.rotate(enemySpriteRotation(style === 'futuristic' ? e.heading : enemyTurn(e, world), style));
+      paintUnit(ctx, this.#sprites, { sprite: e.def.sprite, color, size: e.def.size });
       ctx.restore();
       ctx.fillStyle = '#ffffff';
       for (let i = 0; i < e.def.pips; i++) {
