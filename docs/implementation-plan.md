@@ -276,6 +276,9 @@ is still open here.
       with a log and a way back.
 - [ ] Links to documents and files open in a new tab, safely.
 - [ ] Layout on desktop and phone, and long tasks in the console.
+- [ ] Moderators and admins set the rank of a player in Staff tools (owner,
+      2026-12-26). To decide: whether a rank set by hand also unlocks what an
+      earned one does.
 
 **Done when** each tool uses the game's own data and drawing code.
 
@@ -317,7 +320,11 @@ Look:
 - [x] The owner accepts the bigger ships and the brighter background, from
       pictures (2026-12-25).
 - [ ] Try the bigger ships and the brighter background on a real phone.
-- [ ] Origin of the hangar images and films supplied on 2026-12-25.
+- [x] Origin of the six hangar films and their stills: made in Canva from images
+      generated with Gemini, from the prompts of the owner (2026-12-26).
+- [ ] Origin of the other 19 hangar images: part pictures, emblems and frame.
+- [ ] Which ship sheets the statement of 2026-12-26 about 3D renders covers, and
+      whether Iconify was a source for them.
 
 Game rules:
 
@@ -358,8 +365,31 @@ split into groups to page through. A clickable preview was shown on 2026-12-25.
 
 Decided by the owner on 2026-12-25: all three styles have the same layout, each
 in its own look. Every window opens from the start screen, the hangar too, and no
-window opens another one. Continue and Load game take places of the coloured
-buttons, which are placeholders. The arrangement of the buttons is still open.
+window opens another one.
+
+Asked for by the owner on 2026-12-26; a second preview with it waits for approval:
+
+- **Start window:** open in the holoscreen when the page loads, and it can be
+  closed. Tab 1 has "Ready, pilot?", the text, the pilot name and assist mode;
+  tab 2 the campaign map. The right screen lights up yellow for tab 1, the
+  left one blue for tab 2.
+- **Game modes** (middle, top): Campaign and Survival. Home Team, Team, SkyNet,
+  SkyNet Home Team and SkyNet Team are shown but switched off; they come after
+  version 1.0. Above each is a switch for show, on for the first two.
+- **Pilot** (middle, bottom): Profile, Hangar, High scores. **Account**
+  (left, top): Sign up and Sign in, or Sign out. **Service** (left, bottom): Mute
+  music, Mute all.
+- **Help** (right, top), in one row: How to play, Full manual, Game
+  specifications; the last two open in a tab of their own. **Settings** (right,
+  bottom): Settings, and Staff tools for moderators and admins.
+- **Continue and load:** no buttons of their own. Campaign and Survival ask in the
+  `info-confirmation-popup.webp` window: continue the current run (chosen
+  beforehand), load a saved game if there is one, or restart. Buttons: Continue
+  and Cancel. With more than one saved game, "load" and Continue open a second
+  window with a list, the latest chosen beforehand. Continue closes both and loads
+  it; Cancel goes back to the first window.
+- **Pictures:** new console buttons, game mode icons in the gold of the mission
+  icons, and badges and buttons in the windows that suit the holoscreen.
 
 - [ ] A start screen of its own instead of a window over the play field; the play
       field appears when a run starts.
@@ -378,7 +408,7 @@ buttons, which are placeholders. The arrangement of the buttons is still open.
 
 ## 4. Not planned
 
-- Icons exist for co-op on one screen, co-op over a network and the Skynet
-  modes. No such mode is specified, so the icons are not used.
+- The five game modes for later (two teams, SkyNet and its two teams) before
+  version 1.0. The new start screen shows them switched off.
 - More raster art for Modern. The contract forbids it, and the briefs M-1 to M-5
   are withdrawn.

@@ -94,7 +94,7 @@ describe('asset manifest', () => {
 
   it('gives the Futuristic and Modern game-mode icons the same names', () => {
     const names = (style: string, extension: string): string[] => readdirSync(join(ROOT, 'assets/images/styles', style, 'hud/hud-icons'))
-      .filter((file) => !file.startsWith('mission-')).map((file) => file.replace(new RegExp(`\\.${extension}$`, 'u'), '')).sort();
+      .filter((file) => file.endsWith(`-hud.${extension}`)).map((file) => file.slice(0, -extension.length - 1)).sort();
     expect(names('futuristic', 'webp')).toHaveLength(7);
     expect(names('futuristic', 'webp')).toEqual(names('modern', 'svg'));
   });
@@ -129,7 +129,7 @@ describe('asset manifest', () => {
     expect(Object.fromEntries(provenance.statusValues.map((status) => [
       status,
       provenance.records.filter((record) => record.verificationStatus === status).length,
-    ]))).toEqual({ 'verified': 0, 'owner-confirmed': 353, 'partially-verified': 69, 'unverified': 212, 'requires-replacement': 0 });
+    ]))).toEqual({ 'verified': 0, 'owner-confirmed': 365, 'partially-verified': 69, 'unverified': 200, 'requires-replacement': 0 });
     expect(Object.keys(provenance.statusDefinitions).sort()).toEqual([...provenance.statusValues].sort());
     expect(Object.fromEntries(['audio', 'badges', 'futuristic', 'modern', 'retro', 'video'].map((category) => [
       category,
@@ -192,9 +192,19 @@ describe('asset manifest', () => {
     }
   });
 
+  it('records the origin of the hangar films and their stills as the owner stated it, without a licence', () => {
+    const films = provenance.records.filter((record) => record.path.startsWith('assets/video/') || record.path.includes('/hud/hangar/still-'));
+    expect(films).toHaveLength(12);
+    for (const record of films) {
+      expect(record.verificationStatus, record.path).toBe('owner-confirmed');
+      expect(record.ownerProvenanceStatement, record.path).toContain('Owner statement, 2026-12-26');
+      expect(record.license, record.path).toBeNull();
+    }
+  });
+
   it('claims no origin or licence for art that has no owner statement', () => {
     const unstated = provenance.records.filter((record) => record.verificationStatus === 'unverified');
-    expect(unstated).toHaveLength(212);
+    expect(unstated).toHaveLength(200);
     for (const record of unstated) {
       expect(record.ownerProvenanceStatement, record.path).toBeNull();
       expect(record.license, record.path).toBeNull();

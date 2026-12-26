@@ -6053,45 +6053,6 @@
       "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
     },
     {
-      "path": "assets/images/styles/futuristic/hud/hud-elements/ace-icon.webp",
-      "category": "futuristic",
-      "fileType": "webp",
-      "fileSize": 15490,
-      "sha256": "c463410bfa41268e6731b48f1980d74c5c2c2fbaf7b5975b25a76e904e058dce",
-      "verificationStatus": "unverified",
-      "sourceProvider": null,
-      "ownerProvenanceStatement": null,
-      "evidence": [
-        "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below",
-        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
-      ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
-      "license": null,
-      "licenseUrl": null,
-      "requiredAttribution": null,
-      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
-      "uncertainty": [
-        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
-        "Origin, author, licence and required attribution are unknown."
-      ],
-      "rasterMetadata": {
-        "format": "WEBP",
-        "width": 256,
-        "height": 253,
-        "mode": "RGBA",
-        "frames": 1
-      },
-      "verificationDate": "2026-12-23",
-      "creationClassification": "origin not stated"
-    },
-    {
       "path": "assets/images/styles/futuristic/hud/hud-elements/ace-tag.webp",
       "category": "futuristic",
       "fileType": "webp",
@@ -6433,45 +6394,6 @@
         "format": "WEBP",
         "width": 244,
         "height": 52,
-        "mode": "RGBA",
-        "frames": 1
-      },
-      "verificationDate": "2026-12-23",
-      "creationClassification": "origin not stated"
-    },
-    {
-      "path": "assets/images/styles/futuristic/hud/hud-elements/elite-icon.webp",
-      "category": "futuristic",
-      "fileType": "webp",
-      "fileSize": 18524,
-      "sha256": "8c2169081a200e2a446785490a99172a99d3678bce5f961b65ce305851377853",
-      "verificationStatus": "unverified",
-      "sourceProvider": null,
-      "ownerProvenanceStatement": null,
-      "evidence": [
-        "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below",
-        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
-      ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
-      "license": null,
-      "licenseUrl": null,
-      "requiredAttribution": null,
-      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
-      "uncertainty": [
-        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
-        "Origin, author, licence and required attribution are unknown."
-      ],
-      "rasterMetadata": {
-        "format": "WEBP",
-        "width": 256,
-        "height": 253,
         "mode": "RGBA",
         "frames": 1
       },
@@ -7671,45 +7593,6 @@
       "creationClassification": "origin not stated"
     },
     {
-      "path": "assets/images/styles/futuristic/hud/hud-elements/pilot-icon.webp",
-      "category": "futuristic",
-      "fileType": "webp",
-      "fileSize": 14924,
-      "sha256": "8ca493a4077509f9dbfd782db090336a5c3ec66cbab8d418103f8ea8831f5330",
-      "verificationStatus": "unverified",
-      "sourceProvider": null,
-      "ownerProvenanceStatement": null,
-      "evidence": [
-        "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below",
-        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
-      ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
-      "license": null,
-      "licenseUrl": null,
-      "requiredAttribution": null,
-      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
-      "uncertainty": [
-        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
-        "Origin, author, licence and required attribution are unknown."
-      ],
-      "rasterMetadata": {
-        "format": "WEBP",
-        "width": 256,
-        "height": 253,
-        "mode": "RGBA",
-        "frames": 1
-      },
-      "verificationDate": "2026-12-23",
-      "creationClassification": "origin not stated"
-    },
-    {
       "path": "assets/images/styles/futuristic/hud/hud-elements/pilot-tag.webp",
       "category": "futuristic",
       "fileType": "webp",
@@ -7856,45 +7739,6 @@
         "format": "WEBP",
         "width": 219,
         "height": 82,
-        "mode": "RGBA",
-        "frames": 1
-      },
-      "verificationDate": "2026-12-23",
-      "creationClassification": "origin not stated"
-    },
-    {
-      "path": "assets/images/styles/futuristic/hud/hud-elements/rookie-icon.webp",
-      "category": "futuristic",
-      "fileType": "webp",
-      "fileSize": 11240,
-      "sha256": "20f8cabd75f5b6bb5c6d99dc00aaa960995803d10991de4aad7047478cce8dbc",
-      "verificationStatus": "unverified",
-      "sourceProvider": null,
-      "ownerProvenanceStatement": null,
-      "evidence": [
-        "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below",
-        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
-      ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
-      "license": null,
-      "licenseUrl": null,
-      "requiredAttribution": null,
-      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
-      "uncertainty": [
-        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
-        "Origin, author, licence and required attribution are unknown."
-      ],
-      "rasterMetadata": {
-        "format": "WEBP",
-        "width": 256,
-        "height": 253,
         "mode": "RGBA",
         "frames": 1
       },
@@ -8975,11 +8819,12 @@
       "fileType": "webp",
       "fileSize": 56870,
       "sha256": "d3909eca383be0e043844a988d22bf3f8815ad1be26c4bedcd689957f915f5c5",
-      "verificationStatus": "unverified",
-      "sourceProvider": null,
-      "ownerProvenanceStatement": null,
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Canva, from images made with Gemini (Nano Banana 3) (owner-confirmed)",
+      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\"",
       "evidence": [
         "Made in this project on 2026-12-25 from a file the project owner supplied. The first frame of the converted film.",
+        "Owner statement of 2026-12-26",
         "File metadata recorded below"
       ],
       "sourceUrl": null,
@@ -8994,8 +8839,8 @@
       "matchClassification": "no-match",
       "modifiedFromSource": true,
       "uncertainty": [
-        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
-        "Origin, author, licence and required attribution are unknown."
+        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
+        "Licence, ownership and required attribution are unknown; the terms of Gemini and Canva that applied are not recorded."
       ],
       "rasterMetadata": {
         "format": "WEBP",
@@ -9004,8 +8849,8 @@
         "mode": "RGB",
         "frames": 1
       },
-      "verificationDate": "2026-12-25",
-      "creationClassification": "origin not stated"
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-stated film made in Canva from Gemini-generated images, first frame"
     },
     {
       "path": "assets/images/styles/futuristic/hud/hangar/still-hunter.webp",
@@ -9013,11 +8858,12 @@
       "fileType": "webp",
       "fileSize": 57024,
       "sha256": "78c8e31178ddf6297496d41fd5f6b589217eb508dda0b1dad6ede6a1a39394f3",
-      "verificationStatus": "unverified",
-      "sourceProvider": null,
-      "ownerProvenanceStatement": null,
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Canva, from images made with Gemini (Nano Banana 3) (owner-confirmed)",
+      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\"",
       "evidence": [
         "Made in this project on 2026-12-25 from a file the project owner supplied. The first frame of the converted film.",
+        "Owner statement of 2026-12-26",
         "File metadata recorded below"
       ],
       "sourceUrl": null,
@@ -9032,8 +8878,8 @@
       "matchClassification": "no-match",
       "modifiedFromSource": true,
       "uncertainty": [
-        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
-        "Origin, author, licence and required attribution are unknown."
+        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
+        "Licence, ownership and required attribution are unknown; the terms of Gemini and Canva that applied are not recorded."
       ],
       "rasterMetadata": {
         "format": "WEBP",
@@ -9042,8 +8888,8 @@
         "mode": "RGB",
         "frames": 1
       },
-      "verificationDate": "2026-12-25",
-      "creationClassification": "origin not stated"
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-stated film made in Canva from Gemini-generated images, first frame"
     },
     {
       "path": "assets/images/styles/futuristic/hud/hangar/still-santa.webp",
@@ -9051,11 +8897,12 @@
       "fileType": "webp",
       "fileSize": 57322,
       "sha256": "caa4ebe0efdaeb96c0f816982ed0c73ae8ce470569e779137a280f30e4c1146f",
-      "verificationStatus": "unverified",
-      "sourceProvider": null,
-      "ownerProvenanceStatement": null,
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Canva, from images made with Gemini (Nano Banana 3) (owner-confirmed)",
+      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\"",
       "evidence": [
         "Made in this project on 2026-12-25 from a file the project owner supplied. The first frame of the converted film.",
+        "Owner statement of 2026-12-26",
         "File metadata recorded below"
       ],
       "sourceUrl": null,
@@ -9070,8 +8917,8 @@
       "matchClassification": "no-match",
       "modifiedFromSource": true,
       "uncertainty": [
-        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
-        "Origin, author, licence and required attribution are unknown."
+        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
+        "Licence, ownership and required attribution are unknown; the terms of Gemini and Canva that applied are not recorded."
       ],
       "rasterMetadata": {
         "format": "WEBP",
@@ -9080,8 +8927,8 @@
         "mode": "RGB",
         "frames": 1
       },
-      "verificationDate": "2026-12-25",
-      "creationClassification": "origin not stated"
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-stated film made in Canva from Gemini-generated images, first frame"
     },
     {
       "path": "assets/images/styles/futuristic/hud/hangar/still-shadow.webp",
@@ -9089,11 +8936,12 @@
       "fileType": "webp",
       "fileSize": 54202,
       "sha256": "46ef936a3786a22f21e0cd8e1429eddda95934c009b80f6c371c4506b0540f5b",
-      "verificationStatus": "unverified",
-      "sourceProvider": null,
-      "ownerProvenanceStatement": null,
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Canva, from images made with Gemini (Nano Banana 3) (owner-confirmed)",
+      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\"",
       "evidence": [
         "Made in this project on 2026-12-25 from a file the project owner supplied. The first frame of the converted film.",
+        "Owner statement of 2026-12-26",
         "File metadata recorded below"
       ],
       "sourceUrl": null,
@@ -9108,8 +8956,8 @@
       "matchClassification": "no-match",
       "modifiedFromSource": true,
       "uncertainty": [
-        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
-        "Origin, author, licence and required attribution are unknown."
+        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
+        "Licence, ownership and required attribution are unknown; the terms of Gemini and Canva that applied are not recorded."
       ],
       "rasterMetadata": {
         "format": "WEBP",
@@ -9118,8 +8966,8 @@
         "mode": "RGB",
         "frames": 1
       },
-      "verificationDate": "2026-12-25",
-      "creationClassification": "origin not stated"
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-stated film made in Canva from Gemini-generated images, first frame"
     },
     {
       "path": "assets/images/styles/futuristic/hud/hangar/still-striker.webp",
@@ -9127,11 +8975,12 @@
       "fileType": "webp",
       "fileSize": 53738,
       "sha256": "1cb8313ea2fca395aa9733e7986725c4fc1343763d6d4a6efeaf1439d18fef89",
-      "verificationStatus": "unverified",
-      "sourceProvider": null,
-      "ownerProvenanceStatement": null,
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Canva, from images made with Gemini (Nano Banana 3) (owner-confirmed)",
+      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\"",
       "evidence": [
         "Made in this project on 2026-12-25 from a file the project owner supplied. The first frame of the converted film.",
+        "Owner statement of 2026-12-26",
         "File metadata recorded below"
       ],
       "sourceUrl": null,
@@ -9146,8 +8995,8 @@
       "matchClassification": "no-match",
       "modifiedFromSource": true,
       "uncertainty": [
-        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
-        "Origin, author, licence and required attribution are unknown."
+        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
+        "Licence, ownership and required attribution are unknown; the terms of Gemini and Canva that applied are not recorded."
       ],
       "rasterMetadata": {
         "format": "WEBP",
@@ -9156,8 +9005,8 @@
         "mode": "RGB",
         "frames": 1
       },
-      "verificationDate": "2026-12-25",
-      "creationClassification": "origin not stated"
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-stated film made in Canva from Gemini-generated images, first frame"
     },
     {
       "path": "assets/images/styles/futuristic/hud/hangar/still-thunder.webp",
@@ -9165,11 +9014,12 @@
       "fileType": "webp",
       "fileSize": 57238,
       "sha256": "0985c1aa68c1af105a6137fe3c4bbace8341397c0a2222ca6081b158c1923789",
-      "verificationStatus": "unverified",
-      "sourceProvider": null,
-      "ownerProvenanceStatement": null,
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Canva, from images made with Gemini (Nano Banana 3) (owner-confirmed)",
+      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\"",
       "evidence": [
         "Made in this project on 2026-12-25 from a file the project owner supplied. The first frame of the converted film.",
+        "Owner statement of 2026-12-26",
         "File metadata recorded below"
       ],
       "sourceUrl": null,
@@ -9184,8 +9034,8 @@
       "matchClassification": "no-match",
       "modifiedFromSource": true,
       "uncertainty": [
-        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
-        "Origin, author, licence and required attribution are unknown."
+        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
+        "Licence, ownership and required attribution are unknown; the terms of Gemini and Canva that applied are not recorded."
       ],
       "rasterMetadata": {
         "format": "WEBP",
@@ -9194,8 +9044,8 @@
         "mode": "RGB",
         "frames": 1
       },
-      "verificationDate": "2026-12-25",
-      "creationClassification": "origin not stated"
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-stated film made in Canva from Gemini-generated images, first frame"
     },
     {
       "path": "assets/images/styles/futuristic/hud/hangar/title-icon.webp",
@@ -9738,45 +9588,6 @@
       "creationClassification": "origin not stated"
     },
     {
-      "path": "assets/images/styles/futuristic/hud/hud-elements/veteran-icon.webp",
-      "category": "futuristic",
-      "fileType": "webp",
-      "fileSize": 21942,
-      "sha256": "d36266c2b306f4dcdc2199bd91a9c77a56905a5ce0104e0c233841dd37f0efe1",
-      "verificationStatus": "unverified",
-      "sourceProvider": null,
-      "ownerProvenanceStatement": null,
-      "evidence": [
-        "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below",
-        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
-      ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
-      "license": null,
-      "licenseUrl": null,
-      "requiredAttribution": null,
-      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
-      "uncertainty": [
-        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
-        "Origin, author, licence and required attribution are unknown."
-      ],
-      "rasterMetadata": {
-        "format": "WEBP",
-        "width": 256,
-        "height": 253,
-        "mode": "RGBA",
-        "frames": 1
-      },
-      "verificationDate": "2026-12-23",
-      "creationClassification": "origin not stated"
-    },
-    {
       "path": "assets/images/styles/futuristic/hud/hud-elements/veteran-tag.webp",
       "category": "futuristic",
       "fileType": "webp",
@@ -9816,6 +9627,45 @@
       "creationClassification": "origin not stated"
     },
     {
+      "path": "assets/images/styles/futuristic/hud/hud-icons/ace-icon.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 15490,
+      "sha256": "c463410bfa41268e6731b48f1980d74c5c2c2fbaf7b5975b25a76e904e058dce",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 256,
+        "height": 253,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-23",
+      "creationClassification": "origin not stated"
+    },
+    {
       "path": "assets/images/styles/futuristic/hud/hud-icons/campaign-hud.webp",
       "category": "futuristic",
       "fileType": "webp",
@@ -9847,6 +9697,45 @@
         "format": "WEBP",
         "width": 256,
         "height": 256,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-23",
+      "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/hud-icons/elite-icon.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 18524,
+      "sha256": "8c2169081a200e2a446785490a99172a99d3678bce5f961b65ce305851377853",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 256,
+        "height": 253,
         "mode": "RGBA",
         "frames": 1
       },
@@ -10115,6 +10004,84 @@
       "creationClassification": "project rendering of a third-party icon"
     },
     {
+      "path": "assets/images/styles/futuristic/hud/hud-icons/pilot-icon.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 14924,
+      "sha256": "8ca493a4077509f9dbfd782db090336a5c3ec66cbab8d418103f8ea8831f5330",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 256,
+        "height": 253,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-23",
+      "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/hud-icons/rookie-icon.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 11240,
+      "sha256": "20f8cabd75f5b6bb5c6d99dc00aaa960995803d10991de4aad7047478cce8dbc",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 256,
+        "height": 253,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-23",
+      "creationClassification": "origin not stated"
+    },
+    {
       "path": "assets/images/styles/futuristic/hud/hud-icons/skynet-home-team-hud.webp",
       "category": "futuristic",
       "fileType": "webp",
@@ -10260,6 +10227,45 @@
         "format": "WEBP",
         "width": 256,
         "height": 256,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-23",
+      "creationClassification": "origin not stated"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/hud-icons/veteran-icon.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 21942,
+      "sha256": "d36266c2b306f4dcdc2199bd91a9c77a56905a5ce0104e0c233841dd37f0efe1",
+      "verificationStatus": "unverified",
+      "sourceProvider": null,
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
+        "File metadata recorded below",
+        "Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
+        "Origin, author, licence and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 256,
+        "height": 253,
         "mode": "RGBA",
         "frames": 1
       },
@@ -14008,7 +14014,8 @@
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
         "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
-        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself.",
+        "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\" It does not say whether the earlier statement about Iconify sources still holds for this file."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -14041,7 +14048,8 @@
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
         "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
-        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself.",
+        "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\" It does not say whether the earlier statement about Iconify sources still holds for this file."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -14074,7 +14082,8 @@
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
         "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
-        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself.",
+        "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\" It does not say whether the earlier statement about Iconify sources still holds for this file."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -14107,7 +14116,8 @@
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
         "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
-        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself.",
+        "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\" It does not say whether the earlier statement about Iconify sources still holds for this file."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -14140,7 +14150,8 @@
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
         "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
-        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself.",
+        "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\" It does not say whether the earlier statement about Iconify sources still holds for this file."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -15342,7 +15353,8 @@
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
         "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
-        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself.",
+        "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\" It does not say whether the earlier statement about Iconify sources still holds for this file."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -24594,11 +24606,12 @@
       "fileType": "mp4",
       "fileSize": 809522,
       "sha256": "5a71a0aab2b43c1ebbcbe61bf14b6f4bef5accf31a787560fb0f448614613308",
-      "verificationStatus": "unverified",
-      "sourceProvider": null,
-      "ownerProvenanceStatement": null,
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Canva, from images made with Gemini (Nano Banana 3) (owner-confirmed)",
+      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\"",
       "evidence": [
         "Made in this project on 2026-12-25 from a file the project owner supplied. Converted from the owner's film: 960 x 540, H.264 at 24 frames per second, no sound, joined into a loop of 10 seconds with one keyframe.",
+        "Owner statement of 2026-12-26",
         "File metadata recorded below"
       ],
       "sourceUrl": null,
@@ -24613,8 +24626,8 @@
       "matchClassification": "no-match",
       "modifiedFromSource": true,
       "uncertainty": [
-        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
-        "Origin, author, licence and required attribution are unknown."
+        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
+        "Licence, ownership and required attribution are unknown; the terms of Gemini and Canva that applied are not recorded."
       ],
       "rasterMetadata": {
         "format": "MP4",
@@ -24623,8 +24636,8 @@
         "mode": "H.264 High, yuv420p",
         "frames": 240
       },
-      "verificationDate": "2026-12-25",
-      "creationClassification": "origin not stated"
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-stated film made in Canva from Gemini-generated images"
     },
     {
       "path": "assets/video/hangar/hunter.mp4",
@@ -24632,11 +24645,12 @@
       "fileType": "mp4",
       "fileSize": 881161,
       "sha256": "6d844b47f9ec4058929f2a90be9292234e0cc61a9b642598cdfdb5b3d28fe8c1",
-      "verificationStatus": "unverified",
-      "sourceProvider": null,
-      "ownerProvenanceStatement": null,
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Canva, from images made with Gemini (Nano Banana 3) (owner-confirmed)",
+      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\"",
       "evidence": [
         "Made in this project on 2026-12-25 from a file the project owner supplied. Converted from the owner's film: 960 x 540, H.264 at 24 frames per second, no sound, joined into a loop of 10 seconds with one keyframe.",
+        "Owner statement of 2026-12-26",
         "File metadata recorded below"
       ],
       "sourceUrl": null,
@@ -24651,8 +24665,8 @@
       "matchClassification": "no-match",
       "modifiedFromSource": true,
       "uncertainty": [
-        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
-        "Origin, author, licence and required attribution are unknown."
+        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
+        "Licence, ownership and required attribution are unknown; the terms of Gemini and Canva that applied are not recorded."
       ],
       "rasterMetadata": {
         "format": "MP4",
@@ -24661,8 +24675,8 @@
         "mode": "H.264 High, yuv420p",
         "frames": 240
       },
-      "verificationDate": "2026-12-25",
-      "creationClassification": "origin not stated"
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-stated film made in Canva from Gemini-generated images"
     },
     {
       "path": "assets/video/hangar/santa.mp4",
@@ -24670,11 +24684,12 @@
       "fileType": "mp4",
       "fileSize": 1261885,
       "sha256": "26d05daacfbcd87d81dfee36447ba62942314c82621719fe68c38c9fea76b24e",
-      "verificationStatus": "unverified",
-      "sourceProvider": null,
-      "ownerProvenanceStatement": null,
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Canva, from images made with Gemini (Nano Banana 3) (owner-confirmed)",
+      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\"",
       "evidence": [
         "Made in this project on 2026-12-25 from a file the project owner supplied. Converted from the owner's film: 960 x 540, H.264 at 24 frames per second, no sound, joined into a loop of 10 seconds with one keyframe.",
+        "Owner statement of 2026-12-26",
         "File metadata recorded below"
       ],
       "sourceUrl": null,
@@ -24689,8 +24704,8 @@
       "matchClassification": "no-match",
       "modifiedFromSource": true,
       "uncertainty": [
-        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
-        "Origin, author, licence and required attribution are unknown."
+        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
+        "Licence, ownership and required attribution are unknown; the terms of Gemini and Canva that applied are not recorded."
       ],
       "rasterMetadata": {
         "format": "MP4",
@@ -24699,8 +24714,8 @@
         "mode": "H.264 High, yuv420p",
         "frames": 240
       },
-      "verificationDate": "2026-12-25",
-      "creationClassification": "origin not stated"
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-stated film made in Canva from Gemini-generated images"
     },
     {
       "path": "assets/video/hangar/shadow.mp4",
@@ -24708,11 +24723,12 @@
       "fileType": "mp4",
       "fileSize": 949630,
       "sha256": "2290d7d1acf901ca7b81fb6f83d0d0d6be4fbb86aa7d53968a4a21225be705d6",
-      "verificationStatus": "unverified",
-      "sourceProvider": null,
-      "ownerProvenanceStatement": null,
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Canva, from images made with Gemini (Nano Banana 3) (owner-confirmed)",
+      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\"",
       "evidence": [
         "Made in this project on 2026-12-25 from a file the project owner supplied. Converted from the owner's film: 960 x 540, H.264 at 24 frames per second, no sound, joined into a loop of 10 seconds with one keyframe.",
+        "Owner statement of 2026-12-26",
         "File metadata recorded below"
       ],
       "sourceUrl": null,
@@ -24727,8 +24743,8 @@
       "matchClassification": "no-match",
       "modifiedFromSource": true,
       "uncertainty": [
-        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
-        "Origin, author, licence and required attribution are unknown."
+        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
+        "Licence, ownership and required attribution are unknown; the terms of Gemini and Canva that applied are not recorded."
       ],
       "rasterMetadata": {
         "format": "MP4",
@@ -24737,8 +24753,8 @@
         "mode": "H.264 High, yuv420p",
         "frames": 240
       },
-      "verificationDate": "2026-12-25",
-      "creationClassification": "origin not stated"
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-stated film made in Canva from Gemini-generated images"
     },
     {
       "path": "assets/video/hangar/striker.mp4",
@@ -24746,11 +24762,12 @@
       "fileType": "mp4",
       "fileSize": 846253,
       "sha256": "f25622356edde3696210776db22f2457509009a28c6acebf234ddfb8b3c3f8a6",
-      "verificationStatus": "unverified",
-      "sourceProvider": null,
-      "ownerProvenanceStatement": null,
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Canva, from images made with Gemini (Nano Banana 3) (owner-confirmed)",
+      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\"",
       "evidence": [
         "Made in this project on 2026-12-25 from a file the project owner supplied. Converted from the owner's film: 960 x 540, H.264 at 24 frames per second, no sound, joined into a loop of 10 seconds with one keyframe.",
+        "Owner statement of 2026-12-26",
         "File metadata recorded below"
       ],
       "sourceUrl": null,
@@ -24765,8 +24782,8 @@
       "matchClassification": "no-match",
       "modifiedFromSource": true,
       "uncertainty": [
-        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
-        "Origin, author, licence and required attribution are unknown."
+        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
+        "Licence, ownership and required attribution are unknown; the terms of Gemini and Canva that applied are not recorded."
       ],
       "rasterMetadata": {
         "format": "MP4",
@@ -24775,8 +24792,8 @@
         "mode": "H.264 High, yuv420p",
         "frames": 240
       },
-      "verificationDate": "2026-12-25",
-      "creationClassification": "origin not stated"
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-stated film made in Canva from Gemini-generated images"
     },
     {
       "path": "assets/video/hangar/thunder.mp4",
@@ -24784,11 +24801,12 @@
       "fileType": "mp4",
       "fileSize": 896534,
       "sha256": "3fa33de80a0f66459de20bb633467665f6c5e9a004e9523fc77f81be257d153f",
-      "verificationStatus": "unverified",
-      "sourceProvider": null,
-      "ownerProvenanceStatement": null,
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Canva, from images made with Gemini (Nano Banana 3) (owner-confirmed)",
+      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\"",
       "evidence": [
         "Made in this project on 2026-12-25 from a file the project owner supplied. Converted from the owner's film: 960 x 540, H.264 at 24 frames per second, no sound, joined into a loop of 10 seconds with one keyframe.",
+        "Owner statement of 2026-12-26",
         "File metadata recorded below"
       ],
       "sourceUrl": null,
@@ -24803,8 +24821,8 @@
       "matchClassification": "no-match",
       "modifiedFromSource": true,
       "uncertainty": [
-        "The 2026-12-22 owner statements predate this file, so they are not applied to it.",
-        "Origin, author, licence and required attribution are unknown."
+        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
+        "Licence, ownership and required attribution are unknown; the terms of Gemini and Canva that applied are not recorded."
       ],
       "rasterMetadata": {
         "format": "MP4",
@@ -24813,8 +24831,8 @@
         "mode": "H.264 High, yuv420p",
         "frames": 240
       },
-      "verificationDate": "2026-12-25",
-      "creationClassification": "origin not stated"
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-stated film made in Canva from Gemini-generated images"
     }
   ],
   "providerTerms": {

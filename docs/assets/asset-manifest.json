@@ -19274,48 +19274,6 @@
       "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
     },
     {
-      "id": "images.styles.futuristic.hud.hud-elements.ace-icon",
-      "name": "ace icon",
-      "path": "assets/images/styles/futuristic/hud/hud-elements/ace-icon.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud-elements",
-      "description": "Futuristic style HUD asset: ace icon",
-      "dimensions": {
-        "width": 256,
-        "height": 253,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 15490,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "css/components/rank-tag.css"
-      ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
-    },
-    {
       "id": "images.styles.futuristic.hud.hud-elements.ace-tag",
       "name": "ace tag",
       "path": "assets/images/styles/futuristic/hud/hud-elements/ace-tag.webp",
@@ -19674,48 +19632,6 @@
       "usageStatus": "active",
       "usageReferences": [
         "css/components/hud-futuristic.css"
-      ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
-    },
-    {
-      "id": "images.styles.futuristic.hud.hud-elements.elite-icon",
-      "name": "elite icon",
-      "path": "assets/images/styles/futuristic/hud/hud-elements/elite-icon.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud-elements",
-      "description": "Futuristic style HUD asset: elite icon",
-      "dimensions": {
-        "width": 256,
-        "height": 253,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 18524,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "css/components/rank-tag.css"
       ],
       "gameModes": [
         "campaign",
@@ -21012,48 +20928,6 @@
       "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
     },
     {
-      "id": "images.styles.futuristic.hud.hud-elements.pilot-icon",
-      "name": "pilot icon",
-      "path": "assets/images/styles/futuristic/hud/hud-elements/pilot-icon.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud-elements",
-      "description": "Futuristic style HUD asset: pilot icon",
-      "dimensions": {
-        "width": 256,
-        "height": 253,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 14924,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "css/components/rank-tag.css"
-      ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
-    },
-    {
       "id": "images.styles.futuristic.hud.hud-elements.pilot-tag",
       "name": "pilot tag",
       "path": "assets/images/styles/futuristic/hud/hud-elements/pilot-tag.webp",
@@ -21218,48 +21092,6 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
-    },
-    {
-      "id": "images.styles.futuristic.hud.hud-elements.rookie-icon",
-      "name": "rookie icon",
-      "path": "assets/images/styles/futuristic/hud/hud-elements/rookie-icon.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud-elements",
-      "description": "Futuristic style HUD asset: rookie icon",
-      "dimensions": {
-        "width": 256,
-        "height": 253,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 11240,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "css/components/rank-tag.css"
-      ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
     },
     {
       "id": "images.styles.futuristic.hud.hud-elements.rookie-tag",
@@ -22452,7 +22284,7 @@
       "fileSize": 56870,
       "transparency": false,
       "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
       "license": null,
       "attribution": null,
       "usageStatus": "active",
@@ -22471,7 +22303,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "The first frame of the converted film. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "The first frame of the converted film. The owner stated its origin on 2026-12-26; no licence is recorded. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.hangar.still-hunter",
@@ -22494,7 +22326,7 @@
       "fileSize": 57024,
       "transparency": false,
       "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
       "license": null,
       "attribution": null,
       "usageStatus": "active",
@@ -22513,7 +22345,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "The first frame of the converted film. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "The first frame of the converted film. The owner stated its origin on 2026-12-26; no licence is recorded. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.hangar.still-santa",
@@ -22536,7 +22368,7 @@
       "fileSize": 57322,
       "transparency": false,
       "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
       "license": null,
       "attribution": null,
       "usageStatus": "active",
@@ -22555,7 +22387,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "The first frame of the converted film. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "The first frame of the converted film. The owner stated its origin on 2026-12-26; no licence is recorded. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.hangar.still-shadow",
@@ -22578,7 +22410,7 @@
       "fileSize": 54202,
       "transparency": false,
       "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
       "license": null,
       "attribution": null,
       "usageStatus": "active",
@@ -22597,7 +22429,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "The first frame of the converted film. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "The first frame of the converted film. The owner stated its origin on 2026-12-26; no licence is recorded. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.hangar.still-striker",
@@ -22620,7 +22452,7 @@
       "fileSize": 53738,
       "transparency": false,
       "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
       "license": null,
       "attribution": null,
       "usageStatus": "active",
@@ -22639,7 +22471,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "The first frame of the converted film. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "The first frame of the converted film. The owner stated its origin on 2026-12-26; no licence is recorded. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.hangar.still-thunder",
@@ -22662,7 +22494,7 @@
       "fileSize": 57238,
       "transparency": false,
       "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
       "license": null,
       "attribution": null,
       "usageStatus": "active",
@@ -22681,7 +22513,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "The first frame of the converted film. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "The first frame of the converted film. The owner stated its origin on 2026-12-26; no licence is recorded. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.hangar.title-icon",
@@ -23263,48 +23095,6 @@
       "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
     },
     {
-      "id": "images.styles.futuristic.hud.hud-elements.veteran-icon",
-      "name": "veteran icon",
-      "path": "assets/images/styles/futuristic/hud/hud-elements/veteran-icon.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud-elements",
-      "description": "Futuristic style HUD asset: veteran icon",
-      "dimensions": {
-        "width": 256,
-        "height": 253,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 21942,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "css/components/rank-tag.css"
-      ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
-    },
-    {
       "id": "images.styles.futuristic.hud.hud-elements.veteran-tag",
       "name": "veteran tag",
       "path": "assets/images/styles/futuristic/hud/hud-elements/veteran-tag.webp",
@@ -23331,6 +23121,48 @@
       "usageStatus": "active",
       "usageReferences": [
         "css/components/hud-futuristic.css"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hud-icons.ace-icon",
+      "name": "ace icon",
+      "path": "assets/images/styles/futuristic/hud/hud-icons/ace-icon.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "hud-icons",
+      "description": "Futuristic style HUD asset: ace icon",
+      "dimensions": {
+        "width": 256,
+        "height": 253,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 15490,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/rank-tag.css"
       ],
       "gameModes": [
         "campaign",
@@ -23387,6 +23219,48 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hud-icons.elite-icon",
+      "name": "elite icon",
+      "path": "assets/images/styles/futuristic/hud/hud-icons/elite-icon.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "hud-icons",
+      "description": "Futuristic style HUD asset: elite icon",
+      "dimensions": {
+        "width": 256,
+        "height": 253,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 18524,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/rank-tag.css"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
     },
     {
       "id": "images.styles.futuristic.hud.hud-icons.network-coop-hud",
@@ -23674,6 +23548,90 @@
       "notes": "The owner chose the icon on 2026-12-24. See asset-provenance.json."
     },
     {
+      "id": "images.styles.futuristic.hud.hud-icons.pilot-icon",
+      "name": "pilot icon",
+      "path": "assets/images/styles/futuristic/hud/hud-icons/pilot-icon.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "hud-icons",
+      "description": "Futuristic style HUD asset: pilot icon",
+      "dimensions": {
+        "width": 256,
+        "height": 253,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 14924,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/rank-tag.css"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hud-icons.rookie-icon",
+      "name": "rookie icon",
+      "path": "assets/images/styles/futuristic/hud/hud-icons/rookie-icon.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "hud-icons",
+      "description": "Futuristic style HUD asset: rookie icon",
+      "dimensions": {
+        "width": 256,
+        "height": 253,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 11240,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/rank-tag.css"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
+    },
+    {
       "id": "images.styles.futuristic.hud.hud-icons.skynet-home-team-hud",
       "name": "skynet home team hud",
       "path": "assets/images/styles/futuristic/hud/hud-icons/skynet-home-team-hud.webp",
@@ -23835,6 +23793,48 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.hud.hud-icons.veteran-icon",
+      "name": "veteran icon",
+      "path": "assets/images/styles/futuristic/hud/hud-icons/veteran-icon.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "hud-icons",
+      "description": "Futuristic style HUD asset: veteran icon",
+      "dimensions": {
+        "width": 256,
+        "height": 253,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 21942,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/rank-tag.css"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
     },
     {
       "id": "images.styles.futuristic.hud.icon-buttons.admin-settings-hover",
@@ -30859,7 +30859,7 @@
       "fileSize": 809522,
       "transparency": false,
       "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
       "license": null,
       "attribution": null,
       "usageStatus": "active",
@@ -30878,7 +30878,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Converted from the owner's film: 960 x 540, H.264 at 24 frames per second, no sound, joined into a loop of 10 seconds with one keyframe. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "Converted from the owner's film: 960 x 540, H.264 at 24 frames per second, no sound, joined into a loop of 10 seconds with one keyframe. The owner stated its origin on 2026-12-26; no licence is recorded. See asset-provenance.json."
     },
     {
       "id": "video.hangar.hunter",
@@ -30901,7 +30901,7 @@
       "fileSize": 881161,
       "transparency": false,
       "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
       "license": null,
       "attribution": null,
       "usageStatus": "active",
@@ -30920,7 +30920,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Converted from the owner's film: 960 x 540, H.264 at 24 frames per second, no sound, joined into a loop of 10 seconds with one keyframe. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "Converted from the owner's film: 960 x 540, H.264 at 24 frames per second, no sound, joined into a loop of 10 seconds with one keyframe. The owner stated its origin on 2026-12-26; no licence is recorded. See asset-provenance.json."
     },
     {
       "id": "video.hangar.santa",
@@ -30943,7 +30943,7 @@
       "fileSize": 1261885,
       "transparency": false,
       "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
       "license": null,
       "attribution": null,
       "usageStatus": "active",
@@ -30962,7 +30962,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Converted from the owner's film: 960 x 540, H.264 at 24 frames per second, no sound, joined into a loop of 10 seconds with one keyframe. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "Converted from the owner's film: 960 x 540, H.264 at 24 frames per second, no sound, joined into a loop of 10 seconds with one keyframe. The owner stated its origin on 2026-12-26; no licence is recorded. See asset-provenance.json."
     },
     {
       "id": "video.hangar.shadow",
@@ -30985,7 +30985,7 @@
       "fileSize": 949630,
       "transparency": false,
       "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
       "license": null,
       "attribution": null,
       "usageStatus": "active",
@@ -31004,7 +31004,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Converted from the owner's film: 960 x 540, H.264 at 24 frames per second, no sound, joined into a loop of 10 seconds with one keyframe. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "Converted from the owner's film: 960 x 540, H.264 at 24 frames per second, no sound, joined into a loop of 10 seconds with one keyframe. The owner stated its origin on 2026-12-26; no licence is recorded. See asset-provenance.json."
     },
     {
       "id": "video.hangar.striker",
@@ -31027,7 +31027,7 @@
       "fileSize": 846253,
       "transparency": false,
       "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
       "license": null,
       "attribution": null,
       "usageStatus": "active",
@@ -31046,7 +31046,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Converted from the owner's film: 960 x 540, H.264 at 24 frames per second, no sound, joined into a loop of 10 seconds with one keyframe. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "Converted from the owner's film: 960 x 540, H.264 at 24 frames per second, no sound, joined into a loop of 10 seconds with one keyframe. The owner stated its origin on 2026-12-26; no licence is recorded. See asset-provenance.json."
     },
     {
       "id": "video.hangar.thunder",
@@ -31069,7 +31069,7 @@
       "fileSize": 896534,
       "transparency": false,
       "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-25; origin not stated. See asset-provenance.json.",
+      "source": "Owner-stated: made in Canva from the owner's prompts and Gemini-generated images; not independently checked. See asset-provenance.json.",
       "license": null,
       "attribution": null,
       "usageStatus": "active",
@@ -31088,7 +31088,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Converted from the owner's film: 960 x 540, H.264 at 24 frames per second, no sound, joined into a loop of 10 seconds with one keyframe. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "Converted from the owner's film: 960 x 540, H.264 at 24 frames per second, no sound, joined into a loop of 10 seconds with one keyframe. The owner stated its origin on 2026-12-26; no licence is recorded. See asset-provenance.json."
     }
   ]
 }
