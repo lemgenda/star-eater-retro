@@ -556,13 +556,16 @@ entry, like the Survival evolution.
   so the player signs in with the new password.
 - Reset revokes every session. CORS sends
   `access-control-allow-credentials` for the allowed origins.
-- Client: sign-up, sign-in, forgot, setup, new-password and message
-  dialogs, the account line on the title screen, EN and HR strings, and
+- Client: sign-up, sign-in, forgot, setup and new-password as pages of one
+  window (`#dlg-account`, v0.85.0), a message window, the account line on the
+  title screen, EN and HR strings, and
   draft `legal.html` and `legal-hr.html` awaiting the owner's approval.
 
 ### 15.3 Phase C: profile
 
-- Profile dialog from the title screen: avatar, nickname, tier, join
+- Profile window from the title screen, with the pages Pilot, Statistics, Badges
+  and Account since v0.85.0; the steps of Account (password, email, devices,
+  deletion) are pages too. It holds: avatar, nickname, tier, join
   date and email; nickname (a change costs a nickname token, see below; the
   old one is reserved for 30 days), avatar reroll, country (ISO codes in `shared/countries.ts`,
   names from `Intl.DisplayNames`), email language and public or private.
@@ -713,10 +716,10 @@ entry, like the Survival evolution.
   streak, the longest session or held tokens. The Worker awards them
   after stats, a streak day or a token gain; each has an original
   8-bit badge `assets/images/design/achievement-*.svg`.
-- Profile: the profile dialog shows the streak, the main numbers and
-  every achievement (hidden ones masked until earned) and saves up to 3
-  shown badges. A public profile adds kills, play time, bosses, the
-  streak and the shown badges.
+- Profile: the profile dialog shows the streak, the main numbers and every
+  achievement (hidden ones masked until earned) and saves up to 3 shown badges;
+  pressing an earned badge shows or hides it. A public profile adds kills, play
+  time, bosses, the streak and the shown badges.
 
 ### 15.8 Phase H: ship colours
 

@@ -997,13 +997,13 @@ the Assist boards and never compete with unassisted runs.
    offline and can only enter the device board.
 2. On Game Over or Victory the run is submitted with the name, score, level
    reached, mode, bosses defeated, play time and assist flag.
-3. The Game Over modal shows the global rank, or "Saved, will upload when
-   online" when the request failed. Pending runs retry on the next launch
-   while their ticket is valid (24 h).
+3. The Game Over window shows the place on the shared board, or "Saved, will
+   upload when online" when the request failed. Pending runs retry on the next
+   launch while their ticket is valid (24 h).
 4. The top bar shows the global best score and, on the tag of their rank, its
    holder; the device best is the fallback when offline.
-5. The High Score modal has tabs: Campaign, Survival, Weekly, Assist, This
-   device.
+5. The High scores window has a page each for: Campaign, Survival, Weekly,
+   Assist, This device.
 
 #### Fair play rules (server side)
 
@@ -1093,7 +1093,7 @@ Accessibility rules win over every other design rule.
 - **Assist mode (optional).** Game speed 0.8 and +2 starting lives; scores
   are flagged "assist" and ranked on separate Assist boards (14.1).
 - **Readable text option.** Swap Press Start 2P for a readable fallback
-  font in long texts (rules modal).
+  font in long texts (windows of the holoscreen).
 
 ## 17. Feedback map (audio and visual)
 
@@ -1443,12 +1443,13 @@ requirement), **project** (a rule of `CLAUDE.md` or `.claude/rules/`) or
   Survival run; Veteran, an Elite Ace registered for more than one year. The
   Elite Ace badge stays when a new run starts. A rank is for display only and
   gives no rights.
-- Built in v0.58.0, all styles: the common dialog buttons are icons. Their label
-  is a tooltip on hover and keyboard focus, a caption on touch screens, and
-  always the accessible name. Retro paints them in pixels on a canvas, Modern
-  masks SVG icons, and Futuristic uses prepared images. Every dialog has a close
-  button in its top right corner, except the perk choice and the fatal error,
-  which need a decision.
+- Built in v0.85.0, all styles: every window stands in the green holoscreen of the
+  cockpit, and over the dimmed picture during a run (`js/modules/ui/holo/`). Its
+  pages stand on the left and its buttons carry words; long lists turn with
+  arrows. Settings has only the pages the device can use, and How to play shows
+  each item as the style draws it. Every window has a close button in its top
+  right corner, except the perk choice and the fatal error, which need a
+  decision. The icon buttons of v0.58.0 remain on the console only.
 - Built in v0.82.0, all styles: the start screen is the cockpit of the ship, in
   the same layout for each style (`js/modules/ui/cockpit/`). Every window opens
   from its console. Campaign and Survival start at once when there is nothing to

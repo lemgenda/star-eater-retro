@@ -76,15 +76,15 @@ describe('HUD cues', () => {
   });
 });
 
-describe('perk totals', () => {
-  it('shows the total a held perk reaches with this pick', () => {
+describe('perk picks', () => {
+  it('shows how often each perk was picked, of how often it can be', () => {
     const magnet = cfg.endless.perks.list.find((p) => p.id === 'magnet');
     if (magnet === undefined) throw new Error('Config has no magnet perk');
     const modal = new PerkModal(cfg, new ModalController());
     const picked = modal.choose(['magnet', 'salvager'], { magnet: 2 }, 'miniBoss');
     const buttons = byId('perk-choices', HTMLElement).querySelectorAll('button');
-    expect(buttons[0]?.querySelector('.perk-held')?.textContent).toBe(`Magnet x3: Pickup radius +${String(Math.round(magnet.value * 300))}%`);
-    expect(buttons[1]?.querySelector('.perk-held')?.textContent).toBe('');
+    expect(buttons[0]?.querySelector('small')?.textContent).toBe(`Picked 2 of ${String(magnet.maxPicks)}`);
+    expect(buttons[1]?.querySelector('small')?.textContent).toMatch(/^Picked 0 of/u);
     buttons[0]?.click();
     return expect(picked).resolves.toBe('magnet');
   });
@@ -94,7 +94,7 @@ describe('game over note', () => {
   function dialogs() {
     const session = { finish: vi.fn(() => Promise.resolve({ status: 'offline', localRank: null } as const)), continueRun: vi.fn(), continueIntoEndless: vi.fn(), quitToTitle: vi.fn() } satisfies RunEndSession;
     const modals = new ModalController();
-    return { modals, view: new RunEndDialogs({ modals, session, scoreSubmitted: vi.fn(), backToTitle: () => Promise.resolve(), summary: () => [], gate: { closed: false, prompt: vi.fn() }, santaSettled: () => Promise.resolve(true) }) };
+    return { modals, view: new RunEndDialogs({ modals, session, scoreSubmitted: vi.fn(), backToTitle: () => Promise.resolve(), again: () => Promise.resolve(), tiles: () => [], summary: () => [], gate: { closed: false, prompt: vi.fn() }, santaSettled: () => Promise.resolve(true) }) };
   }
 
   it('says where a continue starts and what it keeps', async () => {

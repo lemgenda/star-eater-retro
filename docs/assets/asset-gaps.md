@@ -15,16 +15,17 @@ files under `assets/`. The manifest is the file-level source of truth.
   `assets/images/styles/futuristic/ships/{player,xmas}/` by production and
   sandbox.
 - The Futuristic folder holds 323 files, 15.59 MiB:
-  - 292 have the manifest status `active`; `asset-usage-map.md` lists them by
+  - 261 have the manifest status `active`; `asset-usage-map.md` lists them by
     kind.
-  - 31 have the status `unused`: 26 images of icon buttons that the start screen
-    of v0.82.0 replaced, and five icons of later game modes. Deleting them needs
-    the owner's word.
+  - 62 have the status `unused`: 52 images of icon buttons that the start screen
+    of v0.82.0 and the green windows of v0.85.0 replaced, five pieces of the old
+    windows, and five icons of later game modes. Deleting them needs the owner's
+    word; for 26 of the icon buttons it was given on 2026-12-26.
 - Modern keeps two older line icons of the present and the nickname token; Santa
   Adventure uses the solid ones.
 - 96 files that nothing loaded, 5.71 MiB, were deleted on 2026-12-26 at the
   request of the owner.
-- The active Futuristic files without the cockpit total 14.83 MiB of the 15 MiB
+- The active Futuristic files without the cockpit total 14.16 MiB of the 15 MiB
   that the owner set on 2026-12-24.
 - The pictures of the cockpit have a budget of their own of 2 MiB (owner,
   2026-12-26). They take 0.21 MiB, both styles together.

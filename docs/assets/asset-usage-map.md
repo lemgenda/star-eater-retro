@@ -101,16 +101,22 @@ four galaxy tiles) and 18 space objects. These facts about it are separate:
 `assets/images/styles/futuristic/` holds 323 files. The game loads the six
 chassis sheets, the 21 boss and enemy sprites, the 18 space objects, the 25
 background tiles, 25 collectables, 12 projectile sheets, eight enemy beams, four
-player beams, six ion bursts, two explosion strips, 13 boss effects, 53 HUD
-elements, 26 icon button images, two mode icons, five mission icons, 25 hangar
-images, the 40 pictures of the cockpit (the background, 37 button images and two
-switches) and the popup frame: 292 files. The other 31 are not shown:
+player beams, six ion bursts, two explosion strips, 13 boss effects, 48 HUD
+elements, two mode icons, five mission icons, 25 hangar images, the 40 pictures
+of the cockpit (the background, 37 button images and two switches) and the popup
+frame: 261 files. The other 62 are not shown:
 
-- 24 icon button images of the start window before v0.82.0. The console of the
-  cockpit has buttons of its own;
-- five icons of later game modes;
-- the two images of the `load-game` icon button, because the popup of a game
-  mode offers the saved games.
+- all 52 icon button images in `hud/icon-buttons/`: the console of the cockpit has
+  buttons of its own (v0.82.0), and the green windows have words on their
+  buttons (v0.85.0);
+- five pieces of the old windows in `hud/hud-elements/`: `important-hover`,
+  `main-modal-window`, `main-modal-window-close`, `slider` and `textbox`
+  (v0.85.0);
+- five icons of later game modes.
+
+In `modern/hud/icon-buttons/`, seven drawings are unused since v0.85.0:
+`continue`, `finish-game`, `load-game`, `replay`, `reset`, `resume` and
+`save-game`. The owner decides about all of these files.
 
 Files that nothing used were deleted on 2026-12-26 at the request of the owner,
 who has a copy. The git history keeps them too.
@@ -185,12 +191,12 @@ in place pending owner confirmation.
   `futuristic/hud/hud-icons/` and `modern/hud/hud-icons/` hold the game-mode
   icons and the Survival mission icons, and the Futuristic one also the rank icons
   (`css/components/rank-tag.css`); `css/components/hud-modern.css` uses the Modern
-  ones as masks. `css/components/hud-futuristic.css` puts 41 of the
-  elements on the panels, counters, meters, dials, buttons, form controls and
-  dialogs of the Futuristic style; `js/modules/ui/modern-hud-icons.ts` swaps the
+  ones as masks. `css/components/hud-futuristic.css` puts 34 of the
+  elements on the panels, counters, meters, dials and buttons of the Futuristic
+  style; `js/modules/ui/modern-hud-icons.ts` swaps the
   HUD icons per style.
-- The icon buttons are mapped by `css/components/icon-buttons-futuristic.css`
-  and `css/components/icons-modern.css`.
+- The icons of the console are mapped by `css/components/icons-modern.css` in
+  Modern and `css/components/cockpit-futuristic-buttons.css` in Futuristic.
 - Branding files are referenced by the document metadata, app UI and
   supporting account/legal surfaces. Their individual references are listed
   in the manifest.

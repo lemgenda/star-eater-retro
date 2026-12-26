@@ -82,12 +82,12 @@ describe('run summary', () => {
     expect(summary.lines()[0]?.value).toBe('2');
   });
 
-  it('leaves continues out of a campaign run and says none for nothing gained', () => {
+  it('shows only what was gained; the tiles hold time, enemies and bosses', () => {
     const summary = new RunSummary();
     summary.attach(newWorld(), new EventBus<GameEvents>());
     const lines = summary.lines();
-    expect(lines).toHaveLength(4);
-    expect(lines[2]?.value).toBe('none');
+    expect(lines).toEqual([{ label: 'Levels cleared', value: '0' }]);
+    expect(summary.tiles().map((line) => line.value)).toEqual(['0 min', '0', '0']);
   });
 
   it('shows on the result screen, not on the continue choice', async () => {
@@ -98,7 +98,7 @@ describe('run summary', () => {
       continueIntoEndless: vi.fn(),
       quitToTitle: vi.fn(),
     } satisfies RunEndSession;
-    const view = new RunEndDialogs({ modals, session, scoreSubmitted: vi.fn(), backToTitle: () => Promise.resolve(), summary: () => [{ label: 'Levels cleared', value: '3' }], gate: { closed: false, prompt: vi.fn() }, santaSettled: () => Promise.resolve(true) });
+    const view = new RunEndDialogs({ modals, session, scoreSubmitted: vi.fn(), backToTitle: () => Promise.resolve(), again: () => Promise.resolve(), tiles: () => [], summary: () => [{ label: 'Levels cleared', value: '3' }], gate: { closed: false, prompt: vi.fn() }, santaSettled: () => Promise.resolve(true) });
     const box = byId('over-summary', HTMLElement);
     const choice = view.gameOver(newWorld({ mode: 'endless' }), true);
     expect(box.hidden).toBe(true);

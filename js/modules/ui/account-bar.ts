@@ -43,15 +43,13 @@ export class AccountBar {
   /**
    * `onChange` hears every sign-in and sign-out, for example to show admin
    * play tools; `onProfile` hears the profile after a sign-in and every
-   * profile load or save (null when signed out), for the ship's look;
-   * `onHangar` opens the hangar from the profile.
+   * profile load or save (null when signed out), for the ship's look.
    */
   constructor(
     apiBase: string,
     modals: ModalController,
     onChange: (me: Me | null) => void = () => undefined,
     onProfile: (profile: Profile | null) => void = () => undefined,
-    onHangar: () => void = () => undefined,
   ) {
     this.#api = new AccountsApi(apiBase);
     this.#onChange = onChange;
@@ -93,7 +91,6 @@ export class AccountBar {
         detach(stats.load(), 'stats.loadRejected');
       },
       onProfile: this.#onProfile,
-      onHangar,
     });
     this.#signOut.addEventListener('click', () => {
       detach(this.#dialogs.signOut(), 'accounts.signOutRejected');

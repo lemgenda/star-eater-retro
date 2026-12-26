@@ -36,6 +36,65 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.85.0] - 2026-12-26
+
+#### Features & Architecture (v0.85.0)
+
+- **[FEAT] UI: Every Window in the Green Holoscreen**
+  (`js/modules/ui/holo/`, `css/components/holo.css`,
+  `css/components/holo-parts.css`, `index.html`)
+  - **Mechanism**: `HoloPages` turns the pages of a window with tabs, steps
+    (`data-step`) and ways back (`data-back`), and returns the focus to what
+    opened a step. `HoloPager` cuts a long list into pages of as many entries as
+    fit. `HoloPlacer` puts a window where the start window stands, higher on low
+    screens, and in the middle of the picture during a run; an upright phone gets
+    a sheet that scrolls. `ModalController` covers the window below another one.
+  - **Control Planes**: Settings, How to play, High scores, Profile, Sign in and
+    Sign up (`#dlg-account`), Staff tools, Santa Adventure, Hangar while signed
+    out, Pause, Game over, The End, the perk choice and all questions.
+  - **Invariants & Config**: one layout for the three styles, approved by the
+    owner on 2026-12-26. The start window and the ship hangar (`#dlg-bay`) keep
+    their look. Icon buttons remain on the console only.
+  - **Status**: `ACTIVE`
+- **[FEAT] UI: Settings Show Only What the Device Can Use**
+  (`js/modules/ui/device-controls.ts`, `js/modules/ui/settings-modal.ts`)
+  - **Mechanism**: the page Keys needs a mouse or trackpad as main pointer, or one
+    key of a real keyboard; the page Touch needs a touch screen. The single-key
+    shortcuts follow Keys.
+  - **Control Planes**: `#settings-tab-keys`, `#settings-tab-touch`.
+  - **Invariants & Config**: hiding a setting never changes its value.
+  - **Status**: `ACTIVE`
+- **[FEAT] UI: How to Play Shows the Items**
+  (`js/modules/ui/rules-modal.ts`)
+  - **Mechanism**: each item is drawn on a canvas by the `SpriteCache` of the run,
+    in the style on show, each time the window opens.
+  - **Control Planes**: `#dlg-rules`, page Stars.
+  - **Invariants & Config**: 48 px pictures; 96 px drawn in Modern and Futuristic.
+  - **Status**: `ACTIVE`
+- **[FEAT] UI: Pause and Game Over With the Numbers of the Run**
+  (`js/modules/ui/pause-window.ts`, `js/modules/ui/run-end-dialogs.ts`)
+  - **Mechanism**: Pause lists level, score, lives or hull, and time. Game over
+    adds enemies, bosses and the place on the board as tiles. "Play again" starts
+    the same mode at once; "Back to the cockpit" leads to the start screen.
+  - **Control Planes**: `#dlg-pause`, `#over-again`, `#over-finish`.
+  - **Invariants & Config**: the summary leaves out what was not gained.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.85.0)
+
+- **[BOUNDARY] UI: High Scores Without Dates**
+  (`js/modules/ui/high-score-modal.ts`)
+  - **Limitation**: the table has rank, name, score and level; the mark for assist
+    and the number of continues stand after the name. The date has no room beside
+    the pages in any style and is no longer shown.
+  - **Enforcement**: `tests/dom/dialogs.test.ts` counts four columns.
+- **[BOUNDARY] Assets: Pictures Without a Use Stay for Now**
+  (`tests/unit/futuristic-icon-buttons.test.ts`)
+  - **Limitation**: the painted window frames, form controls and icon buttons of
+    the old windows are no longer loaded. They stay until the owner agrees to
+    delete them; `docs/assets/asset-usage-map.md` lists them.
+  - **Enforcement**: None - the files are not part of the page.
+
 ### [v0.84.0] - 2026-12-26
 
 #### Features & Architecture (v0.84.0)

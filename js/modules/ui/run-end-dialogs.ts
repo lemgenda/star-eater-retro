@@ -5,12 +5,13 @@
 import { errorContext, logger } from '../core/logger.ts';
 import type { GameSession } from '../app/game-session.ts';
 import type { SubmitOutcome } from '../leaderboard/leaderboard-service.ts';
-import type { World } from '../world/types.ts';
-import { byId, labelOf, make, setText } from './dom.ts';
-import { t } from './i18n.ts';
+import type { GameMode, World } from '../world/types.ts';
+import { byId, make, setText } from './dom.ts';
+import { getLocale, t } from './i18n.ts';
 import type { ModalController } from './modal-controller.ts';
 import type { SurvivalGate } from './survival-gate.ts';
 import type { SummaryLine } from './run-summary.ts';
+import type { StringKey } from './strings-en.ts';
 
 export type RunEndSession = Pick<GameSession, 'finish' | 'continueRun' | 'continueIntoEndless' | 'quitToTitle'>;
 
@@ -21,20 +22,28 @@ export interface RunEndOptions {
   readonly scoreSubmitted: () => void;
   /** The run is over and closed: show the title screen. */
   readonly backToTitle: () => Promise<void>;
+  /** The run is over and closed: start the same mode again at once. */
+  readonly again: (mode: GameMode) => Promise<void>;
   /** What the run achieved, for the result screen. */
   readonly summary: () => readonly SummaryLine[];
+  /** Time, enemies and bosses of the run. */
+  readonly tiles: () => readonly SummaryLine[];
   /** Sends a guest to registration before Survival. */
   readonly gate: Pick<SurvivalGate, 'closed' | 'prompt'>;
   /** Santa Adventure: resolves true once the server has the end of the run. */
   readonly santaSettled: () => Promise<boolean>;
 }
 
+/** The place on the shared board, or a dash without one. */
+const boardPlace = (outcome: SubmitOutcome): string =>
+  outcome.status === 'ranked' && outcome.result.rank !== null ? outcome.result.rank.toString() : '-';
+
 /** The result line for a submitted run. */
 export function overStatus(outcome: SubmitOutcome): string {
   const local = outcome.localRank === null ? '' : ` ${t('over.localRank', { rank: outcome.localRank })}`;
   switch (outcome.status) {
     case 'ranked':
-      return `${outcome.result.rank === null ? '' : t('over.rank', { rank: outcome.result.rank })}${local}`;
+      return local.trim();
     case 'pending':
       return `${t('over.pending')}${local}`;
     case 'offline':
@@ -56,19 +65,24 @@ export function assistHint(world: World): string {
   return early && !world.run.assist ? t('over.assistHint', { lives: world.config.rules.player.assistLives }) : '';
 }
 
+function pair(line: SummaryLine): HTMLElement {
+  const group = make('div');
+  group.append(make('dt', line.label), make('dd', line.value));
+  return group;
+}
+
 export class RunEndDialogs {
   readonly #o: RunEndOptions;
   readonly #over = byId('dlg-over', HTMLDialogElement);
-  readonly #score = byId('over-score', HTMLElement);
-  readonly #level = byId('over-level', HTMLElement);
+  readonly #tiles = byId('over-tiles', HTMLElement);
   readonly #continue = byId('over-continue', HTMLButtonElement);
   readonly #finish = byId('over-finish', HTMLButtonElement);
+  readonly #again = byId('over-again', HTMLButtonElement);
   readonly #status = byId('over-status', HTMLElement);
   readonly #note = byId('over-note', HTMLElement);
   readonly #summary = byId('over-summary', HTMLElement);
   readonly #end = byId('dlg-end', HTMLDialogElement);
-  readonly #endScore = byId('end-score', HTMLElement);
-  readonly #endStatus = byId('end-status', HTMLElement);
+  readonly #endTiles = byId('end-tiles', HTMLElement);
 
   constructor(options: RunEndOptions) {
     this.#o = options;
@@ -84,15 +98,15 @@ export class RunEndDialogs {
       await this.#result(world, false);
       return;
     }
-    setText(this.#score, t('over.score', { score: world.run.bestScore }));
-    setText(this.#level, t('over.level', { level: world.run.level }));
+    this.#showTiles(this.#tiles, t('hud.score'), world.run.bestScore, world.run.level);
     setText(this.#status, '');
     const checkpoint = world.run.checkpoint;
     this.#setNote(checkpoint === null ? '' : t('over.continueNote', { level: checkpoint.level, score: checkpoint.score }));
     this.#showSummary([]);
     this.#continue.hidden = false;
-    setText(labelOf(this.#continue), t('over.continue', { level: world.run.checkpoint?.level ?? world.run.level }));
-    setText(labelOf(this.#finish), t('over.finish'));
+    this.#again.hidden = true;
+    setText(this.#continue, t('over.continue', { level: world.run.checkpoint?.level ?? world.run.level }));
+    this.#nameFinish('over.finish');
     const choice = await this.#o.modals.open(this.#over, { dismissable: false });
     if (choice === 'continue') this.#o.session.continueRun();
     else await this.#result(world, false);
@@ -103,8 +117,7 @@ export class RunEndDialogs {
    * wants to go on keeps the victory and is asked to register on the title.
    */
   async victory(world: World): Promise<void> {
-    setText(this.#endScore, t('over.score', { score: world.run.score }));
-    setText(this.#endStatus, '');
+    this.#showTiles(this.#endTiles, t('hud.score'), world.run.score, world.run.level);
     const choice = await this.#o.modals.open(this.#end, { dismissable: false });
     if (choice === 'endless' && !this.#o.gate.closed) this.#o.session.continueIntoEndless();
     else await this.#result(world, true, choice === 'endless');
@@ -112,12 +125,13 @@ export class RunEndDialogs {
 
   /** The lives of the day are gone; the run itself goes on tomorrow. */
   async #santa(world: World): Promise<void> {
-    setText(this.#score, t('santa.overPresents', { count: world.run.bestScore }));
-    setText(this.#level, t('over.level', { level: world.run.level }));
+    this.#showTiles(this.#tiles, t('santa.presents'), world.run.bestScore, world.run.level);
     this.#continue.hidden = true;
+    // The next lives come at midnight.
+    this.#again.hidden = true;
     this.#setNote(t('santa.overNote', { level: world.run.level }));
     this.#showSummary(this.#o.summary());
-    setText(labelOf(this.#finish), t('over.again'));
+    this.#nameFinish('over.back');
     setText(this.#status, t('over.submitting'));
     const pending = this.#o.modals.open(this.#over, { dismissable: false });
     setText(this.#status, t((await this.#o.santaSettled()) ? 'santa.overKept' : 'santa.overWaiting'));
@@ -127,8 +141,21 @@ export class RunEndDialogs {
   }
 
   #showSummary(lines: readonly SummaryLine[]): void {
-    this.#summary.replaceChildren(...lines.flatMap((line) => [make('dt', line.label), make('dd', line.value)]));
+    this.#summary.replaceChildren(...lines.map(pair));
     this.#summary.hidden = lines.length === 0;
+  }
+
+  #showTiles(tiles: HTMLElement, points: string, score: number, level: number, place: string | null = null): void {
+    const count = new Intl.NumberFormat(getLocale());
+    const lines = [{ label: points, value: count.format(score) }, { label: t('hud.level'), value: count.format(level) }, ...this.#o.tiles()];
+    if (place !== null) lines.push({ label: t('over.place'), value: place });
+    tiles.replaceChildren(...lines.map(pair));
+  }
+
+  /** The key stays on the button, so a language change reaches it. */
+  #nameFinish(key: StringKey): void {
+    this.#finish.dataset['i18n'] = key;
+    setText(this.#finish, t(key));
   }
 
   #setNote(text: string): void {
@@ -137,23 +164,32 @@ export class RunEndDialogs {
   }
 
   async #result(world: World, victory: boolean, wantsSurvival = false): Promise<void> {
-    setText(this.#score, t('over.score', { score: world.run.bestScore }));
-    setText(this.#level, t('over.level', { level: world.run.maxLevel }));
+    const show = (place: string): void => {
+      this.#showTiles(this.#tiles, t('hud.score'), world.run.bestScore, world.run.maxLevel, place);
+    };
+    show('-');
     this.#continue.hidden = true;
+    this.#again.hidden = false;
     this.#setNote(victory ? '' : assistHint(world));
     this.#showSummary(this.#o.summary());
-    setText(labelOf(this.#finish), t('over.again'));
+    this.#nameFinish('over.back');
     setText(this.#status, t('over.submitting'));
     const pending = this.#o.modals.open(this.#over, { dismissable: false });
     try {
-      setText(this.#status, overStatus(await this.#o.session.finish(victory)));
+      const outcome = await this.#o.session.finish(victory);
+      show(boardPlace(outcome));
+      setText(this.#status, overStatus(outcome));
     } catch (error) {
       logger.error('run.finishFailed', errorContext(error));
       setText(this.#status, t('over.pending'));
     }
     this.#o.scoreSubmitted();
-    await pending;
+    const choice = await pending;
     this.#o.session.quitToTitle();
+    if (choice === 'again') {
+      await this.#o.again(world.run.startMode);
+      return;
+    }
     const title = this.#o.backToTitle();
     if (wantsSurvival) this.#o.gate.prompt();
     await title;

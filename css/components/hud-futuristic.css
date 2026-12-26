@@ -16,12 +16,10 @@ body[data-style="futuristic"] {
   --hud-alert: url("../../assets/images/styles/futuristic/hud/hud-elements/critical-normal.webp");
   --hud-button: url("../../assets/images/styles/futuristic/hud/hud-elements/standard-normal.webp");
   --hud-button-hover: url("../../assets/images/styles/futuristic/hud/hud-elements/standard-hover.webp");
-  --hud-gold-hover: url("../../assets/images/styles/futuristic/hud/hud-elements/important-hover.webp");
 
   /* Button images: 12 px of glow round the metal, so the frame is drawn that far outside the box. */
   --hud-unit: 0.035rem;
   --hud-frame: 25 32 / calc(25 * var(--hud-unit)) calc(32 * var(--hud-unit)) / calc(12 * var(--hud-unit));
-  --hud-field: url("../../assets/images/styles/futuristic/hud/hud-elements/textbox.webp");
 
   /*
    * The height of every item except the round gauges, which are larger. The images have clear edges of
@@ -440,39 +438,6 @@ body[data-style="futuristic"] {
     background: none;
   }
 
-  /* Dialogs and notices */
-  .modal {
-    --surface-2: #2b4452;
-
-    /* Drawn size of one source pixel of the frame. */
-    --frame-px: 0.0221rem;
-
-    border: solid transparent;
-    border-width: 2.4rem 1.3rem 1.2rem;
-    border-image: url("../../assets/images/styles/futuristic/hud/hud-elements/main-modal-window.webp") 122 124 72 / calc(122 * var(--frame-px)) calc(124 * var(--frame-px)) calc(72 * var(--frame-px));
-    background: var(--hud-ink) padding-box;
-    box-shadow: none;
-  }
-
-  /* This frame has a socket in its corner, 148 source pixels square, for the close button. */
-  .modal:has(> .modal-close) {
-    border-image: url("../../assets/images/styles/futuristic/hud/hud-elements/main-modal-window-close.webp") 148 148 72 124 / calc(148 * var(--frame-px)) calc(148 * var(--frame-px)) calc(72 * var(--frame-px)) calc(124 * var(--frame-px));
-  }
-
-  /* The body scrolls below the socket. */
-  .modal:has(> .modal-close) > .modal-body {
-    margin-block-start: 0.85rem;
-    padding-block-start: 0.65rem;
-  }
-
-  /* The centre of the socket is 74 source pixels from both outer edges, the button image 132 wide. */
-  .modal > .modal-close {
-    --icon-size: calc(132 * var(--frame-px));
-
-    inset-block-start: calc(8 * var(--frame-px) - 2.4rem);
-    inset-inline-end: calc(8 * var(--frame-px) - 1.3rem);
-  }
-
   .notice {
     border: 0.45rem solid transparent;
     border-radius: 0;
@@ -480,7 +445,7 @@ body[data-style="futuristic"] {
     background: var(--hud-gold-ink) padding-box;
   }
 
-  .button:not(.icon-action) {
+  .button {
     border: 0.45rem solid transparent;
     border-radius: 0;
     border-image: var(--hud-button) var(--hud-frame);
@@ -488,20 +453,9 @@ body[data-style="futuristic"] {
     box-shadow: none;
   }
 
-  .button-primary:not(.icon-action) {
-    border-image: var(--hud-gold) var(--hud-frame);
-    background: #5a4326 padding-box;
-    color: var(--text);
-  }
-
-  .button:not(:disabled, .icon-action):hover {
+  .button:not(:disabled):hover {
     border-image-source: var(--hud-button-hover);
     background-color: #234e66;
-  }
-
-  .button-primary:not(:disabled, .icon-action):hover {
-    border-image-source: var(--hud-gold-hover);
-    background-color: #6b461a;
   }
 
   .icon-button:hover,
@@ -535,62 +489,6 @@ body[data-style="futuristic"] {
     opacity: 0.5;
   }
 
-  .field input:is([type="text"], [type="number"], [type="email"], [type="password"]),
-  .field select {
-    border: 0.45rem solid transparent;
-    border-radius: 0;
-    border-image: var(--hud-field) 12 16 / 0.5rem 0.65rem;
-    background: var(--hud-ink) padding-box;
-  }
-
-  .field select {
-    padding-inline-end: 2.4rem;
-    border-image: url("../../assets/images/styles/futuristic/hud/hud-elements/dropdown.webp") 12 48 12 16 / 0.5rem 2.2rem 0.5rem 0.65rem;
-    appearance: none;
-  }
-
-  .field select option {
-    background: var(--hud-ink);
-  }
-
-  .field input[type="range"] {
-    background: none;
-    appearance: none;
-  }
-
-  .field input[type="range"]::-webkit-slider-runnable-track {
-    height: 36px;
-    border: 12px solid transparent;
-    border-inline-width: 0;
-    border-image: var(--hud-field) 14 16 / 12px;
-    background: var(--hud-ink) padding-box;
-  }
-
-  .field input[type="range"]::-moz-range-track {
-    height: 12px;
-    border: 12px solid transparent;
-    border-inline-width: 0;
-    border-image: var(--hud-field) 14 16 / 12px;
-    background: var(--hud-ink) padding-box;
-  }
-
-  /* The knob of the supplied slider, cut out of its middle. */
-  .field input[type="range"]::-webkit-slider-thumb {
-    width: 30px;
-    height: 36px;
-    margin-block-start: -12px;
-    background: url("../../assets/images/styles/futuristic/hud/hud-elements/slider.webp") -106px 0 / 244px 36px no-repeat;
-    appearance: none;
-  }
-
-  .field input[type="range"]::-moz-range-thumb {
-    width: 30px;
-    height: 36px;
-    border: 0;
-    border-radius: 0;
-    background: url("../../assets/images/styles/futuristic/hud/hud-elements/slider.webp") -106px 0 / 244px 36px no-repeat;
-  }
-
   @media (width <= 48rem) {
     --hud-bar: 1.7rem;
     --hud-dial: 2.6rem;
@@ -605,21 +503,6 @@ body[data-style="futuristic"] {
 
     .hud-meter {
       width: calc(var(--hud-bar) * 4.2);
-    }
-
-    .modal {
-      --frame-px: 0.0168rem;
-
-      border-width: 1.8rem 0.9rem 0.8rem;
-    }
-
-    .modal > .modal-close {
-      inset-block-start: calc(8 * var(--frame-px) - 1.8rem);
-      inset-inline-end: calc(8 * var(--frame-px) - 0.9rem);
-    }
-
-    .modal > .modal-body {
-      padding-inline: 1rem;
     }
   }
 }

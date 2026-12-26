@@ -18,6 +18,8 @@ import { logRecords } from '../setup.ts';
 const SECRET = 'a'.repeat(43);
 const text = (id: string): string => byId(id, HTMLElement).textContent;
 const isOpen = (id: string): boolean => byId(id, HTMLDialogElement).open;
+/** One page of the sign-in window is on show. */
+const shows = (page: string): boolean => isOpen('dlg-account') && !byId(page, HTMLElement).hidden;
 const submit = (id: string): void => {
   byId(id, HTMLFormElement).dispatchEvent(new Event('submit', { cancelable: true }));
 };
@@ -73,13 +75,13 @@ describe('AuthDialogs', () => {
     const backend = new FakeBackend().on('POST', '/auth/login', me());
     const { dialogs, accounts } = make(backend);
     dialogs.openSignIn();
-    expect(isOpen('dlg-login')).toBe(true);
-    click('login-signup');
-    expect(isOpen('dlg-signup')).toBe(true);
-    click('signup-login');
+    expect(shows('login-page')).toBe(true);
+    click('account-tab-signup');
+    expect(shows('signup-page')).toBe(true);
+    click('account-tab-login');
     click('login-forgot');
-    expect(isOpen('dlg-forgot')).toBe(true);
-    byId('dlg-forgot', HTMLDialogElement).close();
+    expect(shows('forgot-page')).toBe(true);
+    byId('dlg-account', HTMLDialogElement).close();
     dialogs.openSignIn();
     type('login-email', 'comet@example.com');
     type('login-password', 'correct horse battery');
@@ -87,7 +89,7 @@ describe('AuthDialogs', () => {
     await vi.waitFor(() => {
       expect(accounts).toEqual([me()]);
     });
-    expect(isOpen('dlg-login')).toBe(false);
+    expect(shows('login-page')).toBe(false);
     expect(byId('login-password', HTMLInputElement).value).toBe('');
   });
 
@@ -133,7 +135,7 @@ describe('AuthDialogs', () => {
     type('login-email', 'new@example.com');
     click('login-link');
     await vi.waitFor(() => {
-      expect(isOpen('dlg-login')).toBe(false);
+      expect(shows('login-page')).toBe(false);
     });
     expect(backend.sent('POST', '/auth/login-link')).toHaveLength(1);
   });
@@ -144,7 +146,7 @@ describe('AuthDialogs', () => {
       .on('POST', '/auth/setup', { next: 'signedIn' });
     const { dialogs } = make(backend);
     await dialogs.handleLink({ purpose: 'setup', token: SECRET });
-    expect(isOpen('dlg-setup')).toBe(true);
+    expect(shows('setup-page')).toBe(true);
     expect(byId('setup-consents', HTMLElement).hidden).toBe(false);
     expect(byId('setup-consent', HTMLInputElement).required).toBe(true);
     type('setup-nickname', 'Comet');
@@ -156,7 +158,7 @@ describe('AuthDialogs', () => {
     expect(backend.sent('POST', '/auth/setup')[0]?.body).toMatchObject({ nickname: 'Comet', consent: true, age16: true });
     byId('dlg-auth-message', HTMLDialogElement).close();
     await vi.waitFor(() => {
-      expect(isOpen('dlg-login')).toBe(true);
+      expect(shows('login-page')).toBe(true);
     });
   });
 
@@ -171,7 +173,7 @@ describe('AuthDialogs', () => {
     expect(accounts).toEqual([me()]);
 
     await dialogs.handleLink({ purpose: 'reset', token: SECRET });
-    expect(isOpen('dlg-reset')).toBe(true);
+    expect(shows('reset-page')).toBe(true);
     expect(byId('reset-username', HTMLInputElement).value).toBe('new@example.com');
     expect(byId('reset-username', HTMLInputElement).autocomplete).toBe('username');
     type('reset-password', 'correct horse battery');
@@ -183,9 +185,9 @@ describe('AuthDialogs', () => {
     expect(backend.sent('POST', '/auth/reset')[0]?.body).toMatchObject({ token: SECRET });
     byId('dlg-auth-message', HTMLDialogElement).close();
     await vi.waitFor(() => {
-      expect(isOpen('dlg-login')).toBe(true);
+      expect(shows('login-page')).toBe(true);
     });
-    byId('dlg-login', HTMLDialogElement).close();
+    byId('dlg-account', HTMLDialogElement).close();
 
     const confirmed = dialogs.handleLink({ purpose: 'email-change', token: SECRET });
     await vi.waitFor(() => {
@@ -241,7 +243,6 @@ describe('ProfileDialog', () => {
       onSignedOut: () => events.push('signedOut'),
       onRenamed: (name) => events.push(`renamed:${name}`),
       onOpened: () => events.push('opened'),
-      onHangar: () => events.push('hangar'),
       onProfile: (p) => profiles.push(p),
     });
     return { backend, dialog, messages, events, profiles };
@@ -254,14 +255,14 @@ describe('ProfileDialog', () => {
     return h;
   };
 
-  it('shows the profile, the hangar button and the signed-in devices', async () => {
+  it('shows the profile and the signed-in devices', async () => {
     document.body.dataset['style'] = 'modern';
     const h = await opened(new FakeBackend());
     expect(isOpen('dlg-profile')).toBe(true);
     expect(h.events).toEqual(['opened']);
     expect(h.profiles).toHaveLength(1);
-    expect(text('profile-title')).toBe('Comet');
-    expect(text('profile-meta')).toContain('comet@example.com');
+    expect(text('profile-name')).toBe('Comet');
+    expect(text('profile-email')).toBe('comet@example.com');
     for (const id of ['password-username', 'email-username', 'mfa-username', 'delete-username']) {
       expect(byId(id, HTMLInputElement).value).toBe('comet@example.com');
     }
@@ -271,8 +272,7 @@ describe('ProfileDialog', () => {
     expect(items).toHaveLength(2);
     expect(items[0]?.querySelector('button')).toBeNull();
     expect(items[1]?.querySelector('button')).not.toBeNull();
-    click('profile-hangar');
-    expect(h.events).toEqual(['opened', 'hangar']);
+    expect(text('profile-device-count')).toBe('2');
     byId('dlg-profile', HTMLDialogElement).close();
     expect(isOpen('dlg-profile')).toBe(false);
   });
@@ -295,10 +295,11 @@ describe('ProfileDialog', () => {
     const backend = new FakeBackend();
     backend.on('PATCH', '/me/profile', (body: unknown) => profile({ ...(body as Partial<Profile>) }));
     const h = await opened(backend);
+    const before = byId('profile-avatar', HTMLElement).innerHTML;
     click('profile-reroll');
     type('profile-nickname', 'Nova');
     byId('profile-country', HTMLSelectElement).value = '';
-    expect(byId('profile-avatar-new', HTMLElement).innerHTML).not.toBe(byId('profile-avatar', HTMLElement).innerHTML);
+    expect(byId('profile-avatar', HTMLElement).innerHTML).not.toBe(before);
     setLocale('hr');
     submit('profile-form');
     await vi.waitFor(() => {
@@ -375,16 +376,16 @@ describe('ProfileDialog', () => {
 
     await h.dialog.open();
     click('profile-delete');
-    expect(isOpen('dlg-delete')).toBe(true);
+    expect(byId('delete-page', HTMLElement).hidden).toBe(false);
     click('delete-cancel');
-    expect(isOpen('dlg-delete')).toBe(false);
+    expect(byId('delete-page', HTMLElement).hidden).toBe(true);
+    expect(text('profile-title')).toBe('Profile');
     click('profile-delete');
     type('delete-password', 'old password words');
     submit('delete-form');
     await vi.waitFor(() => {
       expect(h.messages).toHaveLength(1);
     });
-    expect(isOpen('dlg-delete')).toBe(false);
     expect(isOpen('dlg-profile')).toBe(false);
     expect(h.events.filter((e) => e === 'signedOut')).toHaveLength(2);
   });
@@ -443,7 +444,7 @@ describe('AccountBar', () => {
     });
     expect(byId('intro-signin', HTMLButtonElement).hidden).toBe(false);
     click('intro-signin');
-    expect(isOpen('dlg-login')).toBe(true);
+    expect(shows('login-page')).toBe(true);
   });
 
   it('offers Sign up beside Sign in while nobody is signed in', async () => {
@@ -453,7 +454,7 @@ describe('AccountBar', () => {
     expect(byId('intro-register', HTMLButtonElement).hidden).toBe(false);
     expect(byId('intro-profile', HTMLButtonElement).hidden).toBe(true);
     click('intro-register');
-    expect(isOpen('dlg-signup')).toBe(true);
+    expect(shows('signup-page')).toBe(true);
   });
 
   it('lets the emails follow the language chosen in Settings', async () => {

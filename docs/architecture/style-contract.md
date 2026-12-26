@@ -73,6 +73,18 @@ interchangeable colour themes.
 - The buttons lie inside the painted panels and follow their tilt on every
   screen size. Windows open from this screen; none of them opens another.
 
+### Windows, approved by the owner on 2026-12-26
+
+- Every window stands in the green holoscreen, in the same layout for each style:
+  pages on the left, their words on the right, the main button at the lower
+  right. Retro has pixel corners and letters, Modern flat colours, Futuristic a
+  glow with scan lines. The hangar of the ships keeps its own look.
+- Nothing scrolls in a window at its designed sizes. A long list is cut into pages
+  with arrows. On an upright phone and with large text the window is a plain
+  sheet that scrolls.
+- During a run the same window stands over the dimmed picture. It has no picture
+  frames and no icon buttons: its buttons carry words.
+
 ### Cross-style rules
 
 - Do not use the visual reference games as asset sources; create or license

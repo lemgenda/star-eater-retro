@@ -1,11 +1,14 @@
 /* The Retro cockpit: painted pixels, the pixel font, square corners, movement in steps. */
 body[data-style="retro"] {
-  .cockpit {
-    --blue: #35d6ff;
-    --list-column: 230;
+  :is(.cockpit, .holo) {
     --holo-line: #2cff6e;
     --holo-fill: #002a12;
     --holo-title: #ffd700;
+  }
+
+  .cockpit {
+    --blue: #35d6ff;
+    --list-column: 230;
 
     font-size: calc(11 * var(--px));
     line-height: 1.65;
@@ -145,17 +148,19 @@ body[data-style="retro"] {
     text-align: center;
   }
 
-  .start-window {
+  .start-window,
+  .holo {
     border: 4px solid var(--holo-line);
     background: #00180a;
     clip-path: polygon(4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px), 0 4px, 4px 4px);
   }
 
-  .start-window[data-open] {
+  :is(.start-window[data-open], .holo[open]) {
     animation: holo-rows 300ms steps(5);
   }
 
-  .start-window::after {
+  .start-window::after,
+  .holo::after {
     position: absolute;
     inset: 0;
     background: repeating-linear-gradient(transparent 0 3px, rgb(0 0 0 / 28%) 3px 4px);
@@ -163,17 +168,17 @@ body[data-style="retro"] {
     pointer-events: none;
   }
 
-  .start-head {
+  .holo-head {
     border-block-end: 4px solid #0f7a34;
   }
 
-  .start-head > h2 {
+  .holo-head > h2 {
     font-size: calc(14 * var(--px));
     letter-spacing: 0;
   }
 
-  .start-close,
-  .start-tabs > button:not([aria-selected="true"]),
+  .holo-close,
+  :is(.start-tabs, .holo-tabs) > button:not([aria-selected="true"]),
   .start-name > input,
   .start-page .level-tier {
     border: 3px solid #0f7a34;
@@ -198,7 +203,7 @@ body[data-style="retro"] {
     padding-block: 2px;
   }
 
-  .cockpit[data-view="phone"] .start-head > h2 {
+  .cockpit[data-view="phone"] .holo-head > h2 {
     font-size: calc(12 * var(--px));
   }
 

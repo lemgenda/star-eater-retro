@@ -13,7 +13,6 @@ import { ChoicePopup } from '../../js/modules/ui/choice-popup.ts';
 import { byId } from '../../js/modules/ui/dom.ts';
 import { setLocale } from '../../js/modules/ui/i18n.ts';
 import { ModalController } from '../../js/modules/ui/modal-controller.ts';
-import { paintRetroIcons } from '../../js/modules/ui/retro-icon-buttons.ts';
 import { SaveSlotsView, slotNumber } from '../../js/modules/ui/save-slots-view.ts';
 import { installDialogs, loadIndexHtml } from '../helpers/dom-doubles.ts';
 import { logRecords } from '../setup.ts';
@@ -44,14 +43,13 @@ beforeEach(() => {
 });
 
 describe('SaveSlotsView', () => {
-  it('keeps the icon and the label of the Save button in the pause window', () => {
-    paintRetroIcons();
+  it('shows the Save button with the tokens that are left', () => {
     const { writer, view } = setup({ save: 2, load: 0 }, []);
     const button = byId('pause-save', HTMLButtonElement);
     view.renderSaveButton(true);
     expect(button.hidden).toBe(false);
-    expect(button.querySelector('canvas.retro-icon')).not.toBeNull();
-    expect(button.querySelector('.button-label')?.textContent).toBe('Save game (2 Save Tokens)');
+    expect(button.querySelector('span')?.textContent).toBe('Save game');
+    expect(byId('pause-tokens', HTMLElement).textContent).toBe('Save Tokens left: 2');
     view.renderSaveButton(false);
     expect(button.hidden).toBe(true);
     writer.may.mockReturnValue(false);

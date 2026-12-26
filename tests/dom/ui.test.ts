@@ -17,6 +17,8 @@ import { newWorld } from '../helpers/world.ts';
 // Vitest runs from the project root; jsdom gives modules an http: import.meta.url.
 const html = readFileSync(join(process.cwd(), 'index.html'), 'utf8');
 
+const DEVICE = { keys: true, touch: true };
+
 beforeEach(() => {
   document.documentElement.innerHTML = new DOMParser().parseFromString(html, 'text/html').documentElement.innerHTML;
   setLocale('en');
@@ -47,7 +49,7 @@ describe('index.html', () => {
 
   it('renders only one key control for Pause, Warp and Mute', () => {
     const settings = defaultSettings();
-    const modal = new SettingsModal({ get: () => settings, change: () => undefined, admin: () => true });
+    const modal = new SettingsModal({ get: () => settings, change: () => undefined, admin: () => true, device: DEVICE });
     modal.render();
     const rows = [...byId('keys-body', HTMLElement).querySelectorAll('tr')];
     const buttonsFor = (action: string): number =>

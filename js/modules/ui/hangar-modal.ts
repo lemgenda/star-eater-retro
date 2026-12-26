@@ -73,10 +73,13 @@ export class HangarModal {
   #table(owner: string, refs: readonly MasteryTrackRef[], profile: HangarSnapshot): HTMLElement {
     const uses = profile.counters[refs[0]?.counter ?? 'blasterShots'];
     const section = make('section', undefined, 'hangar-section');
-    section.append(
+    const head = make('div', undefined, 'hangar-section-head');
+    head.dataset['entry'] = '';
+    head.append(
       make('h3', dataLabel(`hangar.owner.${owner}`), 'hangar-section-title'),
       make('p', dataLabel(`hangar.uses.${owner}`, { uses: formatNumber(uses) }), 'hangar-section-uses'),
     );
+    section.append(head);
     const tracks = make('div', undefined, 'hangar-track-grid');
     section.append(tracks);
 
@@ -87,6 +90,7 @@ export class HangarModal {
       const badge = ref.track.badge;
       const earned = badge !== undefined && profile.badges.includes(badge);
       const card = make('article', undefined, 'hangar-track');
+      card.dataset['entry'] = '';
       card.append(make('h4', dataLabel(`hangar.stat.${ref.stat}`), 'hangar-track-title'));
       const metrics = make('dl', undefined, 'hangar-metrics');
       const values: readonly [string, string, boolean?][] = [
@@ -135,6 +139,7 @@ export class HangarModal {
     const goal = (ref.track.milestone * ms.rank) / ranks;
     const percent = Math.floor(Math.min(1, uses / goal) * 100);
     const card = make('li', undefined, 'hangar-milestone');
+    card.dataset['entry'] = '';
     const status = t(reached ? 'hangar.earned' : 'hangar.locked');
     card.append(
       make('h4', dataLabel(`hangar.milestone.${ms.id}`)),

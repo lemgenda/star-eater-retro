@@ -25,18 +25,6 @@ body[data-style="modern"] {
     mask-image: url("../../assets/images/styles/modern/hud/icon-buttons/campaign.svg");
   }
 
-  [data-icon="close"]::before {
-    mask-image: url("../../assets/images/styles/modern/hud/icon-buttons/close.svg");
-  }
-
-  [data-icon="continue"]::before {
-    mask-image: url("../../assets/images/styles/modern/hud/icon-buttons/continue.svg");
-  }
-
-  [data-icon="finish-game"]::before {
-    mask-image: url("../../assets/images/styles/modern/hud/icon-buttons/finish-game.svg");
-  }
-
   [data-icon="mute-all"]::before {
     mask-image: url("../../assets/images/styles/modern/hud/icon-buttons/mute-all.svg");
   }
@@ -73,10 +61,6 @@ body[data-style="modern"] {
     mask-image: url("../../assets/images/styles/modern/hud/icon-buttons/hotseat-coop.svg");
   }
 
-  [data-icon="load-game"]::before {
-    mask-image: url("../../assets/images/styles/modern/hud/icon-buttons/load-game.svg");
-  }
-
   [data-icon="log-in"]::before {
     mask-image: url("../../assets/images/styles/modern/hud/icon-buttons/log-in.svg");
   }
@@ -95,22 +79,6 @@ body[data-style="modern"] {
 
   [data-icon="register"]::before {
     mask-image: url("../../assets/images/styles/modern/hud/icon-buttons/register.svg");
-  }
-
-  [data-icon="replay"]::before {
-    mask-image: url("../../assets/images/styles/modern/hud/icon-buttons/replay.svg");
-  }
-
-  [data-icon="reset"]::before {
-    mask-image: url("../../assets/images/styles/modern/hud/icon-buttons/reset.svg");
-  }
-
-  [data-icon="resume"]::before {
-    mask-image: url("../../assets/images/styles/modern/hud/icon-buttons/resume.svg");
-  }
-
-  [data-icon="save-game"]::before {
-    mask-image: url("../../assets/images/styles/modern/hud/icon-buttons/save-game.svg");
   }
 
   [data-icon="skynet"]::before {

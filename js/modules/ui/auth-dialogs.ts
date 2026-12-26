@@ -1,6 +1,6 @@
 /**
- * Sign-up, sign-in, forgot-password, first-time setup and new-password
- * dialogs (docs/accounts-design.md, Section 4). Every form uses native
+ * The account window: sign-in and sign-up, with forgot-password, first-time
+ * setup and new-password as steps (docs/accounts-design.md, Section 4). Every form uses native
  * validation first; the Worker checks again and its error codes become
  * readable messages here.
  */
@@ -11,6 +11,7 @@ import { AccountsError, type AccountsErrorCode } from '../accounts/api-transport
 import type { AuthLink } from '../accounts/auth-link.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import { byId, setText } from './dom.ts';
+import { focusFirst, HoloPages } from './holo/holo-pages.ts';
 import { getLocale, t } from './i18n.ts';
 import type { ModalController } from './modal-controller.ts';
 import type { StringKey } from './strings-en.ts';
@@ -25,13 +26,13 @@ export interface AuthDialogOptions {
 }
 
 interface FormParts {
-  readonly dialog: HTMLDialogElement;
+  readonly page: HTMLElement;
   readonly form: HTMLFormElement;
   readonly error: HTMLElement;
 }
 
 const parts = (name: string): FormParts => ({
-  dialog: byId(`dlg-${name}`, HTMLDialogElement),
+  page: byId(`${name}-page`, HTMLElement),
   form: byId(`${name}-form`, HTMLFormElement),
   error: byId(`${name}-error`, HTMLElement),
 });
@@ -68,6 +69,8 @@ export function authErrorText(error: unknown): string {
 }
 
 export class AuthDialogs {
+  readonly #dialog = byId('dlg-account', HTMLDialogElement);
+  readonly #pages = new HoloPages(this.#dialog);
   readonly #o: AuthDialogOptions;
   readonly #signup = parts('signup');
   readonly #login = parts('login');
@@ -82,17 +85,17 @@ export class AuthDialogs {
     this.#o = options;
     this.#wire(this.#signup, async () => {
       await this.#o.api.register(this.#value('signup-email'), this.#o.locale());
-      this.#replaceWithMessage(this.#signup, t('auth.checkEmail'));
+      this.#replaceWithMessage(t('auth.checkEmail'));
     });
     this.#wire(this.#login, async () => {
       const me = await this.#o.api.login(this.#value('login-email'), this.#value('login-password'));
       byId('login-password', HTMLInputElement).value = '';
-      this.#o.modals.close(this.#login.dialog);
+      this.#o.modals.close(this.#dialog);
       this.#o.onAccount(me);
     });
     this.#wire(this.#forgot, async () => {
       await this.#o.api.forgot(this.#value('forgot-email'), this.#o.locale());
-      this.#replaceWithMessage(this.#forgot, t('auth.checkEmail'));
+      this.#replaceWithMessage(t('auth.checkEmail'));
     });
     this.#wire(this.#setup, async () => {
       await this.#o.api.setup(
@@ -103,33 +106,24 @@ export class AuthDialogs {
         !byId('setup-consents', HTMLElement).hidden,
       );
       byId('setup-password', HTMLInputElement).value = '';
-      this.#o.modals.close(this.#setup.dialog);
+      this.#o.modals.close(this.#dialog);
       await this.showMessage(t('auth.setupDone'));
       this.openSignIn();
     });
     this.#wire(this.#reset, async () => {
       await this.#o.api.reset(this.#resetToken, this.#value('reset-password'));
       byId('reset-password', HTMLInputElement).value = '';
-      this.#o.modals.close(this.#reset.dialog);
+      this.#o.modals.close(this.#dialog);
       this.#o.onAccount(null);
       await this.showMessage(t('auth.resetDone'));
       this.openSignIn();
-    });
-    byId('login-forgot', HTMLButtonElement).addEventListener('click', () => {
-      this.#switch(this.#login, this.#forgot);
-    });
-    byId('login-signup', HTMLButtonElement).addEventListener('click', () => {
-      this.#switch(this.#login, this.#signup);
-    });
-    byId('signup-login', HTMLButtonElement).addEventListener('click', () => {
-      this.#switch(this.#signup, this.#login);
     });
     byId('login-link', HTMLButtonElement).addEventListener('click', () => {
       detach(this.#run(this.#login, async () => {
         const email = byId('login-email', HTMLInputElement);
         if (!email.reportValidity()) return;
         await this.#o.api.loginLink(email.value, this.#o.locale());
-        this.#replaceWithMessage(this.#login, t('auth.checkEmail'));
+        this.#replaceWithMessage(t('auth.checkEmail'));
       }), 'accounts.loginLinkRejected');
     });
   }
@@ -187,16 +181,13 @@ export class AuthDialogs {
 
   #open(p: FormParts): void {
     setText(p.error, '');
-    detach(this.#o.modals.open(p.dialog, { dismissable: true }), 'accounts.dialogRejected');
+    this.#pages.show(p.page.id);
+    if (!this.#dialog.open) detach(this.#o.modals.open(this.#dialog, { dismissable: true }), 'accounts.dialogRejected');
+    focusFirst(p.page);
   }
 
-  #switch(from: FormParts, to: FormParts): void {
-    this.#o.modals.close(from.dialog);
-    this.#open(to);
-  }
-
-  #replaceWithMessage(p: FormParts, text: string): void {
-    this.#o.modals.close(p.dialog);
+  #replaceWithMessage(text: string): void {
+    this.#o.modals.close(this.#dialog);
     detach(this.showMessage(text), 'accounts.messageRejected');
   }
 

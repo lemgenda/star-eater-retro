@@ -15,6 +15,8 @@ import { SettingsModal } from '../../js/modules/ui/settings-modal.ts';
 import { installDialogs, loadIndexHtml } from '../helpers/dom-doubles.ts';
 import { detach } from '../../js/modules/core/detach.ts';
 
+const DEVICE = { keys: true, touch: true };
+
 beforeEach(() => {
   loadIndexHtml();
   installDialogs();
@@ -55,22 +57,23 @@ describe('SettingsModal', () => {
         settings = next;
       },
       admin: () => false,
+      device: DEVICE,
     });
     modal.render();
     const rows = byId('keys-body', HTMLElement).querySelectorAll('tr');
     expect(rows.length).toBe(10);
     const muted = byId('set-muted', HTMLInputElement);
     muted.checked = true;
-    byId('settings-form', HTMLFormElement).dispatchEvent(new Event('change'));
+    byId('settings-form', HTMLElement).dispatchEvent(new Event('change'));
     expect(settings.muted).toBe(true);
     const music = byId('set-music', HTMLInputElement);
     music.value = '40';
-    byId('settings-form', HTMLFormElement).dispatchEvent(new Event('input'));
+    byId('settings-form', HTMLElement).dispatchEvent(new Event('input'));
     expect(settings.musicVolume).toBeCloseTo(0.4);
     expect([settings.touchSize, settings.touchOpacity, settings.leftHanded, settings.vibration]).toEqual([1, 1, false, true]);
     byId('set-touch-size', HTMLInputElement).value = '120';
     byId('set-left-handed', HTMLInputElement).checked = true;
-    byId('settings-form', HTMLFormElement).dispatchEvent(new Event('change'));
+    byId('settings-form', HTMLElement).dispatchEvent(new Event('change'));
     expect([settings.touchSize, settings.leftHanded]).toEqual([1.2, true]);
 
     const rebind = rows[0]?.querySelector('button');
@@ -92,7 +95,7 @@ describe('SettingsModal', () => {
 
   it('shows the warp key only to admins', () => {
     let admin = false;
-    const modal = new SettingsModal({ get: () => defaultSettings(), change: () => undefined, admin: () => admin });
+    const modal = new SettingsModal({ get: () => defaultSettings(), change: () => undefined, admin: () => admin, device: DEVICE });
     modal.render();
     expect(byId('keys-body', HTMLElement).textContent).not.toContain('Warp');
     admin = true;
@@ -100,9 +103,24 @@ describe('SettingsModal', () => {
     expect(byId('keys-body', HTMLElement).querySelectorAll('tr').length).toBe(11);
   });
 
+  it('has only the pages this device can use', () => {
+    const tabs = (): unknown[] => ['settings-tab-keys', 'settings-tab-touch'].map((id) => byId(id, HTMLButtonElement).hidden);
+    const device = { keys: true, touch: false };
+    const modal = new SettingsModal({ get: defaultSettings, change: () => undefined, admin: () => false, device });
+    modal.render();
+    expect(tabs()).toEqual([false, true]);
+    byId('settings-tab-keys', HTMLButtonElement).click();
+    Object.assign(device, { keys: false, touch: true });
+    modal.render();
+    expect(tabs()).toEqual([true, false]);
+    // The page that went away is not left on show.
+    expect(byId('settings-tab-sound', HTMLButtonElement).getAttribute('aria-selected')).toBe('true');
+    expect(byId('set-single', HTMLInputElement).closest('.holo-row')?.hasAttribute('hidden')).toBe(true);
+  });
+
   it('gives mute a single key', () => {
     const settings: Settings = defaultSettings();
-    const modal = new SettingsModal({ get: () => settings, change: () => undefined, admin: () => false });
+    const modal = new SettingsModal({ get: () => settings, change: () => undefined, admin: () => false, device: DEVICE });
     modal.render();
     const muteRow = [...byId('keys-body', HTMLElement).querySelectorAll('tr')].at(-1);
     expect(muteRow?.querySelectorAll('button').length).toBe(1);
@@ -118,16 +136,17 @@ describe('SettingsModal', () => {
         setLocale(pickLocale(next.locale, ['hr-HR']));
       },
       admin: () => false,
+      device: DEVICE,
     });
     modal.render();
     expect(byId('set-locale', HTMLSelectElement).value).toBe('hr');
     byId('set-motion', HTMLInputElement).checked = true;
-    byId('settings-form', HTMLFormElement).dispatchEvent(new Event('change'));
+    byId('settings-form', HTMLElement).dispatchEvent(new Event('change'));
     expect(settings.reducedMotion).toBe(true);
     expect(settings.locale).toBeNull();
     expect(getLocale()).toBe('hr');
     byId('set-locale', HTMLSelectElement).value = 'en';
-    byId('settings-form', HTMLFormElement).dispatchEvent(new Event('change'));
+    byId('settings-form', HTMLElement).dispatchEvent(new Event('change'));
     expect(settings.locale).toBe('en');
     expect(getLocale()).toBe('en');
   });
@@ -141,11 +160,12 @@ describe('SettingsModal', () => {
         setLocale(next.locale === 'hr' ? 'hr' : 'en');
       },
       admin: () => false,
+      device: DEVICE,
     });
     modal.render();
     const before = byId('keys-body', HTMLElement).textContent;
     byId('set-locale', HTMLSelectElement).value = 'hr';
-    byId('settings-form', HTMLFormElement).dispatchEvent(new Event('change'));
+    byId('settings-form', HTMLElement).dispatchEvent(new Event('change'));
     expect(settings.locale).toBe('hr');
     expect(byId('keys-body', HTMLElement).textContent).not.toBe(before);
   });
@@ -175,7 +195,7 @@ describe('HighScoreModal', () => {
     const port = new FakePort();
     const service = new LeaderboardService(port, new VersionedStorage(new MemoryStore()));
     const modal = new HighScoreModal(service, () => [
-      { name: 'Me', score: 50, level: 3, mode: 'campaign', assist: true, continues: 0, date: 0 },
+      { name: 'Me', score: 50, level: 3, mode: 'campaign', assist: true, continues: 2, date: 0 },
     ], { invited, board: () => Promise.resolve([{ rank: 1, name: 'Vesna', presents: 31, level: 9 }]) });
     return { modal, port };
   };
@@ -199,7 +219,7 @@ describe('HighScoreModal', () => {
     await modal.show();
     const table = byId('scores-tables', HTMLElement).querySelector('table');
     expect(table?.querySelector('caption')?.textContent).toBe('Campaign');
-    expect(table?.querySelectorAll('th[scope="col"]').length).toBe(6);
+    expect(table?.querySelectorAll('th[scope="col"]').length).toBe(4);
     expect(table?.textContent).toContain('Nova');
   });
 
@@ -208,7 +228,7 @@ describe('HighScoreModal', () => {
     await modal.select(byId('tab-weekly', HTMLButtonElement));
     expect(port.asked).toEqual(['weekly-campaign', 'weekly-endless']);
     await modal.select(byId('tab-device', HTMLButtonElement));
-    expect(byId('scores-tables', HTMLElement).querySelector('.assist-mark')).not.toBeNull();
+    expect([...document.querySelectorAll('#scores-tables .assist-mark')].map((mark) => mark.textContent)).toEqual(['assist', 'continues: 2']);
     expect(byId('tab-device', HTMLButtonElement).getAttribute('aria-selected')).toBe('true');
     expect(byId('scores-panel', HTMLElement).getAttribute('aria-labelledby')).toBe('tab-device');
   });
@@ -234,7 +254,7 @@ describe('HighScoreModal', () => {
 describe('SettingsModal key buttons (WCAG 2.5.3 Label in Name)', () => {
   it('start their accessible name with their visible text, also while listening', () => {
     const settings: Settings = defaultSettings();
-    const modal = new SettingsModal({ get: () => settings, change: () => undefined, admin: () => false });
+    const modal = new SettingsModal({ get: () => settings, change: () => undefined, admin: () => false, device: DEVICE });
     modal.render();
     const buttons = [...byId('keys-body', HTMLElement).querySelectorAll<HTMLButtonElement>('button.key-slot')];
     expect(buttons.length).toBeGreaterThan(4);

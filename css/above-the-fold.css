@@ -2,6 +2,7 @@
 
 @import url("components/cockpit.css") layer(cockpit);
 @import url("components/cockpit-list.css") layer(cockpit);
+@import url("components/holo.css") layer(cockpit);
 @import url("components/cockpit-futuristic.css") layer(cockpit);
 @import url("components/cockpit-modern.css") layer(cockpit);
 @import url("components/cockpit-retro.css") layer(cockpit);
@@ -168,10 +169,7 @@
     display: none !important;
   }
 
-  body.readable-font .readable,
-  body.readable-font .modal p,
-  body.readable-font .modal li,
-  body.readable-font .modal label {
+  body.readable-font .readable {
     font-family: var(--font-readable);
     font-size: 1rem;
   }
@@ -307,38 +305,6 @@
     height: 0.75rem;
   }
 
-  .modal {
-    max-width: min(36rem, 94vw);
-    padding: 0;
-    border: 2px solid var(--accent);
-    border-radius: var(--radius);
-    background: var(--surface);
-    color: var(--text);
-    box-shadow: var(--style-frame-shadow);
-  }
-
-  .modal::backdrop {
-    background: rgb(0 0 0 / 75%);
-  }
-
-  .modal-body {
-    display: grid;
-    gap: 1rem;
-    padding: 1.5rem;
-  }
-
-  .modal h2 {
-    color: var(--accent);
-    font-size: 1rem;
-  }
-
-  .modal-actions,
-  .modal-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
-
   .button {
     display: inline-flex;
     align-items: center;
@@ -352,51 +318,5 @@
     text-decoration: none;
     cursor: pointer;
     box-shadow: var(--style-frame-shadow);
-  }
-
-  .button-primary {
-    background: var(--accent);
-    color: var(--accent-ink);
-  }
-
-  .button-small {
-    font-size: 0.625rem;
-  }
-
-  .field {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.35rem;
-  }
-
-  .field input[type="text"],
-  .field input[type="number"],
-  .field select {
-    min-height: 44px;
-    padding: 0.5rem;
-    border: 2px solid var(--muted);
-    border-radius: var(--radius);
-    background: var(--bg);
-  }
-
-  /* The signed-in nickname: shown, not typed (js/modules/ui/intro-name.ts). */
-  .field input[type="text"]:read-only {
-    border-style: dashed;
-    cursor: default;
-  }
-
-  .field-check {
-    grid-template-columns: auto 1fr;
-    align-items: center;
-  }
-
-  .field-check input {
-    width: 1.5rem;
-    height: 1.5rem;
-  }
-
-  .field small,
-  .note {
-    color: var(--muted);
   }
 }

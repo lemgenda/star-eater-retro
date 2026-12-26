@@ -416,12 +416,12 @@ Asked for by the owner on 2026-12-26; the owner approved the preview that day:
 - **Help** (right, top), in one row: How to play, Full manual, Game
   specifications; the last two open in a tab of their own. **Settings** (right,
   bottom): Settings, and Staff tools for moderators and admins.
-- **Continue and load:** no buttons of their own. Campaign and Survival ask in the
-  `info-confirmation-popup.webp` window: continue the current run (chosen
+- **Continue and load:** no buttons of their own. Campaign and Survival ask in
+  the `info-confirmation-popup.webp` window: continue the current run (chosen
   beforehand), load a saved game if there is one, or restart. Buttons: Continue
   and Cancel. With more than one saved game, "load" and Continue open a second
-  window with a list, the latest chosen beforehand. Continue closes both and loads
-  it; Cancel goes back to the first window.
+  window with a list, the latest chosen beforehand. Continue closes both and
+  loads it; Cancel goes back to the first window.
 - **Buttons sit in the painted panels** of the console and follow their tilt, on
   every screen size. On phones the console picture is stretched for that (width
   0.83, height 0.64 at 844 x 390), so that buttons keep 44 px, 40 px on the
@@ -435,18 +435,18 @@ and with its code. Decided by the owner the same day:
 - **Retro and Modern looks.** Only Futuristic has a design. Both looks are
   designed and approved before anything is built.
 - **Saves and tokens.** Every load costs one Load Token and every save one Save
-  Token; at most five of each are kept, and at most five saves per player. So far
-  as today. New: a save takes a free place without asking. With five saves, the
-  player sees the list and picks the one to overwrite, the oldest chosen
+  Token; at most five of each are kept, and at most five saves per player. So
+  far as today. New: a save takes a free place without asking. With five saves,
+  the player sees the list and picks the one to overwrite, the oldest chosen
   beforehand. The popup shows the cost and the tokens left; without a token the
   choice is off, with the reason. Continuing the current run stays free.
 - **Restart** shows what will be lost as soon as it is chosen.
-- **On phones** the popup always opens, with the name of the mode and assist mode
-  in it.
+- **On phones** the popup always opens, with the name of the mode and assist
+  mode in it.
 - **Pictures of the cockpit** have a budget of their own of 2 MiB. The owner
   supplied the clean picture, 1344 x 756.
-- **Landscape by default**, with a setting to stay upright. The setting warns that
-  the game is not pleasant to play upright and advises against it.
+- **Landscape by default**, with a setting to stay upright. The setting warns
+  that the game is not pleasant to play upright and advises against it.
 
 Decided by the owner on 2026-12-26, in answer to the proposals below: yes to the
 record holder on the right screen, the lamps, the closed start window after a
@@ -459,12 +459,13 @@ approve first.
 Had no place in the design:
 
 - **Best score and record holder**, now in the top bar: on the right screen.
-- **Choice of style** is in the Profile, which guests do not have. It stays there.
+- **Choice of style** is in the Profile, which guests do not have. It stays
+  there.
 - **Terms and Privacy Notice** and the credits: at the end of How to play
   (v0.82.0), later its last page.
-- **Windows during a run** (pause, save, warp, perk, game over, the end): the same
-  holoscreen over the play field. Pause opens Settings and Save, so "no window
-  opens another" holds for the start screen only.
+- **Windows during a run** (pause, save, warp, perk, game over, the end): the
+  same holoscreen over the play field. Pause opens Settings and Save, so "no
+  window opens another" holds for the start screen only.
 - **Steps of the account windows** (forgotten password, links from mails, second
   sign-in step, taking over progress, deleting the account): pages inside the
   window that is open. A link from a mail opens its page at once.
@@ -484,8 +485,8 @@ Quality:
 - **Croatian labels** are longer; try them on the smallest phone.
 - **Large text** (200 %) and narrow windows: the console becomes a plain list of
   buttons with names.
-- **Keyboard and screen reader:** order of the buttons, Escape closes, focus goes
-  back to the button; later modes are announced as not available.
+- **Keyboard and screen reader:** order of the buttons, Escape closes, focus
+  goes back to the button; later modes are announced as not available.
 - **Effects** follow the setting "reduced motion" of the game.
 - **Tests:** the browser checks click the buttons of today's start window. They
   move to the new screen in the same change.
@@ -495,11 +496,11 @@ Order of building, one pull request each:
 - [x] Designs of the Retro and Modern cockpit, approved by the owner on
   2026-12-26.
 - [x] Six decisions above, and the clean cockpit picture (2026-12-26).
-- [x] A start screen of its own instead of a window over the play field; the play
-      field appears when a run starts (v0.82.0). With it came the popup for
-      continue, load and restart, saving without a question while a place is
-      free, "Mute music", the link to the Terms in How to play, and the plain
-      list for small windows and large text.
+- [x] A start screen of its own instead of a window over the play field; the
+  play field appears when a run starts (v0.82.0). With it came the popup for
+  continue, load and restart, saving without a question while a place is free,
+  "Mute music", the link to the Terms in How to play, and the plain list for
+  small windows and large text.
 - [x] Faults that Firefox and WebKit showed, and the start window on the lowest
       phones (v0.82.1).
 - [x] A larger play field: gauges beside it in wide windows, above it in squarer
@@ -510,14 +511,105 @@ Order of building, one pull request each:
 - [ ] Landscape for the entire game on phones and tablets, windows too. This
       replaces upright windows. Safari on iPhone cannot lock, so it gets the
       request to turn the phone.
-- [ ] Windows more compact, with the windows of a run in the holoscreen and the
-      steps of the account as pages.
-- [ ] "How to play" shows the picture of each item in the style that is on show.
+- [x] Windows more compact, with the windows of a run in the holoscreen and the
+      steps of the account as pages; design approved by the owner on 2026-12-26
+      (v0.85.0).
+- [ ] The logo in three looks (section 3.1).
+- [ ] Pilot portraits that follow the style (section 3.2).
+- [x] "How to play" shows the picture of each item in the style that is on show
+      (v0.85.0).
 - [ ] Settings show only what the device can use: no touch controls and no
       "Fullscreen and landscape during play" with only a mouse, no key bindings
       and no single-key shortcuts with only a touch screen. A device with both
       shows both, and hiding a setting never changes it. The owner checks it on
-      a desktop, an Android phone and a laptop with a touch screen.
+      a desktop, an Android phone and a laptop with a touch screen. Built in
+      v0.85.0; the check of the owner is open.
+
+### 3.1 Logo in three looks
+
+The owner supplied the Futuristic logo on 2026-12-26 in two shapes: square
+(words over the ship, 640 x 644) and wide (words beside it, 960 x 456). Asked
+for with it: a flat vector logo for Modern and one drawn on a canvas for Retro.
+
+- **Futuristic:** both pictures as WebP in
+  `assets/images/styles/futuristic/logo/`, after cleaning: the soft black shadow
+  round the logo has torn, blocky edges that show on a light page. They count
+  toward the 15 MiB of the style.
+- **Modern:** two SVG files in `assets/images/styles/modern/logo/`, solid
+  colours only, letters as outlines so that no font is needed.
+- **Retro:** a pixel painter in `js/modules/render/`, drawn from rows of letters
+  like the other Retro pictures, enlarged in whole steps.
+- **One module** gives the logo of the style on show in the shape asked for, and
+  changes with the style. The name of the game stays real text for screen
+  readers, search engines and pages without scripts.
+- **Places:** wide logo in the top bar and on the name plate of the cockpit,
+  where the height allows it; square logo in the plain list on upright phones.
+  The wide logo is only read well from about 200 px width; below that the plate
+  keeps its letters. App icon and share pictures stay as they are.
+- **Tests:** each style shows its own logo in both shapes, the Modern files have
+  no gradient, the name stays readable without pictures, and no console button
+  moves.
+
+Steps:
+
+- [ ] Drafts of the Modern and Retro logos, and all three on the start screen,
+      approved by the owner.
+- [ ] Build, with asset inventory, style contract, manuals if needed and
+  changelog.
+
+### 3.2 Pilot portraits that follow the style
+
+Asked for by the owner on 2026-12-26 with a written prompt. One pilot (role,
+headgear, colours, place) and one seed are drawn by lot and saved. The picture
+is made by Workers AI (`flux-1-schnell`) only for the style on show; another
+style gets its picture the first time the player changes to it, without costing
+a new pilot. Three new pilots a day, counted in UTC. A failed picture gives the
+try back.
+
+The prompt describes a React project with a token sign-in and new folders. This
+game has neither, so the same behaviour is built on what is here:
+
+- **Names of the styles:** `retro`, `modern` and `futuristic` from
+  `shared/visual-styles.ts` stand for `8bit`, `2d` and `3d`.
+- **Sign-in:** the session cookie and the checks of the present Worker, instead
+  of a second sign-in with JWT and a new secret.
+- **Server:** routes under `/me/avatar` in `server/leaderboard/src/routes/`,
+  with schemas and limits in `shared/accounts-contract.ts`. The player can never
+  send words for the picture.
+- **Database:** a new migration adds the columns to `profiles`, which has
+  `avatar_seed` already. Only additions; nothing is removed.
+- **Files:** in an R2 bucket, handed out by the Worker on the address of the
+  game. The security rule for pictures (`img-src 'self'`) stays as it is, and
+  each version has its own address, so an old picture is never shown.
+- **WebP:** the model returns JPEG. The Images binding of Cloudflare turns it
+  into a small WebP; naming a JPEG `.webp` would be wrong. Retro is reduced to
+  32 x 32 pixels there, so that its pixels are true ones.
+- **Window:** the page Pilot of the Profile, in the green holoscreen, with "New
+  pilot (2 of 3 left today)". Plain TypeScript and CSS, no new library.
+- **Until a picture is there,** and for guests, without a connection or when the
+  daily free amount is used up, the present 8 x 8 creature is shown.
+- **Rights:** a style that the player has not unlocked gets no picture.
+- **Same pilot, not the same face:** the model has no memory of a face. Role,
+  headgear and colours stay the same in the three styles; the features differ.
+- **Amount:** 10,000 neurons a day are free, for all uses of the account
+  together. By the price list a picture of 1024 x 1024 in four steps takes about
+  58, so about 170 pictures a day; to be measured with the samples.
+- **Safety:** one picture at a time for each player, a limit per day for the
+  whole game, and pictures deleted with the account and part of "Download my
+  data".
+- **Texts:** the Privacy Notice names Workers AI and the stored pictures; the
+  manual explains the button. English and Croatian.
+
+Steps:
+
+- [ ] Owner: agree to the changes above, and to a daily limit for the whole
+  game.
+- [ ] Samples of the three looks for a few pilots, approved by the owner.
+- [ ] Contract, migration, Worker routes and tests with a stand-in for the
+  model.
+- [ ] Profile page, texts, manuals, Privacy Notice and tests.
+- [ ] Owner: create the bucket, run the migration and deploy the Worker, with
+  the exact commands in `docs/accounts-setup.md`.
 
 ## 4. Not planned
 

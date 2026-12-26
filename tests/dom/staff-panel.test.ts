@@ -66,8 +66,8 @@ describe('StaffMfaView through the staff panel', () => {
     const staff = panel(backend);
     await staff.open(ADMIN);
     expect(staff.dialog.open).toBe(true);
-    expect(hidden('staff-tools')).toBe(true);
-    expect(hidden('staff-mfa')).toBe(false);
+    expect(hidden('staff-tab-players')).toBe(true);
+    expect(hidden('staff-security')).toBe(false);
     expect(hidden('mfa-enrol-form')).toBe(false);
     expect(hidden('mfa-enrol-submit')).toBe(false);
 
@@ -82,10 +82,12 @@ describe('StaffMfaView through the staff panel', () => {
     type('mfa-confirm-code', '123456');
     submit('mfa-confirm-form');
     await vi.waitFor(() => {
-      expect(hidden('staff-tools')).toBe(false);
+      expect(hidden('staff-tab-players')).toBe(false);
     });
     expect(byId('mfa-recovery-list', HTMLUListElement).querySelectorAll('code')).toHaveLength(2);
     expect(hidden('mfa-recovery')).toBe(false);
+    // The codes never come back: their page stays on show until the window closes.
+    expect(hidden('staff-security')).toBe(false);
     byId('dlg-staff', HTMLDialogElement).close();
     expect(staff.dialog.open).toBe(false);
   });
@@ -105,10 +107,10 @@ describe('StaffMfaView through the staff panel', () => {
     type('mfa-verify-code', 'recovery-code-1');
     submit('mfa-verify-form');
     await vi.waitFor(() => {
-      expect(hidden('staff-tools')).toBe(false);
+      expect(hidden('staff-tab-players')).toBe(false);
     });
     expect(backend.sent('POST', '/me/mfa/verify')[1]?.body).toEqual({ recoveryCode: 'recovery-code-1' });
-    expect(hidden('staff-mfa')).toBe(true);
+    expect(hidden('staff-security')).toBe(true);
   });
 
   it('shows an unreachable Worker as an error and keeps the tools shut', async () => {
@@ -116,7 +118,7 @@ describe('StaffMfaView through the staff panel', () => {
     const staff = panel(backend);
     await staff.open(MODERATOR);
     expect(text('mfa-error')).not.toBe('');
-    expect(hidden('staff-tools')).toBe(true);
+    expect(hidden('staff-tab-players')).toBe(true);
     expect(staff.dialog.open).toBe(true);
   });
 });
@@ -149,7 +151,7 @@ describe('StaffPanel', () => {
     const adminParts = [...byId('dlg-staff', HTMLDialogElement).querySelectorAll<HTMLElement>('[data-admin]')];
     expect(adminParts.length).toBeGreaterThan(0);
     expect(adminParts.every((node) => node.hidden)).toBe(true);
-    expect(hidden('staff-tools')).toBe(false);
+    expect(hidden('staff-tab-players')).toBe(false);
   });
 
   it('searches users and reports no results', async () => {
@@ -169,7 +171,7 @@ describe('StaffPanel', () => {
     expect(text('staff-detail-title')).toBe('Comet');
     expect(text('staff-detail-meta')).toContain('comet@example.com');
     expect(text('staff-detail-ban')).toBe('');
-    expect(hidden('staff-ban-form')).toBe(false);
+    expect(hidden('staff-ban')).toBe(false);
     expect(hidden('staff-unban')).toBe(true);
     expect(hidden('staff-reset-mfa')).toBe(true);
     const scores = byId('staff-scores', HTMLUListElement).querySelectorAll('li');
@@ -190,6 +192,8 @@ describe('StaffPanel', () => {
       .on('POST', `${USER}/unban`, detail({ status: 'active' }));
     await unlocked(backend);
     await pickFirstResult(backend);
+    click('staff-ban');
+    expect(hidden('staff-ban-page')).toBe(false);
     type('staff-ban-reason', 'spam');
     type('staff-ban-days', '7');
     submit('staff-ban-form');
@@ -198,7 +202,10 @@ describe('StaffPanel', () => {
     });
     expect(backend.sent('POST', `${USER}/ban`)[0]?.body).toEqual({ reason: 'spam', days: 7 });
     expect(text('staff-detail-ban')).toContain('spam');
-    expect(hidden('staff-ban-form')).toBe(true);
+    expect(hidden('staff-ban')).toBe(true);
+    // The page of the player is back, and the button that opened the step is gone.
+    expect(hidden('staff-ban-page')).toBe(true);
+    expect(document.activeElement?.id).toBe('staff-tab-players');
     click('staff-unban');
     await vi.waitFor(() => {
       expect(hidden('staff-unban')).toBe(true);
@@ -225,7 +232,7 @@ describe('StaffPanel', () => {
     await unlocked(backend, MODERATOR);
     await pickFirstResult(backend);
     const rank = byId('staff-rank', HTMLSelectElement);
-    expect(hidden('staff-rank-form')).toBe(false);
+    expect(hidden('staff-rank-open')).toBe(false);
     expect(rank.value).toBe('');
     rank.value = 'elite';
     submit('staff-rank-form');
@@ -318,14 +325,14 @@ describe('StaffPanel', () => {
     byId('staff-role', HTMLSelectElement).value = 'admin';
     submit('staff-role-form');
     await vi.waitFor(() => {
-      expect(text('staff-detail-error')).not.toBe('');
+      expect(text('staff-role-error')).not.toBe('');
     });
-    const conflict = text('staff-detail-error');
+    const conflict = text('staff-role-error');
 
     backend.on('GET', '/me/mfa', { state: 'enrolled', verified: false });
     click('staff-reset');
     await vi.waitFor(() => {
-      expect(hidden('staff-tools')).toBe(true);
+      expect(hidden('staff-tab-players')).toBe(true);
     });
     await vi.waitFor(() => {
       expect(hidden('mfa-verify-form')).toBe(false);

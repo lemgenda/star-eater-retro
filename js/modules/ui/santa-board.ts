@@ -5,7 +5,7 @@ import { t } from './i18n.ts';
 
 export function santaTable(board: SantaStatus['board']): HTMLElement {
   if (board.length === 0) return make('p', `${t('santa.board')}: ${t('scores.empty')}`);
-  const table = make('table', undefined, 'score-table');
+  const table = make('table', undefined, 'holo-table');
   const head = make('tr');
   for (const key of ['scores.rank', 'scores.name', 'santa.presents', 'scores.level'] as const) {
     const cell = make('th', t(key));

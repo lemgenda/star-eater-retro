@@ -1,15 +1,15 @@
 /**
- * Statistics and achievements in the profile dialog (design Sections 8
- * and 9, phase G): the daily streak, the main numbers and the achievements,
- * of which up to 3 earned badges show on the public profile. The panel lists
- * those; a button opens the whole list, where hidden ones stay masked until
- * earned and the choice is made.
+ * Statistics and achievements in the profile window (design Sections 8
+ * and 9, phase G): the main numbers with the daily streak, and a page with
+ * every badge. Pressing an earned badge puts it on the public profile or takes
+ * it off, up to 3; hidden ones stay masked until earned. The words of the
+ * badge in hand stand below the grid.
  */
 import { ACHIEVEMENTS, SHOWCASE_MAX, type MyStats } from '../../../shared/stats-contract.ts';
 import type { StatsApi } from '../accounts/stats-api.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import { achievementDesc, achievementName } from './achievement-text.ts';
-import { byId, setText } from './dom.ts';
+import { byId, make, setText } from './dom.ts';
 import { t } from './i18n.ts';
 import { detach } from '../core/detach.ts';
 
@@ -23,10 +23,11 @@ const badgeUrl = (icon: string): string => {
   return badgeUrls[`../../../assets/images/badge-icons/${assetName}.svg`] ?? '';
 };
 
-/** Whole hours and minutes, for play time. */
+/** Whole hours and minutes, for play time; under an hour only the minutes. */
 export function duration(seconds: number): string {
   const minutes = Math.floor(seconds / 60);
-  return t('stats.duration', { hours: Math.floor(minutes / 60), minutes: minutes % 60 });
+  const hours = Math.floor(minutes / 60);
+  return hours === 0 ? t('stats.minutes', { minutes }) : t('stats.duration', { hours, minutes: minutes % 60 });
 }
 
 /** The number rows of the panel: label and value, in order. */
@@ -53,20 +54,12 @@ export class StatsPanel {
   readonly #status = byId('stats-status', HTMLElement);
   readonly #list = byId('stats-list', HTMLElement);
   readonly #badges = byId('stats-badges', HTMLUListElement);
-  readonly #toggle = byId('stats-badges-toggle', HTMLButtonElement);
+  readonly #picked = byId('stats-picked', HTMLElement);
+  readonly #text = byId('stats-badge-text', HTMLElement);
   readonly #error = byId('stats-badges-error', HTMLElement);
-  #earned = 0;
-  /** The whole list is open, not only the badges chosen for the profile. */
-  #all = false;
 
   constructor(api: StatsApi) {
     this.#api = api;
-    this.#toggle.addEventListener('click', () => {
-      this.#showBadges(!this.#all);
-    });
-    this.#badges.addEventListener('change', (event) => {
-      if (event.target instanceof HTMLInputElement) detach(this.#saveShowcase(event.target), 'stats.showcaseRejected');
-    });
   }
 
   /** Load and draw the account's statistics; failures show in the panel. */
@@ -84,12 +77,10 @@ export class StatsPanel {
 
   render(mine: MyStats): void {
     setText(byId('stats-streak', HTMLElement), t('stats.streak', { current: mine.streak.current, best: mine.streak.best }));
-    const rows = statRows(mine).flatMap(([label, value]) => {
-      const dt = document.createElement('dt');
-      dt.textContent = label;
-      const dd = document.createElement('dd');
-      dd.textContent = value;
-      return [dt, dd];
+    const rows = statRows(mine).map(([label, value]) => {
+      const tile = make('div');
+      tile.append(make('dt', label), make('dd', value));
+      return tile;
     });
     this.#list.replaceChildren(...rows);
     const earned = new Map(mine.achievements.map((a) => [a.id, a]));
@@ -97,58 +88,53 @@ export class StatsPanel {
       ...ACHIEVEMENTS.map((def) => {
         const got = earned.get(def.id);
         const masked = def.hidden && got === undefined;
-        const li = document.createElement('li');
-        li.dataset['badge'] = def.id;
-        li.className = got === undefined ? 'badge badge-card badge-locked' : 'badge badge-card badge-earned';
-        const img = document.createElement('img');
-        img.src = badgeUrl(def.icon);
-        img.alt = '';
-        img.loading = 'lazy';
-        img.decoding = 'async';
-        img.width = 48;
-        img.height = 48;
-        // Modern draws a coloured medal around the picture (css/components/badges-modern.css).
-        const medal = document.createElement('span');
-        medal.className = 'badge-card-medal';
-        medal.append(img);
-        const label = document.createElement('label');
-        label.className = 'badge-card-label';
-        const box = document.createElement('input');
-        box.className = 'badge-card-select';
-        box.type = 'checkbox';
-        box.value = def.id;
-        box.disabled = got === undefined;
-        box.checked = got?.showcased === true;
-        img.className = 'badge-card-icon';
-        const name = document.createElement('strong');
-        name.className = 'badge-card-name';
-        name.textContent = masked ? t('stats.hiddenBadge') : achievementName(def.id);
-        const desc = document.createElement('small');
-        desc.className = 'badge-card-description';
-        desc.textContent = masked ? '' : achievementDesc(def.id);
-        label.append(box, medal, name, desc);
-        li.append(label);
+        const words = masked ? t('stats.hiddenBadge') : `${achievementName(def.id)}: ${achievementDesc(def.id)}`;
+        const li = make('li');
+        li.append(this.#badge(def.id, badgeUrl(def.icon), words, got === undefined ? null : got.showcased));
         return li;
       }),
     );
-    this.#earned = ACHIEVEMENTS.filter((def) => earned.has(def.id)).length;
-    this.#toggle.hidden = false;
-    this.#showBadges(false);
+    setText(this.#picked, t('stats.badgesNote', { earned: ACHIEVEMENTS.filter((def) => earned.has(def.id)).length, total: ACHIEVEMENTS.length }));
+    setText(this.#text, '');
   }
 
-  /** List every achievement, or only the badges chosen for the profile. */
-  #showBadges(all: boolean): void {
-    for (const li of this.#badges.children) {
-      if (li instanceof HTMLLIElement) li.hidden = !all && li.querySelector('input:checked') === null;
+  /** `showcased` is null for a badge not yet earned: it can be read but not chosen. */
+  #badge(id: string, picture: string, words: string, showcased: boolean | null): HTMLButtonElement {
+    const button = make('button', undefined, 'holo-badge');
+    button.type = 'button';
+    button.value = id;
+    button.setAttribute('aria-label', words);
+    if (showcased === null) button.setAttribute('aria-disabled', 'true');
+    else button.setAttribute('aria-pressed', String(showcased));
+    const img = make('img');
+    img.src = picture;
+    img.alt = '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    img.width = 40;
+    img.height = 40;
+    // Modern draws a coloured medal around the picture (css/components/badges-modern.css).
+    const medal = make('span', undefined, 'badge-medal');
+    medal.append(img);
+    button.append(medal);
+    for (const event of ['focus', 'pointerenter', 'click']) {
+      button.addEventListener(event, () => {
+        setText(this.#text, words);
+      });
     }
-    this.#all = all;
-    setText(this.#toggle, all ? t('stats.showChosen') : t('stats.showAll', { earned: this.#earned, total: ACHIEVEMENTS.length }));
+    button.addEventListener('click', () => {
+      if (showcased !== null) detach(this.#toggle(button), 'stats.showcaseRejected');
+    });
+    return button;
   }
 
-  async #saveShowcase(changed: HTMLInputElement): Promise<void> {
-    const ids = [...this.#badges.querySelectorAll<HTMLInputElement>('input:checked')].map((b) => b.value);
+  /** Put a badge on the public profile or take it off. */
+  async #toggle(button: HTMLButtonElement): Promise<void> {
+    const before = button.getAttribute('aria-pressed') === 'true';
+    button.setAttribute('aria-pressed', String(!before));
+    const ids = [...this.#badges.querySelectorAll<HTMLButtonElement>('[aria-pressed="true"]')].map((b) => b.value);
     if (ids.length > SHOWCASE_MAX) {
-      changed.checked = false;
+      button.setAttribute('aria-pressed', String(before));
       setText(this.#error, t('stats.showcaseTooMany'));
       return;
     }
@@ -157,7 +143,7 @@ export class StatsPanel {
       setText(this.#error, t('stats.showcaseSaved'));
     } catch (error) {
       logger.warning('stats.showcaseFailed', errorContext(error));
-      changed.checked = !changed.checked;
+      button.setAttribute('aria-pressed', String(before));
       setText(this.#error, t('stats.showcaseFailed'));
     }
   }

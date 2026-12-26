@@ -33,42 +33,55 @@ describe('stats panel', () => {
     expect(byId('stats-streak', HTMLElement).textContent).toBe('Daily streak: 3 days (best 5)');
     expect(byId('stats-list', HTMLElement).textContent).toContain('90% of 10 shots');
     const badges = byId('stats-badges', HTMLUListElement);
-    expect(badges.textContent).toContain('Hidden achievement');
-    expect(badges.textContent).not.toContain('Untouchable');
-    const first = badges.querySelector<HTMLInputElement>('input[value=firstBlood]');
-    expect(first?.checked).toBe(true);
-    expect(first?.closest('li')?.classList.contains('badge-earned')).toBe(true);
-    expect(first?.closest('li')?.querySelector('img')?.loading).toBe('lazy');
-    expect(badges.querySelector<HTMLImageElement>('input[value=firstBlood]')?.parentElement?.querySelector('img')?.getAttribute('src')).toContain('/assets/images/badge-icons/asteroid.svg');
-    expect(badges.querySelector<HTMLImageElement>('input[value=bossMeteorCommander]')?.parentElement?.querySelector('img')?.getAttribute('src')).toContain('/assets/images/badge-icons/exploding-planet.svg');
-    expect(badges.querySelector<HTMLInputElement>('input[value=veteran]')?.disabled).toBe(true);
-    expect(badges.querySelector<HTMLInputElement>('input[value=veteran]')?.closest('li')?.classList.contains('badge-locked')).toBe(true);
+    const badge = (id: string): HTMLButtonElement => {
+      const button = badges.querySelector<HTMLButtonElement>(`button[value=${id}]`);
+      if (button === null) throw new Error(`No badge ${id}`);
+      return button;
+    };
+    const names = [...badges.querySelectorAll('button')].map((button) => button.getAttribute('aria-label'));
+    expect(names).toContain('Hidden achievement');
+    expect(names.join()).not.toContain('Untouchable');
+    expect(byId('stats-picked', HTMLElement).textContent).toMatch(/^Earned 1 of \d+\./u);
+    const first = badge('firstBlood');
+    expect(first.getAttribute('aria-pressed')).toBe('true');
+    expect(first.querySelector('img')?.loading).toBe('lazy');
+    expect(first.querySelector('img')?.getAttribute('src')).toContain('/assets/images/badge-icons/asteroid.svg');
+    expect(badge('bossMeteorCommander').querySelector('img')?.getAttribute('src')).toContain('/assets/images/badge-icons/exploding-planet.svg');
+    // The words of the badge in hand stand below the grid; one not yet earned cannot be chosen.
+    badge('veteran').click();
+    expect(badge('veteran').getAttribute('aria-disabled')).toBe('true');
+    expect(byId('stats-badge-text', HTMLElement).textContent).toBe(badge('veteran').getAttribute('aria-label'));
+    expect(shown).toEqual([]);
+    first.click();
+    await Promise.resolve();
+    expect(shown).toEqual([[]]);
+    expect(first.getAttribute('aria-pressed')).toBe('false');
   });
 
-  it('lists only the chosen badges until the player asks for all', async () => {
-    const api = { mine: () => Promise.resolve(MINE) } as unknown as StatsApi;
+  it('takes no fourth badge, and puts one back that the server refused', async () => {
+    const ids = ACHIEVEMENTS.slice(0, 4).map((def) => def.id);
+    const mine: MyStats = { ...MINE, achievements: ids.map((id, i) => ({ id, earnedAt: 1, showcased: i < 3 })) };
+    const api = { mine: () => Promise.resolve(mine), showcase: () => Promise.reject(new TypeError('down')) } as unknown as StatsApi;
     await new StatsPanel(api).load();
-    const visible = (): number => byId('stats-badges', HTMLUListElement).querySelectorAll('li:not([hidden])').length;
-    const toggle = byId('stats-badges-toggle', HTMLButtonElement);
-    const total = byId('stats-badges', HTMLUListElement).children.length;
-    expect(visible()).toBe(1);
-    expect(toggle.textContent).toBe(`Show all achievements (1 of ${String(total)} earned)`);
-    toggle.click();
-    expect(visible()).toBe(total);
-    expect(toggle.textContent).toBe('Show only the chosen badges');
-    toggle.click();
-    expect(visible()).toBe(1);
+    const buttons = ids.map((id) => document.querySelector<HTMLButtonElement>(`#stats-badges button[value=${id}]`));
+    buttons[3]?.click();
+    expect(buttons[3]?.getAttribute('aria-pressed')).toBe('false');
+    expect(byId('stats-badges-error', HTMLElement).textContent).not.toBe('');
+    buttons[0]?.click();
+    expect(buttons[0]?.getAttribute('aria-pressed')).toBe('false');
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(buttons[0]?.getAttribute('aria-pressed')).toBe('true');
   });
 
   it('names each badge for its Modern medal, which colours only achievements that exist', async () => {
     const api = { mine: () => Promise.resolve(MINE) } as unknown as StatsApi;
     await new StatsPanel(api).load();
     const ids = ACHIEVEMENTS.map((def) => def.id);
-    const cards = [...byId('stats-badges', HTMLUListElement).children].filter((li) => li instanceof HTMLElement);
-    expect(cards.map((li) => li.dataset['badge'])).toEqual(ids);
-    expect(cards.every((li) => li.querySelector('.badge-card-medal > img') !== null)).toBe(true);
+    const cards = [...byId('stats-badges', HTMLUListElement).querySelectorAll('button')];
+    expect(cards.map((button) => button.value)).toEqual(ids);
+    expect(cards.every((button) => button.querySelector('.badge-medal > img') !== null)).toBe(true);
     const css = readFileSync(join(process.cwd(), 'css', 'components', 'badges-modern.css'), 'utf8');
-    const coloured = [...css.matchAll(/data-badge="(\w+)"/gu)].map((match) => match[1]);
+    const coloured = [...css.matchAll(/\[value="(\w+)"\]/gu)].map((match) => match[1]);
     expect(coloured.length).toBeGreaterThan(0);
     expect(coloured.filter((id) => !(ids as readonly (string | undefined)[]).includes(id))).toEqual([]);
   });

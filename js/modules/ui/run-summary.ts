@@ -1,7 +1,8 @@
 /**
  * The run summary on the result screen (project audit, UX plan 6.2 step
- * 4): levels or sectors cleared, lasting upgrades collected, mastery uses
- * gained per weapon, badges earned and continues used. It watches one
+ * 4): time, enemies and bosses as tiles; levels or sectors cleared and, where
+ * there are any, lasting upgrades, mastery uses gained per weapon, badges
+ * earned and continues used as lines. It watches one
  * run's events from the moment the run is attached; the mastery gain is
  * measured from the counters the run started with.
  */
@@ -11,6 +12,7 @@ import type { CollectableKind } from '../config/schemas.ts';
 import type { GameEvents } from '../world/events.ts';
 import type { World } from '../world/types.ts';
 import { getLocale, t } from './i18n.ts';
+import { duration } from './stats-panel.ts';
 import type { StringKey } from './strings-en.ts';
 
 /** Pickups that grow the ship or its weapons for good (the hangar keeps them). */
@@ -36,6 +38,7 @@ export class RunSummary {
   #start: Record<MasteryCounter, number> | null = null;
   #cleared = 0;
   #upgrades = 0;
+  #kills = 0;
   #badges: string[] = [];
 
   /** Start watching a run; returns the function that stops. */
@@ -44,10 +47,14 @@ export class RunSummary {
     this.#start = { ...world.run.mastery.counters };
     this.#cleared = 0;
     this.#upgrades = 0;
+    this.#kills = 0;
     this.#badges = [];
     const offs = [
       events.on('level:cleared', () => {
         this.#cleared += 1;
+      }),
+      events.on('enemy:killed', () => {
+        this.#kills += 1;
       }),
       events.on('collectable:collected', (e) => {
         if (UPGRADES.has(e.kind)) this.#upgrades += 1;
@@ -59,6 +66,18 @@ export class RunSummary {
     return () => {
       for (const off of offs) off();
     };
+  }
+
+  /** Time, enemies and bosses; empty before any run. */
+  tiles(): SummaryLine[] {
+    const world = this.#world;
+    if (world === null) return [];
+    const count = new Intl.NumberFormat(getLocale());
+    return [
+      { label: t('pause.time'), value: duration(world.run.playTime) },
+      { label: t('over.enemies'), value: count.format(this.#kills) },
+      { label: t('over.bosses'), value: count.format(world.run.bossesDefeated) },
+    ];
   }
 
   /** The lines for the result screen; empty before any run. */
@@ -74,11 +93,11 @@ export class RunSummary {
     });
     const lines: SummaryLine[] = [
       { label: t('summary.levels'), value: count.format(this.#cleared) },
-      { label: t('summary.upgrades'), value: count.format(this.#upgrades) },
-      { label: t('summary.mastery'), value: gains.length === 0 ? t('summary.none') : gains.join(', ') },
-      { label: t('summary.badges'), value: this.#badges.length === 0 ? t('summary.none') : this.#badges.join(', ') },
     ];
-    if (endless) lines.push({ label: t('summary.continues'), value: count.format(world.run.continues) });
+    if (this.#upgrades > 0) lines.push({ label: t('summary.upgrades'), value: count.format(this.#upgrades) });
+    if (gains.length > 0) lines.push({ label: t('summary.mastery'), value: gains.join(', ') });
+    if (this.#badges.length > 0) lines.push({ label: t('summary.badges'), value: this.#badges.join(', ') });
+    if (endless && world.run.continues > 0) lines.push({ label: t('summary.continues'), value: count.format(world.run.continues) });
     return lines;
   }
 }

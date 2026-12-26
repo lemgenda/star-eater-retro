@@ -10,9 +10,9 @@ import { applyStaticText, byId } from './modules/ui/dom.ts';
 import { showFatal } from './modules/ui/fatal-error.ts';
 import { retryImages } from './modules/ui/image-retry.ts';
 import { wireModalClose } from './modules/ui/modal-close.ts';
-import { paintRetroIcons } from './modules/ui/retro-icon-buttons.ts';
 import { CockpitView } from './modules/ui/cockpit/cockpit-view.ts';
 import { StartWindow } from './modules/ui/cockpit/start-window.ts';
+import { HoloPlacer } from './modules/ui/holo/holo-place.ts';
 import { pickLocale, setLocale } from './modules/ui/i18n.ts';
 import { isLocale, type Locale } from '../shared/locales.ts';
 
@@ -34,7 +34,6 @@ const locale = pickLocale(savedLocale(), navigator.languages);
 setLocale(locale);
 document.documentElement.lang = locale;
 applyStaticText();
-paintRetroIcons();
 retryImages(document);
 wireModalClose();
 
@@ -46,6 +45,7 @@ const cockpit = new CockpitView(intro);
 const startWindow = new StartWindow(intro, (side) => {
   cockpit.light(side);
 });
+new HoloPlacer(intro);
 intro.showModal();
 
 import('./main.ts')
