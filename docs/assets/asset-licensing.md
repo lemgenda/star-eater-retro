@@ -30,13 +30,15 @@ objects, renamed 49 files without changing their bytes and added 162 images.
     2026-12-23 without an origin statement: unverified. 11 made in this project
     on 2026-12-24 from owner-supplied art: ten button images and a dialog frame.
     Five mission icons of the same day are rendered from Game Icons (CC BY 3.0).
-    25 hangar images made on 2026-12-25 from files the owner supplied, without an
-    origin statement: unverified.
+    25 hangar images made on 2026-12-25 from files the owner supplied: six are
+    stills of the films below, owner-confirmed; 19 have no origin statement and
+    are unverified.
 - Group: Hangar films
   - Files: 6
   - File types: 6 MP4
-  - Status and finding: Converted on 2026-12-25 from films the owner supplied,
-    without an origin statement: unverified.
+  - Status and finding: Converted on 2026-12-25 from films the owner supplied.
+    Owner-confirmed on 2026-12-26: made in Canva from the prompts of the owner and
+    images generated with Gemini (Nano Banana 3). No licence is recorded.
 - Group: Modern
   - Files: 166
   - File types: 122 SVG, 42 WebP, 1 CSS, 1 SCSS
@@ -58,12 +60,12 @@ objects, renamed 49 files without changing their bytes and added 162 images.
 - Group: **Total**
   - Files: **634**
 
-Register statuses: **353 owner-confirmed** (75 audio, 32 badges, 168 Futuristic,
-78 Modern), **69 partially-verified** (13 Modern HUD SVGs with an embedded
+Register statuses: **365 owner-confirmed** (75 audio, 32 badges, 174 Futuristic,
+78 Modern, 6 films), **69 partially-verified** (13 Modern HUD SVGs with an embedded
 Font Awesome Free 7.1.0 notice, including the pause icon, 15 button images
 with Material Design Icons, one Ant Design icon, 30 projectile and
-collectable icons and ten mission icon files), **212 unverified**
-(210 images and films added on 2026-12-23 to 25, and two Modern stylesheets) and
+collectable icons and ten mission icon files), **200 unverified**
+(198 images added on 2026-12-23 to 25, and two Modern stylesheets) and
 **0 verified**. The owner statements of 2026-12-22 predate the added images, so
 the register does not apply them. In the asset manifest, 611 of these files
 keep `license: null` and `needs-licence`; the 13 Font Awesome files
@@ -972,8 +974,10 @@ images and five mission icons of 2026-12-24, none has a source icon, collection
 or comparison record; only the mission icons have a licence record. For 184
 files the register records the owner-confirmed Gemini/Iconify statement and the
 exact missing source, licence, transformation and attribution evidence. The 112
-files added on 2026-12-23 have no origin statement, nor do the 25 hangar images
-of 2026-12-25.
+files added on 2026-12-23 have no origin statement, nor do 19 of the 25 hangar
+images of 2026-12-25. On 2026-12-26 the owner stated that all 3D ship renders they
+supply are generated with Gemini (Nano Banana 3) from their own prompts. The
+sheets of the player ships and Santa carry that statement beside the earlier one.
 
 The mission icons (`hud-icons/mission-*.webp`) are metal renderings of
 crossed-swords, missile-swarm and crowned-skull by Lorc and of crosshair and

@@ -95,23 +95,23 @@ body[data-style="futuristic"] .rank-icon {
   background: var(--icon) center / contain no-repeat;
 
   &[data-rank="rookie"] {
-    --icon: url("../../assets/images/styles/futuristic/hud/hud-elements/rookie-icon.webp");
+    --icon: url("../../assets/images/styles/futuristic/hud/hud-icons/rookie-icon.webp");
   }
 
   &[data-rank="pilot"] {
-    --icon: url("../../assets/images/styles/futuristic/hud/hud-elements/pilot-icon.webp");
+    --icon: url("../../assets/images/styles/futuristic/hud/hud-icons/pilot-icon.webp");
   }
 
   &[data-rank="ace"] {
-    --icon: url("../../assets/images/styles/futuristic/hud/hud-elements/ace-icon.webp");
+    --icon: url("../../assets/images/styles/futuristic/hud/hud-icons/ace-icon.webp");
   }
 
   &[data-rank="elite"] {
-    --icon: url("../../assets/images/styles/futuristic/hud/hud-elements/elite-icon.webp");
+    --icon: url("../../assets/images/styles/futuristic/hud/hud-icons/elite-icon.webp");
   }
 
   &[data-rank="veteran"] {
-    --icon: url("../../assets/images/styles/futuristic/hud/hud-elements/veteran-icon.webp");
+    --icon: url("../../assets/images/styles/futuristic/hud/hud-icons/veteran-icon.webp");
   }
 }
 

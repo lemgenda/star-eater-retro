@@ -182,10 +182,11 @@ in place pending owner confirmation.
   `index.html`; the sound toggle swaps its on/off image in
   `js/modules/app/settings-presenter.ts`.
 - `futuristic/hud/hud-elements/` holds the HUD as single WebP files: bars and
-  fills, pips, slots, rank icons and tags, form controls, popups and toggles.
+  fills, pips, slots, rank tags, form controls, popups and toggles.
   `futuristic/hud/hud-icons/` and `modern/hud/hud-icons/` hold the game-mode
-  icons and the Survival mission icons; `css/components/hud-modern.css` uses the
-  Modern ones as masks. `css/components/hud-futuristic.css` puts 41 of the
+  icons and the Survival mission icons, and the Futuristic one also the rank icons
+  (`css/components/rank-tag.css`); `css/components/hud-modern.css` uses the Modern
+  ones as masks. `css/components/hud-futuristic.css` puts 41 of the
   elements on the panels, counters, meters, dials, buttons, form controls and
   dialogs of the Futuristic style; `js/modules/ui/modern-hud-icons.ts` swaps the
   HUD icons per style.

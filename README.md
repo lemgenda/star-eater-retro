@@ -36,6 +36,32 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.76.9] - 2026-12-26
+
+#### Features & Architecture (v0.76.9)
+
+- **[FEAT] Rank Icons Beside the Other HUD Icons** (`css/components/rank-tag.css`)
+  - **Mechanism**: the five Futuristic rank icons moved from `hud/hud-elements/`
+    to `hud/hud-icons/`. The stylesheet and the asset inventory follow.
+  - **Control Planes**: none; players see the same icons.
+  - **Invariants & Config**: the files are unchanged. The test of the game mode
+    icons now finds them by the ending `-hud`, as the folder holds rank icons too.
+  - **Status**: complete.
+- **[FEAT] Start Screen Design in the Plan** (`docs/implementation-plan.md`)
+  - **Mechanism**: the button groups, the start window and the way to continue or
+    load, as the owner described them, and setting ranks in Staff tools.
+  - **Control Planes**: none yet.
+  - **Invariants & Config**: the preview waits for approval.
+  - **Status**: planned.
+
+#### System Boundaries (v0.76.9)
+
+- **[BOUNDARY] Origin of the Hangar Films Is Known, Their Licence Is Not**
+  - **Limitation**: the owner stated that the films were made in Canva from
+    images generated with Gemini. No terms or licence are recorded for them.
+  - **Enforcement**: `tests/unit/asset-manifest.test.ts` keeps the 12 files as
+    owner-confirmed without a licence.
+
 ### [v0.76.8] - 2026-12-25
 
 #### Features & Architecture (v0.76.8)

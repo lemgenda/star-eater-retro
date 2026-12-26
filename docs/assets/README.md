@@ -99,10 +99,12 @@ file came from.
 
 | Provenance status | Files | Groups |
 | --- | ---: | --- |
-| owner-confirmed | 353 | 75 audio, 32 badges, 168 Futuristic, 78 Modern |
+| owner-confirmed | 365 | 359 listed below, 6 hangar films |
 | partially-verified | 69 | 13 HUD SVGs, 56 Iconify icons |
-| unverified | 212 | 210 files of 2026-12-23 to 25, 2 Modern stylesheets |
+| unverified | 200 | 198 files of 2026-12-23 to 25, 2 Modern stylesheets |
 | verified | 0 | |
+
+The 359 are 75 audio, 32 badges, 174 Futuristic and 78 Modern files.
 
 A provenance status describes origin only. It does not establish copyright
 ownership, a licence or legal clearance. The definitions are in
@@ -123,14 +125,14 @@ that covers no other Modern artwork. The full SVG/CSS-only world-renderer
 contract is Phase 3 of `docs/implementation-plan.md`.
 
 `assets/images/styles/futuristic/` contains 337 files, including 54 icon button
-WebPs (27 normal and hover pairs), 73 single HUD elements, seven game-mode
-icons, five mission icons, 25 hangar images, 18 space objects,
+WebPs (27 normal and hover pairs), 68 single HUD elements, five rank icons, seven
+game-mode icons, five mission icons, 25 hangar images, 18 space objects,
 backgrounds, boss/enemy art, player/Xmas ship art and VFX. The registry maps 21
 boss/enemy sprites, 23 collectables, four boss projectile and four enemy shot
 sheets, eight enemy beams and two explosion strips to logical IDs, and
 `js/modules/render/boss-attack-sprites.ts` maps the 13 boss effects; six
-player/Xmas chassis sheets are loaded by production and sandbox. The HUD uses 44
-HUD elements, two mode icons and the mission icons through
+player/Xmas chassis sheets are loaded by production and sandbox. The HUD uses 39
+HUD elements, five rank icons, two mode icons and the mission icons through
 `css/components/hud-futuristic.css`, `css/components/mission-futuristic.css` and
 `js/modules/ui/modern-hud-icons.ts`. The other HUD elements, five mode icons and
 16 VFX files are not needed, and 12 single-frame projectiles are replaced by the

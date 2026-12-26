@@ -253,7 +253,7 @@ command.
 
 - 745 files; 570 are `active`, 58 need review. Totals are in
   `docs/assets/README.md`.
-- 611 files have no recorded licence. The origin of 212 is unverified. An
+- 611 files have no recorded licence. The origin of 200 is unverified. An
   origin that the owner confirmed is not a licence.
 - The Futuristic files in use are 14.97 MiB; the owner set the budget to
   15 MiB on 2026-12-24. The six hangar films are 5.38 MiB, with a budget of
