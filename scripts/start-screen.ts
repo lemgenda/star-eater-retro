@@ -46,6 +46,7 @@ function faults(page: Page): Promise<string[]> {
     if (list && root.scrollWidth > root.clientWidth) found.push('the list scrolls sideways');
     const page = root.querySelector<HTMLElement>('.start-page:not([hidden])');
     if (page !== null && page.scrollWidth > page.clientWidth + 1) found.push('the start window cuts text off at the side');
+    if (page !== null && !list && page.scrollHeight > page.clientHeight + 1) found.push(`${String(page.scrollHeight - page.clientHeight)} px of the start window are below its edge`);
     if (list) root.scrollTo(0, 0);
     return found;
   });

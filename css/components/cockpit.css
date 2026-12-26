@@ -502,3 +502,22 @@ body:is([data-style="futuristic"], [data-style="modern"]) .cockpit {
 .cockpit[data-view="phone"] .start-page .level-tier {
   padding-block: 1px;
 }
+
+/* The lowest phones: the page of the start window fits without scrolling. */
+@media (height < 24rem) {
+  .cockpit[data-view="phone"] .start-page {
+    padding-block: 0;
+  }
+
+  .cockpit[data-view="phone"] .start-page > p {
+    margin-block-end: 0;
+  }
+
+  .cockpit[data-view="phone"] .start-page > .start-note {
+    line-height: 1.05;
+  }
+
+  .cockpit[data-view="phone"] .start-check {
+    min-height: 40px;
+  }
+}

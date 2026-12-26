@@ -191,7 +191,11 @@ body[data-style="retro"] {
 
   .cockpit[data-view="phone"] .start-window {
     font-size: calc(9 * var(--px));
-    line-height: 1.4;
+    line-height: 1.25;
+  }
+
+  .cockpit[data-view="phone"] .start-page {
+    padding-block: 2px;
   }
 
   .cockpit[data-view="phone"] .start-head > h2 {
@@ -200,7 +204,7 @@ body[data-style="retro"] {
 
   .cockpit[data-view="phone"] .start-page > .start-note {
     font-size: calc(8 * var(--px));
-    line-height: 1.4;
+    line-height: 1.2;
   }
 
   .cockpit[data-view="phone"] .start-page .level-tier {

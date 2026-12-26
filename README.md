@@ -36,6 +36,57 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.82.1] - 2026-12-26
+
+#### Pathologies & Remediations (v0.82.1)
+
+- **[PATHOLOGY-NEW] Popup of the Start Screen Without Its Frame in WebKit**
+  (`css/components/choice-popup.css`)
+  - **Symptom / Recognition**: in WebKit 26.6 the popup of a game mode in
+    Futuristic showed only its two buttons; the frame and the choices were gone.
+  - **Root Cause**: the height came from `aspect-ratio` alone, and every part
+    inside is placed absolutely. WebKit gives such a dialog no height.
+  - **Remediation**: the height is written out from the width of the frame.
+  - **Verification**: `tests/unit/futuristic-style.test.ts`, "gives the popup of
+    the start screen a height of its own, which Safari needs"; seen in WebKit at
+    1366 x 768 and 844 x 390.
+- **[PATHOLOGY-NEW] The Game Stopped in a Browser Without Gamepads**
+  (`js/modules/input/input-snapshot.ts`, `js/main.ts`)
+  - **Symptom / Recognition**: Playwright's WebKit showed the fatal dialog on the
+    first frame (`loop.fault`).
+  - **Root Cause**: the loop called `navigator.getGamepads`, which not every
+    browser has.
+  - **Remediation**: `connectedPads` answers with no gamepads there.
+  - **Verification**: `tests/dom/presentation.test.ts`, "plays on in a browser
+    without gamepads".
+- **[PATHOLOGY-NEW] Error in the Console of Firefox on Every Load**
+  (`js/modules/config/zod-setup.ts`, `js/above-the-fold.ts`)
+  - **Symptom / Recognition**: Firefox 155 logged that the Content Security
+    Policy blocked an `eval`.
+  - **Root Cause**: zod tries once whether it may build code from text.
+  - **Remediation**: zod runs with `jitless`, set by the first script of the page.
+    The policy never allowed the faster way, so nothing else changes.
+  - **Verification**: `tests/unit/zod-setup.test.ts`; no error in the console of
+    Firefox on load.
+- **[PATHOLOGY-NEW] Last Line of the Start Window Cut Off on Phones**
+  (`css/components/cockpit.css`, `css/components/cockpit-retro.css`)
+  - **Symptom / Recognition**: a guest had to scroll for the last line: in Retro
+    at 844 x 390, and by 4 to 15 px in every style at 667 x 375.
+  - **Root Cause**: a guest also has the field for the name; the spacing was
+    fitted to a signed-in player.
+  - **Remediation**: tighter lines and spacing on phones held sideways.
+  - **Verification**: measured for guests in both languages and all styles;
+    `scripts/start-screen.ts` reports text below the edge of the start window.
+
+#### Boundaries & Negative Constraints (v0.82.1)
+
+- **[BOUNDARY] Docs: Real Safari Not Tested**
+  (`docs/tracking/completion-report.md`)
+  - **Limitation**: WebKit for Windows is the engine of Safari, not Safari. It
+    does not draw perspective, so the text on the side screens could not be
+    judged there. No iPhone, iPad or Mac was used.
+  - **Enforcement**: listed as an accepted risk in the completion report.
+
 ### [v0.82.0] - 2026-12-26
 
 #### Features & Architecture (v0.82.0)

@@ -21,7 +21,7 @@ import { ConfigError, loadConfig, type GameConfig } from './modules/config/game-
 import { startLoop } from './modules/core/game-loop.ts';
 import { errorContext, logger } from './modules/core/logger.ts';
 import { HoldToggle } from './modules/input/hold-toggle.ts';
-import { GamepadInput, readSnapshot } from './modules/input/input-snapshot.ts';
+import { connectedPads, GamepadInput, readSnapshot } from './modules/input/input-snapshot.ts';
 import { KeyboardInput } from './modules/input/keyboard-input.ts';
 import { TouchInput } from './modules/input/touch-input.ts';
 import { HttpLeaderboard, OfflineLeaderboard } from './modules/leaderboard/http-leaderboard.ts';
@@ -823,7 +823,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
   const redraw = new FrozenThrottle();
   startLoop({
     step(dt) {
-      pad.poll(navigator.getGamepads());
+      pad.poll(connectedPads(navigator));
       if (pad.takePause()) togglePause();
       const snap = readSnapshot(keyboard, touch, pad);
       if (session.state !== 'playing') return;

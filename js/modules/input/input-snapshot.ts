@@ -12,6 +12,9 @@ const BUTTON_LEFT_TRIGGER = 6;
 const BUTTON_RIGHT_TRIGGER = 7;
 const BUTTON_START = 9;
 
+/** Not every browser has gamepads, and some offer them on secure pages only. */
+export const connectedPads = (from: Partial<Pick<Navigator, 'getGamepads'>>): readonly (Gamepad | null)[] => from.getGamepads?.() ?? [];
+
 export class GamepadInput {
   #prev = new Set<number>();
   #move = { x: 0, y: 0 };

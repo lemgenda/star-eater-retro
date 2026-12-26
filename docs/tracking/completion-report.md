@@ -176,7 +176,8 @@ error or failed request. The console and the network were clean in every case.
 - **Phone of the owner:** hangar, play and windows in all three styles, no other
   fault than the Save button (2026-12-25). The version on it was not noted, so
   the fixes of v0.76.5 are still to be seen there.
-- **Not seen:** Safari and Firefox.
+- **Not seen:** Safari and Firefox (Firefox and WebKit were tested later, with
+  v0.82.1; Section 6).
 - **For the owner:** the scenes in the windows "Game over" and "The End" show the
   old plain ship in all styles, not the ship of the player.
 
@@ -306,7 +307,9 @@ and removes nothing that an older version reads.
 **Accepted risks.**
 
 - 545 files have no recorded licence (Section 5).
-- Safari and Firefox were not tested; the owner tested Android.
+- Real Safari (Mac, iPhone, iPad) was not tested. Firefox 155 and WebKit 26.6,
+  the engine of Safari, were tested on Windows with v0.82.1; the owner tested
+  Android.
 - The server trusts the lives that Santa Adventure reports between two
   midnights. Only staff play it now; look at this before it opens to everyone.
 - The Futuristic pictures are within 0.2 MiB of their budget.
@@ -325,4 +328,7 @@ nickname on a test account, and play Santa Adventure as an admin.
 - [x] Owner approves the visual review of all three styles (2026-12-25).
 - [x] Owner merges (2026-12-26); the merge deploys.
 - [x] After the deployment: public files and boards answer on the live site.
+- [x] Every tier on a local copy of the server, with v0.82.1: guest, Pilot, Ace,
+      moderator and admin in Chromium, Firefox and WebKit. Sign-up, sign-in,
+      style, colour, score, save and load (Ace), and staff rights hold.
 - [ ] Sign-in at every tier, saved style and design on the live site (owner).

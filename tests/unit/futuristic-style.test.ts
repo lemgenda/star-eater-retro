@@ -148,4 +148,10 @@ describe('ship mount geometry', () => {
       }
     }
   });
+
+  it('gives the popup of the start screen a height of its own, which Safari needs', () => {
+    const popup = readFileSync(join(ROOT, 'css/components/choice-popup.css'), 'utf8');
+    expect(popup).toContain('height: calc(var(--frame) * 276 / 448);');
+    expect(popup).not.toContain('aspect-ratio');
+  });
 });
