@@ -1,0 +1,1 @@
+var e=new URL(`../../assets/images/design/blue_star-C91no95n.webp`,import.meta.url).href,t=new URL(`../../assets/images/design/gold_star-B01X2s_f.webp`,import.meta.url).href,n=new URL(`../../assets/images/design/green_star-D4aud7cN.webp`,import.meta.url).href,r=new URL(`../../assets/images/design/star_blaster-D1rhVgI3.webp`,import.meta.url).href;export{e as i,n,t as r,r as t};
