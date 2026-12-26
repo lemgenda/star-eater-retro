@@ -4,7 +4,7 @@
 
 Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
 
-**705 files · 28353.9 KiB total.**
+**708 files · 28281.0 KiB total.**
 
 ## Animation and Particle Definitions
 
@@ -184,13 +184,16 @@ Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a 
 
 ## Branding
 
-7 files · 338.1 KiB.
+10 files · 265.1 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
-| `assets/images/branding/apple-touch-icon.webp` | 180 × 180 | 18.8 KiB | project-owned | active | keep |
-| `assets/images/branding/icon-512.webp` | 512 × 512 | 145.9 KiB | project-owned | active | keep |
+| `assets/images/branding/apple-touch-icon.webp` | 180 × 180 | 9.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/branding/favicon-192.webp` | 192 × 192 | 12.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/branding/favicon-48.webp` | 48 × 48 | 1.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/branding/icon-512.webp` | 512 × 512 | 38.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/branding/logo.svg` | 64 × 64 | 0.5 KiB | project-owned | active | keep |
+| `assets/images/branding/maskable-512.webp` | 512 × 512 | 29.8 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/logo/logo-plate.webp` | 1016 × 288 | 59.0 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/logo/logo-square.webp` | 640 × 644 | 80.1 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/logo/logo-plate.svg` | 1016 × 288 | 16.5 KiB | Not recorded | active | needs-licence |
