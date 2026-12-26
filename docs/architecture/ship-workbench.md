@@ -23,9 +23,14 @@ The sandbox draws with the modules of the game and keeps only its controls:
   game. Absorption, repair and armour belong to a Survival run and are left out.
 - The ship has the size of `data/game.json` at every rank.
 
+`sandbox/sheet-worker.ts` loads the ship pictures and clears their background in
+a worker, so the page does not stand still for them. The buttons over the arena
+(`sandbox/flight-keys.ts`) hold down the keys they name; on a phone they are the
+way to fly. Upright, the arena is above the controls; on its side, beside them.
+
 ## Boss and enemy showroom
 
-`sandbox/showroom.html`, linked from "Showcase & Enemy Drones", shows one boss in
+`sandbox/showroom.html`, linked from "Showcase & Bots", shows one boss in
 one phase or one kind of enemy. `sandbox/showroom-world.ts` runs the simulation
 of the game and `sandbox/showroom.ts` draws it with the renderer of the game.
 
@@ -74,6 +79,19 @@ session back. The controls of the showcase, the drones and the HUD are not saved
 configuration. This separation prevents editor-only state (for example,
 a local file assignment or crosshair) from being mistaken for a setting
 the game can load.
+
+**Save for the Game** (v0.80.0) gives every player the ships, mount points, part
+layouts and flight on show, without a new version of the game. The server
+accepts it from admins with their second factor only and checks it against
+`shared/game-setup.ts`: flight stays within the sliders, and only pictures the
+game already has are allowed. The first style and colours of a new player are
+not part of it. Every save is a version with its admin and time; an older one,
+or the game's own files, can come back. The game asks for the setup when it
+opens and keeps the last one for a start without a connection
+(`js/modules/config/saved-setup.ts`). A saved setup stands over
+`data/ship-appearance.json` and `data/ship-flight.json`: after changing those
+files, save again or go back to the game's own files. **Reset** in the sandbox
+shows what players have now.
 
 ## Importing
 

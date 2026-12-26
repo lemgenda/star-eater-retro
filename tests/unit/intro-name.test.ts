@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { Me } from '../../shared/accounts-contract.ts';
 import { introNameState } from '../../js/modules/ui/intro-name.ts';
 
-const ME: Me = { nickname: 'LemGenda', role: 'player', tier: 'pilot', rights: ['playCampaign'], locale: 'hr' };
+const ME: Me = { nickname: 'LemGenda', role: 'player', tier: 'pilot', rights: ['playCampaign'], locale: 'hr', givenRank: null };
 
 describe('introNameState', () => {
   it('locks the field to the nickname of a signed-in player', () => {

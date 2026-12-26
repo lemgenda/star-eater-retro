@@ -36,6 +36,73 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.80.1] - 2026-12-26
+
+#### Features & Architecture (v0.80.1)
+
+- **[FEAT] Ship Sandbox on a Phone** (`sandbox/flight-keys.ts`,
+  `sandbox/starship-sandbox.html`)
+  - **Mechanism**: the arena sits above the controls on an upright phone and
+    beside them on its side. The key hints are buttons that hold their key.
+  - **Control Planes**: media queries of the sandbox page; `flightKeyButtons`.
+  - **Invariants & Config**: the keyboard works as before. Section names have no
+    numbers any more, because two sections were number 4.
+  - **Status**: complete.
+
+#### Bug Fixes & Pathologies (v0.80.1)
+
+- **[PATHOLOGY-NEW] The Sandbox Stood Still While It Opened**
+  - **Symptom**: eleven long tasks of 100 to 300 ms, 2.3 s together.
+  - **Root Cause**: the page decoded six ship pictures and read every pixel of
+    them itself.
+  - **Remediation**: `sandbox/sheet-worker.ts` loads, decodes and reads them.
+    Five long tasks remain, 0.7 s together, all from starting the page.
+  - **Verification**: `tests/unit/sandbox-sheet-cells.test.ts`; long tasks
+    measured in the built site before and after.
+- **[PATHOLOGY-NEW] The Browser Gate Timed Out Now and Then**
+  - **Symptom**: of two runs of one commit on GitHub, one passed and one stopped
+    at a reload of the sandbox after 30 s.
+  - **Root Cause**: the gate waited for a quiet network. The development page
+    asks for hundreds of files, so on a slow machine that moment comes late.
+  - **Remediation**: `scripts/sandbox-reload.ts` waits until the scripts have run
+    and the pictures of all six ships are listed. No limit was raised.
+  - **Verification**: the browser gate.
+
+### [v0.80.0] - 2026-12-26
+
+#### Features & Architecture (v0.80.0)
+
+- **[FEAT] Ranks Set by Staff** (`shared/pilot-rank.ts`,
+  `server/leaderboard/src/routes/staff.ts`)
+  - **Mechanism**: moderators and admins give a player a rank in Staff tools.
+    It takes the place of the earned rank and unlocks the same; Automatic brings
+    the earned one back.
+  - **Control Planes**: `PUT /admin/users/:id/rank`; column `users.given_rank`
+    (migration `0014_given_rank.sql`); `campaignRewards` decides for the tier, the
+    bonus perk in Survival and the start screen.
+  - **Invariants & Config**: progress is never changed; the limits are those of
+    a ban; every change is audited; a private profile shows Pilot at most.
+  - **Status**: complete.
+- **[FEAT] Save a Ship Setup for the Game** (`shared/game-setup.ts`,
+  `sandbox/setup-saver.ts`)
+  - **Mechanism**: an admin saves the ships, mount points, part layouts and flight
+    of the sandbox for every player, sees all versions, and brings one back.
+  - **Control Planes**: `GET /game-setup`, `/admin/game-setups`; table
+    `game_setups` (migration `0015_game_setups.sql`);
+    `js/modules/config/saved-setup.ts` loads it before the game reads the ships.
+  - **Invariants & Config**: the server checks right, second factor, slider limits
+    and pictures. Versions are never changed. A setup that does not fit counts as
+    none, and the game's own files apply. The start waits one second at most.
+  - **Status**: complete.
+
+#### System Boundaries (v0.80.0)
+
+- **[BOUNDARY] A Saved Setup Stands Over the Files**
+  - **Limitation**: later changes of `data/ship-appearance.json` and
+    `data/ship-flight.json` reach players only after a new save or a return to
+    the game's own files.
+  - **Enforcement**: "Use the Game's Own Files" in the sandbox.
+
 ### [v0.79.0] - 2026-12-26
 
 #### Features & Architecture (v0.79.0)

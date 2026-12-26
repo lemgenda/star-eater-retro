@@ -5,6 +5,7 @@ import type { AuthContext } from './routes/account-context.ts';
 import * as auth from './routes/auth.ts';
 import { createRun } from './routes/create-run.ts';
 import { getBoard } from './routes/get-board.ts';
+import * as gameSetup from './routes/game-setup.ts';
 import * as mfa from './routes/mfa.ts';
 import * as profile from './routes/profile.ts';
 import * as progress from './routes/progress.ts';
@@ -75,10 +76,14 @@ const ACCOUNT_ROUTES: readonly AccountRoute[] = [
   accountRoute('DELETE', `/admin/users/(${UUID})`, staff.deleteUser),
   accountRoute('POST', `/admin/users/(${UUID})/ban`, staff.ban),
   accountRoute('POST', `/admin/users/(${UUID})/unban`, staff.unban),
+  accountRoute('PUT', `/admin/users/(${UUID})/rank`, staff.changeRank),
   accountRoute('POST', `/admin/users/(${UUID})/reset`, staff.sendReset),
   accountRoute('DELETE', `/admin/users/(${UUID})/mfa`, staff.resetMfa),
   accountRoute('POST', '/admin/scores/([0-9]{1,15})/hide', staff.hideScore),
   accountRoute('GET', '/admin/audit', staff.auditLog),
+  accountRoute('GET', '/admin/game-setups', gameSetup.listSetups),
+  accountRoute('POST', '/admin/game-setups', gameSetup.postSetup),
+  accountRoute('POST', '/admin/game-setups/([0-9]{1,15})/restore', gameSetup.postRestore),
 ];
 
 function matchAccountRoute(method: string, path: string): { route: AccountRoute; params: string[] } | null {
@@ -104,6 +109,7 @@ async function route(request: Request, deps: Deps): Promise<Response> {
   if (request.method === 'POST' && path === `/${API_VERSION}/scores`) {
     return submitScore(request, deps, await ipHash(deps.salt, clientIp(request)));
   }
+  if (request.method === 'GET' && path === `/${API_VERSION}/game-setup`) return gameSetup.getSetup(deps);
   const board = BOARD_PATH.exec(path);
   if (request.method === 'GET' && board?.[1] !== undefined) return getBoard(board[1], url, deps);
   throw new HttpError(404, 'notFound', 'No such route');

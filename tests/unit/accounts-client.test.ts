@@ -47,6 +47,8 @@ describe('AccountsApi', () => {
       role: 'admin',
       tier: 'admin',
       locale: 'en',
+      // A Worker from before v0.80.0 does not send it.
+      givenRank: null,
     });
     expect(account?.rights).toContain('manageUsers');
     expect(account?.rights).toContain('devTools');

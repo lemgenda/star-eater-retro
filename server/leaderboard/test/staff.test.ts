@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
   auditListSchema,
+  meSchema,
   mfaEnrolSchema,
   mfaStatusSchema,
   recoveryCodesSchema,
@@ -115,6 +116,58 @@ describe('moderation', () => {
     expect((await h.call('POST', `/admin/users/${idOf('Player')}/ban`, { reason: 'Rude nickname', days: null })).status).toBe(200);
     expect((await h.call('POST', `/admin/users/${idOf('Player')}/unban`)).status).toBe(200);
     expect((await h.call('PATCH', `/admin/users/${idOf('Player')}`, { role: 'moderator' })).status).toBe(403);
+  });
+});
+
+describe('ranks given by hand', () => {
+  const setRank = (nickname: string, rank: unknown): Promise<Response> => h.call('PUT', `/admin/users/${idOf(nickname)}/rank`, { rank });
+  const playerMe = async (): Promise<unknown> => {
+    h.cookie = '';
+    await h.call('POST', '/auth/login', { email: 'player@example.com', password: PASSWORD });
+    return (await h.call('GET', '/me')).json();
+  };
+
+  it('unlock what the rank gives, and the earned rank comes back', async () => {
+    expect(staffUserDetailSchema.parse(await (await setRank('Player', 'elite')).json())).toMatchObject({ tier: 'ace', givenRank: 'elite' });
+    const raised = meSchema.parse(await playerMe());
+    expect(raised).toMatchObject({ tier: 'ace', givenRank: 'elite' });
+    expect(raised.rights).toContain('styleFuturistic');
+    expect((await h.call('PATCH', '/me/profile', { visualStyle: 'futuristic' })).status).toBe(200);
+    // The earned progress is untouched, so nothing has to be undone.
+    expect(one("SELECT endless_unlocked FROM users WHERE nickname = 'Player'")).toBe(0);
+
+    h.cookie = adminCookie;
+    expect((await setRank('Player', null)).status).toBe(200);
+    const { entries } = auditListSchema.parse(await (await h.call('GET', '/admin/audit')).json());
+    expect(entries.filter((e) => e.action === 'rank-change').map((e) => e.detail)).toEqual([
+      '{"from":"elite","to":"automatic"}',
+      '{"from":"automatic","to":"elite"}',
+    ]);
+    expect(await playerMe()).toMatchObject({ tier: 'pilot', givenRank: null });
+    expect((await h.call('PATCH', '/me/profile', { visualStyle: 'futuristic' })).status).toBe(403);
+  });
+
+  it('hold an earned rank down while they are set', async () => {
+    sql(`UPDATE users SET endless_unlocked = 1 WHERE nickname = 'Player'`);
+    await setRank('Player', 'pilot');
+    expect(await playerMe()).toMatchObject({ tier: 'pilot', givenRank: 'pilot' });
+    expect(one("SELECT endless_unlocked FROM users WHERE nickname = 'Player'")).toBe(1);
+  });
+
+  it('follow the limits of a ban', async () => {
+    expect((await setRank('Player', 'rookie')).status).toBe(400);
+    expect((await setRank('Boss', 'ace')).status).toBe(403);
+    h.cookie = '';
+    await h.call('POST', '/auth/login', { email: 'mod@example.com', password: PASSWORD });
+    await enrolStaff();
+    expect((await setRank('Player', 'ace')).status).toBe(200);
+    expect((await setRank('Moddy', 'ace')).status).toBe(403);
+    expect((await setRank('Boss', 'ace')).status).toBe(403);
+    sql(`UPDATE users SET status = 'banned' WHERE nickname = 'Player'`);
+    expect((await setRank('Player', null)).status).toBe(409);
+    sql(`UPDATE users SET status = 'active' WHERE nickname = 'Player'`);
+    await playerMe();
+    expect((await setRank('Player', 'veteran')).status).toBe(403);
   });
 });
 

@@ -44,7 +44,7 @@ export const step = (next: NextStep, status = 200, headers: Record<string, strin
 export const userAgent = (request: Request): string | null => request.headers.get('user-agent');
 
 export const tierOfUser = (user: UserRow): Me['tier'] =>
-  tierOf({ role: user.role, endlessUnlocked: user.endless_unlocked === 1 });
+  tierOf({ role: user.role, endlessUnlocked: user.endless_unlocked === 1, givenRank: user.given_rank });
 
 export function meOf(user: UserRow): Me {
   const tier = tierOfUser(user);
@@ -54,6 +54,7 @@ export function meOf(user: UserRow): Me {
     tier,
     rights: RIGHTS.filter((r) => can(tier, r)),
     locale: user.locale ?? 'en',
+    givenRank: user.given_rank,
   };
 }
 

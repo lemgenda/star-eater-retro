@@ -14,6 +14,8 @@ export const STORAGE_KEYS = {
   shipLook: 'star-eater:v1:ship-look',
   /** The player's one Endless run: the snapshot of its latest level start (spec 20.2). */
   endlessRun: 'star-eater:v1:endless-run',
+  /** The ship setup admins saved for every player, as last seen (shared/game-setup.ts). */
+  gameSetup: 'star-eater:v1:game-setup',
 } as const;
 
 export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];

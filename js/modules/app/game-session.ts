@@ -40,6 +40,8 @@ export interface SessionHooks {
   victory(world: World): void;
   /** A mini-boss fell: show the offered run perks; play waits for `choosePerk`. */
   perkOffer(world: World, choices: readonly PerkId[], reason: PerkOfferReason): void;
+  /** Whether a run starts with the bonus perk of a finished campaign; left out, the progress on this device decides. */
+  bonusPerk?(): boolean;
   /** A boss level was cleared in a ranked run: the moment for an autosave (design Section 6.1). */
   autosave?(point: SavePoint): void;
   /** A Save or Load Token was picked up in a ranked run (design Section 6.2). */
@@ -120,7 +122,7 @@ export class GameSession {
     this.#detach?.();
     this.#practice = isPracticeRun(opts.options) || opts.startLevel !== undefined;
     const hangar = hangarForRun(this.#storage, this.#config.endless, runStartOf(opts.mode, opts.resume !== undefined));
-    const bonusPerk = loadMeta(this.#storage).endlessUnlocked;
+    const bonusPerk = this.#bonusPerk();
     const tokens = opts.tokens === undefined || started.ticket === null || this.#practice ? {} : { tokens: opts.tokens };
     const world =
       opts.resume === undefined
@@ -149,10 +151,14 @@ export class GameSession {
       seed: opts.ticket.seed,
       options: opts.options,
       hangar: hangarForRun(this.#storage, this.#config.endless, 'resume'),
-      bonusPerk: loadMeta(this.#storage).endlessUnlocked,
+      bonusPerk: this.#bonusPerk(),
       ...(opts.tokens === undefined ? {} : { tokens: opts.tokens }),
     });
     this.#begin(world);
+  }
+
+  #bonusPerk(): boolean {
+    return this.#hooks.bonusPerk?.() ?? loadMeta(this.#storage).endlessUnlocked;
   }
 
   #begin(world: World): void {

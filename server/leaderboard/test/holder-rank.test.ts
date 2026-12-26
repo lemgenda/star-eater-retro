@@ -35,6 +35,14 @@ describe('the rank of the record holder', () => {
     expect(await rank()).toBe('pilot');
   });
 
+  it('is the rank staff gave, unless the profile is private', async () => {
+    await h.signUp();
+    h.db.raw.run("UPDATE users SET given_rank = 'veteran'");
+    expect(await rank()).toBe('pilot');
+    h.db.raw.run('UPDATE profiles SET public = 1');
+    expect(await rank()).toBe('veteran');
+  });
+
   it('is Rookie when the account is banned', async () => {
     await h.signUp();
     h.db.raw.run("UPDATE users SET status = 'banned'");

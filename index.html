@@ -843,6 +843,22 @@
             <div class="modal-actions">
               <button type="button" class="button" id="staff-unban" data-i18n="staff.unban">Lift ban</button>
             </div>
+            <form class="auth-form-inner" id="staff-rank-form">
+              <p class="field">
+                <label for="staff-rank" data-i18n="staff.rank">Rank</label>
+                <select id="staff-rank" name="rank" autocomplete="off" aria-describedby="staff-rank-hint">
+                  <option value="" data-i18n="staff.rankAutomatic">Automatic (as earned)</option>
+                  <option value="pilot" data-i18n="rank.pilot">Pilot</option>
+                  <option value="ace" data-i18n="rank.ace">Ace</option>
+                  <option value="elite" data-i18n="rank.elite">Elite Ace</option>
+                  <option value="veteran" data-i18n="rank.veteran">Veteran</option>
+                </select>
+              </p>
+              <p class="note" id="staff-rank-hint" data-i18n="staff.rankHint">A rank set here unlocks what the player would earn with it. Their progress stays.</p>
+              <div class="modal-actions">
+                <button type="submit" class="button" data-i18n="staff.setRank">Set rank</button>
+              </div>
+            </form>
             <form class="auth-form-inner" id="staff-role-form" data-admin>
               <p class="field">
                 <label for="staff-role" data-i18n="staff.role">Role</label>

@@ -8,6 +8,7 @@ export type AuditAction =
   | 'ban'
   | 'unban'
   | 'role-change'
+  | 'rank-change'
   | 'status-change'
   | 'user-delete'
   | 'reset-sent'
@@ -16,7 +17,9 @@ export type AuditAction =
   | 'user-invite'
   | 'score-shown'
   | 'mfa-enrolled'
-  | 'mfa-cleared';
+  | 'mfa-cleared'
+  | 'setup-saved'
+  | 'setup-restored';
 
 export async function audit(
   db: SqlDatabase,

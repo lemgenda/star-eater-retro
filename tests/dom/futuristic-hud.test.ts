@@ -140,8 +140,14 @@ describe('star gauges', () => {
 
 describe('ranks', () => {
   const joinedAt = Date.UTC(2025, 5, 15);
-  const veteran: RankFacts = { registered: true, campaignCompleted: true, fullyUpgraded: true, joinedAt };
+  const veteran: RankFacts = { registered: true, campaignCompleted: true, fullyUpgraded: true, joinedAt, given: null };
   const later = Date.UTC(2026, 5, 16);
+
+  it('give way to the rank staff gave, but only with an account', () => {
+    expect(pilotRank({ ...veteran, given: 'pilot' }, later)).toBe('pilot');
+    expect(pilotRank({ ...veteran, campaignCompleted: false, given: 'elite' }, later)).toBe('elite');
+    expect(pilotRank({ ...veteran, registered: false, given: 'elite' }, later)).toBe('rookie');
+  });
 
   it('need each step before the next one', () => {
     expect(pilotRank({ ...veteran, registered: false }, later)).toBe('rookie');

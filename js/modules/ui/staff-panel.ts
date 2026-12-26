@@ -1,10 +1,11 @@
 /**
  * The staff panel (docs/accounts-design.md, phase D): user search and
- * detail with ban, unban and score hiding for moderators, and role
+ * detail with ban, unban, rank and score hiding for moderators, and role
  * changes, reset links, second-factor resets, deletion, invitations and
  * the audit log for admins. Admin-only parts carry `data-admin`.
  */
 import type { Me, Role, StaffUser, StaffUserDetail } from '../../../shared/accounts-contract.ts';
+import { GIVEN_RANKS, type GivenRank } from '../../../shared/pilot-rank.ts';
 import { AccountsError } from '../accounts/api-transport.ts';
 import type { StaffApi } from '../accounts/staff-api.ts';
 import { errorContext, logger } from '../core/logger.ts';
@@ -20,6 +21,9 @@ const formatDateTime = (ms: number): string =>
   new Intl.DateTimeFormat(getLocale(), { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(ms));
 
 const isRole = (value: string): value is Role => value === 'player' || value === 'moderator' || value === 'admin';
+
+/** The rank picked in the form; its empty choice is the earned rank. */
+const pickedRank = (value: string): GivenRank | null => GIVEN_RANKS.find((rank) => rank === value) ?? null;
 
 export class StaffPanel {
   readonly dialog = byId('dlg-staff', HTMLDialogElement);
@@ -47,6 +51,11 @@ export class StaffPanel {
       this.#showDetail(
         await this.#api.ban(this.#id(), byId('staff-ban-reason', HTMLInputElement).value, Number.isNaN(days) ? null : days),
       );
+    });
+    this.#form('staff-rank-form', 'staff-detail-error', async () => {
+      const rank = pickedRank(byId('staff-rank', HTMLSelectElement).value);
+      this.#showDetail(await this.#api.setRank(this.#id(), rank));
+      this.#ok('staff-detail-error', t('staff.rankSet'));
     });
     this.#form('staff-role-form', 'staff-detail-error', async () => {
       const role = byId('staff-role', HTMLSelectElement).value;
@@ -144,6 +153,8 @@ export class StaffPanel {
     );
     byId('staff-ban-form', HTMLFormElement).hidden = detail.status !== 'active';
     byId('staff-unban', HTMLButtonElement).hidden = detail.status !== 'banned';
+    byId('staff-rank-form', HTMLFormElement).hidden = detail.status !== 'active';
+    byId('staff-rank', HTMLSelectElement).value = detail.givenRank ?? '';
     byId('staff-role', HTMLSelectElement).value = detail.role;
     byId('staff-reset-mfa', HTMLButtonElement).hidden = detail.role === 'player';
     byId('staff-scores', HTMLUListElement).replaceChildren(...detail.scores.map((s) => this.#scoreItem(s)));

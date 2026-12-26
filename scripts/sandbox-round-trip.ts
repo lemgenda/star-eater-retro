@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Page } from 'playwright';
+import { reloadSandbox } from './sandbox-reload.ts';
 
 const STORAGE_KEY = 'star-eater-sandbox-preset-config-v1';
 const OWN = 'gate_topdown.webp';
@@ -55,7 +56,7 @@ export async function sandboxRoundTrip(page: Page, root: string, check: (conditi
   check(exported.partLayouts['striker']?.offsets['engine']?.x === -0.1 && exported.partLayouts['striker'].order[3] === 'hull', 'moved parts should be kept for the ship on show.');
   check(exported.assignments['striker']?.top === `player/${OWN}` && exported.assignments['striker'].own === true, 'a picture of the user should be kept by name for the design on show.');
 
-  await page.reload({ waitUntil: 'networkidle' });
+  await reloadSandbox(page);
   check((await asksFor()).includes(`${OWN} (Striker)`), 'after a reload the sandbox should ask for the picture of the user again.');
   await giveJson(appearance, 'Production appearance settings imported');
   check(await asksFor() === '', 'nothing should be asked for when every design has its picture.');

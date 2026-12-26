@@ -116,8 +116,9 @@ as requested, so the first real session starts from a password login.
 ## 5. Roles and rights
 
 Tourist is "not signed in". Pilot and Ace are the same role (`player`);
-the tier follows from progress (`endless_unlocked`), so it can never get
-out of step. Moderator is a suggested addition (Section 13).
+the tier follows from progress (`endless_unlocked`) or from the rank that
+staff gave by hand (`given_rank`). Moderator is a suggested addition
+(Section 13).
 
 | Right                             | Tourist | Pilot | Ace | Mod | Admin |
 | --------------------------------- | ------- | ----- | --- | --- | ----- |
@@ -132,6 +133,7 @@ out of step. Moderator is a suggested addition (Section 13).
 | Survival autosave after each boss | no      | no    | yes | yes | yes   |
 | Save and load tokens, 5 slots     | no      | no    | yes | yes | yes   |
 | Profile, badges, statistics       | no      | yes   | yes | yes | yes   |
+| Give a rank by hand               | no      | no    | no  | yes | yes   |
 | Hide scores, ban, unban           | no      | no    | no  | yes | yes   |
 | Add, delete users, change roles   | no      | no    | no  | no  | yes   |
 | Send password reset to any user   | no      | no    | no  | no  | yes   |
@@ -419,6 +421,7 @@ best streak is kept. The day boundary is a single time zone (Decision 8).
 | `GET /admin/users/:id`          | mod, admin | User, bans, recent scores   |
 | `POST /admin/users/:id/ban`     | mod, admin | Ban with reason and expiry  |
 | `POST /admin/users/:id/unban`   | mod, admin | Lift a ban                  |
+| `PUT /admin/users/:id/rank`     | mod, admin | Give a rank, or none        |
 | `POST /admin/scores/:id/hide`   | mod, admin | Hide or show one score      |
 | `POST /admin/users`             | admin      | Invite by email             |
 | `POST /admin/users/:id/reset`   | admin      | Send a reset email          |
@@ -426,6 +429,10 @@ best streak is kept. The day boundary is a single time zone (Decision 8).
 | `DELETE /admin/users/:id`       | admin      | Delete a user               |
 | `DELETE /admin/users/:id/mfa`   | admin      | Reset a lost second factor  |
 | `GET /admin/audit`              | admin      | Latest 100 audit entries    |
+| `GET /game-setup`               | anyone     | Saved ship setup, or none   |
+| `GET /admin/game-setups`        | admin      | Latest 20 saved versions    |
+| `POST /admin/game-setups`       | admin      | Save a setup for the game   |
+| `POST .../:id/restore`          | admin      | Bring a version back        |
 
 Request and response schemas go in `shared/accounts-contract.ts` (Zod),
 next to the leaderboard contract, so client and Worker cannot drift.
@@ -591,13 +598,24 @@ entry, like the Survival evolution.
   another admin or themselves. Nobody changes their own role, so the
   last admin always stays. A role change ends the target's sessions;
   a demotion to player removes the second factor.
+- Ranks by hand (v0.80.0; owner, 2026-12-26): moderators and admins set a
+  player to Pilot, Ace, Elite Ace or Veteran, with the limits of a ban.
+  `given_rank` takes the place of the earned rank: from Ace up it gives the
+  rights of an Ace and the bonus perk in Survival, and Pilot takes them away
+  while it is set. Progress is never changed, so Automatic (`null`) brings
+  the earned rank back. There is no Rookie: that is a player without an
+  account. A private profile shows Pilot at most, as before. The game reads
+  the rank when it opens or the player signs in.
 - Admins invite by email (a setup link; the invitee gives the sign-up
   consents in the setup form), send reset links, delete non-admin
   accounts, reset a lost second factor and read the audit log. Every
   staff action is audited.
 - The ship sandbox (since v0.79.0): a link in Staff tools for moderators
-  and admins, in a new tab. The page itself holds no secrets and changes
-  nothing in the game, so its address is not protected.
+  and admins, in a new tab. The page holds no secrets, so its address is not
+  protected. Saving from it for every player (v0.80.0, `game_setups`,
+  migration `0015_game_setups.sql`) needs the `devTools` right and the second
+  factor, is audited, and never changes or deletes an older version
+  (`docs/architecture/ship-workbench.md`).
 - Admin test runs: Indestructible, Warp and Killer Ram in Staff tools
   (since v0.64.0), shown to admins after the second factor and applied
   from the next run. Warp's key opens a level box during

@@ -1,6 +1,7 @@
 /** Read and write queries behind the staff panel (design Section 13). */
 import * as z from 'zod';
 import { ACCOUNT_STATUSES, ROLES, type Role } from '../../../../shared/accounts-contract.ts';
+import { GIVEN_RANKS, type GivenRank } from '../../../../shared/pilot-rank.ts';
 import type { SqlDatabase } from '../env.ts';
 import { countOf } from '../services/rows.ts';
 import { HIDDEN_BY_MODERATOR } from './bans.ts';
@@ -14,12 +15,13 @@ const listRowSchema = z.object({
   role: z.enum(ROLES),
   status: z.enum(ACCOUNT_STATUSES),
   endless_unlocked: z.number().int(),
+  given_rank: z.enum(GIVEN_RANKS).nullable(),
   created_at: z.number().int(),
 });
 
 export type StaffListRow = z.infer<typeof listRowSchema>;
 
-const LIST_COLUMNS = 'id, nickname, role, status, endless_unlocked, created_at';
+const LIST_COLUMNS = 'id, nickname, role, status, endless_unlocked, given_rank, created_at';
 
 /** By nickname prefix, or by exact email hash when one is given; newest first. */
 export async function searchUsers(db: SqlDatabase, query: { prefix: string } | { emailHash: string }): Promise<StaffListRow[]> {
@@ -94,6 +96,11 @@ export async function setRole(db: SqlDatabase, userId: string, role: Role, now: 
     // A privilege change ends every session, so the new rights start from a fresh sign-in.
     db.prepare('DELETE FROM sessions WHERE user_id = ?').bind(userId),
   ]);
+}
+
+/** Give a rank by hand, or null for the earned one; the player's progress is left alone. */
+export async function setGivenRank(db: SqlDatabase, userId: string, rank: GivenRank | null, now: number): Promise<void> {
+  await db.prepare('UPDATE users SET given_rank = ?, updated_at = ? WHERE id = ?').bind(rank, now, userId).run();
 }
 
 const auditRowSchema = z.object({
