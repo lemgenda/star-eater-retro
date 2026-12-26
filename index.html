@@ -232,63 +232,89 @@
       <p class="credits" data-i18n="rules.credits">Icons: Font Awesome Free (CC BY 4.0), Material Design Icons (Apache 2.0), Ant Design Icons, Phosphor, Fluent UI System Icons (MIT), Game Icons by Lorc, Delapouite and Sbed (CC BY 3.0), Emoji One (CC BY 4.0). Fonts: Press Start 2P and Exo 2 (SIL OFL 1.1).</p>
     </footer>
 
-    <dialog id="dlg-intro" class="modal" aria-labelledby="intro-title">
-      <form method="dialog" class="modal-body" id="intro-form">
-        <div class="intro-head" id="intro-head">
+    <dialog id="dlg-intro" class="cockpit" data-view="list" aria-labelledby="intro-title">
+      <div class="cockpit-picture" aria-hidden="true"></div>
+      <button type="button" class="cockpit-side" id="cockpit-map" data-side="map" aria-expanded="false" aria-controls="start-window"><b data-i18n="map.heading">Campaign map</b> <span id="cockpit-map-best"></span></button>
+      <button type="button" class="cockpit-side" id="cockpit-pilot" data-side="pilot" aria-expanded="false" aria-controls="start-window"><b data-i18n="hud.pilot">Pilot</b> <span id="cockpit-pilot-name"></span></button>
+      <p class="cockpit-plate" aria-hidden="true" data-i18n="app.title">Star Eater Retro</p>
+      <section class="start-window" id="start-window" aria-labelledby="intro-title" tabindex="-1" autofocus>
+        <div class="start-head">
           <h2 id="intro-title" data-i18n="intro.heading">Ready, pilot?</h2>
-          <div class="intro-account-buttons">
-            <button type="button" class="button icon-action" id="intro-profile" hidden data-icon="profile"><span class="button-label" data-i18n="auth.profile">Profile</span></button>
-            <button type="button" class="button icon-action" id="intro-register" hidden data-icon="register"><span class="button-label" data-i18n="login.signup">Sign up</span></button>
-            <button type="button" class="button icon-action" id="intro-signin" hidden data-icon="log-in"><span class="button-label" data-i18n="auth.signin">Sign in</span></button>
-            <button type="button" class="button icon-action" id="intro-signout" hidden data-icon="log-out"><span class="button-label" data-i18n="auth.signout">Sign out</span></button>
-          </div>
+          <button type="button" class="start-close" id="start-close" aria-label="Close" data-i18n-label="settings.close"></button>
         </div>
-        <p itemprop="description" data-i18n="intro.body">Collect 10 Gold Stars to clear each level. Every 15th level is a boss. Beat a boss to unlock a power-up.</p>
-        <div class="level-map-box" data-fold>
-          <h3 class="level-map-heading" id="level-map-h" data-i18n="map.heading">Campaign map</h3>
+        <div class="start-tabs" id="start-tabs" role="tablist" aria-labelledby="intro-title">
+          <button type="button" role="tab" id="start-tab-pilot" aria-controls="start-pilot" aria-selected="true" data-i18n="hud.pilot">Pilot</button>
+          <button type="button" role="tab" id="start-tab-map" aria-controls="start-map" aria-selected="false" data-i18n="map.heading">Campaign map</button>
+        </div>
+        <div class="start-page" id="start-pilot" role="tabpanel" aria-labelledby="start-tab-pilot" tabindex="0">
+          <p itemprop="description" data-i18n="intro.body">Collect 10 Gold Stars to clear each level. Every 15th level is a boss. Beat a boss to unlock a power-up.</p>
+          <p class="start-name">
+            <label for="intro-name" data-i18n="intro.name">Pilot name</label>
+            <input id="intro-name" name="name" type="text" maxlength="12" autocomplete="off" aria-describedby="intro-name-hint" spellcheck="false">
+          </p>
+          <p class="start-check">
+            <input id="intro-assist" name="assist" type="checkbox">
+            <label for="intro-assist" data-i18n="intro.assist">Assist mode (slower game, 2 extra lives, separate boards)</label>
+          </p>
+          <p class="form-error" id="intro-saves-error" role="alert"></p>
+          <button type="button" class="start-santa" id="intro-santa" hidden data-i18n="santa.heading">Santa Adventure</button>
+          <p class="start-note"><span id="intro-account" hidden></span> <span id="intro-name-hint" data-i18n="intro.nameHint">1 to 12 letters, digits, spaces, - or _</span></p>
+          <p class="start-note" data-i18n="intro.public">Names and scores on the shared leaderboard are public.</p>
+        </div>
+        <div class="start-page" id="start-map" role="tabpanel" aria-labelledby="start-tab-map" tabindex="0" hidden>
           <ol class="level-map" id="level-map"></ol>
-          <p class="note" id="level-map-best" hidden></p>
+          <p class="start-note" id="level-map-best" hidden></p>
         </div>
-        <p class="field">
-          <label for="intro-name" data-i18n="intro.name">Pilot name</label>
-          <input id="intro-name" name="name" type="text" maxlength="12" autocomplete="off" aria-describedby="intro-name-hint" spellcheck="false">
-          <small id="intro-name-hint" data-i18n="intro.nameHint">1 to 12 letters, digits, spaces, - or _</small>
-        </p>
-        <p class="field field-check">
-          <input id="intro-assist" name="assist" type="checkbox">
-          <label for="intro-assist" data-i18n="intro.assist">Assist mode (slower game, 2 extra lives, separate boards)</label>
-        </p>
-        <p class="note" data-i18n="intro.public">Names and scores on the shared leaderboard are public.</p>
-        <p class="account-bar intro-account-bar" id="intro-account-bar" hidden>
-          <span id="intro-account" class="intro-account-label"></span>
-        </p>
-        <div class="intro-actions" id="intro-actions">
-          <div class="intro-play" id="intro-play">
-            <button type="button" class="button intro-santa" id="intro-santa" hidden data-i18n="santa.heading">Santa Adventure</button>
-            <div class="intro-modes">
-              <button type="submit" value="campaign" class="button icon-action button-primary" id="intro-start" data-icon="campaign"><span class="button-label" data-i18n="intro.start">Start campaign</span></button>
-              <button type="submit" value="endless" class="button icon-action" id="intro-endless" data-icon="survival"><span class="button-label" data-i18n="intro.endless">Start Survival</span></button>
-              <button type="button" class="button icon-action" id="intro-new-endless" hidden data-icon="reset"><span class="button-label" data-i18n="intro.newEndless">New Survival run</span></button>
-              <div class="intro-saves" id="intro-saves" hidden>
-                <button type="submit" value="auto-campaign" class="button icon-action" id="intro-continue-campaign" hidden data-icon="continue"><span class="button-label" data-i18n="saves.continueCampaignShort">Continue campaign</span></button>
-                <button type="submit" value="auto-endless" class="button icon-action" id="intro-continue-endless" hidden data-icon="continue"><span class="button-label" data-i18n="saves.continueEndlessShort">Continue Survival</span></button>
-                <button type="button" class="button icon-action" id="intro-load" hidden data-icon="load-game"><span class="button-label" data-i18n="slots.loadButton">Load game</span></button>
-              </div>
-            </div>
-            <p class="form-error" id="intro-saves-error" role="alert"></p>
-          </div>
-          <div class="intro-tools">
-            <div class="intro-tool-row">
-              <button type="button" class="button icon-action" id="intro-settings" data-icon="game-settings"><span class="button-label" data-i18n="intro.settings">Settings</span></button>
-              <button type="button" class="button icon-action" id="intro-staff" hidden data-icon="admin-settings"><span class="button-label" data-i18n="staff.open">Staff tools</span></button>
-              <button type="button" class="button icon-action" id="intro-hangar" data-icon="hangar"><span class="button-label" data-i18n="intro.hangar">Hangar</span></button>
-            </div>
-            <div class="intro-reference-row">
-              <button type="button" class="button icon-action" id="intro-rules" data-icon="game-tips"><span class="button-label" data-i18n="intro.rules">How to play</span></button>
-              <a class="button icon-action" href="manual.html" target="_blank" rel="noopener" data-i18n-href="link.manual" data-icon="game-manual"><span class="button-label" data-i18n="intro.manual">Full manual</span></a>
-              <button type="button" class="button icon-action" id="intro-scores" data-icon="high-scores"><span class="button-label" data-i18n="intro.scores">High scores</span></button>
-            </div>
-          </div>
+      </section>
+      <div class="console-group" role="group" data-console="modes" aria-label="Game modes" data-i18n-label="console.modes">
+        <button type="button" class="console-button" id="intro-start" data-icon="campaign" data-tone="gold"><span class="button-label" data-i18n="mode.campaign">Campaign</span></button>
+        <button type="button" class="console-button" id="intro-endless" data-icon="survival" data-tone="gold"><span class="button-label" data-i18n="mode.survival">Survival</span></button>
+        <button type="button" class="console-button" id="console-home-team" aria-disabled="true" data-icon="hotseat-coop" data-tone="gold"><span class="button-label" data-i18n="mode.homeTeam">Home Team, coming later</span></button>
+        <button type="button" class="console-button" id="console-team" aria-disabled="true" data-icon="network-coop" data-tone="gold"><span class="button-label" data-i18n="mode.team">Team, coming later</span></button>
+        <button type="button" class="console-button" id="console-skynet" aria-disabled="true" data-icon="skynet" data-tone="gold"><span class="button-label" data-i18n="mode.skynet">SkyNet, coming later</span></button>
+        <button type="button" class="console-button" id="console-skynet-home-team" aria-disabled="true" data-icon="skynet-home-team" data-tone="gold"><span class="button-label" data-i18n="mode.skynetHomeTeam">SkyNet Home Team, coming later</span></button>
+        <button type="button" class="console-button" id="console-skynet-team" aria-disabled="true" data-icon="skynet-team" data-tone="gold"><span class="button-label" data-i18n="mode.skynetTeam">SkyNet Team, coming later</span></button>
+      </div>
+      <div class="console-group" role="group" data-console="player" aria-label="Player" data-i18n-label="console.player">
+        <button type="button" class="console-button" id="intro-profile" hidden data-icon="profile"><span class="button-label" data-i18n="auth.profile">Profile</span></button>
+        <button type="button" class="console-button" id="intro-hangar" data-icon="hangar"><span class="button-label" data-i18n="intro.hangar">Hangar</span></button>
+        <button type="button" class="console-button" id="intro-scores" data-icon="high-scores"><span class="button-label" data-i18n="intro.scores">High scores</span></button>
+      </div>
+      <div class="console-group" role="group" data-console="account" aria-label="Account" data-i18n-label="console.account">
+        <button type="button" class="console-button" id="intro-register" hidden data-icon="register"><span class="button-label" data-i18n="login.signup">Sign up</span></button>
+        <button type="button" class="console-button" id="intro-signin" hidden data-icon="log-in"><span class="button-label" data-i18n="auth.signin">Sign in</span></button>
+        <button type="button" class="console-button" id="intro-signout" hidden data-icon="log-out" data-tone="gold"><span class="button-label" data-i18n="auth.signout">Sign out</span></button>
+      </div>
+      <div class="console-group" role="group" data-console="help" aria-label="Help" data-i18n-label="console.help">
+        <button type="button" class="console-button" id="intro-rules" data-icon="game-tips"><span class="button-label" data-i18n="intro.rules">How to play</span></button>
+        <a class="console-button" id="intro-manual" href="manual.html" target="_blank" rel="noopener" data-i18n-href="link.manual" data-icon="game-manual"><span class="button-label" data-i18n="intro.manual">Full manual</span></a>
+        <a class="console-button" id="intro-specs" href="src/docs/game-spec.html" target="_blank" rel="noopener" data-i18n-href="link.spec" data-icon="game-specs"><span class="button-label" data-i18n="console.specs">Game specifications</span></a>
+      </div>
+      <div class="console-group" role="group" data-console="tools" aria-label="Settings and tools" data-i18n-label="console.tools">
+        <button type="button" class="console-button" id="intro-settings" data-icon="game-settings"><span class="button-label" data-i18n="intro.settings">Settings</span></button>
+        <button type="button" class="console-button" id="intro-staff" hidden data-icon="admin-settings" data-tone="gold"><span class="button-label" data-i18n="staff.open">Staff tools</span></button>
+      </div>
+      <div class="console-group" role="group" data-console="sound" aria-label="Sound" data-i18n-label="console.sound">
+        <button type="button" class="console-button" id="console-mute-music" aria-pressed="false" data-icon="mute-music"><span class="button-label" data-i18n="settings.musicMuted">Mute music</span></button>
+        <button type="button" class="console-button" id="console-mute-all" aria-pressed="false" data-icon="mute-all"><span class="button-label" data-i18n="console.muteAll">Mute all</span></button>
+      </div>
+    </dialog>
+
+    <dialog id="dlg-choice" class="choice-popup" aria-labelledby="choice-title">
+      <form method="dialog" class="choice-form">
+        <h2 id="choice-title" data-i18n="start.savedGames">Saved games</h2>
+        <div class="choice-body">
+          <p id="choice-text" hidden></p>
+          <div id="choice-list" role="radiogroup" aria-labelledby="choice-title"></div>
+          <p class="choice-warning" id="choice-warning" role="status"></p>
+          <p class="choice" id="choice-assist" hidden>
+            <input id="choice-assist-on" name="assist" type="checkbox">
+            <label for="choice-assist-on" data-i18n="choice.assist">Assist mode (slower, 2 extra lives, own boards)</label>
+          </p>
+        </div>
+        <div class="choice-actions">
+          <button type="submit" value="ok" id="choice-confirm" data-i18n="choice.confirm">Continue</button>
+          <button type="submit" value="" id="choice-cancel" data-i18n="choice.cancel">Cancel</button>
         </div>
       </form>
     </dialog>
@@ -335,22 +361,6 @@
       <button type="button" class="modal-close" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
     </dialog>
 
-    <dialog id="dlg-new-run" class="modal" aria-labelledby="new-run-title" aria-describedby="new-run-body">
-      <form method="dialog" class="modal-body">
-        <h2 id="new-run-title" data-i18n="newRun.heading">Start a new Survival run?</h2>
-        <p id="new-run-body" data-i18n="newRun.body">Your current Survival run ends for good and cannot be resumed.</p>
-        <ul>
-          <li data-i18n="newRun.reset">Reset: ship upgrades, capacities, weapon unlocks, perks and weapon mastery.</li>
-          <li data-i18n="newRun.kept">Kept: badges, achievements, statistics and scores.</li>
-        </ul>
-        <div class="modal-actions">
-          <button type="submit" value="cancel" class="button button-primary" id="new-run-cancel" autofocus data-i18n="newRun.cancel">Cancel</button>
-          <button type="submit" value="confirm" class="button" id="new-run-confirm" data-i18n="newRun.confirm">Start new run</button>
-        </div>
-      </form>
-      <button type="button" class="modal-close" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
-    </dialog>
-
     <dialog id="dlg-pause" class="modal" aria-labelledby="pause-title">
       <form method="dialog" class="modal-body">
         <h2 id="pause-title" data-i18n="pause.heading">Paused</h2>
@@ -359,6 +369,7 @@
           <input id="pause-muted" name="muted" type="checkbox">
           <label for="pause-muted" data-i18n="settings.muted">Mute all sound</label>
         </p>
+        <p id="pause-saved" role="status"></p>
         <div class="modal-actions">
           <button type="submit" value="resume" class="button icon-action button-primary" data-icon="resume"><span class="button-label" data-i18n="pause.resume">Resume</span></button>
           <button type="button" class="button icon-action" id="pause-save" hidden data-icon="save-game"><span class="button-label" data-i18n="slots.saveButton">Save game</span></button>
@@ -985,35 +996,6 @@
       <button type="button" class="modal-close" value="no" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
     </dialog>
 
-    <dialog id="dlg-slots" class="modal" aria-labelledby="slots-title">
-      <form method="dialog" class="modal-body">
-        <h2 id="slots-title" data-i18n="slots.saveHeading">Save game</h2>
-        <p id="slots-note" data-i18n="slots.saveNote">Saving stores this run as it was when the current level started. It costs one Save Token.</p>
-        <p id="slots-tokens"></p>
-        <ol class="slot-list">
-          <li><button type="submit" value="manual-1" class="button slot-button" id="slot-manual-1">Slot 1</button></li>
-          <li><button type="submit" value="manual-2" class="button slot-button" id="slot-manual-2">Slot 2</button></li>
-          <li><button type="submit" value="manual-3" class="button slot-button" id="slot-manual-3">Slot 3</button></li>
-          <li><button type="submit" value="manual-4" class="button slot-button" id="slot-manual-4">Slot 4</button></li>
-          <li><button type="submit" value="manual-5" class="button slot-button" id="slot-manual-5">Slot 5</button></li>
-        </ol>
-        <p class="form-error" id="slots-error" role="alert"></p>
-      </form>
-      <button type="button" class="modal-close" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
-    </dialog>
-
-    <dialog id="dlg-overwrite" class="modal" aria-labelledby="overwrite-title">
-      <form method="dialog" class="modal-body">
-        <h2 id="overwrite-title" data-i18n="slots.overwriteHeading">Overwrite this save?</h2>
-        <p id="overwrite-body"></p>
-        <div class="modal-actions">
-          <button type="submit" value="no" class="button button-primary" data-i18n="slots.overwriteNo">Keep it</button>
-          <button type="submit" value="yes" class="button" data-i18n="slots.overwriteYes">Overwrite</button>
-        </div>
-      </form>
-      <button type="button" class="modal-close" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
-    </dialog>
-
     <dialog id="dlg-perk" class="modal" aria-labelledby="perk-title">
       <div class="modal-body">
         <h2 id="perk-title" data-i18n="perk.heading">Choose a perk</h2>
@@ -1036,6 +1018,7 @@
           <li data-i18n="rules.blaster">From level 61 you may find the StarBlaster. Hold Space to fire; bullets are limited.</li>
           <li data-i18n="rules.beam">In Survival Mode hold F to fire the Nose Beam. It uses energy, cools down after each sweep and may overheat.</li>
         </ul>
+        <p><a href="legal.html" target="_blank" rel="noopener" data-i18n="signup.legal" data-i18n-href="link.legal">Terms and Privacy Notice</a></p>
         <p class="credits" data-i18n="rules.credits">Icons: Font Awesome Free (CC BY 4.0), Material Design Icons (Apache 2.0), Ant Design Icons, Phosphor, Fluent UI System Icons (MIT), Game Icons by Lorc, Delapouite and Sbed (CC BY 3.0), Emoji One (CC BY 4.0). Fonts: Press Start 2P and Exo 2 (SIL OFL 1.1).</p>
       </div>
       <button type="button" class="modal-close" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
@@ -1062,6 +1045,10 @@
         <p class="field field-check">
           <input id="set-muted" name="muted" type="checkbox">
           <label for="set-muted" data-i18n="settings.muted">Mute all sound</label>
+        </p>
+        <p class="field field-check">
+          <input id="set-music-muted" name="musicMuted" type="checkbox">
+          <label for="set-music-muted" data-i18n="settings.musicMuted">Mute music</label>
         </p>
         <p class="field field-check">
           <input id="set-motion" name="motion" type="checkbox">

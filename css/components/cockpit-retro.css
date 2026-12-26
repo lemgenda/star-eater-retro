@@ -1,0 +1,219 @@
+/* The Retro cockpit: painted pixels, the pixel font, square corners, movement in steps. */
+body[data-style="retro"] {
+  .cockpit {
+    --blue: #35d6ff;
+    --list-column: 230;
+    --holo-line: #2cff6e;
+    --holo-fill: #002a12;
+    --holo-title: #ffd700;
+
+    font-size: calc(11 * var(--px));
+    line-height: 1.65;
+  }
+
+  .cockpit :is(b, h2, button, .level-tier-boss) {
+    font-weight: 400;
+  }
+
+  .cockpit-pixels {
+    display: block;
+    inset: 0 auto auto 0;
+    image-rendering: pixelated;
+  }
+
+  .cockpit-lights {
+    display: none;
+  }
+
+  .console-pixels {
+    display: block;
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    object-fit: cover;
+    object-position: 0 0;
+  }
+
+  .console-button::before {
+    display: none;
+  }
+
+  .console-toggle > .console-pixels {
+    object-fit: contain;
+  }
+
+  .cockpit[data-view="list"] .console-button > .console-pixels {
+    height: 44px;
+  }
+
+  .console-button:not([aria-disabled="true"]):is(:hover, :focus-visible, [aria-pressed="true"]) > .console-pixels {
+    object-position: 0 100%;
+  }
+
+  .cockpit-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 250px;
+    height: 190px;
+    padding: 10px;
+  }
+
+  .cockpit .cockpit-side,
+  .cockpit[data-view="phone"] .cockpit-side {
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .cockpit .cockpit-side > b,
+  .cockpit[data-view="phone"] .cockpit-side > b {
+    font-size: 15px;
+  }
+
+  .cockpit-side[data-out] {
+    display: none;
+  }
+
+  .cockpit-side > * {
+    padding: 3px 6px;
+    background: #05060f;
+  }
+
+  .cockpit-side > :empty {
+    display: none;
+  }
+
+  .cockpit-plate {
+    color: #ffd700;
+    font-size: calc(12 * var(--px));
+    letter-spacing: 0.04em;
+  }
+
+  .cockpit[data-view="phone"] .cockpit-plate {
+    font-size: calc(9 * var(--px));
+    letter-spacing: 0;
+  }
+
+  .console-filler {
+    border-color: #05060f;
+    border-width: 3px;
+    background: #10143c;
+  }
+
+  .filler-lamps > span {
+    width: calc(8 * var(--px));
+    height: calc(8 * var(--px));
+    outline: 2px solid #05060f;
+    background: #161d56;
+  }
+
+  .filler-lamps > [data-lamp="green"] {
+    background: #6dff7a;
+  }
+
+  .filler-lamps > [data-lamp="blue"] {
+    background: #4fb4ff;
+  }
+
+  .filler-lamps > [data-lamp="amber"] {
+    background: #ffc83d;
+  }
+
+  .cockpit .console-button > .button-label {
+    border: 3px solid #a8b4e8;
+    border-radius: 0;
+    background: #05060f;
+    font-size: calc(10 * var(--px));
+  }
+
+  .cockpit[data-view="list"] .console-button > .button-label {
+    border: 0;
+    background: none;
+    font-size: calc(11 * var(--px));
+    line-height: 1.5;
+  }
+
+  .cockpit[data-view="phone"] [data-console="player"] > .console-button > .button-label {
+    width: 74px;
+    padding: 3px 0 0;
+    border: 0;
+    background: none;
+    color: #ffd700;
+    font-size: calc(8 * var(--px));
+    line-height: 1.25;
+    text-align: center;
+  }
+
+  .start-window {
+    border: 4px solid var(--holo-line);
+    background: #00180a;
+    clip-path: polygon(4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px), 0 4px, 4px 4px);
+  }
+
+  .start-window[data-open] {
+    animation: holo-rows 300ms steps(5);
+  }
+
+  .start-window::after {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(transparent 0 3px, rgb(0 0 0 / 28%) 3px 4px);
+    content: "";
+    pointer-events: none;
+  }
+
+  .start-head {
+    border-block-end: 4px solid #0f7a34;
+  }
+
+  .start-head > h2 {
+    font-size: calc(14 * var(--px));
+    letter-spacing: 0;
+  }
+
+  .start-close,
+  .start-tabs > button:not([aria-selected="true"]),
+  .start-name > input,
+  .start-page .level-tier {
+    border: 3px solid #0f7a34;
+    background: #002a12;
+  }
+
+  .start-page .level-tier-range {
+    width: 10.5em;
+  }
+
+  .start-page > .start-note {
+    font-size: calc(9 * var(--px));
+    line-height: 1.6;
+  }
+
+  .cockpit[data-view="phone"] .start-window {
+    font-size: calc(9 * var(--px));
+    line-height: 1.4;
+  }
+
+  .cockpit[data-view="phone"] .start-head > h2 {
+    font-size: calc(12 * var(--px));
+  }
+
+  .cockpit[data-view="phone"] .start-page > .start-note {
+    font-size: calc(8 * var(--px));
+    line-height: 1.4;
+  }
+
+  .cockpit[data-view="phone"] .start-page .level-tier {
+    padding-block: 0;
+  }
+}
+
+@keyframes holo-rows {
+  from {
+    clip-path: inset(48% 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}

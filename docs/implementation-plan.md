@@ -356,7 +356,8 @@ Game rules:
       (v0.81.0), see `docs/events/santa-season-2026.md`.
 - [x] No nickname change without a token; every registered player without one gets
       one each 30 days (owner, 2026-12-26, v0.81.0).
-- [ ] Open Santa Adventure to every player: staff only until the owner says so.
+- [x] Santa Adventure stays with moderators and admins (owner, 2026-12-26). It
+      opens to every player only when the owner says so.
 
 Repository and hosting:
 
@@ -443,15 +444,20 @@ and with its code. Decided by the owner the same day:
 - **Landscape by default**, with a setting to stay upright. The setting warns that
   the game is not pleasant to play upright and advises against it.
 
-The solutions below are proposals; the owner has not decided them.
+Decided by the owner on 2026-12-26, in answer to the proposals below: yes to the
+record holder on the right screen, the lamps, the closed start window after a
+run, windows of a run in the holoscreen and steps of the account as pages. The
+choice of style stays in the Profile, so that guests have a reason to register.
+On a sideways phone the account windows show only the field being typed in, with
+its button, above the keyboard. The last two groups of windows get a design to
+approve first.
 
-Has no place in the design yet:
+Had no place in the design:
 
 - **Best score and record holder**, now in the top bar: on the right screen.
-- **Choice of style** is in the Profile, which guests do not have. It fits
-  Settings, with the locked styles and the reason shown.
-- **Terms and Privacy Notice**, linked only from the account windows, and the
-  credits: last page of How to play.
+- **Choice of style** is in the Profile, which guests do not have. It stays there.
+- **Terms and Privacy Notice** and the credits: at the end of How to play
+  (v0.82.0), later its last page.
 - **Windows during a run** (pause, save, warp, perk, game over, the end): the same
   holoscreen over the play field. Pause opens Settings and Save, so "no window
   opens another" holds for the start screen only.
@@ -463,7 +469,7 @@ Has no place in the design yet:
   step of the popup.
 - **No connection, or the server is down:** a warning lamp with a text, so that
   a player knows why sign-in or scores do not work.
-- **Mute music** is a new setting; today there is one switch for everything.
+- **Mute music** is a setting of its own (v0.82.0).
 - **The way back:** "Quit to title" and the end of a run lead to the cockpit,
   with the start window closed after the first time.
 
@@ -482,15 +488,22 @@ Quality:
 
 Order of building, one pull request each:
 
-- [ ] Designs of the Retro and Modern cockpit, approved by the owner.
+- [x] Designs of the Retro and Modern cockpit, approved by the owner on
+  2026-12-26.
 - [x] Six decisions above, and the clean cockpit picture (2026-12-26).
-- [ ] A start screen of its own instead of a window over the play field; the play
-      field appears when a run starts.
+- [x] A start screen of its own instead of a window over the play field; the play
+      field appears when a run starts (v0.82.0). With it came the popup for
+      continue, load and restart, saving without a question while a place is
+      free, "Mute music", the link to the Terms in How to play, and the plain
+      list for small windows and large text.
+- [ ] Record holder on the right screen, amber lamp for guests on Survival, red
+      lamp without a connection, the start window closed after a run, and the 26
+      unused button pictures deleted (owner, 2026-12-26).
 - [ ] Landscape for the entire game on phones and tablets, windows too. This
       replaces upright windows. Safari on iPhone cannot lock, so it gets the
-      request to turn the phone. To decide with the design: sign-in with the
-      keyboard open.
-- [ ] Windows more compact.
+      request to turn the phone.
+- [ ] Windows more compact, with the windows of a run in the holoscreen and the
+      steps of the account as pages.
 - [ ] "How to play" shows the picture of each item in the style that is on show.
 - [ ] Settings show only what the device can use: no touch controls and no
       "Fullscreen and landscape during play" with only a mouse, no key bindings

@@ -409,7 +409,7 @@ describe('AccountBar', () => {
     expect(bar.transport).toBeDefined();
     await bar.start();
     expect(bar.account).toEqual(moderator);
-    expect(byId('intro-account-bar', HTMLElement).hidden).toBe(false);
+    expect(byId('intro-account', HTMLElement).hidden).toBe(false);
     expect(byId('intro-signin', HTMLButtonElement).hidden).toBe(true);
     expect(byId('intro-staff', HTMLButtonElement).hidden).toBe(false);
     expect(text('intro-account')).toContain('Comet');

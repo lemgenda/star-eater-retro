@@ -1,0 +1,150 @@
+/* Futuristic console: one prepared picture for every button, and one each for pointed at and switched on. */
+body[data-style="futuristic"] {
+  .console-button[data-icon="campaign"]::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/campaign.webp");
+  }
+
+  .console-button[data-icon="campaign"]:is(:hover, :focus-visible)::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/campaign-hover.webp");
+  }
+
+  .console-button[data-icon="survival"]::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/survival.webp");
+  }
+
+  .console-button[data-icon="survival"]:is(:hover, :focus-visible)::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/survival-hover.webp");
+  }
+
+  .console-button[data-icon="hotseat-coop"]::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/hotseat-coop-later.webp");
+  }
+
+  .console-button[data-icon="network-coop"]::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/network-coop-later.webp");
+  }
+
+  .console-button[data-icon="skynet"]::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/skynet-later.webp");
+  }
+
+  .console-button[data-icon="skynet-home-team"]::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/skynet-home-team-later.webp");
+  }
+
+  .console-button[data-icon="skynet-team"]::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/skynet-team-later.webp");
+  }
+
+  .console-button[data-icon="register"]::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/register.webp");
+  }
+
+  .console-button[data-icon="register"]:is(:hover, :focus-visible)::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/register-hover.webp");
+  }
+
+  .console-button[data-icon="log-in"]::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/log-in.webp");
+  }
+
+  .console-button[data-icon="log-in"]:is(:hover, :focus-visible)::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/log-in-hover.webp");
+  }
+
+  .console-button[data-icon="log-out"]::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/log-out.webp");
+  }
+
+  .console-button[data-icon="log-out"]:is(:hover, :focus-visible)::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/log-out-hover.webp");
+  }
+
+  .console-button[data-icon="game-tips"]::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/game-tips.webp");
+  }
+
+  .console-button[data-icon="game-tips"]:is(:hover, :focus-visible)::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/game-tips-hover.webp");
+  }
+
+  .console-button[data-icon="game-manual"]::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/game-manual.webp");
+  }
+
+  .console-button[data-icon="game-manual"]:is(:hover, :focus-visible)::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/game-manual-hover.webp");
+  }
+
+  .console-button[data-icon="game-specs"]::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/game-specs.webp");
+  }
+
+  .console-button[data-icon="game-specs"]:is(:hover, :focus-visible)::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/game-specs-hover.webp");
+  }
+
+  .console-button[data-icon="profile"]::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/profile.webp");
+  }
+
+  .console-button[data-icon="profile"]:is(:hover, :focus-visible)::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/profile-hover.webp");
+  }
+
+  .console-button[data-icon="hangar"]::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/hangar.webp");
+  }
+
+  .console-button[data-icon="hangar"]:is(:hover, :focus-visible)::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/hangar-hover.webp");
+  }
+
+  .console-button[data-icon="high-scores"]::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/high-scores.webp");
+  }
+
+  .console-button[data-icon="high-scores"]:is(:hover, :focus-visible)::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/high-scores-hover.webp");
+  }
+
+  .console-button[data-icon="game-settings"]::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/game-settings.webp");
+  }
+
+  .console-button[data-icon="game-settings"]:is(:hover, :focus-visible)::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/game-settings-hover.webp");
+  }
+
+  .console-button[data-icon="admin-settings"]::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/admin-settings.webp");
+  }
+
+  .console-button[data-icon="admin-settings"]:is(:hover, :focus-visible)::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/admin-settings-hover.webp");
+  }
+
+  .console-button[data-icon="mute-music"]::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/mute-music.webp");
+  }
+
+  .console-button[data-icon="mute-music"]:is(:hover, :focus-visible)::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/mute-music-hover.webp");
+  }
+
+  .console-button[data-icon="mute-music"][aria-pressed="true"]::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/mute-music-on.webp");
+  }
+
+  .console-button[data-icon="mute-all"]::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/mute-all.webp");
+  }
+
+  .console-button[data-icon="mute-all"]:is(:hover, :focus-visible)::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/mute-all-hover.webp");
+  }
+
+  .console-button[data-icon="mute-all"][aria-pressed="true"]::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/mute-all-on.webp");
+  }
+}

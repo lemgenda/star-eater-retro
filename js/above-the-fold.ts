@@ -1,5 +1,5 @@
 /**
- * Above-the-fold boot: localise static text, open the intro dialog, then
+ * Above-the-fold boot: localise static text, show the start screen, then
  * lazy-load the game orchestrator (main.ts) and its stylesheet.
  */
 import { installCrashReporter } from './modules/core/crash-reporter.ts';
@@ -10,6 +10,8 @@ import { showFatal } from './modules/ui/fatal-error.ts';
 import { retryImages } from './modules/ui/image-retry.ts';
 import { wireModalClose } from './modules/ui/modal-close.ts';
 import { paintRetroIcons } from './modules/ui/retro-icon-buttons.ts';
+import { CockpitView } from './modules/ui/cockpit/cockpit-view.ts';
+import { StartWindow } from './modules/ui/cockpit/start-window.ts';
 import { pickLocale, setLocale } from './modules/ui/i18n.ts';
 import { isLocale, type Locale } from '../shared/locales.ts';
 
@@ -39,11 +41,15 @@ const intro = byId('dlg-intro', HTMLDialogElement);
 intro.addEventListener('cancel', (event) => {
   event.preventDefault();
 });
+const cockpit = new CockpitView(intro);
+const startWindow = new StartWindow(intro, (side) => {
+  cockpit.light(side);
+});
 intro.showModal();
 
 import('./main.ts')
   .then(async (mod) => {
-    await mod.boot(intro);
+    await mod.boot(intro, startWindow);
   })
   .catch((error: unknown) => {
     logger.error('boot.failed', errorContext(error));

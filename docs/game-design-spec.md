@@ -1442,8 +1442,15 @@ requirement), **project** (a rule of `CLAUDE.md` or `.claude/rules/`) or
   always the accessible name. Retro paints them in pixels on a canvas, Modern
   masks SVG icons, and Futuristic uses prepared images. Every dialog has a close
   button in its top right corner, except the perk choice and the fatal error,
-  which need a decision. Closing the start screen shows the empty arena with a
-  button that opens it again.
+  which need a decision.
+- Built in v0.82.0, all styles: the start screen is the cockpit of the ship, in
+  the same layout for each style (`js/modules/ui/cockpit/`). Every window opens
+  from its console. Campaign and Survival start at once when there is nothing to
+  decide; otherwise, and always on phones, a popup offers to continue (chosen
+  beforehand and free), to load a saved game for one Load Token, or to restart,
+  with what a restart loses. Five later modes are shown switched off. A window
+  below 560 x 300, an upright one, and text at 125 % or more get a plain list of
+  the same buttons with names.
 - Built in v0.57.0, Futuristic 3D: enemy shots and beams show prepared art in
   the colour of the ship that fires them. Shots and boss projectiles alternate
   two flight frames, and play four hit frames where they strike the ship or its
@@ -1491,7 +1498,7 @@ Implementation notes (v0.42.0):
 
 - The run's latest level start is stored on the device
   (`star-eater:v1:endless-run`) online or offline, and in the
-  `auto-endless` slot for accounts that have it. "Resume Survival run"
+  `auto-endless` slot for accounts that have it. Continuing it
   restores it as a new ranked run that counts one continue, as loading
   a save already did.
 - `run.resetMastery` in `data/endless.json` is the D-03 switch. While it

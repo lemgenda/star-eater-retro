@@ -13714,6 +13714,1557 @@
       "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
     },
     {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/admin-settings-hover.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 4988,
+      "sha256": "03e9c05010b62b174257dd978283142ca3a7fba36d809f89cc9155debbcddef4",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
+      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "evidence": [
+        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Renamed from assets/images/styles/futuristic/hud/icon-buttons/ADMIN SETTINGS HOVER.webp on 2026-12-23; the bytes are unchanged (same SHA-256)",
+        "Icon shape traced on 2026-12-26 from assets/images/styles/futuristic/hud/icon-buttons/admin-settings-hover.webp; plate drawn in this project"
+      ],
+      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "Underlying Iconify collection and icon are unknown.",
+        "Applicable source-set licence and required attribution are unknown.",
+        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/admin-settings.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 4354,
+      "sha256": "2ed7520c48d8933166dfa4cad31d1e7e389d9df36607b47a04acb014419568f7",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
+      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "evidence": [
+        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Renamed from assets/images/styles/futuristic/hud/icon-buttons/ADMIN SETTINGS HOVER.webp on 2026-12-23; the bytes are unchanged (same SHA-256)",
+        "Icon shape traced on 2026-12-26 from assets/images/styles/futuristic/hud/icon-buttons/admin-settings-hover.webp; plate drawn in this project"
+      ],
+      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "Underlying Iconify collection and icon are unknown.",
+        "Applicable source-set licence and required attribution are unknown.",
+        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/campaign-hover.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 3960,
+      "sha256": "594a33df51bb2d8ef291960aca97ad867e74dfcd7189472a5c854cf734fdf268",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Original drawing; nothing to compare.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "drawn in this project"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/campaign.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 3062,
+      "sha256": "e26edb3ff0d42fb439dbd8408a58749192440088d16fad3bbbe6530100970362",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Original drawing; nothing to compare.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "drawn in this project"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/game-manual-hover.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 4008,
+      "sha256": "7f2703ab2478b1902f6a365b9072f3b8766e0a91777c6e075f61a5dfb60e63c3",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
+      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "evidence": [
+        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Renamed from assets/images/styles/futuristic/hud/icon-buttons/GAME MANUAL HOVER.webp on 2026-12-23; the bytes are unchanged (same SHA-256)",
+        "Icon shape traced on 2026-12-26 from assets/images/styles/futuristic/hud/icon-buttons/game-manual-hover.webp; plate drawn in this project"
+      ],
+      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "Underlying Iconify collection and icon are unknown.",
+        "Applicable source-set licence and required attribution are unknown.",
+        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/game-manual.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 3362,
+      "sha256": "8da644d06a8b506eca9c2003ecdff90fbcae254c0bad0a65fd5e495a50248563",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
+      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "evidence": [
+        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Renamed from assets/images/styles/futuristic/hud/icon-buttons/GAME MANUAL HOVER.webp on 2026-12-23; the bytes are unchanged (same SHA-256)",
+        "Icon shape traced on 2026-12-26 from assets/images/styles/futuristic/hud/icon-buttons/game-manual-hover.webp; plate drawn in this project"
+      ],
+      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "Underlying Iconify collection and icon are unknown.",
+        "Applicable source-set licence and required attribution are unknown.",
+        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/game-settings-hover.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 4102,
+      "sha256": "0c752c710d6c30d98061b1c3635f337771e23046414536993771a0897f924322",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
+      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "evidence": [
+        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Renamed from assets/images/styles/futuristic/hud/icon-buttons/GAME SETTINGS HOVER.webp on 2026-12-23; the bytes are unchanged (same SHA-256)",
+        "Icon shape traced on 2026-12-26 from assets/images/styles/futuristic/hud/icon-buttons/game-settings-hover.webp; plate drawn in this project"
+      ],
+      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "Underlying Iconify collection and icon are unknown.",
+        "Applicable source-set licence and required attribution are unknown.",
+        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/game-settings.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 3552,
+      "sha256": "06b6e5d57de7690bdabfe674e2c559812903d76835bdfff517af32107257dedc",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
+      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "evidence": [
+        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Renamed from assets/images/styles/futuristic/hud/icon-buttons/GAME SETTINGS HOVER.webp on 2026-12-23; the bytes are unchanged (same SHA-256)",
+        "Icon shape traced on 2026-12-26 from assets/images/styles/futuristic/hud/icon-buttons/game-settings-hover.webp; plate drawn in this project"
+      ],
+      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "Underlying Iconify collection and icon are unknown.",
+        "Applicable source-set licence and required attribution are unknown.",
+        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/game-specs-hover.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 4778,
+      "sha256": "fec1fdf8ebc69c16f6816a59dff926a8cc0546c41808180a36467cae059283cb",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
+      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "evidence": [
+        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Renamed from assets/images/styles/futuristic/hud/icon-buttons/GAME SPECS HOVER.webp on 2026-12-23; the bytes are unchanged (same SHA-256)",
+        "Icon shape traced on 2026-12-26 from assets/images/styles/futuristic/hud/icon-buttons/game-specs-hover.webp; plate drawn in this project"
+      ],
+      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "Underlying Iconify collection and icon are unknown.",
+        "Applicable source-set licence and required attribution are unknown.",
+        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/game-specs.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 4252,
+      "sha256": "29f50f8e5a6352b3801f9a1122b186450dd901b8797aef0e91589d0c07cf06a5",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
+      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "evidence": [
+        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Renamed from assets/images/styles/futuristic/hud/icon-buttons/GAME SPECS HOVER.webp on 2026-12-23; the bytes are unchanged (same SHA-256)",
+        "Icon shape traced on 2026-12-26 from assets/images/styles/futuristic/hud/icon-buttons/game-specs-hover.webp; plate drawn in this project"
+      ],
+      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "Underlying Iconify collection and icon are unknown.",
+        "Applicable source-set licence and required attribution are unknown.",
+        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/game-tips-hover.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 4094,
+      "sha256": "cae98dccba8c3719ca7c115c15413fb69d0eaccaa1577ba6da5e60fdc92dbf42",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
+      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "evidence": [
+        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Renamed from assets/images/styles/futuristic/hud/icon-buttons/GAME TIPS HOVER.webp on 2026-12-23; the bytes are unchanged (same SHA-256)",
+        "Icon shape traced on 2026-12-26 from assets/images/styles/futuristic/hud/icon-buttons/game-tips-hover.webp; plate drawn in this project"
+      ],
+      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "Underlying Iconify collection and icon are unknown.",
+        "Applicable source-set licence and required attribution are unknown.",
+        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/game-tips.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 3482,
+      "sha256": "e0dc42048e3a0bad1f98c3352868687210bba2acfdd12e6fe8951e8cceb3f373",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
+      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "evidence": [
+        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Renamed from assets/images/styles/futuristic/hud/icon-buttons/GAME TIPS HOVER.webp on 2026-12-23; the bytes are unchanged (same SHA-256)",
+        "Icon shape traced on 2026-12-26 from assets/images/styles/futuristic/hud/icon-buttons/game-tips-hover.webp; plate drawn in this project"
+      ],
+      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "Underlying Iconify collection and icon are unknown.",
+        "Applicable source-set licence and required attribution are unknown.",
+        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/hangar-hover.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 4450,
+      "sha256": "cbf937b2f22fb6ed07945e728183f5fb3a70b06911a0becb645d239daf947433",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
+      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "evidence": [
+        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Renamed from assets/images/styles/futuristic/hud/icon-buttons/HANGAR HOVER.webp on 2026-12-23; the bytes are unchanged (same SHA-256)",
+        "Icon shape traced on 2026-12-26 from assets/images/styles/futuristic/hud/icon-buttons/hangar-hover.webp; plate drawn in this project"
+      ],
+      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "Underlying Iconify collection and icon are unknown.",
+        "Applicable source-set licence and required attribution are unknown.",
+        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/hangar.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 3876,
+      "sha256": "66a6f7bbe11e016b58410986cd61a22241af716b52d3da9489ea250bed8ed7a2",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
+      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "evidence": [
+        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Renamed from assets/images/styles/futuristic/hud/icon-buttons/HANGAR HOVER.webp on 2026-12-23; the bytes are unchanged (same SHA-256)",
+        "Icon shape traced on 2026-12-26 from assets/images/styles/futuristic/hud/icon-buttons/hangar-hover.webp; plate drawn in this project"
+      ],
+      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "Underlying Iconify collection and icon are unknown.",
+        "Applicable source-set licence and required attribution are unknown.",
+        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/high-scores-hover.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 3822,
+      "sha256": "5185545dea0cc18f43a232188d2e2f3d3eced161113f382aef0a5a651951d253",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Material Design Icons (Pictogrammers)",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon mdi:trophy fetched from the Iconify API on 2026-12-24; Iconify lists the collection as Apache-2.0",
+        "The licence file of the source repository, read on 2026-12-24, states Apache 2.0 for the icons",
+        "Plate recovered from the owner-supplied steel buttons in the same folder",
+        "Icon shape traced on 2026-12-26 from assets/images/styles/futuristic/hud/icon-buttons/high-scores-hover.webp; plate drawn in this project"
+      ],
+      "sourceUrl": "https://github.com/Templarian/MaterialDesign",
+      "originalAssetName": "mdi:trophy",
+      "originalCreator": "Pictogrammers contributors",
+      "iconSet": "Material Design Icons",
+      "collectionPrefix": "mdi",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The same licence file says that some icons are redistributed under their own licences; whether this icon is one of them was not checked, so no licence is recorded.",
+        "The licence of the button plate is not recorded."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "derived in this project"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/high-scores.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 3122,
+      "sha256": "233ec3b29d842c42bcbcd618f35f2fe237b01c403b7cb5fd0b61e3b98f3de53e",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Material Design Icons (Pictogrammers)",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon mdi:trophy fetched from the Iconify API on 2026-12-24; Iconify lists the collection as Apache-2.0",
+        "The licence file of the source repository, read on 2026-12-24, states Apache 2.0 for the icons",
+        "Plate recovered from the owner-supplied steel buttons in the same folder",
+        "Icon shape traced on 2026-12-26 from assets/images/styles/futuristic/hud/icon-buttons/high-scores-hover.webp; plate drawn in this project"
+      ],
+      "sourceUrl": "https://github.com/Templarian/MaterialDesign",
+      "originalAssetName": "mdi:trophy",
+      "originalCreator": "Pictogrammers contributors",
+      "iconSet": "Material Design Icons",
+      "collectionPrefix": "mdi",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The same licence file says that some icons are redistributed under their own licences; whether this icon is one of them was not checked, so no licence is recorded.",
+        "The licence of the button plate is not recorded."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "derived in this project"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/hotseat-coop-later.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 2604,
+      "sha256": "64fd95fcaed2b736a148f5a53e8b4c9ef1ffcbaf1f1912f96efe5f1cd2f12e71",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Original drawing; nothing to compare.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "drawn in this project"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/log-in-hover.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 3880,
+      "sha256": "74035b5b027860aaae6e12bdb80918d764446d29183b205ebd0408604d36b7f7",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
+      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "evidence": [
+        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Renamed from assets/images/styles/futuristic/hud/icon-buttons/LOG IN HOVER.webp on 2026-12-23; the bytes are unchanged (same SHA-256)",
+        "Icon shape traced on 2026-12-26 from assets/images/styles/futuristic/hud/icon-buttons/log-in-hover.webp; plate drawn in this project"
+      ],
+      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "Underlying Iconify collection and icon are unknown.",
+        "Applicable source-set licence and required attribution are unknown.",
+        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/log-in.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 3180,
+      "sha256": "1ff085729702d8e7df4a15cf0a5a1d082ae0e75a44bfc8aa2e2f58f6c3006aff",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
+      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "evidence": [
+        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Renamed from assets/images/styles/futuristic/hud/icon-buttons/LOG IN HOVER.webp on 2026-12-23; the bytes are unchanged (same SHA-256)",
+        "Icon shape traced on 2026-12-26 from assets/images/styles/futuristic/hud/icon-buttons/log-in-hover.webp; plate drawn in this project"
+      ],
+      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "Underlying Iconify collection and icon are unknown.",
+        "Applicable source-set licence and required attribution are unknown.",
+        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/log-out-hover.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 4126,
+      "sha256": "47461c8a9074374a2f7489796b9e5710b647d7fcf5ba01f340dd778362a399bf",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
+      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "evidence": [
+        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Renamed from assets/images/styles/futuristic/hud/icon-buttons/LOG OUT HOVER.webp on 2026-12-23; the bytes are unchanged (same SHA-256)",
+        "Icon shape traced on 2026-12-26 from assets/images/styles/futuristic/hud/icon-buttons/log-out-hover.webp; plate drawn in this project"
+      ],
+      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "Underlying Iconify collection and icon are unknown.",
+        "Applicable source-set licence and required attribution are unknown.",
+        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/log-out.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 3242,
+      "sha256": "dc7df87c3f3bbdbae05764b9aeecda2ecd0e86e692107159faa5cf07994d4b02",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
+      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "evidence": [
+        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Renamed from assets/images/styles/futuristic/hud/icon-buttons/LOG OUT HOVER.webp on 2026-12-23; the bytes are unchanged (same SHA-256)",
+        "Icon shape traced on 2026-12-26 from assets/images/styles/futuristic/hud/icon-buttons/log-out-hover.webp; plate drawn in this project"
+      ],
+      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "Underlying Iconify collection and icon are unknown.",
+        "Applicable source-set licence and required attribution are unknown.",
+        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/mute-all-hover.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 4442,
+      "sha256": "6f515020f9358ec3adcc429e6a1ef8ee1baf5054aac4d722d96487b56b0138a4",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Original drawing; nothing to compare.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "drawn in this project"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/mute-all-on.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 4430,
+      "sha256": "e8319486db98393a17571e56d4ef31efca9cff68ffac489e4a1f76c888f87e69",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Original drawing; nothing to compare.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "drawn in this project"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/mute-all.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 3954,
+      "sha256": "6baa606b4ed520e624b00d5f7236a93487acbdc14c0bc841160dfececea641e6",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Original drawing; nothing to compare.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "drawn in this project"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/mute-music-hover.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 4200,
+      "sha256": "c88069776d40cf370854272f873284fb7cacfc30b68ed593f8c80da2c7b37d83",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Original drawing; nothing to compare.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "drawn in this project"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/mute-music-on.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 4180,
+      "sha256": "d02dd62e59030c8ad7d8824840467d2b7720f4be3c584923b99a5d74b553f6dd",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Original drawing; nothing to compare.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "drawn in this project"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/mute-music.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 3578,
+      "sha256": "d6c518b29a883e287a5ea3282178ff826bc4e5eb575488295398ab9428976649",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Original drawing; nothing to compare.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "drawn in this project"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/network-coop-later.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 2690,
+      "sha256": "a2118cd3ddc8357816eac0ba1d7570a9fcf415e9073d91de1cbdcfcf868acae8",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Original drawing; nothing to compare.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "drawn in this project"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/profile-hover.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 4106,
+      "sha256": "f1eb56fedc6ffd2b017da6eecd73482b5810013fc57d97f63460fd9e09c16ee1",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
+      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "evidence": [
+        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Renamed from assets/images/styles/futuristic/hud/icon-buttons/PROFILE HOVER.webp on 2026-12-23; the bytes are unchanged (same SHA-256)",
+        "Icon shape traced on 2026-12-26 from assets/images/styles/futuristic/hud/icon-buttons/profile-hover.webp; plate drawn in this project"
+      ],
+      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "Underlying Iconify collection and icon are unknown.",
+        "Applicable source-set licence and required attribution are unknown.",
+        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/profile.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 3492,
+      "sha256": "f8c80f5e78d5ce7c21742e8956ea03845c5644e5ead23def32d2735278277145",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
+      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "evidence": [
+        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Renamed from assets/images/styles/futuristic/hud/icon-buttons/PROFILE HOVER.webp on 2026-12-23; the bytes are unchanged (same SHA-256)",
+        "Icon shape traced on 2026-12-26 from assets/images/styles/futuristic/hud/icon-buttons/profile-hover.webp; plate drawn in this project"
+      ],
+      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "Underlying Iconify collection and icon are unknown.",
+        "Applicable source-set licence and required attribution are unknown.",
+        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/register-hover.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 3910,
+      "sha256": "7264abc7651e56eae1e7f121f4e1362d347cee94e6ccb1efce949ccfcbc8962b",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
+      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "evidence": [
+        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Renamed from assets/images/styles/futuristic/hud/icon-buttons/REGISTER HOVER.webp on 2026-12-23; the bytes are unchanged (same SHA-256)",
+        "Icon shape traced on 2026-12-26 from assets/images/styles/futuristic/hud/icon-buttons/register-hover.webp; plate drawn in this project"
+      ],
+      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "Underlying Iconify collection and icon are unknown.",
+        "Applicable source-set licence and required attribution are unknown.",
+        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/register.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 3254,
+      "sha256": "4288cec75414a4978a48f082ea01ef2a9bbda02dad3a2290f935bdd148835067",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
+      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "evidence": [
+        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Renamed from assets/images/styles/futuristic/hud/icon-buttons/REGISTER HOVER.webp on 2026-12-23; the bytes are unchanged (same SHA-256)",
+        "Icon shape traced on 2026-12-26 from assets/images/styles/futuristic/hud/icon-buttons/register-hover.webp; plate drawn in this project"
+      ],
+      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "Underlying Iconify collection and icon are unknown.",
+        "Applicable source-set licence and required attribution are unknown.",
+        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/skynet-home-team-later.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 2870,
+      "sha256": "190382ae5fd520aec800193561546c726245d20fcecaffe033f26f029a98e311",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Original drawing; nothing to compare.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "drawn in this project"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/skynet-later.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 2474,
+      "sha256": "1f1472525f98704cad1c75f18221c56d9e523848eee22f168b03ebf4954810a8",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Original drawing; nothing to compare.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "drawn in this project"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/skynet-team-later.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 2970,
+      "sha256": "6edc92b3b490b3553bfc4f1bb38107a77651f63e582e5f510fe16976be097c68",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Original drawing; nothing to compare.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "drawn in this project"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/survival-hover.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 5168,
+      "sha256": "43f5c76057ae7b1a64fa4330e2e00489d5289400f3d5c6371afb3977ecde1454",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Original drawing; nothing to compare.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "drawn in this project"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/survival.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 4576,
+      "sha256": "bb79df4d3a48548c3fadd0adb23319f9b03d5791d97aed5c2e3ea8735aff5c77",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Original drawing; nothing to compare.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "drawn in this project"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/cockpit.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 69946,
+      "sha256": "85b4951d3437a2c9b29376cf5bed0a5e9958be4371967f468d04a4ecace97825",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Gemini (Nano Banana 3) (owner-confirmed)",
+      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"all images i provided were generated with Nano Banana 3 via Gemini from my prompts\"",
+      "evidence": [
+        "Clean picture supplied by the project owner in the chat on 2026-12-26; converted to WebP in this project",
+        "Owner statement of 2026-12-26",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
+        "Licence, ownership and required attribution are unknown; the terms of Gemini that applied are not recorded."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 1344,
+        "height": 756,
+        "mode": "RGB",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-stated Gemini generation from own prompts"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/switch-off.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 2568,
+      "sha256": "37d9482f96ba30aad519db4eb784d4c2ca429d189b4f7c55e52bc0cefc29fe45",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Original drawing; nothing to compare.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 136,
+        "height": 136,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "drawn in this project"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/switch-on.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 3520,
+      "sha256": "3dffbbd6922a4cb0c7937852e2aa7edf5b7de8cdf163cd1a873a31ef552e0151",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Original drawing; nothing to compare.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 136,
+        "height": 136,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "drawn in this project"
+    },
+    {
       "path": "assets/images/styles/modern/background/spawnable-objects/alien-ocean-planet.webp",
       "category": "modern",
       "fileType": "webp",
@@ -21170,6 +22721,474 @@
       },
       "verificationDate": "2026-12-24",
       "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/cockpit/button-blue-lit.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 177,
+      "sha256": "ac045a012e2298f9312197261ce6ea0d883c2c2f78b3225c0da834d22f78ef67",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Original drawing; nothing to compare.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 64 64",
+        "width": "64",
+        "height": "64",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 116,
+        "fillStrokeValues": [
+          "currentColor"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "drawn in this project"
+    },
+    {
+      "path": "assets/images/styles/modern/cockpit/button-blue.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 177,
+      "sha256": "1d009ad0b4e8525c9819b25a92301a2aac8566ee63cca72014520f7afd210e3a",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Original drawing; nothing to compare.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 64 64",
+        "width": "64",
+        "height": "64",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 116,
+        "fillStrokeValues": [
+          "currentColor"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "drawn in this project"
+    },
+    {
+      "path": "assets/images/styles/modern/cockpit/button-gold-lit.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 177,
+      "sha256": "c51328d748e93d87601738220b4c95aeb09b971568168ae1611bb03a9d140178",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Original drawing; nothing to compare.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 64 64",
+        "width": "64",
+        "height": "64",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 116,
+        "fillStrokeValues": [
+          "currentColor"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "drawn in this project"
+    },
+    {
+      "path": "assets/images/styles/modern/cockpit/button-gold.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 177,
+      "sha256": "b30b1df6e63b9eec32ee90982a6273c92619ce3ca978515caffc83af0a4006d9",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Original drawing; nothing to compare.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 64 64",
+        "width": "64",
+        "height": "64",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 116,
+        "fillStrokeValues": [
+          "currentColor"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "drawn in this project"
+    },
+    {
+      "path": "assets/images/styles/modern/cockpit/button-later.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 177,
+      "sha256": "45a664b86b3463ea55f437118e2b84272dbedde72bb3178b7ecb5f57b24cf525",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Original drawing; nothing to compare.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 64 64",
+        "width": "64",
+        "height": "64",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 116,
+        "fillStrokeValues": [
+          "currentColor"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "drawn in this project"
+    },
+    {
+      "path": "assets/images/styles/modern/cockpit/switch-off.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 262,
+      "sha256": "54c5f31f7e99117a6e5de53cf6daa25ae71c016e66bffd12b9c27143c3092835",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Original drawing; nothing to compare.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 60 60",
+        "width": "60",
+        "height": "60",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 3,
+        "pathDataCharacterCount": 116,
+        "fillStrokeValues": [
+          "currentColor"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "drawn in this project"
+    },
+    {
+      "path": "assets/images/styles/modern/cockpit/switch-on.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 262,
+      "sha256": "12115e56be8a15d8c4e67eb28bc5f910dc0ff4442ea45ccec0f810f0b7c1681c",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Original drawing; nothing to compare.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 60 60",
+        "width": "60",
+        "height": "60",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 3,
+        "pathDataCharacterCount": 116,
+        "fillStrokeValues": [
+          "currentColor"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "drawn in this project"
+    },
+    {
+      "path": "assets/images/styles/modern/hud/icon-buttons/mute-all.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 485,
+      "sha256": "3345946c7b866e69aabbdd9882f2cee4a3e58533719eab616cec31d1122ed818",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Original drawing; nothing to compare.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 256 256",
+        "width": "256",
+        "height": "256",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 5,
+        "pathDataCharacterCount": 116,
+        "fillStrokeValues": [
+          "currentColor"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "drawn in this project"
+    },
+    {
+      "path": "assets/images/styles/modern/hud/icon-buttons/mute-music.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 403,
+      "sha256": "8a5c469cde09a10a0fe42ec8513fe06e655bd68a6f735a179049426a6f1086b7",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Original drawing; nothing to compare.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 256 256",
+        "width": "256",
+        "height": "256",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 4,
+        "pathDataCharacterCount": 116,
+        "fillStrokeValues": [
+          "currentColor"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "drawn in this project"
     },
     {
       "path": "assets/video/hangar/comet.mp4",

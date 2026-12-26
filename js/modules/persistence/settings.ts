@@ -75,6 +75,8 @@ const settingsSchema = z.object({
   musicVolume: volume,
   sfxVolume: volume,
   muted: z.boolean(),
+  /** Only the music; off for older saves. */
+  musicMuted: z.boolean().default(false),
   reducedMotion: z.boolean(),
   disableInversion: z.boolean(),
   readableFont: z.boolean(),
@@ -104,6 +106,7 @@ export const defaultSettings = (): Settings => ({
   musicVolume: 0.5,
   sfxVolume: 0.7,
   muted: false,
+  musicMuted: false,
   reducedMotion: false,
   disableInversion: false,
   readableFont: false,

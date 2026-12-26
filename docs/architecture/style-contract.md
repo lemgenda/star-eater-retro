@@ -65,6 +65,14 @@ interchangeable colour themes.
   image elements used as backgrounds.
 - **Visual reference:** AstroMenace.
 
+### Start screen, approved by the owner on 2026-12-26
+
+- The start screen is the cockpit of the ship in every style, with the same
+  layout: Retro paints it in pixels on a canvas, Modern draws it as SVG with
+  solid colours, Futuristic shows prepared pictures.
+- The buttons lie inside the painted panels and follow their tilt on every
+  screen size. Windows open from this screen; none of them opens another.
+
 ### Cross-style rules
 
 - Do not use the visual reference games as asset sources; create or license

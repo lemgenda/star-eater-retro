@@ -1,11 +1,11 @@
 # Asset Gaps
 
-Genuine gaps, duplicates and owner decisions, checked on 2026-12-26 against 652
+Genuine gaps, duplicates and owner decisions, checked on 2026-12-26 against 701
 files under `assets/`. The manifest is the file-level source of truth.
 
 ## Broken or Missing Today
 
-- The manifest matches all 652 files exactly once, with exact sizes.
+- The manifest matches all 701 files exactly once, with exact sizes.
   `tests/unit/asset-manifest.test.ts` checks file presence, size, duplicate
   paths and ids, and references from game data. No referenced file is missing.
 - The 32 achievement badge icons are present and loaded by the statistics panel.
@@ -14,25 +14,20 @@ files under `assets/`. The manifest is the file-level source of truth.
 - The six player and Xmas chassis sheets are loaded from
   `assets/images/styles/futuristic/ships/{player,xmas}/` by production and
   sandbox.
-- The Futuristic folder holds 283 files, 15.38 MiB:
-  - 265 have the manifest status `active`: six chassis sheets, 21 boss and enemy
-    sprites, 18 space objects, 25 collectables, 12 projectile sheets, eight
-    enemy beams, four player beams, six ion bursts, two explosion strips, 13 boss
-    effects, 25 background tiles, 53 HUD
-    elements, 40 icon button images, two mode icons, five mission icons and 25
-    hangar images. The game loads all of them.
-  - 12 have the status `referenced`: the images of six icon buttons
-    (`game-specs`, `hotseat-coop`, `network-coop`, `skynet`,
-    `skynet-home-team`, `skynet-team`) that have rules in
-    `css/components/icon-buttons-futuristic.css` but no control yet.
-  - Six have the status `unused` and wait for the new start screen: five
-    game-mode icons and `info-confirmation-popup.webp`.
+- The Futuristic folder holds 323 files, 15.59 MiB:
+  - 292 have the manifest status `active`; `asset-usage-map.md` lists them by
+    kind.
+  - 31 have the status `unused`: 26 images of icon buttons that the start screen
+    of v0.82.0 replaced, and five icons of later game modes. Deleting them needs
+    the owner's word.
 - Modern keeps two older line icons of the present and the nickname token; Santa
   Adventure uses the solid ones.
 - 96 files that nothing loaded, 5.71 MiB, were deleted on 2026-12-26 at the
   request of the owner.
-- All active Futuristic files total 15.00 MiB, 2.8 KiB below the 15 MiB budget the
-  owner set on 2026-12-24. The next Futuristic image needs room made first.
+- The active Futuristic files without the cockpit total 14.83 MiB of the 15 MiB
+  that the owner set on 2026-12-24.
+- The pictures of the cockpit have a budget of their own of 2 MiB (owner,
+  2026-12-26). They take 0.21 MiB, both styles together.
 - The six films of the hangar are in `assets/video/hangar/`, 5.38 MiB (5.6 MB),
   with a budget of their own that the owner approved on 2026-12-25.
 - Every raster image was audited on 2026-12-24, and 127 damaged ones were
@@ -83,8 +78,8 @@ made for Modern; its contract forbids it.
 
 ## Blockers and Owner Decisions
 
-- **Licences:** 496 files are marked `needs-licence`: 75 audio files, 278
-  Futuristic files, 117 Modern files, 18 Retro space objects, six hangar films
+- **Licences:** 545 files are marked `needs-licence`: 75 audio files, 318
+  Futuristic files, 126 Modern files, 18 Retro space objects, six hangar films
   and the two base pictures of the Santa Adventure items. This is an unresolved
   clearance status, not a finding of infringement.
   See `asset-licensing.md`.

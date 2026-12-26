@@ -1,0 +1,115 @@
+/* The Futuristic cockpit: the prepared picture, metal switches, a lit holoscreen. */
+@import url("cockpit-futuristic-buttons.css");
+
+body[data-style="futuristic"] {
+  .cockpit-picture {
+    background: url("../../assets/images/styles/futuristic/cockpit/cockpit.webp") var(--picture-at, 0 0) / var(--picture-size, cover) no-repeat;
+  }
+
+  .cockpit-lights > path {
+    opacity: 0;
+    transition: opacity 350ms;
+  }
+
+  .cockpit-lights > [data-lit="yes"] {
+    opacity: 1;
+  }
+
+  .cockpit-glow {
+    filter: blur(16px);
+  }
+
+  .cockpit-glow[data-of="map"] {
+    fill: rgb(47 157 255 / 30%);
+  }
+
+  .cockpit-glow[data-of="pilot"] {
+    fill: rgb(255 194 31 / 26%);
+  }
+
+  .cockpit-glass {
+    stroke-width: 4;
+  }
+
+  .cockpit-glass[data-of="map"] {
+    fill: rgb(12 92 184 / 30%);
+    stroke: #8fd0ff;
+  }
+
+  .cockpit-glass[data-of="pilot"] {
+    fill: rgb(168 122 0 / 30%);
+    stroke: #ffe08a;
+  }
+
+  .cockpit-side {
+    text-shadow: 0 1px 4px #000;
+  }
+
+  .cockpit-plate {
+    color: #d8dbe0;
+    text-shadow: 0 -1px 0 #000;
+  }
+
+  .console-toggle[data-on="true"] {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/switch-on.webp");
+  }
+
+  .console-toggle[data-on="false"] {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/switch-off.webp");
+  }
+
+  .console-filler {
+    border-radius: 5px;
+    background: rgb(13 13 12 / 40%);
+    box-shadow: inset 0 0 0 1px rgb(140 134 111 / 27%);
+  }
+
+  .filler-lamps > span {
+    border: 1px solid #8b877b;
+    border-radius: 50%;
+  }
+
+  .filler-lamps > :not([data-lamp="off"]) {
+    box-shadow: 0 0 6px 1px rgb(255 255 255 / 25%);
+  }
+
+  .cockpit[data-view="phone"] [data-console="player"] > .console-button > .button-label {
+    color: #ffe3a8;
+    text-shadow: 0 1px 3px #000, 0 0 3px #000;
+  }
+
+  .start-window {
+    background: linear-gradient(rgb(11 59 32 / 93%), rgb(6 40 26 / 93%));
+    box-shadow: inset 0 0 40px rgb(45 255 131 / 13%);
+    clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  }
+
+  .start-window::after {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(transparent 0 2px, rgb(10 58 31 / 22%) 2px 4px);
+    content: "";
+    pointer-events: none;
+  }
+
+  .start-window::before {
+    position: absolute;
+    inset: -1px;
+    background: var(--holo-line);
+    clip-path: polygon(0 14px, 14px 0, 16px 0, 0 16px, 100% calc(100% - 16px), 100% calc(100% - 14px), calc(100% - 14px) 100%, calc(100% - 16px) 100%, 100% calc(100% - 16px), 0 16px);
+    content: "";
+    pointer-events: none;
+  }
+
+  .start-window[data-open] {
+    animation: holo-on 280ms ease-out;
+  }
+}
+
+@keyframes holo-on {
+  from {
+    filter: brightness(3);
+    opacity: 0.3;
+    transform: scaleY(0.02);
+  }
+}

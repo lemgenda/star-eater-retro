@@ -1,0 +1,177 @@
+/* The Modern cockpit: vector shapes in solid colours, cut corners, no gradients. */
+body[data-style="modern"] {
+  .cockpit {
+    --holo-line: #38e08c;
+    --holo-fill: #0a3a25;
+    --holo-title: #ffd23f;
+  }
+
+  .cockpit-vector {
+    display: block;
+  }
+
+  .cockpit-glow {
+    display: none;
+  }
+
+  .cockpit-glass {
+    stroke-width: 4;
+  }
+
+  .cockpit-glass[data-lit="no"] {
+    display: none;
+  }
+
+  .cockpit-glass[data-of="map"] {
+    fill: rgb(15 95 176 / 55%);
+    stroke: #7fd4ff;
+  }
+
+  .cockpit-glass[data-of="pilot"] {
+    fill: rgb(168 122 0 / 60%);
+    stroke: #ffe08a;
+  }
+
+  .cockpit-side {
+    padding-block-start: 6px;
+  }
+
+  .cockpit-plate {
+    color: #8aa0ee;
+  }
+
+  .console-toggle[data-on="true"] {
+    background-image: url("../../assets/images/styles/modern/cockpit/switch-on.svg");
+  }
+
+  .console-toggle[data-on="false"] {
+    background-image: url("../../assets/images/styles/modern/cockpit/switch-off.svg");
+  }
+
+  .console-filler {
+    border-color: #4256a0;
+    background: #0e1329;
+  }
+
+  .filler-lamps > span {
+    height: calc(8 * var(--px));
+    background: #2c3868;
+  }
+
+  .filler-lamps > [data-lamp="green"] {
+    background: #6dff7a;
+  }
+
+  .filler-lamps > [data-lamp="blue"] {
+    background: #4fb4ff;
+  }
+
+  .filler-lamps > [data-lamp="amber"] {
+    background: #ffc83d;
+  }
+
+  /* The plate with its two cut corners under the icon */
+  .console-button::after {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    background: url("../../assets/images/styles/modern/cockpit/button-blue.svg") center / contain no-repeat;
+    content: "";
+  }
+
+  .console-button[data-tone="gold"]::after {
+    background-image: url("../../assets/images/styles/modern/cockpit/button-gold.svg");
+  }
+
+  .console-button:is(:hover, :focus-visible, [aria-pressed="true"])::after {
+    background-image: url("../../assets/images/styles/modern/cockpit/button-blue-lit.svg");
+  }
+
+  .console-button[data-tone="gold"]:is(:hover, :focus-visible)::after {
+    background-image: url("../../assets/images/styles/modern/cockpit/button-gold-lit.svg");
+  }
+
+  .console-button[aria-disabled="true"]::after,
+  .console-button[aria-disabled="true"]:is(:hover, :focus-visible)::after {
+    background-image: url("../../assets/images/styles/modern/cockpit/button-later.svg");
+  }
+
+  .cockpit .console-button {
+    border: 0;
+    background: none;
+    box-shadow: none;
+    color: inherit;
+  }
+
+  .cockpit .console-button::before {
+    z-index: 1;
+    width: 60%;
+    height: 60%;
+    background: var(--blue);
+    mask-position: center;
+    mask-repeat: no-repeat;
+    mask-size: contain;
+  }
+
+  .cockpit .console-button[data-tone="gold"]::before {
+    background: var(--gold);
+  }
+
+  .cockpit .console-button:is(:hover, :focus-visible, [aria-pressed="true"])::before {
+    background: #0a0e20;
+  }
+
+  .cockpit .console-button[aria-disabled="true"]::before {
+    background: #55639c;
+  }
+
+  .cockpit .console-button > .button-label {
+    border: 2px solid #4256a0;
+    border-radius: 0;
+    background: #0a0e20;
+  }
+
+  .cockpit:is([data-view="list"], [data-view="phone"]) .console-button > .button-label {
+    border: 0;
+    background: none;
+    color: #dfe6ff;
+  }
+
+  .start-window {
+    border-width: 2px;
+    background: #06281a;
+    clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  }
+
+  /* The edge along the two cut corners */
+  .start-window::before {
+    position: absolute;
+    z-index: 1;
+    inset: -2px;
+    background: var(--holo-line);
+    clip-path: polygon(0 14px, 14px 0, 18px 0, 0 18px, 100% calc(100% - 18px), 100% calc(100% - 14px), calc(100% - 14px) 100%, calc(100% - 18px) 100%, 100% calc(100% - 18px), 0 18px);
+    content: "";
+    pointer-events: none;
+  }
+
+  .start-window[data-open] {
+    animation: holo-open 180ms ease-out;
+  }
+
+  .start-head {
+    border-block-end: 2px solid #1d7a4c;
+  }
+
+  .start-close,
+  .start-tabs > button:not([aria-selected="true"]),
+  .start-name > input {
+    border: 2px solid #1d7a4c;
+    background: #0a3a25;
+  }
+}
+
+@keyframes holo-open {
+  from {
+    transform: scaleY(0.05);
+  }
+}

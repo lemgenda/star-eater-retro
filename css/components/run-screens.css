@@ -3,47 +3,6 @@
  * screen. Tier state is written out in each row; the colour and border
  * only repeat it.
  */
-.level-map-heading {
-  margin: 0;
-  font-size: 0.75rem;
-}
-
-.level-map {
-  display: grid;
-  gap: 0.25rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  font-size: 0.625rem;
-}
-
-.level-tier {
-  display: grid;
-  grid-template-columns: 9rem 1fr auto;
-  gap: 0.5rem;
-  align-items: center;
-  padding: 0.25rem 0.5rem;
-  border: 2px solid var(--surface-2);
-  border-radius: var(--radius);
-}
-
-.level-tier[data-state="beaten"] {
-  border-color: var(--accent);
-}
-
-.level-tier[data-state="reached"] {
-  border-color: var(--focus);
-}
-
-.level-tier[data-state="ahead"] {
-  border-style: dashed;
-  color: var(--muted);
-}
-
-.level-tier-state {
-  color: var(--muted);
-}
-
 .run-summary {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -62,15 +21,4 @@
 
 .run-summary dd {
   margin: 0;
-}
-
-@media (width <= 30rem) {
-  .level-tier {
-    grid-template-columns: 1fr auto;
-  }
-
-  .level-tier-boss {
-    grid-column: 1 / -1;
-    grid-row: 2;
-  }
 }

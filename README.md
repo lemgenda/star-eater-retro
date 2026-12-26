@@ -36,6 +36,102 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.82.0] - 2026-12-26
+
+#### Features & Architecture (v0.82.0)
+
+- **[FEAT] UI: The Start Screen Is the Cockpit of the Ship**
+  (`js/modules/ui/cockpit/`, `css/components/cockpit.css`)
+  - **Mechanism**: `CockpitView` lays the buttons into the painted panels of the
+    console and picks one of three views by the size of the window and of the
+    text: `desk`, `phone` or `list`. Retro paints the cockpit on a canvas, Modern
+    draws SVG, Futuristic shows WebP pictures. `StartWindow` is the green
+    holoscreen with the pages Pilot and Campaign map.
+  - **Control Planes**: `#dlg-intro`, `#start-window`, `#cockpit-pilot`,
+    `#cockpit-map`, `#intro-start`, `#intro-endless`, `#intro-hangar`.
+  - **Invariants & Config**: the layout is the same in all styles and is defined
+    in `cockpit-layout.ts`. The cockpit pictures have a budget of 2 MiB.
+  - **Status**: `ACTIVE`
+- **[FEAT] UI: One Popup to Continue, Load or Restart**
+  (`js/modules/ui/mode-launcher.ts`, `js/modules/ui/start-options.ts`,
+  `js/modules/ui/choice-popup.ts`)
+  - **Mechanism**: a game mode starts at once when there is nothing to decide.
+    Otherwise, and always on phones, the popup offers to continue (chosen
+    beforehand), to load a saved game, or to restart with what will be lost. It
+    replaces three dialogs and the Continue and Load buttons.
+  - **Control Planes**: `#dlg-choice`, `#choice-confirm`, `#choice-cancel`.
+  - **Invariants & Config**: a load costs one Load Token; continuing is free. A
+    choice without a token is off and says why.
+  - **Status**: `ACTIVE`
+- **[FEAT] UI: Saving Asks Only When Every Place Is Taken**
+  (`js/modules/ui/save-slots-view.ts`)
+  - **Mechanism**: a save takes the first free place. With five saves the player
+    picks the one to overwrite, the oldest chosen beforehand.
+  - **Control Planes**: `#pause-save`, `#pause-saved`.
+  - **Invariants & Config**: one Save Token for each save, at most five saves.
+  - **Status**: `ACTIVE`
+- **[FEAT] Audio: Mute the Music Alone**
+  (`js/modules/app/settings-presenter.ts`)
+  - **Mechanism**: the setting `musicMuted` silences the music and leaves the
+    effects.
+  - **Control Planes**: `#console-mute-music`, `#console-mute-all`,
+    `#set-music-muted`.
+  - **Invariants & Config**: `musicMuted` is false by default; older settings
+    load unchanged.
+  - **Status**: `ACTIVE`
+- **[FEAT] Build: Browser Gate for the Start Screen**
+  (`scripts/start-screen.ts`)
+  - **Mechanism**: checks every style in four shapes of window and with text at
+    200 %: buttons inside the window, uncovered and large enough, no text cut
+    off, the popup, the keyboard, and axe.
+  - **Control Planes**: `npm run validate:browser`.
+  - **Invariants & Config**: runs in English and Croatian.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.82.0)
+
+- **[PATHOLOGY-NEW] Fullscreen Was Asked for Twice in One Tap**
+  (`js/modules/app/landscape-play.ts`)
+  - **Symptom / Recognition**: on a touch screen the browser refused a request
+    for fullscreen ("API can only be initiated by a user gesture") when a run
+    began from the popup, and the screen was not turned.
+  - **Root Cause**: the run began while the first request was still open. `play`
+    saw no fullscreen yet and asked again; the tap was already used up, and the
+    refusal stood in for the first answer.
+  - **Remediation**: `LandscapePlay.enter` returns the open request.
+  - **Verification**: `tests/dom/landscape-play.test.ts`, "asks for fullscreen
+    once, waits for it and then turns the screen".
+- **[PATHOLOGY-NEW] The Browser Gate Measured the Window Behind**
+  (`scripts/validate-browser.ts`)
+  - **Symptom / Recognition**: 20 reports of square corners on windows that have
+    round ones.
+  - **Root Cause**: `styled` took the first open dialog of the page. The start
+    screen now stays open below the others and comes first.
+  - **Remediation**: it measures the dialog that it names, and reports one
+    that is not open.
+  - **Verification**: `npm run validate:browser`.
+- **[PATHOLOGY-NEW] A Retry Test Could Run Into Its Time Limit**
+  (`tests/dom/futuristic-ship-sheets.test.ts`)
+  - **Symptom / Recognition**: "waits longer after each failure, keeps the other
+    designs free, and recovers" timed out at 5 s on a busy Windows computer.
+  - **Root Cause**: it waited for 320 timers of 0 ms, and Windows rounds each one
+    up to about 15 ms.
+  - **Remediation**: the test yields with `setImmediate`, which needs no timer.
+  - **Verification**: the same test; it takes 125 ms now.
+
+#### Boundaries & Negative Constraints (v0.82.0)
+
+- **[BOUNDARY] UI: Five Game Modes Are Shown Switched Off**
+  (`index.html`)
+  - **Limitation**: Home Team, Team, SkyNet, SkyNet Home Team and SkyNet Team
+    come after version 1.0.
+  - **Enforcement**: `aria-disabled="true"`, and "coming later" in the name.
+- **[BOUNDARY] UI: Small Windows and Large Text Get a List**
+  (`js/modules/ui/cockpit/cockpit-layout.ts`)
+  - **Limitation**: an upright phone, a very small window or enlarged text has no
+    room for the cockpit; the same buttons are listed with their names.
+  - **Enforcement**: `data-view="list"` on `#dlg-intro`.
+
 ### [v0.81.3] - 2026-12-26
 
 #### Features & Architecture (v0.81.3)

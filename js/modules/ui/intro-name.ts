@@ -41,6 +41,8 @@ export class IntroName {
     const state = introNameState(this.#account(), this.#savedName());
     this.#input.value = state.value;
     this.#input.readOnly = state.locked;
+    // Signed in, the greeting names the pilot; there is nothing to type.
+    if (this.#input.parentElement !== null) this.#input.parentElement.hidden = state.locked;
     this.#input.setCustomValidity('');
     setText(this.#hint, t(state.locked ? 'intro.nameAccount' : 'intro.nameHint'));
   }

@@ -1,43 +1,33 @@
 /**
- * The 5 manual save slots (design Section 6.2): one dialog that saves the
- * run into a slot for a Save Token (asking before it overwrites a filled
- * slot) or picks a slot to continue for a Load Token. The slot list and
- * token counts come from the save writer; the server spends the tokens.
+ * Saving a run from the pause window (design Section 6.2): a Save Token puts
+ * it into a free place without a question. With all five places taken, the
+ * player picks the saved game to overwrite, the oldest one chosen beforehand
+ * (owner, 2026-12-26). The server spends the tokens.
  */
-import { MANUAL_SLOTS, TOKEN_MAX, type ManualSlot, type SaveSummary } from '../../../shared/progress-contract.ts';
+import { MANUAL_SLOTS, TOKEN_MAX, type ManualSlot } from '../../../shared/progress-contract.ts';
 import { AccountsError } from '../accounts/api-transport.ts';
 import type { SavePoint } from '../app/game-session.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import type { SaveWriter } from '../saves/save-writer.ts';
+import type { ChoicePopup } from './choice-popup.ts';
 import { byId, labelOf, setText } from './dom.ts';
 import { t } from './i18n.ts';
-import type { ModalController } from './modal-controller.ts';
-
-type SlotMode = 'save' | 'load';
+import { manualSaves, saveChoices } from './start-options.ts';
 
 export const slotNumber = (slot: ManualSlot): number => MANUAL_SLOTS.indexOf(slot) + 1;
-const isManual = (value: string): value is ManualSlot => (MANUAL_SLOTS as readonly string[]).includes(value);
-const modeName = (save: SaveSummary): string => t(save.mode === 'endless' ? 'slots.modeEndless' : 'slots.modeCampaign');
 
 export class SaveSlotsView {
   readonly #writer: SaveWriter;
-  readonly #modals: ModalController;
-  readonly #dialog = byId('dlg-slots', HTMLDialogElement);
-  readonly #error = byId('slots-error', HTMLElement);
+  readonly #popup: Pick<ChoicePopup, 'ask' | 'tell'>;
 
-  constructor(writer: SaveWriter, modals: ModalController) {
+  constructor(writer: SaveWriter, popup: Pick<ChoicePopup, 'ask' | 'tell'>) {
     this.#writer = writer;
-    this.#modals = modals;
+    this.#popup = popup;
   }
 
   /** Whether this account may use manual slots at all (Aces and up). */
   get available(): boolean {
     return this.#writer.may('manual-1');
-  }
-
-  /** Whether any manual slot holds a save, for the title screen's Load button. */
-  get anySaved(): boolean {
-    return this.available && this.#manualSaves().length > 0;
   }
 
   /** The Save button of the pause window: shown when this account can save the run, with the tokens it holds. */
@@ -47,66 +37,40 @@ export class SaveSlotsView {
     setText(labelOf(button), t('slots.saveButtonCount', { count: this.#writer.state.tokens.save }));
   }
 
-  /** Save the run into a chosen slot; the slot once written, null when the player gives up. */
+  /** Save the run; the slot once written, null when it was not saved. */
   async save(point: SavePoint): Promise<ManualSlot | null> {
-    setText(this.#error, '');
-    for (;;) {
-      const slot = await this.#pick('save');
-      if (slot === null) return null;
-      if (!(await this.#confirmOverwrite(slot))) continue;
-      try {
-        await this.#writer.saveManual(point, slot);
-        return slot;
-      } catch (error) {
-        setText(this.#error, this.#message(error));
-        if (!(error instanceof AccountsError)) logger.warning('slots.saveFailed', { slot, ...errorContext(error) });
-        await this.#refreshQuietly();
-      }
+    if (this.#writer.state.tokens.save === 0) {
+      await this.#popup.tell(t('slots.saveHeading'), t('slots.noToken'));
+      return null;
+    }
+    const slot = this.#free() ?? (await this.#pick());
+    if (slot === null) return null;
+    try {
+      await this.#writer.saveManual(point, slot);
+      return slot;
+    } catch (error) {
+      if (!(error instanceof AccountsError)) logger.warning('slots.saveFailed', { slot, ...errorContext(error) });
+      await this.#refreshQuietly();
+      await this.#popup.tell(t('slots.saveHeading'), this.#message(error));
+      return null;
     }
   }
 
-  /** The filled slot the player chose to continue, or null. */
-  load(): Promise<ManualSlot | null> {
-    setText(this.#error, '');
-    return this.#pick('load');
+  #free(): ManualSlot | null {
+    const taken = manualSaves(this.#writer.state.saves).map((save) => save.slot);
+    return MANUAL_SLOTS.find((slot) => !taken.includes(slot)) ?? null;
   }
 
-  /** Redraw the slots for the mode; also after a language change. */
-  render(mode: SlotMode): void {
-    const { tokens } = this.#writer.state;
-    const left = mode === 'save' ? tokens.save : tokens.load;
-    setText(byId('slots-title', HTMLElement), t(mode === 'save' ? 'slots.saveHeading' : 'slots.loadHeading'));
-    setText(byId('slots-note', HTMLElement), t(mode === 'save' ? 'slots.saveNote' : 'slots.loadNote'));
-    setText(byId('slots-tokens', HTMLElement), t('slots.tokens', { save: tokens.save, load: tokens.load, max: TOKEN_MAX }));
-    const saves = this.#manualSaves();
-    for (const slot of MANUAL_SLOTS) {
-      const save = saves.find((s) => s.slot === slot);
-      const button = byId(`slot-${slot}`, HTMLButtonElement);
-      const n = slotNumber(slot);
-      setText(
-        button,
-        save === undefined ? t('slots.empty', { slot: n }) : t('slots.filled', { slot: n, mode: modeName(save), level: save.level, score: save.score }),
-      );
-      button.disabled = left === 0 || (mode === 'load' && save === undefined);
-    }
-    if (left === 0 && this.#error.textContent === '') setText(this.#error, t('slots.noToken'));
-  }
-
-  async #pick(mode: SlotMode): Promise<ManualSlot | null> {
-    this.render(mode);
-    const choice = await this.#modals.open(this.#dialog, { dismissable: true });
-    return isManual(choice) ? choice : null;
-  }
-
-  async #confirmOverwrite(slot: ManualSlot): Promise<boolean> {
-    const save = this.#manualSaves().find((s) => s.slot === slot);
-    if (save === undefined) return true;
-    setText(byId('overwrite-body', HTMLElement), t('slots.overwriteBody', { slot: slotNumber(slot), mode: modeName(save), level: save.level }));
-    return (await this.#modals.open(byId('dlg-overwrite', HTMLDialogElement), { dismissable: true })) === 'yes';
-  }
-
-  #manualSaves(): SaveSummary[] {
-    return this.#writer.state.saves.filter((s) => isManual(s.slot));
+  async #pick(): Promise<ManualSlot | null> {
+    const { saves, tokens } = this.#writer.state;
+    const oldestFirst = manualSaves(saves).toSorted((a, b) => a.savedAt - b.savedAt);
+    const choice = await this.#popup.ask({
+      title: t('slots.overwriteHeading'),
+      text: t('slots.overwriteBody', { count: tokens.save, max: TOKEN_MAX }),
+      choices: saveChoices(oldestFirst),
+      confirm: t('slots.overwriteYes'),
+    });
+    return MANUAL_SLOTS.find((slot) => slot === choice) ?? null;
   }
 
   #message(error: unknown): string {

@@ -1,6 +1,6 @@
 /**
- * The account line on the title screen: who is signed in, and the sign-in
- * and sign-out buttons. Owns the dialogs' wiring so the orchestrator only
+ * The account on the start screen: who is signed in, and the buttons on the
+ * console that belong to an account. Owns the dialogs' wiring so the orchestrator only
  * constructs it (docs/accounts-design.md, phase B).
  */
 import type { Me, Profile, ProfileUpdate } from '../../../shared/accounts-contract.ts';
@@ -20,13 +20,11 @@ import { StatsApi } from '../accounts/stats-api.ts';
 import { detach } from '../core/detach.ts';
 
 export class AccountBar {
-  readonly #bar = byId('intro-account-bar', HTMLElement);
   readonly #label = byId('intro-account', HTMLElement);
   readonly #register = byId('intro-register', HTMLButtonElement);
   readonly #signIn = byId('intro-signin', HTMLButtonElement);
   readonly #signOut = byId('intro-signout', HTMLButtonElement);
   readonly #profileButton = byId('intro-profile', HTMLButtonElement);
-  readonly #hangarButton = byId('intro-hangar', HTMLButtonElement);
   readonly #staffButton = byId('intro-staff', HTMLButtonElement);
   readonly #api: AccountsApi;
   readonly #modals: ModalController;
@@ -109,7 +107,6 @@ export class AccountBar {
     // Keep Sign up and Sign in available while the initial session lookup is in flight.
     this.#register.hidden = false;
     this.#signIn.hidden = false;
-    this.#bar.hidden = false;
   }
 
   openSignUp(): void {
@@ -168,13 +165,12 @@ export class AccountBar {
   /** Redraw the line; also called after a language change. */
   render(): void {
     const me = this.#me;
+    this.#label.hidden = me === null;
     setText(this.#label, me === null ? '' : t('auth.signedInAs', { name: me.nickname, tier: t(`auth.tier.${me.tier}`) }));
     this.#register.hidden = me !== null;
     this.#signIn.hidden = me !== null;
     this.#signOut.hidden = me === null;
     this.#profileButton.hidden = me === null;
-    // Signed in, the hangar opens from the profile.
-    this.#hangarButton.hidden = me !== null;
     this.#staffButton.hidden = me?.rights.includes('moderate') !== true;
     if (me !== this.#notified) {
       this.#notified = me;

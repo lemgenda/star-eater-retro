@@ -1,4 +1,10 @@
-@layer reset, tokens, base, layout, components;
+@layer reset, tokens, base, layout, components, cockpit;
+
+@import url("components/cockpit.css") layer(cockpit);
+@import url("components/cockpit-list.css") layer(cockpit);
+@import url("components/cockpit-futuristic.css") layer(cockpit);
+@import url("components/cockpit-modern.css") layer(cockpit);
+@import url("components/cockpit-retro.css") layer(cockpit);
 
 @font-face {
   font-family: "Press Start 2P";

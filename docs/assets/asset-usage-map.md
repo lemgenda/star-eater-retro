@@ -97,16 +97,19 @@ four galaxy tiles) and 18 space objects. These facts about it are separate:
 
 ## Futuristic images that the game does not show
 
-`assets/images/styles/futuristic/` holds 283 files. The game loads the six
+`assets/images/styles/futuristic/` holds 323 files. The game loads the six
 chassis sheets, the 21 boss and enemy sprites, the 18 space objects, the 25
 background tiles, 25 collectables, 12 projectile sheets, eight enemy beams, four
 player beams, six ion bursts, two explosion strips, 13 boss effects, 53 HUD
-elements, 40 icon button images, two mode icons, five mission icons and 25
-hangar images: 265 files. The other 18 wait for the new start screen:
+elements, 26 icon button images, two mode icons, five mission icons, 25 hangar
+images, the 40 pictures of the cockpit (the background, 37 button images and two
+switches) and the popup frame: 292 files. The other 31 are not shown:
 
-- the popup `info-confirmation-popup.webp`;
+- 24 icon button images of the start window before v0.82.0. The console of the
+  cockpit has buttons of its own;
 - five icons of later game modes;
-- 12 icon button images of six icons that no control uses yet.
+- the two images of the `load-game` icon button, because the popup of a game
+  mode offers the saved games.
 
 Files that nothing used were deleted on 2026-12-26 at the request of the owner,
 who has a copy. The git history keeps them too.

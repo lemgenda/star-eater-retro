@@ -32,7 +32,7 @@ Every image in the repository is an SVG or a WebP
 
 ## Totals
 
-652 files, 27.29 MiB (files under `assets/`, which the game and the sandbox
+701 files, 27.50 MiB (files under `assets/`, which the game and the sandbox
 share).
 
 | Category | Files | Notes |
@@ -46,8 +46,8 @@ share).
 | Enemy Weapons | 8 | |
 | Explosions and Impacts | 2 | |
 | Fonts | 9 | |
-| HUD and Gameplay UI | 188 | |
-| Menus and Modals | 63 | |
+| HUD and Gameplay UI | 190 | |
+| Menus and Modals | 110 | |
 | Player Ship | 10 | |
 | Player Weapons | 5 | |
 | Projectiles | 24 | |
@@ -55,14 +55,14 @@ share).
 
 | Usage status | Files | Note |
 | --- | ---: | --- |
-| active | 586 | |
-| unused | 15 | |
-| referenced | 50 | |
+| active | 627 | |
+| unused | 40 | |
+| referenced | 33 | |
 | duplicate | 1 | |
 
 | Licence | Files | Note |
 | --- | ---: | --- |
-| Not recorded | 496 | |
+| Not recorded | 545 | |
 | OFL-1.1 | 9 | |
 | project-owned | 48 | |
 | CC-BY-4.0 | 57 | |
@@ -75,8 +75,7 @@ questions about a file:
   `asset-usage-map.md`.
 - **Integrated:** is it mapped to its intended place and state? `active` means
   yes.
-  `referenced` means that a file names it; the 12 Futuristic button images with
-  that status belong to six icons that no control uses yet.
+  `referenced` means that a file names it.
 - **Reviewed:** `needs_review` means that the file's use, metadata or quality is
   still to be checked.
 - **Visually approved by the owner:** the manifest has no field for this and no
@@ -84,15 +83,15 @@ questions about a file:
   `docs/architecture/style-contract.md`, Section 1, and in
   `docs/tracking/completion-report.md`.
 
-The provenance register contains exactly 549 records: 75 audio files,
-32 badge SVGs, 283 Futuristic files, 135 Modern files (93 SVG, 42
+The provenance register contains exactly 598 records: 75 audio files,
+32 badge SVGs, 323 Futuristic files, 144 Modern files (102 SVG, 42
 WebP), 18 Retro space objects and six hangar films. It records a
 SHA-256 for each file and the exact evidence limits. Thirteen Modern HUD SVGs,
 including the pause icon, have an embedded Font Awesome Free 7.1.0 notice and
 are recorded as CC-BY-4.0 with attribution. The five mission icons come from
 Game Icons, as SVG for Modern and rendered for Futuristic; all ten files are
 recorded as CC-BY-3.0 with their authors. The 32 badge
-icons are CC-BY-3.0 as well, by Delapouite. The other 494 records retain `license:
+icons are CC-BY-3.0 as well, by Delapouite. The other 543 records retain `license:
 null` and `needs-licence`, which says that no licence is recorded, not where a
 file came from.
 

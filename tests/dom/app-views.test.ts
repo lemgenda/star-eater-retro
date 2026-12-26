@@ -260,7 +260,10 @@ describe('presentSettings', () => {
     const muteButton = byId('btn-mute', HTMLButtonElement);
     const muteIcon = byId('mute-icon', HTMLImageElement);
     const settings = { ...defaultSettings(), locale: 'hr' as const, muted: true, reducedMotion: true, readableFont: true };
-    presentSettings(settings, { audio, motion, muteButton, muteIcon, relocalise });
+    const consoleMutes = { music: byId('console-mute-music', HTMLButtonElement), all: byId('console-mute-all', HTMLButtonElement) };
+    const pressed = (): (string | null)[] => [consoleMutes.music, consoleMutes.all].map((button) => button.getAttribute('aria-pressed'));
+    presentSettings(settings, { audio, motion, muteButton, muteIcon, consoleMutes, relocalise });
+    expect(pressed()).toEqual(['false', 'true']);
     expect(document.documentElement.lang).toBe('hr');
     expect(document.title).toBe('Star Eater Retro: retro arkadna svemirska igra preživljavanja');
     expect(relocalise).toHaveBeenCalledOnce();
@@ -273,7 +276,10 @@ describe('presentSettings', () => {
     expect(muteButton.getAttribute('aria-pressed')).toBe('true');
     expect(muteIcon.src).toContain('sound-off');
 
-    presentSettings({ ...defaultSettings(), locale: 'en' }, { audio, motion, muteButton, muteIcon, relocalise });
+    presentSettings({ ...defaultSettings(), locale: 'en', musicMuted: true }, { audio, motion, muteButton, muteIcon, consoleMutes, relocalise });
+    expect(pressed()).toEqual(['true', 'false']);
+    expect(audio.setVolume).toHaveBeenLastCalledWith('sfx', settings.sfxVolume);
+    expect(audio.setVolume).toHaveBeenCalledWith('music', 0);
     expect(motion[0]?.reducedMotion).toBe(false);
     expect(document.title).toBe('Star Eater Retro: retro arcade space survival game');
     expect(muteButton.getAttribute('aria-pressed')).toBe('false');

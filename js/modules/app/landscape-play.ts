@@ -90,6 +90,8 @@ export class LandscapePlay {
   readonly #o: LandscapePlayOptions;
   /** The last request for fullscreen; the lock works only after it. */
   #entering: Promise<void> = Promise.resolve();
+  /** The browser is still answering: a tap allows one request, and a second one would be refused. */
+  #asking = false;
   /** The way the screen should be now; a turn that is out of date is dropped. */
   #wanted: PlayOrientation | null = null;
 
@@ -108,8 +110,11 @@ export class LandscapePlay {
   enter(): Promise<void> {
     if (!this.#o.touch.matches) return Promise.resolve();
     this.#o.root.dataset['play'] = 'touch';
-    if (!this.#o.lockEnabled() || this.#o.screen.isFullscreen()) return this.#entering;
-    this.#entering = requestScreen(() => this.#o.screen.enterFullscreen());
+    if (!this.#o.lockEnabled() || this.#asking || this.#o.screen.isFullscreen()) return this.#entering;
+    this.#asking = true;
+    this.#entering = requestScreen(() => this.#o.screen.enterFullscreen()).finally(() => {
+      this.#asking = false;
+    });
     return this.#entering;
   }
 

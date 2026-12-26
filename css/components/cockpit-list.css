@@ -1,0 +1,74 @@
+/* No room for the cockpit: a page that scrolls, every button with its name */
+.cockpit[data-view="list"][open] {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 12px max(12px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  overflow: hidden auto;
+}
+
+.cockpit[data-view="list"] .start-window {
+  position: relative;
+  flex: none;
+}
+
+.cockpit[data-view="list"] .start-head > h2 {
+  overflow: visible;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.cockpit[data-view="list"] .start-page {
+  overflow: visible;
+}
+
+.cockpit[data-view="list"] .start-name {
+  flex-wrap: wrap;
+}
+
+.cockpit[data-view="list"] .level-tier {
+  flex-wrap: wrap;
+  gap: 0 10px;
+}
+
+.cockpit[data-view="list"] .console-group {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--list-column, 165) * var(--px))), 1fr));
+  gap: 8px;
+}
+
+.cockpit[data-view="list"] .console-group:not(:has(> .console-button:not([hidden]))) {
+  display: none;
+}
+
+.cockpit[data-view="list"] .console-button {
+  grid-template: minmax(44px, auto) / 44px minmax(0, 1fr);
+  gap: 10px;
+  align-content: center;
+  width: auto;
+  height: auto;
+  min-height: 52px;
+  padding: 4px;
+  text-align: start;
+}
+
+.cockpit[data-view="list"] .console-button > .button-label {
+  position: static;
+  grid-area: 1 / 2;
+  justify-self: start;
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: calc(15 * var(--px));
+  line-height: 1.25;
+  opacity: 1;
+  overflow-wrap: anywhere;
+  text-align: start;
+  transform: none;
+}
+
+.cockpit[data-view="list"] .console-button::before {
+  height: 44px;
+}

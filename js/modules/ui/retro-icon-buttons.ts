@@ -41,7 +41,7 @@ function paintFrame(ctx: CanvasRenderingContext2D, top: number, rows: readonly s
 
 /** Adds the painted canvas to every icon button under `root` that has none yet. */
 export function paintRetroIcons(root: ParentNode = document): void {
-  for (const button of root.querySelectorAll<HTMLElement>('[data-icon]')) {
+  for (const button of root.querySelectorAll<HTMLElement>('[data-icon]:not(.console-button)')) {
     const name = button.dataset['icon'] ?? '';
     if (!isRetroIcon(name)) throw new Error(`No Retro icon for the button "${name}"`);
     if (button.querySelector('canvas') !== null) continue;

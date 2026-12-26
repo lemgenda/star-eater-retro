@@ -654,7 +654,8 @@ entry, like the Survival evolution.
   mastery and spawn clocks. Every write is checked like a finished run so
   far against the run ticket and names the revision it replaces (409 on
   conflict).
-- Continuing: the title screen offers "continue from level N". The Worker
+- Continuing: the game mode on the start screen offers "continue from level N",
+  free of charge. The Worker
   issues a new run ticket bound to the player, with the save's play time
   credited, and the game rebuilds the run with a new seed; the load counts
   as a continue (decision 4). A campaign run may report continues only up
@@ -678,11 +679,12 @@ entry, like the Survival evolution.
   ticket's elapsed time, and never above 5 held.
 - Manual slots: `manual-1` to `manual-5` for Aces. Every level start of
   a ranked run is a save point (after any perk choice). Save game in the
-  pause menu spends a Save Token and writes that point into a chosen
-  slot, asking before it replaces a filled slot; a write that loses a
-  revision race gives the token back. Load game on the title screen
-  spends a Load Token and continues the slot like an autosave (a new run
-  ticket with the save's play time credited).
+  pause menu spends a Save Token and writes that point into the first free
+  slot without asking. With all five taken, the player picks the one to
+  overwrite, the oldest chosen beforehand (owner, 2026-12-26). A write that
+  loses a revision race gives the token back. "Load a saved game" under a game
+  mode on the start screen spends a Load Token and continues the slot like an
+  autosave (a new run ticket with the save's play time credited).
 - Spending is a guarded decrement on `profiles`, so two devices never
   spend the same token. `GET /me/saves` answers the slots and the tokens
   (zero below Ace).

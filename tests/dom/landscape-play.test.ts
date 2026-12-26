@@ -160,6 +160,30 @@ describe('LandscapePlay', () => {
   });
 });
 
+describe('a run that starts while the screen is still changing', () => {
+  it('asks for fullscreen once, waits for it and then turns the screen', async () => {
+    let full = false;
+    let done = (): void => undefined;
+    // A second request would be refused: the first one used up the tap.
+    const enterFullscreen = vi.fn(() => enterFullscreen.mock.calls.length > 1
+      ? Promise.reject(new TypeError('API can only be initiated by a user gesture.'))
+      : new Promise<void>((resolve) => {
+        done = () => {
+          full = true;
+          resolve();
+        };
+      }));
+    const lock = vi.fn(() => Promise.resolve());
+    const { play } = setup({ screen: { ...fakeScreen(), isFullscreen: () => full, enterFullscreen, lock } });
+    const entered = play.enter();
+    const played = play.play();
+    done();
+    await Promise.all([entered, played]);
+    expect(enterFullscreen).toHaveBeenCalledOnce();
+    expect(lock).toHaveBeenCalledWith('landscape');
+  });
+});
+
 describe('onChosenRun', () => {
   it('begins play when a run is chosen over the start screen, once, and not when it is only closed', () => {
     const intro = document.createElement('dialog');
