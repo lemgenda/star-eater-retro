@@ -9,6 +9,7 @@ import type { VisualStyleId } from '../../../../shared/visual-styles.ts';
 import { make } from '../dom.ts';
 import { RETRO_ICONS } from '../retro-icons.ts';
 import { CONSOLE_GROUPS, cockpitScene, glassOf, onSurface, type Box, type CockpitScene, type ConsoleGroup, type Spot } from './cockpit-layout.ts';
+import { showLogo } from './cockpit-logo.ts';
 import { modernCockpit, pathOf, svg } from './cockpit-modern.ts';
 import { paintRetroCockpit } from './cockpit-retro.ts';
 import { SIDE_GLASS, type SideScreen } from './cockpit-shapes.ts';
@@ -129,11 +130,16 @@ export class CockpitView {
   /** The plain list: nothing has a place of its own. */
   #release(): void {
     const placed = [...this.#buttons.values()].flat();
-    for (const node of [...placed, ...this.#sides(), this.#part('.start-window'), this.#part('.cockpit-plate')]) node.removeAttribute('style');
+    for (const node of [...placed, ...this.#sides(), this.#part('.start-window'), this.#part('.cockpit-plate'), this.#part('.cockpit-logo')]) node.removeAttribute('style');
   }
 
   #place(scene: CockpitScene, style: VisualStyleId): void {
-    putBox(this.#part('.cockpit-plate'), scene.plate);
+    const plate = this.#part('.cockpit-plate');
+    putBox(plate, scene.plate);
+    showLogo(plate, 'plate', style);
+    const logo = this.#part('.cockpit-logo');
+    putBox(logo, scene.logo);
+    showLogo(logo, 'square', style);
     const { startWindow } = scene;
     const holo = this.#part('.start-window');
     putBox(holo, startWindow);

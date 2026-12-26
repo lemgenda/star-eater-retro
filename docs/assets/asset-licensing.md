@@ -634,9 +634,16 @@ and the open questions of that file. The other 15, the Futuristic and Modern
 switches, the Modern button plates and the two Modern mute icons were drawn in
 this project. No licence is recorded for any of them.
 
+## Logo of 2026-12-26
+
+The two Futuristic files are the owner's logo, with cleaned edges and, on the
+wide one, larger words. How the owner made it is not recorded. The two Modern
+files were drawn in this project after it. No licence is recorded for any of
+the four; all are partially-verified.
+
 ## Futuristic group
 
-The 323 individual files are inventoried and hashed. Except for the ten button
+The 325 individual files are inventoried and hashed. Except for the ten button
 images and five mission icons of 2026-12-24, none has a source icon, collection
 or comparison record; only the mission icons have a licence record. For 142
 files the register records the owner-confirmed Gemini/Iconify statement and the

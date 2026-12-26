@@ -514,7 +514,7 @@ Order of building, one pull request each:
 - [x] Windows more compact, with the windows of a run in the holoscreen and the
       steps of the account as pages; design approved by the owner on 2026-12-26
       (v0.85.0).
-- [ ] The logo in three looks (section 3.1).
+- [x] The logo in three looks (section 3.1, v0.86.0).
 - [ ] Pilot portraits that follow the style (section 3.2).
 - [x] "How to play" shows the picture of each item in the style that is on show
       (v0.85.0).
@@ -542,20 +542,21 @@ for with it: a flat vector logo for Modern and one drawn on a canvas for Retro.
 - **One module** gives the logo of the style on show in the shape asked for, and
   changes with the style. The name of the game stays real text for screen
   readers, search engines and pages without scripts.
-- **Places:** wide logo in the top bar and on the name plate of the cockpit,
-  where the height allows it; square logo in the plain list on upright phones.
-  The wide logo is only read well from about 200 px width; below that the plate
-  keeps its letters. App icon and share pictures stay as they are.
+- **Places** (approved by the owner on 2026-12-26 from pictures): no logo while
+  a green window is open. With it closed, the square logo floats in the front
+  window, all of it inside the frame, and the wide one is on the name plate,
+  its words enlarged and the ship above and below the edge. No logo in the
+  plain list on upright phones. The top bar during a run, the app icon and the
+  share pictures stay as they are.
 - **Tests:** each style shows its own logo in both shapes, the Modern files have
   no gradient, the name stays readable without pictures, and no console button
   moves.
 
 Steps:
 
-- [ ] Drafts of the Modern and Retro logos, and all three on the start screen,
-      approved by the owner.
-- [ ] Build, with asset inventory, style contract, manuals if needed and
-  changelog.
+- [x] Drafts of the Modern and Retro logos, and all three on the start screen,
+      approved by the owner (2026-12-26).
+- [x] Built into the start screen of all three styles (v0.86.0).
 
 ### 3.2 Pilot portraits that follow the style
 
@@ -610,6 +611,41 @@ Steps:
 - [ ] Profile page, texts, manuals, Privacy Notice and tests.
 - [ ] Owner: create the bucket, run the migration and deploy the Worker, with
   the exact commands in `docs/accounts-setup.md`.
+
+### 3.3 Films at the start, the bosses and the end
+
+The owner made 18 films in Canva, each 5.2 seconds: a main intro, three for each
+of the five bosses (intro, defeat intro, defeat), game over and victory. Answers
+of the owner on 2026-12-26:
+
+- **Styles:** the films play in Futuristic. Modern and Retro show animations
+  drawn on a canvas that follow the films.
+- **Defeat intro** starts when a boss falls under 5 % health, **defeat** when it
+  dies.
+- **Sound:** taken out of the films. They are made smaller like the films of the
+  hangar.
+- **Every time,** unless "Cut scenes" is switched off in Settings (new option).
+
+Tried on 2026-12-26: 1280 x 720, 24 frames a second, no sound, 15.2 MiB for all
+18 against 40.9 MiB, with no loss to be seen beside the original.
+
+How it is built:
+
+- The run stands still while a scene plays, so the simulation and the fairness
+  rules stay as they are. Any key, click or tap ends the scene.
+- A film is loaded when it is needed soon, never at the start of the page. When
+  it is not ready in time, or with Reduce motion or "Cut scenes" off, the short
+  scene of today shows instead.
+- The films have a budget of their own beside the 15 MiB of the style.
+
+Steps:
+
+- [ ] Drawn scenes for Modern and Retro: samples of one boss (intro, defeat
+      intro, defeat), approved by the owner before the other 15 are drawn.
+- [ ] The scene player, the setting in English and Croatian, and the films in
+      Futuristic.
+- [ ] All drawn scenes, the asset inventory with the origin of the films, the
+      design documents, manuals, tests and changelog.
 
 ## 4. Not planned
 

@@ -32,7 +32,7 @@ Every image in the repository is an SVG or a WebP
 
 ## Totals
 
-701 files, 27.52 MiB (files under `assets/`, which the game and the sandbox
+705 files, 27.69 MiB (files under `assets/`, which the game and the sandbox
 share).
 
 | Category | Files | Notes |
@@ -40,7 +40,7 @@ share).
 | Animation and Particle Definitions | 17 | |
 | Backgrounds and Environments | 127 | |
 | Bosses | 11 | |
-| Branding | 3 | |
+| Branding | 7 | |
 | Collectibles | 78 | |
 | Enemies | 32 | |
 | Enemy Weapons | 8 | |
@@ -55,14 +55,14 @@ share).
 
 | Usage status | Files | Note |
 | --- | ---: | --- |
-| active | 590 | |
+| active | 594 | |
 | unused | 78 | |
 | referenced | 32 | |
 | duplicate | 1 | |
 
 | Licence | Files | Note |
 | --- | ---: | --- |
-| Not recorded | 545 | |
+| Not recorded | 549 | |
 | OFL-1.1 | 9 | |
 | project-owned | 48 | |
 | CC-BY-4.0 | 40 | |
@@ -83,8 +83,8 @@ questions about a file:
   `docs/architecture/style-contract.md`, Section 1, and in
   `docs/tracking/completion-report.md`.
 
-The provenance register contains exactly 598 records: 75 audio files,
-32 badge SVGs, 323 Futuristic files, 144 Modern files (102 SVG, 42
+The provenance register contains exactly 602 records: 75 audio files,
+32 badge SVGs, 325 Futuristic files, 146 Modern files (104 SVG, 42
 WebP), 18 Retro space objects and six hangar films. It records a
 SHA-256 for each file and the exact evidence limits. Thirteen Modern HUD SVGs,
 including the pause icon, have an embedded Font Awesome Free 7.1.0 notice and
@@ -97,12 +97,10 @@ file came from.
 
 | Provenance status | Files | Groups |
 | --- | ---: | --- |
-| owner-confirmed | 433 | 427 listed below, 6 hangar films |
-| partially-verified | 70 | 13 HUD SVGs, 57 Iconify icons |
+| owner-confirmed | 454 | 75 audio, 6 films, rest style pictures |
+| partially-verified | 102 | icons, start screen pictures, logo |
 | unverified | 14 | game mode icons of Modern |
 | verified | 32 | badge icons |
-
-The 427 are 75 audio, 268 Futuristic, 66 Modern and 18 Retro files.
 
 A provenance status describes origin only. It does not establish copyright
 ownership, a licence or legal clearance. The definitions are in

@@ -39,6 +39,8 @@ export interface CockpitScene {
   /** The corners of the text on a side screen, or null where too little of it is seen. */
   readonly side: (screen: SideScreen) => readonly Point[] | null;
   readonly plate: Box;
+  /** The square logo in the front window. */
+  readonly logo: Box;
   readonly startWindow: Box & { readonly zoom: number };
 }
 
@@ -48,6 +50,10 @@ export interface ViewSize {
   /** The size of text against the normal one; players and browsers can enlarge it. */
   readonly textScale: number;
 }
+
+/** The middle of the glass of the front window, at its upper and lower edge (cockpit-shapes.ts). */
+const FRONT_GLASS = { top: [668, -5], bottom: [668, 324] } as const;
+const LOGO_SHARE = 0.86;
 
 const MIN = { width: 560, height: 300, textScale: 1.25 } as const;
 const PHONE = { width: 900, height: 500 } as const;
@@ -178,11 +184,19 @@ export function cockpitScene(view: ViewSize, style: VisualStyleId): CockpitScene
       return corners.map(place);
     },
     plate: boxOf(place([539, 395]), place([789, 423])),
+    logo: logoBox(place(FRONT_GLASS.top), place(FRONT_GLASS.bottom)),
     startWindow: startWindow(w, h, phone, cover, place),
   };
 }
 
 const boxOf = ([left, top]: Point, [right, bottom]: Point): Box => ({ left, top, width: right - left, height: bottom - top });
+
+/** As large as fits into the glass that is seen, with room on every side. */
+function logoBox([x, glassTop]: Point, [, bottom]: Point): Box {
+  const top = Math.max(0, glassTop);
+  const size = (bottom - top) * LOGO_SHARE;
+  return { left: x - size / 2, top: (top + bottom - size) / 2, width: size, height: size };
+}
 
 /** In the front window, above the name of the ship; on a phone down to the switches. */
 function startWindow(w: number, h: number, phone: boolean, cover: number, place: (p: Point) => Point): Box & { readonly zoom: number } {

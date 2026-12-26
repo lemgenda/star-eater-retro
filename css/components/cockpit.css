@@ -66,7 +66,7 @@ body:is([data-style="futuristic"], [data-style="modern"]) :is(.cockpit, .holo) {
 .cockpit-pixels,
 .cockpit-vector,
 .console-pixels,
-.cockpit[data-view="list"] :is(.cockpit-picture, .cockpit-side, .cockpit-plate, .holo-close) {
+.cockpit[data-view="list"] :is(.cockpit-picture, .cockpit-side, .cockpit-plate, .cockpit-logo, .holo-close) {
   display: none;
 }
 
@@ -124,23 +124,37 @@ body:is([data-style="futuristic"], [data-style="modern"]) :is(.cockpit, .holo) {
   aspect-ratio: 1;
 }
 
-.cockpit-plate {
+.cockpit-plate,
+.cockpit-logo {
   position: absolute;
-  display: grid;
-  place-items: center;
-  overflow: hidden;
-  font-size: calc(17 * var(--px));
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  line-height: 1;
-  text-transform: uppercase;
-  white-space: nowrap;
+  pointer-events: none;
 }
 
-/* The painted plate is small there. */
-.cockpit[data-view="phone"] .cockpit-plate {
-  font-size: calc(13 * var(--px));
-  letter-spacing: 0.08em;
+/* The ship stands out above and below the plate; the words are in its middle. */
+.cockpit-plate > * {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 50%;
+  width: 100%;
+  height: auto;
+  translate: 0 -44%;
+}
+
+.cockpit-logo > * {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+:is(.cockpit-plate, .cockpit-logo) > canvas {
+  image-rendering: pixelated;
+}
+
+/* No logo beside or behind a green window. */
+.cockpit:has(> .start-window[data-open]) > :is(.cockpit-plate, .cockpit-logo),
+body:has(.holo[open]) :is(.cockpit-plate, .cockpit-logo) {
+  visibility: hidden;
 }
 
 /* The side screens: text that lies on the glass */

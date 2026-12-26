@@ -52,12 +52,23 @@ function faults(page: Page): Promise<string[]> {
   });
 }
 
+/** How many pictures of the logo are seen whole: on the name plate and in the front window. */
+function logos(page: Page): Promise<number> {
+  return page.evaluate(() => [...document.querySelectorAll<HTMLElement>('.cockpit-plate > *, .cockpit-logo > *')].filter((logo) => {
+    const box = logo.getBoundingClientRect();
+    const loaded = !(logo instanceof HTMLImageElement) || logo.naturalWidth > 0;
+    return loaded && box.width > 0 && box.top >= 0 && logo.checkVisibility({ visibilityProperty: true });
+  }).length);
+}
+
 async function byKeyboard(page: Page, label: string, check: StartScreenTools['check']): Promise<void> {
   const focused = (): Promise<string> => page.evaluate(() => document.activeElement?.id ?? '');
   await page.focus('#start-tab-pilot');
   await page.keyboard.press('ArrowRight');
   check(await page.locator('#start-map').isVisible() && await focused() === 'start-tab-map', `${label}: the arrow keys do not turn the page of the start window`);
+  check(await logos(page) === 0, `${label}: the logo shows beside the open start window`);
   await page.keyboard.press('Escape');
+  check(await logos(page) === 2, `${label}: the logo is not on the plate and in the front window`);
   check(!(await page.locator('#start-window').isVisible()) && await focused() === 'cockpit-map', `${label}: Escape does not close the start window and return the focus`);
   await page.keyboard.press('Enter');
   check(await page.locator('#start-window').isVisible(), `${label}: the side screen does not open the start window again`);

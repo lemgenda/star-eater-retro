@@ -36,6 +36,28 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.86.0] - 2026-12-26
+
+#### Features & Architecture (v0.86.0)
+
+- **[FEAT] UI: The Logo of the Game in Three Looks**
+  (`js/modules/ui/cockpit/cockpit-logo.ts`, `js/modules/render/retro-logo.ts`,
+  `js/modules/ui/cockpit/cockpit-layout.ts`, `css/components/cockpit.css`)
+  - **Mechanism**: `showLogo(holder, shape, style)` puts the logo of the style
+    on show into the front window (`square`) and on the name plate (`plate`).
+    Futuristic and Modern load a file, Retro paints `retroLogo(shape)` on a
+    canvas. `logoBox` centres the square one in the glass that is seen, at 86 %
+    of its height. The rule in `cockpit.css` hides both while the start window
+    or any other green window is open.
+  - **Control Planes**: `#start-close` and `#cockpit-map` on the start screen;
+    the style choice in the profile.
+  - **Invariants & Config**: two files each in
+    `assets/images/styles/modern/logo/` (SVG, solid colours) and
+    `assets/images/styles/futuristic/logo/` (WebP, 142 kB together). Both
+    holders are hidden from screen readers; the page title and the texts keep
+    the name "Star Eater Retro". The plain list on upright phones has no logo.
+  - **Status**: `ACTIVE`
+
 ### [v0.85.0] - 2026-12-26
 
 #### Features & Architecture (v0.85.0)

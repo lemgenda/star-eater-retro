@@ -44,6 +44,19 @@ describe('layout of the start screen', () => {
     }
   });
 
+  it('keeps the logo inside the glass of the front window, off the plate', () => {
+    for (const style of VISUAL_STYLE_IDS) {
+      for (const [width, height] of [...PHONES, ...DESKTOPS]) {
+        const { logo, plate } = sceneFor(width, height, style);
+        const label = `${style} ${String(width)}x${String(height)}`;
+        expect(logo.top, label).toBeGreaterThan(0);
+        expect(logo.height, label).toBeGreaterThan(90);
+        expect(logo.top + logo.height, label).toBeLessThan(plate.top);
+        expect(Math.abs(logo.left + logo.width / 2 - width / 2), label).toBeLessThan(width * 0.02);
+      }
+    }
+  });
+
   it('gives way to the plain list when it is small, upright or shown with large text', () => {
     expect(cockpitScene({ width: 500, height: 320, textScale: 1 }, 'retro')).toBeNull();
     expect(cockpitScene({ width: 844, height: 280, textScale: 1 }, 'retro')).toBeNull();
