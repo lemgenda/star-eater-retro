@@ -486,6 +486,7 @@
       <div class="row"><label for="starPower">Star Power</label><input type="checkbox" id="starPower"></div>
       <div class="row"><label for="showCollectables">Show Collectables</label><input type="checkbox" id="showCollectables"></div>
       <div class="row"><label for="droneHp">Bot HP</label><input type="range" id="droneHp" min="100" max="2000" step="50" value="600"><span class="val" id="val-droneHp">600</span></div>
+      <div class="row"><label for="hullMaxHp">Hull HP</label><input type="range" id="hullMaxHp" min="100" max="2000" step="50" value="1000"><span class="val" id="val-hullMaxHp">1000</span></div>
       <div class="row"><label for="shieldMaxHp">Shield HP</label><input type="range" id="shieldMaxHp" min="0" max="2000" step="25" value="600"><span class="val" id="val-shieldMaxHp">600</span></div>
       <div class="row"><label for="shieldEnabled">Shield Enabled</label><input type="checkbox" id="shieldEnabled" checked></div>
       <div class="row"><label for="projectileDamage">Projectile Damage</label><input type="range" id="projectileDamage" min="0" max="300" step="5" value="75"><span class="val" id="val-projectileDamage">75</span></div>
@@ -573,6 +574,7 @@ import { drawBrakeJets, drawNozzle } from '../js/modules/render/ship-light-paint
 import { drawSheetCell, sheetRowCuts } from '../js/modules/render/ship-sheet-rows.ts';
 import { drawShipParts, PREPARED_SHIP_HULL } from '../js/modules/render/ship-parts-painter.ts';
 import { beamNumbers, blasterNumbers, pulseNumbers } from './weapon-numbers.ts';
+import { damageShip, newlyReached, rescaled } from './bot-combat.ts';
 import { appearanceFile, gameSettings, gameSheet, isSheetFile, MAPPER_BUCKETS, mirroredMount, mountSliders, ownSheet, parseWorkbenchFile, STYLE_OPTIONS, WORKBENCH_VERSION } from './workbench-config.ts';
 import { ENEMY_IDS, GameArena, SHIP_SIZE } from './game-arena.ts';
 
@@ -1458,7 +1460,7 @@ const keys = {};
 window.addEventListener('keydown', e => {
   if (['AltLeft', 'Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
   if (!keys[e.code]) {
-    if (e.code === 'KeyQ') ship.shieldOn = !ship.shieldOn;
+    if (e.code === 'KeyQ') switchShield(!ship.shieldOn);
     if (e.code === 'AltLeft') {
       if (ship.beamOn && state.beamDmg === 10) ship.beamClosing = true;
       else {
@@ -1480,17 +1482,6 @@ window.__sandboxBeamPreviewDebug = beamPreviewDebug;
 let pendingIonEcho = null;
 
 const botCombatSettings = { botHp: 600, projectileDamage: 75, beamDamage: 120, pulseDamage: 20 };
-
-function applyShipDamage(amount) {
-  let remaining = Math.max(0, Number(amount) || 0);
-  if (ship.shieldOn && ship.shieldHp > 0) {
-    const absorbed = Math.min(ship.shieldHp, remaining);
-    ship.shieldHp -= absorbed;
-    remaining -= absorbed;
-  }
-  if (remaining > 0) ship.hp = Math.max(0, ship.hp - remaining);
-  return remaining > 0;
-}
 
 function spawnDrone() {
   drones.push({
@@ -1543,27 +1534,29 @@ function bindBotSetting(id, valueId, settingKey, onChange) {
 
 bindBotSetting('droneHp', 'val-droneHp', 'botHp', value => {
   drones.forEach(drone => {
-    const healthRatio = drone.maxHp > 0 ? drone.hp / drone.maxHp : 1;
+    drone.hp = rescaled(drone.hp, drone.maxHp, value);
     drone.maxHp = value;
-    drone.hp = Math.min(value, Math.max(0, value * healthRatio));
   });
 });
 bindBotSetting('projectileDamage', 'val-projectileDamage', 'projectileDamage');
 bindBotSetting('beamDamage', 'val-beamDamage', 'beamDamage');
 bindBotSetting('pulseDamage', 'val-pulseDamage', 'pulseDamage');
 
-const shieldMaxHpInput = document.getElementById('shieldMaxHp');
-const shieldMaxHpOutput = document.getElementById('val-shieldMaxHp');
-shieldMaxHpInput.addEventListener('input', () => {
-  const nextMax = Number(shieldMaxHpInput.value);
-  const ratio = ship.maxShieldHp > 0 ? ship.shieldHp / ship.maxShieldHp : 1;
-  ship.maxShieldHp = nextMax;
-  ship.shieldHp = Math.min(nextMax, nextMax * ratio);
-  shieldMaxHpOutput.textContent = String(nextMax);
+bindBotSetting('shieldMaxHp', 'val-shieldMaxHp', 'shieldMaxHp', value => {
+  ship.shieldHp = rescaled(ship.shieldHp, ship.maxShieldHp, value);
+  ship.maxShieldHp = value;
 });
-document.getElementById('shieldEnabled').addEventListener('change', event => {
-  ship.shieldOn = event.currentTarget.checked;
+bindBotSetting('hullMaxHp', 'val-hullMaxHp', 'hullMaxHp', value => {
+  ship.hp = rescaled(ship.hp, ship.maxHp, value);
+  ship.maxHp = value;
 });
+/** The one switch of the shield: the key, the button and the box show the same. */
+function switchShield(on) {
+  ship.shieldOn = on;
+  document.getElementById('shieldEnabled').checked = on;
+}
+document.getElementById('shieldEnabled').addEventListener('change', event => switchShield(event.currentTarget.checked));
+switchShield(document.getElementById('shieldEnabled').checked);
 document.getElementById('clearDroneBtn').onclick = () => {
   drones.length = 0; enemyProjs.length = 0;
   droneRespawns.forEach(respawn => clearTimeout(respawn));
@@ -1575,7 +1568,7 @@ document.getElementById('resetShipBtn').onclick = () => {
   ship.hp = ship.maxHp; ship.shieldHp = ship.maxShieldHp;
 };
 document.getElementById('showcaseBtn').onclick = () => {
-  ship.shieldOn = true; ship.beamOn = true; ship.beamTimer = 0; ship.beamSweep = 0; ship.beamClosing = false;
+  switchShield(true); ship.beamOn = true; ship.beamTimer = 0; ship.beamSweep = 0; ship.beamClosing = false;
   fireIon(false); fireProjectiles();
 };
 
@@ -1825,7 +1818,7 @@ function loop(now) {
     p.r = Math.min(p.maxR, p.r + p.speed * dt);
     if (p.enemy && !p.hitShip && Math.abs(Math.hypot(ship.x - p.x, ship.y - p.y) - p.r) <= p.speed * dt + 22) {
       p.hitShip = true;
-      if (applyShipDamage(p.dmg)) gameArena.shipHit();
+      if (damageShip(ship, p.dmg)) gameArena.shipHit();
     }
     if (!p.enemy) {
       // Ion Pulse clears every hostile projectile the front reaches.
@@ -1833,16 +1826,13 @@ function loop(now) {
         const ep = enemyProjs[j];
         if (Math.hypot(ep.x - p.x, ep.y - p.y) <= p.r + 4) enemyProjs.splice(j, 1);
       }
-      drones.forEach((d, idx) => {
-        if (!p.hits.has(idx) && Math.hypot(d.x - p.x, d.y - p.y) <= p.r + d.r) {
-          p.hits.add(idx);
-          d.hp -= p.dmg;
-          const a = Math.atan2(d.y - p.y, d.x - p.x);
-          // At once, as in the game.
-          d.x = Math.min(W - 40, Math.max(40, d.x + Math.cos(a) * p.push));
-          d.y = Math.min(H - 40, Math.max(40, d.y + Math.sin(a) * p.push));
-        }
-      });
+      for (const d of newlyReached(p, drones)) {
+        d.hp -= p.dmg;
+        const a = Math.atan2(d.y - p.y, d.x - p.x);
+        // At once, as in the game.
+        d.x = Math.min(W - 40, Math.max(40, d.x + Math.cos(a) * p.push));
+        d.y = Math.min(H - 40, Math.max(40, d.y + Math.sin(a) * p.push));
+      }
     }
     if (p.r >= p.maxR) {
       if (!p.enemy && !p.isEcho && pulseNumbers(state, false).echoes) pendingIonEcho = pulseNumbers(state, false).echoDelay;
@@ -1857,7 +1847,7 @@ function loop(now) {
     if (Math.hypot(ep.x - ship.x, ep.y - ship.y) < 22) {
       const [kind, skin = null] = document.getElementById('enemyShot').value.split(':');
       gameArena.enemyShotHit(ep.x, ep.y, Math.atan2(ep.vy, ep.vx), kind, skin);
-      if (applyShipDamage(ep.dmg)) gameArena.shipHit();
+      if (damageShip(ship, ep.dmg)) gameArena.shipHit();
       enemyProjs.splice(i, 1);
     }
   }
@@ -1878,7 +1868,7 @@ function loop(now) {
       } else if (droneWeapon === 'beam') {
         if (d.cd <= 1.1) {
           d.beam = true;
-          applyShipDamage(botCombatSettings.beamDamage * dt);
+          damageShip(ship, botCombatSettings.beamDamage * dt, dt);
         }
         if (d.cd <= 0) d.cd = 3.0;
       } else if (droneWeapon === 'pulse' && d.cd <= 0) {

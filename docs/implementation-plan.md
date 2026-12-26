@@ -265,8 +265,8 @@ is still open here.
 ### Phase 9. Sandbox and staff tools
 
 - [x] Three export buttons in one row, with Import and Reset below.
-- [ ] Bot controls: hull, shield, projectile, beam and Ion Pulse values change
-      the real result, including an empty and a switched-off shield.
+- [x] Bot controls: hull, shield, projectile, beam and Ion Pulse values change
+      the real result, including an empty and a switched-off shield (v0.76.11).
 - [ ] Ship editor: move single modules and change their order, without moving
       the points where shots start.
 - [ ] Boss showroom: every boss, phase and attack in three styles.
@@ -274,7 +274,7 @@ is still open here.
 - [ ] Sandbox button for signed-in staff, in a new tab.
 - [ ] Saving a configuration for the game: checked on the server, admins only,
       with a log and a way back.
-- [ ] Links to documents and files open in a new tab, safely.
+- [x] Links to documents and files open in a new tab, safely (v0.76.11).
 - [ ] Layout on desktop and phone, and long tasks in the console.
 - [ ] Moderators and admins set the rank of a player in Staff tools (owner,
       2026-12-26). To decide: whether a rank set by hand also unlocks what an
@@ -295,16 +295,19 @@ Licences and origin:
 - [ ] Which file belongs to the teal and which to the silver enemies; the sheets
       look alike.
 - [ ] Licence of the remaining Futuristic and Modern files.
-- [x] Unused files deleted at the request of the owner: 101 of 745 (v0.76.10).
-- [ ] Duplicate files that are both in use: keep or merge.
+- [x] Unused files deleted at the request of the owner: 96 of 745. The five
+      pictures of the present and the nickname token are back (v0.76.11).
+- [x] Duplicate files stay: they do no harm (owner, 2026-12-26).
 
 Look:
 
-- [ ] Modern ion ring, boss transition ring and boss wrecks in SVG.
-- [ ] Futuristic beam weapon above or below the hull. Today the hull covers it.
-- [ ] Any new Retro background. The existing one stays until then.
+- [x] Modern ion ring, boss transition ring and boss wrecks in SVG: accepted
+      (owner, 2026-12-26).
+- [x] The Futuristic beam weapon stays below the hull (owner, 2026-12-26).
+- [x] The Retro background stays as it is (owner, 2026-12-26).
 - [ ] Mount marks A to F, and whether `Futuristic3D.jpg` is still needed.
-- [ ] Icon buttons and dialog windows of v0.58.0 and v0.59.0.
+- [x] Icon buttons and dialog windows of v0.58.0 and v0.59.0: accepted (owner,
+      2026-12-26).
 - [x] New hangar for Futuristic, "Pimp your Ride": turning ships, a button for
       each part, one place to save (design approved 2026-12-25, v0.73.0).
 - [x] Slim right box and a small bubble beside the ship, asked for by the owner
@@ -330,11 +333,15 @@ Look:
 
 Game rules:
 
-- [ ] Two wing beams on one target: both do damage today.
+- [x] Two wing beams on one target: both do damage, as today (owner,
+      2026-12-26).
 - [ ] Balance of the two- and three-shot volleys in Survival.
 - [ ] Mastery goals (D-07), from measured play time.
-- [ ] Whether the present and the nickname token become items in the game.
-- [ ] Whether the 24 sounds that are only synthesised need recordings.
+- [x] The present and the nickname token are items (owner, 2026-12-26). Their
+      rules are in `docs/events/santa-season-2026.md`; they are built with Santa
+      Adventure. Modern still needs a solid picture of the present, and Retro one
+      of each.
+- [x] The 24 sounds that are only synthesised stay so (owner, 2026-12-26).
 - [ ] Santa season: whether it is still wanted, and its six open points
       (`docs/events/santa-season-2026.md`).
 

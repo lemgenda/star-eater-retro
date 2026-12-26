@@ -36,6 +36,52 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.76.11] - 2026-12-26
+
+#### Features & Architecture (v0.76.11)
+
+- **[FEAT] Bots of the Sandbox Hit by the Rules of the Game**
+  (`sandbox/bot-combat.ts`)
+  - **Mechanism**: shots, beams and pulses of the bots go through the damage rule
+    of the game: the shield first, the rest to the hull, and a beam by time.
+  - **Control Planes**: a new slider, "Hull HP", in "Showcase & Enemy Drones".
+  - **Invariants & Config**: a new maximum keeps the share that is left.
+    `scripts/sandbox-bots.ts` measures every control in the browser gate, with a
+    full, an empty and a switched-off shield.
+  - **Status**: complete.
+
+- **[FEAT] Pictures of the Present and the Nickname Token Are Back**
+  (`docs/assets/asset-manifest.json`)
+  - **Mechanism**: the owner decided that both are items. The five pictures that
+    v0.76.10 deleted are restored from the git history, with their records.
+  - **Control Planes**: none yet; both belong to Santa Adventure, which is not
+    built. The game does not load the Futuristic ones until then.
+  - **Invariants & Config**: eight answers of the owner are in Phase 10 of the
+    plan.
+  - **Status**: complete.
+
+#### Bug Fixes & Pathologies (v0.76.11)
+
+- **[PATHOLOGY-NEW] An Ion Pulse of the Sandbox Mixed Up the Bots**
+  - **Symptom**: when a bot was destroyed while a pulse grew, another bot could
+    be hit twice or not at all.
+  - **Root Cause**: the pulse remembered places in the list of bots, and the
+    places move when one is removed.
+  - **Remediation**: it remembers the bots themselves.
+  - **Verification**: `tests/unit/sandbox-bot-combat.test.ts`.
+- **[PATHOLOGY-NEW] The Box "Shield Enabled" Showed the Wrong State**
+  - **Symptom**: after the key Q or "Showcase Burst" the box did not match the
+    shield.
+  - **Root Cause**: each of them set the shield by itself.
+  - **Remediation**: one function switches the shield and the box.
+  - **Verification**: `scripts/sandbox-bots.ts` in the browser gate.
+- **[PATHOLOGY-NEW] The Terms Took the Place of the Game**
+  - **Symptom**: "Terms and Privacy Notice" in the account windows left the game,
+    and what was typed in the form was lost.
+  - **Root Cause**: the two links had no target of their own.
+  - **Remediation**: they open in a new tab with `noopener`, as the other links.
+  - **Verification**: `tests/dom/a11y.test.ts` checks every link of the page.
+
 ### [v0.76.10] - 2026-12-26
 
 #### Features & Architecture (v0.76.10)

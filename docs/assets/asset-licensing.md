@@ -23,9 +23,9 @@ objects, renamed 49 files without changing their bytes and added 162 images.
   - Status and finding: Owner-confirmed Game-icons Space source group; no
     individual geometry match is verified.
 - Group: Futuristic
-  - Files: 281
-  - File types: 281 WebP
-  - Status and finding: 140 owner-confirmed Gemini generation based on Iconify;
+  - Files: 283
+  - File types: 283 WebP
+  - Status and finding: 142 owner-confirmed Gemini generation based on Iconify;
     source icon/set/licence and transformation remain unresolved. 93 added on
     2026-12-23 and eight of 2026-12-24 have no origin statement: unverified. 11
     made in this project on 2026-12-24 from owner-supplied art: ten button
@@ -40,13 +40,13 @@ objects, renamed 49 files without changing their bytes and added 162 images.
     Owner-confirmed on 2026-12-26: made in Canva from the prompts of the owner and
     images generated with Gemini (Nano Banana 3). No licence is recorded.
 - Group: Modern
-  - Files: 131
-  - File types: 89 SVG, 42 WebP
-  - Status and finding: 46 images owner-confirmed as an Iconify source group,
+  - Files: 134
+  - File types: 92 SVG, 42 WebP
+  - Status and finding: 48 images owner-confirmed as an Iconify source group,
     except Santa (Gemini); 13 HUD SVGs partially verified through embedded Font
     Awesome Free notices; 32 images added on 2026-12-23
     unverified; 5 button icons from Material Design Icons and the
-    gift of the Santa ship from Ant Design Icons partially verified. 29 icons of
+    gift of the Santa ship from Ant Design Icons partially verified. 30 icons of
     projectiles and collectables from Phosphor, Material Design Icons, Font
     Awesome 6, Fluent UI, Game Icons and Emoji One, partially verified. Five
     mission icons from Game Icons (CC BY 3.0), partially verified. The Retro
@@ -58,16 +58,16 @@ objects, renamed 49 files without changing their bytes and added 162 images.
   - Status and finding: Added on 2026-12-23 without an origin statement:
     unverified.
 - Group: **Total**
-  - Files: **543**
+  - Files: **548**
 
-Register statuses: **305 owner-confirmed** (75 audio, 32 badges, 146 Futuristic,
-46 Modern, 6 films), **68 partially-verified** (13 Modern HUD SVGs with an embedded
+Register statuses: **309 owner-confirmed** (75 audio, 32 badges, 148 Futuristic,
+48 Modern, 6 films), **69 partially-verified** (13 Modern HUD SVGs with an embedded
 Font Awesome Free 7.1.0 notice, including the pause icon, 15 button images
-with Material Design Icons, one Ant Design icon, 29 projectile and
+with Material Design Icons, one Ant Design icon, 30 projectile and
 collectable icons and ten mission icon files), **170 unverified**
 (images added on 2026-12-23 to 25) and
 **0 verified**. The owner statements of 2026-12-22 predate the added images, so
-the register does not apply them. In the asset manifest, 520 of these files
+the register does not apply them. In the asset manifest, 525 of these files
 keep `license: null` and `needs-licence`; the 13 Font Awesome files
 record `CC-BY-4.0`. No Iconify set or individual Game-icons icon is marked
 verified because source-asset comparison was unavailable. No file is treated as
@@ -124,7 +124,7 @@ path, measured file sizes, parsed the 81 Modern SVGs of that date as XML,
 extracted their viewBox, dimensions, element counts, path data lengths,
 fills/strokes, transforms, groups, clipping paths, comments, generator metadata,
 and embedded notices. Pillow inspected format, dimensions, mode, and frame count
-for the 42 Modern WebP files. 101 files that nothing loaded were deleted on
+for the 42 Modern WebP files. 96 files that nothing loaded were deleted on
 2026-12-26, and their records with them.
 
 The official Iconify `collections.md` and `collections.json` were consulted as
@@ -369,6 +369,20 @@ match was established in this audit, not proof that no source exists.
   - Licence: unresolved
 - Path: `assets/images/styles/modern/collectables/hull_plate.svg`
   - SHA-256: `c76908baaaba269e4d529b8585819a1412768e0a123533184865fe4c4c9c5896`
+  - viewBox: 0 0 24 24
+  - Extracted geometry and metadata: 3 path(s); 0 group(s); 0 clipPath(s); 0
+    transform(s); fill/stroke: currentColor, none
+  - Match result: no-match
+  - Licence: unresolved
+- Path: `assets/images/styles/modern/collectables/nick_changer_token.svg`
+  - SHA-256: `12448428070f5f8f6e55e0f3906f89d9e9f199cfea9089a9fc02cbf0ec2e967a`
+  - viewBox: 0 0 24 24
+  - Extracted geometry and metadata: 2 path(s); 0 group(s); 0 clipPath(s); 0
+    transform(s); fill/stroke: currentColor, none
+  - Match result: no-match
+  - Licence: unresolved
+- Path: `assets/images/styles/modern/collectables/present.svg`
+  - SHA-256: `357f3c32b11196fdbffb02349d21b447290b62cf4be84c63fa381dfb66453b03`
   - viewBox: 0 0 24 24
   - Extracted geometry and metadata: 3 path(s); 0 group(s); 0 clipPath(s); 0
     transform(s); fill/stroke: currentColor, none
@@ -740,9 +754,9 @@ share their open questions.
 
 ## Futuristic group
 
-The 281 individual files are inventoried and hashed. Except for the ten button
+The 283 individual files are inventoried and hashed. Except for the ten button
 images and five mission icons of 2026-12-24, none has a source icon, collection
-or comparison record; only the mission icons have a licence record. For 140
+or comparison record; only the mission icons have a licence record. For 142
 files the register records the owner-confirmed Gemini/Iconify statement and the
 exact missing source, licence, transformation and attribution evidence. The 93
 files added on 2026-12-23 and eight of 2026-12-24 have no origin statement, nor
@@ -754,7 +768,7 @@ beside the earlier one.
 The mission icons (`hud-icons/mission-*.webp`) are metal renderings of
 crossed-swords, missile-swarm and crowned-skull by Lorc and of crosshair and
 heart-shield by Delapouite, from Game-icons.net under CC BY 3.0. The game credits
-both authors in its footer and in How to play. The group is not classified as 281
+both authors in its footer and in How to play. The group is not classified as 283
 independent original works.
 
 ## Audio group

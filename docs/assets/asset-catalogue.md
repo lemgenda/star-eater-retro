@@ -4,7 +4,7 @@
 
 Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
 
-**644 files · 27913.3 KiB total.**
+**649 files · 27966.0 KiB total.**
 
 ## Animation and Particle Definitions
 
@@ -194,7 +194,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a 
 
 ## Collectibles
 
-50 files · 509.1 KiB.
+54 files · 561.1 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
@@ -235,6 +235,8 @@ Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a 
 | `assets/images/styles/futuristic/collectables/green_star.webp` | 256 × 256 | 21.8 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/collectables/hull_plate.webp` | 256 × 256 | 21.7 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/collectables/load_token.webp` | 256 × 256 | 23.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/collectables/nick_changer_token.webp` | 256 × 256 | 24.7 KiB | Not recorded | unused | needs-licence |
+| `assets/images/styles/futuristic/collectables/present.webp` | 256 × 256 | 26.5 KiB | Not recorded | unused | needs-licence |
 | `assets/images/styles/futuristic/collectables/purple_star.webp` | 256 × 256 | 21.2 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/collectables/red_rocket.webp` | 256 × 256 | 17.8 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/collectables/save_token.webp` | 256 × 256 | 20.1 KiB | Not recorded | active | needs-licence |
@@ -246,6 +248,8 @@ Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a 
 | `assets/images/styles/futuristic/collectables/welding_set.webp` | 256 × 256 | 21.0 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/collectables/engine_parts.svg` | not measured | 0.6 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/collectables/hull_plate.svg` | not measured | 0.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/collectables/nick_changer_token.svg` | not measured | 0.4 KiB | Not recorded | unused | needs-licence |
+| `assets/images/styles/modern/collectables/present.svg` | not measured | 0.4 KiB | Not recorded | unused | needs-licence |
 | `assets/images/styles/modern/collectables/shield_generator.svg` | not measured | 0.4 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/collectables/star_blaster.svg` | not measured | 0.4 KiB | Not recorded | active | needs-licence |
 
@@ -330,7 +334,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a 
 
 ## HUD and Gameplay UI
 
-218 files · 2726.1 KiB.
+219 files · 2726.9 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
@@ -515,6 +519,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a 
 | `assets/images/styles/modern/collectables/solid/collectable-gold-star.svg` | 256 × 256 | 0.4 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/collectables/solid/collectable-green-star.svg` | 448 × 512 | 1.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/collectables/solid/collectable-load-token.svg` | 100 × 100 | 0.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/collectables/solid/collectable-nick-changer-token.svg` | 100 × 100 | 0.7 KiB | Not recorded | unused | needs-licence |
 | `assets/images/styles/modern/collectables/solid/collectable-purple-star.svg` | 512 × 512 | 1.7 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/collectables/solid/collectable-red-rocket.svg` | 512 × 512 | 0.6 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/collectables/solid/collectable-save-token.svg` | 100 × 100 | 0.4 KiB | Not recorded | active | needs-licence |
