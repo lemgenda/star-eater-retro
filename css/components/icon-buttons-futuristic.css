@@ -172,14 +172,6 @@ body[data-style="futuristic"] {
     background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/resume-hover.webp");
   }
 
-  [data-icon="sandbox"]::before {
-    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/sandbox.webp");
-  }
-
-  [data-icon="sandbox"]:is(:hover, :focus-visible):not(:disabled)::before {
-    background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/sandbox-hover.webp");
-  }
-
   [data-icon="save-game"]::before {
     background-image: url("../../assets/images/styles/futuristic/hud/icon-buttons/save-game.webp");
   }

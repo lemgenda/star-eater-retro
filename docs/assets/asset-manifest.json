@@ -5696,446 +5696,6 @@
       "notes": "Single-colour vector drawn for this project, tinted at run time."
     },
     {
-      "id": "images.achievement-beam-master",
-      "name": "achievement beam master",
-      "path": "assets/images/design/achievement-beam-master.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "menus-and-modals",
-      "subcategory": "achievement-badge",
-      "description": "Achievement badge: beam master",
-      "dimensions": {
-        "width": 16,
-        "height": 16,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 4124,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Created in this repository (pixel art)",
-      "license": "project-owned",
-      "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/achievements.json",
-        "js/modules/render/sprite-cache.ts",
-        "js/modules/ui/stats-panel.ts"
-      ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "retro"
-      ],
-      "layer": "ui",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "16 x 16 pixel art (crispEdges); usable as Retro art."
-    },
-    {
-      "id": "images.achievement-boss-breaker",
-      "name": "achievement boss breaker",
-      "path": "assets/images/design/achievement-boss-breaker.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "menus-and-modals",
-      "subcategory": "achievement-badge",
-      "description": "Achievement badge: boss breaker",
-      "dimensions": {
-        "width": 16,
-        "height": 16,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 3681,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Created in this repository (pixel art)",
-      "license": "project-owned",
-      "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/achievements.json",
-        "js/modules/render/sprite-cache.ts",
-        "js/modules/ui/stats-panel.ts"
-      ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "retro"
-      ],
-      "layer": "ui",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "16 x 16 pixel art (crispEdges); usable as Retro art."
-    },
-    {
-      "id": "images.achievement-first-blood",
-      "name": "achievement first blood",
-      "path": "assets/images/design/achievement-first-blood.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "menus-and-modals",
-      "subcategory": "achievement-badge",
-      "description": "Achievement badge: first blood",
-      "dimensions": {
-        "width": 16,
-        "height": 16,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 3238,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Created in this repository (pixel art)",
-      "license": "project-owned",
-      "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/achievements.json",
-        "js/modules/render/sprite-cache.ts",
-        "js/modules/ui/stats-panel.ts"
-      ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "retro"
-      ],
-      "layer": "ui",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "16 x 16 pixel art (crispEdges); usable as Retro art."
-    },
-    {
-      "id": "images.achievement-hoarder",
-      "name": "achievement hoarder",
-      "path": "assets/images/design/achievement-hoarder.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "menus-and-modals",
-      "subcategory": "achievement-badge",
-      "description": "Achievement badge: hoarder",
-      "dimensions": {
-        "width": 16,
-        "height": 16,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 3677,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Created in this repository (pixel art)",
-      "license": "project-owned",
-      "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/achievements.json",
-        "js/modules/render/sprite-cache.ts",
-        "js/modules/ui/stats-panel.ts"
-      ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "retro"
-      ],
-      "layer": "ui",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "16 x 16 pixel art (crispEdges); usable as Retro art."
-    },
-    {
-      "id": "images.achievement-marathon",
-      "name": "achievement marathon",
-      "path": "assets/images/design/achievement-marathon.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "menus-and-modals",
-      "subcategory": "achievement-badge",
-      "description": "Achievement badge: marathon",
-      "dimensions": {
-        "width": 16,
-        "height": 16,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 4454,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Created in this repository (pixel art)",
-      "license": "project-owned",
-      "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/achievements.json",
-        "js/modules/render/sprite-cache.ts",
-        "js/modules/ui/stats-panel.ts"
-      ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "retro"
-      ],
-      "layer": "ui",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "16 x 16 pixel art (crispEdges); usable as Retro art."
-    },
-    {
-      "id": "images.achievement-regular",
-      "name": "achievement regular",
-      "path": "assets/images/design/achievement-regular.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "menus-and-modals",
-      "subcategory": "achievement-badge",
-      "description": "Achievement badge: regular",
-      "dimensions": {
-        "width": 16,
-        "height": 16,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 4452,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Created in this repository (pixel art)",
-      "license": "project-owned",
-      "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/achievements.json",
-        "js/modules/render/sprite-cache.ts",
-        "js/modules/ui/stats-panel.ts"
-      ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "retro"
-      ],
-      "layer": "ui",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "16 x 16 pixel art (crispEdges); usable as Retro art."
-    },
-    {
-      "id": "images.achievement-sharpshooter",
-      "name": "achievement sharpshooter",
-      "path": "assets/images/design/achievement-sharpshooter.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "menus-and-modals",
-      "subcategory": "achievement-badge",
-      "description": "Achievement badge: sharpshooter",
-      "dimensions": {
-        "width": 16,
-        "height": 16,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 4569,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Created in this repository (pixel art)",
-      "license": "project-owned",
-      "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/achievements.json",
-        "js/modules/render/sprite-cache.ts",
-        "js/modules/ui/stats-panel.ts"
-      ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "retro"
-      ],
-      "layer": "ui",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "16 x 16 pixel art (crispEdges); usable as Retro art."
-    },
-    {
-      "id": "images.achievement-star-hero",
-      "name": "achievement star hero",
-      "path": "assets/images/design/achievement-star-hero.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "menus-and-modals",
-      "subcategory": "achievement-badge",
-      "description": "Achievement badge: star hero",
-      "dimensions": {
-        "width": 16,
-        "height": 16,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 3564,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Created in this repository (pixel art)",
-      "license": "project-owned",
-      "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/achievements.json",
-        "js/modules/render/sprite-cache.ts",
-        "js/modules/ui/stats-panel.ts"
-      ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "retro"
-      ],
-      "layer": "ui",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "16 x 16 pixel art (crispEdges); usable as Retro art."
-    },
-    {
-      "id": "images.achievement-untouchable",
-      "name": "achievement untouchable",
-      "path": "assets/images/design/achievement-untouchable.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "menus-and-modals",
-      "subcategory": "achievement-badge",
-      "description": "Achievement badge: untouchable",
-      "dimensions": {
-        "width": 16,
-        "height": 16,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 4678,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Created in this repository (pixel art)",
-      "license": "project-owned",
-      "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/achievements.json",
-        "js/modules/render/sprite-cache.ts",
-        "js/modules/ui/stats-panel.ts"
-      ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "retro"
-      ],
-      "layer": "ui",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "16 x 16 pixel art (crispEdges); usable as Retro art."
-    },
-    {
-      "id": "images.achievement-veteran",
-      "name": "achievement veteran",
-      "path": "assets/images/design/achievement-veteran.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "menus-and-modals",
-      "subcategory": "achievement-badge",
-      "description": "Achievement badge: veteran",
-      "dimensions": {
-        "width": 16,
-        "height": 16,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 4559,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Created in this repository (pixel art)",
-      "license": "project-owned",
-      "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/achievements.json",
-        "js/modules/render/sprite-cache.ts",
-        "js/modules/ui/stats-panel.ts"
-      ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "retro"
-      ],
-      "layer": "ui",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "16 x 16 pixel art (crispEdges); usable as Retro art."
-    },
-    {
       "id": "images.boss-biohazard-titan",
       "name": "boss biohazard titan",
       "path": "assets/images/design/boss-biohazard-titan.svg",
@@ -9887,86 +9447,6 @@
       "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
     },
     {
-      "id": "asset.images-styles-futuristic-collectables-nick-changer-token-webp",
-      "name": "Nick Changer Token",
-      "path": "assets/images/styles/futuristic/collectables/nick_changer_token.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "collectibles",
-      "subcategory": "collectables",
-      "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 25264,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed yet: no game data names this collectable. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
-    },
-    {
-      "id": "asset.images-styles-futuristic-collectables-present-webp",
-      "name": "Present",
-      "path": "assets/images/styles/futuristic/collectables/present.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "collectibles",
-      "subcategory": "collectables",
-      "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 27156,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed yet: no game data names this collectable. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
-    },
-    {
       "id": "asset.images-styles-futuristic-collectables-purple-star-webp",
       "name": "Purple Star",
       "path": "assets/images/styles/futuristic/collectables/purple_star.webp",
@@ -10831,86 +10311,6 @@
       "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
     },
     {
-      "id": "futuristic.ships-bosses-meteor-commander-vfx-vfx-big-meteor-split",
-      "name": "vfx big meteor split",
-      "path": "assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_big_meteor_split.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "bosses",
-      "subcategory": "vfx",
-      "description": "New Futuristic asset added on main; visual role and sprite layout pending inspection.",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 15602,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "effect",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "futuristic.ships-bosses-meteor-commander-vfx-vfx-meteor-spread",
-      "name": "vfx meteor spread",
-      "path": "assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_meteor_spread.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "bosses",
-      "subcategory": "vfx",
-      "description": "New Futuristic asset added on main; visual role and sprite layout pending inspection.",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 13984,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "effect",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
       "id": "futuristic.ships-bosses-meteor-commander-vfx-vfx-orbital-strike",
       "name": "vfx orbital strike",
       "path": "assets/images/styles/futuristic/ships/bosses/meteor-commander/vfx/vfx_orbital_strike.webp",
@@ -11084,46 +10484,6 @@
       "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
-      "id": "images.futuristic.ships-bosses-skull-reaper-vfx-vfx-skull-barrage",
-      "name": "futuristic vfx skull barrage",
-      "path": "assets/images/styles/futuristic/ships/bosses/skull-reaper/vfx/vfx_skull_barrage.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "animation-and-particle-definitions",
-      "subcategory": "ships/bosses/skull-reaper/vfx",
-      "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 18520,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
       "id": "images.futuristic.ships-bosses-the-machine-the-machine",
       "name": "futuristic the machine",
       "path": "assets/images/styles/futuristic/ships/bosses/the-machine/the-machine.webp",
@@ -11196,46 +10556,6 @@
         "js/modules/render/boss-attack-sprites.ts",
         "js/modules/render/futuristic-boss-art.ts"
       ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images.futuristic.ships-bosses-the-machine-vfx-vfx-machine-missile-barrage",
-      "name": "futuristic vfx machine missile barrage",
-      "path": "assets/images/styles/futuristic/ships/bosses/the-machine/vfx/vfx_machine_missile_barrage.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "animation-and-particle-definitions",
-      "subcategory": "ships/bosses/the-machine/vfx",
-      "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 7986,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -11990,166 +11310,6 @@
       "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
     },
     {
-      "id": "images.futuristic.ships-enemies-destroyer-vfx-vfx-proj-blue",
-      "name": "futuristic vfx proj blue",
-      "path": "assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_proj_blue.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "enemy-weapons",
-      "subcategory": "ships/enemies/destroyer/vfx",
-      "description": "Futuristic enemy shot in the colour of the ship that fires it.",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 6472,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-24 in place of an earlier file; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
-    },
-    {
-      "id": "images.futuristic.ships-enemies-destroyer-vfx-vfx-proj-pink",
-      "name": "futuristic vfx proj pink",
-      "path": "assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_proj_pink.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "enemy-weapons",
-      "subcategory": "ships/enemies/destroyer/vfx",
-      "description": "Futuristic enemy shot in the colour of the ship that fires it.",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 3560,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-24 in place of an earlier file; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
-    },
-    {
-      "id": "images.futuristic.ships-enemies-destroyer-vfx-vfx-proj-silver",
-      "name": "futuristic vfx proj silver",
-      "path": "assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_proj_silver.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "enemy-weapons",
-      "subcategory": "ships/enemies/destroyer/vfx",
-      "description": "Futuristic enemy shot in the colour of the ship that fires it.",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 3954,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-24 in place of an earlier file; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
-    },
-    {
-      "id": "images.futuristic.ships-enemies-destroyer-vfx-vfx-proj-teal",
-      "name": "futuristic vfx proj teal",
-      "path": "assets/images/styles/futuristic/ships/enemies/destroyer/vfx/vfx_proj_teal.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "enemy-weapons",
-      "subcategory": "ships/enemies/destroyer/vfx",
-      "description": "Futuristic enemy shot in the colour of the ship that fires it.",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 3598,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-24 in place of an earlier file; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
-    },
-    {
       "id": "images.futuristic.ships-enemies-rammer-blue-rammer",
       "name": "futuristic blue rammer",
       "path": "assets/images/styles/futuristic/ships/enemies/rammer/blue-rammer.webp",
@@ -12502,166 +11662,6 @@
       "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
     },
     {
-      "id": "images.futuristic.ships-enemies-shooter-vfx-vfx-proj-blue",
-      "name": "futuristic vfx proj blue",
-      "path": "assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_blue.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "enemy-weapons",
-      "subcategory": "ships/enemies/shooter/vfx",
-      "description": "Futuristic enemy shot in the colour of the ship that fires it.",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 6472,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-24 in place of an earlier file; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
-    },
-    {
-      "id": "images.futuristic.ships-enemies-shooter-vfx-vfx-proj-pink",
-      "name": "futuristic vfx proj pink",
-      "path": "assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_pink.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "enemy-weapons",
-      "subcategory": "ships/enemies/shooter/vfx",
-      "description": "Futuristic enemy shot in the colour of the ship that fires it.",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 3560,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-24 in place of an earlier file; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
-    },
-    {
-      "id": "images.futuristic.ships-enemies-shooter-vfx-vfx-proj-silver",
-      "name": "futuristic vfx proj silver",
-      "path": "assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_silver.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "enemy-weapons",
-      "subcategory": "ships/enemies/shooter/vfx",
-      "description": "Futuristic enemy shot in the colour of the ship that fires it.",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 3954,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-24 in place of an earlier file; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
-    },
-    {
-      "id": "futuristic.ships-enemies-shooter-vfx-vfx-proj-teal",
-      "name": "vfx proj teal",
-      "path": "assets/images/styles/futuristic/ships/enemies/shooter/vfx/vfx_proj_teal.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "projectiles",
-      "subcategory": "vfx",
-      "description": "Futuristic enemy shot in the colour of the ship that fires it.",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 3598,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-24 in place of an earlier file; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "effect",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
-    },
-    {
       "id": "images.futuristic.ships-player-comet-topdown",
       "name": "futuristic comet topdown",
       "path": "assets/images/styles/futuristic/ships/player/comet_topdown.webp",
@@ -12882,126 +11882,6 @@
       "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
     },
     {
-      "id": "futuristic.ships-player-vfx-vfx-beam-webp",
-      "name": "vfx beam",
-      "path": "assets/images/styles/futuristic/ships/player/vfx/vfx_beam.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "player-weapons",
-      "subcategory": "vfx",
-      "description": "New Futuristic asset added on main; visual role and sprite layout pending inspection.",
-      "dimensions": {
-        "width": 256,
-        "height": 1280,
-        "unit": "px"
-      },
-      "frameCount": 10,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 49010,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "effect",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: an earlier version of the player effects, replaced by the sheets in ships/vfx/. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images.futuristic.ships-player-vfx-vfx-blaster",
-      "name": "futuristic vfx blaster",
-      "path": "assets/images/styles/futuristic/ships/player/vfx/vfx_blaster.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "player-weapons",
-      "subcategory": "ships/player/vfx",
-      "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 3538,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: an earlier version of the player effects, replaced by the sheets in ships/vfx/. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images.futuristic.ships-player-vfx-vfx-ion-burst",
-      "name": "futuristic vfx ion burst",
-      "path": "assets/images/styles/futuristic/ships/player/vfx/vfx_ion_burst.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "player-weapons",
-      "subcategory": "ships/player/vfx",
-      "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": {
-        "width": 3072,
-        "height": 512,
-        "unit": "px"
-      },
-      "frameCount": 6,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 323214,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: an earlier version of the player effects, replaced by the sheets in ships/vfx/. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
       "id": "images-images-styles-futuristic-ships-vfx-beams-vfx-beam-alien",
       "name": "vfx beam alien",
       "path": "assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_alien.webp",
@@ -13043,86 +11923,6 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images-images-styles-futuristic-ships-vfx-beams-vfx-beam-electric7",
-      "name": "vfx beam electric7",
-      "path": "assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_electric7.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "player-weapons",
-      "subcategory": "ships/vfx/beams",
-      "description": "Futuristic beam progression sprite sheet; exact frame geometry, alpha bounds, tiling and runtime role require verification.",
-      "dimensions": {
-        "width": 256,
-        "height": 1280,
-        "unit": "px"
-      },
-      "frameCount": 10,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 66118,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: the owner limited the player to beam colours that no enemy uses; this effect is not one of the choices. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images-images-styles-futuristic-ships-vfx-beams-vfx-beam-ice",
-      "name": "vfx beam ice",
-      "path": "assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_ice.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "player-weapons",
-      "subcategory": "ships/vfx/beams",
-      "description": "Futuristic beam progression sprite sheet; exact frame geometry, alpha bounds, tiling and runtime role require verification.",
-      "dimensions": {
-        "width": 256,
-        "height": 1280,
-        "unit": "px"
-      },
-      "frameCount": 10,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 60134,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: the owner limited the player to beam colours that no enemy uses; this effect is not one of the choices. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
       "id": "futuristic.ships-vfx-beams-vfx-beam-plasma",
@@ -13168,126 +11968,6 @@
       "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
-      "id": "futuristic.ships-vfx-beams-vfx-beam-tachyon",
-      "name": "vfx beam tachyon",
-      "path": "assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_tachyon.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "player-weapons",
-      "subcategory": "vfx",
-      "description": "New Futuristic asset added on main; visual role and sprite layout pending inspection.",
-      "dimensions": {
-        "width": 256,
-        "height": 1280,
-        "unit": "px"
-      },
-      "frameCount": 10,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 37488,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "effect",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: the owner limited the player to beam colours that no enemy uses; this effect is not one of the choices. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images-images-styles-futuristic-ships-vfx-beams-vfx-beam-void",
-      "name": "vfx beam void",
-      "path": "assets/images/styles/futuristic/ships/vfx/beams/vfx_beam_void.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "player-weapons",
-      "subcategory": "ships/vfx/beams",
-      "description": "Futuristic beam progression sprite sheet; exact frame geometry, alpha bounds, tiling and runtime role require verification.",
-      "dimensions": {
-        "width": 256,
-        "height": 1280,
-        "unit": "px"
-      },
-      "frameCount": 10,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 68062,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: the owner limited the player to beam colours that no enemy uses; this effect is not one of the choices. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images.futuristic.ships-vfx-explosions-vfx-explosion-electric",
-      "name": "futuristic vfx explosion electric",
-      "path": "assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_electric.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "explosions-and-impacts",
-      "subcategory": "ships/vfx/explosions",
-      "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": {
-        "width": 1536,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": 6,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 155878,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: every blast is a fire or a plasma explosion; the game has no other kind of damage. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
       "id": "images.futuristic.ships-vfx-explosions-vfx-explosion-fire",
       "name": "futuristic vfx explosion fire",
       "path": "assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_fire.webp",
@@ -13329,126 +12009,6 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images.futuristic.ships-vfx-explosions-vfx-explosion-gas",
-      "name": "futuristic vfx explosion gas",
-      "path": "assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_gas.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "explosions-and-impacts",
-      "subcategory": "ships/vfx/explosions",
-      "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": {
-        "width": 1536,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": 6,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 132018,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: every blast is a fire or a plasma explosion; the game has no other kind of damage. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images.futuristic.ships-vfx-explosions-vfx-explosion-ice",
-      "name": "futuristic vfx explosion ice",
-      "path": "assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_ice.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "explosions-and-impacts",
-      "subcategory": "ships/vfx/explosions",
-      "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": {
-        "width": 1536,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": 6,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 150526,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: every blast is a fire or a plasma explosion; the game has no other kind of damage. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images.futuristic.ships-vfx-explosions-vfx-explosion-organic",
-      "name": "futuristic vfx explosion organic",
-      "path": "assets/images/styles/futuristic/ships/vfx/explosions/vfx_explosion_organic.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "explosions-and-impacts",
-      "subcategory": "ships/vfx/explosions",
-      "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": {
-        "width": 1536,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": 6,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 88468,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: every blast is a fire or a plasma explosion; the game has no other kind of damage. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
       "id": "images.futuristic.ships-vfx-explosions-vfx-explosion-plasma",
@@ -13967,46 +12527,6 @@
       "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24: stray dashes removed, straight-cut frame edges faded and pinholes in the rocks closed."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-vfx-projectiles-vfx-proj-electric-webp",
-      "name": "Vfx Proj Electric",
-      "path": "assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_electric.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "projectiles",
-      "subcategory": "projectiles",
-      "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": {
-        "width": 1536,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": 6,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 100454,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "effects",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: not one of the player shots the owner chose, and no enemy fires it. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24: stray dashes removed, straight-cut frame edges faded and pinholes in the rocks closed."
-    },
-    {
       "id": "asset.images-styles-futuristic-ships-vfx-projectiles-vfx-proj-flaming-webp",
       "name": "Vfx Proj Flaming",
       "path": "assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_flaming.webp",
@@ -14050,86 +12570,6 @@
       "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24: stray dashes removed, straight-cut frame edges faded and pinholes in the rocks closed."
     },
     {
-      "id": "asset.images-styles-futuristic-ships-vfx-projectiles-vfx-proj-ice-webp",
-      "name": "Vfx Proj Ice",
-      "path": "assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_ice.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "projectiles",
-      "subcategory": "projectiles",
-      "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": {
-        "width": 1536,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": 6,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 66568,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "effects",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: not one of the player shots the owner chose, and no enemy fires it. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24: stray dashes removed, straight-cut frame edges faded and pinholes in the rocks closed."
-    },
-    {
-      "id": "asset.images-styles-futuristic-ships-vfx-projectiles-vfx-proj-photonic-webp",
-      "name": "Vfx Proj Photonic",
-      "path": "assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_photonic.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "projectiles",
-      "subcategory": "projectiles",
-      "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": {
-        "width": 1536,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": 6,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 55126,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "effects",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: not one of the player shots the owner chose, and no enemy fires it. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24: stray dashes removed, straight-cut frame edges faded and pinholes in the rocks closed."
-    },
-    {
       "id": "asset.images-styles-futuristic-ships-vfx-projectiles-vfx-proj-pink-webp",
       "name": "Vfx Proj Pink",
       "path": "assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_pink.webp",
@@ -14171,46 +12611,6 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24: stray dashes removed, straight-cut frame edges faded and pinholes in the rocks closed."
-    },
-    {
-      "id": "asset.images-styles-futuristic-ships-vfx-projectiles-vfx-proj-plasma-webp",
-      "name": "Vfx Proj Plasma",
-      "path": "assets/images/styles/futuristic/ships/vfx/projectiles/vfx_proj_plasma.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "projectiles",
-      "subcategory": "projectiles",
-      "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
-      "dimensions": {
-        "width": 1536,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": 6,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 60304,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "effects",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: not one of the player shots the owner chose, and no enemy fires it. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24: stray dashes removed, straight-cut frame edges faded and pinholes in the rocks closed."
     },
     {
       "id": "asset.images-styles-futuristic-ships-vfx-projectiles-vfx-proj-silver-webp",
@@ -14513,46 +12913,6 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images.futuristic.ships-xmas-vfx-vfx-xmas-present-projectile",
-      "name": "futuristic vfx xmas present projectile",
-      "path": "assets/images/styles/futuristic/ships/xmas/vfx/vfx_xmas_present_projectile.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "player-weapons",
-      "subcategory": "ships/xmas/vfx",
-      "description": "Futuristic style image asset; exact runtime role and presentation state require verification.",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 14046,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: single frame, replaced by the animated sheet in ships/vfx/projectiles/. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
       "id": "images.futuristic.ships-xmas-vfx-vfx-xmas-wreath-burst",
@@ -15510,330 +13870,6 @@
       "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
     },
     {
-      "id": "asset.images-styles-modern-collectables-alien-laser-svg",
-      "name": "Alien Laser",
-      "path": "assets/images/styles/modern/collectables/alien_laser.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "collectables",
-      "description": "Owner-supplied modern asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 463,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
-    },
-    {
-      "id": "asset.images-styles-modern-collectables-ammo-storage-svg",
-      "name": "Ammo Storage",
-      "path": "assets/images/styles/modern/collectables/ammo_storage.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "collectables",
-      "description": "Owner-supplied modern asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 423,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
-    },
-    {
-      "id": "asset.images-styles-modern-collectables-armour-plate-svg",
-      "name": "Armour Plate",
-      "path": "assets/images/styles/modern/collectables/armour_plate.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "collectables",
-      "description": "Owner-supplied modern asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 386,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
-    },
-    {
-      "id": "asset.images-styles-modern-collectables-azure-bomb-svg",
-      "name": "Azure Bomb",
-      "path": "assets/images/styles/modern/collectables/azure_bomb.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "collectables",
-      "description": "Owner-supplied modern asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 338,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
-    },
-    {
-      "id": "asset.images-styles-modern-collectables-battery-bank-svg",
-      "name": "Battery Bank",
-      "path": "assets/images/styles/modern/collectables/battery_bank.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "collectables",
-      "description": "Owner-supplied modern asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 397,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
-    },
-    {
-      "id": "asset.images-styles-modern-collectables-battery-pack-svg",
-      "name": "Battery Pack",
-      "path": "assets/images/styles/modern/collectables/battery_pack.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "collectables",
-      "description": "Owner-supplied modern asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 356,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
-    },
-    {
-      "id": "asset.images-styles-modern-collectables-blue-star-svg",
-      "name": "Blue Star",
-      "path": "assets/images/styles/modern/collectables/blue_star.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "collectables",
-      "description": "Owner-supplied modern asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 354,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
-    },
-    {
-      "id": "asset.images-styles-modern-collectables-bullet-pack-svg",
-      "name": "Bullet Pack",
-      "path": "assets/images/styles/modern/collectables/bullet_pack.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "collectables",
-      "description": "Owner-supplied modern asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 454,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
-    },
-    {
-      "id": "asset.images-styles-modern-collectables-bullet-svg",
-      "name": "Bullet",
-      "path": "assets/images/styles/modern/collectables/bullet.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "collectables",
-      "description": "Owner-supplied modern asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 250,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
-    },
-    {
       "id": "asset.images-styles-modern-collectables-engine-parts-svg",
       "name": "Engine Parts",
       "path": "assets/images/styles/modern/collectables/engine_parts.svg",
@@ -15853,82 +13889,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "active",
       "usageReferences": [
         "css/components/hangar-bay-drawn.css"
       ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
-    },
-    {
-      "id": "asset.images-styles-modern-collectables-gold-star-svg",
-      "name": "Gold Star",
-      "path": "assets/images/styles/modern/collectables/gold_star.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "collectables",
-      "description": "Owner-supplied modern asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 563,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
-    },
-    {
-      "id": "asset.images-styles-modern-collectables-green-star-svg",
-      "name": "Green Star",
-      "path": "assets/images/styles/modern/collectables/green_star.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "collectables",
-      "description": "Owner-supplied modern asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 363,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -15963,226 +13927,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "active",
       "usageReferences": [
         "css/components/hangar-bay-drawn.css"
       ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
-    },
-    {
-      "id": "asset.images-styles-modern-collectables-load-token-svg",
-      "name": "Load Token",
-      "path": "assets/images/styles/modern/collectables/load_token.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "collectables",
-      "description": "Owner-supplied modern asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 363,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
-    },
-    {
-      "id": "asset.images-styles-modern-collectables-nick-changer-token-svg",
-      "name": "Nick Changer Token",
-      "path": "assets/images/styles/modern/collectables/nick_changer_token.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "collectables",
-      "description": "Owner-supplied modern asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 394,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
-    },
-    {
-      "id": "asset.images-styles-modern-collectables-present-svg",
-      "name": "Present",
-      "path": "assets/images/styles/modern/collectables/present.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "collectables",
-      "description": "Owner-supplied modern asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 397,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
-    },
-    {
-      "id": "asset.images-styles-modern-collectables-purple-star-svg",
-      "name": "Purple Star",
-      "path": "assets/images/styles/modern/collectables/purple_star.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "collectables",
-      "description": "Owner-supplied modern asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 484,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
-    },
-    {
-      "id": "asset.images-styles-modern-collectables-red-rocket-svg",
-      "name": "Red Rocket",
-      "path": "assets/images/styles/modern/collectables/red_rocket.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "collectables",
-      "description": "Owner-supplied modern asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 496,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
-    },
-    {
-      "id": "asset.images-styles-modern-collectables-save-token-svg",
-      "name": "Save Token",
-      "path": "assets/images/styles/modern/collectables/save_token.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "collectables",
-      "description": "Owner-supplied modern asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 384,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -16217,46 +13965,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "active",
       "usageReferences": [
         "css/components/hangar-bay-drawn.css"
       ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
-    },
-    {
-      "id": "asset.images-styles-modern-collectables-shield-upgrade-svg",
-      "name": "Shield Upgrade",
-      "path": "assets/images/styles/modern/collectables/shield_upgrade.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "collectables",
-      "description": "Owner-supplied modern asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 399,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -16291,118 +14003,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "active",
       "usageReferences": [
         "css/components/hangar-bay-drawn.css"
       ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
-    },
-    {
-      "id": "asset.images-styles-modern-collectables-star-energy-svg",
-      "name": "Star Energy",
-      "path": "assets/images/styles/modern/collectables/star_energy.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "collectables",
-      "description": "Owner-supplied modern asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 321,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
-    },
-    {
-      "id": "asset.images-styles-modern-collectables-structural-element-svg",
-      "name": "Structural Element",
-      "path": "assets/images/styles/modern/collectables/structural_element.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "collectables",
-      "description": "Owner-supplied modern asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 370,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
-    },
-    {
-      "id": "asset.images-styles-modern-collectables-welding-set-svg",
-      "name": "Welding Set",
-      "path": "assets/images/styles/modern/collectables/welding_set.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "collectables",
-      "description": "Owner-supplied modern asset; technical dimensions and runtime use require verification.",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 351,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
       "gameModes": [
         "campaign",
         "endless"
@@ -16437,8 +14041,10 @@
       "source": "Font Awesome Free 7.1.0; source and Free licence are identified by the embedded attribution comment. The local SVG is recoloured. See asset-provenance.json.",
       "license": "CC-BY-4.0",
       "attribution": "Font Awesome Free 7.1.0 by Fonticons, Inc.; retain the embedded attribution comment.",
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/modern-hud-icons.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -16473,8 +14079,10 @@
       "source": "Font Awesome Free 7.1.0; source and Free licence are identified by the embedded attribution comment. See asset-provenance.json.",
       "license": "CC-BY-4.0",
       "attribution": "Font Awesome Free 7.1.0 by Fonticons, Inc.; retain the embedded attribution comment.",
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/modern-hud-icons.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -16509,8 +14117,10 @@
       "source": "Font Awesome Free 7.1.0; source and Free licence are identified by the embedded attribution comment. See asset-provenance.json.",
       "license": "CC-BY-4.0",
       "attribution": "Font Awesome Free 7.1.0 by Fonticons, Inc.; retain the embedded attribution comment.",
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/modern-hud-icons.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -16545,8 +14155,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/modern-hud-icons.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -16581,8 +14193,10 @@
       "source": "Font Awesome Free 7.1.0; source and Free licence are identified by the embedded attribution comment. See asset-provenance.json.",
       "license": "CC-BY-4.0",
       "attribution": "Font Awesome Free 7.1.0 by Fonticons, Inc.; retain the embedded attribution comment.",
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/modern-hud-icons.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -16617,7 +14231,7 @@
       "source": "Font Awesome Free 7.1.0; source and Free licence are identified by the embedded attribution comment. See asset-provenance.json.",
       "license": "CC-BY-4.0",
       "attribution": "Font Awesome Free 7.1.0 by Fonticons, Inc.; retain the embedded attribution comment.",
-      "usageStatus": "needs_review",
+      "usageStatus": "active",
       "usageReferences": [
         "css/components/hangar-bay-drawn.css"
       ],
@@ -16655,8 +14269,10 @@
       "source": "Font Awesome Free 7.1.0; source and Free licence are identified by the embedded attribution comment. See asset-provenance.json.",
       "license": "CC-BY-4.0",
       "attribution": "Font Awesome Free 7.1.0 by Fonticons, Inc.; retain the embedded attribution comment.",
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/modern-hud-icons.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -16691,8 +14307,10 @@
       "source": "Font Awesome Free 7.1.0; source and Free licence are identified by the embedded attribution comment. See asset-provenance.json.",
       "license": "CC-BY-4.0",
       "attribution": "Font Awesome Free 7.1.0 by Fonticons, Inc.; retain the embedded attribution comment.",
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/modern-hud-icons.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -16727,7 +14345,7 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "active",
       "usageReferences": [
         "css/components/hangar-bay-drawn.css"
       ],
@@ -16765,8 +14383,10 @@
       "source": "Font Awesome Free 7.1.0; source and Free licence are identified by the embedded attribution comment. See asset-provenance.json.",
       "license": "CC-BY-4.0",
       "attribution": "Font Awesome Free 7.1.0 by Fonticons, Inc.; retain the embedded attribution comment.",
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/modern-hud-icons.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -16801,8 +14421,10 @@
       "source": "Font Awesome Free 7.1.0; source and Free licence are identified by the embedded attribution comment. See asset-provenance.json.",
       "license": "CC-BY-4.0",
       "attribution": "Font Awesome Free 7.1.0 by Fonticons, Inc.; retain the embedded attribution comment.",
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/modern-hud-icons.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -16837,8 +14459,10 @@
       "source": "Font Awesome Free 7.1.0; source and Free licence are identified by the embedded attribution comment. See asset-provenance.json.",
       "license": "CC-BY-4.0",
       "attribution": "Font Awesome Free 7.1.0 by Fonticons, Inc.; retain the embedded attribution comment.",
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/modern-hud-icons.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -16873,8 +14497,10 @@
       "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/modern-hud-icons.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -16909,8 +14535,10 @@
       "source": "Font Awesome Free 7.1.0; source and Free licence are identified by the embedded attribution comment. See asset-provenance.json.",
       "license": "CC-BY-4.0",
       "attribution": "Font Awesome Free 7.1.0 by Fonticons, Inc.; retain the embedded attribution comment.",
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/modern-hud-icons.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -16945,8 +14573,10 @@
       "source": "Font Awesome Free 7.1.0; source and Free licence are identified by the embedded attribution comment. See asset-provenance.json.",
       "license": "CC-BY-4.0",
       "attribution": "Font Awesome Free 7.1.0 by Fonticons, Inc.; retain the embedded attribution comment.",
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/modern-hud-icons.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -16981,8 +14611,10 @@
       "source": "Font Awesome Free 7.1.0; source and Free licence are identified by the embedded attribution comment. See asset-provenance.json.",
       "license": "CC-BY-4.0",
       "attribution": "Font Awesome Free 7.1.0 by Fonticons, Inc.; retain the embedded attribution comment.",
-      "usageStatus": "needs_review",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/modern-hud-icons.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -16996,330 +14628,6 @@
       "animationState": null,
       "replacementStatus": "keep",
       "notes": "Embedded comment identifies Font Awesome Free 7.1.0 and links the Free licence. The path data matches the repository copy already recorded under CC-BY-4.0; it was not compared with the upstream source. See asset-provenance.json."
-    },
-    {
-      "id": "images.images-styles-modern-ships-beam-shooter",
-      "name": "beam shooter",
-      "path": "assets/images/styles/modern/ships/beam-shooter.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "player-ship",
-      "subcategory": null,
-      "description": "Modern style asset: beam-shooter.svg",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 685,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "ship",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
-    },
-    {
-      "id": "images.images-styles-modern-ships-biohazard-titan",
-      "name": "biohazard titan",
-      "path": "assets/images/styles/modern/ships/biohazard-titan.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "player-ship",
-      "subcategory": null,
-      "description": "Modern style asset: biohazard-titan.svg",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 2914,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "ship",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
-    },
-    {
-      "id": "images.images-styles-modern-ships-cosmic-horror",
-      "name": "cosmic horror",
-      "path": "assets/images/styles/modern/ships/cosmic-horror.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "player-ship",
-      "subcategory": null,
-      "description": "Modern style asset: cosmic-horror.svg",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 1433,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "ship",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
-    },
-    {
-      "id": "images.images-styles-modern-ships-destroyer",
-      "name": "destroyer",
-      "path": "assets/images/styles/modern/ships/destroyer.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "player-ship",
-      "subcategory": null,
-      "description": "Modern style asset: destroyer.svg",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 1043,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "ship",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
-    },
-    {
-      "id": "images.images-styles-modern-ships-meteor-commander",
-      "name": "meteor commander",
-      "path": "assets/images/styles/modern/ships/meteor-commander.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "player-ship",
-      "subcategory": null,
-      "description": "Modern style asset: meteor-commander.svg",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 1074,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "ship",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
-    },
-    {
-      "id": "images.images-styles-modern-ships-player-enemies.css",
-      "name": "player enemies",
-      "path": "assets/images/styles/modern/ships/player-enemies.css",
-      "fileType": "css",
-      "mediaType": "text/css",
-      "category": "player-ship",
-      "subcategory": null,
-      "description": "Modern style asset: player-enemies.css",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "css",
-      "fileSize": 498,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Project code with undocumented authorship: a local Modern presentation stylesheet. Provenance of the sibling SVG files is tracked on their own records. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "ship",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Contains no embedded third-party icon payload or external import. No author or licence is recorded; see asset-provenance.json."
-    },
-    {
-      "id": "images.images-styles-modern-ships-player-enemies.scss",
-      "name": "player enemies",
-      "path": "assets/images/styles/modern/ships/player-enemies.scss",
-      "fileType": "scss",
-      "mediaType": "text/x-scss",
-      "category": "player-ship",
-      "subcategory": null,
-      "description": "Modern style asset: player-enemies.scss",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "scss",
-      "fileSize": 461,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Project code with undocumented authorship: a local Modern presentation stylesheet. Provenance of the sibling SVG files is tracked on their own records. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "ship",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Contains no embedded third-party icon payload or external import. No author or licence is recorded; see asset-provenance.json."
-    },
-    {
-      "id": "images.images-styles-modern-ships-player-ship",
-      "name": "player ship",
-      "path": "assets/images/styles/modern/ships/player-ship.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "player-ship",
-      "subcategory": null,
-      "description": "Modern style asset: player-ship.svg",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 3600,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "ship",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
-    },
-    {
-      "id": "images.images-styles-modern-ships-rammer",
-      "name": "rammer",
-      "path": "assets/images/styles/modern/ships/rammer.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "player-ship",
-      "subcategory": null,
-      "description": "Modern style asset: rammer.svg",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 3735,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "ship",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
     },
     {
       "id": "images.images-styles-modern-ships-santa",
@@ -17358,114 +14666,6 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "Owner-confirmed AI-generation statement; no prompt transcript, generation date/session, human edit history or third-party source assessment is available. See asset-provenance.json."
-    },
-    {
-      "id": "images.images-styles-modern-ships-shooter",
-      "name": "shooter",
-      "path": "assets/images/styles/modern/ships/shooter.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "player-ship",
-      "subcategory": null,
-      "description": "Modern style asset: shooter.svg",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 607,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "ship",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
-    },
-    {
-      "id": "images.images-styles-modern-ships-skull-reaper",
-      "name": "skull reaper",
-      "path": "assets/images/styles/modern/ships/skull-reaper.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "player-ship",
-      "subcategory": null,
-      "description": "Modern style asset: skull-reaper.svg",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 701,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "ship",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
-    },
-    {
-      "id": "images.images-styles-modern-ships-the-machine",
-      "name": "the machine",
-      "path": "assets/images/styles/modern/ships/the-machine.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "player-ship",
-      "subcategory": null,
-      "description": "Modern style asset: the-machine.svg",
-      "dimensions": null,
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 3408,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "needs_review",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "ship",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
     },
     {
       "id": "retro.background.background-layer-extension-tile-01",
@@ -19442,86 +16642,6 @@
       "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
     },
     {
-      "id": "images.styles.futuristic.hud.hud-elements.critical-alert-popup",
-      "name": "critical alert popup",
-      "path": "assets/images/styles/futuristic/hud/hud-elements/critical-alert-popup.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud-elements",
-      "description": "Futuristic style HUD asset: critical alert popup",
-      "dimensions": {
-        "width": 448,
-        "height": 276,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 122184,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
-    },
-    {
-      "id": "images.styles.futuristic.hud.hud-elements.critical-hover",
-      "name": "critical hover",
-      "path": "assets/images/styles/futuristic/hud/hud-elements/critical-hover.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud-elements",
-      "description": "Futuristic style HUD asset: critical hover",
-      "dimensions": {
-        "width": 266,
-        "height": 76,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 10178,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "hover",
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
-    },
-    {
       "id": "images.styles.futuristic.hud.hud-elements.critical-normal",
       "name": "critical normal",
       "path": "assets/images/styles/futuristic/hud/hud-elements/critical-normal.webp",
@@ -19690,206 +16810,6 @@
       "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
     },
     {
-      "id": "images.styles.futuristic.hud.hud-elements.gold-star-pip-1",
-      "name": "gold star pip 1",
-      "path": "assets/images/styles/futuristic/hud/hud-elements/gold-star-pip-1.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud-elements",
-      "description": "Futuristic style HUD asset: gold star pip 1",
-      "dimensions": {
-        "width": 115,
-        "height": 164,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 5752,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
-    },
-    {
-      "id": "images.styles.futuristic.hud.hud-elements.gold-star-pip-2",
-      "name": "gold star pip 2",
-      "path": "assets/images/styles/futuristic/hud/hud-elements/gold-star-pip-2.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud-elements",
-      "description": "Futuristic style HUD asset: gold star pip 2",
-      "dimensions": {
-        "width": 129,
-        "height": 163,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 5574,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
-    },
-    {
-      "id": "images.styles.futuristic.hud.hud-elements.gold-star-pip-3",
-      "name": "gold star pip 3",
-      "path": "assets/images/styles/futuristic/hud/hud-elements/gold-star-pip-3.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud-elements",
-      "description": "Futuristic style HUD asset: gold star pip 3",
-      "dimensions": {
-        "width": 114,
-        "height": 163,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 5296,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
-    },
-    {
-      "id": "images.styles.futuristic.hud.hud-elements.gold-stars-bar",
-      "name": "gold stars bar",
-      "path": "assets/images/styles/futuristic/hud/hud-elements/gold-stars-bar.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud-elements",
-      "description": "Futuristic style HUD asset: gold stars bar",
-      "dimensions": {
-        "width": 570,
-        "height": 128,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 53856,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
-    },
-    {
-      "id": "images.styles.futuristic.hud.hud-elements.gold-stars-pip-1",
-      "name": "gold stars pip 1",
-      "path": "assets/images/styles/futuristic/hud/hud-elements/gold-stars-pip-1.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud-elements",
-      "description": "Futuristic style HUD asset: gold stars pip 1",
-      "dimensions": {
-        "width": 54,
-        "height": 128,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 2696,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
-    },
-    {
       "id": "images.styles.futuristic.hud.hud-elements.gold-stars-pip-2",
       "name": "gold stars pip 2",
       "path": "assets/images/styles/futuristic/hud/hud-elements/gold-stars-pip-2.webp",
@@ -19930,46 +16850,6 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
-    },
-    {
-      "id": "images.styles.futuristic.hud.hud-elements.gold-stars-pip-3",
-      "name": "gold stars pip 3",
-      "path": "assets/images/styles/futuristic/hud/hud-elements/gold-stars-pip-3.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud-elements",
-      "description": "Futuristic style HUD asset: gold stars pip 3",
-      "dimensions": {
-        "width": 54,
-        "height": 128,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 2600,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
     },
     {
       "id": "images.styles.futuristic.hud.hud-elements.gold-stars",
@@ -20558,86 +17438,6 @@
       "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
     },
     {
-      "id": "images.styles.futuristic.hud.hud-elements.lives-bar",
-      "name": "lives bar",
-      "path": "assets/images/styles/futuristic/hud/hud-elements/lives-bar.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud-elements",
-      "description": "Futuristic style HUD asset: lives bar",
-      "dimensions": {
-        "width": 569,
-        "height": 128,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 46674,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
-    },
-    {
-      "id": "images.styles.futuristic.hud.hud-elements.lives-pip-1",
-      "name": "lives pip 1",
-      "path": "assets/images/styles/futuristic/hud/hud-elements/lives-pip-1.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud-elements",
-      "description": "Futuristic style HUD asset: lives pip 1",
-      "dimensions": {
-        "width": 54,
-        "height": 128,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 2578,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
-    },
-    {
       "id": "images.styles.futuristic.hud.hud-elements.lives-pip-2",
       "name": "lives pip 2",
       "path": "assets/images/styles/futuristic/hud/hud-elements/lives-pip-2.webp",
@@ -20678,46 +17478,6 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
-    },
-    {
-      "id": "images.styles.futuristic.hud.hud-elements.lives-pip-3",
-      "name": "lives pip 3",
-      "path": "assets/images/styles/futuristic/hud/hud-elements/lives-pip-3.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud-elements",
-      "description": "Futuristic style HUD asset: lives pip 3",
-      "dimensions": {
-        "width": 54,
-        "height": 128,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 2534,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
     },
     {
       "id": "images.styles.futuristic.hud.hud-elements.lives",
@@ -20846,46 +17606,6 @@
       "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Made in this project on 2026-12-24 from main-modal-window.webp: a socket for the close button in the top right corner."
     },
     {
-      "id": "images.styles.futuristic.hud.hud-elements.missile-storage",
-      "name": "missile storage",
-      "path": "assets/images/styles/futuristic/hud/hud-elements/missile-storage.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud-elements",
-      "description": "Futuristic style HUD asset: missile storage",
-      "dimensions": {
-        "width": 290,
-        "height": 76,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 22794,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
-    },
-    {
       "id": "images.styles.futuristic.hud.hud-elements.pause",
       "name": "pause",
       "path": "assets/images/styles/futuristic/hud/hud-elements/pause.webp",
@@ -20968,46 +17688,6 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
-    },
-    {
-      "id": "images.styles.futuristic.hud.hud-elements.play",
-      "name": "play",
-      "path": "assets/images/styles/futuristic/hud/hud-elements/play.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud-elements",
-      "description": "Futuristic style HUD asset: play",
-      "dimensions": {
-        "width": 83,
-        "height": 82,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 8602,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.hud-elements.radar-off",
@@ -21386,126 +18066,6 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
-    },
-    {
-      "id": "images.styles.futuristic.hud.hud-elements.shield-off",
-      "name": "shield off",
-      "path": "assets/images/styles/futuristic/hud/hud-elements/shield-off.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud-elements",
-      "description": "Futuristic style HUD asset: shield off",
-      "dimensions": {
-        "width": 218,
-        "height": 82,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 20244,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
-    },
-    {
-      "id": "images.styles.futuristic.hud.hud-elements.shield-on",
-      "name": "shield on",
-      "path": "assets/images/styles/futuristic/hud/hud-elements/shield-on.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud-elements",
-      "description": "Futuristic style HUD asset: shield on",
-      "dimensions": {
-        "width": 219,
-        "height": 83,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 22264,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
-    },
-    {
-      "id": "images.styles.futuristic.hud.hud-elements.side-pointer-callout",
-      "name": "side pointer callout",
-      "path": "assets/images/styles/futuristic/hud/hud-elements/side-pointer-callout.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud-elements",
-      "description": "Futuristic style HUD asset: side pointer callout",
-      "dimensions": {
-        "width": 297,
-        "height": 171,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 47684,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.hangar.arrow-left",
@@ -22809,46 +19369,6 @@
       "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
     },
     {
-      "id": "images.styles.futuristic.hud.hud-elements.tactical-slot-active",
-      "name": "tactical slot active",
-      "path": "assets/images/styles/futuristic/hud/hud-elements/tactical-slot-active.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud-elements",
-      "description": "Futuristic style HUD asset: tactical slot active",
-      "dimensions": {
-        "width": 225,
-        "height": 225,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 21206,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
-    },
-    {
       "id": "images.styles.futuristic.hud.hud-elements.tactical-slot-critical",
       "name": "tactical slot critical",
       "path": "assets/images/styles/futuristic/hud/hud-elements/tactical-slot-critical.webp",
@@ -23013,86 +19533,6 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
-    },
-    {
-      "id": "images.styles.futuristic.hud.hud-elements.toast-notification-banner",
-      "name": "toast notification banner",
-      "path": "assets/images/styles/futuristic/hud/hud-elements/toast-notification-banner.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud-elements",
-      "description": "Futuristic style HUD asset: toast notification banner",
-      "dimensions": {
-        "width": 284,
-        "height": 84,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 25710,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
-    },
-    {
-      "id": "images.styles.futuristic.hud.hud-elements.top-pointer-tooltip",
-      "name": "top pointer tooltip",
-      "path": "assets/images/styles/futuristic/hud/hud-elements/top-pointer-tooltip.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud-elements",
-      "description": "Futuristic style HUD asset: top pointer tooltip",
-      "dimensions": {
-        "width": 287,
-        "height": 172,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 41852,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Not needed: the approved HUD of v0.61.0 and v0.62.0 does not use this part. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.hud-elements.veteran-tag",
@@ -25723,90 +22163,6 @@
       "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
-      "id": "images.styles.futuristic.hud.icon-buttons.sandbox-hover",
-      "name": "sandbox hover",
-      "path": "assets/images/styles/futuristic/hud/icon-buttons/sandbox-hover.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Futuristic style asset: sandbox-hover.webp",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 37236,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
-      ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images.styles.futuristic.hud.icon-buttons.sandbox",
-      "name": "sandbox",
-      "path": "assets/images/styles/futuristic/hud/icon-buttons/sandbox.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Futuristic style asset: sandbox.webp",
-      "dimensions": {
-        "width": 256,
-        "height": 256,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 26032,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [
-        "css/components/icon-buttons-futuristic.css"
-      ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
       "id": "images.styles.futuristic.hud.icon-buttons.skynet-home-team-hover",
       "name": "skynet home team hover",
       "path": "assets/images/styles/futuristic/hud/icon-buttons/skynet-home-team-hover.webp",
@@ -26143,206 +22499,6 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
-    },
-    {
-      "id": "images.styles.futuristic.hud.uncut.hud-dialogs",
-      "name": "hud dialogs",
-      "path": "assets/images/styles/futuristic/hud/uncut/hud-dialogs.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud",
-      "description": "Unlabeled Futuristic dialog atlas containing a wide modal frame, compact panels, message/choice frames, title bars and close control.",
-      "dimensions": {
-        "width": 1024,
-        "height": 1024,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 1038626,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Source sheet of the cut HUD parts; not loaded by the game. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images.styles.futuristic.hud.uncut.hud-elements-game-empty",
-      "name": "hud elements game empty",
-      "path": "assets/images/styles/futuristic/hud/uncut/hud-elements-game-empty.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud",
-      "description": "Futuristic gameplay HUD atlas with unfilled frames for radar/sound/shield toggles, pause/play, shield/hull HP, ammo/missile storage, laser energy, cooldown rings, lives/stars, score/high-score, level and stage.",
-      "dimensions": {
-        "width": 1024,
-        "height": 1024,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 1013658,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Source sheet of the cut HUD parts; not loaded by the game. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images.styles.futuristic.hud.uncut.hud-elements-game-fillings",
-      "name": "hud elements game fillings",
-      "path": "assets/images/styles/futuristic/hud/uncut/hud-elements-game-fillings.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud",
-      "description": "Separate Futuristic gameplay HUD fill atlas for shield/hull/laser bars, laser/ion/shield cooldown rings and lives/star indicators; intended to overlay matching empty frames.",
-      "dimensions": {
-        "width": 1024,
-        "height": 1024,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 1351540,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Source sheet of the cut HUD parts; not loaded by the game. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
-    },
-    {
-      "id": "images.styles.futuristic.hud.uncut.hud-elements-game",
-      "name": "hud elements game",
-      "path": "assets/images/styles/futuristic/hud/uncut/hud-elements-game.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "uncut",
-      "description": "Futuristic style HUD asset: hud elements game",
-      "dimensions": {
-        "width": 864,
-        "height": 688,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 256350,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Source sheet of the cut HUD parts; not loaded by the game. No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
-    },
-    {
-      "id": "images.styles.futuristic.hud.uncut.hud-frames",
-      "name": "hud frames",
-      "path": "assets/images/styles/futuristic/hud/uncut/hud-frames.webp",
-      "fileType": "webp",
-      "mediaType": "image/webp",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": "hud",
-      "description": "Four Futuristic panel-frame variants in a horizontal strip: standard dark, cyan-highlight, gold-important and red-critical.",
-      "dimensions": {
-        "width": 1024,
-        "height": 250,
-        "unit": "px"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "webp",
-      "fileSize": 198960,
-      "transparency": true,
-      "colourSpace": null,
-      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "futuristic"
-      ],
-      "layer": null,
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Source sheet of the cut HUD parts; not loaded by the game. Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json."
     },
     {
       "id": "images.styles.modern.background.spawnable-objects.alien-ocean-planet",
@@ -27184,7 +23340,7 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. The file names the Iconify icon mdi:keyboard-variant; not verified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -27198,7 +23354,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Kept for the new start screen, which shows the later game modes."
     },
     {
       "id": "images.styles.modern.hud.hud-icons.mission-bosses",
@@ -27429,7 +23585,7 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. The file names the Iconify icon mdi:earth; not verified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -27443,7 +23599,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Kept for the new start screen, which shows the later game modes."
     },
     {
       "id": "images.styles.modern.hud.hud-icons.skynet-home-team-hud",
@@ -27469,7 +23625,7 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. The file names the Iconify icon mdi:account-supervisor; not verified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -27483,7 +23639,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Kept for the new start screen, which shows the later game modes."
     },
     {
       "id": "images.styles.modern.hud.hud-icons.skynet-hud",
@@ -27509,7 +23665,7 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. The file names the Iconify icon game-icons:robot-golem; not verified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -27523,7 +23679,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Kept for the new start screen, which shows the later game modes."
     },
     {
       "id": "images.styles.modern.hud.hud-icons.skynet-team-hud",
@@ -27549,7 +23705,7 @@
       "source": "Supplied by the project owner on 2026-12-23; origin not stated. The file names the Iconify icon mdi:lan-connect; not verified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "needs_review",
+      "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
         "campaign",
@@ -27563,7 +23719,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Kept for the new start screen, which shows the later game modes."
     },
     {
       "id": "images.styles.modern.hud.hud-icons.survival-hud",
@@ -28537,48 +24693,6 @@
       "usageReferences": [
         "css/components/icons-modern.css",
         "index.html"
-      ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "hud",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
-    },
-    {
-      "id": "images.styles.modern.hud.icon-buttons.sandbox",
-      "name": "sandbox",
-      "path": "assets/images/styles/modern/hud/icon-buttons/sandbox.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "hud-and-gameplay-ui",
-      "subcategory": null,
-      "description": "Modern style asset: sandbox.svg",
-      "dimensions": {
-        "width": 24,
-        "height": 24,
-        "unit": "viewBox"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 449,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "referenced",
-      "usageReferences": [
-        "css/components/icons-modern.css"
       ],
       "gameModes": [
         "campaign",
@@ -30419,46 +26533,6 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "The icon on a coin drawn for this project; geometry of the icon unchanged. The collection states Apache 2.0; see asset-provenance.json."
-    },
-    {
-      "id": "images.styles.modern.collectables.solid.collectable-nick-changer-token",
-      "name": "collectable-nick-changer-token",
-      "path": "assets/images/styles/modern/collectables/solid/collectable-nick-changer-token.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": null,
-      "description": "Modern collectable icon (fa6-solid:user-pen)",
-      "dimensions": {
-        "width": 100,
-        "height": 100,
-        "unit": "viewBox"
-      },
-      "frameCount": null,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 752,
-      "transparency": null,
-      "colourSpace": null,
-      "source": "Iconify icon fa6-solid:user-pen (Font Awesome 6 Solid). See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "collectable",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "The icon on a coin drawn for this project; geometry of the icon unchanged. The collection states CC BY 4.0; see asset-provenance.json. Prepared for an item the game does not have yet."
     },
     {
       "id": "images.styles.modern.projectiles.shot-teal",

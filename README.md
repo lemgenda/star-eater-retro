@@ -36,6 +36,30 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.76.10] - 2026-12-26
+
+#### Features & Architecture (v0.76.10)
+
+- **[FEAT] Unused Files Leave `assets/`** (`docs/assets/asset-manifest.json`)
+  - **Mechanism**: 101 of 745 files that nothing loaded are deleted, 5.76 MiB:
+    single-frame projectiles and effects that the sheets replaced, spare and
+    uncut HUD parts, the old achievement emblems, outline icons and ships of
+    Modern, and the pictures of items and a button the game does not have. The
+    style rules and the Retro drawing that belonged only to them are gone too.
+  - **Control Planes**: none; players see no difference.
+  - **Invariants & Config**: every file was compared with the code, the style
+    rules and the data. The licence texts of the fonts stay, and so do the popup
+    and the pictures of later game modes for the new start screen.
+  - **Status**: complete.
+- **[FEAT] Start Screen Design Approved** (`docs/implementation-plan.md`)
+  - **Mechanism**: the greeting with rank and nickname, the place of the buttons
+    in the painted panels, six decisions of the owner, and proposals for what the
+    design does not cover yet.
+  - **Control Planes**: none yet.
+  - **Invariants & Config**: Retro and Modern are designed and approved before
+    anything is built.
+  - **Status**: planned.
+
 ### [v0.76.9] - 2026-12-26
 
 #### Features & Architecture (v0.76.9)

@@ -7,7 +7,7 @@ const DIR = join(ROOT, 'assets/images/styles/futuristic/hud/icon-buttons');
 const URL_BASE = '../../assets/images/styles/futuristic/hud/icon-buttons';
 const css = readFileSync(join(ROOT, 'css/components/icon-buttons-futuristic.css'), 'utf8');
 const entry = readFileSync(join(ROOT, 'css/components/style-futuristic.css'), 'utf8');
-const names = ['admin-settings', 'campaign', 'close', 'continue', 'finish-game', 'game-manual', 'game-settings', 'game-specs', 'game-tips', 'hangar', 'high-scores', 'hotseat-coop', 'load-game', 'log-in', 'log-out', 'network-coop', 'profile', 'register', 'replay', 'reset', 'resume', 'sandbox', 'save-game', 'skynet', 'skynet-home-team', 'skynet-team', 'survival'];
+const names = ['admin-settings', 'campaign', 'close', 'continue', 'finish-game', 'game-manual', 'game-settings', 'game-specs', 'game-tips', 'hangar', 'high-scores', 'hotseat-coop', 'load-game', 'log-in', 'log-out', 'network-coop', 'profile', 'register', 'replay', 'reset', 'resume', 'save-game', 'skynet', 'skynet-home-team', 'skynet-team', 'survival'];
 
 describe('Futuristic HUD action buttons', () => {
   it('loads the icon-button stylesheet', () => {

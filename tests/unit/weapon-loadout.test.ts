@@ -19,7 +19,7 @@ describe('the effects on offer', () => {
       ...WEAPON_EFFECTS.beam.map((id) => `${SHIPS}/vfx/beams/vfx_beam_${id}.webp`),
     ];
     for (const path of offered) expect(taken.has(hash(path)), path).toBe(false);
-    // The check itself works: this one is an enemy shot under another name.
-    expect(taken.has(hash(`${SHIPS}/vfx/projectiles/vfx_proj_electric.webp`))).toBe(true);
+    // The check itself works: it knows the same picture under another name, as two ships share beams.
+    expect(hash(`${SHIPS}/enemies/destroyer/vfx/vfx_beam_pink.webp`)).toBe(hash(`${SHIPS}/enemies/beam-shooter/vfx/vfx_beam_pink.webp`));
   });
 });

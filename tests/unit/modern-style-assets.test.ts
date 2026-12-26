@@ -9,27 +9,23 @@ const modernEntry = readFileSync(join(ROOT, 'css/components/style-modern.css'), 
 const urls = [...css.matchAll(/url\("([^"]+)"\)/gu)].map((match) => match[1] ?? '');
 
 describe('Modern style asset paths', () => {
-  it('loads the ships stylesheet and the vector icon stylesheet', () => {
-    expect(modernEntry).toContain('../../assets/images/styles/modern/ships/player-enemies.css');
+  it('loads the vector icon stylesheet', () => {
     expect(modernEntry).toContain('@import url("icons-modern.css");');
-    expect(existsSync(join(ROOT, MODERN, 'ships/player-enemies.css'))).toBe(true);
   });
 
-  it.each([
-    ['hud/icon-buttons', 27, (name: string, url: string) => `  [data-icon="${name}"]::before {\n    mask-image: url("${url}");`],
-    ['collectables', 25, (name: string, url: string) => `.collectable-icon-${name} {\n  mask-image: url("${url}");`],
-  ] as const)('maps every SVG in %s exactly once', (folder, count, rule) => {
+  it('maps every button icon exactly once', () => {
+    const folder = 'hud/icon-buttons';
     const icons = readdirSync(join(ROOT, MODERN, folder)).filter((name) => name.endsWith('.svg'));
-    expect(icons).toHaveLength(count);
+    expect(icons).toHaveLength(26);
     for (const icon of icons) {
       const url = `../../${MODERN}/${folder}/${icon}`;
       expect(urls.filter((entry) => entry === url), icon).toHaveLength(1);
-      expect(css).toContain(rule(icon.slice(0, -4).replaceAll('_', '-'), url));
+      expect(css).toContain(`  [data-icon="${icon.slice(0, -4)}"]::before {\n    mask-image: url("${url}");`);
     }
   });
 
   it('resolves every icon URL and stays vector-only', () => {
-    expect(urls).toHaveLength(52);
+    expect(urls).toHaveLength(26);
     for (const url of urls) {
       expect(url.endsWith('.svg'), url).toBe(true);
       expect(existsSync(join(ROOT, 'css/components', url)), url).toBe(true);

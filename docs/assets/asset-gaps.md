@@ -1,11 +1,11 @@
 # Asset Gaps
 
-Genuine gaps, duplicates and owner decisions, checked on 2026-12-24 against 710
+Genuine gaps, duplicates and owner decisions, checked on 2026-12-26 against 644
 files under `assets/`. The manifest is the file-level source of truth.
 
 ## Broken or Missing Today
 
-- The manifest matches all 710 files exactly once, with exact sizes.
+- The manifest matches all 644 files exactly once, with exact sizes.
   `tests/unit/asset-manifest.test.ts` checks file presence, size, duplicate
   paths and ids, and references from game data. No referenced file is missing.
 - The 32 achievement badge icons are present and loaded by the statistics panel.
@@ -14,21 +14,21 @@ files under `assets/`. The manifest is the file-level source of truth.
 - The six player and Xmas chassis sheets are loaded from
   `assets/images/styles/futuristic/ships/{player,xmas}/` by production and
   sandbox.
-- The Futuristic folder holds 337 files, 21.04 MiB:
+- The Futuristic folder holds 281 files, 15.35 MiB:
   - 263 have the manifest status `active`: six chassis sheets, 21 boss and enemy
     sprites, 18 space objects, 23 collectables, 12 projectile sheets, eight
     enemy beams, four player beams, six ion bursts, two explosion strips, 13 boss
     effects, 25 background tiles, 53 HUD
     elements, 40 icon button images, two mode icons, five mission icons and 25
     hangar images. The game loads all of them.
-  - 14 have the status `referenced`: the images of seven icon buttons
-    (`game-specs`, `hotseat-coop`, `network-coop`, `sandbox`, `skynet`,
+  - 12 have the status `referenced`: the images of six icon buttons
+    (`game-specs`, `hotseat-coop`, `network-coop`, `skynet`,
     `skynet-home-team`, `skynet-team`) that have rules in
     `css/components/icon-buttons-futuristic.css` but no control yet.
-  - 60 have the status `unused`, each with its reason in the manifest: 12
-    single-frame projectiles that the sheets replace, 16 other VFX files, 20 HUD
-    elements, five game-mode icons, five uncut HUD sheets and two collectables
-    (`nick_changer_token` and `present`) that no game data names.
+  - Six have the status `unused` and wait for the new start screen: five
+    game-mode icons and `info-confirmation-popup.webp`.
+- 101 files that nothing loaded, 5.76 MiB, were deleted on 2026-12-26 at the
+  request of the owner.
 - All active Futuristic files total 14.97 MiB, within the 15 MiB budget the owner
   set on 2026-12-24. The next Futuristic image needs room made first.
 - The six films of the hangar are in `assets/video/hangar/`, 5.38 MiB (5.6 MB),
@@ -48,7 +48,7 @@ files under `assets/`. The manifest is the file-level source of truth.
   referenced from `index.html`; the design copy is part of the sprite registry.
   They have separate runtime roles, so consolidation requires changing the HTML
   and sprite references together.
-- The tree holds 37 groups of byte-identical files. Some are intended copies,
+- The tree holds 27 groups of byte-identical files. Some are intended copies,
   such as the Modern mode icons in `hud-icons/` and `icon-buttons/`. Do not
   delete any without the owner's confirmation.
 - The 16 base enemy SVGs represent four silhouettes in four colour families.
@@ -81,12 +81,12 @@ made for Modern; its contract forbids it.
 
 ## Blockers and Owner Decisions
 
-- **Licences:** 611 files are marked `needs-licence`: 75 audio files, 32 badge
-  icons, 332 Futuristic files, 148 Modern files, 18 Retro space objects and six
+- **Licences:** 520 files are marked `needs-licence`: 75 audio files, 32 badge
+  icons, 276 Futuristic files, 113 Modern files, 18 Retro space objects and six
   hangar films. This
   is an unresolved clearance status, not a finding of infringement. See
   `asset-licensing.md`.
-- **Origin:** 162 images added on 2026-12-23 have no origin statement. 54 of
+- **Origin:** 143 images added on 2026-12-23 have no origin statement. 54 of
   them, the space objects, are shown in the game.
 - **Reference material:** `Futuristic3D.jpg` has not been supplied. Existing
   owner reference sheets in `references/` guide visual direction but have no
