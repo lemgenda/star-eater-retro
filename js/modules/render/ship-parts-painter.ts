@@ -3,6 +3,7 @@
  * sheet is loaded. The game and the sandbox share it.
  */
 import { needsOutline } from '../../../shared/ship-colours.ts';
+import { arrangedLayers, partOffset, type PartLayout } from '../../../shared/ship-part-layout.ts';
 import type { ShipLayer, ShipLayerId } from './ship-layers.ts';
 import { beamWeapon, engine, engineGlow, ionCore, projectileWeapon, retroHull } from './ship-module-painter.ts';
 import type { MountTable } from './ship-mounts.ts';
@@ -40,7 +41,7 @@ function drawHull(ctx: CanvasRenderingContext2D, sprites: SpriteCache, size: num
 export const PREPARED_SHIP_HULL = '#e8edf2';
 
 /** Every visible layer but the shield, back to front, in ship space: the nose lies on +x. */
-export function drawShipParts(ctx: CanvasRenderingContext2D, sprites: SpriteCache, layers: readonly ShipLayer[], hull: string, mounts: MountTable, size: number): void {
+export function drawShipParts(ctx: CanvasRenderingContext2D, sprites: SpriteCache, layers: readonly ShipLayer[], hull: string, mounts: MountTable, size: number, layout: PartLayout): void {
   const draw: Record<ShipLayerId, (layer: ShipLayer) => void> = {
     engineGlow: (layer) => { engineGlow(ctx, layer, mounts, size); },
     engine: (layer) => { engine(ctx, layer, mounts, size); },
@@ -55,5 +56,12 @@ export function drawShipParts(ctx: CanvasRenderingContext2D, sprites: SpriteCach
     // The shield is drawn around the ship, after every layer.
     shield: () => undefined,
   };
-  for (const layer of layers) if (layer.visible) draw[layer.id](layer);
+  for (const layer of arrangedLayers(layers, layout)) {
+    if (!layer.visible) continue;
+    const { x, y } = partOffset(layout, layer.id);
+    ctx.save();
+    ctx.translate(x * size, y * size);
+    draw[layer.id](layer);
+    ctx.restore();
+  }
 }

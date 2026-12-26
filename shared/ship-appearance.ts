@@ -1,7 +1,8 @@
 /** Versioned, validated appearance settings authored by the ship sandbox. */
 import * as z from 'zod';
 import appearanceJson from '../data/ship-appearance.json' with { type: 'json' };
-import { FUTURISTIC_SHIP_DESIGN_IDS } from './ship-designs.ts';
+import { canonicalFuturisticShipDesign, FUTURISTIC_SHIP_DESIGN_IDS, type FuturisticShipDesign } from './ship-designs.ts';
+import { DEFAULT_PART_LAYOUT, PART_LAYOUT_KEYS, PART_REACH, SHIP_PARTS, type PartLayout } from './ship-part-layout.ts';
 
 const pointSchema = z.object({
   x: z.number().min(-0.5).max(0.5),
@@ -24,6 +25,11 @@ const shieldSchema = z.object({
   scale: z.number().min(0.8).max(2),
   yOffset: z.number().min(-60).max(60),
 });
+const offsetSchema = z.object({ x: z.number().min(-PART_REACH).max(PART_REACH), y: z.number().min(-PART_REACH).max(PART_REACH) });
+export const partLayoutSchema = z.object({
+  order: z.array(z.enum(SHIP_PARTS)).length(SHIP_PARTS.length).refine((order) => new Set(order).size === order.length, 'every part once'),
+  offsets: z.object({ engine: offsetSchema, beamWeapon: offsetSchema, projectileWeapon: offsetSchema, ionCore: offsetSchema }),
+});
 const appearanceSchema = z.object({
   version: z.literal(1),
   defaults: z.object({
@@ -43,8 +49,16 @@ const appearanceSchema = z.object({
     modern: shipMountSchema,
     futuristic: shipMountSchema,
   }),
+  /** Ships whose parts are moved or in another order; the others are drawn as they come. */
+  parts: z.partialRecord(z.enum(PART_LAYOUT_KEYS), partLayoutSchema).optional(),
 });
 export const shipAppearanceConfig = appearanceSchema.parse(appearanceJson);
+
+/** The layout of a ship in the game: a style whose ships are drawn, or a Futuristic design. */
+export function partLayoutOf(ship: 'retro' | 'modern' | FuturisticShipDesign): PartLayout {
+  const key = ship === 'retro' || ship === 'modern' ? ship : canonicalFuturisticShipDesign(ship);
+  return (key === null ? undefined : shipAppearanceConfig.parts?.[key]) ?? DEFAULT_PART_LAYOUT;
+}
 
 /** Parse imported editor data against the exact production appearance contract. */
 export function parseShipAppearanceConfig(value: unknown): z.infer<typeof appearanceSchema> {

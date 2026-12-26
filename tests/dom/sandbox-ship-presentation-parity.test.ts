@@ -7,7 +7,8 @@ const sandbox = readFileSync(join(ROOT, 'sandbox', 'starship-sandbox.html'), 'ut
 
 describe('sandbox ship presentation contract integration', () => {
   it('uses the production shared presentation model and shared module painters', () => {
-    expect(sandbox).toContain("import { buildShipPresentation, FUTURISTIC_SHEET_LAYER_ORDER } from '../shared/ship-presentation.ts'");
+    expect(sandbox).toContain("import { buildShipPresentation } from '../shared/ship-presentation.ts'");
+    expect(sandbox).toContain('of arrangedSheetRows(partLayout)');
     expect(sandbox).toContain("from '../js/modules/render/ship-module-painter.ts'");
     expect(sandbox).toContain("style: ({ '8bit': 'retro', '2d': 'modern', '3d': 'futuristic' })[vStyle]");
     expect(sandbox).toContain("decalColour: vStyle === '3d' || decalNone ? null : decalColor");
@@ -28,8 +29,8 @@ describe('sandbox ship presentation contract integration', () => {
 
   it('keeps hull/decal colour ownership style-specific', () => {
     expect(sandbox).toContain("new ModernShipPictures(() => undefined, 'retro')");
-    expect(sandbox).toContain('retroShips.get(shipPresentation, drawnLook, false, activeMountTable)');
-    expect(sandbox).toContain('modernShipSvg(shipPresentation, drawnLook, activeMountTable)');
+    expect(sandbox).toContain('retroShips.get(shipPresentation, drawnLook, false, activeMountTable, partLayout)');
+    expect(sandbox).toContain("modernShipSvg(shipPresentation, drawnLook, activeMountTable, false, 'modern', partLayout)");
     expect(sandbox).toContain('decal: decalNone ? null : decalColor');
   });
 });

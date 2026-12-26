@@ -47,7 +47,8 @@ tests.
 
 **Export Workbench Config** saves the complete editor session: visual style,
 design of the drawn and of the Futuristic ship, hull, decal and weapon choices,
-flight settings, the mount table of each style, the upgrade sliders, and for
+flight settings, the mount table of each style, the layout of the ship parts, the
+upgrade sliders, and for
 each Futuristic design its mapper settings (with its own shield source) and the
 name of its picture. The browser keeps the same data, so a reload brings the
 session back. The controls of the showcase, the drones and the HUD are not saved.
@@ -79,6 +80,19 @@ names the missing pictures at the top of the sidebar. **Choose Pictures** gives
 them back, each to the design that waits for that name; **Use the Game's
 Pictures** drops them.
 
+## Ship parts
+
+"Ship Parts" moves the engine, the beam weapon, the guns and the ion core of the
+ship on show by up to 0.3 ship sizes and changes which part lies over which. Each
+Futuristic ship has a layout of its own; the four ships of Modern share one, and
+so do those of Retro (`shared/ship-part-layout.ts`).
+
+- Only the pictures move. Shots, beams and the light of the exhaust keep their
+  mounts, so a layout cannot change the balance.
+- The flames go with the engine. The decal and the shield keep their places, and
+  the lenses of the beams of Modern and Retro always lie on top.
+- A ship that was not changed is not in the exported file.
+
 ## Applied appearance configuration
 
 `data/ship-appearance.json` is the game-ready, versioned appearance
@@ -101,6 +115,7 @@ The shared `shared/ship-appearance.ts` schema validates:
    The sandbox exposes normalized coordinate controls and preserves
    mirrored mount pairs. Each style has a table of its own; at present all
    three hold the same points.
+5. Optional, `parts`: where the parts of a ship are drawn and in which order.
 
 The game reads these settings in its style defaults, ship-look defaults,
 Futuristic sheet loader, shield renderer and mount table. The sandbox

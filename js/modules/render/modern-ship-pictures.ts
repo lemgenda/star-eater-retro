@@ -8,6 +8,8 @@
 import santaArt from '../../../assets/images/styles/modern/ships/santa.svg?raw';
 import { buildModernShipPicture } from '../../../shared/modern-ship-parts.ts';
 import { buildShipPresentation } from '../../../shared/ship-presentation.ts';
+import { partLayoutOf } from '../../../shared/ship-appearance.ts';
+import type { PartLayout } from '../../../shared/ship-part-layout.ts';
 import type { ShipMountTable } from '../../../shared/ship-mount-geometry.ts';
 import { drawnWeapons, fliesSanta, type ShipLook } from '../accounts/ship-look.ts';
 import type { ShipLayer } from './ship-layers.ts';
@@ -25,7 +27,7 @@ const RETRO_DECAL = '#f4f4ff';
 export type DrawnStyle = 'modern' | 'retro';
 
 /** The SVG of the ship; the sandbox shows the same. */
-export function modernShipSvg(layers: readonly ShipLayer[], look: ShipLook, mounts: ShipMountTable = MOUNT_TABLES.modern, shortFlame = false, style: DrawnStyle = 'modern'): string {
+export function modernShipSvg(layers: readonly ShipLayer[], look: ShipLook, mounts: ShipMountTable = MOUNT_TABLES.modern, shortFlame = false, style: DrawnStyle = 'modern', layout: PartLayout = partLayoutOf(style)): string {
   // Each weapon has the colour of what it fires.
   const { blaster, beams, ion } = drawnWeapons(look, style);
   const port = beams[0].colour ?? WEAPON_COLOUR.beam;
@@ -40,6 +42,7 @@ export function modernShipSvg(layers: readonly ShipLayer[], look: ShipLook, moun
     ion: ion.colour ?? ION_COLOUR,
     beamCore: BEAM_CORE,
     shortFlame,
+    layout,
     ...(fliesSanta(look, style) ? { ownHull: { id: 'santa', svg: santaArt } } : {}),
   });
 }
@@ -80,12 +83,12 @@ export class ModernShipPictures {
   }
 
   /** The picture for these layers; the one before it while it loads, and null before the first. */
-  get(layers: readonly ShipLayer[], look: ShipLook, shortFlame: boolean, mounts: ShipMountTable = MOUNT_TABLES[this.#style]): ShipArt | null {
+  get(layers: readonly ShipLayer[], look: ShipLook, shortFlame: boolean, mounts: ShipMountTable = MOUNT_TABLES[this.#style], layout: PartLayout = partLayoutOf(this.#style)): ShipArt | null {
     const parts = layers.filter((layer) => layer.visible && layer.id !== 'shield')
       .map((layer) => `${layer.id}${String(layer.variation)}${layer.modules.map((module) => module.id).join()}`);
-    const moved = mounts === MOUNT_TABLES[this.#style] ? '' : JSON.stringify(mounts);
+    const moved = (mounts === MOUNT_TABLES[this.#style] ? '' : JSON.stringify(mounts)) + (layout === partLayoutOf(this.#style) ? '' : JSON.stringify(layout));
     const key = [look.modernDesign, look.hull, look.decal, ...Object.values(look.weaponColours), fliesSanta(look, this.#style), shortFlame, moved, ...parts].join('|');
-    const picture = this.#pictures.get(key) ?? this.#load(key, modernShipSvg(layers, look, mounts, shortFlame, this.#style));
+    const picture = this.#pictures.get(key) ?? this.#load(key, modernShipSvg(layers, look, mounts, shortFlame, this.#style, layout));
     const { image } = picture;
     if (image.complete && image.naturalWidth > 0) this.#last = picture.art ??= this.#style === 'retro' ? pixelShip(image) : image;
     return this.#last;

@@ -12,9 +12,9 @@ import { pixelGridOf, type VisualStyleId } from '../../../shared/visual-styles.t
 import { MODERN_SHIP_SPAN } from '../../../shared/modern-ship-span.ts';
 import { isSantaShipAvailable } from '../../../shared/seasonal-ships.ts';
 import type { FuturisticShipDesign } from '../../../shared/ship-designs.ts';
-import { shipAppearanceConfig } from '../../../shared/ship-appearance.ts';
+import { partLayoutOf, shipAppearanceConfig } from '../../../shared/ship-appearance.ts';
 import { centeredShipModuleMount } from '../../../shared/ship-mount-geometry.ts';
-import { FUTURISTIC_SHEET_LAYER_ORDER } from '../../../shared/ship-presentation.ts';
+import { arrangedSheetRows, partOffset } from '../../../shared/ship-part-layout.ts';
 import { starPowerBurns, starPowerStats } from '../powerups/power-stats.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import type { World } from '../world/types.ts';
@@ -156,7 +156,7 @@ export class PlayerPainter {
     const shortFlame = !f.reducedMotion && layers.some((layer) => layer.id === 'engineGlow' && layer.visible) && Math.floor(f.time * FLICKER_FPS) % 2 === 1;
     const picture = this.#drawnShip()?.ship.get(layers, look, shortFlame) ?? null;
     if (picture !== null) drawNoseUp(ctx, picture, size);
-    else drawShipParts(ctx, this.#sprites, layers, look.hull, MOUNT_TABLES[this.#sprites.style], size);
+    else drawShipParts(ctx, this.#sprites, layers, look.hull, MOUNT_TABLES[this.#sprites.style], size, partLayoutOf(this.#sprites.style === 'futuristic' ? flownDesign(look) : this.#sprites.style));
     ctx.restore();
   }
 
@@ -218,14 +218,16 @@ export class PlayerPainter {
       : centeredShipModuleMount(beamLayer, mounts);
     const projectileOffset = sheetOffset(projectileMount ?? center(mounts.modules.noseBlasters), -0.06);
     const beamOffset = sheetOffset(beamMount ?? mounts.modules.noseEmitter[0] ?? { x: 0.4, y: 0 }, -0.28);
-    for (const { id, row } of FUTURISTIC_SHEET_LAYER_ORDER) {
+    const layout = partLayoutOf(design);
+    for (const { id, row } of arrangedSheetRows(layout)) {
       if (!visible(id)) continue;
+      const moved = sheetOffset(partOffset(layout, id), 0);
       switch (id) {
         case 'engine':
-          drawFuturisticSheetLayer(ctx, sheet, row, variation(id), size * 0.62, engineOffset.x, engineOffset.y);
+          drawFuturisticSheetLayer(ctx, sheet, row, variation(id), size * 0.62, engineOffset.x + moved.x, engineOffset.y + moved.y);
           break;
         case 'beamWeapon':
-          drawFuturisticSheetLayer(ctx, sheet, row, variation(id), size * 0.62, beamOffset.x, beamOffset.y);
+          drawFuturisticSheetLayer(ctx, sheet, row, variation(id), size * 0.62, beamOffset.x + moved.x, beamOffset.y + moved.y);
           break;
         case 'hull':
           ctx.save();
@@ -234,10 +236,10 @@ export class PlayerPainter {
           ctx.restore();
           break;
         case 'projectileWeapon':
-          drawFuturisticSheetLayer(ctx, sheet, row, variation(id), size * 0.65, projectileOffset.x, projectileOffset.y);
+          drawFuturisticSheetLayer(ctx, sheet, row, variation(id), size * 0.65, projectileOffset.x + moved.x, projectileOffset.y + moved.y);
           break;
         case 'ionCore':
-          drawFuturisticSheetLayer(ctx, sheet, row, variation(id), size * 0.36);
+          drawFuturisticSheetLayer(ctx, sheet, row, variation(id), size * 0.36, moved.x, moved.y);
           break;
         case 'shield': {
           if (shipAppearanceConfig.futuristic.shields[design].source !== 'sprite') break;

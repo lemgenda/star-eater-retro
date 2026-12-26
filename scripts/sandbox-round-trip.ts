@@ -8,6 +8,7 @@ const OWN = 'gate_topdown.webp';
 
 interface Session {
   readonly assignments: Record<string, { readonly top: string; readonly own?: boolean }>;
+  readonly partLayouts: Record<string, { readonly order: readonly string[]; readonly offsets: Record<string, { readonly x: number }> }>;
 }
 
 /** Starts from the settings of the game and leaves the sandbox with them. */
@@ -37,15 +38,20 @@ export async function sandboxRoundTrip(page: Page, root: string, check: (conditi
   await choose('visualStyle', '3d');
   await choose('chassisPreset', 'striker');
   check(await page.locator('#hullColor').inputValue() === '#112233', 'choosing a Futuristic design must leave the colours of the drawn ships alone.');
+  await choose('part-engine-x', '-0.1');
+  await page.locator('#part-hull-front').evaluate((button) => { (button as HTMLButtonElement).click(); });
   await giveOwnPicture();
   const exported = await session();
+  check(exported.partLayouts['striker']?.offsets['engine']?.x === -0.1 && exported.partLayouts['striker'].order[3] === 'hull', 'moved parts should be kept for the ship on show.');
   check(exported.assignments['striker']?.top === `player/${OWN}` && exported.assignments['striker'].own === true, 'a picture of the user should be kept by name for the design on show.');
 
   await page.reload({ waitUntil: 'networkidle' });
   check((await asksFor()).includes(`${OWN} (Striker)`), 'after a reload the sandbox should ask for the picture of the user again.');
   await giveJson(appearance, 'Production appearance settings imported');
   check(await asksFor() === '', 'nothing should be asked for when every design has its picture.');
+  check((await session()).partLayouts['striker']?.order[2] === 'hull', 'the settings of the game should put the parts back.');
   await giveJson(exported, 'Configuration imported');
+  check(JSON.stringify((await session()).partLayouts) === JSON.stringify(exported.partLayouts), 'moved parts should come back with an import.');
   check((await asksFor()).includes(`${OWN} (Striker)`), 'after an import the sandbox should ask for the picture of the user again.');
   await giveOwnPicture();
   check(await asksFor() === '', 'the question should go once the picture is given.');
