@@ -178,6 +178,21 @@
     line-height: 1.6;
     pointer-events: none;
   }
+  #telemetry { margin-top: 2px; color: #94a3b8; overflow-wrap: anywhere; }
+  #flightKeys { display: flex; flex-wrap: wrap; gap: 6px; }
+  .flight-key {
+    padding: 4px 6px;
+    border: 1px solid #334155;
+    border-radius: 5px;
+    background: #131c31;
+    color: #e2e8f0;
+    font: inherit;
+    cursor: pointer;
+    pointer-events: auto;
+    touch-action: none;
+    user-select: none;
+  }
+  .flight-key:active { background: #0369a1; }
   kbd {
     background: #1e293b;
     border: 1px solid #475569;
@@ -243,6 +258,24 @@
   }
   .modern-effects-layer svg { width: 100%; height: 100%; }
   .retro-mode canvas { image-rendering: pixelated; }
+  /* Fingers need room; there is no keyboard to name the keys of. */
+  @media (pointer: coarse) {
+    .flight-key { min-width: 44px; min-height: 44px; }
+    .flight-key kbd { display: none; }
+    .acc-head, .row { min-height: 40px; }
+  }
+  /* A phone on its side: a narrow list beside the arena. */
+  @media (max-width: 900px) {
+    #sidebar { width: 300px; flex: none; }
+    /* The keys lie under the thumbs. */
+    #hud { top: auto; right: 8px; bottom: 8px; left: 8px; padding: 6px 8px; }
+  }
+  /* A phone upright: the arena above, the list under it. */
+  @media (max-width: 700px) and (orientation: portrait) {
+    body { flex-direction: column-reverse; height: 100dvh; }
+    #sidebar { width: 100%; height: 42dvh; border-top: 1px solid #1e293b; border-right: 0; }
+    .row input[type="range"] { width: 45%; }
+  }
 </style>
 </head>
 <body>
@@ -259,14 +292,14 @@
   </div>
 
   <div class="acc-item open">
-    <button type="button" class="acc-head"><span>1. Style, Colors & 0G Physics</span><span>▼</span></button>
+    <button type="button" class="acc-head" aria-expanded="true"><span>Ship, Colours & Flight</span><span aria-hidden="true">▼</span></button>
     <div class="acc-body">
       <div class="row">
         <label for="visualStyle">Visual Style</label>
         <select id="visualStyle">
-          <option value="3d">1. Futuristic 3D PBR</option>
-          <option value="2d">2. Modern 2D CSS-SVG + Iconify</option>
-          <option value="8bit">3. Old School 8-Bit Retro</option>
+          <option value="3d">Futuristic</option>
+          <option value="2d">Modern</option>
+          <option value="8bit">Retro</option>
         </select>
       </div>
       <div class="row" id="chassisPresetRow">
@@ -367,7 +400,7 @@
   </div>
 
   <div class="acc-item open">
-    <button type="button" class="acc-head"><span>2. Asset Mapper & Auto-Center</span><span>▼</span></button>
+    <button type="button" class="acc-head" aria-expanded="true"><span>Ship Pictures & Files</span><span aria-hidden="true">▼</span></button>
     <div class="acc-body">
       <div class="row">
         <label for="orientation">Sheet Orientation</label>
@@ -418,14 +451,14 @@
   </div>
 
   <div class="acc-item">
-    <button type="button" class="acc-head"><span>Save for the Game</span><span>▼</span></button>
+    <button type="button" class="acc-head" aria-expanded="false"><span>Save for the Game</span><span aria-hidden="true">▼</span></button>
     <div class="acc-body" id="setupSaver">
       <p class="setup-hint">For admins. Saves the ships, their mount points and parts, and the flight for every player. Colours and the style on show stay out of it. Reset above shows what players have now.</p>
     </div>
   </div>
 
   <div class="acc-item">
-    <button type="button" class="acc-head"><span>3. Ship Geometry & Mount Positions</span><span>▼</span></button>
+    <button type="button" class="acc-head" aria-expanded="false"><span>Mount Positions</span><span aria-hidden="true">▼</span></button>
     <div class="acc-body">
       <div style="font-size:10px;color:#94a3b8;">Positions are normalized to ship size. Mirrored mounts stay symmetric.</div>
       <div class="row"><label for="mountStyle">Mount geometry style</label><select id="mountStyle"><option value="retro">Retro</option><option value="modern">Modern</option><option value="futuristic">Futuristic</option></select></div>
@@ -443,7 +476,7 @@
   </div>
 
   <div class="acc-item">
-    <button type="button" class="acc-head"><span>Ship Parts</span><span>▼</span></button>
+    <button type="button" class="acc-head" aria-expanded="false"><span>Ship Parts</span><span aria-hidden="true">▼</span></button>
     <div class="acc-body">
       <div style="font-size:10px;color:#94a3b8;">Moves the pictures only. Shots and beams keep their start points.</div>
       <div class="part-editor" id="partEditor"></div>
@@ -451,7 +484,7 @@
   </div>
 
   <div class="acc-item">
-    <button type="button" class="acc-head"><span>4. Showcase & Enemy Drones</span><span>▼</span></button>
+    <button type="button" class="acc-head" aria-expanded="false"><span>Showcase & Bots</span><span aria-hidden="true">▼</span></button>
     <div class="acc-body">
       <div class="btn-row">
         <button type="button" class="btn" id="spawnDroneBtn">+ Spawn Drone</button>
@@ -525,7 +558,7 @@
   </div>
 
   <div class="acc-item">
-    <button type="button" class="acc-head"><span>HUD & Background of the Game</span><span>▼</span></button>
+    <button type="button" class="acc-head" aria-expanded="false"><span>HUD & Background of the Game</span><span aria-hidden="true">▼</span></button>
     <div class="acc-body">
       <div class="row"><label for="showBackground">Show Background</label><input type="checkbox" id="showBackground"></div>
       <div class="row">
@@ -568,8 +601,8 @@
   <div id="modern-effects"></div>
   <iframe class="game-stage" id="stage-hud" title="HUD of the game" tabindex="-1" src="./game-stage.html?part=hud" hidden></iframe>
   <div id="hud">
-    <div><kbd>W</kbd> Thrusters &nbsp;|&nbsp; <kbd>S</kbd> Retro Brakes &nbsp;|&nbsp; <kbd>A</kbd>/<kbd>D</kbd> Steer &nbsp;|&nbsp; <kbd>Q</kbd> Shield &nbsp;|&nbsp; <kbd>Space</kbd> Fire &nbsp;|&nbsp; <kbd>Alt</kbd> Beam &nbsp;|&nbsp; <kbd>E</kbd> Ion Pulse</div>
-    <div id="telemetry" style="color:#94a3b8;margin-top:2px;"></div>
+    <div id="flightKeys"></div>
+    <div id="telemetry"></div>
   </div>
 </div>
 </main>
@@ -608,11 +641,13 @@ import { SpriteCache } from '../js/modules/render/sprite-cache.ts';
 import { PILOT_RANKS } from '../shared/pilot-rank.ts';
 import { drawBrakeJets, drawNozzle } from '../js/modules/render/ship-light-painter.ts';
 import { shipSheetUrl } from '../js/modules/render/futuristic-ship-sheets.ts';
-import { drawSheetCell, sheetRowCuts } from '../js/modules/render/ship-sheet-rows.ts';
+import { drawSheetCell } from '../js/modules/render/ship-sheet-rows.ts';
 import { drawShipParts, PREPARED_SHIP_HULL } from '../js/modules/render/ship-parts-painter.ts';
 import { beamNumbers, blasterNumbers, pulseNumbers } from './weapon-numbers.ts';
 import { gamePartLayouts, PartEditor } from './part-editor.ts';
 import { SetupSaver } from './setup-saver.ts';
+import { SheetReader } from './sheet-reader.ts';
+import { flightKeyButtons } from './flight-keys.ts';
 import { damageShip, newlyReached, rescaled } from './bot-combat.ts';
 import { appearanceFile, gameSettings, gameSheet, isSheetFile, MAPPER_BUCKETS, mirroredMount, mountSliders, ownSheet, parseWorkbenchFile, STYLE_OPTIONS, WORKBENCH_VERSION } from './workbench-config.ts';
 import { ENEMY_IDS, GameArena, SHIP_SIZE } from './game-arena.ts';
@@ -625,24 +660,24 @@ const server = serverUrl === '' ? null : new ApiTransport(serverUrl);
 if (server !== null) await useSavedSetup(server, browserStorage());
 
 const SLIDERS = [
-  { group: '4. Core Ship Modules', items: [
+  { group: 'Core Ship Modules', items: [
     { id: 'hull', label: 'Structural Integrity (Hull)', val: 10 },
     { id: 'shield', label: 'Shield Capacitor', val: 10 },
     { id: 'engine', label: 'Rear Jets (Engines)', val: 10 }
   ]},
-  { group: '5. Projectile Weapon', items: [
+  { group: 'Projectile Weapon', items: [
     { id: 'projDmg', label: 'Customized Projectiles (Tier)', val: 10 },
     { id: 'projRate', label: 'Loading Belt (Fire Rate)', val: 10 },
     { id: 'projRange', label: 'Targeting Sensor (Range)', val: 1 },
     { id: 'projSpeed', label: 'Blaster Barrel (Speed)', val: 10 }
   ]},
-  { group: '6. Beam Weapon', items: [
+  { group: 'Beam Weapon', items: [
     { id: 'beamDmg', label: 'Laser Amplifier (Tier/DPS)', val: 10 },
     { id: 'beamWidth', label: 'Laser Regulator (Width)', val: 1 },
     { id: 'beamReach', label: 'Focus Adjuster (Reach)', val: 1 },
     { id: 'beamSpeed', label: 'Collider (Sweep Speed)', val: 10 }
   ]},
-  { group: '7. Ion Pulse', items: [
+  { group: 'Ion Pulse', items: [
     { id: 'ionRadius', label: 'Pulse Generator (Radius)', val: 1 },
     { id: 'ionSpeed', label: 'Frequency Modulator (Speed)', val: 10 },
     { id: 'ionPower', label: 'Ionizer (Damage/Echo)', val: 10 },
@@ -659,7 +694,8 @@ SLIDERS.forEach(sec => {
   const head = document.createElement('button');
   head.type = 'button';
   head.className = 'acc-head';
-  head.innerHTML = `<span>${sec.group}</span><span>▼</span>`;
+  head.setAttribute('aria-expanded', 'false');
+  head.innerHTML = `<span>${sec.group}</span><span aria-hidden="true">▼</span>`;
   const body = document.createElement('div');
   body.className = 'acc-body';
   sec.items.forEach(s => {
@@ -679,8 +715,11 @@ document.getElementById('sidebar').addEventListener('click', e => {
   if (!h) return;
   const parent = h.parentElement;
   const wasOpen = parent.classList.contains('open');
-  document.querySelectorAll('#sidebar .acc-item').forEach(el => el.classList.remove('open'));
-  if (!wasOpen) parent.classList.add('open');
+  document.querySelectorAll('#sidebar .acc-item').forEach(el => {
+    const open = el === parent && !wasOpen;
+    el.classList.toggle('open', open);
+    el.querySelector('.acc-head').setAttribute('aria-expanded', String(open));
+  });
 });
 
 document.getElementById('sidebar').addEventListener('input', e => {
@@ -982,6 +1021,7 @@ function restoreSavedPresetConfig() {
   }
 }
 
+const sheetReader = new SheetReader();
 const sourceOf = choice => loadedFiles.find(entry => entry.name === choice.name && entry.own === choice.own);
 
 /** Measure the pictures that designs wait for and that are at hand; ask for the others. */
@@ -995,7 +1035,7 @@ function restorePendingSheetAssignments() {
       continue;
     }
     choice.measuring = true;
-    processSheetWithCellCenters(source.img, assetMapperSettings[bucketKey].keyThresh).then(processed => {
+    sheetReader.read(source.picture, assetMapperSettings[bucketKey].keyThresh).then(processed => {
       // Another picture may have been chosen meanwhile.
       if (sheetCache[bucketKey].top !== choice) return;
       sheetCache[bucketKey].top = Object.assign(processed, { name: choice.name, own: choice.own });
@@ -1062,7 +1102,7 @@ function reprocessBucketSheets(bucketKey) {
   if (!current) return;
   const source = sourceOf(current);
   if (!source) return;
-  processSheetWithCellCenters(source.img, assetMapperSettings[bucketKey].keyThresh).then(processed => {
+  sheetReader.read(source.picture, assetMapperSettings[bucketKey].keyThresh).then(processed => {
     const now = sheetCache[bucketKey].top;
     if (assetMapperRevisions[bucketKey] !== revision || now.name !== current.name || now.own !== current.own) return;
     sheetCache[bucketKey].top = Object.assign(processed, { name: current.name, own: current.own });
@@ -1070,99 +1110,6 @@ function reprocessBucketSheets(bucketKey) {
   }).catch(error => console.error('Could not reprocess sprite sheet', current.name, error));
 }
 
-function processSheetWithCellCenters(img, threshold) {
-  // Process in short tasks so large sprite sheets do not monopolize the main thread.
-  return new Promise((resolve, reject) => {
-    try {
-      const c = document.createElement('canvas');
-      c.width = img.width;
-      c.height = img.height;
-      const x = c.getContext('2d', { willReadFrequently: true });
-      x.drawImage(img, 0, 0);
-      const id = x.getImageData(0, 0, c.width, c.height);
-      const d = id.data;
-
-      let minX = c.width, minY = c.height, maxX = -1, maxY = -1;
-      let scanY = 0;
-      const ink = new Uint32Array(c.height);
-      const rowsPerChunk = Math.max(1, Math.floor(32768 / c.width));
-      const schedule = step => window.setTimeout(step, 0);
-
-      function scanPixels() {
-        const endY = Math.min(c.height, scanY + rowsPerChunk);
-        for (let py = scanY; py < endY; py++) {
-          let i = py * c.width * 4;
-          for (let px = 0; px < c.width; px++, i += 4) {
-            const lum = Math.max(d[i], d[i + 1], d[i + 2]);
-            if (d[i + 3] > 20 && lum > threshold) {
-              if (px < minX) minX = px;
-              if (px > maxX) maxX = px;
-              if (py < minY) minY = py;
-              if (py > maxY) maxY = py;
-              ink[py]++;
-            } else {
-              d[i + 3] = 0;
-            }
-          }
-        }
-        scanY = endY;
-        if (scanY < c.height) {
-          schedule(scanPixels);
-          return;
-        }
-
-        if (maxX <= minX || maxY <= minY) {
-          minX = 0; minY = 0; maxX = c.width - 1; maxY = c.height - 1;
-        }
-        x.putImageData(id, 0, 0);
-
-        const gridW = maxX - minX + 1;
-        const gridH = maxY - minY + 1;
-        const cellW = gridW / 10;
-        const cellH = gridH / 6;
-        const rowCuts = sheetRowCuts(ink, minY, maxY);
-        const centers = Array.from({ length: 6 }, () => Array(10));
-        let cellIndex = 0;
-
-        function scanNextCell() {
-          const r = Math.floor(cellIndex / 10);
-          const col = cellIndex % 10;
-          const sx = Math.floor(minX + col * cellW);
-          const sy = rowCuts[r];
-          const sw = Math.max(1, Math.floor(cellW));
-          const sh = Math.max(1, rowCuts[r + 1] - sy);
-          let cMinX = sw, cMinY = sh, cMaxX = 0, cMaxY = 0, found = false;
-          for (let yy = 0; yy < sh; yy++) {
-            let alphaIndex = ((sy + yy) * c.width + sx) * 4 + 3;
-            for (let xx = 0; xx < sw; xx++, alphaIndex += 4) {
-              if (d[alphaIndex] > 25) {
-                found = true;
-                if (xx < cMinX) cMinX = xx;
-                if (xx > cMaxX) cMaxX = xx;
-                if (yy < cMinY) cMinY = yy;
-                if (yy > cMaxY) cMaxY = yy;
-              }
-            }
-          }
-          centers[r][col] = found ? {
-            ox: ((cMinX + cMaxX) * 0.5 - sw * 0.5) / sw,
-            oy: ((cMinY + cMaxY) * 0.5 - cellH * 0.5) / cellH
-          } : { ox: 0, oy: 0 };
-
-          cellIndex++;
-          if (cellIndex < 60) schedule(scanNextCell);
-          else resolve({ canvas: c, minX, gridW, gridH, rowCuts, centers });
-        }
-
-        schedule(scanNextCell);
-      }
-
-      schedule(scanPixels);
-    } catch (error) {
-      reject(error);
-    }
-  });
-}
 function renderFileMapper() {
   const list = document.getElementById('file-list');
   const activeBucket = getActiveBucketKey();
@@ -1223,7 +1170,7 @@ async function takePicture(file) {
   const designs = waiting.length > 0 ? waiting : [document.getElementById('chassisPreset').value];
   for (const key of designs) {
     const choice = ownSheet(key, file.name);
-    addPicture({ ...choice, img });
+    addPicture({ ...choice, picture: file });
     chooseSheet(key, choice);
   }
   return `${file.name} is now the picture of ${designs.map(key => key[0].toUpperCase() + key.slice(1)).join(', ')}`;
@@ -1239,7 +1186,7 @@ function requestGameSheet(name) {
   const load = () => {
     loadAttempts += 1;
     img.onload = () => {
-      addPicture({ name, own: false, img });
+      addPicture({ name, own: false, picture: img.src });
       absentSheets.delete(name);
       restorePendingSheetAssignments();
       // Show discovered assets immediately; pixel analysis runs asynchronously.
@@ -1526,11 +1473,10 @@ const ship = {
 };
 
 const keys = {};
-window.addEventListener('keydown', e => {
-  if (['AltLeft', 'Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
-  if (!keys[e.code]) {
-    if (e.code === 'KeyQ') switchShield(!ship.shieldOn);
-    if (e.code === 'AltLeft') {
+function pressKey(code) {
+  if (!keys[code]) {
+    if (code === 'KeyQ') switchShield(!ship.shieldOn);
+    if (code === 'AltLeft') {
       if (ship.beamOn && state.beamDmg === 10) ship.beamClosing = true;
       else {
         ship.beamOn = !ship.beamOn;
@@ -1539,11 +1485,19 @@ window.addEventListener('keydown', e => {
         ship.beamClosing = false;
       }
     }
-    if (e.code === 'KeyE') fireIon(false);
+    if (code === 'KeyE') fireIon(false);
   }
-  keys[e.code] = true;
+  keys[code] = true;
+}
+const releaseKey = code => { keys[code] = false; };
+window.addEventListener('keydown', e => {
+  // Space and Enter press a button that has the focus.
+  if (e.target instanceof HTMLButtonElement && ['Space', 'Enter'].includes(e.code)) return;
+  if (['AltLeft', 'Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
+  pressKey(e.code);
 });
-window.addEventListener('keyup', e => { keys[e.code] = false; });
+window.addEventListener('keyup', e => releaseKey(e.code));
+flightKeyButtons(document.getElementById('flightKeys'), { press: pressKey, release: releaseKey });
 
 const projectiles = [], enemyProjs = [], pulses = [], drones = [], floaters = [], environmentalObstacles = [];
 const beamPreviewDebug = { segments: [], obstacles: environmentalObstacles, drones, ship };
@@ -2302,7 +2256,7 @@ function loop(now) {
 
   showGameStage(styleId, now / 1000);
   const spd = Math.hypot(ship.vx, ship.vy);
-  telem.textContent = `Preset: ${bucketKey.toUpperCase()} | Sheet: ${activeSheet ? activeSheet.name : 'NO MATCHING PRESET ASSET'} | View: TOP-DOWN | Vel: ${Math.round(spd)} u/s`;
+  telem.textContent = `${bucketKey === '8bit' ? '' : `Picture: ${activeSheet ? activeSheet.name : 'none'} | `}Speed: ${Math.round(spd)}`;
   requestAnimationFrame(loop);
 }
 

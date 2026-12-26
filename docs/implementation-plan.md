@@ -278,7 +278,7 @@ is still open here.
 - [x] Saving a configuration for the game: checked on the server, admins only,
       with a log and a way back (v0.80.0).
 - [x] Links to documents and files open in a new tab, safely (v0.76.11).
-- [ ] Layout on desktop and phone, and long tasks in the console.
+- [x] Layout on desktop and phone, and long tasks in the console (v0.80.1).
 - [x] Moderators and admins set the rank of a player in Staff tools (v0.80.0;
       owner, 2026-12-26): Automatic, Pilot, Ace, Elite Ace or Veteran. Decided
       by the owner: a rank set by hand also unlocks what an earned one does, and

@@ -36,6 +36,38 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.80.1] - 2026-12-26
+
+#### Features & Architecture (v0.80.1)
+
+- **[FEAT] Ship Sandbox on a Phone** (`sandbox/flight-keys.ts`,
+  `sandbox/starship-sandbox.html`)
+  - **Mechanism**: the arena sits above the controls on an upright phone and
+    beside them on its side. The key hints are buttons that hold their key.
+  - **Control Planes**: media queries of the sandbox page; `flightKeyButtons`.
+  - **Invariants & Config**: the keyboard works as before. Section names have no
+    numbers any more, because two sections were number 4.
+  - **Status**: complete.
+
+#### Bug Fixes & Pathologies (v0.80.1)
+
+- **[PATHOLOGY-NEW] The Sandbox Stood Still While It Opened**
+  - **Symptom**: eleven long tasks of 100 to 300 ms, 2.3 s together.
+  - **Root Cause**: the page decoded six ship pictures and read every pixel of
+    them itself.
+  - **Remediation**: `sandbox/sheet-worker.ts` loads, decodes and reads them.
+    Five long tasks remain, 0.7 s together, all from starting the page.
+  - **Verification**: `tests/unit/sandbox-sheet-cells.test.ts`; long tasks
+    measured in the built site before and after.
+- **[PATHOLOGY-NEW] The Browser Gate Timed Out Now and Then**
+  - **Symptom**: of two runs of one commit on GitHub, one passed and one stopped
+    at a reload of the sandbox after 30 s.
+  - **Root Cause**: the gate waited for a quiet network. The development page
+    asks for hundreds of files, so on a slow machine that moment comes late.
+  - **Remediation**: `scripts/sandbox-reload.ts` waits until the scripts have run
+    and the pictures of all six ships are listed. No limit was raised.
+  - **Verification**: the browser gate.
+
 ### [v0.80.0] - 2026-12-26
 
 #### Features & Architecture (v0.80.0)

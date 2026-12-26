@@ -23,9 +23,14 @@ The sandbox draws with the modules of the game and keeps only its controls:
   game. Absorption, repair and armour belong to a Survival run and are left out.
 - The ship has the size of `data/game.json` at every rank.
 
+`sandbox/sheet-worker.ts` loads the ship pictures and clears their background in
+a worker, so the page does not stand still for them. The buttons over the arena
+(`sandbox/flight-keys.ts`) hold down the keys they name; on a phone they are the
+way to fly. Upright, the arena is above the controls; on its side, beside them.
+
 ## Boss and enemy showroom
 
-`sandbox/showroom.html`, linked from "Showcase & Enemy Drones", shows one boss in
+`sandbox/showroom.html`, linked from "Showcase & Bots", shows one boss in
 one phase or one kind of enemy. `sandbox/showroom-world.ts` runs the simulation
 of the game and `sandbox/showroom.ts` draws it with the renderer of the game.
 

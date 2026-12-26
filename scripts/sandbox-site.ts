@@ -36,6 +36,21 @@ export async function sandboxSite(page: Page, origin: string, shots: string, che
   check(sent?.setup.flight.maxSpeed === 420, 'the built sandbox should save the setup on show for the game.');
   await page.screenshot({ path: join(shots, 'site-sandbox-saver.png') });
 
+  // A phone, upright and on its side: the arena keeps its room, and the ship flies by touch.
+  for (const [name, width, height] of [['upright', 390, 844], ['side', 844, 390]] as const) {
+    await page.setViewportSize({ width, height });
+    const arena = await page.locator('#arena').boundingBox();
+    check(arena !== null && arena.width >= 380 && arena.height >= 380, `the arena should have room on a phone (${name}): ${JSON.stringify(arena)}.`);
+    const thrust = await page.locator('.flight-key', { hasText: 'Thrust' }).boundingBox();
+    if (thrust === null) throw new Error('The thrust button of the sandbox is missing.');
+    await page.mouse.move(thrust.x + thrust.width / 2, thrust.y + thrust.height / 2);
+    await page.mouse.down();
+    await page.waitForFunction(() => Number(/Speed: (\d+)/u.exec(document.getElementById('telemetry')?.textContent ?? '')?.[1]) > 50);
+    await page.mouse.up();
+    await page.screenshot({ path: join(shots, `site-sandbox-${name}.png`) });
+  }
+  await page.setViewportSize({ width: 1280, height: 720 });
+
   await page.locator('a[href="./showroom.html"]').evaluate((link) => { (link as HTMLAnchorElement).click(); });
   await page.waitForFunction(() => 'showroom' in window);
   for (const style of VISUAL_STYLE_IDS) {
