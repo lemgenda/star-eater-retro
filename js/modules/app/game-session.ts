@@ -14,6 +14,8 @@ import type { PerkId, PerkOfferReason } from '../config/endless-schema.ts';
 import { choosePerk } from '../endless/perks.ts';
 import { hangarForRun, keepRunProgress, runStartOf, saveEndlessRun } from '../endless/endless-run.ts';
 import { captureRun, restoreRun, type RunSnapshot } from '../saves/run-snapshot.ts';
+import { applySantaSeason } from '../santa/santa-ship.ts';
+import type { SantaEntry, SantaSeason } from '../santa/santa-season.ts';
 import { startRun, stepWorld } from '../simulation/simulation.ts';
 import type { GameMode, InputSnapshot, SimulationOptions, World } from '../world/types.ts';
 
@@ -46,6 +48,8 @@ export interface SessionHooks {
   autosave?(point: SavePoint): void;
   /** A Save or Load Token was picked up in a ranked run (design Section 6.2). */
   tokenCollected?(kind: TokenKind, world: World, ticket: RunTicket): void;
+  /** Santa Adventure: a level begins, any perk chosen; the server keeps the run from here. */
+  santaLevel?(snapshot: RunSnapshot): void;
 }
 
 /** A ranked run as it stood at the start of its current level: what a save stores. */
@@ -77,6 +81,16 @@ export interface StartOptions {
   readonly resume?: RunSnapshot;
 }
 
+/** A visit to Santa Adventure: the server's ticket and values, and the run where it was left. */
+export interface SantaOptions {
+  readonly name: string;
+  readonly options: SimulationOptions;
+  readonly ticket: RunTicket;
+  readonly entry: SantaEntry;
+  readonly snapshot: RunSnapshot | null;
+  readonly tokens?: TokenPurse;
+}
+
 export class GameSession {
   readonly fsm = new StateMachine<SessionState>('title', TRANSITIONS);
   /** Invincible or level-skipping dev runs are never ranked or saved. */
@@ -89,6 +103,10 @@ export class GameSession {
   #saveAfterPerk = false;
   /** The current level's start, once any perk is chosen; null in practice or offline runs. */
   #savePoint: SavePoint | null = null;
+  /** Santa Adventure: the values of the day, taken at the next level start. */
+  #season: SantaSeason | null = null;
+  /** Santa Adventure: the current level's start has gone to the server. */
+  #levelSent = false;
   readonly #config: GameConfig;
   readonly #leaderboard: LeaderboardService;
   readonly #storage: StoragePort;
@@ -157,6 +175,38 @@ export class GameSession {
     this.#begin(world);
   }
 
+  /** Santa Adventure: the server keeps this run, its lives and its Presents; no other board or save sees it. */
+  startSanta(opts: SantaOptions): void {
+    this.fsm.transition('starting');
+    this.#ticket = opts.ticket;
+    this.#name = opts.name;
+    this.#detach?.();
+    this.#practice = false;
+    const shared = {
+      seed: opts.ticket.seed,
+      options: opts.options,
+      hangar: hangarForRun(this.#storage, this.#config.endless, 'resume'),
+      bonusPerk: this.#bonusPerk(),
+      santa: opts.entry,
+      ...(opts.tokens === undefined ? {} : { tokens: opts.tokens }),
+    };
+    this.#begin(opts.snapshot === null ? startRun(this.#config, { ...shared, mode: 'endless', assist: false }) : restoreRun(this.#config, opts.snapshot, shared));
+  }
+
+  /** The server's values of the day, for the next level. */
+  setSantaSeason(season: SantaSeason): void {
+    if (this.#world?.run.santa) this.#season = season;
+  }
+
+  /** Midnight set the lives back: `count` more, or fewer when some were collected. False when the run has ended and cannot take them. */
+  addSantaLives(count: number): boolean {
+    const world = this.#world;
+    if (world === null) return false;
+    if (world.run.santa === null || this.fsm.state === 'over' || this.fsm.state === 'title') return false;
+    world.player.lives = Math.max(1, Math.min(world.config.rules.player.maxLives, world.player.lives + count));
+    return true;
+  }
+
   #bonusPerk(): boolean {
     return this.#hooks.bonusPerk?.() ?? loadMeta(this.#storage).endlessUnlocked;
   }
@@ -165,6 +215,8 @@ export class GameSession {
     this.#world = world;
     this.#saveAfterPerk = false;
     this.#savePoint = null;
+    this.#season = null;
+    this.#levelSent = false;
     this.#detach = this.#hooks.attach(world);
     this.#watchBossLevels(world);
     world.events.on('token:collected', (e) => {
@@ -178,7 +230,7 @@ export class GameSession {
     world.events.on('game:over', (e) => {
       if (this.fsm.state !== 'playing') return;
       this.fsm.transition('over');
-      if (this.#ticket !== null && !this.#practice) {
+      if (this.#ticket !== null && !this.#practice && world.run.santa === null) {
         this.#leaderboard.savePending(this.#ticket, this.finishedRun(false));
       }
       this.#hooks.gameOver(world, e.canContinue);
@@ -238,6 +290,9 @@ export class GameSession {
       const cleared = bossLevel !== null && e.level > bossLevel;
       bossLevel = e.isBoss ? e.level : null;
       this.#savePoint = null;
+      if (this.#season !== null) applySantaSeason(world, this.#season);
+      this.#season = null;
+      this.#levelSent = false;
       this.#saveAfterPerk = cleared;
       this.#markSavePoint(world);
     });
@@ -250,6 +305,12 @@ export class GameSession {
    */
   #markSavePoint(world: World): void {
     if (world.run.perkOffer !== null || world !== this.#world || this.#practice) return;
+    if (world.run.santa !== null) {
+      // A perk chosen later in the level must not move the start of it.
+      if (!this.#levelSent) this.#hooks.santaLevel?.(captureRun(world));
+      this.#levelSent = true;
+      return;
+    }
     const snapshot = captureRun(world);
     saveEndlessRun(this.#storage, snapshot);
     if (this.#ticket === null) return;

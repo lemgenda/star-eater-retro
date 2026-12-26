@@ -6,13 +6,14 @@
  * tracks' curve and ranks (spec 20.5).
  */
 import type { MasteryTrack } from '../config/arsenal-schema.ts';
+import { withLent } from '../mastery/lent-mastery.ts';
 import { masteryValue } from '../mastery/mastery-curve.ts';
 import { recordUse } from '../mastery/mastery-tracker.ts';
 import type { HealthPool, World } from '../world/types.ts';
 import type { MasteryCounter } from '../../../shared/progress-contract.ts';
 
 const value = (world: World, track: MasteryTrack, counter: MasteryCounter): number =>
-  masteryValue(track, world.run.mastery.counters[counter], world.config.arsenal.masteryExponent);
+  masteryValue(track, withLent(world, track, world.run.mastery.counters[counter]), world.config.arsenal.masteryExponent);
 
 /** Shield HP the Capacitor gives. */
 export const capacitorValue = (world: World): number => value(world, world.config.arsenal.shieldCapacitor.stats.capacity, 'shieldSeconds');

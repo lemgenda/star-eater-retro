@@ -1507,6 +1507,22 @@ Implementation notes (v0.42.0):
   ship pools, perks, unlocks and counters. Component levels join it,
   with a format bump and migration, in Stage 4.
 
+**Santa Adventure (v0.81.0).** The seasonal event is a Survival run with
+`run.santa` set (`js/modules/santa/`). Its rules and dates are in
+`docs/events/santa-season-2026.md`. What differs from Survival:
+
+- The server sends the skill level of the day, the rarities and the lives; the
+  simulation reads no clock. A new day takes effect at the next level start.
+- Every component stands at `round(steps x skill / 10)` and every mastery
+  track has `milestone x skill / 10` uses lent to it. The run's own counters
+  hold real use only, so a badge is earned as in any other run.
+- Destroying the hull costs a life and restarts the level with a whole ship;
+  there is no checkpoint continue. Shots cost no bullets.
+- Only a Present scores (1 point). The spawn table is `santa` in
+  `config/spawn-tables.ts`.
+- The run is not the player's one Survival run, and no board, save slot or
+  statistic of the other modes sees it.
+
 ### 20.3 Components
 
 Collectable components (owner, Part IV of the original pack). Each

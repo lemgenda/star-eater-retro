@@ -7,6 +7,7 @@
  */
 import { type HangarSnapshot, type MasteryState, type World } from '../world/types.ts';
 import { MASTERY_COUNTERS, type MasteryCounter } from '../../../shared/progress-contract.ts';
+import { withLent } from './lent-mastery.ts';
 import { masteryRank, milestoneReached } from './mastery-curve.ts';
 import { milestonesFor, tracksFor, type MilestoneRef } from './mastery-tracks.ts';
 
@@ -35,7 +36,7 @@ export function hasMilestone(world: World, counter: MasteryCounter, id: string):
   const ref = milestonesFor(world.config, counter).find((m) => m.milestone.id === id);
   if (ref === undefined) return false;
   const badge = ref.milestone.badge;
-  return (badge !== undefined && world.run.mastery.badges.has(badge)) || rankReached(world, ref, world.run.mastery.counters[counter]);
+  return (badge !== undefined && world.run.mastery.badges.has(badge)) || rankReached(world, ref, withLent(world, ref.track, world.run.mastery.counters[counter]));
 }
 
 /** Add `amount` uses to `counter`, awarding any badge whose goal or rank is crossed. */

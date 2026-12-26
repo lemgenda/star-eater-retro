@@ -11,17 +11,13 @@
  * levels.
  */
 import type { CollectableKind } from '../config/schemas.ts';
-import type { SpawnTable } from '../config/spawn-tables.ts';
 import { passesSpawnRules, stillHelps } from './spawn-rules.ts';
-import { spawnItem } from './spawn-item.ts';
+import { activeTable, spawnItem } from './spawn-item.ts';
 import type { World } from '../world/types.ts';
-
-/** The table of the run's current mode. */
-const activeTable = (world: World): SpawnTable => world.config.spawnTables[world.run.mode];
 
 /** Whether an item takes part in this turn's roll (see spawn-rules.ts). */
 export const isEligible = (world: World, kind: CollectableKind): boolean =>
-  activeTable(world).items[kind] !== undefined && passesSpawnRules(world, kind);
+  spawnItem(world, kind) !== undefined && passesSpawnRules(world, kind);
 
 /** This turn's chance for an eligible item, capped at 1. */
 export function rollChance(world: World, kind: CollectableKind): number {

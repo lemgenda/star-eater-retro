@@ -32,14 +32,29 @@ describe('profile', () => {
     expect((await h.call('PATCH', '/me/profile', {})).status).toBe(400);
   });
 
-  it('changes the nickname once per 30 days and reserves the old one', async () => {
+  it('changes the nickname for a token, gives a new one after 30 days and reserves the old name', async () => {
     const first = await h.call('PATCH', '/me/profile', { nickname: 'NovaAce' });
     expect(profileSchema.parse(await first.json()).nicknameChangeAt).toBe(h.deps.clock + 30 * DAY_MS);
     const again = await h.call('PATCH', '/me/profile', { nickname: 'Comet' });
-    expect(again.status).toBe(429);
+    expect(again.status).toBe(409);
+    expect(await errorOf(again)).toBe('noToken');
+    expect((await profile()).nickname).toBe('NovaAce');
     h.cookie = '';
     await h.signUp('two@example.com', 'Rival');
     expect((await h.call('PATCH', '/me/profile', { nickname: 'starace' })).status).toBe(409);
+  });
+
+  it('gives one token every 30 days, and a refused change does not use it', async () => {
+    await h.call('PATCH', '/me/profile', { nickname: 'NovaAce' });
+    h.deps.clock += 30 * DAY_MS;
+    // The session has ended by then.
+    await h.call('POST', '/auth/login', { email: 'ace@example.com', password: PASSWORD });
+    expect((await profile()).nicknameChangeAt).toBeNull();
+    // The same name is no change.
+    expect((await h.call('PATCH', '/me/profile', { nickname: 'NovaAce' })).status).toBe(200);
+    expect((await profile()).nicknameChangeAt).toBeNull();
+    expect((await h.call('PATCH', '/me/profile', { nickname: 'Comet' })).status).toBe(200);
+    expect((await profile()).nicknameChangeAt).toBe(h.deps.clock + 30 * DAY_MS);
   });
 
   it('needs a full session', async () => {

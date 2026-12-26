@@ -1,6 +1,6 @@
 /**
  * Authoritative 2026/27 Santa event calendar and time-varying spawn rules.
- * Planned, not built: no game code reads it yet (docs/events/santa-season-2026.md).
+ * The rules behind it are in docs/events/santa-season-2026.md.
  * All boundaries use Europe/Zagreb local time (CET, UTC+01:00).
  */
 const SANTA_EVENT_TIME_ZONE = 'Europe/Zagreb';
@@ -24,8 +24,32 @@ export const SANTA_2026 = {
   presentsRarityAtEnd: 10,
   lastChancePresentRarity: 1,
   identityTokenRarity: 7,
+  /** The Red Rocket of the campaign, which Survival has not. */
+  extraLifeRarity: 7,
+  startLives: 3,
   maxStoredIdentityTokens: 1,
 } as const;
+
+/** The season in stored rows. */
+export const SANTA_SEASON = 'santa-2026';
+
+/** Who may play: staff until the owner opens the event to everyone. */
+const SANTA_ACCESS: 'staff' | 'everyone' = 'staff';
+
+/** Whether an account of `role` may play and is invited. */
+export const maySantaPlay = (role: 'player' | 'moderator' | 'admin', access: 'staff' | 'everyone' = SANTA_ACCESS): boolean =>
+  access === 'everyone' || role !== 'player';
+
+/** Skill level of each day from 15 December (owner, 2026-12-26); the two peaks are at level 10 whatever it says. */
+const SKILL_BY_DAY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 9, 9, 8, 8, 7, 7, 6, 6, 5, 5, 4, 4, 3, 3, 2, 2, 1, 1, 1, 1, 1] as const;
+const SKILL_MAX = 10;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Day of the season in Zagreb, 0 on 15 December; the whole season is in winter time. */
+export const santaDayAt = (now: number): number => Math.floor((now - SANTA_2026.startsAt) / DAY_MS);
+
+/** Skill level of the Santa ship, 1 to 10. */
+export const santaSkillAt = (now: number): number => (santaPeakAt(now) === null ? (SKILL_BY_DAY[santaDayAt(now)] ?? 1) : SKILL_MAX);
 
 const clamp01 = (value: number): number => Math.max(0, Math.min(1, value));
 const lerp = (a: number, b: number, t: number): number => a + (b - a) * clamp01(t);

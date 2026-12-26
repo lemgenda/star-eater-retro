@@ -257,11 +257,11 @@ command.
 
 ## 4. Assets
 
-- 649 files; 580 are `active`, 18 unused. Totals are in
+- 652 files; 586 are `active`, 15 unused. Totals are in
   `docs/assets/README.md`.
-- 493 files have no recorded licence. The origin of 14 is unverified. An
+- 496 files have no recorded licence. The origin of 14 is unverified. An
   origin that the owner confirmed is not a licence.
-- The Futuristic files in use are 14.97 MiB; the owner set the budget to
+- The Futuristic files in use are just under 15 MiB; the owner set the budget to
   15 MiB on 2026-12-24. The six hangar films are 5.38 MiB, with a budget of
   their own.
 
@@ -270,9 +270,11 @@ command.
 The full list is in `docs/implementation-plan.md`, Phase 10. Those that hold up
 the next steps:
 
-1. **Licences:** the 493 files above, and the origin of 14 of them.
-2. **GitHub:** switch on the rule that protects `main`; it is there, but was off
-   on 2026-12-26.
+1. **Licences:** the 496 files above, and the origin of 14 of them.
+
+The rule that protects `main` on GitHub is on since 2026-12-26: changes come by
+pull request with a green full validation, and the branch cannot be deleted or
+rewritten.
 
 ## 6. Release checklist
 

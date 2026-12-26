@@ -60,13 +60,13 @@ import { HighScoreModal } from './modules/ui/high-score-modal.ts';
 import { Hud } from './modules/ui/hud.ts';
 import { MissionPanel } from './modules/ui/mission-panel.ts';
 import { LandscapeDialog } from './modules/app/landscape-dialog.ts';
-import { browserScreen, LandscapePlay } from './modules/app/landscape-play.ts';
+import { browserScreen, LandscapePlay, onChosenRun } from './modules/app/landscape-play.ts';
 import { AccountBar } from './modules/ui/account-bar.ts';
 import { IntroName } from './modules/ui/intro-name.ts';
 import { CloudProgressView, isSaveSlot } from './modules/ui/cloud-progress-view.ts';
 import { slotNumber } from './modules/ui/save-slots-view.ts';
 import { StatsApi } from './modules/accounts/stats-api.ts';
-import { drawnWeapons, loadShipLook, saveShipLook } from './modules/accounts/ship-look.ts';
+import { drawnWeapons, loadShipLook, saveShipLook, type ShipLook } from './modules/accounts/ship-look.ts';
 import { StatTracker } from './modules/stats/stat-tracker.ts';
 import { achievementName } from './modules/ui/achievement-text.ts';
 import { t } from './modules/ui/i18n.ts';
@@ -77,6 +77,8 @@ import { PerkModal } from './modules/ui/perk-modal.ts';
 import { SettingsModal } from './modules/ui/settings-modal.ts';
 import { StylePicker } from './modules/ui/style-picker.ts';
 import { chooseRun } from './modules/ui/start-menu.ts';
+import { isSantaChoice } from './modules/ui/santa-invitation.ts';
+import { SantaDoor } from './modules/app/santa-door.ts';
 import { StylePresenter } from './modules/app/style-presenter.ts';
 import type { InputSnapshot, World } from './modules/world/types.ts';
 import { detach } from './modules/core/detach.ts';
@@ -130,7 +132,8 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   const effects = new Effects();
   const canvas = byId('arena', HTMLCanvasElement);
   let shipLook = loadShipLook(storage);
-  const renderer = new Renderer(canvas, sprites, effects, () => shipLook);
+  const flownLook = (): ShipLook => (santa?.flying === true ? { ...shipLook, futuristicDesign: 'santa' } : shipLook);
+  const renderer = new Renderer(canvas, sprites, effects, flownLook);
   const hud = new Hud();
   const missionPanel = new MissionPanel(sprites);
   const announcer = new Announcer(byId('announcer', HTMLElement));
@@ -191,6 +194,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   let adminAvailable = false;
   let cloud: CloudProgressView | null = null;
   let introName: IntroName | null = null;
+  let santa: SantaDoor | null = null;
   let joinedAt: number | null = null;
   const accountBar =
     url === ''
@@ -204,6 +208,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
             detach(styles.account(me?.tier ?? 'tourist', me !== null).then(renderStyles), 'style.accountRejected');
             detach(cloud?.accountChanged(me), 'cloud.accountChanged');
             introName?.sync();
+            santa?.sync();
           },
           (profile) => {
             for (const id of ['password-username', 'email-username', 'mfa-username', 'delete-username']) {
@@ -240,7 +245,12 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       for (const id of ids) announcer.say(t('stats.earned', { name: achievementName(id) }));
     },
   });
-  const scores = new HighScoreModal(leaderboard, () => loadHighScores(storage));
+  const scores = new HighScoreModal(leaderboard, () => loadHighScores(storage), {
+    get invited() {
+      return santa?.invited === true;
+    },
+    board: () => santa?.board() ?? Promise.resolve([]),
+  });
 
   const applySettings = (): void => {
     applyTouchLayout(document.documentElement, settings);
@@ -287,7 +297,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       hud.reset();
       notice.clear();
       const offs = [
-        effects.connect(world.events, () => world.player.pos, () => drawnWeapons(shipLook, sprites.style)),
+        effects.connect(world.events, () => world.player.pos, () => drawnWeapons(flownLook(), sprites.style)),
         connectRunNotices(world.events, world, {
           show: (card) => {
             notice.show(card);
@@ -307,7 +317,9 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
         }),
         announcer.connect(world.events),
         runSummary.attach(world, world.events),
-        stats.attach(world),
+        // The event keeps its own counts.
+        world.run.santa === null ? stats.attach(world) : () => undefined,
+        santa?.attach(world) ?? (() => undefined),
       ];
       return () => {
         for (const off of offs) off();
@@ -327,6 +339,9 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     bonusPerk: hasCampaignRewards,
     autosave(point) {
       detach(cloud?.writer.autosave(point), 'cloud.autosaveRejected');
+    },
+    santaLevel(snapshot) {
+      santa?.level(snapshot);
     },
     tokenCollected(kind, world, ticket) {
       detach(cloud?.writer.gainToken({ ticket }, kind, world.run.playTime), 'cloud.gainTokenRejected');
@@ -427,7 +442,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       value: {
         world: () => session.world,
         activeStyle: () => sprites.style,
-        shipLayers: () => session.world === null ? [] : shipLayers(session.world, shipLook, sprites.style),
+        shipLayers: () => session.world === null ? [] : shipLayers(session.world, flownLook(), sprites.style),
         spriteAvailable: (name: string, color: string, size: number) => sprites.get(name, color, size) !== null,
         enemySpriteStatus: () => session.world?.config.enemiesByIndex.map((def) => ({ id: def.id, loaded: sprites.get(def.sprite, def.color, def.size) !== null })) ?? [],
         applyFixture,
@@ -508,7 +523,10 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     pause: togglePause,
   });
   session.fsm.onChange((_from, to) => {
-    if (to === 'title') detach(landscape.leave(), 'play.leaveRejected');
+    if (to === 'title') {
+      santa?.left();
+      detach(landscape.leave(), 'play.leaveRejected');
+    }
     // Resume is a tap: the moment the browser allows fullscreen again.
     if (to === 'playing') detach(landscape.play(), 'play.turnRejected');
     if (to === 'choosing' || to === 'over' || to === 'victory') detach(landscape.rest(), 'play.restRejected');
@@ -586,6 +604,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     backToTitle: () => showIntro(),
     summary: () => runSummary.lines(),
     gate: survivalGate,
+    santaSettled: () => santa?.settle() ?? Promise.resolve(true),
   });
 
   const nameInput = byId('intro-name', HTMLInputElement);
@@ -598,6 +617,11 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
   introName = introNameField;
   const assistInput = byId('intro-assist', HTMLInputElement);
   const introForm = byId('intro-form', HTMLFormElement);
+  // The start tap is the moment the browser allows sound, fullscreen and the lock.
+  const beginPlay = (): void => {
+    detach(audio.unlock(), 'audio.unlockRejected');
+    detach(landscape.enter(), 'play.enterRejected');
+  };
   introForm.addEventListener('submit', (event) => {
     const raw = nameInput.value.trim();
     if (raw !== '' && !playerNameSchema.safeParse(raw).success) {
@@ -607,10 +631,9 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       return;
     }
     nameInput.setCustomValidity('');
-    detach(audio.unlock(), 'audio.unlockRejected');
-    // The start tap is the moment the browser allows fullscreen and the lock.
-    detach(landscape.enter(), 'play.enterRejected');
+    beginPlay();
   });
+  onChosenRun(intro, landscape, beginPlay);
   nameInput.addEventListener('input', () => {
     nameInput.setCustomValidity('');
   });
@@ -647,6 +670,24 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     openNested(settingsModal.dialog);
   });
 
+  const santaDoor = new SantaDoor({
+    transport: accountBar?.transport ?? null,
+    account: () => accountBar?.account ?? null,
+    modals,
+    intro,
+    session: () => session,
+    styles,
+    leave: () => {
+      const pause = byId('dlg-pause', HTMLDialogElement);
+      if (pause.open) modals.close(pause, 'quit');
+      else if (session.state === 'playing') {
+        session.quitToTitle();
+        detach(showIntro(), 'intro.showRejected');
+      } else return false;
+      return true;
+    },
+  });
+  santa = santaDoor;
   const waitForIntro = (): Promise<string> => {
     syncIntroProgress();
     introNameField.sync();
@@ -662,7 +703,9 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
         );
       });
     }
-    return modals.open(intro, { dismissable: false });
+    const answer = modals.open(intro, { dismissable: false });
+    santaDoor.sync();
+    return answer;
   };
 
   const showIntro = async (): Promise<void> => {
@@ -697,6 +740,15 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
       return;
     }
     const tokens = cloud?.tokensForRun();
+    if (isSantaChoice(choice)) {
+      warp.enabled = false;
+      const started = await santaDoor.start(choice, { name, options: { disableInversion: settings.disableInversion }, ...(tokens === undefined ? {} : { tokens }) });
+      if (started) return;
+      const title = showIntro();
+      santaDoor.refused();
+      await title;
+      return;
+    }
     const stored = choice === 'endless' ? loadEndlessRun(storage) : null;
     await session.start({
       mode: choice === 'endless' ? 'endless' : 'campaign',

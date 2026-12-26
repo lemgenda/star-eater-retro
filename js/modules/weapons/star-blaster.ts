@@ -51,7 +51,8 @@ function fire(world: World): void {
   }
   // One trigger pull consumes one round and advances mastery once, regardless
   // of how many physical projectiles the unlocked mount layout creates.
-  a.bullets -= 1;
+  // The Santa ship never runs out.
+  if (world.run.santa === null) a.bullets -= 1;
   a.cooldown = stats.fireInterval;
   a.shotsFired += 1;
   recordUse(world, 'blasterShots', 1);

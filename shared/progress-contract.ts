@@ -146,7 +146,7 @@ export type TokenGain = z.infer<typeof tokenGainSchema>;
 export const slotForMode = (mode: z.infer<typeof gameModeSchema>): AutosaveSlot => (mode === 'campaign' ? 'auto-campaign' : 'auto-endless');
 
 /** Largest stored save (design Section 6.3), matching the table's CHECK. */
-const SAVE_DATA_MAX = 65_536;
+export const SAVE_DATA_MAX = 65_536;
 
 /** What the Worker checks of a save: the same facts a finished run reports. */
 const saveFactsSchema = z.object({

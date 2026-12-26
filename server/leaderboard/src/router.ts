@@ -9,6 +9,7 @@ import * as gameSetup from './routes/game-setup.ts';
 import * as mfa from './routes/mfa.ts';
 import * as profile from './routes/profile.ts';
 import * as progress from './routes/progress.ts';
+import * as santa from './routes/santa.ts';
 import * as stats from './routes/stats.ts';
 import * as staff from './routes/staff.ts';
 import { submitScore } from './routes/submit-score.ts';
@@ -62,6 +63,10 @@ const ACCOUNT_ROUTES: readonly AccountRoute[] = [
   accountRoute('PUT', '/me/saves/(auto-campaign|auto-endless|manual-[1-5])', progress.putSave),
   accountRoute('POST', '/me/saves/(auto-campaign|auto-endless|manual-[1-5])/resume', progress.resumeSave),
   accountRoute('POST', '/me/tokens/gain', progress.postTokenGain),
+  accountRoute('GET', '/santa', santa.getSanta),
+  accountRoute('POST', '/santa/runs', santa.startSanta),
+  accountRoute('PUT', '/santa/runs', santa.reportSanta),
+  accountRoute('POST', '/santa/nick-token', santa.gainNickToken),
   accountRoute('GET', '/me/stats', stats.getStats),
   accountRoute('POST', '/me/stats', stats.postStats),
   accountRoute('PUT', '/me/achievements/showcase', stats.putShowcase),

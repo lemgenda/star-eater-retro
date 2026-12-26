@@ -360,6 +360,8 @@ export const COLLECTABLE_KINDS = [
   'engineParts',
   'starEnergy',
   'alienLaser',
+  'present',
+  'nickToken',
 ] as const;
 export const collectableKindSchema = z.enum(COLLECTABLE_KINDS);
 
@@ -491,6 +493,8 @@ export const gameFileSchema = z.object({
       engineParts: collectableDef,
       starEnergy: collectableDef,
       alienLaser: collectableDef,
+      present: collectableDef,
+      nickToken: collectableDef,
     }),
     blinkLast: positive,
     /** Kinds that chime and get an arena-edge marker while on the field. */

@@ -15,6 +15,8 @@ import type { GameConfig } from '../config/game-config.ts';
 import { collectableKindSchema, enemyTypeIdSchema, rewardIdSchema } from '../config/schemas.ts';
 import { startLevel } from '../progression/level-flow.ts';
 import { planLevel } from '../progression/level-planner.ts';
+import type { SantaEntry } from '../santa/santa-season.ts';
+import { enterSanta } from '../santa/santa-ship.ts';
 import type { GameMode, HangarSnapshot, SimulationOptions, World } from '../world/types.ts';
 import { createWorld, newPower, newSpawnTable } from '../world/world.ts';
 
@@ -167,6 +169,8 @@ export interface RestoreOptions {
   readonly bonusPerk?: boolean;
   /** The account's tokens; omitted where tokens cannot drop. */
   readonly tokens?: TokenPurse;
+  /** A Santa Adventure run goes on: what the server keeps wins over the snapshot. */
+  readonly santa?: SantaEntry;
 }
 
 /**
@@ -183,6 +187,7 @@ export function restoreRun(config: GameConfig, snap: RunSnapshot, opts: RestoreO
     hangar: opts.hangar,
     ...(opts.bonusPerk === undefined ? {} : { bonusPerk: opts.bonusPerk }),
     ...(opts.tokens === undefined ? {} : { tokens: opts.tokens }),
+    ...(opts.santa === undefined ? {} : { santa: opts.santa }),
   });
   const run = world.run;
   const mode: GameMode = snap.mode;
@@ -210,7 +215,7 @@ export function restoreRun(config: GameConfig, snap: RunSnapshot, opts: RestoreO
     unlockTimer: null,
     beam: { status: 'ready', timer: 0, dual: false, powerDown: 0, previousSegments: [] },
   };
-  const table = newSpawnTable(config, mode);
+  const table = newSpawnTable(config, opts.santa === undefined ? mode : 'santa');
   for (const [kind, clock] of Object.entries(snap.spawnTable.clocks)) {
     const parsed = collectableKindSchema.safeParse(kind);
     if (parsed.success && parsed.data in table.clocks) table.clocks[parsed.data] = { ...clock };
@@ -223,6 +228,7 @@ export function restoreRun(config: GameConfig, snap: RunSnapshot, opts: RestoreO
   world.player.health = h === null ? null : { ...h, contactGrace: 0 };
   world.powers.shield = newPower(run.unlocks.has('shield'));
   world.powers.ionPulse = newPower(run.unlocks.has('ionPulse'));
+  if (opts.santa !== undefined) enterSanta(world, opts.santa);
   if (snap.mission !== undefined) run.plan = planLevel(config, snap.level, world.rng, { keep: snap.mission });
   startLevel(world);
   return world;

@@ -1,6 +1,7 @@
 /** World construction and run/level reset helpers. */
 import type { TokenPurse } from '../../../shared/progress-contract.ts';
 import type { GameConfig } from '../config/game-config.ts';
+import type { SpawnTables } from '../config/spawn-tables.ts';
 import { REWARD_IDS, type CollectableKind, type RewardId } from '../config/schemas.ts';
 import { EventBus } from '../core/event-bus.ts';
 import { Rng } from '../core/rng.ts';
@@ -8,6 +9,7 @@ import { newHealthPool } from '../combat/health-pool.ts';
 import { componentsFromHangar, noComponents, valueAt } from '../endless/components.ts';
 import { EMPTY_HANGAR, newMastery } from '../mastery/mastery-tracker.ts';
 import { planLevel } from '../progression/level-planner.ts';
+import type { SantaEntry } from '../santa/santa-season.ts';
 import type { GameEvents } from './events.ts';
 import {
   NO_INPUT,
@@ -44,6 +46,8 @@ export interface NewRunOptions {
   readonly bonusPerk?: boolean;
   /** The account's Save and Load Tokens; omitted where tokens cannot drop. */
   readonly tokens?: TokenPurse;
+  /** A Santa Adventure run: the values of the season and what the player has so far. */
+  readonly santa?: SantaEntry;
 }
 
 function passedRewards(config: GameConfig, opts: NewRunOptions): RewardId[] {
@@ -94,10 +98,9 @@ export const newPower = (unlocked: boolean): PowerState => ({
   buffered: 0,
 });
 
-/** A fresh run has had no appearances yet, so every item starts off cooldown. */
-/** Fresh clocks for the mode's table; every item starts off cooldown. */
-export function newSpawnTable(config: GameConfig, mode: GameMode): SpawnTableState {
-  const t = config.spawnTables[mode];
+/** Fresh clocks for a table; every item starts off cooldown. */
+export function newSpawnTable(config: GameConfig, table: keyof SpawnTables): SpawnTableState {
+  const t = config.spawnTables[table];
   const clocks: Partial<Record<CollectableKind, SpawnClock>> = {};
   for (const kind of t.kinds) clocks[kind] = { sinceSpawn: t.items[kind]?.cooldown ?? 0, misses: 0 };
   return { turnTimer: t.spawnTime, clocks, pending: [] };
@@ -172,7 +175,7 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
       progress: 0,
       hitThisLevel: false,
       purpleThisLevel: 0,
-      spawnTable: newSpawnTable(config, opts.mode),
+      spawnTable: newSpawnTable(config, opts.santa === undefined ? opts.mode : 'santa'),
       unlocks,
       arsenal: newArsenal(
         config,
@@ -194,6 +197,7 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
       bossesDefeated: endless ? config.bossOrder.length : 0,
       checkpoint,
       tokens: opts.tokens === undefined ? null : { ...opts.tokens },
+      santa: null,
       continues: 0,
       playTime: 0,
       levelKillPoints: 0,

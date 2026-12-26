@@ -36,6 +36,63 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.81.0] - 2026-12-26
+
+#### Features & Architecture (v0.81.0)
+
+- **[FEAT] Simulation: Santa Adventure**
+  (`js/modules/santa/`, `js/modules/app/santa-adventure.ts`,
+  `js/modules/app/santa-door.ts`)
+  - **Mechanism**: a Survival run with `run.santa` set. Parts and mastery stand
+    at the skill level of the day, shots cost no bullets, only a Present scores,
+    and a destroyed hull costs a life and restarts the level. The game reports
+    Presents, lives and level starts; the server keeps the run.
+  - **Control Planes**: `#dlg-santa`, `#intro-santa`, `#tab-santa`; `GET /santa`,
+    `POST` and `PUT /santa/runs`.
+  - **Invariants & Config**: `shared/santa-season-2026.ts` holds the calendar,
+    `shared/santa-contract.ts` the API, migration `0016_santa_season.sql` the
+    table. The run touches no other board, save slot or statistic.
+  - **Status**: `ACTIVE`
+- **[FEAT] Worker: Nickname Tokens**
+  (`server/leaderboard/src/accounts/nick-token.ts`)
+  - **Mechanism**: a nickname change costs one token. An account that holds none
+    gets one 30 days after its last change; Santa Adventure can give one from
+    New Year's Eve.
+  - **Control Planes**: the nickname field of the profile;
+    `PATCH /me/profile`, `POST /santa/nick-token`.
+  - **Invariants & Config**: at most one token; a refused change costs nothing
+    and answers 409 `noToken`.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.81.0)
+
+- **[PATHOLOGY-NEW] Two Shots Together Cost Two Lives**
+  (`js/modules/endless/endless-damage.ts`)
+  - **Symptom / Recognition**: in a browser run of Santa Adventure one volley
+    took the lives from 3 to 1.
+  - **Root Cause**: a second hit in the tick that destroyed the hull was counted
+    as another destruction.
+  - **Remediation**: a destroyed hull takes no more hits.
+  - **Verification**: `tests/unit/santa-adventure.test.ts`, "go one at a time,
+    also when two shots land together".
+- **[PATHOLOGY-NEW] A Run Chosen in a Dialog Missed the Phone Layout**
+  (`js/modules/app/landscape-play.ts`)
+  - **Symptom / Recognition**: on a phone, Santa Adventure began with the desktop
+    page and without fullscreen.
+  - **Root Cause**: only the submit of the start form began landscape play.
+  - **Remediation**: `onChosenRun` begins it when the start screen closes with a
+    chosen run.
+  - **Verification**: `tests/dom/landscape-play.test.ts`, "begins play when a run
+    is chosen over the start screen, once, and not when it is only closed".
+
+#### Boundaries & Negative Constraints (v0.81.0)
+
+- **[BOUNDARY] Shared: Santa Adventure Is for Staff in 2026/27**
+  (`shared/santa-season-2026.ts`)
+  - **Limitation**: only moderators and admins can play; its achievements are not
+    built. The server trusts the reported lives between two midnights.
+  - **Enforcement**: `SANTA_ACCESS`; other accounts get HTTP 403.
+
 ### [v0.80.2] - 2026-12-26
 
 #### Features & Architecture (v0.80.2)

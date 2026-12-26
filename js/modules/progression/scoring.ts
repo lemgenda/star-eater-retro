@@ -1,6 +1,9 @@
 /** Score and combo bookkeeping (spec Section 6). */
 import type { World } from '../world/types.ts';
 
+/** Points play pays: none in Santa Adventure, whose score is the number of Presents. */
+export const paid = (world: World, points: number): number => (world.run.santa === null ? points : 0);
+
 export function addScore(world: World, delta: number): void {
   if (delta === 0) return;
   const run = world.run;
@@ -34,5 +37,5 @@ export function updateCombo(world: World, dt: number): void {
 
 export const levelClearBonus = (world: World, level: number, noHit: boolean): number => {
   const s = world.config.rules.scoring;
-  return s.levelClearPerLevel * level + (noHit ? s.noHitPerLevel * level : 0);
+  return paid(world, s.levelClearPerLevel * level + (noHit ? s.noHitPerLevel * level : 0));
 };

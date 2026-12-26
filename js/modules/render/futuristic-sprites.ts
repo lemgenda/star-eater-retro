@@ -19,12 +19,9 @@ function shipId(path: string): string {
   throw new Error(`Unmapped Futuristic gameplay sprite path: ${path}`);
 }
 
-/** One file per collectable kind. The items of Santa Adventure have no kind in `data/game.json` yet and stay out of the bundle. */
+/** One file per collectable kind. */
 const futuristicCollectableFiles = import.meta.glob<string>(
-  [
-    '../../../assets/images/styles/futuristic/collectables/*.webp',
-    '!../../../assets/images/styles/futuristic/collectables/{nick_changer_token,present}.webp',
-  ],
+  '../../../assets/images/styles/futuristic/collectables/*.webp',
   { query: '?url', import: 'default', eager: true },
 );
 

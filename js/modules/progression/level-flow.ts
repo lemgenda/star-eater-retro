@@ -5,8 +5,9 @@ import { spawnCollectable } from '../collectables/collectable-effects.ts';
 import { resetSpawners, sweepCollectables } from '../collectables/collectable-system.ts';
 import { freeEnemyResources, queuePopulation } from '../enemies/director.ts';
 import { REWARD_IDS, type CollectableKind } from '../config/schemas.ts';
-import { canRepairHull } from '../combat/health-pool.ts';
+import { canRepairHull, isDestroyed } from '../combat/health-pool.ts';
 import { grantReward } from '../powerups/powerup-system.ts';
+import { missionChoice } from '../endless/missions.ts';
 import { missionCleared } from '../endless/mission-flow.ts';
 import { awaitsOpeningPerk, offerPerks } from '../endless/perks.ts';
 import { restoreStoredEnergy } from '../weapons/energy-cell.ts';
@@ -18,7 +19,7 @@ import type { Vec2 } from '../core/vec2.ts';
 import { clearArena, newPower, newSpawnTable } from '../world/world.ts';
 import type { BossState, CollectableState, FlowPhase, System, World } from '../world/types.ts';
 import { campaignEnd, isMiniBossLevel, planLevel } from './level-planner.ts';
-import { addScore, levelClearBonus, updateCombo } from './scoring.ts';
+import { addScore, levelClearBonus, paid, updateCombo } from './scoring.ts';
 
 const PLAY_PHASES: ReadonlySet<FlowPhase> = new Set(['intro', 'active', 'clear', 'bossIntro', 'bossFight', 'bossDefeat']);
 
@@ -127,7 +128,7 @@ export function enterEndless(world: World): void {
   startLevel(world);
 }
 
-export const canContinue = (world: World): boolean => world.run.mode === 'endless' && world.run.checkpoint !== null;
+export const canContinue = (world: World): boolean => world.run.mode === 'endless' && world.run.santa === null && world.run.checkpoint !== null;
 
 /** Restart at the last checkpoint with fresh lives and that score. */
 export function continueFromCheckpoint(world: World): void {
@@ -140,9 +141,16 @@ export function continueFromCheckpoint(world: World): void {
   run.comboTimer = 0;
   run.level = cp.level;
   run.plan = planLevel(world.config, cp.level, world.rng, { avoid: run.plan.mission?.id });
-  const p = world.player;
   fitHull(world);
   restoreStoredEnergy(world);
+  world.events.enqueue('score:changed', { score: run.score, delta: 0 });
+  restartLevel(world);
+}
+
+/** Start the current level over with a clean ship: nothing active, in the middle of the arena. */
+function restartLevel(world: World): void {
+  const run = world.run;
+  const p = world.player;
   resetBeam(run.arsenal.beam);
   p.starPower = 0;
   p.invulnerable = 0;
@@ -151,8 +159,19 @@ export function continueFromCheckpoint(world: World): void {
   p.vel = { x: 0, y: 0 };
   world.powers.shield = newPower(run.unlocks.has('shield'));
   world.powers.ionPulse = newPower(run.unlocks.has('ionPulse'));
-  world.events.enqueue('score:changed', { score: run.score, delta: 0 });
   startLevel(world);
+}
+
+/** Santa Adventure: a life is gone, and the level it was lost on begins again with a whole ship. */
+function retryLevel(world: World): void {
+  const run = world.run;
+  const pool = world.player.health;
+  if (pool === null) return;
+  pool.hull = pool.hullMax;
+  pool.shield = pool.shieldMax;
+  run.arsenal.energy = run.arsenal.energyCapacity;
+  run.plan = planLevel(world.config, run.level, world.rng, { keep: missionChoice(run.plan.mission) });
+  restartLevel(world);
 }
 
 function dissolveEnemies(world: World): void {
@@ -192,7 +211,7 @@ function awardBoss(world: World, boss: BossState): void {
   const run = world.run;
   boss.defeated = true;
   const share = world.config.rules.scoring.bossNoHitShare;
-  const score = boss.def.score + (run.hitThisLevel ? 0 : Math.round(boss.def.score * share));
+  const score = paid(world, boss.def.score + (run.hitThisLevel ? 0 : Math.round(boss.def.score * share)));
   addScore(world, score);
   const reward = boss.mini ? null : boss.def.reward;
   if (reward !== null) {
@@ -275,6 +294,10 @@ export const progressionSystem: System = {
     if (!isRunning(world)) return;
     if (world.player.lives <= 0) {
       gameOver(world);
+      return;
+    }
+    if (world.run.santa !== null && world.player.health !== null && isDestroyed(world.player.health)) {
+      retryLevel(world);
       return;
     }
     if (world.flow.phase === 'active' && levelGoalReached(world)) {

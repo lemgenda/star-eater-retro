@@ -58,6 +58,7 @@ function showCharge(item: HTMLElement, charge: number): void {
 
 export class Hud {
   readonly #row = byId('hud-row', HTMLElement);
+  readonly #scoreLabel = this.#row.querySelector<HTMLElement>('[data-hud="score"] > .hud-label');
   readonly #score = byId('hud-score', HTMLOutputElement);
   readonly #level = byId('hud-level', HTMLOutputElement);
   readonly #lives = byId('hud-lives', HTMLOutputElement);
@@ -94,6 +95,11 @@ export class Hud {
   update(world: World): void {
     const run = world.run;
     if (this.#row.dataset['mode'] !== run.mode) this.#row.dataset['mode'] = run.mode;
+    const scoreKey = run.santa === null ? 'hud.score' : 'santa.presents';
+    if (this.#scoreLabel !== null && this.#scoreLabel.dataset['i18n'] !== scoreKey) {
+      this.#scoreLabel.dataset['i18n'] = scoreKey;
+      setText(this.#scoreLabel, t(scoreKey));
+    }
     setText(this.#score, run.score.toString());
     setText(this.#level, run.level.toString());
     setText(this.#lives, world.player.lives.toString());
@@ -116,13 +122,14 @@ export class Hud {
     this.#boss(world);
   }
 
-  /** Campaign: lives and Gold Stars. Endless: shield and hull. */
+  /** Campaign: lives and Gold Stars. Endless: shield and hull; Santa Adventure has lives as well. */
   #survival(world: World): void {
     const run = world.run;
     const pool = world.player.health;
-    this.#livesItem.hidden = pool !== null;
+    const counted = pool === null || run.santa !== null;
+    this.#livesItem.hidden = !counted;
     // One life left: the counter pulses (the Reduce motion setting keeps it still, in a warning colour).
-    const warn = pool === null && world.player.lives === 1 ? 'true' : 'false';
+    const warn = counted && world.player.lives === 1 ? 'true' : 'false';
     if (this.#livesItem.dataset['warn'] !== warn) this.#livesItem.dataset['warn'] = warn;
     showPips(this.#livesItem, world.player.lives);
     this.#shield.item.hidden = pool === null;
@@ -159,10 +166,10 @@ export class Hud {
     setText(this.#miniBoss, next === level ? t('hud.miniBossNow') : t('hud.miniBossValue', { level: next, count: next - level }));
   }
 
-  /** Ammo counter once there is a magazine. */
+  /** Ammo counter once there is a magazine; Santa Adventure never runs out. */
   #arsenal(world: World): void {
     const a = world.run.arsenal;
-    this.#ammoItem.hidden = a.capacity === 0;
+    this.#ammoItem.hidden = a.capacity === 0 || world.run.santa !== null;
     if (a.capacity > 0) setText(this.#ammo, `${a.bullets} / ${a.capacity}`);
     this.#noseBeam(world);
   }

@@ -54,6 +54,7 @@ const ERROR_TEXT: Partial<Record<AccountsErrorCode, StringKey>> = {
   passwordLength: 'auth.error.passwordLength',
   nicknameRejected: 'auth.error.nicknameRejected',
   linkInvalid: 'auth.error.linkInvalid',
+  noToken: 'auth.error.noToken',
   rateLimited: 'auth.error.rateLimited',
   unavailable: 'auth.error.unavailable',
   offline: 'auth.error.offline',

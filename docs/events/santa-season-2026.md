@@ -1,121 +1,82 @@
 # Santa Season 2026/27: Event Design
 
-Status on 2026-12-24: **planned, not built.** The game has the seasonal Santa
-ship only (`shared/seasonal-ships.ts`). The dates and Present rarities below
-are in `shared/santa-season-2026.ts`, which no game code uses yet. The text was
-saved from draft PR #173. The six decisions at the end belong to the owner;
-nothing here is approved for release until they are answered.
+Built in v0.81.0 for the season of 2026/27. **This season only moderators and
+admins can play it** (owner, 2026-12-26). `SANTA_ACCESS` in
+`shared/santa-season-2026.ts` opens it to every registered player.
 
-## Event calendar
+## Decisions of the Owner (2026-12-26)
 
-All event boundaries use **Europe/Zagreb** local time. The event starts at 00:00
-on 15 December 2026 and ends at 23:59 on 15 January 2027 (represented internally
-as the exclusive boundary 16 January 00:00).
+1. Only staff play this season; the owner opens the event to everyone later.
+2. Lives go back to three at midnight in Zagreb. Without lives the player waits
+   until the next day.
+3. The skill level of each day is fixed, see the table below.
+4. A run that is closed goes on later, also on another day. Each player has one
+   run.
+5. A Present is one point. The event has its own high score list.
+6. Of equal scores, the one reached first is ahead.
+7. The nickname token belongs to the account, cannot be given away and is used
+   only when the nickname really changes.
+8. A nickname cannot be changed without a token. Every registered player who
+   holds none gets one each 30 days. This holds for all players and all year.
+9. No achievements this season, while only staff play.
 
-Santa Sled is the event ship used **inside Santa Adventure**. It is not a
-separate mode or separate experience. Santa Adventure is a dedicated
-Survival-derived event run with its own score and highscore board.
+## Calendar
 
-## Entry and participation
+All boundaries are in **Europe/Zagreb** time. The event runs from 15 December
+2026, 00:00, to the end of 15 January 2027. The server reads the calendar
+(`shared/santa-season-2026.ts`) and sends the values to the game, so a changed
+clock on a device has no effect.
 
-- On game start during the event, show a seasonal greeting/modal with a short
-  welcome.
-- Offer Santa Adventure in Modern or Futuristic style.
-- An unauthenticated player may view the invitation, but must register or log in
-  before entering a ranked event run.
-- Santa Adventure starts Survival gameplay using the Santa Sled ship.
-- The event score and leaderboard must remain separate from normal Survival
-  scores and rankings.
+| Days                           | Skill level               |
+| ------------------------------ | ------------------------- |
+| 15 to 24 December              | 1 to 10, one a day        |
+| 25 December                    | 10                        |
+| 26 to 31 December              | 9, 8, 7, two days each    |
+| 1 January until noon           | 10                        |
+| 1 January from noon, 2 January | 6                         |
+| 3 to 10 January                | 5, 4, 3, 2, two days each |
+| 11 to 15 January               | 1                         |
 
-## Santa Sled rules
+## The Run
 
-- Unlimited projectiles.
-- Three starting lives.
-- Death consumes one life; the player resumes from the level on which they died.
-- Extra lives may be collected during gameplay.
-- Remaining lives reset to three at each daily reset. The design text mentions
-  both 23:59 and midnight; implementation interprets this as **00:00
-  Europe/Zagreb**, because it explicitly says midnight. This must be confirmed
-  before the reset is released.
-- On 15 December, all skills start at level 1.
-- Skills progress gradually toward their maximum. All skills are at maximum for
-  the full Christmas peak: 25 December 00:00 to 23:59.
-- From 26 December 00:00 skills decline gradually. The New Year peak overrides
-  that decline: all skills are at maximum on 1 January 00:00 to 11:59. Decline
-  resumes after 12:00.
-- All Santa Sled skill progression earned during the event is credited to the
-  player's regular progression and persists after the event.
+- An invitation opens once when the game starts, and again from a button on the
+  start screen. It shows the lives and skill of today, the player's Presents and
+  the high scores, and offers the Modern and the Futuristic style. The style and
+  the Santa ship are lent for the run; the player's own come back after it.
+- Survival levels, with the Santa ship at the skill level of the day in every
+  part and every weapon. A new day counts from the next level on.
+- Unlimited shots, three lives. A destroyed hull costs a life, and the level it
+  happened on begins again with a whole ship. Red Rockets (rarity 7) give a life,
+  up to nine.
+- No ship components and no Alien Laser appear. Repairs, supplies, stars, Save
+  and Load Tokens do, and the tokens stay after the event.
+- Badges earned with real use stay with the player. Weapon mastery itself belongs
+  to a run in this game (decision D-03), so it ends with the event.
+- The run counts for no other board, save slot or statistic.
 
-The precise interpolation curve for skill levels is not specified. Do not invent
-a curve or map continuous progress to individual component levels until the
-existing skill/progression model has been reconciled and the curve has been
-approved.
+## Collectables of the Event
 
-## Santa Adventure collectables
+- **Present:** 1 point. Rarity 8 at the start, in a straight line to 2 on 23
+  December, 23:59; 2 until 2 January, 23:59; then in a straight line toward 10.
+- **Last Chance:** from 15 January, 21:00, the rarity is 1 until the end.
+- **Nickname token:** rarity 7, from 31 December, 23:59, only for players who
+  hold none.
 
-- **Present:** starts at rarity 8; linearly decreases to rarity 2 by 23 December
-  23:59; stays at rarity 2 through 2 January 23:59; then increases gradually to
-  rarity 10 by the event end.
-- **Last Chance:** from 15 January 21:00 (three hours before event end), Present
-  rarity becomes 1 and remains 1 until the event ends. Present spawning is
-  disabled at the event end.
-- **Clean Identity Token:** rarity 7, maximum stored balance 1; available from
-  31 December 23:59. It is a permanent account token. From that timestamp,
-  nickname changes in the profile require and consume one token instead of using
-  the normal cooldown.
-- All upgrade collectables are disabled during Santa Adventure.
-- Repair collectables and consumables remain enabled.
-- Permanent collectables such as Save and Load Tokens are retained after the
-  event.
-- Santa seasonal collectables are event-scoped; the event's Gift/Present score
-  is not merged into regular score or highscore.
+## Server
 
-## Event milestones and achievements
+- `santa_runs` (migration `0016_santa_season.sql`) has one row per player and
+  season: Presents and when they were reached, lives and their day, level, and
+  the run at the start of its latest level.
+- A visit opens with `POST /santa/runs`. The game reports each Present, lost or
+  gained life and level start with `PUT /santa/runs`. Only the latest visit may
+  write; an older tab or device is told and stops.
+- A report with more Presents than the time of the visit allows is refused
+  (`presentsWithin` in `shared/santa-contract.ts`).
+- Known limit: the server trusts the reported lives between two midnights. For a
+  season that all players take part in, this should be reviewed first.
 
-- **Xmas Miracle 2026/27:** at least 20 minutes of verified active play during
-  the Christmas peak.
-- **Fresh Starter 2026/27:** at least 30 minutes of verified active play during
-  the New Year peak.
-- **Grinch 2026/27:** account registered before event start and no event
-  participation by event end.
-- **Santa's Right Hand 2026/27:** first place on the final event leaderboard.
-- **Elf of the Season 2026/27:** second place on the final event leaderboard.
-- **Santa's Little Helper 2026/27:** third place on the final event leaderboard.
+## Not Built
 
-Final placement achievements must be awarded from the authoritative server-side
-final standings after the event closes, not from client-submitted claims. Define
-tie-breaking and account eligibility before finalization.
-
-## Implementation and persistence boundaries
-
-- Use the existing Santa ship assets in Modern and Futuristic. Santa Sled is a
-  ship design within the Santa Adventure run.
-- Use an explicit event run type and dedicated event board; do not overload
-  normal Survival board IDs.
-- The server must validate event window, authenticated account, run mode, event
-  score, and one-time submission.
-- Persist event participation and peak active-play time server-side to prevent
-  client clock manipulation.
-- Keep normal player progression and permanent tokens in account persistence.
-  Keep event score and event achievements in event-specific storage.
-- The nickname token must be consumed atomically with the nickname update; a
-  failed nickname update must not consume it.
-- Do not award the Grinch achievement to accounts created during or after the
-  event.
-- Event end disables event entry and Present spawning; final standings and
-  placement achievements must remain queryable.
-
-## Decisions required before release
-
-1. Confirm daily life reset at 00:00 Europe/Zagreb (the source text also says
-   23:59).
-2. Approve the exact skill interpolation curve and the New Year peak override
-   behavior.
-3. Define tie-breaking for final event standings.
-4. Define whether a player can resume a Santa run after browser refresh/session
-   interruption, and whether event runs can be continued across daily life
-   resets.
-5. Define how Gift score is calculated relative to Present pickups (one point
-   per Present is the safest default, but is not assumed here).
-6. Confirm the Clean Identity Token is account-bound, non-transferable, and
-   consumed only when a nickname actually changes.
+The source design had six achievements (Xmas Miracle, Fresh Starter, Grinch,
+Santa's Right Hand, Elf of the Season, Santa's Little Helper). They wait for a
+season that is open to everyone (decision 9).

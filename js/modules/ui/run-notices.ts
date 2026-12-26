@@ -170,6 +170,18 @@ export function connectRunNotices(events: EventBus<GameEvents>, world: World, o:
       if (!isUpgrade(e.kind) || isComponentPickup(world, e.kind)) return;
       tell(upgradeCard(world, e.kind, o.kept()));
     }),
+    events.on('player:hit', (e) => {
+      if (world.run.santa === null || e.livesLeft === 0) return;
+      // The announcer has said that the life is lost.
+      o.show({ title: t('announce.lifeLost', { lives: e.livesLeft }), text: t('santa.lifeLost') });
+      o.say(t('santa.lifeLost'));
+    }),
+    events.on('collectable:collected', (e) => {
+      if (e.kind === 'present') o.say(t('santa.presentFound', { count: world.run.score }));
+    }),
+    events.on('nickToken:collected', () => {
+      tell({ title: t('santa.nickToken'), text: t('santa.nickTokenText') });
+    }),
     events.on('component:raised', (e) => {
       tell(componentCard(world, e.id, e.level, e.value, o.kept()));
     }),

@@ -46,12 +46,15 @@ const COLLECT_SOUND: Readonly<Record<CollectableKind, SoundId>> = {
   batteryPack: 'player-collect-star',
   batteryBank: 'collectable-life',
   saveToken: 'player-powerup',
-  loadToken: 'player-powerup',  structuralElement: 'player-powerup',
+  loadToken: 'player-powerup',
+  structuralElement: 'player-powerup',
   armourPlate: 'player-powerup',
   shieldGenerator: 'player-powerup',
   engineParts: 'player-powerup',
   starEnergy: 'collectable-life',
   alienLaser: 'player-powerup',
+  present: 'player-collect-star',
+  nickToken: 'player-powerup',
 };
 
 /** A combo chime plays each time the combo reaches a multiple of this. */

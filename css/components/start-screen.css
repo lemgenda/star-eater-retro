@@ -125,6 +125,11 @@ body[data-style="futuristic"] .intro-modes > .icon-action.button-primary {
   gap: 1rem;
 }
 
+/* The seasonal event, above the modes that are always there. */
+.intro-santa {
+  justify-self: start;
+}
+
 /* Boxes that fold on phones: ui/folds.ts. */
 [data-fold="closed"] > :not(.fold-head) {
   display: none;

@@ -2,7 +2,7 @@
  * @vitest-environment jsdom
  */
 import { describe, expect, it, vi } from 'vitest';
-import { LandscapePlay, type QueryWatch, type ScreenPort } from '../../js/modules/app/landscape-play.ts';
+import { LandscapePlay, onChosenRun, type QueryWatch, type ScreenPort } from '../../js/modules/app/landscape-play.ts';
 import { fakeScreen } from '../helpers/fake-screen.ts';
 
 class Query implements QueryWatch {
@@ -157,5 +157,24 @@ describe('LandscapePlay', () => {
     expect((screen as ReturnType<typeof fakeScreen>).calls).toEqual(['fullscreen', 'landscape', 'unlock', 'exit']);
     await play.leave();
     expect((screen as ReturnType<typeof fakeScreen>).calls).toHaveLength(4);
+  });
+});
+
+describe('onChosenRun', () => {
+  it('begins play when a run is chosen over the start screen, once, and not when it is only closed', () => {
+    const intro = document.createElement('dialog');
+    const play = { active: false };
+    const begin = vi.fn();
+    // As a real dialog starts; jsdom leaves it undefined.
+    intro.returnValue = '';
+    onChosenRun(intro, play, begin);
+    intro.dispatchEvent(new Event('close'));
+    expect(begin).not.toHaveBeenCalled();
+    intro.returnValue = 'santa';
+    intro.dispatchEvent(new Event('close'));
+    expect(begin).toHaveBeenCalledOnce();
+    play.active = true;
+    intro.dispatchEvent(new Event('close'));
+    expect(begin).toHaveBeenCalledOnce();
   });
 });

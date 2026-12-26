@@ -7,6 +7,7 @@
  */
 import type { MasteryTrack } from '../config/arsenal-schema.ts';
 import type { GameRules } from '../config/schemas.ts';
+import { withLent } from '../mastery/lent-mastery.ts';
 import { masteryValue } from '../mastery/mastery-curve.ts';
 import { hasMilestone } from '../mastery/mastery-tracker.ts';
 import type { World } from '../world/types.ts';
@@ -20,7 +21,7 @@ export const ionStats = (world: World): IonRules => {
 };
 
 const grown = (world: World, track: MasteryTrack, uses: number): number =>
-  masteryValue(track, uses, world.config.arsenal.masteryExponent);
+  masteryValue(track, withLent(world, track, uses), world.config.arsenal.masteryExponent);
 
 export interface IonPulseStats {
   readonly radius: number;
