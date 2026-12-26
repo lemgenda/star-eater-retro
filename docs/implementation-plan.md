@@ -377,6 +377,8 @@ Repository and hosting:
 - [x] Release report: `docs/tracking/completion-report.md`, Section 6.
 - [x] Owner approves, merges and deploys (v0.81.0, 2026-12-26).
 - [x] On the live site: files and boards.
+- [x] On a local copy of the server: every tier in Chromium, Firefox and WebKit
+      (v0.82.1).
 - [ ] On the live site, by the owner: sign-in at every tier, saved style and
       design.
 
@@ -496,6 +498,8 @@ Order of building, one pull request each:
       continue, load and restart, saving without a question while a place is
       free, "Mute music", the link to the Terms in How to play, and the plain
       list for small windows and large text.
+- [x] Faults that Firefox and WebKit showed, and the start window on the lowest
+      phones (v0.82.1).
 - [ ] Record holder on the right screen, amber lamp for guests on Survival, red
       lamp without a connection, the start window closed after a run, and the 26
       unused button pictures deleted (owner, 2026-12-26).

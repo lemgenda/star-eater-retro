@@ -192,11 +192,15 @@ body[data-style="retro"] {
 /* The frame is a picture of 448 by 276: the parts lie on its painted title, field and buttons. */
 @media (width >= 32rem) and (height >= 20rem) {
   body[data-style="futuristic"] .choice-popup {
-    width: min(calc(760 * var(--px)), calc(100vw - 24px), calc((100dvh - 12px) * 1.623));
+    --frame: min(calc(760 * var(--px)), calc(100vw - 24px), calc((100dvh - 12px) * 1.623));
+
+    width: var(--frame);
+
+    /* Written out: Safari gives a dialog no height from its aspect ratio. */
+    height: calc(var(--frame) * 276 / 448);
     border: 0;
     border-radius: 2px;
     background: url("../../assets/images/styles/futuristic/hud/hud-elements/info-confirmation-popup.webp") center / 100% 100% no-repeat;
-    aspect-ratio: 448 / 276;
   }
 
   body[data-style="futuristic"] .choice-form {

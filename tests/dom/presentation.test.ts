@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { connectAudio } from '../../js/modules/audio/audio-director.ts';
 import { MENU_THEME, playWhile, unlockOnFirstGesture, WINNER_THEME } from '../../js/modules/audio/menu-music.ts';
 import { EventBus } from '../../js/modules/core/event-bus.ts';
-import { GamepadInput, readSnapshot } from '../../js/modules/input/input-snapshot.ts';
+import { connectedPads, GamepadInput, readSnapshot } from '../../js/modules/input/input-snapshot.ts';
 import { KeyboardInput } from '../../js/modules/input/keyboard-input.ts';
 import { TouchInput } from '../../js/modules/input/touch-input.ts';
 import { DEFAULT_BINDINGS } from '../../js/modules/persistence/settings.ts';
@@ -284,6 +284,12 @@ describe('input', () => {
   const key = (type: 'keydown' | 'keyup', code: string, repeat = false): void => {
     window.dispatchEvent(new KeyboardEvent(type, { code, repeat }));
   };
+
+  it('plays on in a browser without gamepads', () => {
+    expect(connectedPads({})).toEqual([]);
+    const pads = [null];
+    expect(connectedPads({ getGamepads: () => pads })).toBe(pads);
+  });
 
   it('maps held keys to movement and presses to edges', () => {
     const { kb, actions } = keyboard();

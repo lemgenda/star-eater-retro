@@ -2,6 +2,7 @@
  * Above-the-fold boot: localise static text, show the start screen, then
  * lazy-load the game orchestrator (main.ts) and its stylesheet.
  */
+import './modules/config/zod-setup.ts';
 import { installCrashReporter } from './modules/core/crash-reporter.ts';
 import { errorContext, logger } from './modules/core/logger.ts';
 import { readSavedLocale } from './modules/persistence/saved-locale.ts';
