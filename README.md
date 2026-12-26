@@ -36,6 +36,21 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.78.0] - 2026-12-26
+
+#### Features & Architecture (v0.78.0)
+
+- **[FEAT] Boss and Enemy Showroom** (`sandbox/showroom.html`)
+  - **Mechanism**: shows every boss in each phase with all or one of its attacks,
+    and every enemy moving and attacking, in all three styles. The simulation and
+    the renderer are those of the game (`sandbox/showroom-world.ts`).
+  - **Control Planes**: style, phase, attack, number of enemies, flight of the
+    ship, slow motion and pause; linked from the ship sandbox.
+  - **Invariants & Config**: reads `data/bosses.json` and `data/enemies.json` and
+    changes neither. `tests/unit/sandbox-showroom-world.test.ts` runs every attack
+    of every phase; the browser gate opens all 21 in each style.
+  - **Status**: complete.
+
 ### [v0.77.0] - 2026-12-26
 
 #### Features & Architecture (v0.77.0)

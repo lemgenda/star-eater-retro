@@ -19,6 +19,19 @@ The sandbox draws with the modules of the game and keeps only its controls:
   game. Absorption, repair and armour belong to a Survival run and are left out.
 - The ship has the size of `data/game.json` at every rank.
 
+## Boss and enemy showroom
+
+`sandbox/showroom.html`, linked from "Showcase & Enemy Drones", shows one boss in
+one phase or one kind of enemy. `sandbox/showroom-world.ts` runs the simulation
+of the game and `sandbox/showroom.ts` draws it with the renderer of the game.
+
+- One attack can be picked alone. A phase starts with the change to it, as in the
+  game, and then holds; a boss cannot be beaten.
+- The ship flies by itself or follows the pointer. It takes hits as in the game,
+  with its lives filled up again. No stars and no bombs appear.
+- The numbers shown are those of `data/bosses.json` and `data/enemies.json`. The
+  page changes and saves nothing.
+
 ## Flight configuration
 
 `data/ship-flight.json` is the applied flight-tuning source of truth.

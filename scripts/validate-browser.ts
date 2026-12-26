@@ -30,6 +30,7 @@ import { MODERN_SHIP_DESIGN_IDS } from '../shared/ship-designs.ts';
 import { FUTURISTIC_SHEET_LAYER_ORDER } from '../shared/ship-presentation.ts';
 import { sandboxBots } from './sandbox-bots.ts';
 import { sandboxRoundTrip } from './sandbox-round-trip.ts';
+import { sandboxShowroom } from './sandbox-showroom.ts';
 
 const root = join(import.meta.dirname, '..');
 const AXE = join(root, 'node_modules', 'axe-core', 'axe.min.js');
@@ -1066,6 +1067,10 @@ async function sandbox(browser: Browser): Promise<void> {
     // and asset-mapper checks continue.
     await sandboxRoundTrip(page, root, check);
     await sandboxBots(page, check);
+    const showroom = await browser.newPage();
+    watch(showroom, 'sandbox/showroom.html');
+    await sandboxShowroom(showroom, origin, SHOTS, check);
+    await showroom.close();
     check(await page.locator('input[data-k="shield"]').inputValue() === '7', 'the upgrade sliders should survive the reloads.');
     for (const id of ['hull', 'shield', 'engine']) await setUpgrade('4. Core Ship Modules', id, '10');
     await setUpgrade('5. Projectile Weapon', 'projDmg', '10');
