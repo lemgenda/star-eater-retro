@@ -5,17 +5,6 @@
  * title, best score and footer are hidden; pause and mute float in the
  * top-right corner.
  */
-.rotate-hint {
-  display: none;
-}
-
-@media (orientation: portrait) {
-  html[data-play="touch"] .rotate-hint {
-    display: block;
-    color: var(--accent);
-  }
-}
-
 html[data-play="touch"] {
   .brand,
   .topbar-best,

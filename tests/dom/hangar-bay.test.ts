@@ -85,7 +85,7 @@ function open(over: Partial<Profile> = {}, options: Partial<HangarBayOptions> = 
   });
   const sound = vi.fn();
   const bay = new HangarBay({
-    config: config(), progress: defaultProfile, levels: noComponents, profile: () => current, save, click: sound, calm: () => false, wantsLandscape: () => true, ...options,
+    config: config(), progress: defaultProfile, levels: noComponents, profile: () => current, save, click: sound, calm: () => false, ...options,
   });
   bay.dialog.showModal();
   bay.show('futuristic', FuturisticOutfit);
@@ -269,15 +269,6 @@ describe('the Futuristic hangar', () => {
     bay.show('futuristic', FuturisticOutfit);
     expect(text('bay-ship-name')).toBe('Thunder');
   });
-
-  it('asks for a sideways phone unless the player stays upright or switched the lock off', () => {
-    const { bay } = open();
-    expect(bay.dialog.hasAttribute('data-upright')).toBe(false);
-    click('bay-stay');
-    expect(bay.dialog.hasAttribute('data-upright')).toBe(true);
-    loadIndexHtml();
-    expect(open({}, { wantsLandscape: () => false }).bay.dialog.hasAttribute('data-upright')).toBe(true);
-  });
 });
 
 describe('the place of the bubble', () => {
@@ -314,39 +305,33 @@ describe('the place of the bubble', () => {
 
 describe('the hangar button', () => {
   const door = (signedIn: boolean) => {
-    const turn = { open: vi.fn(() => Promise.resolve()), close: vi.fn(() => Promise.resolve()) };
-    const opened = new HangarDoor({
-      config: config(), modals: new ModalController(), turn, progress: defaultProfile, levels: noComponents, profile: () => (signedIn ? profile({}) : null),
-      save: () => Promise.resolve(), click: vi.fn(), calm: () => false, wantsLandscape: () => true,
+    return new HangarDoor({
+      config: config(), modals: new ModalController(), progress: defaultProfile, levels: noComponents, profile: () => (signedIn ? profile({}) : null),
+      save: () => Promise.resolve(), click: vi.fn(), calm: () => false,
     });
-    return { opened, turn };
   };
 
-  it.each(['futuristic', 'modern', 'retro'])('opens the window of %s and holds a phone sideways while it is open', async (style) => {
+  it.each(['futuristic', 'modern', 'retro'])('opens the window of %s', async (style) => {
     vi.useRealTimers();
     document.body.dataset['style'] = style;
-    const { opened, turn } = door(true);
+    const opened = door(true);
     const closed = opened.open();
     await opened.open();
     const bay = byId('dlg-bay', HTMLDialogElement);
     await vi.waitFor(() => { expect(bay.open).toBe(true); });
-    expect(turn.open).toHaveBeenCalledTimes(1);
-    expect(turn.close).not.toHaveBeenCalled();
     bay.close();
     await closed;
-    expect(turn.close).toHaveBeenCalledTimes(1);
   });
 
   it.each(['modern', 'futuristic'])('opens the list of values in %s without an account', async (style) => {
     vi.useRealTimers();
     document.body.dataset['style'] = style;
-    const { opened, turn } = door(false);
+    const opened = door(false);
     const closed = opened.open();
     const modal = byId('dlg-hangar', HTMLDialogElement);
     expect(modal.open).toBe(true);
     await vi.waitFor(() => { expect(byId('hangar-tables', HTMLElement).children.length).toBeGreaterThan(0); });
     modal.close();
     await closed;
-    expect(turn.open).not.toHaveBeenCalled();
   });
 });

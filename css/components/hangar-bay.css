@@ -574,10 +574,6 @@
   display: none;
 }
 
-.bay-turn {
-  display: none;
-}
-
 /* One column: upright tablets and narrow windows. */
 @media (width < 62.5rem) and (height >= 35rem), (width < 62.5rem) and (orientation: portrait) {
   .hangar-bay {
@@ -998,56 +994,5 @@
   .hangar-bay .bay-select {
     height: 40px;
     font-size: 13px;
-  }
-}
-
-/* A phone held upright first asks to be turned. */
-@media (width < 37.5rem) and (orientation: portrait) and (pointer: coarse) {
-  .hangar-bay:not([data-upright]) {
-    width: 100vw;
-    height: 100dvh;
-    max-height: none;
-    margin: 0;
-    border: 0;
-  }
-
-  .hangar-bay:not([data-upright]) .bay-stage {
-    display: none;
-  }
-
-  .hangar-bay:not([data-upright]) .bay-turn {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    align-items: center;
-    justify-content: center;
-    box-sizing: border-box;
-    min-height: 100%;
-    padding: 1.5rem;
-    font-size: 1.25rem;
-    font-weight: 700;
-    text-align: center;
-  }
-
-  .bay-turn p {
-    margin: 0;
-  }
-
-  .bay-turn-picture {
-    width: 7.5rem;
-    height: 7.5rem;
-    fill: none;
-    stroke: var(--bay-blue);
-    stroke-width: 4;
-  }
-
-  .hangar-bay .bay-turn .button {
-    min-width: 12.5rem;
-    min-height: 3rem;
-    padding: 0.5rem 1.25rem;
-    border: 2px solid var(--bay-line);
-    border-radius: 0.5rem;
-    background: var(--bay-ink);
-    font-size: 1rem;
   }
 }

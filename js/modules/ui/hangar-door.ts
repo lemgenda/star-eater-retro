@@ -3,7 +3,6 @@
  * weapon values. Each is a file of its own, fetched when a player first opens
  * it.
  */
-import type { LandscapeDialog } from '../app/landscape-dialog.ts';
 import { DEFAULT_VISUAL_STYLE, VISUAL_STYLE_IDS, type VisualStyleId } from '../../../shared/visual-styles.ts';
 import { byId } from './dom.ts';
 import type { HangarBay, HangarBayOptions } from './hangar-bay.ts';
@@ -13,7 +12,6 @@ import type { ModalController } from './modal-controller.ts';
 
 export interface HangarDoorOptions extends HangarBayOptions {
   readonly modals: ModalController;
-  readonly turn: Pick<LandscapeDialog, 'open' | 'close'>;
 }
 
 async function outfitOf(style: VisualStyleId): Promise<OutfitMaker> {
@@ -45,19 +43,12 @@ export class HangarDoor {
   }
 
   async #openBay(): Promise<void> {
-    // The browser allows fullscreen only right after the tap, so this comes before the download.
-    const turned = this.#o.turn.open();
-    try {
-      const style = VISUAL_STYLE_IDS.find((id) => id === document.body.dataset['style']) ?? DEFAULT_VISUAL_STYLE;
-      const [{ HangarBay: Bay }, Outfit] = await Promise.all([import('./hangar-bay.ts'), outfitOf(style)]);
-      this.#bay ??= new Bay(this.#o);
-      const closed = this.#o.modals.open(this.#bay.dialog, { dismissable: true });
-      this.#bay.show(style, Outfit);
-      await closed;
-    } finally {
-      await turned;
-      await this.#o.turn.close();
-    }
+    const style = VISUAL_STYLE_IDS.find((id) => id === document.body.dataset['style']) ?? DEFAULT_VISUAL_STYLE;
+    const [{ HangarBay: Bay }, Outfit] = await Promise.all([import('./hangar-bay.ts'), outfitOf(style)]);
+    this.#bay ??= new Bay(this.#o);
+    const closed = this.#o.modals.open(this.#bay.dialog, { dismissable: true });
+    this.#bay.show(style, Outfit);
+    await closed;
   }
 
   async #openModal(): Promise<void> {

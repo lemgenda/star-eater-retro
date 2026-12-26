@@ -385,8 +385,8 @@ Repository and hosting:
       Adventure: fixed (v0.89.2).
 - [x] On the live site: signing in and out, on the phone and the laptop (owner,
       2026-12-26).
-- [ ] On the live site, by the owner: sign-in at every tier, saved style and
-      design.
+- [x] On the live site, by the owner: sign-in, saved style and design (owner,
+      2026-12-26). Every tier was tried on a local copy (v0.82.1).
 
 **Done when** the live check has passed.
 
@@ -512,9 +512,11 @@ Order of building, one pull request each:
 - [x] Record holder on the right screen, amber lamp for guests on Survival, red
       lamp without a connection, the start window closed after a run, and the 26
       unused button pictures deleted (owner, 2026-12-26; v0.89.0).
-- [ ] Landscape for the entire game on phones and tablets, windows too. This
+- [x] Landscape for the entire game on phones and tablets, windows too. This
       replaces upright windows. Safari on iPhone cannot lock, so it gets the
-      request to turn the phone.
+      request to turn the phone (v0.90.0). To be tried on a real phone.
+- [x] The two heaviest pictures of the HUD, the fills of hull and laser, from
+      357 to 68 KiB (owner, 2026-12-26; v0.90.0).
 - [x] Windows more compact, with the windows of a run in the holoscreen and the
       steps of the account as pages; design approved by the owner on 2026-12-26
       (v0.85.0).
@@ -522,12 +524,12 @@ Order of building, one pull request each:
 - [ ] Pilot portraits that follow the style (section 3.2).
 - [x] "How to play" shows the picture of each item in the style that is on show
       (v0.85.0).
-- [ ] Settings show only what the device can use: no touch controls and no
+- [x] Settings show only what the device can use: no touch controls and no
       "Fullscreen and landscape during play" with only a mouse, no key bindings
       and no single-key shortcuts with only a touch screen. A device with both
       shows both, and hiding a setting never changes it. The owner checks it on
       a desktop, an Android phone and a laptop with a touch screen. Built in
-      v0.85.0; the check of the owner is open.
+      v0.85.0; checked by the owner on 2026-12-26.
 
 ### 3.1 Logo in three looks
 
@@ -596,6 +598,50 @@ game has neither, so the same behaviour is built on what is here:
 - **Until a picture is there,** and for guests, without a connection or when the
   daily free amount is used up, the present 8 x 8 creature is shown.
 - **Rights:** a style that the player has not unlocked gets no picture.
+- **Traits by lot** (asked for by the owner on 2026-12-26): the words of the
+  picture come from lists of traits. The seed draws one from each list, so the
+  same pilot comes back in every style. The lists are game content in
+  `data/`, checked by a schema; a new trait is one more word there.
+  - Race: human, alien, cyborg, robot.
+  - Hair, length: bald, shaved, short, buzz cut, military, long, braided, goth,
+    punk.
+  - Hair, colour: blond, brunette, dark, black, white, silver, purple, pink,
+    green, blue, colourful.
+  - Face: clean-shaven, mustache, goatee, designer beard, beard, long beard,
+    sideburns, small scar, big scar, horns, tentacles, elephant trunk, eye
+    patch, cigarette, Cuban cigar, sunglasses, glasses, futuristic visor.
+  - Headgear: none, pilot helmet with the visor up, pilot helmet with the visor
+    down, force field helmet, beret, French cap, military cap, kamikaze band,
+    astronaut suit, weird alien headset, silly alien hat.
+  - Skin: white, black, yellow, red, green, blue, pink, grey.
+  - Added on the owner's word to expand the lists (2026-12-26):
+    - Presents as: woman, man, androgynous.
+    - Age: young, middle-aged, veteran, very old.
+    - Build: slim, athletic, stocky, huge.
+    - Expression: confident grin, calm, stern, tired, laughing, suspicious,
+      raised eyebrow, battle cry.
+    - Kind of alien: reptile, insect, octopus, feline, plant, crystal, jelly,
+      big-eyed grey.
+    - Kind of robot: polished chrome, rusty junk, retro tin toy, sleek white
+      android, heavy war machine.
+    - Cyborg part: glowing eye, metal jaw, half a metal face, cables at the
+      neck.
+    - Suit: flight suit, leather jacket with a fur collar, armoured suit,
+      smuggler coat, dress uniform, patched mechanic overalls.
+    - Suit colour: orange, white, navy, black, crimson, olive, teal, gold.
+    - Detail: squadron patch, medals, dog tags, scarf, headphones, oxygen hose,
+      small robot on the shoulder, alien pet on the shoulder.
+    - Place: cockpit, hangar, nebula through a window, asteroid field, neon
+      space bar, planet with rings.
+    - Light: cool blue, warm orange, purple and teal neon, red alarm, starlight.
+- **Traits that fit together:** a drawn trait that cannot be seen or makes no
+  sense is left out, so the model gets no words that contradict each other. No
+  hair colour without hair, no beard or skin colour on a robot, nothing of the
+  face behind a closed visor, one thing over the eyes at a time. At most one
+  special thing of the face and one detail, so that the picture stays clear at
+  the size of a badge. Horns,
+  tentacles, a trunk and skin in red, green, blue or grey are for aliens;
+  humans get natural skin tones.
 - **Same pilot, not the same face:** the model has no memory of a face. Role,
   headgear and colours stay the same in the three styles; the features differ.
 - **Amount:** 10,000 neurons a day are free, for all uses of the account

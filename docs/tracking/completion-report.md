@@ -314,7 +314,9 @@ and removes nothing that an older version reads.
   midnights. Only staff play it now; look at this before it opens to everyone.
   On the live site a lost life stayed lost after the tab was closed and opened
   again (owner, 2026-12-26); three lives after midnight are still to be seen.
-- The Futuristic pictures are within 0.2 MiB of their budget.
+- The Futuristic pictures have 1 MiB of their budget left (v0.90.0).
+- Landscape for the whole game was tried in Chromium at phone sizes only; the
+  lock on a real Android phone and the request on an iPhone are to be seen.
 - The site and the Worker do not go live at the same moment. In between, Santa
   Adventure can say that the server does not answer.
 

@@ -470,3 +470,43 @@ body[data-style="retro"] .holo-tabs > button {
 .holo[data-view="sheet"] .holo-body {
   overflow: visible;
 }
+
+/* Typing on a sideways phone: only the field and the button of its form, above
+   the keyboard (ui/holo/typing-view.ts). */
+.holo[data-typing] :is(.holo-head, .holo-tabs),
+.holo[data-typing] .holo-body > :not(.holo-row, .form-error),
+.holo[data-typing] .holo-foot > :not([type="submit"]) {
+  display: none;
+}
+
+/* The other fields stay within reach of the "Next" key and of the check of the form. */
+.holo[data-typing] .holo-body > .holo-row:not(.is-typing) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.holo[data-typing] .holo-main {
+  grid-row: 1 / -1;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.holo[data-typing] .holo-page:not([hidden]) {
+  flex-direction: row;
+  align-items: center;
+}
+
+.holo[data-typing] .holo-body {
+  max-height: 100%;
+}
+
+.holo[data-typing] .is-typing {
+  border: 0;
+}
+
+.holo[data-typing] .is-typing > input {
+  flex: 1 1 12rem;
+}

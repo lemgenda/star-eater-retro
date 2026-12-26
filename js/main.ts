@@ -61,7 +61,6 @@ import { hangarLevels, hangarView, loadEndlessRun } from './modules/endless/endl
 import { HighScoreModal } from './modules/ui/high-score-modal.ts';
 import { Hud } from './modules/ui/hud.ts';
 import { MissionPanel } from './modules/ui/mission-panel.ts';
-import { LandscapeDialog } from './modules/app/landscape-dialog.ts';
 import { browserScreen, LandscapePlay, onChosenRun } from './modules/app/landscape-play.ts';
 import { AccountBar } from './modules/ui/account-bar.ts';
 import { IntroName } from './modules/ui/intro-name.ts';
@@ -81,6 +80,7 @@ import { RulesModal } from './modules/ui/rules-modal.ts';
 import { PauseWindow } from './modules/ui/pause-window.ts';
 import { StylePicker } from './modules/ui/style-picker.ts';
 import { chooseRun } from './modules/ui/start-menu.ts';
+import { TurnPrompt } from './modules/ui/turn-prompt.ts';
 import { isSantaChoice } from './modules/ui/santa-invitation.ts';
 import { SantaDoor } from './modules/app/santa-door.ts';
 import { createScenes } from './modules/scenes/scene-setup.ts';
@@ -281,10 +281,13 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
       },
     });
   };
+  /** After a change of the settings: hold the screen sideways, or give it back. Set once play is wired. */
+  let syncScreen = (): void => undefined;
   const changeSettings = (next: Settings): void => {
     settings = next;
     saveSettings(storage, settings);
     applySettings();
+    syncScreen();
     detach(accountBar?.syncEmailLocale(next.locale), 'accounts.emailLocaleRejected');
   };
   wireAdminTestRun({ get: () => settings, change: changeSettings });
@@ -530,23 +533,44 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
   const togglePause = (): void => {
     pauseWindow.open();
   };
+  const touchScreen = window.matchMedia('(pointer: coarse)');
+  const portrait = window.matchMedia('(orientation: portrait)');
   const landscape = new LandscapePlay({
     root: document.documentElement,
     screen: browserScreen,
-    touch: window.matchMedia('(pointer: coarse)'),
-    portrait: window.matchMedia('(orientation: portrait)'),
+    touch: touchScreen,
+    portrait,
     lockEnabled: () => settings.landscapeLock,
     pause: togglePause,
   });
   session.fsm.onChange((_from, to) => {
     if (to === 'title') {
       santa?.left();
-      detach(landscape.leave(), 'play.leaveRejected');
+      landscape.leave();
     }
     // Resume is a tap: the moment the browser allows fullscreen again.
     if (to === 'playing') detach(landscape.play(), 'play.turnRejected');
-    if (to === 'choosing' || to === 'over' || to === 'victory') detach(landscape.rest(), 'play.restRejected');
   });
+  // The browser gives the full screen and the lock only from a tap, so every tap may ask for them.
+  document.addEventListener('click', () => {
+    detach(landscape.hold(), 'play.holdRejected');
+  });
+  const turnPrompt = new TurnPrompt({
+    touch: touchScreen,
+    portrait,
+    wanted: () => settings.landscapeLock,
+    canTurn: browserScreen.canLock(),
+    turn: () => {
+      detach(landscape.hold(), 'play.holdRejected');
+    },
+    stay: () => {
+      changeSettings({ ...settings, landscapeLock: false });
+    },
+  });
+  syncScreen = () => {
+    turnPrompt.sync();
+    if (!settings.landscapeLock) detach(landscape.release(), 'play.releaseRejected');
+  };
   const toggleMute = (): void => {
     changeSettings({ ...settings, muted: !settings.muted });
   };
@@ -695,7 +719,6 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
   const hangarDoor = new HangarDoor({
     config,
     modals,
-    turn: new LandscapeDialog({ screen: browserScreen, touch: window.matchMedia('(pointer: coarse)'), lockEnabled: () => settings.landscapeLock }),
     progress: () => hangarView(storage, config.endless),
     levels: () => hangarLevels(storage, config),
     profile: () => accountBar?.profile ?? null,
@@ -704,7 +727,6 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
       audio.play('ui-metal-click');
     },
     calm: () => settings.reducedMotion || window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-    wantsLandscape: () => settings.landscapeLock,
   });
   const openHangar = (): void => {
     detach(hangarDoor.open(), 'hangar.openRejected');

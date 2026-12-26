@@ -30,8 +30,6 @@ export interface HangarBayOptions {
   /** The metallic click of the ship arrows. */
   readonly click: () => void;
   readonly calm: () => boolean;
-  /** The player's `landscapeLock` setting: without it the window never asks to turn the phone. */
-  readonly wantsLandscape: () => boolean;
 }
 
 const button = (id: string): HTMLButtonElement => byId(id, HTMLButtonElement);
@@ -69,11 +67,7 @@ export class HangarBay {
       if (this.#outfit !== null) this.#outfit.held = !this.#outfit.held;
       this.#drawHold();
     });
-    this.#on('bay-stay', () => {
-      this.#keepUpright(true);
-      this.#place();
-    });
-    for (const id of ['bay-close', 'bay-turn-close']) this.#on(id, () => { this.dialog.close(); });
+    this.#on('bay-close', () => { this.dialog.close(); });
     this.#select.addEventListener('click', () => {
       detach(this.#save(), 'hangar.saveRejected');
     });
@@ -107,7 +101,6 @@ export class HangarBay {
     byId('bay-effects', HTMLElement).hidden = style !== 'futuristic';
     byId('bay-colours', HTMLElement).hidden = style === 'futuristic';
     this.#part = null;
-    this.#keepUpright(!this.#o.wantsLandscape());
     this.#say('', false);
     outfit.open();
     this.#drawShip();
@@ -116,10 +109,6 @@ export class HangarBay {
 
   #on(id: string, action: () => void): void {
     button(id).addEventListener('click', action);
-  }
-
-  #keepUpright(upright: boolean): void {
-    this.dialog.toggleAttribute('data-upright', upright);
   }
 
   #changeShip(direction: -1 | 1): void {

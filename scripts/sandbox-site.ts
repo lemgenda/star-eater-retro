@@ -1,14 +1,26 @@
 /** Browser gate: the staff tools work as built files of the website, under its security policy. */
 import { join } from 'node:path';
-import type { Page } from 'playwright';
+import type { Page, Request } from 'playwright';
 import { gameSetup } from '../tests/helpers/game-setup.ts';
 import { VISUAL_STYLE_IDS } from '../shared/visual-styles.ts';
 import { serveGameSetup } from './serve-game-setup.ts';
 
 type Check = (condition: boolean, message: string) => void;
 
+/** Lets the page finish what it is loading: leaving earlier would cancel a picture, which counts as a failed request. */
+function loads(page: Page): () => Promise<void> {
+  const open = new Set<Request>();
+  page.on('request', (request) => { open.add(request); });
+  page.on('requestfinished', (request) => { open.delete(request); });
+  page.on('requestfailed', (request) => { open.delete(request); });
+  return async () => {
+    while (open.size > 0) await Promise.race([page.waitForEvent('requestfinished'), page.waitForEvent('requestfailed')]);
+  };
+}
+
 export async function sandboxSite(page: Page, origin: string, shots: string, check: Check): Promise<void> {
   await serveGameSetup(page, gameSetup({ maxSpeed: 420 }));
+  const loaded = loads(page);
   const saved: unknown[] = [];
   await page.route('**/api/v1/admin/game-setups', async (route) => {
     saved.push(route.request().postDataJSON());
@@ -51,11 +63,13 @@ export async function sandboxSite(page: Page, origin: string, shots: string, che
   }
   await page.setViewportSize({ width: 1280, height: 720 });
 
+  await loaded();
   await page.locator('a[href="./showroom.html"]').evaluate((link) => { (link as HTMLAnchorElement).click(); });
   await page.waitForFunction(() => 'showroom' in window);
   for (const style of VISUAL_STYLE_IDS) {
     await page.locator('#show-style').selectOption(style);
     await page.waitForFunction((wanted) => document.body.dataset['style'] === wanted, style);
+    await loaded();
   }
   await page.screenshot({ path: join(shots, 'site-showroom.png') });
   check(await page.locator('#show-who option').count() === 21, 'the built showroom should offer every boss and enemy.');
