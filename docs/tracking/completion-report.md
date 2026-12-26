@@ -251,9 +251,9 @@ command.
 
 ## 4. Assets
 
-- 644 files; 580 are `active`, 13 unused. Totals are in
+- 649 files; 580 are `active`, 18 unused. Totals are in
   `docs/assets/README.md`.
-- 520 files have no recorded licence. The origin of 170 is unverified. An
+- 525 files have no recorded licence. The origin of 170 is unverified. An
   origin that the owner confirmed is not a licence.
 - The Futuristic files in use are 14.97 MiB; the owner set the budget to
   15 MiB on 2026-12-24. The six hangar films are 5.38 MiB, with a budget of
@@ -264,11 +264,10 @@ command.
 The full list is in `docs/implementation-plan.md`, Phase 10. Those that hold up
 the next steps:
 
-1. **Licences:** the 520 files above, and the origin of 170 of them.
+1. **Licences:** the 525 files above, and the origin of 170 of them.
 2. **Enemy beam files:** say how the eight images replaced on 2026-12-24 were
    made.
-3. **Modern effects:** accept or replace the ion ring and the transition ring.
-4. **GitHub:** protect `main`; it was not protected on 2026-12-26.
+3. **GitHub:** protect `main`; it was not protected on 2026-12-26.
 
 ## 6. Release checklist
 

@@ -9447,6 +9447,86 @@
       "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
     },
     {
+      "id": "asset.images-styles-futuristic-collectables-nick-changer-token-webp",
+      "name": "Nick Changer Token",
+      "path": "assets/images/styles/futuristic/collectables/nick_changer_token.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "collectibles",
+      "subcategory": "collectables",
+      "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 25264,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "unused",
+      "usageReferences": [],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": null,
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Kept for an item of Santa Adventure, which is not built (owner, 2026-12-26). Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
+    },
+    {
+      "id": "asset.images-styles-futuristic-collectables-present-webp",
+      "name": "Present",
+      "path": "assets/images/styles/futuristic/collectables/present.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "collectibles",
+      "subcategory": "collectables",
+      "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 27156,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "unused",
+      "usageReferences": [],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": null,
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Kept for an item of Santa Adventure, which is not built (owner, 2026-12-26). Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
+    },
+    {
       "id": "asset.images-styles-futuristic-collectables-purple-star-webp",
       "name": "Purple Star",
       "path": "assets/images/styles/futuristic/collectables/purple_star.webp",
@@ -13944,6 +14024,78 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
+    },
+    {
+      "id": "asset.images-styles-modern-collectables-nick-changer-token-svg",
+      "name": "Nick Changer Token",
+      "path": "assets/images/styles/modern/collectables/nick_changer_token.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": "collectables",
+      "description": "Owner-supplied modern asset; technical dimensions and runtime use require verification.",
+      "dimensions": null,
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 394,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "unused",
+      "usageReferences": [],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": null,
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Kept for an item of Santa Adventure, which is not built (owner, 2026-12-26). Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
+    },
+    {
+      "id": "asset.images-styles-modern-collectables-present-svg",
+      "name": "Present",
+      "path": "assets/images/styles/modern/collectables/present.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": "collectables",
+      "description": "Owner-supplied modern asset; technical dimensions and runtime use require verification.",
+      "dimensions": null,
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 397,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Owner-confirmed Iconify-derived Modern asset; exact icon, collection, licence and source match are unverified. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "unused",
+      "usageReferences": [],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": null,
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Kept for an item of Santa Adventure, which is not built (owner, 2026-12-26). Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
     },
     {
       "id": "asset.images-styles-modern-collectables-shield-generator-svg",
@@ -26533,6 +26685,46 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "The icon on a coin drawn for this project; geometry of the icon unchanged. The collection states Apache 2.0; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.collectables.solid.collectable-nick-changer-token",
+      "name": "collectable-nick-changer-token",
+      "path": "assets/images/styles/modern/collectables/solid/collectable-nick-changer-token.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Modern collectable icon (fa6-solid:user-pen)",
+      "dimensions": {
+        "width": 100,
+        "height": 100,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 752,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon fa6-solid:user-pen (Font Awesome 6 Solid). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "unused",
+      "usageReferences": [],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Kept for an item of Santa Adventure, which is not built (owner, 2026-12-26). The icon on a coin drawn for this project; geometry of the icon unchanged. The collection states CC BY 4.0; see asset-provenance.json. Prepared for an item the game does not have yet."
     },
     {
       "id": "images.styles.modern.projectiles.shot-teal",

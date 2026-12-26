@@ -50,6 +50,16 @@ cascade layers. A gamepad is optional (Gamepad API).
     full, an empty and a switched-off shield.
   - **Status**: complete.
 
+- **[FEAT] Pictures of the Present and the Nickname Token Are Back**
+  (`docs/assets/asset-manifest.json`)
+  - **Mechanism**: the owner decided that both are items. The five pictures that
+    v0.76.10 deleted are restored from the git history, with their records.
+  - **Control Planes**: none yet; both belong to Santa Adventure, which is not
+    built. The game does not load the Futuristic ones until then.
+  - **Invariants & Config**: eight answers of the owner are in Phase 10 of the
+    plan.
+  - **Status**: complete.
+
 #### Bug Fixes & Pathologies (v0.76.11)
 
 - **[PATHOLOGY-NEW] An Ion Pulse of the Sandbox Mixed Up the Bots**

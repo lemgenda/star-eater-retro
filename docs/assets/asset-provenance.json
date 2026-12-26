@@ -5690,6 +5690,72 @@
       "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
     },
     {
+      "path": "assets/images/styles/futuristic/collectables/nick_changer_token.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 25264,
+      "sha256": "d8fccc0c25dbe2d87030373caa31dea4427395b2894e78b32a41a4b0640f2d7b",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
+      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "evidence": [
+        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
+      ],
+      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "Underlying Iconify collection and icon are unknown.",
+        "Applicable source-set licence and required attribution are unknown.",
+        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+      ],
+      "verificationDate": "2026-12-22",
+      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+    },
+    {
+      "path": "assets/images/styles/futuristic/collectables/present.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 27156,
+      "sha256": "ee7ffa7ffc7f71de435be0b92ebeecc8293ffd48251ec5a73f53bb82082e4c10",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
+      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "evidence": [
+        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
+        "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
+      ],
+      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Owner statement only; source icon identification, visual comparison, and transformation analysis were not established.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "Underlying Iconify collection and icon are unknown.",
+        "Applicable source-set licence and required attribution are unknown.",
+        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+      ],
+      "verificationDate": "2026-12-22",
+      "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
+    },
+    {
       "path": "assets/images/styles/futuristic/collectables/purple_star.webp",
       "category": "futuristic",
       "fileType": "webp",
@@ -15307,6 +15373,120 @@
       "creationClassification": "owner-claimed Iconify-derived asset; individual source identity and modification status unverified"
     },
     {
+      "path": "assets/images/styles/modern/collectables/nick_changer_token.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 394,
+      "sha256": "12448428070f5f8f6e55e0f3906f89d9e9f199cfea9089a9fc02cbf0ec2e967a",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Iconify, with Santa exception (owner-confirmed set-level source)",
+      "ownerProvenanceStatement": "Owner confirms Modern assets originate from free Iconify icons, except the Santa ship avatar which was generated by a Gemini agent from owner prompts. Individual Iconify source identities and collection licences are not established unless the file itself contains a primary attribution notice.",
+      "evidence": [
+        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
+        "File metadata and embedded comments recorded below"
+      ],
+      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Local SVG XML and embedded metadata inspected. No official Iconify source corpus was available for geometry comparison; no source match is asserted.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "Specific Iconify collection and icon name are unknown.",
+        "No official source geometry comparison was possible in the available environment.",
+        "Source licence and required attribution cannot be determined until a source match is established."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 24 24",
+        "width": "24",
+        "height": "24",
+        "elementCounts": {
+          "circle": 1,
+          "path": 2,
+          "svg": 1
+        },
+        "pathCount": 2,
+        "pathDataCharacterCount": 153,
+        "fillStrokeValues": [
+          "currentColor",
+          "none"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-22",
+      "creationClassification": "owner-claimed Iconify-derived asset; individual source identity and modification status unverified"
+    },
+    {
+      "path": "assets/images/styles/modern/collectables/present.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 397,
+      "sha256": "357f3c32b11196fdbffb02349d21b447290b62cf4be84c63fa381dfb66453b03",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Iconify, with Santa exception (owner-confirmed set-level source)",
+      "ownerProvenanceStatement": "Owner confirms Modern assets originate from free Iconify icons, except the Santa ship avatar which was generated by a Gemini agent from owner prompts. Individual Iconify source identities and collection licences are not established unless the file itself contains a primary attribution notice.",
+      "evidence": [
+        "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
+        "File metadata and embedded comments recorded below"
+      ],
+      "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Local SVG XML and embedded metadata inspected. No official Iconify source corpus was available for geometry comparison; no source match is asserted.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "Specific Iconify collection and icon name are unknown.",
+        "No official source geometry comparison was possible in the available environment.",
+        "Source licence and required attribution cannot be determined until a source match is established."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 24 24",
+        "width": "24",
+        "height": "24",
+        "elementCounts": {
+          "path": 3,
+          "rect": 1,
+          "svg": 1
+        },
+        "pathCount": 3,
+        "pathDataCharacterCount": 126,
+        "fillStrokeValues": [
+          "currentColor",
+          "none"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-22",
+      "creationClassification": "owner-claimed Iconify-derived asset; individual source identity and modification status unverified"
+    },
+    {
       "path": "assets/images/styles/modern/collectables/shield_generator.svg",
       "category": "modern",
       "fileType": "svg",
@@ -20276,6 +20456,64 @@
         "transformCount": 1,
         "transforms": [
           "translate(22 22) scale(2.3333)"
+        ],
+        "groupCount": 1,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/collectables/solid/collectable-nick-changer-token.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 752,
+      "sha256": "b054241510808583e08c5f46c43938430a2a3579f650fa7e52cf0dd89881ea30",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Font Awesome 6 Solid",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon fa6-solid:user-pen fetched from the Iconify API on 2026-12-24; Iconify lists the collection as CC BY 4.0"
+      ],
+      "sourceUrl": "https://github.com/FortAwesome/Font-Awesome",
+      "originalAssetName": "fa6-solid:user-pen",
+      "originalCreator": "Font Awesome",
+      "iconSet": "Font Awesome 6 Solid",
+      "collectionPrefix": "fa6-solid",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from the named icon and set on a coin drawn for this project.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The licence file of the source repository was not read; the licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 100 100",
+        "width": "100",
+        "height": "100",
+        "elementCounts": {
+          "circle": 2,
+          "g": 1,
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 457,
+        "fillStrokeValues": [
+          "#10131f",
+          "#fff",
+          "none"
+        ],
+        "transformCount": 1,
+        "transforms": [
+          "translate(22 27.6) scale(0.0875)"
         ],
         "groupCount": 1,
         "clipPathCount": 0,
