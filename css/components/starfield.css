@@ -15,15 +15,16 @@
 }
 
 /*
- * The field is 16:9, whatever room the frame has: the background crosses its
- * edge, a thin line marks where the ship has to stop.
+ * The field is 16:9, whatever room the frame has. The background crosses its
+ * edge; a line and the dark beyond it show where the ship has to stop.
  */
 .arena-canvas {
   position: relative;
   width: auto;
   aspect-ratio: 16 / 9;
   margin-inline: auto;
-  outline: 1px solid var(--surface-2);
+  outline: 2px solid rgb(110 130 220 / 60%);
+  box-shadow: 0 0 0 100vmax rgb(5 5 15 / 72%);
 }
 
 .nebula,

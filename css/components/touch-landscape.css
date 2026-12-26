@@ -113,11 +113,6 @@
       margin-inline: auto;
     }
 
-    /* The edge of the field, which the background crosses. */
-    .arena-canvas {
-      outline: 1px solid var(--surface-2);
-    }
-
     /* The star countdowns: the top left corner of the field, clear of the gauges beside it. */
     .game > .powers > .power:is([data-dial="green"], [data-dial="blue"]) {
       position: absolute;
