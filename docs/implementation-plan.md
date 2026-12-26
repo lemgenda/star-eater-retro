@@ -193,11 +193,12 @@ deviation.
 
 Automated tests exist for most of this; the look on screen is not checked.
 
-- [ ] The browser sometimes stopped the page in the Futuristic style (access
+- [x] Closed as not reproducible (owner, 2026-12-26), cause not found: the
+      browser sometimes stopped the page in the Futuristic style (access
       violation in the page process, Chrome 159 and Chromium 153, one computer).
       Seen a few times on 2026-12-25, then not in 298 loads of v0.76.0 and 48 of
       v0.75.0, up to ten games at once, so the trigger and the versions are not
-      known. Taken up again when it is seen or a crash report is there.
+      known. Opened again when it is seen or a crash report is there.
 - [x] Autopilot (F9): players do not get it (owner, 2026-12-25). It works on the
       development server only; the website is built without it (v0.76.2).
 - [x] A thin line above the Thunder ship: a strip of the next row of its sheet.
@@ -269,8 +270,9 @@ is still open here.
       the real result, including an empty and a switched-off shield (v0.76.11).
 - [x] Ship editor: move single modules and change their order, without moving
       the points where shots start (v0.77.0).
-- [ ] Boss showroom: every boss, phase and attack in three styles.
-- [ ] Enemy showroom: every enemy, its movement and attack in three styles.
+- [x] Boss showroom: every boss, phase and attack in three styles (v0.78.0).
+- [x] Enemy showroom: every enemy, its movement and attack in three styles
+      (v0.78.0).
 - [ ] Sandbox button for signed-in staff, in a new tab.
 - [ ] Saving a configuration for the game: checked on the server, admins only,
       with a log and a way back.

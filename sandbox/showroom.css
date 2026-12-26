@@ -1,0 +1,96 @@
+.showroom {
+  display: grid;
+  grid-template-columns: minmax(16rem, 20rem) minmax(0, 1fr);
+  gap: 1rem;
+  height: 100dvh;
+  padding: 1rem;
+}
+
+.showroom-panel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.6rem 0.8rem;
+  align-content: start;
+  align-items: center;
+  overflow-y: auto;
+  font-size: 0.9rem;
+}
+
+/* The controls look the same in every style; only the arena changes. */
+.showroom-panel,
+.showroom-panel :is(h1, h2, select, input, button) {
+  font-family: system-ui, sans-serif;
+}
+
+.showroom-panel > :is(h1, h2, p, dl, .showroom-buttons) {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.showroom-panel h1 {
+  font-size: 1.2rem;
+}
+
+.showroom-panel h2 {
+  font-size: 1rem;
+}
+
+.showroom-panel :is(select, input[type="number"]) {
+  min-width: 0;
+  min-height: 2rem;
+}
+
+.showroom-panel input[type="checkbox"] {
+  justify-self: start;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.showroom-panel [hidden] {
+  display: none;
+}
+
+.showroom-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.showroom-panel dl {
+  display: grid;
+  grid-template-columns: minmax(0, 7rem) minmax(0, 1fr);
+  gap: 0.2rem 0.8rem;
+  font-size: 0.8rem;
+}
+
+.showroom-panel dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The arena of the game without the rows above it. */
+.showroom-stage .game {
+  max-width: none;
+  padding: 0;
+}
+
+.showroom-stage .game > :not(.arena),
+.showroom-stage .arena > :is(.cutscene, .notice, .touch-controls) {
+  display: none;
+}
+
+.showroom-stage .game > .arena {
+  width: min(100%, (100dvh - 2rem) * 16 / 9);
+  max-height: none;
+}
+
+@media (width <= 50rem) {
+  .showroom {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+  }
+
+  .showroom-stage {
+    order: -1;
+  }
+}

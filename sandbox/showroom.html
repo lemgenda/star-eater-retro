@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Boss and enemy showroom</title>
+<link rel="stylesheet" href="../css/above-the-fold.css">
+<link rel="stylesheet" href="./showroom.css">
+<script type="module" src="./showroom.ts"></script>
+<!-- After the files of this page: the markup of the game names its own from the project folder. -->
+<base href="../">
+</head>
+<body>
+<main class="showroom">
+  <form class="showroom-panel" id="showroom-form">
+    <h1>Boss and enemy showroom</h1>
+    <p>Everything here moves and attacks by the rules of the game.</p>
+    <label for="show-style">Style</label>
+    <select id="show-style">
+      <option value="retro">Retro</option>
+      <option value="modern">Modern</option>
+      <option value="futuristic">Futuristic</option>
+    </select>
+    <label for="show-who">On show</label>
+    <select id="show-who"></select>
+    <label for="show-phase">Phase</label>
+    <select id="show-phase">
+      <option value="1">1: from full health</option>
+      <option value="2">2</option>
+      <option value="3">3</option>
+    </select>
+    <label for="show-count">How many</label>
+    <input id="show-count" type="number" min="1" max="6" value="1">
+    <label for="show-attack">Attack</label>
+    <select id="show-attack"></select>
+    <label for="show-enraged">Enraged</label>
+    <input id="show-enraged" type="checkbox">
+    <label for="show-path">The ship</label>
+    <select id="show-path">
+      <option value="circle">Flies in a circle</option>
+      <option value="still">Stays below</option>
+      <option value="pointer">Follows the pointer</option>
+    </select>
+    <label for="show-speed">Speed</label>
+    <select id="show-speed">
+      <option value="1">As in the game</option>
+      <option value="0.5">Half</option>
+      <option value="0.2">One fifth</option>
+      <option value="0">Paused</option>
+    </select>
+    <div class="showroom-buttons">
+      <button type="button" class="button" id="show-attack-now">Attack now</button>
+      <button type="button" class="button" id="show-restart">Start again</button>
+    </div>
+    <h2>Its numbers</h2>
+    <dl id="show-numbers"></dl>
+    <p><a href="sandbox/starship-sandbox.html">Back to the ship sandbox</a></p>
+  </form>
+  <div class="showroom-stage" id="showroom-stage"></div>
+</main>
+</body>
+</html>
