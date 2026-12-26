@@ -27,7 +27,7 @@
     <link rel="icon" href="./assets/images/design/logo-B210wa-0.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="./assets/images/branding/apple-touch-icon-D4m5gvD4.webp">
     <link rel="preload" href="./assets/fonts/press-start-2p-400-latin-_wFEWmAB.woff2" as="font" type="font/woff2" crossorigin>
-    <script type="module" crossorigin src="./js/main-C7jsKPt6.js"></script>
+    <script type="module" crossorigin src="./js/main-BCSNofI7.js"></script>
     <link rel="stylesheet" crossorigin href="./css/main-CqZc8cPr.css">
   </head>
   <body>
@@ -266,6 +266,7 @@
         </p>
         <div class="intro-actions" id="intro-actions">
           <div class="intro-play" id="intro-play">
+            <button type="button" class="button intro-santa" id="intro-santa" hidden data-i18n="santa.heading">Santa Adventure</button>
             <div class="intro-modes">
               <button type="submit" value="campaign" class="button icon-action button-primary" id="intro-start" data-icon="campaign"><span class="button-label" data-i18n="intro.start">Start campaign</span></button>
               <button type="submit" value="endless" class="button icon-action" id="intro-endless" data-icon="survival"><span class="button-label" data-i18n="intro.endless">Start Survival</span></button>
@@ -292,6 +293,22 @@
           </div>
         </div>
       </form>
+    </dialog>
+
+    <dialog id="dlg-santa" class="modal" aria-labelledby="santa-title" aria-describedby="santa-body">
+      <form method="dialog" class="modal-body">
+        <h2 id="santa-title" data-i18n="santa.heading">Santa Adventure</h2>
+        <p id="santa-body" data-i18n="santa.body">Santa needs a pilot. Fly his ship through Survival, never run out of shots, and collect every Present you find. You have three lives a day, and a lost life takes you back to the start of the level.</p>
+        <p id="santa-message" role="status"></p>
+        <dl class="run-summary" id="santa-facts"></dl>
+        <div class="santa-board" id="santa-board"></div>
+        <div class="modal-actions">
+          <button type="submit" value="cancel" class="button" id="santa-later" data-i18n="santa.later">Not now</button>
+          <button type="submit" value="santa-modern" class="button" id="santa-modern" data-santa-play disabled data-i18n="santa.playModern">Play in Modern</button>
+          <button type="submit" value="santa-futuristic" class="button button-primary" id="santa-futuristic" data-santa-play disabled data-i18n="santa.playFuturistic">Play in Futuristic</button>
+        </div>
+      </form>
+      <button type="button" class="modal-close" data-icon="close"><span class="button-label" data-i18n="settings.close">Close</span></button>
     </dialog>
 
     <dialog id="dlg-opt-out" class="modal" aria-labelledby="opt-out-title" aria-describedby="opt-out-body">
@@ -433,6 +450,7 @@
           <button type="button" role="tab" class="tab" id="tab-weekly" aria-controls="scores-panel" aria-selected="false" tabindex="-1" data-board="weekly" data-i18n="scores.weekly">Weekly</button>
           <button type="button" role="tab" class="tab" id="tab-assist" aria-controls="scores-panel" aria-selected="false" tabindex="-1" data-board="assist" data-i18n="scores.assist">Assist</button>
           <button type="button" role="tab" class="tab" id="tab-device" aria-controls="scores-panel" aria-selected="false" tabindex="-1" data-board="device" data-i18n="scores.device">This device</button>
+          <button type="button" role="tab" class="tab" id="tab-santa" aria-controls="scores-panel" aria-selected="false" tabindex="-1" data-board="santa" hidden data-i18n="santa.heading">Santa Adventure</button>
         </div>
         <div id="scores-panel" role="tabpanel" aria-labelledby="tab-campaign" tabindex="0">
           <p id="scores-status" role="status"></p>
