@@ -4,7 +4,7 @@
  * this layer reads them and paints.
  */
 import type { RetroHudIcon } from './retro-hud-icons.ts';
-import { blocks, gauge, HUD_PIXEL, HUD_SLOT, icon, label, plate, rankSign, slots, stripes, type Box } from './retro-hud-parts.ts';
+import { blocks, gauge, hudFont, HUD_PIXEL, HUD_SLOT, icon, label, plate, rankSign, slots, stripes, type Box } from './retro-hud-parts.ts';
 
 const HUD_SELECTOR = '.hud-item, .power, .boss-bar';
 const TEXT = '#f5f5f5';
@@ -221,6 +221,16 @@ export class RetroHudLayer {
   #words(item: HTMLElement, box: Box, size: number): void {
     plate(this.#ctx, box, '#6e7895');
     const words = [shownText(item, '.hud-label'), shownText(item, '.hud-value'), item.querySelector<HTMLElement>('.hud-goal:not([hidden])')?.textContent];
-    label(this.#ctx, words.filter((word) => word !== null && word !== undefined).join(' '), box, size, TEXT);
+    this.#ctx.font = hudFont(size);
+    const lines: string[] = [];
+    // A narrow box beside the field takes the words on several lines.
+    for (const word of words.filter((part) => part !== null && part !== undefined).join(' ').split(' ')) {
+      const last = lines.at(-1);
+      if (last !== undefined && this.#ctx.measureText(`${last} ${word}`).width <= box.w - 6) lines[lines.length - 1] = `${last} ${word}`;
+      else lines.push(word);
+    }
+    const step = Math.round(size * 1.5);
+    const top = box.y + (box.h - lines.length * step) / 2;
+    for (const [row, line] of lines.entries()) label(this.#ctx, line, { x: box.x, y: top + row * step, w: box.w, h: step }, size, TEXT);
   }
 }

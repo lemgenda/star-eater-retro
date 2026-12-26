@@ -500,6 +500,8 @@ Order of building, one pull request each:
       list for small windows and large text.
 - [x] Faults that Firefox and WebKit showed, and the start window on the lowest
       phones (v0.82.1).
+- [x] A larger play field: gauges beside it in wide windows, above it in squarer
+      ones (owner, 2026-12-26; v0.83.0).
 - [ ] Record holder on the right screen, amber lamp for guests on Survival, red
       lamp without a connection, the start window closed after a run, and the 26
       unused button pictures deleted (owner, 2026-12-26).

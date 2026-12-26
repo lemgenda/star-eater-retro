@@ -124,9 +124,11 @@ export function gauge(ctx: Ctx, box: Box, charge: number, tone: string, halo: bo
   }
 }
 
+export const hudFont = (size: number): string => `${String(size)}px "Press Start 2P", monospace`;
+
 /** Centred text, with a dark outline where it stands on a bar. A count that is too wide loses its spaces. */
 export function label(ctx: Ctx, text: string, box: Box, size: number, tone: string, outlined = false): void {
-  ctx.font = `${size}px "Press Start 2P", monospace`;
+  ctx.font = hudFont(size);
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   const shown = ctx.measureText(text).width > box.w ? text.replace(' / ', '/') : text;

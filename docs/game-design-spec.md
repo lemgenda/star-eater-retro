@@ -1424,6 +1424,12 @@ requirement), **project** (a rule of `CLAUDE.md` or `.claude/rules/`) or
   lives and Gold Stars, and rings. Retro paints all of it in pixels on a canvas
   over the page. A rank has one to five stripes in its own colour instead of a
   plate. The words stay in the page for screen readers in every style.
+- Built in v0.83.0 (owner, 2026-12-26), in every style: in a window at least 5:3
+  wide, without touch controls, the rows stand beside the play area: name,
+  score, level, lives or bars and ammo at the left; pause, sound, the best
+  score, the gauges and the mission at the right. The boss bar stands right
+  above the play area. It is larger then and still 1280 x 720 units, so nothing
+  of the game changes. Squarer windows keep the rows above it.
 - Also in v0.63.0 (owner, 2026-12-24), in every style: the mission stands at the
   right of the gauges, not in a third row, and the next mini-boss is hidden
   where it does not fit. On phones and tablets a run plays in landscape and
