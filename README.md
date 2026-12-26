@@ -36,6 +36,19 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.81.1] - 2026-12-26
+
+#### Features & Architecture (v0.81.1)
+
+- **[FEAT] Docs: Release Readiness**
+  (`docs/tracking/completion-report.md`, `docs/implementation-plan.md`)
+  - **Mechanism**: Section 6 sums up the state, what the merge does, the accepted
+    risks and the checks left for the owner. Data stored by v0.54.5 and v0.75.0
+    was opened in v0.81.0 in a browser and came back the same.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: no code or data changed.
+  - **Status**: `ACTIVE`
+
 ### [v0.81.0] - 2026-12-26
 
 #### Features & Architecture (v0.81.0)

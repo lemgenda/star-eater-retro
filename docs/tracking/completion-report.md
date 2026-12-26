@@ -1,7 +1,7 @@
 # Completion Report
 
 The state of the project on the way to a production release: milestones,
-evidence, blockers and release readiness. Reviewed 2026-12-26 at v0.80.1;
+evidence, blockers and release readiness. Reviewed 2026-12-26 at v0.81.0;
 Sections 2 and 2.1 on 2026-12-25 at v0.76.6.
 
 This report sums up. The open work itself is listed in
@@ -207,7 +207,7 @@ The new files of a later visit are background pictures, picked at random.
 - **New builds:** the host fetched the last two builds by itself; they were live
   71 and 91 seconds after they were made.
 
-## 3. Validation evidence for v0.80.1
+## 3. Validation evidence for v0.81.0
 
 Run on 2026-12-26 on Windows, gate by gate and not as one `validate:all`
 command.
@@ -216,12 +216,22 @@ command.
 | -------------------------------------- | ----------------------------------- |
 | `npm audit`                            | 0 vulnerabilities                   |
 | Types, ESLint, knip, stylelint, HTML   | No errors, no warnings              |
-| `test:coverage`                        | 1,755 passed; 93.70 % lines         |
+| `test:coverage`                        | 1,825 passed; 93.23 % lines         |
 | `lint:md`                              | No issues                           |
 | `build`                                | No code warnings; a timing notice   |
 | `validate:w3c`                         | No errors                           |
 | `validate:browser`                     | 28 of 28 scenarios, 0 problems      |
 
+- **Data of older versions:** v0.54.5 and v0.75.0 were run in Chromium, and what
+  they had stored was opened in v0.81.0. Settings, the high scores of the device,
+  the Futuristic design and a Survival run came back the same. To that run a
+  level, score, perks, ship parts and weapon mastery were added by hand first, in
+  the shape the old version had stored. Accounts came from a stand-in for the
+  server.
+- **Santa Adventure (v0.81.0):** a whole run in Modern and Futuristic at
+  1366 x 768 and 844 x 390, touch: invitation, Presents, lost lives, end and high
+  scores, and the invitation in Croatian at 360 and 390 px. A stand-in took the
+  place of the server; the server code has its own tests.
 - **On GitHub:** one of two runs of v0.80.0 timed out at a reload of the
   sandbox. The gate waited for a quiet network; fixed in v0.80.1.
 - **Known and not explained:** the browser once closed the page of the
@@ -276,12 +286,44 @@ The rule that protects `main` on GitHub is on since 2026-12-26: changes come by
 pull request with a green full validation, and the branch cannot be deleted or
 rewritten.
 
-## 6. Release checklist
+## 6. Release readiness
 
-- [ ] A1 to A8 closed with their evidence.
-- [ ] Owner decisions of Section 5 recorded.
-- [ ] Every gate green on the final commit, locally and in CI.
+State on 2026-12-26. The owner merged v0.81.0 that day, and it is live. No known
+fault is open that would speak against it; the checks with a signed-in account
+are left.
+
+| Part                      | State                                         |
+| ------------------------- | --------------------------------------------- |
+| Live site                 | v0.81.0; pages, scripts and boards answer     |
+| Gates                     | All green, here and on GitHub                 |
+| Database                  | `0016` applied: one new table, two columns    |
+| Data of players           | Older versions open without loss, Section 3   |
+| `main`                    | Protected, green validation required          |
+
+**Going back.** Returning to an older build is possible: the migration changes
+and removes nothing that an older version reads.
+
+**Accepted risks.**
+
+- 496 files have no recorded licence (Section 5).
+- Safari and Firefox were not tested; the owner tested Android.
+- The server trusts the lives that Santa Adventure reports between two
+  midnights. Only staff play it now; look at this before it opens to everyone.
+- The Futuristic pictures are within 3 KiB of their budget, so a new picture
+  needs room first.
+- The site and the Worker do not go live at the same moment. In between, Santa
+  Adventure can say that the server does not answer.
+
+**After the deployment, for the owner:** sign in as a player and as an admin,
+look at saved style and design, finish a run and find its score, change a
+nickname on a test account, and play Santa Adventure as an admin.
+
+### Checklist
+
+- [x] A1 to A8 closed with their evidence.
+- [x] Owner decisions recorded (`docs/implementation-plan.md`, Phase 10).
+- [x] Every gate green on v0.81.0, locally and in CI.
 - [x] Owner approves the visual review of all three styles (2026-12-25).
-- [ ] Owner merges and approves the deployment.
-- [ ] After the deployment: public files, scores, sign-in and saved style
-      checked on the live site.
+- [x] Owner merges (2026-12-26); the merge deploys.
+- [x] After the deployment: public files and boards answer on the live site.
+- [ ] Sign-in at every tier, saved style and design on the live site (owner).
