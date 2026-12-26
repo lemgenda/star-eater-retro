@@ -83,6 +83,7 @@ import { chooseRun } from './modules/ui/start-menu.ts';
 import { TurnPrompt } from './modules/ui/turn-prompt.ts';
 import { isSantaChoice } from './modules/ui/santa-invitation.ts';
 import { SantaDoor } from './modules/app/santa-door.ts';
+import type { Opening } from './modules/scenes/opening.ts';
 import { createScenes } from './modules/scenes/scene-setup.ts';
 import { StylePresenter } from './modules/app/style-presenter.ts';
 import type { InputSnapshot, World } from './modules/world/types.ts';
@@ -116,7 +117,7 @@ function devAutopilot(): Autopilot {
   });
 }
 
-export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): Promise<void> {
+export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, opening: Pick<Opening, 'playing' | 'over' | 'skip'>): Promise<void> {
   const config = readConfig();
   if (config === null) {
     if (intro.open) intro.close();
@@ -558,7 +559,8 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
   const turnPrompt = new TurnPrompt({
     touch: touchScreen,
     portrait,
-    wanted: () => settings.landscapeLock,
+    // The film comes first, however the device is held.
+    wanted: () => settings.landscapeLock && !opening.playing,
     canTurn: browserScreen.canLock(),
     turn: () => {
       detach(landscape.hold(), 'play.holdRejected');
@@ -567,6 +569,9 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
       changeSettings({ ...settings, landscapeLock: false });
     },
   });
+  detach(opening.over.then(() => {
+    turnPrompt.sync();
+  }), 'play.turnPromptRejected');
   syncScreen = () => {
     turnPrompt.sync();
     if (!settings.landscapeLock) detach(landscape.release(), 'play.releaseRejected');
@@ -873,6 +878,10 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
   startLoop({
     step(dt) {
       pad.poll(connectedPads(navigator));
+      if (opening.playing) {
+        if (pad.takeAny()) opening.skip();
+        return;
+      }
       if (scenes.busy) {
         if (pad.takeAny()) scenes.press();
         return;

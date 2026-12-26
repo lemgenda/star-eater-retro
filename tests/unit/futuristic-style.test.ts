@@ -24,6 +24,8 @@ const FUTURISTIC_BUDGET_BYTES = 15 * 1024 * 1024;
 const HANGAR_FILMS_BUDGET_BYTES = 5.7 * 1000 * 1000;
 /** The 18 films of the cut scenes, fetched one by one when their scene is near. */
 const SCENE_FILMS_BUDGET_BYTES = 8.5 * 1000 * 1000;
+/** The film before the start screen, which every visitor loads. */
+const OPENING_FILM_BUDGET_BYTES = 1.25 * 1000 * 1000;
 
 /** The pictures of the start screen in all styles have a third one (owner, 2026-12-26: 2 MB). */
 const COCKPIT_BUDGET_BYTES = 2 * 1000 * 1000;
@@ -70,6 +72,11 @@ describe('the Futuristic style pack', () => {
     const films = manifest.assets.filter((asset) => asset.path.startsWith('assets/video/scenes/'));
     expect(films.map((asset) => asset.path).sort()).toEqual(SCENE_IDS.map((id) => `assets/video/scenes/${filmName(id)}.mp4`).sort());
     expect(films.reduce((sum, asset) => sum + asset.fileSize, 0)).toBeLessThanOrEqual(SCENE_FILMS_BUDGET_BYTES);
+  });
+
+  it('keeps the film before the start screen within its own budget', () => {
+    const film = manifest.assets.find((asset) => asset.path === 'assets/video/opening.mp4');
+    expect(film?.fileSize).toBeLessThanOrEqual(OPENING_FILM_BUDGET_BYTES);
   });
 
   it('loads Futuristic gameplay sprites from nested paths on demand, and only Ace and above may show the style', () => {

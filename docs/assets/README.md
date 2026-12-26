@@ -32,7 +32,7 @@ Every image in the repository is an SVG or a WebP
 
 ## Totals
 
-662 files, 33.83 MiB (files under `assets/`, which the game and the sandbox
+663 files, 34.95 MiB (files under `assets/`, which the game and the sandbox
 share).
 
 | Category | Files | Notes |
@@ -47,7 +47,7 @@ share).
 | Explosions and Impacts | 2 | |
 | Fonts | 9 | |
 | HUD and Gameplay UI | 126 | |
-| Menus and Modals | 128 | |
+| Menus and Modals | 129 | |
 | Player Ship | 10 | |
 | Player Weapons | 5 | |
 | Projectiles | 24 | |
@@ -55,7 +55,7 @@ share).
 
 | Usage status | Files | Note |
 | --- | ---: | --- |
-| active | 615 | |
+| active | 616 | |
 | unused | 14 | |
 | referenced | 32 | |
 | duplicate | 1 | |
@@ -83,22 +83,22 @@ questions about a file:
   `docs/architecture/style-contract.md`, Section 1, and in
   `docs/tracking/completion-report.md`.
 
-The provenance register contains exactly 556 records: 75 audio files,
+The provenance register contains exactly 557 records: 75 audio files,
 32 badge SVGs, 268 Futuristic files, 139 Modern files (97 SVG, 42
-WebP), 18 Retro space objects and 24 films. It records a
+WebP), 18 Retro space objects and 25 films. It records a
 SHA-256 for each file and the exact evidence limits. Thirteen Modern HUD SVGs,
 including the pause icon, have an embedded Font Awesome Free 7.1.0 notice and
 are recorded as CC-BY-4.0 with attribution. The five mission icons come from
 Game Icons, as SVG for Modern and rendered for Futuristic; all ten files are
 recorded as CC-BY-3.0 with their authors. The 32 badge
-icons are CC-BY-3.0 as well, by Delapouite. The other 501 records retain `license:
+icons are CC-BY-3.0 as well, by Delapouite. The other 502 records retain `license:
 null` and `needs-licence`, which says that no licence is recorded, not where a
 file came from.
 
 | Provenance status | Files | Groups |
 | --- | ---: | --- |
 | owner-confirmed | 422 | 75 audio, 24 films, rest style pictures |
-| partially-verified | 88 | icons, start screen pictures, logo |
+| partially-verified | 89 | icons, start screen pictures, logo, opening film |
 | unverified | 14 | game mode icons of Modern |
 | verified | 32 | badge icons |
 

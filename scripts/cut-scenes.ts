@@ -5,6 +5,7 @@
  */
 import { join } from 'node:path';
 import type { Page } from 'playwright';
+import { endOpening } from './opening.ts';
 import { startCampaign } from './start-screen.ts';
 
 interface SceneWindow extends Window {
@@ -55,6 +56,7 @@ async function gone(page: Page, where: string, tools: CutSceneTools): Promise<vo
 export async function cutScenes(page: Page, style: SceneStyle, label: string, tools: CutSceneTools): Promise<void> {
   const where = `${label} ${style} scenes`;
   await page.goto(`${tools.origin}?invincible&level=15`, { waitUntil: 'networkidle' });
+  await endOpening(page);
   await page.waitForSelector('#dlg-intro[open]');
   await tools.choose(page, style);
   await startCampaign(page);

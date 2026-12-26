@@ -37,6 +37,7 @@ import { serveGameSetup } from './serve-game-setup.ts';
 import { eachPage, misplaced, tooWide } from './holo-windows.ts';
 import { landscape } from './landscape.ts';
 import { cutScenes, SCENE_STYLES } from './cut-scenes.ts';
+import { openingFilm } from './opening.ts';
 import { startCampaign, startScreen } from './start-screen.ts';
 
 const root = join(import.meta.dirname, '..');
@@ -1953,6 +1954,18 @@ async function phoneTurns(browser: Browser, origin: string, locale: string, labe
 
 /** The scenes at the start and around a boss, in every style; a context where axe may run. */
 async function scenesOf(browser: Browser, origin: string, locale: string, label: string): Promise<void> {
+  await openingFilm(browser, {
+    origin,
+    locale,
+    label,
+    shots: SHOTS,
+    serve: (context) => mockAceAccount(context, locale),
+    watch,
+    audit,
+    check: (condition, message) => {
+      if (!condition) problems.push(message);
+    },
+  });
   const context = await browser.newContext({ locale, viewport: { width: 1280, height: 800 }, bypassCSP: true, reducedMotion: 'no-preference' });
   try {
     await mockAceAccount(context, locale);

@@ -123,18 +123,18 @@ describe('asset manifest', () => {
     }
   });
 
-  it('audits all 556 registered assets with matching paths, sizes, hashes, and licence states', () => {
-    expect(provenance.records).toHaveLength(556);
-    expect(new Set(provenance.records.map((record) => record.path)).size).toBe(556);
+  it('audits all 557 registered assets with matching paths, sizes, hashes, and licence states', () => {
+    expect(provenance.records).toHaveLength(557);
+    expect(new Set(provenance.records.map((record) => record.path)).size).toBe(557);
     expect(Object.fromEntries(provenance.statusValues.map((status) => [
       status,
       provenance.records.filter((record) => record.verificationStatus === status).length,
-    ]))).toEqual({ 'verified': 32, 'owner-confirmed': 422, 'partially-verified': 88, 'unverified': 14, 'requires-replacement': 0 });
+    ]))).toEqual({ 'verified': 32, 'owner-confirmed': 422, 'partially-verified': 89, 'unverified': 14, 'requires-replacement': 0 });
     expect(Object.keys(provenance.statusDefinitions).sort()).toEqual([...provenance.statusValues].sort());
     expect(Object.fromEntries(['audio', 'badges', 'futuristic', 'modern', 'retro', 'video'].map((category) => [
       category,
       provenance.records.filter((record) => record.category === category).length,
-    ]))).toEqual({ audio: 75, badges: 32, futuristic: 268, modern: 139, retro: 18, video: 24 });
+    ]))).toEqual({ audio: 75, badges: 32, futuristic: 268, modern: 139, retro: 18, video: 25 });
 
     for (const record of provenance.records) {
       const path = join(ROOT, record.path);
@@ -183,8 +183,15 @@ describe('asset manifest', () => {
     }
   });
 
+  it('records that nobody stated where the picture of the opening film comes from', () => {
+    const opening = provenance.records.find((record) => record.path === 'assets/video/opening.mp4');
+    expect(opening?.verificationStatus).toBe('partially-verified');
+    expect(opening?.ownerProvenanceStatement).toBeNull();
+    expect(opening?.license).toBeNull();
+  });
+
   it('records the origin of the films and the hangar stills as the owner stated it, without a licence', () => {
-    const films = provenance.records.filter((record) => record.path.startsWith('assets/video/') || record.path.includes('/hud/hangar/still-'));
+    const films = provenance.records.filter((record) => /^assets\/video\/(?:hangar|scenes)\//u.test(record.path) || record.path.includes('/hud/hangar/still-'));
     expect(films).toHaveLength(30);
     for (const record of films) {
       expect(record.verificationStatus, record.path).toBe('owner-confirmed');

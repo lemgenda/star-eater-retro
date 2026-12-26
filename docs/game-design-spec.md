@@ -737,6 +737,14 @@ films of the owner; Modern and Retro draw the same scenes on a canvas
 | Game over    | The last life is lost; not in Santa Adventure             |
 | Victory      | The campaign is won                                       |
 
+Before the start screen one more film plays, the same for every style (owner,
+2026-12-26): a battle that turns from Futuristic into Modern and Retro, with the
+logo (`js/modules/scenes/opening.ts`, 8 seconds, no sound). It plays once for
+each opening of the page, not after a run. Any key, click, tap or gamepad button
+ends it at once. It stays away when "Cut scenes" is off, with Reduce motion or
+the same setting of the system, and behind a link from an email. When it does not
+start within 2.5 s, the start screen shows.
+
 - The simulation does not step while a scene plays, so a scene changes no
   outcome and no fairness rule.
 - Any key, click, tap or gamepad button ends a scene. The first 0.7 s ignore

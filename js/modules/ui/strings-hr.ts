@@ -188,6 +188,7 @@ export const stringsHr = {
   'scene.approach': 'Približava se',
   'scene.destroyed': 'Uništen',
   'scene.lastStand': 'Posljednji otpor',
+  'opening.label': 'Uvodni film',
   'scene.skip': 'Preskoči',
   'end.endless': 'Nastavi u način preživ\u00adljavanja',
   'scores.heading': 'Najbolji rezultati',

@@ -1,11 +1,11 @@
 # Asset Gaps
 
-Genuine gaps, duplicates and owner decisions, checked on 2026-12-26 against 662
+Genuine gaps, duplicates and owner decisions, checked on 2026-12-27 against 663
 files under `assets/`. The manifest is the file-level source of truth.
 
 ## Broken or Missing Today
 
-- The manifest matches all 662 files exactly once, with exact sizes.
+- The manifest matches all 663 files exactly once, with exact sizes.
   `tests/unit/asset-manifest.test.ts` checks file presence, size, duplicate
   paths and ids, and references from game data. No referenced file is missing.
 - The 32 achievement badge icons are present and loaded by the statistics panel.
@@ -32,6 +32,8 @@ files under `assets/`. The manifest is the file-level source of truth.
 - The 18 films of the cut scenes are in `assets/video/scenes/`, 7.62 MiB
   (8.0 MB), outside the 15 MiB of the style. The owner asked for them smaller
   than the originals (40.9 MiB); their test allows 8.5 MB.
+- The film before the start screen is `assets/video/opening.mp4`, 1.11 MiB
+  (1.17 MB), with a budget of 1.25 MB of its own.
 - Every raster image was audited on 2026-12-24, and 127 damaged ones were
   repaired: fringed or holed HUD parts, pickups and ships with missing pieces,
   black or white remains of a removed background, and Modern space objects with
@@ -80,8 +82,8 @@ made for Modern; its contract forbids it.
 
 ## Blockers and Owner Decisions
 
-- **Licences:** 572 files are marked `needs-licence`: 75 audio files, 320
-  Futuristic files, 128 Modern files, 18 Retro space objects, 24 films,
+- **Licences:** 509 files are marked `needs-licence`: 75 audio files, 263
+  Futuristic files, 121 Modern files, 18 Retro space objects, 25 films,
   the five app and tab icons made from the logo of the owner, and the two base
   pictures of the Santa Adventure items. This is an unresolved
   clearance status, not a finding of infringement.

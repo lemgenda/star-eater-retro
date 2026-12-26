@@ -1,0 +1,94 @@
+/**
+ * Browser gate: the film before the start screen. It covers the page on a
+ * computer and on an upright phone, ends with a key, a tap or by itself, and
+ * stays away with less motion and behind a link from an email.
+ */
+import { join } from 'node:path';
+import type { Browser, BrowserContext, Page } from 'playwright';
+
+export interface OpeningTools {
+  readonly origin: string;
+  readonly locale: string;
+  readonly label: string;
+  readonly shots: string;
+  /** Answer for the server, which the gate does not run. */
+  readonly serve: (context: BrowserContext) => Promise<void>;
+  readonly watch: (page: Page, label: string) => void;
+  readonly audit: (page: Page, label: string) => Promise<void>;
+  readonly check: (condition: boolean, message: string) => void;
+}
+
+const OPEN = '#dlg-opening[open]';
+/** The film lasts 8 s; a slow browser gets some more. */
+const WHOLE_FILM_MS = 14_000;
+
+const ended = (page: Page, timeout: number): Promise<boolean> =>
+  page.waitForSelector(OPEN, { state: 'detached', timeout }).then(() => true, () => false);
+
+/** End the opening where it is not what is being looked at. */
+export async function endOpening(page: Page): Promise<void> {
+  if (await page.locator(OPEN).count() > 0) await page.keyboard.press('Escape');
+  await ended(page, 3000);
+}
+
+async function look(page: Page, where: string, tools: OpeningTools): Promise<void> {
+  const moves = await page.waitForFunction(() => (document.querySelector<HTMLVideoElement>('#dlg-opening[open] video')?.currentTime ?? 0) > 0.3, undefined, { timeout: 5000 }).then(() => true, () => false);
+  tools.check(moves, `${where}: the film does not play`);
+  tools.check(await page.evaluate(() => {
+    const box = document.querySelector('#dlg-opening')?.getBoundingClientRect();
+    const skip = document.querySelector('.opening-skip')?.getBoundingClientRect();
+    const reached = skip === undefined ? null : document.elementFromPoint(skip.x + skip.width / 2, skip.y + skip.height / 2);
+    return box?.width === innerWidth && box.height === innerHeight && reached?.className === 'opening-skip';
+  }), `${where}: the film does not cover the page, or its button is out of reach`);
+  await page.screenshot({ path: join(tools.shots, `${where.replace(/\W+/gu, '-')}.png`) });
+}
+
+async function onComputer(browser: Browser, tools: OpeningTools): Promise<void> {
+  const where = `${tools.label} opening`;
+  const context = await browser.newContext({ locale: tools.locale, viewport: { width: 1280, height: 800 }, bypassCSP: true, reducedMotion: 'no-preference' });
+  try {
+    await tools.serve(context);
+    const page = await context.newPage();
+    tools.watch(page, where);
+    await page.goto(tools.origin, { waitUntil: 'load' });
+    await look(page, where, tools);
+    await tools.audit(page, where);
+    tools.check(await ended(page, WHOLE_FILM_MS), `${where}: the film did not end by itself`);
+    tools.check(await page.isVisible('#dlg-intro'), `${where}: no start screen after the film`);
+
+    await page.reload({ waitUntil: 'load' });
+    await look(page, `${where} again`, tools);
+    await page.keyboard.press('Enter');
+    tools.check(await ended(page, 1000), `${where}: a key does not end the film`);
+
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.reload({ waitUntil: 'load' });
+    tools.check(await page.locator(OPEN).count() === 0, `${where}: the film plays with less motion`);
+  } finally {
+    await context.close();
+  }
+}
+
+async function onPhone(browser: Browser, tools: OpeningTools): Promise<void> {
+  const where = `${tools.label} opening on a phone`;
+  const context = await browser.newContext({ locale: tools.locale, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: 'no-preference' });
+  try {
+    await tools.serve(context);
+    const page = await context.newPage();
+    tools.watch(page, where);
+    await page.goto(tools.origin, { waitUntil: 'load' });
+    await look(page, where, tools);
+    tools.check(await page.locator('#dlg-turn[open]').count() === 0, `${where}: the request to turn covers the film`);
+    await page.touchscreen.tap(195, 420);
+    tools.check(await ended(page, 1000), `${where}: a tap does not end the film`);
+    const asked = await page.waitForSelector('#dlg-turn[open]', { timeout: 8000 }).then(() => true, () => false);
+    tools.check(asked, `${where}: no request to turn after the film`);
+  } finally {
+    await context.close();
+  }
+}
+
+export async function openingFilm(browser: Browser, tools: OpeningTools): Promise<void> {
+  await onComputer(browser, tools);
+  await onPhone(browser, tools);
+}

@@ -187,6 +187,7 @@ export const stringsEn = {
   'scene.approach': 'Approaching',
   'scene.destroyed': 'Destroyed',
   'scene.lastStand': 'Last stand',
+  'opening.label': 'Opening film',
   'scene.skip': 'Skip',
   'scores.heading': 'High scores',
   'scores.campaign': 'Campaign',

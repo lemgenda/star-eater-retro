@@ -67,6 +67,8 @@ mount point lies on the hull.
   `assets/video/scenes/`: 1280 x 720, H.264, 24 frames per second, without
   sound, 5.2 seconds. Each is fetched only when its scene is near. The owner
   chose the smallest of three qualities on 2026-12-26: x264 at CRF 32.
+- **Film before the start screen: 1.25 MB** for `assets/video/opening.mp4`:
+  1280 x 720, H.264 at CRF 32, 24 frames per second, without sound, 8 seconds.
 - **Loading.** Which file is loaded where is in `asset-usage-map.md`.
 
 ## Combat Readability

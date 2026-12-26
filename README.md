@@ -36,6 +36,42 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.91.0] - 2026-12-27
+
+#### Features & Architecture (v0.91.0)
+
+- **[FEAT] Scenes: A Film Before the Start Screen**
+  (`js/modules/scenes/opening.ts`, `css/components/opening.css`,
+  `assets/video/opening.mp4`)
+  - **Mechanism**: the boot script opens `#dlg-opening` over the start screen,
+    which gets ready behind it. One battle turns from Futuristic into Modern and
+    Retro, and the logo with it. A film that has not begun after 2.5 s, stalls,
+    fails or is refused by the browser gives way to the start screen.
+  - **Control Planes**: any key, click, tap or gamepad button;
+    `#set-cut-scenes`, `#set-motion`.
+  - **Invariants & Config**: 8 s, 1280 x 720, 24 frames a second, no sound,
+    1.11 MiB of at most 1.25 MB. It plays once for each opening of the page, not
+    after a run, and not behind a link from an email. The request to turn a
+    phone waits until it has ended. The start screen reads language, cut scenes
+    and motion through `readEarlySettings`
+    (`js/modules/persistence/saved-settings.ts`, before `saved-locale.ts`).
+  - **Status**: `ACTIVE`
+- **[FEAT] Build: The Opening in the Browser Gate**
+  (`scripts/opening.ts`, `tests/dom/opening.test.ts`)
+  - **Mechanism**: on a computer and an upright phone the film must move, cover
+    the page and end with a key, a tap or by itself.
+  - **Control Planes**: `npm run validate:browser`.
+  - **Invariants & Config**: `?cutscenes=off` leaves it out in the other checks.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.91.0)
+
+- **[BOUNDARY] Assets: Origin of the Picture in the Opening Not Stated**
+  (`docs/assets/asset-provenance.json`)
+  - **Limitation**: the first part of the film is made from a picture the owner
+    supplied; its origin and licence are not recorded.
+  - **Enforcement**: the record is `partially-verified` and `needs-licence`.
+
 ### [v0.90.0] - 2026-12-26
 
 #### Features & Architecture (v0.90.0)
