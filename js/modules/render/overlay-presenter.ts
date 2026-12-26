@@ -70,6 +70,8 @@ export class OverlayPresenter implements Presenter {
       ctx.fillRect(pt.x - pt.size / 2, pt.y - pt.size / 2, pt.size, pt.size);
     }
     ctx.globalAlpha = 1;
+    // Setting a font makes the browser bring the styles of the page up to date, so not in every frame.
+    if (this.#effects.popups.length === 0) return;
     ctx.font = font;
     ctx.textAlign = 'center';
     for (const pop of this.#effects.popups) {

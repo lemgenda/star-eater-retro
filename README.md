@@ -36,6 +36,44 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.81.2] - 2026-12-26
+
+#### Features & Architecture (v0.81.2)
+
+- **[FEAT] UI: The Edge of the Play Field Can Be Seen**
+  (`css/components/starfield.css`, `css/components/touch-landscape.css`)
+  - **Mechanism**: on a window wider than 16:9 the background goes on past the
+    field, and only a dark line of 1 px showed where the ship stops. The line is
+    brighter and 2 px wide now, and everything beyond it is darkened by 72 %.
+  - **Control Planes**: `.arena-canvas`, in all styles and on phones.
+  - **Invariants & Config**: the field stays 1280 x 720 units; no rule changed.
+    Frame rate with and without the darkening, in turns within one run: 317 and
+    318 in Futuristic, 175 and 163 in Modern.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.81.2)
+
+- **[PATHOLOGY-NEW] The Santa Ship Slowed the Game Down**
+  (`shared/seasonal-ships.ts`)
+  - **Symptom / Recognition**: the owner noticed lag in Santa Adventure. With
+    the processor slowed to half, `isSantaShipAvailable` took 6.2 of 30 s.
+  - **Root Cause**: the drawing code asks several times per frame whether it is
+    the season, and each answer built a new calendar format.
+  - **Remediation**: one format, and one answer per hour. A day in Zagreb begins
+    at a full UTC hour. Idle time in the same measurement: 6.9 s, before 2.0 s.
+  - **Verification**: `tests/unit/seasonal-ships.test.ts`, "asks the calendar
+    once an hour, because the drawing code asks for every shot".
+- **[PATHOLOGY-NEW] The Font Was Set in Every Frame**
+  (`js/modules/render/overlay-presenter.ts`)
+  - **Symptom / Recognition**: 0.3 ms per frame in Retro and Futuristic without
+    any text to draw.
+  - **Root Cause**: setting the font of a canvas is slow, and it was done before
+    looking for score popups.
+  - **Remediation**: it is set only when there are popups.
+  - **Verification**: `tests/unit/overlay-presenter.test.ts`, "sets the font only
+    when there is text to draw, because the browser then checks the styles of the
+    page".
+
 ### [v0.81.1] - 2026-12-26
 
 #### Features & Architecture (v0.81.1)
