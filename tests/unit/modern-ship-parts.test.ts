@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { buildModernShipPicture, type ModernShipParts } from '../../shared/modern-ship-parts.ts';
 import { buildShipPresentation, type ShipPresentationInput } from '../../shared/ship-presentation.ts';
+import { DEFAULT_PART_LAYOUT } from '../../shared/ship-part-layout.ts';
 import { MODERN_SHIP_DESIGN_IDS } from '../../shared/ship-designs.ts';
 import { MOUNT_TABLES } from '../../js/modules/render/ship-mounts.ts';
 
@@ -26,6 +27,17 @@ const part = (svg: string, id: string): string | undefined =>
   new RegExp(`<g data-part="${id}"[^>]*>(.*?)</g>(?=<g data-part=|</svg>$)`, 'su').exec(svg)?.[1];
 
 describe('Modern ship picture', () => {
+  it('draws moved parts elsewhere and in their order, and is the same without a layout', () => {
+    const parts = (svg: string): (string | undefined)[] => [...svg.matchAll(/data-part="(\w+)"/gu)].map((match) => match[1]);
+    expect(picture({}, { layout: DEFAULT_PART_LAYOUT })).toBe(picture());
+    const moved = picture({}, { layout: { order: ['ionCore', 'hull', 'engine', 'projectileWeapon', 'beamWeapon'], offsets: { ...DEFAULT_PART_LAYOUT.offsets, engine: { x: 0.1, y: 0.2 }, beamWeapon: { x: 0.1, y: 0 } } } });
+    expect(parts(moved)).toEqual(['ionCore', 'hull', 'engineGlow', 'engine', 'projectileWeapon', 'beamWeapon', 'beamLenses']);
+    // The nose points up: forward is up, starboard is right.
+    for (const id of ['engineGlow', 'engine']) expect(moved).toContain(`data-part="${id}" transform="translate(85.4 -42.7)"`);
+    for (const id of ['beamWeapon', 'beamLenses']) expect(moved).toContain(`data-part="${id}" transform="translate(0 -42.7)"`);
+    expect(moved).not.toContain('data-part="hull" transform');
+  });
+
   describe.each(MODERN_SHIP_DESIGN_IDS)('%s', (design) => {
     it.each([
       ['engineGlow', 'engineRank'],

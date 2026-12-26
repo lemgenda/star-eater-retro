@@ -72,6 +72,10 @@ art of a Futuristic beam also has a round start behind its mount, which reaches
 the nose of the drawn ship. In the sweep of rank 10 the beams turn on the wing
 tips, which stay where they are.
 
+The drawn parts can be moved and put in another order without moving a mount:
+`shared/ship-part-layout.ts`, set in the sandbox (`ship-workbench.md`). No ship
+has such a layout today.
+
 ## 3. Transform and Colour
 
 - **One transform:** every layer is drawn after one translate to the

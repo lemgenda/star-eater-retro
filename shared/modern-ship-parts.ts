@@ -10,6 +10,7 @@ import { MODERN_SHIP_SPAN } from './modern-ship-span.ts';
 import type { ModernShipDesign } from './ship-designs.ts';
 import { needsOutline } from './ship-colours.ts';
 import { positionedShipModules, type ShipMountTable } from './ship-mount-geometry.ts';
+import { arrangedLayers, DEFAULT_PART_LAYOUT, partOffset, type PartLayout } from './ship-part-layout.ts';
 import type { ShipLayer, ShipLayerId } from './ship-presentation.ts';
 
 /** Panel units in one ship size, and the middle of the ship in panel units. */
@@ -35,6 +36,8 @@ export interface ModernShipParts {
   readonly beamCore: string;
   /** Short flames, for every other frame of the flicker. */
   readonly shortFlame?: boolean;
+  /** Parts that are moved or in another order. */
+  readonly layout?: PartLayout;
   /** A hull with its own art, drawn in place of the panels. */
   readonly ownHull?: { readonly id: string; readonly svg: string };
 }
@@ -169,12 +172,20 @@ const struts = (points: readonly Spot[]): string => points.map(({ x, y }) => rec
 /**
  * The ship with every visible part, back to front in the order of `layers`;
  * the shield is not part of it. The beam emitters sit on the hull, so only
- * their boom lies in the beam layer behind it.
+ * their boom lies in the beam layer; the lenses are over everything.
  */
 export function buildModernShipPicture(ship: ModernShipParts): string {
   const hull = safe(ship.hull);
   const own = ship.ownHull;
   const body = SHIP_BODIES[ship.design];
+  const layout = ship.layout ?? DEFAULT_PART_LAYOUT;
+  const moved = (id: ShipLayerId): string => {
+    const { x, y } = partOffset(layout, id);
+    return x === 0 && y === 0 ? '' : ` transform="translate(${n(y * UNIT)} ${n(-x * UNIT)})"`;
+  };
+  /** The wing weapons where they are drawn, for the struts that hold them. */
+  const held = (id: 'projectileWeapon' | 'beamWeapon', points: readonly Spot[]): Spot[] =>
+    points.filter(({ x }) => x !== MID).map(({ x, y }) => ({ x: x + partOffset(layout, id).y * UNIT, y: y - partOffset(layout, id).x * UNIT }));
   const jets = (step: number): Nozzle[] => nozzles(spot(ship.mounts.engine), step, body, own !== undefined);
   const beamLayer = ship.layers.find((layer) => layer.id === 'beamWeapon' && layer.visible);
   const placed = (layer: ShipLayer | undefined) => (layer === undefined ? [] : positionedShipModules(layer, ship.mounts, 1).map((module) => ({ ...module, ...spot(module) })));
@@ -185,17 +196,17 @@ export function buildModernShipPicture(ship: ModernShipParts): string {
     engineGlow: (layer) => flames(jets(layer.variation), layer.variation, ship.shortFlame === true),
     engine: (layer) => engine(jets(layer.variation), layer.variation, shade(hull, 0.3)),
     beamWeapon: () => lasers.filter((module) => module.id === 'noseEmitter').map(boom).join(''),
-    hull: (layer) => (own === undefined && !body.struts ? '' : struts([...guns, ...lasers].filter(({ x }) => x !== MID)))
+    hull: (layer) => (own === undefined && !body.struts ? '' : struts([...held('projectileWeapon', guns), ...held('beamWeapon', lasers)]))
       + (own === undefined ? panelledHull(body, layer.variation, hull, ship.decal) : nested(own.svg)),
     projectileWeapon: () => guns.map((module) => blaster(module, module.variation, safe(ship.blaster))).join(''),
     ionCore: (layer) => ionCore(own === undefined ? body.core : SHIP_BODIES.starfighter.core, layer.variation, safe(ship.ion)),
   };
   const half = (UNIT * MODERN_SHIP_SPAN) / 2;
-  const parts = ship.layers.filter((layer) => layer.visible).flatMap((layer) => {
+  const parts = arrangedLayers(ship.layers, layout).filter((layer) => layer.visible).flatMap((layer) => {
     const art = draw[layer.id]?.(layer);
     if (art === undefined || art === '') return [];
-    return `<g data-part="${layer.id}"${layer.id === 'hull' ? ` data-ship-art="${own?.id ?? ship.design}"` : ''}>${art}</g>`;
+    return `<g data-part="${layer.id}"${moved(layer.id)}${layer.id === 'hull' ? ` data-ship-art="${own?.id ?? ship.design}"` : ''}>${art}</g>`;
   });
-  const lenses = lasers.length === 0 ? '' : `<g data-part="beamLenses">${lasers.map(lens).join('')}</g>`;
+  const lenses = lasers.length === 0 ? '' : `<g data-part="beamLenses"${moved('beamWeapon')}>${lasers.map(lens).join('')}</g>`;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${n(MID - half)} ${n(MID - half)} ${n(half * 2)} ${n(half * 2)}">${parts.join('')}${lenses}</svg>`;
 }

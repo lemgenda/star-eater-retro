@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { appearanceFile, gameSettings, gameSheet, isSheetFile, MAPPER_BUCKETS, mountSliders, ownSheet, parseWorkbenchFile } from '../../sandbox/workbench-config.ts';
 import { shipAppearanceConfig } from '../../shared/ship-appearance.ts';
 import { CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS as DESIGNS } from '../../shared/ship-designs.ts';
+import { DEFAULT_PART_LAYOUT, SHIP_PARTS } from '../../shared/ship-part-layout.ts';
 import { shipFlightSettings } from '../../shared/ship-flight-settings.ts';
 
 const EMPTY = { version: 1, settings: {}, assignments: {} };
@@ -49,10 +50,22 @@ describe('the files of the ship sandbox', () => {
     expect(parts.assignments?.hunter).toEqual({ name: 'player/shadow_topdown.webp', own: false });
   });
 
+  it('keeps the moved parts of a ship in a session and in the file of the game', () => {
+    const comet = { order: SHIP_PARTS.toReversed(), offsets: { ...DEFAULT_PART_LAYOUT.offsets, engine: { x: 0.12, y: -0.3 } } };
+    const read = parseWorkbenchFile({ ...session(), partLayouts: { comet, hunter: { order: ['hull'] }, rocket: comet } });
+    // What cannot be used takes the value of the game; an unknown ship is left out.
+    expect(read.partLayouts).toEqual({ comet, hunter: DEFAULT_PART_LAYOUT });
+    const { defaults, mounts } = shipAppearanceConfig;
+    const file = appearanceFile(defaults, each(gameSettings), each(gameSheet), mounts, { comet, hunter: DEFAULT_PART_LAYOUT });
+    expect(file.parts).toEqual({ comet });
+    expect(parseWorkbenchFile(file).partLayouts).toMatchObject({ comet, hunter: DEFAULT_PART_LAYOUT, retro: DEFAULT_PART_LAYOUT });
+    expect(appearanceFile(defaults, each(gameSettings), each(gameSheet), mounts, { comet: DEFAULT_PART_LAYOUT })).not.toHaveProperty('parts');
+  });
+
   it('leaves out what an old file does not hold', () => {
     const parts = parseWorkbenchFile(EMPTY);
     expect(parts.settings).toEqual({});
-    for (const key of ['visualStyle', 'chassisPreset', 'hullColor', 'decalNone', 'weapons', 'flight', 'mountTables', 'upgrades'] as const) expect(parts[key]).toBeUndefined();
+    for (const key of ['visualStyle', 'chassisPreset', 'hullColor', 'decalNone', 'weapons', 'flight', 'mountTables', 'partLayouts', 'upgrades'] as const) expect(parts[key]).toBeUndefined();
     // No name for a picture means the picture of the game, not no picture.
     expect(parts.assignments).toEqual(each(gameSheet));
   });

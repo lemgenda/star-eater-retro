@@ -36,6 +36,42 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.77.1] - 2026-12-26
+
+#### Bug Fixes & Pathologies (v0.77.1)
+
+- **[PATHOLOGY-NEW] A Part Could Move on the Wrong Ship**
+  - **Symptom**: on a slow computer, moving a part right after choosing another
+    ship changed the ship chosen before.
+  - **Root Cause**: the part editor followed the choice of the ship with the next
+    drawn frame, not with the choice itself.
+  - **Remediation**: `sandbox/starship-sandbox.html` tells the editor in the same
+    step in which the ship or the style changes.
+  - **Verification**: `scripts/sandbox-round-trip.ts` chooses a ship and moves a
+    part before a frame can be drawn; it failed before the fix.
+
+### [v0.77.0] - 2026-12-26
+
+#### Features & Architecture (v0.77.0)
+
+- **[FEAT] Ship Editor in the Sandbox** (`sandbox/part-editor.ts`)
+  - **Mechanism**: the engine, the beam weapon, the guns and the ion core of a
+    ship can be moved and put in another order. The game and the sandbox draw
+    from the same layout (`shared/ship-part-layout.ts`), in all three styles.
+  - **Control Planes**: "Ship Parts" in the sandbox; optional `parts` in
+    `data/ship-appearance.json`. Saving, export and import hold them.
+  - **Invariants & Config**: only pictures move. No code outside of drawing reads
+    a layout, so shots start where they did. No ship has a layout yet, so every
+    ship looks as before.
+  - **Status**: complete.
+
+#### System Boundaries (v0.77.0)
+
+- **[BOUNDARY] Light of the Exhaust Stays at the Mount**
+  - **Limitation**: the sparks and the nozzle light start at the engine mount,
+    also when the picture of the engine is moved.
+  - **Enforcement**: described in `docs/architecture/ship-workbench.md`.
+
 ### [v0.76.11] - 2026-12-26
 
 #### Features & Architecture (v0.76.11)

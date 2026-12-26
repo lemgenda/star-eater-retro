@@ -267,8 +267,8 @@ is still open here.
 - [x] Three export buttons in one row, with Import and Reset below.
 - [x] Bot controls: hull, shield, projectile, beam and Ion Pulse values change
       the real result, including an empty and a switched-off shield (v0.76.11).
-- [ ] Ship editor: move single modules and change their order, without moving
-      the points where shots start.
+- [x] Ship editor: move single modules and change their order, without moving
+      the points where shots start (v0.77.0).
 - [ ] Boss showroom: every boss, phase and attack in three styles.
 - [ ] Enemy showroom: every enemy, its movement and attack in three styles.
 - [ ] Sandbox button for signed-in staff, in a new tab.

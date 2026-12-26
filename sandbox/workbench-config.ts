@@ -7,8 +7,9 @@
  * would lose something is refused as a whole.
  */
 import * as z from 'zod';
-import { parseShipAppearanceConfig, shipAppearanceConfig, shipMountSchema } from '../shared/ship-appearance.ts';
+import { parseShipAppearanceConfig, partLayoutOf, partLayoutSchema, shipAppearanceConfig, shipMountSchema } from '../shared/ship-appearance.ts';
 import { CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS, canonicalFuturisticShipDesign, MODERN_SHIP_DESIGN_IDS, type CanonicalFuturisticShipDesign, type ModernShipDesign } from '../shared/ship-designs.ts';
+import { DEFAULT_PART_LAYOUT, isDefaultLayout, PART_LAYOUT_KEYS, type PartLayout, type PartLayoutKey } from '../shared/ship-part-layout.ts';
 import { parseShipFlightSettings, shipFlightSettings } from '../shared/ship-flight-settings.ts';
 import { VISUAL_STYLE_IDS, type VisualStyleId } from '../shared/visual-styles.ts';
 import { PLAYER_WEAPONS, WEAPON_EFFECTS } from '../shared/weapon-loadout.ts';
@@ -55,6 +56,8 @@ export interface WorkbenchParts {
   readonly weapons?: { readonly weaponColours: Record<string, string | null>; readonly weaponEffects: Record<string, string> } | undefined;
   readonly flight?: typeof shipFlightSettings.flight | undefined;
   readonly mountTables?: Record<VisualStyleId, MountTable> | undefined;
+  /** Where the parts of each ship are drawn. */
+  readonly partLayouts?: Partial<Record<PartLayoutKey, PartLayout>> | undefined;
   readonly upgrades?: Record<string, number> | undefined;
   readonly settings?: Partial<Record<MapperBucket, Partial<MapperSettings>>> | undefined;
   readonly assignments?: Record<CanonicalFuturisticShipDesign, SheetChoice> | undefined;
@@ -170,6 +173,7 @@ const workbenchSchema = z.object({
   mountTables: perStyle(shipMountSchema).optional(),
   // Files from before the tables have only the sliders, per style or once for all.
   mounts: z.record(z.string(), z.unknown()).optional(),
+  partLayouts: z.record(z.string(), z.unknown()).optional(),
   upgrades: z.record(z.string(), within(1, 10, 10).transform(Math.round)).optional(),
   settings: z.record(z.string(), z.unknown()),
   assignments: z.record(z.string(), z.object({ top: z.string().nullish(), own: z.boolean().optional() }).catch({})),
@@ -195,6 +199,10 @@ function tablesOf({ mountTables, mounts }: WorkbenchFile): WorkbenchParts['mount
   return { retro: table('retro'), modern: table('modern'), futuristic: table('futuristic') };
 }
 
+/** The layouts a session holds; one that cannot be used takes the value of the game. */
+const layoutsOf = (saved: Record<string, unknown>): Partial<Record<PartLayoutKey, PartLayout>> =>
+  Object.fromEntries(PART_LAYOUT_KEYS.filter((key) => key in saved).map((key) => [key, partLayoutSchema.catch(structuredClone(partLayoutOf(key)) as z.infer<typeof partLayoutSchema>).parse(saved[key])]));
+
 function fromWorkbench(file: WorkbenchFile): WorkbenchParts {
   const { appearance } = file;
   const chassisPreset = canonicalFuturisticShipDesign(file.chassisPreset ?? null) ?? undefined;
@@ -218,6 +226,7 @@ function fromWorkbench(file: WorkbenchFile): WorkbenchParts {
     weapons: appearance === undefined ? undefined : weaponsOf(appearance),
     flight: file.flight === undefined ? undefined : parseShipFlightSettings({ version: 1, flight: { ...shipFlightSettings.flight, ...file.flight } }).flight,
     mountTables: tablesOf(file),
+    partLayouts: file.partLayouts === undefined ? undefined : layoutsOf(file.partLayouts),
     upgrades: file.upgrades,
     settings,
     assignments: eachDesign((design) => {
@@ -228,7 +237,7 @@ function fromWorkbench(file: WorkbenchFile): WorkbenchParts {
   };
 }
 
-function fromAppearance({ defaults, futuristic, mounts }: AppearanceConfig): WorkbenchParts {
+function fromAppearance({ defaults, futuristic, mounts, parts }: AppearanceConfig): WorkbenchParts {
   return {
     kind: 'appearance',
     visualStyle: STYLE_OPTIONS[defaults.visualStyle],
@@ -238,6 +247,7 @@ function fromAppearance({ defaults, futuristic, mounts }: AppearanceConfig): Wor
     decalColor: defaults.decalColor ?? undefined,
     decalNone: defaults.decalColor === null,
     mountTables: mounts,
+    partLayouts: Object.fromEntries(PART_LAYOUT_KEYS.map((key) => [key, parts?.[key] ?? DEFAULT_PART_LAYOUT])),
     settings: eachDesign((design) => settingsOf(design, futuristic)),
     assignments: eachDesign((design) => ({ name: futuristic.sheets[design], own: false })),
   };
@@ -274,7 +284,10 @@ export function appearanceFile(
   settings: Record<CanonicalFuturisticShipDesign, MapperSettings>,
   sheets: Record<CanonicalFuturisticShipDesign, SheetChoice>,
   mounts: Record<VisualStyleId, MountTable>,
+  layouts: Partial<Record<PartLayoutKey, PartLayout>> = {},
 ): AppearanceConfig {
+  // Only the ships that were changed: the file of an untouched sandbox stays the file of the game.
+  const parts = Object.fromEntries(Object.entries(layouts).filter(([, layout]) => !isDefaultLayout(layout)));
   const forEachId = <T>(value: (design: CanonicalFuturisticShipDesign) => T): Record<string, T> =>
     Object.fromEntries(Object.keys(shipAppearanceConfig.futuristic.sheets).map((id) => [id, value(canonicalFuturisticShipDesign(id) ?? 'hunter')]));
   for (const { name } of Object.values(sheets)) {
@@ -295,5 +308,6 @@ export function appearanceFile(
       })),
     },
     mounts,
+    ...(Object.keys(parts).length > 0 ? { parts } : {}),
   });
 }

@@ -89,6 +89,11 @@
   button.btn.sec { background: #334155; }
   button.btn.sec:hover { background: #475569; }
   .btn-row { display: flex; gap: 6px; }
+  .mini-btn:disabled { opacity: 0.35; cursor: default; }
+  .part-editor { display: contents; }
+  .part-ship { font-size: 11px; font-weight: 700; color: #94a3b8; }
+  .part-order { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+  .part-name { flex: 1; color: #cbd5e1; }
   #missingSheets {
     display: grid;
     gap: 6px;
@@ -423,6 +428,14 @@
   </div>
 
   <div class="acc-item">
+    <button type="button" class="acc-head"><span>Ship Parts</span><span>▼</span></button>
+    <div class="acc-body">
+      <div style="font-size:10px;color:#94a3b8;">Moves the pictures only. Shots and beams keep their start points.</div>
+      <div class="part-editor" id="partEditor"></div>
+    </div>
+  </div>
+
+  <div class="acc-item">
     <button type="button" class="acc-head"><span>4. Showcase & Enemy Drones</span><span>▼</span></button>
     <div class="acc-body">
       <div class="btn-row">
@@ -548,7 +561,8 @@ import { stepShipFlight } from '../shared/ship-flight-physics.js';
 import shipFlightConfig from '../data/ship-flight.json';
 import gameConfig from '../data/game.json';
 import { shipAppearanceConfig as shipAppearanceDefaults } from '../shared/ship-appearance.ts';
-import { buildShipPresentation, FUTURISTIC_SHEET_LAYER_ORDER } from '../shared/ship-presentation.ts';
+import { buildShipPresentation } from '../shared/ship-presentation.ts';
+import { arrangedSheetRows, partOffset } from '../shared/ship-part-layout.ts';
 import { centeredShipModuleMount, shipMountToArena } from '../shared/ship-mount-geometry.ts';
 import { distancePointToSegment, nearestBandEntry, nearestCircleEntry, nearestRectEntry, pointAlongSegment } from '../shared/beam-geometry.ts';
 import { CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS as DESIGNS } from '../shared/ship-designs.ts';
@@ -574,6 +588,7 @@ import { drawBrakeJets, drawNozzle } from '../js/modules/render/ship-light-paint
 import { drawSheetCell, sheetRowCuts } from '../js/modules/render/ship-sheet-rows.ts';
 import { drawShipParts, PREPARED_SHIP_HULL } from '../js/modules/render/ship-parts-painter.ts';
 import { beamNumbers, blasterNumbers, pulseNumbers } from './weapon-numbers.ts';
+import { gamePartLayouts, PartEditor } from './part-editor.ts';
 import { damageShip, newlyReached, rescaled } from './bot-combat.ts';
 import { appearanceFile, gameSettings, gameSheet, isSheetFile, MAPPER_BUCKETS, mirroredMount, mountSliders, ownSheet, parseWorkbenchFile, STYLE_OPTIONS, WORKBENCH_VERSION } from './workbench-config.ts';
 import { ENEMY_IDS, GameArena, SHIP_SIZE } from './game-arena.ts';
@@ -841,6 +856,7 @@ const mountTablesByStyle = Object.fromEntries(
 /** The ship of Retro in pixels, the same pictures as in the game. */
 const retroShips = new ModernShipPictures(() => undefined, 'retro');
 let activeMountStyle = 'retro';
+const partEditor = new PartEditor(document.getElementById('partEditor'), () => persistPresetConfig());
 
 function buildPresetConfig() {
   return {
@@ -858,6 +874,7 @@ function buildPresetConfig() {
     },
     flight: readFlightSettings(),
     mountTables: mountTablesByStyle,
+    partLayouts: partEditor.layouts,
     upgrades: { ...state },
     settings: assetMapperSettings,
     assignments: Object.fromEntries(DESIGNS.map(key => {
@@ -889,6 +906,7 @@ function applyWorkbenchParts(parts) {
   if (parts.flight !== undefined) applyFlightSettings(parts.flight);
   if (parts.upgrades !== undefined) applyUpgrades(parts.upgrades);
   if (parts.mountTables !== undefined) Object.assign(mountTablesByStyle, structuredClone(parts.mountTables));
+  if (parts.partLayouts !== undefined) partEditor.apply(parts.partLayouts);
   activeMountStyle = parts.mountStyle ?? activeMountStyle;
   showMounts();
   for (const key of MAPPER_BUCKETS) {
@@ -918,6 +936,7 @@ function applyGameDefaults() {
     flight: FLIGHT_DEFAULTS,
     upgrades: UPGRADE_DEFAULTS,
     mountTables: mounts,
+    partLayouts: gamePartLayouts(),
     mountStyle: defaults.visualStyle,
     settings: Object.fromEntries(MAPPER_BUCKETS.map(key => [key, gameSettings(key)])),
     assignments: Object.fromEntries(DESIGNS.map(key => [key, gameSheet(key)]))
@@ -1271,7 +1290,8 @@ document.getElementById('exportGameAppearanceConfigBtn').addEventListener('click
       },
       assetMapperSettings,
       Object.fromEntries(DESIGNS.map(key => [key, sheetCache[key].top])),
-      mountTablesByStyle
+      mountTablesByStyle,
+      partEditor.layouts
     );
     const blob = new Blob([JSON.stringify(gameConfig, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
@@ -1361,6 +1381,8 @@ function updateChassisPresetVisibility() {
   document.getElementById('decalColorRow').hidden = isFuturistic;
   // The Santa ship has a fixed loadout, as in the hangar.
   const style = document.getElementById('visualStyle').value;
+  // At once, not with the next frame: the next change must reach this ship.
+  partEditor.show(isFuturistic ? document.getElementById('chassisPreset').value : style === '2d' ? 'modern' : 'retro');
   const fixedLoadout = style !== '8bit' && isSantaShipAvailable() && document.getElementById('chassisPreset').value === 'santa';
   for (const row of document.querySelectorAll('.weapon-colour-row')) row.hidden = fixedLoadout || style !== '2d';
   for (const row of document.querySelectorAll('.weapon-effect-row')) row.hidden = fixedLoadout || !isFuturistic;
@@ -1714,6 +1736,7 @@ function loop(now) {
   if (new URLSearchParams(location.search).has('a1test')) window.__sandboxShipPresentation = shipPresentation;
   const presentationById = Object.fromEntries(shipPresentation.map(layer => [layer.id, layer]));
   const activeMountTable = mountTablesByStyle[activeMountStyle];
+  const partLayout = partEditor.current;
 
   document.body.className = vStyle === '8bit' ? 'retro-mode' : '';
   document.getElementById('decalColor').disabled = decalNone;
@@ -2074,7 +2097,7 @@ function loop(now) {
     svgRig.style.width = rigSize;
     svgRig.style.height = rigSize;
     // The same picture as PlayerPainter's, with the seasonal Santa hull.
-    const shipMarkup = modernShipSvg(shipPresentation, drawnLook, activeMountTable);
+    const shipMarkup = modernShipSvg(shipPresentation, drawnLook, activeMountTable, false, 'modern', partLayout);
     if (svgRig.dataset.markup !== shipMarkup) {
       svgRig.dataset.markup = shipMarkup;
       svgRig.innerHTML = shipMarkup;
@@ -2090,7 +2113,7 @@ function loop(now) {
     if (vStyle === '8bit') {
       const bankX = 1 - Math.abs(ship.bank) * 0.2;
       ctx.scale(bankX, 1);
-      const picture = retroShips.get(shipPresentation, drawnLook, false, activeMountTable);
+      const picture = retroShips.get(shipPresentation, drawnLook, false, activeMountTable, partLayout);
       const span = SHIP_SIZE * MODERN_SHIP_SPAN;
       // The art points up; the canvas has the nose of the ship on +y.
       ctx.rotate(Math.PI);
@@ -2098,7 +2121,7 @@ function loop(now) {
       if (picture !== null) ctx.drawImage(picture, -span / 2, -span / 2, span, span);
       else {
         ctx.rotate(-Math.PI / 2);
-        drawShipParts(ctx, gameSprites, shipPresentation, hullColor, activeMountTable, SHIP_SIZE);
+        drawShipParts(ctx, gameSprites, shipPresentation, hullColor, activeMountTable, SHIP_SIZE, partLayout);
       }
     } else if (useSpriteSheet) {
       const hullSize = SHIP_SIZE;
@@ -2117,15 +2140,18 @@ function loop(now) {
       const beamX = beamMount ? -beamMount.y * hullSize : 0;
       const beamY = ((beamMount?.x ?? 0.4) - 0.28) * hullSize;
       // Use the canonical shared back-to-front order for every sheet-backed component.
-      for (const { id, row } of FUTURISTIC_SHEET_LAYER_ORDER) {
+      for (const { id, row } of arrangedSheetRows(partLayout)) {
         const layer = presentationById[id];
         if (!layer.visible) continue;
+        const offset = partOffset(partLayout, id);
+        const movedX = -offset.y * hullSize;
+        const movedY = offset.x * hullSize;
         switch (id) {
           case 'engine':
-            drawSlicedLayer(activeSheet, row, layer.variation - 1, hullSize * 0.62, engineY, mirrorX, engineX);
+            drawSlicedLayer(activeSheet, row, layer.variation - 1, hullSize * 0.62, engineY + movedY, mirrorX, engineX + movedX);
             break;
           case 'beamWeapon':
-            drawSlicedLayer(activeSheet, row, layer.variation - 1, hullSize * 0.62, beamY, mirrorX, beamX);
+            drawSlicedLayer(activeSheet, row, layer.variation - 1, hullSize * 0.62, beamY + movedY, mirrorX, beamX + movedX);
             break;
           case 'hull':
             ctx.save();
@@ -2134,10 +2160,10 @@ function loop(now) {
             ctx.restore();
             break;
           case 'projectileWeapon':
-            drawSlicedLayer(activeSheet, row, layer.variation - 1, hullSize * 0.65, projectileY, mirrorX, projectileX);
+            drawSlicedLayer(activeSheet, row, layer.variation - 1, hullSize * 0.65, projectileY + movedY, mirrorX, projectileX + movedX);
             break;
           case 'ionCore':
-            drawSlicedLayer(activeSheet, row, layer.variation - 1, hullSize * 0.36, 0, mirrorX);
+            drawSlicedLayer(activeSheet, row, layer.variation - 1, hullSize * 0.36, movedY, mirrorX, movedX);
             break;
           case 'shield':
             if (ship.shieldOn && shieldSrc === 'sprite') {
@@ -2154,7 +2180,7 @@ function loop(now) {
     } else {
       // Until the sheet is loaded, the parts one by one, as in the game.
       ctx.rotate(Math.PI / 2);
-      drawShipParts(ctx, gameSprites, shipPresentation, PREPARED_SHIP_HULL, activeMountTable, SHIP_SIZE);
+      drawShipParts(ctx, gameSprites, shipPresentation, PREPARED_SHIP_HULL, activeMountTable, SHIP_SIZE, partLayout);
     }
 
     if (showCross) {
