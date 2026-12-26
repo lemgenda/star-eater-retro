@@ -236,7 +236,8 @@ import{i as e,n as t,r as n,t as r}from"./star_blaster-C3Zh1TmV.js";var i={campa
       <div class="cockpit-picture" aria-hidden="true"></div>
       <button type="button" class="cockpit-side" id="cockpit-map" data-side="map" aria-expanded="false" aria-controls="start-window"><b data-i18n="map.heading">Campaign map</b> <span id="cockpit-map-best"></span></button>
       <button type="button" class="cockpit-side" id="cockpit-pilot" data-side="pilot" aria-expanded="false" aria-controls="start-window"><b data-i18n="hud.pilot">Pilot</b> <span id="cockpit-pilot-name"></span></button>
-      <p class="cockpit-plate" aria-hidden="true" data-i18n="app.title">Star Eater Retro</p>
+      <div class="cockpit-plate" aria-hidden="true"></div>
+      <div class="cockpit-logo" aria-hidden="true"></div>
       <section class="start-window" id="start-window" aria-labelledby="intro-title" tabindex="-1" autofocus>
         <div class="holo-head">
           <h2 id="intro-title" data-i18n="intro.heading">Ready, pilot?</h2>
