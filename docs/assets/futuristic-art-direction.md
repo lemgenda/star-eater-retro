@@ -63,6 +63,9 @@ mount point lies on the hull.
   owner's approval of 2026-12-25. A film is 960 x 540, H.264, 24 frames per
   second, without sound, one loop of 10 seconds with a single keyframe: more
   keyframes show as a pulse.
+- **Films of the cut scenes: 13.5 MB** for the 18 files in
+  `assets/video/scenes/`: 1280 x 720, H.264, 24 frames per second, without
+  sound, 5.2 seconds. Each is fetched only when its scene is near.
 - **Loading.** Which file is loaded where is in `asset-usage-map.md`.
 
 ## Combat Readability

@@ -36,6 +36,42 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.88.0] - 2026-12-26
+
+#### Features & Architecture (v0.88.0)
+
+- **[FEAT] Scenes: Films and Drawn Cut Scenes**
+  (`js/modules/scenes/`, `assets/video/scenes/`, `js/main.ts`)
+  - **Mechanism**: `SceneDirector` queues scenes from the boss events and the
+    run hooks; while one plays, the loop takes no step. `ScenePlayer` shows the
+    film in Futuristic, and in Modern and Retro one of 18 canvas drawings from
+    a chunk loaded with the first scene. Retro paints them on 256 x 144 pixels
+    with ten levels of each colour. `FilmShelf` fetches the films of the level
+    and of the arrivals on the next.
+  - **Control Planes**: `#set-cut-scenes` in Settings, `#scene-skip`, any key,
+    click, tap or gamepad button; `?cutscenes=off` in development.
+  - **Invariants & Config**: setting `cutScenes`, on for older saves. Reduce
+    motion turns scenes off. A film that has not begun after 2.5 s is given up
+    and the short scene of the phase shows. The 18 films take 13.2 MB of the
+    13.5 MB their test allows, against 42.9 MB before conversion.
+  - **Status**: `ACTIVE`
+- **[FEAT] Bosses: Last Stand at 5 % Health**
+  (`js/modules/bosses/boss-system.ts`, `data/game.json`)
+  - **Mechanism**: `checkPhase` announces `boss:critical` once per boss when its
+    HP reaches `bossRules.critical`. Damage, attacks and phases do not change.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `bossRules.critical` is 0.05.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.88.0)
+
+- **[BOUNDARY] Scenes: A Big Hit Skips the Last Stand**
+  (`js/modules/bosses/boss-system.ts`)
+  - **Limitation**: a hit that takes a boss from above 5 % to 0 plays only the
+    defeat. The Meteor Commander has 200 HP and an Ion Pulse removes 30.
+  - **Enforcement**: `updateBoss` returns for a boss without HP before
+    `checkPhase` runs.
+
 ### [v0.87.0] - 2026-12-26
 
 #### Features & Architecture (v0.87.0)

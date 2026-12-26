@@ -139,6 +139,7 @@
   "bossRules": {
     "phase2": 0.66,
     "phase3": 0.33,
+    "critical": 0.05,
     "transition": 1.5,
     "minTelegraph": 0.4,
     "vulnerableMultiplier": 2,

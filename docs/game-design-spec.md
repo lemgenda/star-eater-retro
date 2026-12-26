@@ -722,6 +722,30 @@ Early in the band Silver types dominate; by level 74 Pink types dominate.
 
 Remaining collectables vanish at Clear without effect.
 
+### 11.5 Cut scenes
+
+Full-page scenes of about 5 seconds (owner, 2026-12-26). Futuristic plays the
+films of the owner; Modern and Retro draw the same scenes on a canvas
+(`js/modules/scenes/`).
+
+| Scene        | When                                                      |
+| ------------ | --------------------------------------------------------- |
+| Main intro   | Before a new campaign or a new Survival run               |
+| Boss intro   | A boss arrives; with several bosses, the first one's      |
+| Defeat intro | A boss has 5 % of its HP or less (`bossRules.critical`)   |
+| Defeat       | A boss dies, each boss its own                            |
+| Game over    | The last life is lost; not in Santa Adventure             |
+| Victory      | The campaign is won                                       |
+
+- The simulation does not step while a scene plays, so a scene changes no
+  outcome and no fairness rule.
+- Any key, click, tap or gamepad button ends a scene. The first 0.7 s ignore
+  presses, which belong to the fight before.
+- A hit that takes a boss from above 5 % to 0 plays the defeat only.
+- "Cut scenes" in Settings (on at first) and Reduce motion switch them off. Then,
+  and when a film does not start within 2.5 s, the short boss scenes of the
+  phases above show as before.
+
 ## 12. Bosses
 
 ### 12.1 Common framework

@@ -50,8 +50,9 @@ seconds.
 ### 1.2 Bosses
 
 `data/bosses.json`. Phases change at 66 % and 33 % HP; each phase scales
-the attack cooldown and telegraph down. After `enrage` seconds a boss
-attacks faster (`enrageScale` 0.7).
+the attack cooldown and telegraph down. At 5 % HP or less (`critical`) a
+boss announces its last stand once, which plays a cut scene. After `enrage`
+seconds a boss attacks faster (`enrageScale` 0.7).
 
 | Boss              | Level | HP    | Bomb | Score  | Enrage | Reward        |
 | ----------------- | ----- | ----- | ---- | ------ | ------ | ------------- |

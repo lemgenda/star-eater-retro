@@ -23649,6 +23649,708 @@
       },
       "verificationDate": "2026-12-26",
       "creationClassification": "owner-stated film made in Canva from Gemini-generated images"
+    },
+    {
+      "path": "assets/video/scenes/biohazard-titan-defeat-intro.mp4",
+      "category": "video",
+      "fileType": "mp4",
+      "fileSize": 713796,
+      "sha256": "d960daa46b8fa36d87e91346a74faff0c4b8cd6664bc17b3b9509841860bcf61",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Canva, from images made with Gemini (Nano Banana 3) (owner-confirmed)",
+      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\"",
+      "evidence": [
+        "Made in this project on 2026-12-26 from a file the project owner supplied. Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds.",
+        "Owner statement of 2026-12-26",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
+        "Licence, ownership and required attribution are unknown; the terms of Gemini and Canva that applied are not recorded."
+      ],
+      "rasterMetadata": {
+        "format": "MP4",
+        "width": 1280,
+        "height": 720,
+        "mode": "H.264 High, yuv420p",
+        "frames": 124
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-stated film made in Canva from Gemini-generated images"
+    },
+    {
+      "path": "assets/video/scenes/biohazard-titan-defeat.mp4",
+      "category": "video",
+      "fileType": "mp4",
+      "fileSize": 637487,
+      "sha256": "4560df93fab7d59addd0b628d049e68e3048e3dee7956518fe41505799e193e7",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Canva, from images made with Gemini (Nano Banana 3) (owner-confirmed)",
+      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\"",
+      "evidence": [
+        "Made in this project on 2026-12-26 from a file the project owner supplied. Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds.",
+        "Owner statement of 2026-12-26",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
+        "Licence, ownership and required attribution are unknown; the terms of Gemini and Canva that applied are not recorded."
+      ],
+      "rasterMetadata": {
+        "format": "MP4",
+        "width": 1280,
+        "height": 720,
+        "mode": "H.264 High, yuv420p",
+        "frames": 124
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-stated film made in Canva from Gemini-generated images"
+    },
+    {
+      "path": "assets/video/scenes/biohazard-titan-intro.mp4",
+      "category": "video",
+      "fileType": "mp4",
+      "fileSize": 672506,
+      "sha256": "f066dec7fb5770685fc711766a2f9cf159a320fe246739e6b7829ed674d9597f",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Canva, from images made with Gemini (Nano Banana 3) (owner-confirmed)",
+      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\"",
+      "evidence": [
+        "Made in this project on 2026-12-26 from a file the project owner supplied. Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds.",
+        "Owner statement of 2026-12-26",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
+        "Licence, ownership and required attribution are unknown; the terms of Gemini and Canva that applied are not recorded."
+      ],
+      "rasterMetadata": {
+        "format": "MP4",
+        "width": 1280,
+        "height": 720,
+        "mode": "H.264 High, yuv420p",
+        "frames": 124
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-stated film made in Canva from Gemini-generated images"
+    },
+    {
+      "path": "assets/video/scenes/cosmic-horror-defeat-intro.mp4",
+      "category": "video",
+      "fileType": "mp4",
+      "fileSize": 1177549,
+      "sha256": "af8cd4e1694148746b04b80c38c2d18ccd0a240cc06f7b05e57b274a465a1d18",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Canva, from images made with Gemini (Nano Banana 3) (owner-confirmed)",
+      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\"",
+      "evidence": [
+        "Made in this project on 2026-12-26 from a file the project owner supplied. Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds.",
+        "Owner statement of 2026-12-26",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
+        "Licence, ownership and required attribution are unknown; the terms of Gemini and Canva that applied are not recorded."
+      ],
+      "rasterMetadata": {
+        "format": "MP4",
+        "width": 1280,
+        "height": 720,
+        "mode": "H.264 High, yuv420p",
+        "frames": 124
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-stated film made in Canva from Gemini-generated images"
+    },
+    {
+      "path": "assets/video/scenes/cosmic-horror-defeat.mp4",
+      "category": "video",
+      "fileType": "mp4",
+      "fileSize": 574556,
+      "sha256": "adff55bfd27097e05f6b3374e7de1b23f8205ad088b3564ab0ab1b06b1436e5b",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Canva, from images made with Gemini (Nano Banana 3) (owner-confirmed)",
+      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\"",
+      "evidence": [
+        "Made in this project on 2026-12-26 from a file the project owner supplied. Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds.",
+        "Owner statement of 2026-12-26",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
+        "Licence, ownership and required attribution are unknown; the terms of Gemini and Canva that applied are not recorded."
+      ],
+      "rasterMetadata": {
+        "format": "MP4",
+        "width": 1280,
+        "height": 720,
+        "mode": "H.264 High, yuv420p",
+        "frames": 124
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-stated film made in Canva from Gemini-generated images"
+    },
+    {
+      "path": "assets/video/scenes/cosmic-horror-intro.mp4",
+      "category": "video",
+      "fileType": "mp4",
+      "fileSize": 800305,
+      "sha256": "9d5dd2e8f7ce72326809323b5db26a6c82c8d0279af0932e00815695c966db21",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Canva, from images made with Gemini (Nano Banana 3) (owner-confirmed)",
+      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\"",
+      "evidence": [
+        "Made in this project on 2026-12-26 from a file the project owner supplied. Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds.",
+        "Owner statement of 2026-12-26",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
+        "Licence, ownership and required attribution are unknown; the terms of Gemini and Canva that applied are not recorded."
+      ],
+      "rasterMetadata": {
+        "format": "MP4",
+        "width": 1280,
+        "height": 720,
+        "mode": "H.264 High, yuv420p",
+        "frames": 124
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-stated film made in Canva from Gemini-generated images"
+    },
+    {
+      "path": "assets/video/scenes/game-over.mp4",
+      "category": "video",
+      "fileType": "mp4",
+      "fileSize": 864011,
+      "sha256": "5b1a95a3b80425c4348116711deebf654ff0063fa262c644c0dfacf377c594f2",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Canva, from images made with Gemini (Nano Banana 3) (owner-confirmed)",
+      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\"",
+      "evidence": [
+        "Made in this project on 2026-12-26 from a file the project owner supplied. Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds.",
+        "Owner statement of 2026-12-26",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
+        "Licence, ownership and required attribution are unknown; the terms of Gemini and Canva that applied are not recorded."
+      ],
+      "rasterMetadata": {
+        "format": "MP4",
+        "width": 1280,
+        "height": 720,
+        "mode": "H.264 High, yuv420p",
+        "frames": 124
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-stated film made in Canva from Gemini-generated images"
+    },
+    {
+      "path": "assets/video/scenes/main-intro.mp4",
+      "category": "video",
+      "fileType": "mp4",
+      "fileSize": 845487,
+      "sha256": "3e8d9317aa825c5ba7df37e29d4d36534b4a33964d70442fd768a22081d95248",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Canva, from images made with Gemini (Nano Banana 3) (owner-confirmed)",
+      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\"",
+      "evidence": [
+        "Made in this project on 2026-12-26 from a file the project owner supplied. Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds.",
+        "Owner statement of 2026-12-26",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
+        "Licence, ownership and required attribution are unknown; the terms of Gemini and Canva that applied are not recorded."
+      ],
+      "rasterMetadata": {
+        "format": "MP4",
+        "width": 1280,
+        "height": 720,
+        "mode": "H.264 High, yuv420p",
+        "frames": 124
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-stated film made in Canva from Gemini-generated images"
+    },
+    {
+      "path": "assets/video/scenes/meteor-commander-defeat-intro.mp4",
+      "category": "video",
+      "fileType": "mp4",
+      "fileSize": 832272,
+      "sha256": "da34fcb2f1c4715bd4aa9a88b723c47aac4131108a85927e706e48a9e5b0b09f",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Canva, from images made with Gemini (Nano Banana 3) (owner-confirmed)",
+      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\"",
+      "evidence": [
+        "Made in this project on 2026-12-26 from a file the project owner supplied. Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds.",
+        "Owner statement of 2026-12-26",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
+        "Licence, ownership and required attribution are unknown; the terms of Gemini and Canva that applied are not recorded."
+      ],
+      "rasterMetadata": {
+        "format": "MP4",
+        "width": 1280,
+        "height": 720,
+        "mode": "H.264 High, yuv420p",
+        "frames": 124
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-stated film made in Canva from Gemini-generated images"
+    },
+    {
+      "path": "assets/video/scenes/meteor-commander-defeat.mp4",
+      "category": "video",
+      "fileType": "mp4",
+      "fileSize": 635945,
+      "sha256": "5d524404606c147fdea568436e2442b279f1a3747cfe85d338ebf08176c9cc62",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Canva, from images made with Gemini (Nano Banana 3) (owner-confirmed)",
+      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\"",
+      "evidence": [
+        "Made in this project on 2026-12-26 from a file the project owner supplied. Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds.",
+        "Owner statement of 2026-12-26",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
+        "Licence, ownership and required attribution are unknown; the terms of Gemini and Canva that applied are not recorded."
+      ],
+      "rasterMetadata": {
+        "format": "MP4",
+        "width": 1280,
+        "height": 720,
+        "mode": "H.264 High, yuv420p",
+        "frames": 124
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-stated film made in Canva from Gemini-generated images"
+    },
+    {
+      "path": "assets/video/scenes/meteor-commander-intro.mp4",
+      "category": "video",
+      "fileType": "mp4",
+      "fileSize": 682135,
+      "sha256": "17755d673ac81da98ada9a479d12b100e1cd062da03256724d59de0a0936183d",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Canva, from images made with Gemini (Nano Banana 3) (owner-confirmed)",
+      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\"",
+      "evidence": [
+        "Made in this project on 2026-12-26 from a file the project owner supplied. Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds.",
+        "Owner statement of 2026-12-26",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
+        "Licence, ownership and required attribution are unknown; the terms of Gemini and Canva that applied are not recorded."
+      ],
+      "rasterMetadata": {
+        "format": "MP4",
+        "width": 1280,
+        "height": 720,
+        "mode": "H.264 High, yuv420p",
+        "frames": 124
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-stated film made in Canva from Gemini-generated images"
+    },
+    {
+      "path": "assets/video/scenes/skull-reaper-defeat-intro.mp4",
+      "category": "video",
+      "fileType": "mp4",
+      "fileSize": 1016357,
+      "sha256": "6d5f0c2dd3fdef35923f09dd189f21af161f1540771f7319e4c4425d4ed2aec8",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Canva, from images made with Gemini (Nano Banana 3) (owner-confirmed)",
+      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\"",
+      "evidence": [
+        "Made in this project on 2026-12-26 from a file the project owner supplied. Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds.",
+        "Owner statement of 2026-12-26",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
+        "Licence, ownership and required attribution are unknown; the terms of Gemini and Canva that applied are not recorded."
+      ],
+      "rasterMetadata": {
+        "format": "MP4",
+        "width": 1280,
+        "height": 720,
+        "mode": "H.264 High, yuv420p",
+        "frames": 124
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-stated film made in Canva from Gemini-generated images"
+    },
+    {
+      "path": "assets/video/scenes/skull-reaper-defeat.mp4",
+      "category": "video",
+      "fileType": "mp4",
+      "fileSize": 605326,
+      "sha256": "364cefe45e15a1f354c59a53ba8307eca90b385c46028c9e956f7d32e256740c",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Canva, from images made with Gemini (Nano Banana 3) (owner-confirmed)",
+      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\"",
+      "evidence": [
+        "Made in this project on 2026-12-26 from a file the project owner supplied. Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds.",
+        "Owner statement of 2026-12-26",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
+        "Licence, ownership and required attribution are unknown; the terms of Gemini and Canva that applied are not recorded."
+      ],
+      "rasterMetadata": {
+        "format": "MP4",
+        "width": 1280,
+        "height": 720,
+        "mode": "H.264 High, yuv420p",
+        "frames": 124
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-stated film made in Canva from Gemini-generated images"
+    },
+    {
+      "path": "assets/video/scenes/skull-reaper-intro.mp4",
+      "category": "video",
+      "fileType": "mp4",
+      "fileSize": 520508,
+      "sha256": "500b482b071b2ed64f6ebe1e3510736f2d8d6fd5b878fdc7d1ce85b783b1108e",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Canva, from images made with Gemini (Nano Banana 3) (owner-confirmed)",
+      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\"",
+      "evidence": [
+        "Made in this project on 2026-12-26 from a file the project owner supplied. Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds.",
+        "Owner statement of 2026-12-26",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
+        "Licence, ownership and required attribution are unknown; the terms of Gemini and Canva that applied are not recorded."
+      ],
+      "rasterMetadata": {
+        "format": "MP4",
+        "width": 1280,
+        "height": 720,
+        "mode": "H.264 High, yuv420p",
+        "frames": 124
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-stated film made in Canva from Gemini-generated images"
+    },
+    {
+      "path": "assets/video/scenes/the-machine-defeat-intro.mp4",
+      "category": "video",
+      "fileType": "mp4",
+      "fileSize": 851473,
+      "sha256": "6747e84b12c82ac8558f36f98114f195668f3c54ad987225c6652526b8390569",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Canva, from images made with Gemini (Nano Banana 3) (owner-confirmed)",
+      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\"",
+      "evidence": [
+        "Made in this project on 2026-12-26 from a file the project owner supplied. Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds.",
+        "Owner statement of 2026-12-26",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
+        "Licence, ownership and required attribution are unknown; the terms of Gemini and Canva that applied are not recorded."
+      ],
+      "rasterMetadata": {
+        "format": "MP4",
+        "width": 1280,
+        "height": 720,
+        "mode": "H.264 High, yuv420p",
+        "frames": 124
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-stated film made in Canva from Gemini-generated images"
+    },
+    {
+      "path": "assets/video/scenes/the-machine-defeat.mp4",
+      "category": "video",
+      "fileType": "mp4",
+      "fileSize": 651822,
+      "sha256": "5c7bf5211e92681609ab6c4994b06299927d21eeb2e447cc73e01f7c2a3de0ed",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Canva, from images made with Gemini (Nano Banana 3) (owner-confirmed)",
+      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\"",
+      "evidence": [
+        "Made in this project on 2026-12-26 from a file the project owner supplied. Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds.",
+        "Owner statement of 2026-12-26",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
+        "Licence, ownership and required attribution are unknown; the terms of Gemini and Canva that applied are not recorded."
+      ],
+      "rasterMetadata": {
+        "format": "MP4",
+        "width": 1280,
+        "height": 720,
+        "mode": "H.264 High, yuv420p",
+        "frames": 124
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-stated film made in Canva from Gemini-generated images"
+    },
+    {
+      "path": "assets/video/scenes/the-machine-intro.mp4",
+      "category": "video",
+      "fileType": "mp4",
+      "fileSize": 790114,
+      "sha256": "d4285723f9191646ef2ebba13555231c8b8ef020e6044527a009978d44653781",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Canva, from images made with Gemini (Nano Banana 3) (owner-confirmed)",
+      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\"",
+      "evidence": [
+        "Made in this project on 2026-12-26 from a file the project owner supplied. Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds.",
+        "Owner statement of 2026-12-26",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
+        "Licence, ownership and required attribution are unknown; the terms of Gemini and Canva that applied are not recorded."
+      ],
+      "rasterMetadata": {
+        "format": "MP4",
+        "width": 1280,
+        "height": 720,
+        "mode": "H.264 High, yuv420p",
+        "frames": 124
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-stated film made in Canva from Gemini-generated images"
+    },
+    {
+      "path": "assets/video/scenes/victory.mp4",
+      "category": "video",
+      "fileType": "mp4",
+      "fileSize": 365103,
+      "sha256": "2a815a30b0ca6ea8330e776002258665631766742693484c1adabb9f26aa5682",
+      "verificationStatus": "owner-confirmed",
+      "sourceProvider": "Canva, from images made with Gemini (Nano Banana 3) (owner-confirmed)",
+      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"All 3d ship renders i provide is generated with Nano Banana 3 via Gemini from my prompts. All the video material i provide is generated from my prompts and Nano Banana 3 Gemini generated images in Canva.\"",
+      "evidence": [
+        "Made in this project on 2026-12-26 from a file the project owner supplied. Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds.",
+        "Owner statement of 2026-12-26",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
+        "Licence, ownership and required attribution are unknown; the terms of Gemini and Canva that applied are not recorded."
+      ],
+      "rasterMetadata": {
+        "format": "MP4",
+        "width": 1280,
+        "height": 720,
+        "mode": "H.264 High, yuv420p",
+        "frames": 124
+      },
+      "verificationDate": "2026-12-26",
+      "creationClassification": "owner-stated film made in Canva from Gemini-generated images"
     }
   ],
   "providerTerms": {

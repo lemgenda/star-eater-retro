@@ -55,6 +55,7 @@ export class SettingsModal {
   readonly #muted = byId('set-muted', HTMLInputElement);
   readonly #musicMuted = byId('set-music-muted', HTMLInputElement);
   readonly #motion = byId('set-motion', HTMLInputElement);
+  readonly #cutScenes = byId('set-cut-scenes', HTMLInputElement);
   readonly #inversion = byId('set-inversion', HTMLInputElement);
   readonly #font = byId('set-font', HTMLInputElement);
   readonly #single = byId('set-single', HTMLInputElement);
@@ -120,6 +121,7 @@ export class SettingsModal {
       muted: this.#muted.checked,
       musicMuted: this.#musicMuted.checked,
       reducedMotion: this.#motion.checked,
+      cutScenes: this.#cutScenes.checked,
       disableInversion: this.#inversion.checked,
       readableFont: this.#font.checked,
       singleKeyShortcuts: this.#single.checked,
@@ -145,6 +147,7 @@ export class SettingsModal {
     this.#muted.checked = s.muted;
     this.#musicMuted.checked = s.musicMuted;
     this.#motion.checked = s.reducedMotion;
+    this.#cutScenes.checked = s.cutScenes;
     this.#inversion.checked = s.disableInversion;
     this.#font.checked = s.readableFont;
     this.#single.checked = s.singleKeyShortcuts;

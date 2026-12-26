@@ -631,8 +631,8 @@ of the owner on 2026-12-26:
   hangar.
 - **Every time,** unless "Cut scenes" is switched off in Settings (new option).
 
-Tried on 2026-12-26: 1280 x 720, 24 frames a second, no sound, 15.2 MiB for all
-18 against 40.9 MiB, with no loss to be seen beside the original.
+Converted on 2026-12-26: 1280 x 720, 24 frames a second, no sound, 12.6 MiB for
+all 18 against 40.9 MiB. Built in v0.88.0.
 
 How it is built:
 
@@ -645,11 +645,12 @@ How it is built:
 
 Steps:
 
-- [ ] Drawn scenes for Modern and Retro: samples of one boss (intro, defeat
-      intro, defeat), approved by the owner before the other 15 are drawn.
-- [ ] The scene player, the setting in English and Croatian, and the films in
+- [x] Drawn scenes for Modern and Retro: samples of one boss (intro, defeat
+      intro, defeat), approved by the owner on 2026-12-26 before the other 15 were
+      drawn.
+- [x] The scene player, the setting in English and Croatian, and the films in
       Futuristic.
-- [ ] All drawn scenes, the asset inventory with the origin of the films, the
+- [x] All drawn scenes, the asset inventory with the origin of the films, the
       design documents, manuals, tests and changelog.
 
 ## 4. Not planned

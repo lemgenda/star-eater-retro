@@ -233,6 +233,15 @@
       <p class="credits" data-i18n="rules.credits">Icons: Font Awesome Free (CC BY 4.0), Material Design Icons (Apache 2.0), Ant Design Icons, Phosphor, Fluent UI System Icons (MIT), Game Icons by Lorc, Delapouite and Sbed (CC BY 3.0), Emoji One (CC BY 4.0). Fonts: Press Start 2P and Exo 2 (SIL OFL 1.1).</p>
     </footer>
 
+    <section class="scene" id="scene" aria-label="Cut scenes" data-i18n-label="settings.cutScenes" hidden>
+      <div class="scene-screen" id="scene-screen" aria-hidden="true"></div>
+      <div class="scene-caption" aria-hidden="true">
+        <p class="scene-kicker" id="scene-kicker"></p>
+        <p class="scene-title" id="scene-title"></p>
+        <p class="scene-sub" id="scene-sub"></p>
+      </div>
+      <button class="scene-skip" id="scene-skip" type="button" data-i18n="scene.skip">Skip</button>
+    </section>
     <dialog id="dlg-intro" class="cockpit" data-view="list" aria-labelledby="intro-title">
       <div class="cockpit-picture" aria-hidden="true"></div>
       <button type="button" class="cockpit-side" id="cockpit-map" data-side="map" aria-expanded="false" aria-controls="start-window"><b data-i18n="map.heading">Campaign map</b> <span id="cockpit-map-best"></span></button>
@@ -1300,6 +1309,10 @@
           <p class="holo-row">
             <label for="set-motion" data-i18n="settings.reducedMotion">Reduce motion</label>
             <input id="set-motion" name="motion" type="checkbox">
+          </p>
+          <p class="holo-row">
+            <label for="set-cut-scenes" data-i18n="settings.cutScenes">Cut scenes</label>
+            <input id="set-cut-scenes" name="cutScenes" type="checkbox">
           </p>
           <p class="holo-row">
             <label for="set-font" data-i18n="settings.readableFont">Readable font for long texts</label>
