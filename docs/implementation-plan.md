@@ -546,8 +546,9 @@ for with it: a flat vector logo for Modern and one drawn on a canvas for Retro.
   a green window is open. With it closed, the square logo floats in the front
   window, all of it inside the frame, and the wide one is on the name plate,
   its words enlarged and the ship above and below the edge. No logo in the
-  plain list on upright phones. The top bar during a run, the app icon and the
-  share pictures stay as they are.
+  plain list on upright phones. The top bar during a run stays as it is.
+- **Icons** (owner, 2026-12-26): the round Futuristic logo in the browser tab,
+  the square one as app icon and share picture.
 - **Tests:** each style shows its own logo in both shapes, the Modern files have
   no gradient, the name stays readable without pictures, and no console button
   moves.
@@ -557,6 +558,7 @@ Steps:
 - [x] Drafts of the Modern and Retro logos, and all three on the start screen,
       approved by the owner (2026-12-26).
 - [x] Built into the start screen of all three styles (v0.86.0).
+- [x] Tab icon and app icons from the logo (v0.87.0).
 
 ### 3.2 Pilot portraits that follow the style
 
@@ -603,8 +605,11 @@ game has neither, so the same behaviour is built on what is here:
 
 Steps:
 
-- [ ] Owner: agree to the changes above, and to a daily limit for the whole
-  game.
+- [x] Owner: agree to the changes above, and to a daily limit for the whole
+  game. Decided on 2026-12-26: never more than the 10,000 free neurons a day.
+  The server takes the cost off the day's rest before it asks for a picture
+  and does not ask when too little is left. It counts 173 neurons a picture
+  (57 a day) until the real cost is measured; pictures are kept at 512 x 512.
 - [ ] Samples of the three looks for a few pilots, approved by the owner.
 - [ ] Contract, migration, Worker routes and tests with a stand-in for the
   model.

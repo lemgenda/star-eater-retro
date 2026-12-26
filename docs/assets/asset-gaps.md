@@ -1,11 +1,11 @@
 # Asset Gaps
 
-Genuine gaps, duplicates and owner decisions, checked on 2026-12-26 against 705
+Genuine gaps, duplicates and owner decisions, checked on 2026-12-26 against 708
 files under `assets/`. The manifest is the file-level source of truth.
 
 ## Broken or Missing Today
 
-- The manifest matches all 705 files exactly once, with exact sizes.
+- The manifest matches all 708 files exactly once, with exact sizes.
   `tests/unit/asset-manifest.test.ts` checks file presence, size, duplicate
   paths and ids, and references from game data. No referenced file is missing.
 - The 32 achievement badge icons are present and loaded by the statistics panel.
@@ -79,9 +79,10 @@ made for Modern; its contract forbids it.
 
 ## Blockers and Owner Decisions
 
-- **Licences:** 549 files are marked `needs-licence`: 75 audio files, 320
-  Futuristic files, 128 Modern files, 18 Retro space objects, six hangar films
-  and the two base pictures of the Santa Adventure items. This is an unresolved
+- **Licences:** 554 files are marked `needs-licence`: 75 audio files, 320
+  Futuristic files, 128 Modern files, 18 Retro space objects, six hangar films,
+  the five app and tab icons made from the logo of the owner, and the two base
+  pictures of the Santa Adventure items. This is an unresolved
   clearance status, not a finding of infringement.
   See `asset-licensing.md`.
 - **Origin:** the 14 game mode icons of Modern name an Iconify icon but are

@@ -32,7 +32,7 @@ Every image in the repository is an SVG or a WebP
 
 ## Totals
 
-705 files, 27.69 MiB (files under `assets/`, which the game and the sandbox
+708 files, 27.62 MiB (files under `assets/`, which the game and the sandbox
 share).
 
 | Category | Files | Notes |
@@ -40,7 +40,7 @@ share).
 | Animation and Particle Definitions | 17 | |
 | Backgrounds and Environments | 127 | |
 | Bosses | 11 | |
-| Branding | 7 | |
+| Branding | 10 | |
 | Collectibles | 78 | |
 | Enemies | 32 | |
 | Enemy Weapons | 8 | |
@@ -55,16 +55,16 @@ share).
 
 | Usage status | Files | Note |
 | --- | ---: | --- |
-| active | 594 | |
+| active | 597 | |
 | unused | 78 | |
 | referenced | 32 | |
 | duplicate | 1 | |
 
 | Licence | Files | Note |
 | --- | ---: | --- |
-| Not recorded | 549 | |
+| Not recorded | 554 | |
 | OFL-1.1 | 9 | |
-| project-owned | 48 | |
+| project-owned | 46 | |
 | CC-BY-4.0 | 40 | |
 | CC-BY-3.0 | 59 | |
 

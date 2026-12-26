@@ -36,6 +36,24 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.87.0] - 2026-12-26
+
+#### Features & Architecture (v0.87.0)
+
+- **[FEAT] Build: Tab Icon and App Icons From the Logo**
+  (`tooling/web-manifest.ts`, `assets/images/branding/`, `index.html`)
+  - **Mechanism**: every page names `favicon-48.webp` and `favicon-192.webp`,
+    the logo on a dark disc. `icon-512.webp` and `apple-touch-icon.webp` now
+    show the logo on a dark square. `webManifest()` also puts
+    `maskable-512.webp` into the build and names it with the purpose
+    `maskable`, so Android can cut it to a circle without touching the words.
+  - **Control Planes**: the browser tab, bookmarks, "Add to home screen" and
+    the share picture (`og:image`).
+  - **Invariants & Config**: all five are WebP; the logo fills 78 % of the
+    maskable icon and 94 % of the others on a square. `logo.svg` stays in the
+    top bar and the page headers.
+  - **Status**: `ACTIVE`
+
 ### [v0.86.0] - 2026-12-26
 
 #### Features & Architecture (v0.86.0)
