@@ -2,20 +2,25 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://lemgenda.hr; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
 <title>Starship 0G Testing Sandbox</title>
-<style>*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}body{color:#e2e8f0;background:#070b14;height:100vh;font-family:system-ui,-apple-system,sans-serif;display:flex;overflow:hidden}#sidebar{background:#0f172a;border-right:1px solid #1e293b;flex-direction:column;gap:8px;width:365px;padding:12px;display:flex;overflow-y:auto}#sidebar>*{flex:none}h1{color:#38bdf8;letter-spacing:.4px;margin-bottom:2px;font-size:15px}.acc-item{background:#131c31;border:1px solid #1e293b;border-radius:6px;overflow:hidden}.acc-head{color:#e2e8f0;text-align:left;text-transform:uppercase;letter-spacing:.5px;cursor:pointer;background:#1e293b;border:none;justify-content:space-between;align-items:center;width:100%;padding:8px 10px;font-size:11px;font-weight:700;display:flex}.acc-head:hover{background:#263449}.acc-body{flex-direction:column;gap:8px;padding:10px;display:none}.acc-item.open .acc-body{display:flex}.row{justify-content:space-between;align-items:center;gap:8px;font-size:12px;display:flex}.row label{color:#cbd5e1;cursor:pointer;flex:1}.row input[type=range]{accent-color:#38bdf8;cursor:pointer;width:110px}.row input[type=checkbox]{accent-color:#38bdf8;cursor:pointer;width:15px;height:15px}.val{text-align:right;color:#38bdf8;width:28px;font-size:11px;font-weight:700}select,input[type=color]{color:#fff;background:#1e293b;border:1px solid #334155;border-radius:4px;padding:4px 6px;font-size:12px}input[type=color]:disabled{opacity:.35}button.btn{color:#fff;cursor:pointer;text-align:center;background:#0284c7;border:none;border-radius:5px;flex:1;padding:6px 10px;font-size:11px;font-weight:600}button.btn:hover{background:#0369a1}button.btn.sec{background:#334155}button.btn.sec:hover{background:#475569}.btn-row{gap:6px;display:flex}.mini-btn:disabled{opacity:.35;cursor:default}.showroom-link{color:#38bdf8;font-size:12px}.part-editor{display:contents}.part-ship{color:#94a3b8;font-size:11px;font-weight:700}.part-order{gap:4px;margin:0;padding:0;list-style:none;display:grid}.part-name{color:#cbd5e1;flex:1}#missingSheets{border:1px solid #f59e0b;border-radius:4px;gap:6px;padding:8px;font-size:12px;line-height:1.4;display:grid}#file-list{background:#0b1120;border:1px solid #1e293b;border-radius:4px;flex-direction:column;gap:4px;max-height:155px;padding:4px;font-size:11px;display:flex;overflow-y:auto}.file-row{background:#131c31;border-radius:3px;justify-content:space-between;align-items:center;gap:4px;padding:3px 5px;display:flex}.file-name{text-overflow:ellipsis;white-space:nowrap;color:#94a3b8;flex:1;overflow:hidden}.mini-btn{color:#cbd5e1;cursor:pointer;background:#1e293b;border:1px solid #334155;border-radius:3px;padding:2px 5px;font-size:10px}.mini-btn.active{color:#fff;background:#0284c7;border-color:#38bdf8}main{display:contents}#arena{background:radial-gradient(circle,#0d1528 0%,#050811 100%);flex:1;position:relative;overflow:hidden}canvas{width:100%;height:100%;display:block}.game-stage{pointer-events:none;--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;border:0;width:100%;height:100%;position:absolute;inset:0}#hud{pointer-events:none;background:#0f172ad9;border:1px solid #1e293b;border-radius:8px;padding:8px 12px;font-size:11px;line-height:1.6;position:absolute;top:12px;left:12px}kbd{color:#38bdf8;background:#1e293b;border:1px solid #475569;border-radius:3px;padding:1px 4px;font-size:10px}#css-shield{pointer-events:none;border-radius:50%;display:none;position:absolute;transform:translate(-50%,-50%)}#svg-rig{pointer-events:none;--hull-color:#38bdf8;--decal-color:#f59e0b;width:110px;height:110px;display:none;position:absolute;transform:translate(-50%,-50%)}#gameCanvas{position:relative}#modern-glow,#modern-beams,#modern-effects{pointer-events:none;position:absolute;inset:0;overflow:hidden}.modern-effect{box-sizing:border-box;position:absolute;top:0;left:0}.modern-effect[data-shape=disc]{background:currentColor;border-radius:50%}.modern-effect[data-shape=ring]{border:0 solid;border-radius:50%}.modern-effect-cut{background:currentColor;height:100%;display:block}.modern-beams{width:100%;height:100%;position:absolute;inset:0}.modern-beams-over,.modern-beams-over line{mix-blend-mode:screen}.modern-effects-layer{pointer-events:none;position:absolute;inset:0}.modern-effects-layer svg{width:100%;height:100%}.retro-mode canvas{image-rendering:pixelated}</style>
-  <script type="module" crossorigin src="../js/sandbox-z0UyyVjZ.js"></script>
-  <link rel="modulepreload" crossorigin href="../js/modules/zod-BStNMyHE.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/simulation-BOsNAlpR.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/modern-effects-layer-BpuRcPzY.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/modern-effect-views-CNg__CTS.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/rolldown-runtime-P3Pd_6ND.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/modern-ship-pictures-Bt0XlcV6.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/player-fire-sprites-C4s3Lntv.js">
+<style>*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}body{color:#e2e8f0;background:#070b14;height:100vh;font-family:system-ui,-apple-system,sans-serif;display:flex;overflow:hidden}#sidebar{background:#0f172a;border-right:1px solid #1e293b;flex-direction:column;gap:8px;width:365px;padding:12px;display:flex;overflow-y:auto}#sidebar>*{flex:none}h1{color:#38bdf8;letter-spacing:.4px;margin-bottom:2px;font-size:15px}.acc-item{background:#131c31;border:1px solid #1e293b;border-radius:6px;overflow:hidden}.acc-head{color:#e2e8f0;text-align:left;text-transform:uppercase;letter-spacing:.5px;cursor:pointer;background:#1e293b;border:none;justify-content:space-between;align-items:center;width:100%;padding:8px 10px;font-size:11px;font-weight:700;display:flex}.acc-head:hover{background:#263449}.acc-body{flex-direction:column;gap:8px;padding:10px;display:none}.acc-item.open .acc-body{display:flex}.row{justify-content:space-between;align-items:center;gap:8px;font-size:12px;display:flex}.row label{color:#cbd5e1;cursor:pointer;flex:1}.row input[type=range]{accent-color:#38bdf8;cursor:pointer;width:110px}.row input[type=checkbox]{accent-color:#38bdf8;cursor:pointer;width:15px;height:15px}.val{text-align:right;color:#38bdf8;width:28px;font-size:11px;font-weight:700}select,input[type=color]{color:#fff;background:#1e293b;border:1px solid #334155;border-radius:4px;padding:4px 6px;font-size:12px}input[type=color]:disabled{opacity:.35}button.btn{color:#fff;cursor:pointer;text-align:center;background:#0284c7;border:none;border-radius:5px;flex:1;padding:6px 10px;font-size:11px;font-weight:600}button.btn:hover{background:#0369a1}button.btn.sec{background:#334155}button.btn.sec:hover{background:#475569}.btn-row{gap:6px;display:flex}.mini-btn:disabled{opacity:.35;cursor:default}.showroom-link{color:#38bdf8;font-size:12px}.part-editor{display:contents}.part-ship{color:#94a3b8;font-size:11px;font-weight:700}.part-order{gap:4px;margin:0;padding:0;list-style:none;display:grid}.part-name{color:#cbd5e1;flex:1}.setup-hint,#setupSaver{color:#94a3b8;font-size:11px}.setup-versions{gap:6px;padding-left:18px;display:grid}.setup-versions .btn{padding:4px 8px}#missingSheets{border:1px solid #f59e0b;border-radius:4px;gap:6px;padding:8px;font-size:12px;line-height:1.4;display:grid}#file-list{background:#0b1120;border:1px solid #1e293b;border-radius:4px;flex-direction:column;gap:4px;max-height:155px;padding:4px;font-size:11px;display:flex;overflow-y:auto}.file-row{background:#131c31;border-radius:3px;justify-content:space-between;align-items:center;gap:4px;padding:3px 5px;display:flex}.file-name{text-overflow:ellipsis;white-space:nowrap;color:#94a3b8;flex:1;overflow:hidden}.mini-btn{color:#cbd5e1;cursor:pointer;background:#1e293b;border:1px solid #334155;border-radius:3px;padding:2px 5px;font-size:10px}.mini-btn.active{color:#fff;background:#0284c7;border-color:#38bdf8}main{display:contents}#arena{background:radial-gradient(circle,#0d1528 0%,#050811 100%);flex:1;position:relative;overflow:hidden}canvas{width:100%;height:100%;display:block}.game-stage{pointer-events:none;--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;border:0;width:100%;height:100%;position:absolute;inset:0}#hud{pointer-events:none;background:#0f172ad9;border:1px solid #1e293b;border-radius:8px;padding:8px 12px;font-size:11px;line-height:1.6;position:absolute;top:12px;left:12px}#telemetry{color:#94a3b8;overflow-wrap:anywhere;margin-top:2px}#flightKeys{flex-wrap:wrap;gap:6px;display:flex}.flight-key{color:#e2e8f0;font:inherit;cursor:pointer;pointer-events:auto;touch-action:none;-webkit-user-select:none;user-select:none;background:#131c31;border:1px solid #334155;border-radius:5px;padding:4px 6px}.flight-key:active{background:#0369a1}kbd{color:#38bdf8;background:#1e293b;border:1px solid #475569;border-radius:3px;padding:1px 4px;font-size:10px}#css-shield{pointer-events:none;border-radius:50%;display:none;position:absolute;transform:translate(-50%,-50%)}#svg-rig{pointer-events:none;--hull-color:#38bdf8;--decal-color:#f59e0b;width:110px;height:110px;display:none;position:absolute;transform:translate(-50%,-50%)}#gameCanvas{position:relative}#modern-glow,#modern-beams,#modern-effects{pointer-events:none;position:absolute;inset:0;overflow:hidden}.modern-effect{box-sizing:border-box;position:absolute;top:0;left:0}.modern-effect[data-shape=disc]{background:currentColor;border-radius:50%}.modern-effect[data-shape=ring]{border:0 solid;border-radius:50%}.modern-effect-cut{background:currentColor;height:100%;display:block}.modern-beams{width:100%;height:100%;position:absolute;inset:0}.modern-beams-over,.modern-beams-over line{mix-blend-mode:screen}.modern-effects-layer{pointer-events:none;position:absolute;inset:0}.modern-effects-layer svg{width:100%;height:100%}.retro-mode canvas{image-rendering:pixelated}@media (pointer:coarse){.flight-key{min-width:44px;min-height:44px}.flight-key kbd{display:none}.acc-head,.row{min-height:40px}}@media (width<=900px){#sidebar{flex:none;width:300px}#hud{padding:6px 8px;inset:auto 8px 8px}}@media (width<=700px) and (orientation:portrait){body{flex-direction:column-reverse;height:100dvh}#sidebar{border-top:1px solid #1e293b;border-right:0;width:100%;height:42dvh}.row input[type=range]{width:45%}}</style>
+  <script type="module" crossorigin src="../js/sandbox-CvqrTz5c.js"></script>
+  <link rel="modulepreload" crossorigin href="../js/modules/zod-B_Y1Nm4-.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/ship-mount-geometry-DFXBOJJU.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/math-CGN24hwu.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/asset-id-Bma4MT-y.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/simulation-CAfcNDeb.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/ship-look-XeHmO9cA.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/boss-presenter-Bfb8DlQP.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/modern-effects-layer-CVsmovmH.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/ship-mounts-BcK_96zX.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/modern-effect-views-BzTNCyKF.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/modern-ship-pictures-DdRQ9KGa.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/player-fire-sprites-CrQN14n-.js">
 </head>
 <body>
 
@@ -31,14 +36,14 @@
   </div>
 
   <div class="acc-item open">
-    <button type="button" class="acc-head"><span>1. Style, Colors & 0G Physics</span><span>▼</span></button>
+    <button type="button" class="acc-head" aria-expanded="true"><span>Ship, Colours & Flight</span><span aria-hidden="true">▼</span></button>
     <div class="acc-body">
       <div class="row">
         <label for="visualStyle">Visual Style</label>
         <select id="visualStyle">
-          <option value="3d">1. Futuristic 3D PBR</option>
-          <option value="2d">2. Modern 2D CSS-SVG + Iconify</option>
-          <option value="8bit">3. Old School 8-Bit Retro</option>
+          <option value="3d">Futuristic</option>
+          <option value="2d">Modern</option>
+          <option value="8bit">Retro</option>
         </select>
       </div>
       <div class="row" id="chassisPresetRow">
@@ -139,7 +144,7 @@
   </div>
 
   <div class="acc-item open">
-    <button type="button" class="acc-head"><span>2. Asset Mapper & Auto-Center</span><span>▼</span></button>
+    <button type="button" class="acc-head" aria-expanded="true"><span>Ship Pictures & Files</span><span aria-hidden="true">▼</span></button>
     <div class="acc-body">
       <div class="row">
         <label for="orientation">Sheet Orientation</label>
@@ -190,7 +195,14 @@
   </div>
 
   <div class="acc-item">
-    <button type="button" class="acc-head"><span>3. Ship Geometry & Mount Positions</span><span>▼</span></button>
+    <button type="button" class="acc-head" aria-expanded="false"><span>Save for the Game</span><span aria-hidden="true">▼</span></button>
+    <div class="acc-body" id="setupSaver">
+      <p class="setup-hint">For admins. Saves the ships, their mount points and parts, and the flight for every player. Colours and the style on show stay out of it. Reset above shows what players have now.</p>
+    </div>
+  </div>
+
+  <div class="acc-item">
+    <button type="button" class="acc-head" aria-expanded="false"><span>Mount Positions</span><span aria-hidden="true">▼</span></button>
     <div class="acc-body">
       <div style="font-size:10px;color:#94a3b8;">Positions are normalized to ship size. Mirrored mounts stay symmetric.</div>
       <div class="row"><label for="mountStyle">Mount geometry style</label><select id="mountStyle"><option value="retro">Retro</option><option value="modern">Modern</option><option value="futuristic">Futuristic</option></select></div>
@@ -208,7 +220,7 @@
   </div>
 
   <div class="acc-item">
-    <button type="button" class="acc-head"><span>Ship Parts</span><span>▼</span></button>
+    <button type="button" class="acc-head" aria-expanded="false"><span>Ship Parts</span><span aria-hidden="true">▼</span></button>
     <div class="acc-body">
       <div style="font-size:10px;color:#94a3b8;">Moves the pictures only. Shots and beams keep their start points.</div>
       <div class="part-editor" id="partEditor"></div>
@@ -216,7 +228,7 @@
   </div>
 
   <div class="acc-item">
-    <button type="button" class="acc-head"><span>4. Showcase & Enemy Drones</span><span>▼</span></button>
+    <button type="button" class="acc-head" aria-expanded="false"><span>Showcase & Bots</span><span aria-hidden="true">▼</span></button>
     <div class="acc-body">
       <div class="btn-row">
         <button type="button" class="btn" id="spawnDroneBtn">+ Spawn Drone</button>
@@ -290,7 +302,7 @@
   </div>
 
   <div class="acc-item">
-    <button type="button" class="acc-head"><span>HUD & Background of the Game</span><span>▼</span></button>
+    <button type="button" class="acc-head" aria-expanded="false"><span>HUD & Background of the Game</span><span aria-hidden="true">▼</span></button>
     <div class="acc-body">
       <div class="row"><label for="showBackground">Show Background</label><input type="checkbox" id="showBackground"></div>
       <div class="row">
@@ -333,8 +345,8 @@
   <div id="modern-effects"></div>
   <iframe class="game-stage" id="stage-hud" title="HUD of the game" tabindex="-1" src="./game-stage.html?part=hud" hidden></iframe>
   <div id="hud">
-    <div><kbd>W</kbd> Thrusters &nbsp;|&nbsp; <kbd>S</kbd> Retro Brakes &nbsp;|&nbsp; <kbd>A</kbd>/<kbd>D</kbd> Steer &nbsp;|&nbsp; <kbd>Q</kbd> Shield &nbsp;|&nbsp; <kbd>Space</kbd> Fire &nbsp;|&nbsp; <kbd>Alt</kbd> Beam &nbsp;|&nbsp; <kbd>E</kbd> Ion Pulse</div>
-    <div id="telemetry" style="color:#94a3b8;margin-top:2px;"></div>
+    <div id="flightKeys"></div>
+    <div id="telemetry"></div>
   </div>
 </div>
 </main>

@@ -1,0 +1,1 @@
+function e(e){let t=e.slice(e.lastIndexOf(`/`)+1),n=t.lastIndexOf(`.`);return n>0?t.slice(0,n):t}export{e as t};
