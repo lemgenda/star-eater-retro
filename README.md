@@ -78,6 +78,18 @@ cascade layers. A gamepad is optional (Gamepad API).
   - **Verification**: measured for guests in both languages and all styles;
     `scripts/start-screen.ts` reports text below the edge of the start window.
 
+- **[PATHOLOGY-NEW] Browser Gate Failed Now and Then on GitHub**
+  (`scripts/start-screen.ts`)
+  - **Symptom / Recognition**: one of two runs on the same commit reported
+    "Escape does not close the start window and return the focus".
+  - **Root Cause**: the gate pressed the keys right after it changed the size of
+    the window. The page hears of that a moment later; until then it is the
+    plain list, where Escape closes nothing.
+  - **Remediation**: the gate waits for the desktop view, and after a popup for
+    the focus to return to the button that opened it, which it now checks.
+  - **Verification**: with the resize event held back by 700 ms the old order
+    fails and the new one passes; `npm run validate:browser`.
+
 #### Boundaries & Negative Constraints (v0.82.1)
 
 - **[BOUNDARY] Docs: Real Safari Not Tested**
