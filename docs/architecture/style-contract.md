@@ -73,6 +73,14 @@ interchangeable colour themes.
 - The buttons lie inside the painted panels and follow their tilt on every
   screen size. Windows open from this screen; none of them opens another.
 
+### Logo, approved by the owner on 2026-12-26
+
+- Futuristic shows the picture of the owner, Modern a flat vector drawing of it
+  without gradients, Retro pixels painted in code. The words are "Star Eater";
+  the name of the game stays "Star Eater Retro".
+- Square in the front window of the cockpit, whole and with room on every side;
+  wide on the name plate. While a green window is open there is no logo.
+
 ### Windows, approved by the owner on 2026-12-26
 
 - Every window stands in the green holoscreen, in the same layout for each style:

@@ -98,13 +98,13 @@ four galaxy tiles) and 18 space objects. These facts about it are separate:
 
 ## Futuristic images that the game does not show
 
-`assets/images/styles/futuristic/` holds 323 files. The game loads the six
+`assets/images/styles/futuristic/` holds 325 files. The game loads the six
 chassis sheets, the 21 boss and enemy sprites, the 18 space objects, the 25
 background tiles, 25 collectables, 12 projectile sheets, eight enemy beams, four
 player beams, six ion bursts, two explosion strips, 13 boss effects, 48 HUD
 elements, two mode icons, five mission icons, 25 hangar images, the 40 pictures
-of the cockpit (the background, 37 button images and two switches) and the popup
-frame: 261 files. The other 62 are not shown:
+of the cockpit (the background, 37 button images and two switches), the two shapes
+of the logo and the popup frame: 263 files. The other 62 are not shown:
 
 - all 52 icon button images in `hud/icon-buttons/`: the console of the cockpit has
   buttons of its own (v0.82.0), and the green windows have words on their
@@ -197,6 +197,9 @@ in place pending owner confirmation.
   HUD icons per style.
 - The icons of the console are mapped by `css/components/icons-modern.css` in
   Modern and `css/components/cockpit-futuristic-buttons.css` in Futuristic.
+- The logo of the start screen comes from
+  `js/modules/ui/cockpit/cockpit-logo.ts`: two files each for Modern and
+  Futuristic in `logo/`; `js/modules/render/retro-logo.ts` draws the one of Retro.
 - Branding files are referenced by the document metadata, app UI and
   supporting account/legal surfaces. Their individual references are listed
   in the manifest.

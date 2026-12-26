@@ -36,10 +36,6 @@ body[data-style="modern"] {
     padding-block-start: 6px;
   }
 
-  .cockpit-plate {
-    color: #8aa0ee;
-  }
-
   .console-toggle[data-on="true"] {
     background-image: url("../../assets/images/styles/modern/cockpit/switch-on.svg");
   }

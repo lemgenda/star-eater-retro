@@ -87,17 +87,6 @@ body[data-style="retro"] {
     display: none;
   }
 
-  .cockpit-plate {
-    color: #ffd700;
-    font-size: calc(12 * var(--px));
-    letter-spacing: 0.04em;
-  }
-
-  .cockpit[data-view="phone"] .cockpit-plate {
-    font-size: calc(9 * var(--px));
-    letter-spacing: 0;
-  }
-
   .console-filler {
     border-color: #05060f;
     border-width: 3px;

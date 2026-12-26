@@ -5696,6 +5696,174 @@
       "notes": "Single-colour vector drawn for this project, tinted at run time."
     },
     {
+      "id": "images.styles.futuristic.logo.logo-plate",
+      "name": "logo-plate",
+      "path": "assets/images/styles/futuristic/logo/logo-plate.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "branding",
+      "subcategory": "logo",
+      "description": "Futuristic style: the logo of the game, for the name plate of the start screen",
+      "dimensions": {
+        "width": 1016,
+        "height": 288,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 60460,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Supplied by the owner on 2026-12-26; soft edges cleaned and, for the plate, words enlarged in this project.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/cockpit/cockpit-logo.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Supplied by the owner; origin and licence are not recorded."
+    },
+    {
+      "id": "images.styles.futuristic.logo.logo-square",
+      "name": "logo-square",
+      "path": "assets/images/styles/futuristic/logo/logo-square.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "branding",
+      "subcategory": "logo",
+      "description": "Futuristic style: the logo of the game, square",
+      "dimensions": {
+        "width": 640,
+        "height": 644,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 82010,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Supplied by the owner on 2026-12-26; soft edges cleaned and, for the plate, words enlarged in this project.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/cockpit/cockpit-logo.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Supplied by the owner; origin and licence are not recorded."
+    },
+    {
+      "id": "images.styles.modern.logo.logo-plate",
+      "name": "logo-plate",
+      "path": "assets/images/styles/modern/logo/logo-plate.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "branding",
+      "subcategory": "logo",
+      "description": "Modern style: the logo of the game, for the name plate of the start screen",
+      "dimensions": {
+        "width": 1016,
+        "height": 288,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 16881,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-26 after the logo that the owner supplied.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/cockpit/cockpit-logo.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.modern.logo.logo-square",
+      "name": "logo-square",
+      "path": "assets/images/styles/modern/logo/logo-square.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "branding",
+      "subcategory": "logo",
+      "description": "Modern style: the logo of the game, square",
+      "dimensions": {
+        "width": 640,
+        "height": 644,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 17665,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-26 after the logo that the owner supplied.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/ui/cockpit/cockpit-logo.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
       "id": "images.boss-biohazard-titan",
       "name": "boss biohazard titan",
       "path": "assets/images/design/boss-biohazard-titan.svg",

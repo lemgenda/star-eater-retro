@@ -84,6 +84,21 @@ describe('CockpitView', () => {
     expect(button('cockpit-map').hasAttribute('data-lit')).toBe(false);
   });
 
+  it.each(['retro', 'modern', 'futuristic'])('shows the logo of %s on the plate and in the front window', (style) => {
+    document.body.dataset['style'] = style;
+    resize(1366, 768);
+    new CockpitView(intro());
+    const holders = [...intro().querySelectorAll<HTMLElement>('.cockpit-plate, .cockpit-logo')];
+    expect(holders).toHaveLength(2);
+    for (const holder of holders) {
+      const [shown, ...others] = holder.children;
+      expect(others).toHaveLength(0);
+      expect(holder.getAttribute('aria-hidden')).toBe('true');
+      if (style === 'retro') expect(shown).toBeInstanceOf(HTMLCanvasElement);
+      else expect(shown?.getAttribute('src')).toContain(`/styles/${style}/logo/logo-`);
+    }
+  });
+
   it('refuses a part of the console it does not know', () => {
     const group = intro().querySelector<HTMLElement>('[data-console="help"]');
     if (group !== null) group.dataset['console'] = 'cellar';
