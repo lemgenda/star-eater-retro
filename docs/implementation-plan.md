@@ -368,12 +368,15 @@ Repository and hosting:
 
 ### Phase 11. Release
 
-- [ ] Phases 1 to 9 closed, and Phase 10 answered.
-- [ ] `npm run validate:all` green on the last commit, here and on GitHub.
-- [ ] Saved looks, profiles and progress still work after the changes.
-- [ ] Release report given to the owner.
-- [ ] Owner approves, merges and deploys.
-- [ ] On the live site: files, scores, sign-in at every tier, saved style and
+- [x] Phases 1 to 9 closed, and Phase 10 answered. Santa Adventure opens to
+      every player when the owner says so; the release does not wait for it.
+- [x] Every gate of `validate:all` green on v0.81.0, here and on GitHub.
+- [x] Saved looks, profiles and progress still work after the changes: data of
+      v0.54.5 and v0.75.0 opened in v0.81.0 (2026-12-26).
+- [x] Release report: `docs/tracking/completion-report.md`, Section 6.
+- [x] Owner approves, merges and deploys (v0.81.0, 2026-12-26).
+- [x] On the live site: files and boards.
+- [ ] On the live site, by the owner: sign-in at every tier, saved style and
       design.
 
 **Done when** the live check has passed.
