@@ -70,6 +70,8 @@ export interface GameEvents {
   'mastery:badge': { track: string; badge: string };
   /** A Save or Load Token was picked up; the account learns of it from the session. */
   'token:collected': { kind: TokenKind };
+  /** Santa Adventure: the account's nickname token was picked up. */
+  'nickToken:collected': Record<string, never>;
   'scrap:collected': { kind: 'bullet' | 'energy'; from: Vec2 };
   'ammo:changed': { bullets: number; capacity: number };
   'energy:changed': { energy: number; capacity: number };

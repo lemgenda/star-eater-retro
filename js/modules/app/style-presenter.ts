@@ -33,6 +33,8 @@ export class StylePresenter {
   #tier: Tier = 'tourist';
   #signedIn = false;
   #profile: VisualStyleId | null = null;
+  /** A style lent by an event, for as long as its run lasts. */
+  #borrowed: VisualStyleId | null = null;
   #loaded: VisualStyleId | null = null;
   #queue: Promise<void> = Promise.resolve();
 
@@ -45,9 +47,9 @@ export class StylePresenter {
     return (this.#signedIn ? this.#profile : null) ?? this.#o.device();
   }
 
-  /** The style shown: the wanted one, or the highest the tier permits. */
+  /** The style shown: a lent one, else the wanted one, or the highest the tier permits. */
   get current(): VisualStyleId {
-    return permittedStyle(this.#tier, this.wanted);
+    return this.#borrowed ?? permittedStyle(this.#tier, this.wanted);
   }
 
   /** The styles this player may choose, in display order. */
@@ -92,9 +94,15 @@ export class StylePresenter {
     await this.show();
   }
 
+  /** Show `style` whatever the player chose, until null gives the choice back. */
+  borrow(style: VisualStyleId | null): Promise<void> {
+    this.#borrowed = style;
+    return this.show();
+  }
+
   #check(): Promise<void> {
     const wanted = this.wanted;
-    const style = this.current;
+    const style = permittedStyle(this.#tier, wanted);
     if (style !== wanted) logger.info('style.fallback', { wanted, style, tier: this.#tier });
     return this.show();
   }

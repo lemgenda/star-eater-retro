@@ -18,6 +18,7 @@ const simulationModules = [
   'js/modules/endless/**',
   'js/modules/weapons/**',
   'js/modules/mastery/**',
+  'js/modules/santa/**',
 ];
 
 export default defineConfig(

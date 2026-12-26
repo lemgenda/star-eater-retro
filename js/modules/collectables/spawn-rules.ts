@@ -73,8 +73,12 @@ const alienLaserDue: SpawnRule = (world) => {
 /** Energy only helps a ship that can fire the beam. */
 const beamUnlocked: SpawnRule = (world) => world.run.mode !== 'endless' || world.run.arsenal.alienLaser;
 
+/** A spare life only helps below the maximum; the campaign lets the rocket pass by. */
+const livesHaveRoom: SpawnRule = (world) => world.run.santa === null || world.player.lives < world.config.rules.player.maxLives;
+
 /** Extra rules for single kinds. */
 const KIND_SPAWN_RULES: Readonly<Partial<Record<CollectableKind, readonly SpawnRule[]>>> = {
+  redRocket: [livesHaveRoom],
   bullet: [magazineHasRoom],
   bulletPack: [magazineHasRoom],
   ammoStorage: [magazineCanGrow],

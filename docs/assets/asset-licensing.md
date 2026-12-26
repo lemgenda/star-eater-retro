@@ -41,15 +41,16 @@ objects, renamed 49 files without changing their bytes and added 162 images.
     Owner-confirmed on 2026-12-26: made in Canva from the prompts of the owner
     and images generated with Gemini (Nano Banana 3). No licence is recorded.
 - Group: Modern
-  - Files: 134
-  - File types: 92 SVG, 42 WebP
+  - Files: 135
+  - File types: 93 SVG, 42 WebP
   - Status and finding: 48 images owner-confirmed as an Iconify source group,
     except Santa (Gemini); 13 HUD SVGs partially verified through embedded Font
     Awesome Free notices; 18 space objects owner-confirmed on 2026-12-26
     (Gemini); 14 game mode icons unverified: each names an Iconify icon but is
-    a different drawing; 5 button icons from Material Design Icons and the gift
-    of the Santa ship from Ant Design Icons partially verified. 30 icons of
-    projectiles and collectables from Phosphor, Material Design Icons, Font
+    a different drawing; 5 button icons from Material Design Icons, and the gift
+    of the Santa ship and the Present from Ant Design Icons, partially
+    verified. 30 icons of projectiles and collectables from Phosphor, Material
+    Design Icons, Font
     Awesome 6, Fluent UI, Game Icons and Emoji One, partially verified. Five
     mission icons from Game Icons (CC BY 3.0), partially verified. The Retro
     bitmaps in `js/modules/render/retro-collectables.ts` and
@@ -61,15 +62,15 @@ objects, renamed 49 files without changing their bytes and added 162 images.
   - Status and finding: Added on 2026-12-23. Owner-confirmed on 2026-12-26:
     Gemini (Nano Banana 3), from the prompts of the owner.
 - Group: **Total**
-  - Files: **548**
+  - Files: **549**
 
 Register statuses: **433 owner-confirmed** (75 audio, 268 Futuristic, 66
-Modern, 18 Retro, 6 films), **69 partially-verified** (13 Modern HUD SVGs with
+Modern, 18 Retro, 6 films), **70 partially-verified** (13 Modern HUD SVGs with
 an embedded Font Awesome Free 7.1.0 notice, including the pause icon, 15 button
-images with Material Design Icons, one Ant Design icon, 30 projectile and
+images with Material Design Icons, two Ant Design icons, 30 projectile and
 collectable icons and ten mission icon files), **14 unverified** (game mode
 icons of Modern) and **32 verified** (the badge icons). In the asset manifest,
-493 of these files keep `license: null` and `needs-licence`; the 13 Font
+494 of these files keep `license: null` and `needs-licence`; the 13 Font
 Awesome files record `CC-BY-4.0`. No Iconify set or other Game-icons icon is
 marked verified because source-asset comparison was unavailable. No file is
 treated as licensed without a recorded licence, and none is recorded as legally

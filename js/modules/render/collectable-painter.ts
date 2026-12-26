@@ -36,6 +36,8 @@ export const COLLECTABLE_COLORS: Readonly<Record<CollectableKind, string>> = {
   engineParts: '#ffa94d',
   starEnergy: '#7df9ff',
   alienLaser: '#9dff4f',
+  present: '#ff4d5e',
+  nickToken: '#7dd3fc',
 };
 
 const POP_TIME = 0.35;

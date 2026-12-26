@@ -70,10 +70,12 @@
       "shieldGenerator": { "life": 10, "max": 1, "radius": 14, "sprite": "collectable-shield-generator" },
       "engineParts": { "life": 10, "max": 1, "radius": 14, "sprite": "collectable-engine-parts" },
       "starEnergy": { "life": 10, "max": 1, "radius": 14, "sprite": "collectable-star-energy" },
-      "alienLaser": { "life": 12, "max": 1, "radius": 14, "sprite": "collectable-alien-laser" }
+      "alienLaser": { "life": 12, "max": 1, "radius": 14, "sprite": "collectable-alien-laser" },
+      "present": { "life": 12, "max": 1, "radius": 14, "sprite": "collectable-present" },
+      "nickToken": { "life": 12, "max": 1, "radius": 14, "sprite": "collectable-nick-changer-token" }
     },
     "blinkLast": 3,
-    "rareCue": ["redRocket", "blueStar", "starBlaster"],
+    "rareCue": ["redRocket", "blueStar", "starBlaster", "present", "nickToken"],
     "gold": { "base": 2.5, "perLevel": 0.05, "min": 0.5, "firstDelay": 1.0 },
     "purple": { "fromLevel": 10, "combo": 10, "maxPerLevel": 2 },
     "rarities": {

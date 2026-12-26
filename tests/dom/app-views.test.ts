@@ -44,7 +44,7 @@ describe('overStatus', () => {
 });
 
 describe('RunEndDialogs', () => {
-  function setup(finish: RunEndSession['finish'] = () => Promise.resolve({ status: 'offline', localRank: 4 }), guest = false) {
+  function setup(finish: RunEndSession['finish'] = () => Promise.resolve({ status: 'offline', localRank: 4 }), guest = false, kept = true) {
     const gate = { closed: guest, prompt: vi.fn() };
     const modals = new ModalController();
     const session = {
@@ -55,7 +55,7 @@ describe('RunEndDialogs', () => {
     } satisfies RunEndSession;
     const scoreSubmitted = vi.fn();
     const backToTitle = vi.fn(() => Promise.resolve());
-    const dialogs = new RunEndDialogs({ modals, session, scoreSubmitted, backToTitle, summary: () => [], gate });
+    const dialogs = new RunEndDialogs({ modals, session, scoreSubmitted, backToTitle, summary: () => [], gate, santaSettled: () => Promise.resolve(kept) });
     return { gate, modals, session, scoreSubmitted, backToTitle, dialogs };
   }
 
@@ -69,6 +69,26 @@ describe('RunEndDialogs', () => {
     await done;
     expect(session.continueRun).toHaveBeenCalledOnce();
     expect(session.finish).not.toHaveBeenCalled();
+  });
+
+  it('ends a Santa Adventure run without a score, and says whether the server has it', async () => {
+    for (const kept of [true, false]) {
+      const { modals, session, scoreSubmitted, backToTitle, dialogs } = setup(undefined, false, kept);
+      const world = newWorld({ mode: 'endless' });
+      world.run.santa = { skill: 5, presentRarity: 2, nickTokenRarity: null };
+      world.run.bestScore = 12;
+      const done = dialogs.gameOver(world, false);
+      await Promise.resolve();
+      expect(text('over-score')).toBe('Presents: 12');
+      expect(text('over-note')).toContain('After midnight');
+      expect(text('over-status')).toContain(kept ? 'are stored' : 'may be missing');
+      modals.close(byId('dlg-over', HTMLDialogElement), 'finish');
+      await done;
+      expect(session.finish).not.toHaveBeenCalled();
+      expect(scoreSubmitted).not.toHaveBeenCalled();
+      expect(session.quitToTitle).toHaveBeenCalledOnce();
+      expect(backToTitle).toHaveBeenCalledOnce();
+    }
   });
 
   it('submits the run, shows the result and returns to the title', async () => {

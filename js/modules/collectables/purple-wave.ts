@@ -8,7 +8,7 @@
  */
 import { distance, type Vec2 } from '../core/vec2.ts';
 import { killEnemy } from '../combat/damage.ts';
-import { addScore } from '../progression/scoring.ts';
+import { addScore, paid } from '../progression/scoring.ts';
 import type { World } from '../world/types.ts';
 
 /** Radius that reaches the arena corner farthest from `origin`. */
@@ -32,7 +32,7 @@ export function updatePurpleWaves(world: World, dt: number): void {
       if (enemy.dead || enemy.spawning > 0) continue;
       if (distance(enemy.pos, wave.origin) <= wave.radius + enemy.def.size / 2) {
         killEnemy(world, enemy, 'purpleStar');
-        addScore(world, perEnemy);
+        addScore(world, paid(world, perEnemy));
       }
     }
     for (const proj of world.projectiles) {

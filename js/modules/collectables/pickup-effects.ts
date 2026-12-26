@@ -206,4 +206,16 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
       return 0;
     },
   },
+  /** The score of Santa Adventure: one point each. */
+  present: { combo: false, apply: () => 1 },
+  /** One a run: the account holds a single nickname token. */
+  nickToken: {
+    combo: false,
+    apply: (world) => {
+      const santa = world.run.santa;
+      if (santa !== null) world.run.santa = { ...santa, nickTokenRarity: null };
+      world.events.enqueue('nickToken:collected', {});
+      return 0;
+    },
+  },
 };

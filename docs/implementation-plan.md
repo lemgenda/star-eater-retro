@@ -299,10 +299,10 @@ Licences and origin:
 - [x] Origin of the images of 2026-12-23 to 25, enemy beams and hangar included:
       generated with Gemini (Nano Banana 3) from the prompts of the owner
       (2026-12-26). No licence text is recorded.
-- [ ] Origin of the 14 game mode icons of Modern: each names an Iconify icon but
-      is a different drawing.
-- [ ] Shots and beams of the teal and silver enemies in Futuristic: both are light
-      blue. Keep them, or make silver whiter. Their ships differ clearly.
+- [x] The 14 game mode icons of Modern stay (owner, 2026-12-26). Their origin is
+      still unknown: each names an Iconify icon but is a different drawing.
+- [x] Shots and beams of the teal and silver enemies in Futuristic stay as they
+      are, although both are light blue (owner, 2026-12-26).
 - [x] Unused files deleted at the request of the owner: 96 of 745. The five
       pictures of the present and the nickname token are back (v0.76.11).
 - [x] Duplicate files stay: they do no harm (owner, 2026-12-26).
@@ -348,18 +348,20 @@ Game rules:
 - [x] Mastery goals (D-07): the numbers of today go into the release; they change
       when real play times are there (owner, 2026-12-26).
 - [x] The present and the nickname token are items (owner, 2026-12-26). Their
-      rules are in `docs/events/santa-season-2026.md`; they are built with Santa
-      Adventure. Modern still needs a solid picture of the present, and Retro one
-      of each.
+      rules are in `docs/events/santa-season-2026.md`; built with Santa
+      Adventure, in all three styles (v0.81.0).
 - [x] The 24 sounds that are only synthesised stay so (owner, 2026-12-26).
 - [x] Santa season: built for 2026/27, for testing (owner, 2026-12-26).
-- [ ] Santa season: its open rules
-      (`docs/events/santa-season-2026.md`).
+- [x] Santa season: its open rules are decided (owner, 2026-12-26) and built
+      (v0.81.0), see `docs/events/santa-season-2026.md`.
+- [x] No nickname change without a token; every registered player without one gets
+      one each 30 days (owner, 2026-12-26, v0.81.0).
+- [ ] Open Santa Adventure to every player: staff only until the owner says so.
 
 Repository and hosting:
 
-- [ ] Protect `main` on GitHub: agreed (owner, 2026-12-26). The rule "Push
-      protection" exists and has to be switched on by the owner.
+- [x] `main` is protected on GitHub since 2026-12-26: pull request and a green
+      full validation required, no deletion, no rewriting of its history.
 - [x] The `SITE_URL` variable for the build is set (seen on 2026-12-26).
 
 **Done when** each line has an answer, recorded in the document it affects.

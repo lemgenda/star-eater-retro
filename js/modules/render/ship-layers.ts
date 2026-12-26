@@ -8,6 +8,7 @@ import { isShielded } from '../combat/damage.ts';
 import { masteryRank } from '../mastery/mastery-curve.ts';
 import { hasMilestone } from '../mastery/mastery-tracker.ts';
 import { tracksFor } from '../mastery/mastery-tracks.ts';
+import { withLent } from '../mastery/lent-mastery.ts';
 import { hasNoseBeam } from '../weapons/nose-beam.ts';
 import type { World } from '../world/types.ts';
 import type { VisualStyleId } from '../../../shared/visual-styles.ts';
@@ -34,7 +35,7 @@ function trackRank(world: World, counter: MasteryCounter, stat: string): number 
   if (!endless(world)) return 0;
   const ref = tracksFor(world.config, counter).find((t) => t.stat === stat);
   if (ref === undefined) return 0;
-  return masteryRank(ref.track, world.run.mastery.counters[counter], world.config.arsenal.masteryRanks);
+  return masteryRank(ref.track, withLent(world, ref.track, world.run.mastery.counters[counter]), world.config.arsenal.masteryRanks);
 }
 
 /** All stat ranks for one use counter, keyed by the stat id. */

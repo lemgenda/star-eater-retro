@@ -4,6 +4,7 @@
  * mastery curve of the `blasterShots` counter (Section 6).
  */
 import type { MasteryTrack } from '../config/arsenal-schema.ts';
+import { withLent } from '../mastery/lent-mastery.ts';
 import { masteryValue } from '../mastery/mastery-curve.ts';
 import type { World } from '../world/types.ts';
 
@@ -19,7 +20,7 @@ export function blasterStats(world: World): BlasterStats {
   const grown = world.run.mode === 'endless';
   const uses = world.run.mastery.counters.blasterShots;
   const value = (track: MasteryTrack): number =>
-    grown ? masteryValue(track, uses, world.config.arsenal.masteryExponent) : track.start;
+    grown ? masteryValue(track, withLent(world, track, uses), world.config.arsenal.masteryExponent) : track.start;
   return {
     range: value(s.range),
     fireInterval: value(s.fireInterval),
@@ -44,7 +45,7 @@ export interface BeamStats {
 export function beamStats(world: World): BeamStats {
   const s = world.config.arsenal.noseBeam.stats;
   const uses = world.run.mastery.counters.beamEnergy;
-  const value = (track: MasteryTrack): number => masteryValue(track, uses, world.config.arsenal.masteryExponent);
+  const value = (track: MasteryTrack): number => masteryValue(track, withLent(world, track, uses), world.config.arsenal.masteryExponent);
   return {
     range: value(s.range),
     width: value(s.width),

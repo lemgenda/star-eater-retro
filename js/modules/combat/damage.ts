@@ -3,7 +3,7 @@ import { fromAngle, normalize, sub, add, scale, type Vec2 } from '../core/vec2.t
 import { takeDamage } from '../endless/endless-damage.ts';
 import { onEndlessKill } from '../endless/endless-kills.ts';
 import { enemiesReturn } from '../endless/mission-flow.ts';
-import { addScore, breakCombo } from '../progression/scoring.ts';
+import { addScore, breakCombo, paid } from '../progression/scoring.ts';
 import { clampToArena } from '../world/arena.ts';
 import type { HitSource } from '../world/events.ts';
 import type { KillCause } from '../../../shared/stats-contract.ts';
@@ -54,7 +54,7 @@ export function killEnemy(world: World, enemy: EnemyState, cause: KillCause): vo
   enemy.dead = true;
   const s = world.config.rules.scoring;
   const base = Math.round(enemy.def.points * enemy.pointsScale);
-  const points = base + (cause === 'starPower' ? s.starPowerKillBonus : 0);
+  const points = paid(world, base + (cause === 'starPower' ? s.starPowerKillBonus : 0));
   addScore(world, points);
   world.run.levelKillPoints += points;
   world.events.enqueue('enemy:killed', { id: enemy.id, type: enemy.def.id, points, cause, pos: { ...enemy.pos } });

@@ -64,7 +64,7 @@ export async function getSaves(ctx: AuthContext): Promise<Response> {
 export async function postTokenGain(ctx: AuthContext): Promise<Response> {
   const { user } = await requireRight(ctx, 'saveTokens');
   const body = await parse(ctx.request, tokenGainSchema);
-  const ticket = await openTicket(ctx.deps, body.runId, body.mode);
+  const ticket = await openTicket(ctx.deps, body.runId, body.mode, 'any');
   if (!(await claimRun(ctx.deps.db, body.runId, user.id))) throw new HttpError(403, 'forbidden', 'This run belongs to another player');
   const playS = Math.min(body.playS, elapsedSeconds(ctx.deps, ticket));
   if (!(await gainToken(ctx.deps.db, user.id, body.runId, body.kind, playS))) {

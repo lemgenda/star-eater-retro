@@ -1,17 +1,26 @@
-/** High score tabs (spec 14.1): Campaign, Endless, Weekly, Assist, Device. */
+/** High score tabs (spec 14.1): Campaign, Endless, Weekly, Assist, Device, and Santa Adventure in its season. */
 import type { BoardEntry, BoardId } from '../../../shared/leaderboard-contract.ts';
 import { errorContext, logger } from '../core/logger.ts';
+import type { SantaStatus } from '../../../shared/santa-contract.ts';
+import { AccountsError } from '../accounts/api-transport.ts';
 import { LeaderboardError } from '../leaderboard/leaderboard-port.ts';
 import type { LeaderboardService } from '../leaderboard/leaderboard-service.ts';
 import type { LocalScore } from '../persistence/high-scores.ts';
 import { byId, make, setText } from './dom.ts';
 import { getLocale, t } from './i18n.ts';
+import { santaTable } from './santa-board.ts';
 import type { StringKey } from './strings-en.ts';
 import { detach } from '../core/detach.ts';
 
-type Tab = 'campaign' | 'endless' | 'weekly' | 'assist' | 'device';
+type Tab = 'campaign' | 'endless' | 'weekly' | 'assist' | 'device' | 'santa';
 
-const TAB_BOARDS: Readonly<Record<Exclude<Tab, 'device'>, readonly { board: BoardId; caption: StringKey }[]>> = {
+/** The board of the event, for those who are invited. */
+export interface SantaBoardSource {
+  readonly invited: boolean;
+  board(): Promise<SantaStatus['board']>;
+}
+
+const TAB_BOARDS: Readonly<Record<Exclude<Tab, 'device' | 'santa'>, readonly { board: BoardId; caption: StringKey }[]>> = {
   campaign: [{ board: 'campaign', caption: 'scores.campaign' }],
   endless: [{ board: 'endless', caption: 'scores.endless' }],
   weekly: [
@@ -35,7 +44,7 @@ interface Row {
 }
 
 const isTab = (v: string | undefined): v is Tab =>
-  v === 'campaign' || v === 'endless' || v === 'weekly' || v === 'assist' || v === 'device';
+  v === 'campaign' || v === 'endless' || v === 'weekly' || v === 'assist' || v === 'device' || v === 'santa';
 
 export class HighScoreModal {
   readonly dialog = byId('dlg-scores', HTMLDialogElement);
@@ -45,11 +54,14 @@ export class HighScoreModal {
   readonly #tables = byId('scores-tables', HTMLElement);
   readonly #service: LeaderboardService;
   readonly #device: () => readonly LocalScore[];
+  readonly #santa: SantaBoardSource;
+  readonly #santaTab = byId('tab-santa', HTMLButtonElement);
   #request = 0;
 
-  constructor(service: LeaderboardService, device: () => readonly LocalScore[]) {
+  constructor(service: LeaderboardService, device: () => readonly LocalScore[], santa: SantaBoardSource) {
     this.#service = service;
     this.#device = device;
+    this.#santa = santa;
     for (const tab of this.#tabs) {
       tab.addEventListener('click', () => {
         detach(this.select(tab), 'scores.selectRejected');
@@ -61,10 +73,11 @@ export class HighScoreModal {
   }
 
   #onKey(event: KeyboardEvent, tab: HTMLButtonElement): void {
-    const i = this.#tabs.indexOf(tab);
-    const n = this.#tabs.length;
+    const tabs = this.#tabs.filter((other) => !other.hidden);
+    const i = tabs.indexOf(tab);
+    const n = tabs.length;
     const next = event.key === 'ArrowRight' ? (i + 1) % n : event.key === 'ArrowLeft' ? (i - 1 + n) % n : -1;
-    const target = next >= 0 ? this.#tabs[next] : undefined;
+    const target = next >= 0 ? tabs[next] : undefined;
     if (target === undefined) return;
     event.preventDefault();
     target.focus();
@@ -72,6 +85,7 @@ export class HighScoreModal {
   }
 
   async show(): Promise<void> {
+    this.#santaTab.hidden = !this.#santa.invited;
     const first = this.#tabs[0];
     if (first !== undefined) await this.select(first);
   }
@@ -95,6 +109,13 @@ export class HighScoreModal {
     }
     setText(this.#status, t('scores.loading'));
     try {
+      if (name === 'santa') {
+        const board = await this.#santa.board();
+        if (request !== this.#request) return;
+        setText(this.#status, '');
+        this.#tables.append(santaTable(board));
+        return;
+      }
       const results = await Promise.all(
         TAB_BOARDS[name].map(async (b) => ({ caption: t(b.caption), entries: await this.#service.board(b.board, name === 'weekly' ? 10 : 100) })),
       );
@@ -102,7 +123,7 @@ export class HighScoreModal {
       setText(this.#status, '');
       for (const r of results) this.#tables.append(this.#table(r.caption, r.entries.map(toRow)));
     } catch (error) {
-      if (!(error instanceof LeaderboardError)) throw error;
+      if (!(error instanceof LeaderboardError || error instanceof AccountsError)) throw error;
       logger.info('scores.unavailable', errorContext(error));
       if (request === this.#request) setText(this.#status, t('scores.offline'));
     }

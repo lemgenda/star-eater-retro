@@ -18,6 +18,7 @@ const PERSONAL_TABLES = [
   'play_sessions',
   'daily_logins',
   'user_achievements',
+  'santa_runs',
   'sessions',
   'email_tokens',
   'nickname_reservations',

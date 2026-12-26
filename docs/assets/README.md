@@ -32,7 +32,7 @@ Every image in the repository is an SVG or a WebP
 
 ## Totals
 
-649 files, 27.31 MiB (files under `assets/`, which the game and the sandbox
+652 files, 27.29 MiB (files under `assets/`, which the game and the sandbox
 share).
 
 | Category | Files | Notes |
@@ -41,7 +41,7 @@ share).
 | Backgrounds and Environments | 127 | |
 | Bosses | 11 | |
 | Branding | 3 | |
-| Collectibles | 75 | |
+| Collectibles | 78 | |
 | Enemies | 32 | |
 | Enemy Weapons | 8 | |
 | Explosions and Impacts | 2 | |
@@ -55,14 +55,14 @@ share).
 
 | Usage status | Files | Note |
 | --- | ---: | --- |
-| active | 580 | |
-| unused | 18 | |
+| active | 586 | |
+| unused | 15 | |
 | referenced | 50 | |
 | duplicate | 1 | |
 
 | Licence | Files | Note |
 | --- | ---: | --- |
-| Not recorded | 493 | |
+| Not recorded | 496 | |
 | OFL-1.1 | 9 | |
 | project-owned | 48 | |
 | CC-BY-4.0 | 57 | |
@@ -84,22 +84,22 @@ questions about a file:
   `docs/architecture/style-contract.md`, Section 1, and in
   `docs/tracking/completion-report.md`.
 
-The provenance register contains exactly 548 records: 75 audio files,
-32 badge SVGs, 283 Futuristic files, 134 Modern files (92 SVG, 42
+The provenance register contains exactly 549 records: 75 audio files,
+32 badge SVGs, 283 Futuristic files, 135 Modern files (93 SVG, 42
 WebP), 18 Retro space objects and six hangar films. It records a
 SHA-256 for each file and the exact evidence limits. Thirteen Modern HUD SVGs,
 including the pause icon, have an embedded Font Awesome Free 7.1.0 notice and
 are recorded as CC-BY-4.0 with attribution. The five mission icons come from
 Game Icons, as SVG for Modern and rendered for Futuristic; all ten files are
 recorded as CC-BY-3.0 with their authors. The 32 badge
-icons are CC-BY-3.0 as well, by Delapouite. The other 493 records retain `license:
+icons are CC-BY-3.0 as well, by Delapouite. The other 494 records retain `license:
 null` and `needs-licence`, which says that no licence is recorded, not where a
 file came from.
 
 | Provenance status | Files | Groups |
 | --- | ---: | --- |
 | owner-confirmed | 433 | 427 listed below, 6 hangar films |
-| partially-verified | 69 | 13 HUD SVGs, 56 Iconify icons |
+| partially-verified | 70 | 13 HUD SVGs, 57 Iconify icons |
 | unverified | 14 | game mode icons of Modern |
 | verified | 32 | badge icons |
 

@@ -287,6 +287,22 @@ Section 1.5 apply (Azure Bombs, Green and Blue Stars), and each defeat
 drops a `weldingSet` instead of a Red Rocket while the hull is damaged,
 otherwise a `bulletPack` (v0.33.0, audit finding E-05).
 
+### 2.6 Santa Adventure
+
+The event (`docs/events/santa-season-2026.md`) plays Survival with a table of
+its own: the Survival table without the six ship components and the Alien
+Laser, and with three more items. Rarities of the Present and the nickname
+token come from the server, which reads the calendar.
+
+| Kind        | Rarity  | Benefit                             | Extra rule     |
+| ----------- | ------- | ----------------------------------- | -------------- |
+| `present`   | 1 to 10 | 1 point on the board of the event   | the event runs |
+| `redRocket` | 7       | +1 life, up to 9                    | below 9 lives  |
+| `nickToken` | 7       | pays for one change of the nickname | none held yet  |
+
+The Present and the nickname token stay on the field for 12 s. No enemy, boss,
+level or other item gives points.
+
 ## 3. Measured Totals
 
 Per run, three seeds, invincible bot, measured on v0.31.0. **Removed**

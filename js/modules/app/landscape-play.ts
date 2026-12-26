@@ -76,6 +76,16 @@ export async function requestScreen(request: () => Promise<void>): Promise<void>
   }
 }
 
+/**
+ * A run chosen in a dialog over the start screen closes the start screen
+ * without a submit. The tap still counts, so play begins with it as well.
+ */
+export function onChosenRun(intro: HTMLDialogElement, play: Pick<LandscapePlay, 'active'>, begin: () => void): void {
+  intro.addEventListener('close', () => {
+    if (intro.returnValue !== '' && !play.active) begin();
+  });
+}
+
 export class LandscapePlay {
   readonly #o: LandscapePlayOptions;
   /** The last request for fullscreen; the lock works only after it. */

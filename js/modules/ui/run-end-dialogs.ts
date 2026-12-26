@@ -25,6 +25,8 @@ export interface RunEndOptions {
   readonly summary: () => readonly SummaryLine[];
   /** Sends a guest to registration before Survival. */
   readonly gate: Pick<SurvivalGate, 'closed' | 'prompt'>;
+  /** Santa Adventure: resolves true once the server has the end of the run. */
+  readonly santaSettled: () => Promise<boolean>;
 }
 
 /** The result line for a submitted run. */
@@ -74,6 +76,10 @@ export class RunEndDialogs {
 
   /** Lives are gone: continue from the checkpoint when allowed, else end the run. */
   async gameOver(world: World, canContinue: boolean): Promise<void> {
+    if (world.run.santa !== null) {
+      await this.#santa(world);
+      return;
+    }
     if (!canContinue) {
       await this.#result(world, false);
       return;
@@ -102,6 +108,22 @@ export class RunEndDialogs {
     const choice = await this.#o.modals.open(this.#end, { dismissable: false });
     if (choice === 'endless' && !this.#o.gate.closed) this.#o.session.continueIntoEndless();
     else await this.#result(world, true, choice === 'endless');
+  }
+
+  /** The lives of the day are gone; the run itself goes on tomorrow. */
+  async #santa(world: World): Promise<void> {
+    setText(this.#score, t('santa.overPresents', { count: world.run.bestScore }));
+    setText(this.#level, t('over.level', { level: world.run.level }));
+    this.#continue.hidden = true;
+    this.#setNote(t('santa.overNote', { level: world.run.level }));
+    this.#showSummary(this.#o.summary());
+    setText(labelOf(this.#finish), t('over.again'));
+    setText(this.#status, t('over.submitting'));
+    const pending = this.#o.modals.open(this.#over, { dismissable: false });
+    setText(this.#status, t((await this.#o.santaSettled()) ? 'santa.overKept' : 'santa.overWaiting'));
+    await pending;
+    this.#o.session.quitToTitle();
+    await this.#o.backToTitle();
   }
 
   #showSummary(lines: readonly SummaryLine[]): void {

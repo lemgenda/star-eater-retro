@@ -8,7 +8,7 @@ import { publicSessionId } from './sessions.ts';
 
 const QUERIES = {
   account:
-    'SELECT id, email, nickname, role, status, endless_unlocked, given_rank, nickname_changed_at, created_at, updated_at FROM users WHERE id = ?',
+    'SELECT id, email, nickname, role, status, endless_unlocked, given_rank, nickname_changed_at, nick_token, created_at, updated_at FROM users WHERE id = ?',
   profile:
     'SELECT avatar_seed, country, locale, public, ship_base, ship_decal, visual_style, futuristic_design, modern_design, weapon_colours, weapon_effects, hangar_json, meta_json, save_tokens, load_tokens, revision, updated_at FROM profiles WHERE user_id = ?',
   consents: 'SELECT kind, version, granted_at FROM consents WHERE user_id = ? ORDER BY granted_at',
@@ -20,6 +20,8 @@ const QUERIES = {
   bans: 'SELECT reason, created_at, expires_at, lifted_at FROM bans WHERE user_id = ? ORDER BY created_at',
   scores:
     'SELECT name, score, level, mode, bosses, duration_s, assist, continues, created_at, hidden FROM scores WHERE user_id = ? ORDER BY created_at',
+  santaRuns:
+    'SELECT season, presents, presents_at, lives, lives_day, level, game_ver, data_json, updated_at FROM santa_runs WHERE user_id = ? ORDER BY season',
   nicknameReservations: 'SELECT nickname, until FROM nickname_reservations WHERE user_id = ?',
 } as const;
 

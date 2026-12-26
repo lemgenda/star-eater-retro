@@ -18,10 +18,14 @@ export async function issueTicket(deps: Deps, mode: GameModeWire, hash: string |
   return { runId, seed, mode, issuedAt, expiresAt: issuedAt + TICKET_TTL_MS };
 }
 
-/** Loads an open, unexpired ticket or throws the matching HTTP error. */
-export async function openTicket(deps: Deps, runId: string, mode: GameModeWire): Promise<RunRow> {
+/**
+ * Loads an open, unexpired ticket or throws the matching HTTP error. The
+ * ticket of an event counts only where `use` is 'any': its run has a board
+ * and a save of its own.
+ */
+export async function openTicket(deps: Deps, runId: string, mode: GameModeWire, use: 'normal' | 'any' = 'normal'): Promise<RunRow> {
   const raw = await deps.db
-    .prepare('SELECT id, seed, mode, issued_at, status, credit_s, loads, user_id FROM runs WHERE id = ?')
+    .prepare('SELECT id, seed, mode, issued_at, status, credit_s, loads, user_id, event FROM runs WHERE id = ?')
     .bind(runId)
     .first();
   const row = raw === null ? null : runRowSchema.parse(raw);
@@ -31,6 +35,7 @@ export async function openTicket(deps: Deps, runId: string, mode: GameModeWire):
     throw new HttpError(410, 'ticketExpired', 'Run ticket expired');
   }
   if (row.mode !== mode) throw new HttpError(422, 'ticketInvalid', 'Mode does not match the ticket');
+  if (use === 'normal' && row.event !== null) throw new HttpError(422, 'ticketInvalid', 'The run belongs to an event');
   return row;
 }
 
@@ -53,4 +58,11 @@ export async function issueResumeTicket(
     .bind(runId, seed, mode, issuedAt, userId, creditS, loads)
     .run();
   return { runId, seed, mode, issuedAt, expiresAt: issuedAt + TICKET_TTL_MS };
+}
+
+/** A visit to an event: bound to its player and marked, so it stays off the normal boards. */
+export async function issueEventTicket(deps: Deps, mode: GameModeWire, userId: string, event: string): Promise<RunTicket> {
+  const ticket = await issueResumeTicket(deps, mode, userId, 0, 0);
+  await deps.db.prepare('UPDATE runs SET event = ? WHERE id = ?').bind(event, ticket.runId).run();
+  return ticket;
 }

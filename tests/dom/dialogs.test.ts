@@ -171,14 +171,28 @@ class FakePort implements LeaderboardPort {
 }
 
 describe('HighScoreModal', () => {
-  const setup = (): { modal: HighScoreModal; port: FakePort } => {
+  const setup = (invited = false): { modal: HighScoreModal; port: FakePort } => {
     const port = new FakePort();
     const service = new LeaderboardService(port, new VersionedStorage(new MemoryStore()));
     const modal = new HighScoreModal(service, () => [
       { name: 'Me', score: 50, level: 3, mode: 'campaign', assist: true, continues: 0, date: 0 },
-    ]);
+    ], { invited, board: () => Promise.resolve([{ rank: 1, name: 'Vesna', presents: 31, level: 9 }]) });
     return { modal, port };
   };
+
+  it('has a board of the Santa Adventure for those who are invited', async () => {
+    const { modal } = setup();
+    const tab = byId('tab-santa', HTMLButtonElement);
+    await modal.show();
+    expect(tab.hidden).toBe(true);
+    const invited = setup(true).modal;
+    await invited.show();
+    expect(tab.hidden).toBe(false);
+    await invited.select(tab);
+    const table = byId('scores-tables', HTMLElement);
+    expect(table.querySelector('caption')?.textContent).toBe('Most Presents');
+    expect(table.querySelector('tbody')?.textContent).toBe('1Vesna319');
+  });
 
   it('shows the shared board as a captioned table', async () => {
     const { modal } = setup();

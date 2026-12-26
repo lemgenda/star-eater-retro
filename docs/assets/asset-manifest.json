@@ -6508,6 +6508,90 @@
       "notes": "Single-colour vector drawn for this project, tinted at run time."
     },
     {
+      "id": "images.collectable-nick-changer-token",
+      "name": "collectable nick changer token",
+      "path": "assets/images/design/collectable-nick-changer-token.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": "nickname-token",
+      "description": "Collectable sprite: nickname token",
+      "dimensions": {
+        "width": 640,
+        "height": 512,
+        "unit": "viewBox"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 567,
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Iconify icon fa6-solid:user-pen (Font Awesome 6 Solid). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/sprite-cache.ts"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": "static",
+      "replacementStatus": "needs-licence",
+      "notes": "Single-colour icon, tinted at run time. The collection states CC BY 4.0; see asset-provenance.json."
+    },
+    {
+      "id": "images.collectable-present",
+      "name": "collectable present",
+      "path": "assets/images/design/collectable-present.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": "present",
+      "description": "Collectable sprite: present",
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "viewBox"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 600,
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Iconify icon ant-design:gift-filled (Ant Design Icons). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/sprite-cache.ts"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": "static",
+      "replacementStatus": "needs-licence",
+      "notes": "Lid, bow and box coloured separately; geometry unchanged. The collection states MIT; see asset-provenance.json."
+    },
+    {
       "id": "images.collectable-purple-star",
       "name": "collectable purple star",
       "path": "assets/images/design/collectable-purple-star.svg",
@@ -9454,37 +9538,38 @@
       "mediaType": "image/webp",
       "category": "collectibles",
       "subcategory": "collectables",
-      "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
+      "description": "Futuristic collectable of Santa Adventure",
       "dimensions": {
-        "width": 256,
-        "height": 256,
+        "width": 192,
+        "height": 192,
         "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 25264,
+      "fileSize": 15052,
       "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/futuristic-sprites.ts"
+      ],
       "gameModes": [
-        "campaign",
         "endless"
       ],
       "visualStyles": [
         "futuristic"
       ],
-      "layer": null,
+      "layer": "collectable",
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Kept for an item of Santa Adventure, which is not built (owner, 2026-12-26). Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
+      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself. Reduced from 256 to 192 px on 2026-12-26 for the size budget; it is drawn smaller than that."
     },
     {
       "id": "asset.images-styles-futuristic-collectables-present-webp",
@@ -9494,37 +9579,38 @@
       "mediaType": "image/webp",
       "category": "collectibles",
       "subcategory": "collectables",
-      "description": "Owner-supplied futuristic asset; technical dimensions and runtime use require verification.",
+      "description": "Futuristic collectable of Santa Adventure",
       "dimensions": {
-        "width": 256,
-        "height": 256,
+        "width": 192,
+        "height": 192,
         "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 27156,
+      "fileSize": 15084,
       "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/futuristic-sprites.ts"
+      ],
       "gameModes": [
-        "campaign",
         "endless"
       ],
       "visualStyles": [
         "futuristic"
       ],
-      "layer": null,
+      "layer": "collectable",
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Kept for an item of Santa Adventure, which is not built (owner, 2026-12-26). Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
+      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself. Reduced from 256 to 192 px on 2026-12-26 for the size budget; it is drawn smaller than that."
     },
     {
       "id": "asset.images-styles-futuristic-collectables-purple-star-webp",
@@ -14059,7 +14145,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Kept for an item of Santa Adventure, which is not built (owner, 2026-12-26). Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
+      "notes": "Replaced by the solid icon in Santa Adventure; kept for the owner to decide. Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
     },
     {
       "id": "asset.images-styles-modern-collectables-present-svg",
@@ -14095,7 +14181,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Kept for an item of Santa Adventure, which is not built (owner, 2026-12-26). Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
+      "notes": "Replaced by the solid icon in Santa Adventure; kept for the owner to decide. Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
     },
     {
       "id": "asset.images-styles-modern-collectables-shield-generator-svg",
@@ -26710,10 +26796,11 @@
       "source": "Iconify icon fa6-solid:user-pen (Font Awesome 6 Solid). See asset-provenance.json.",
       "license": null,
       "attribution": null,
-      "usageStatus": "unused",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
       "gameModes": [
-        "campaign",
         "endless"
       ],
       "visualStyles": [
@@ -26724,7 +26811,48 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Kept for an item of Santa Adventure, which is not built (owner, 2026-12-26). The icon on a coin drawn for this project; geometry of the icon unchanged. The collection states CC BY 4.0; see asset-provenance.json. Prepared for an item the game does not have yet."
+      "notes": "The icon on a coin drawn for this project; geometry of the icon unchanged. The collection states CC BY 4.0; see asset-provenance.json."
+    },
+    {
+      "id": "images.styles.modern.collectables.solid.collectable-present",
+      "name": "collectable-present",
+      "path": "assets/images/styles/modern/collectables/solid/collectable-present.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Modern collectable icon (ant-design:gift-filled)",
+      "dimensions": {
+        "width": 1024,
+        "height": 1024,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 601,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon ant-design:gift-filled (Ant Design Icons). See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Lid, bow and box coloured separately; geometry unchanged. The collection states MIT; see asset-provenance.json."
     },
     {
       "id": "images.styles.modern.projectiles.shot-teal",

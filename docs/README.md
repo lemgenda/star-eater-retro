@@ -24,10 +24,10 @@ is right; for values already in the game, `data/*.json` and the code are right.
 - **Upgrades, spawns and systems:** [tracking manifests](tracking/README.md),
   checked against the data by a test.
 
-## Planned, not built
+## Seasonal events
 
-- [Santa Season 2026/27](events/santa-season-2026.md): event design with open
-  owner decisions.
+- [Santa Season 2026/27](events/santa-season-2026.md): rules, calendar and
+  decisions of Santa Adventure.
 
 ## Approved design record
 

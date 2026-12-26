@@ -67,6 +67,11 @@ export function hangarForRun(storage: StoragePort, rules: EndlessRules, start: R
 
 /** Keep what a run earned: badges only while mastery belongs to the run, everything as before otherwise. */
 export function keepRunProgress(storage: StoragePort, world: World): void {
+  if (world.run.santa !== null) {
+    // The upgrades of Santa Adventure are lent: only its badges are earned.
+    recordBadges(storage, world);
+    return;
+  }
   if (world.config.endless.run.resetMastery) recordBadges(storage, world);
   else recordRun(storage, world);
   if (fullyUpgraded(world)) recordBadge(storage, ELITE_BADGE);

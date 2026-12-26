@@ -2,7 +2,7 @@
 import type { CollectableKind } from '../config/schemas.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import { componentOf, isMaxed } from '../endless/components.ts';
-import { addScore, registerComboPickup } from '../progression/scoring.ts';
+import { addScore, paid, registerComboPickup } from '../progression/scoring.ts';
 import { allocateId } from '../world/world.ts';
 import { PICKUP_EFFECTS } from './pickup-effects.ts';
 import { markAppeared } from './spawn-clock.ts';
@@ -50,7 +50,8 @@ export function collect(world: World, item: CollectableState, swept = false): vo
     return;
   }
   const effect = PICKUP_EFFECTS[item.kind];
-  const score = effect.apply(world, item);
+  const base = effect.apply(world, item);
+  const score = item.kind === 'present' ? base : paid(world, base);
   // Endless Mode has no star combo (design Section 5.4).
   const comboBonus = effect.combo && world.run.mode === 'campaign' ? registerComboPickup(world) : 0;
   addScore(world, score + comboBonus);

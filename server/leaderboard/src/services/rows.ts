@@ -15,6 +15,8 @@ export const runRowSchema = z.object({
   /** Saves loaded along the way to this run. */
   loads: z.number().int(),
   user_id: z.string().nullable(),
+  /** The event a run belongs to (`santa-2026`); null for a normal run. */
+  event: z.string().nullable(),
 });
 
 export const scoreRowSchema = z.object({

@@ -1,13 +1,15 @@
 /**
- * The two spawn tables as the game runs them, derived once from the data
+ * The spawn tables as the game runs them, derived once from the data
  * files: the campaign table from data/game.json and the Endless table from
- * data/endless.json (design Section 9). Every item takes its cooldown and
+ * data/endless.json (design Section 9). Santa Adventure takes the Endless
+ * table without its upgrades. Every item takes its cooldown and
  * recovery from its rarity in the one rarity table,
  * `collectables.rarities` in game.json, extended past rarity 8 by
  * `collectables.rarityFit`. An Endless item without a collectable kind is
  * left out; every ship component's collectable is added, its rarity
  * rising with each upgrade (see endless/components.ts).
  */
+import { SANTA_2026 } from '../../../shared/santa-season-2026.ts';
 import type { EndlessRules } from './endless-schema.ts';
 import { COLLECTABLE_KINDS, SPAWN_TABLE_KINDS, type CollectableKind, type GameRules, type RarityTable } from './schemas.ts';
 
@@ -31,6 +33,8 @@ export interface SpawnTable {
 export interface SpawnTables {
   readonly campaign: SpawnTable;
   readonly endless: SpawnTable;
+  /** Santa Adventure: the Endless table without upgrades, with lives and the items of the season. */
+  readonly santa: SpawnTable;
 }
 
 const isCollectableKind = (key: string): key is CollectableKind => (COLLECTABLE_KINDS as readonly string[]).includes(key);
@@ -82,6 +86,14 @@ export function buildSpawnTables(rules: GameRules, endless: EndlessRules): Spawn
     (part) => [part.collectable, rarityItem(rarities, part.rarity[0], 1)] as const,
   );
   const entries = [...listed, ...parts];
+  // The two items of the season roll with the rarity the calendar gives them (spawn-item.ts).
+  const seasonal = [
+    ['redRocket', rarityItem(rarities, SANTA_2026.extraLifeRarity, 1)],
+    ['present', rarityItem(rarities, SANTA_2026.presentsRarityAtStart, 1)],
+    ['nickToken', rarityItem(rarities, SANTA_2026.identityTokenRarity, 1)],
+  ] as const;
+  const santaEntries = [...listed.filter(([kind]) => kind !== 'alienLaser'), ...seasonal];
+  const timing = { spawnTime: endless.spawnTable.spawnTime, maxSpawn: endless.spawnTable.maxSpawn, baseChance: c.baseChance, spread: c.spread };
   return {
     campaign: {
       spawnTime: c.spawnTime,
@@ -92,12 +104,14 @@ export function buildSpawnTables(rules: GameRules, endless: EndlessRules): Spawn
       items: Object.fromEntries(campaignItems),
     },
     endless: {
-      spawnTime: endless.spawnTable.spawnTime,
-      maxSpawn: endless.spawnTable.maxSpawn,
-      baseChance: c.baseChance,
-      spread: c.spread,
+      ...timing,
       kinds: entries.map(([kind]) => kind),
       items: Object.fromEntries(entries),
+    },
+    santa: {
+      ...timing,
+      kinds: santaEntries.map(([kind]) => kind),
+      items: Object.fromEntries(santaEntries),
     },
   };
 }

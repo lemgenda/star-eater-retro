@@ -1,11 +1,11 @@
 # Asset Gaps
 
-Genuine gaps, duplicates and owner decisions, checked on 2026-12-26 against 649
+Genuine gaps, duplicates and owner decisions, checked on 2026-12-26 against 652
 files under `assets/`. The manifest is the file-level source of truth.
 
 ## Broken or Missing Today
 
-- The manifest matches all 649 files exactly once, with exact sizes.
+- The manifest matches all 652 files exactly once, with exact sizes.
   `tests/unit/asset-manifest.test.ts` checks file presence, size, duplicate
   paths and ids, and references from game data. No referenced file is missing.
 - The 32 achievement badge icons are present and loaded by the statistics panel.
@@ -14,9 +14,9 @@ files under `assets/`. The manifest is the file-level source of truth.
 - The six player and Xmas chassis sheets are loaded from
   `assets/images/styles/futuristic/ships/{player,xmas}/` by production and
   sandbox.
-- The Futuristic folder holds 283 files, 15.40 MiB:
-  - 263 have the manifest status `active`: six chassis sheets, 21 boss and enemy
-    sprites, 18 space objects, 23 collectables, 12 projectile sheets, eight
+- The Futuristic folder holds 283 files, 15.38 MiB:
+  - 265 have the manifest status `active`: six chassis sheets, 21 boss and enemy
+    sprites, 18 space objects, 25 collectables, 12 projectile sheets, eight
     enemy beams, four player beams, six ion bursts, two explosion strips, 13 boss
     effects, 25 background tiles, 53 HUD
     elements, 40 icon button images, two mode icons, five mission icons and 25
@@ -25,14 +25,14 @@ files under `assets/`. The manifest is the file-level source of truth.
     (`game-specs`, `hotseat-coop`, `network-coop`, `skynet`,
     `skynet-home-team`, `skynet-team`) that have rules in
     `css/components/icon-buttons-futuristic.css` but no control yet.
-  - Eight have the status `unused`. Six wait for the new start screen: five
-    game-mode icons and `info-confirmation-popup.webp`. The present and the
-    nickname token are items of Santa Adventure, which is not built.
-- Modern has three pictures for these two items, but no solid one of the present.
+  - Six have the status `unused` and wait for the new start screen: five
+    game-mode icons and `info-confirmation-popup.webp`.
+- Modern keeps two older line icons of the present and the nickname token; Santa
+  Adventure uses the solid ones.
 - 96 files that nothing loaded, 5.71 MiB, were deleted on 2026-12-26 at the
   request of the owner.
-- All active Futuristic files total 14.97 MiB, within the 15 MiB budget the owner
-  set on 2026-12-24. The next Futuristic image needs room made first.
+- All active Futuristic files total 15.00 MiB, 2.8 KiB below the 15 MiB budget the
+  owner set on 2026-12-24. The next Futuristic image needs room made first.
 - The six films of the hangar are in `assets/video/hangar/`, 5.38 MiB (5.6 MB),
   with a budget of their own that the owner approved on 2026-12-25.
 - Every raster image was audited on 2026-12-24, and 127 damaged ones were
@@ -62,7 +62,7 @@ files under `assets/`. The manifest is the file-level source of truth.
 ## Existing Fallbacks and Style Coverage
 
 - `AssetRegistry` resolves style files by logical ID. Retro and Modern own no
-  generic sprite; Futuristic owns 58 (five bosses, 16 enemies, 23 collectables,
+  generic sprite; Futuristic owns 60 (five bosses, 16 enemies, 25 collectables,
   eight projectile sheets, eight enemy beams and two explosion strips).
   Every other ID falls back to the base SVG file in `assets/images/design/`.
   `SpriteCache` draws all of these as canvas rasters.
@@ -83,12 +83,14 @@ made for Modern; its contract forbids it.
 
 ## Blockers and Owner Decisions
 
-- **Licences:** 493 files are marked `needs-licence`: 75 audio files, 278
-  Futuristic files, 116 Modern files, 18 Retro space objects and six hangar
-  films. This is an unresolved clearance status, not a finding of infringement.
+- **Licences:** 496 files are marked `needs-licence`: 75 audio files, 278
+  Futuristic files, 117 Modern files, 18 Retro space objects, six hangar films
+  and the two base pictures of the Santa Adventure items. This is an unresolved
+  clearance status, not a finding of infringement.
   See `asset-licensing.md`.
 - **Origin:** the 14 game mode icons of Modern name an Iconify icon but are
-  different drawings; who drew them is not recorded.
+  different drawings; who drew them is not recorded. The owner keeps them as they
+  are (2026-12-26).
 - **Reference material:** `Futuristic3D.jpg` is no longer needed (owner,
   2026-12-26). Existing
   owner reference sheets in `references/` guide visual direction but have no

@@ -255,6 +255,7 @@ the canonical schema. Its tables:
 | `bans`                  | reason, author, expiry, lift time             |
 | `audit_log`             | every staff action                            |
 | `nickname_reservations` | released nicknames held for 30 days           |
+| `santa_runs`            | the Santa Adventure run of each player (0016) |
 | `auth_attempts`         | failed logins and sent emails, for limits     |
 
 `runs` and `scores` gain a nullable `user_id`.
@@ -413,6 +414,10 @@ best streak is kept. The day boundary is a single time zone (Decision 8).
 | `POST /me/stats`                | full       | Add stat deltas             |
 | `PUT /me/achievements/showcase` | full       | Badges shown on the profile |
 | `GET /profiles/:nickname`       | anyone     | Public profile              |
+| `GET /santa`                    | invited    | Lives, skill, event board   |
+| `POST /santa/runs`              | invited    | Begin or go on with the run |
+| `PUT /santa/runs`               | invited    | Report Presents and lives   |
+| `POST /santa/nick-token`        | invited    | A nickname token was found  |
 | `GET /me/mfa`                   | staff      | Second factor state         |
 | `POST /me/mfa/enrol`            | staff      | Start authenticator setup   |
 | `POST /me/mfa/confirm`          | staff      | First code, recovery codes  |
@@ -496,7 +501,9 @@ next to the leaderboard contract, so client and Worker cannot drift.
 9. **Age and legal pages.** *Recommended:* a "16 or older" confirmation
    at sign-up, and owner-approved Terms and Privacy Notice texts (EN and
    HR) before launch.
-10. **Nickname changes.** *Recommended:* one change per 30 days.
+10. **Nickname changes.** Decided (owner, 2026-12-26): a change costs a
+    nickname token. An account holds at most one; one that holds none
+    gets a token 30 days after its last change.
 
 ## 15. Implementation phases
 
@@ -556,8 +563,8 @@ entry, like the Survival evolution.
 ### 15.3 Phase C: profile
 
 - Profile dialog from the title screen: avatar, nickname, tier, join
-  date and email; nickname (one change per 30 days, the old one reserved
-  for 30 days), avatar reroll, country (ISO codes in `shared/countries.ts`,
+  date and email; nickname (a change costs a nickname token, see below; the
+  old one is reserved for 30 days), avatar reroll, country (ISO codes in `shared/countries.ts`,
   names from `Intl.DisplayNames`), email language and public or private.
 - Generated 8-bit avatars: a 32-bit seed draws a mirrored 8x8 creature in
   two palette colours (`js/modules/accounts/avatar.ts`).
@@ -578,6 +585,11 @@ entry, like the Survival evolution.
   private profile shows Pilot at most, a name without an account Rookie.
 - Public profile by nickname: private profiles show only the nickname.
 - Re-entering a password counts towards the sign-in failure delay.
+- **Nickname token (v0.81.0):** `users.nick_token` holds a collected one;
+  the monthly one is not stored but follows from `nickname_changed_at`
+  (`nextNickTokenAt` in `accounts/nick-token.ts`). The rename and the token
+  are one conditional `UPDATE`, so a refused rename costs nothing. Without a
+  token the answer is 409 `noToken` with the seconds until the next one.
 
 ### 15.4 Phase D: staff tools
 

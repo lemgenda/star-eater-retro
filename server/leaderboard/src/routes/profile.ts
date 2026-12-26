@@ -26,7 +26,8 @@ import { checkEmailSend } from '../accounts/auth-limits.ts';
 import { exportAccount } from '../accounts/data-export.ts';
 import { noticeEmail } from '../accounts/email-templates.ts';
 import { hashPassword } from '../accounts/passwords.ts';
-import { getProfileRow, nicknameChangeAt, updateProfile } from '../accounts/profiles.ts';
+import { nextNickTokenAt, renameForToken } from '../accounts/nick-token.ts';
+import { getProfileRow, updateProfile } from '../accounts/profiles.ts';
 import { sha256Hex } from '../accounts/secrets.ts';
 import {
   clearedSessionCookie,
@@ -63,7 +64,7 @@ export async function getProfile(ctx: AuthContext): Promise<Response> {
     locale: row.locale ?? 'en',
     public: row.public === 1,
     joinedAt: row.created_at,
-    nicknameChangeAt: nicknameChangeAt(row.nickname_changed_at, ctx.deps.now()),
+    nicknameChangeAt: nextNickTokenAt(row, ctx.deps.now()),
     // A palette id that left the palette falls back to the default ship; a column holds an id or a custom colour.
     shipBase: BASE_IDS.includes(row.ship_base ?? '') ? row.ship_base : null,
     shipDecal: DECAL_IDS.includes(row.ship_decal ?? '') ? row.ship_decal : null,
@@ -108,12 +109,13 @@ export async function patchProfile(ctx: AuthContext): Promise<Response> {
   const oldNickname = user.nickname ?? '';
   if (update.nickname !== undefined && update.nickname !== oldNickname) {
     const row = await getProfileRow(ctx.deps.db, user.id);
-    const wait = nicknameChangeAt(row?.nickname_changed_at ?? null, now);
-    if (wait !== null) throw new HttpError(429, 'rateLimited', 'The nickname changes once every 30 days', Math.ceil((wait - now) / 1000));
+    const wait = row === null ? null : nextNickTokenAt(row, now);
+    if (wait !== null) throw new HttpError(409, 'noToken', 'No nickname token left', Math.ceil((wait - now) / 1000));
     if (isBlocked(update.nickname)) throw new HttpError(400, 'nicknameRejected', 'Choose another nickname');
     if (!(await nicknameAvailable(ctx.deps.db, update.nickname, user.id, now))) {
       throw new HttpError(409, 'conflict', 'That nickname is taken');
     }
+    if (!(await renameForToken(ctx.deps.db, user.id, update.nickname, now))) throw new HttpError(409, 'noToken', 'No nickname token left');
   }
   await updateProfile(ctx.deps.db, user.id, oldNickname, update, now);
   return getProfile(ctx);

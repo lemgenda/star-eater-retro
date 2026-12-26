@@ -17,6 +17,7 @@ import type { ComponentId, PerkId } from '../config/endless-schema.ts';
 import type { EventBus } from '../core/event-bus.ts';
 import type { Rng } from '../core/rng.ts';
 import type { Vec2 } from '../core/vec2.ts';
+import type { SantaSeason } from '../santa/santa-season.ts';
 import type { GameEvents } from './events.ts';
 
 export type EntityId = number;
@@ -469,6 +470,8 @@ interface RunState {
    * out, below Ace, offline or practice).
    */
   tokens: TokenPurse | null;
+  /** Santa Adventure: what the season gives the run; null in every other run. */
+  santa: SantaSeason | null;
   continues: number;
   playTime: number;
   levelKillPoints: number;

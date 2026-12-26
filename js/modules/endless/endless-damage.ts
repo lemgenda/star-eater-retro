@@ -50,14 +50,15 @@ export function damageGuard(world: World, scale: number): DamageGuard {
 
 /**
  * Apply damage through the shield and hull (spec 20.4). Returns 'ignored'
- * during contact grace. A destroyed hull ends the run like a last life
- * lost. `scale` is `dt` for beams and hazards, which deal damage per
+ * during contact grace. A destroyed hull costs a life: the only one
+ * in Survival, which ends the run, one of several in Santa Adventure. `scale` is `dt` for beams and hazards, which deal damage per
  * second, and 1 for every other hit.
  */
 export function takeDamage(world: World, source: HitSource, amount: number, scale = 1): 'damaged' | 'ignored' {
   const p = world.player;
   const pool = p.health;
-  if (pool === null) return 'ignored';
+  // A second hit in the tick that destroyed the hull must not cost another life.
+  if (pool === null || isDestroyed(pool)) return 'ignored';
   if (bodyContact(source)) {
     if (pool.contactGrace > 0) return 'ignored';
     pool.contactGrace = world.config.endless.damage.contactGrace;
@@ -68,8 +69,9 @@ export function takeDamage(world: World, source: HitSource, amount: number, scal
   world.events.enqueue('player:damaged', { amount, shield: pool.shield, hull: pool.hull, source });
   if (outcome.hullLost === 0) world.events.enqueue('player:absorbed', { source });
   if (isDestroyed(pool)) {
-    p.lives = 0;
-    world.events.enqueue('player:hit', { livesLeft: 0, source, hullDestroyed: true });
+    // Santa Adventure has lives: one is lost, and the level starts over (level-flow.ts).
+    p.lives = world.run.santa === null ? 0 : p.lives - 1;
+    world.events.enqueue('player:hit', { livesLeft: p.lives, source, hullDestroyed: p.lives <= 0 });
   }
   return 'damaged';
 }

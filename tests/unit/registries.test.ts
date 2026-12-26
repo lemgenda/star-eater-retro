@@ -27,6 +27,8 @@ describe('pickup effect registry', () => {
       'engineParts',
       'starEnergy',
       'alienLaser',
+      'present',
+      'nickToken',
     ]);
   });
 });

@@ -99,13 +99,11 @@ four galaxy tiles) and 18 space objects. These facts about it are separate:
 
 `assets/images/styles/futuristic/` holds 283 files. The game loads the six
 chassis sheets, the 21 boss and enemy sprites, the 18 space objects, the 25
-background tiles, 23 collectables, 12 projectile sheets, eight enemy beams, four
+background tiles, 25 collectables, 12 projectile sheets, eight enemy beams, four
 player beams, six ion bursts, two explosion strips, 13 boss effects, 53 HUD
 elements, 40 icon button images, two mode icons, five mission icons and 25
-hangar images: 263 files. The other 20 wait for the new start screen or for
-Santa Adventure:
+hangar images: 265 files. The other 18 wait for the new start screen:
 
-- two items of Santa Adventure, the present and the nickname token;
 - the popup `info-confirmation-popup.webp`;
 - five icons of later game modes;
 - 12 icon button images of six icons that no control uses yet.

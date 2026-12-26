@@ -1,12 +1,11 @@
 /**
- * The owner's profile (design Section 9): read, edit, and the nickname
- * rules of decision 10 (one change per 30 days, the old nickname reserved
- * for its owner for 30 days).
+ * The owner's profile (design Section 9): read and edit. An old nickname
+ * stays reserved for its owner for 30 days (decision 10); what a change
+ * costs is in nick-token.ts.
  */
 import * as z from 'zod';
 import { COUNTRY_CODES } from '../../../../shared/countries.ts';
 import {
-  NICKNAME_CHANGE_INTERVAL_MS,
   NICKNAME_RESERVATION_MS,
   type ProfileUpdate,
 } from '../../../../shared/accounts-contract.ts';
@@ -27,6 +26,7 @@ const profileRowSchema = z.object({
   weapon_effects: z.string().nullable(),
   created_at: z.number().int(),
   nickname_changed_at: z.number().int().nullable(),
+  nick_token: z.number().int(),
 });
 
 export type ProfileRow = z.infer<typeof profileRowSchema>;
@@ -34,18 +34,11 @@ export type ProfileRow = z.infer<typeof profileRowSchema>;
 export async function getProfileRow(db: SqlDatabase, userId: string): Promise<ProfileRow | null> {
   const row = await db
     .prepare(
-      'SELECT p.avatar_seed, p.country, p.locale, p.public, p.ship_base, p.ship_decal, p.visual_style, p.futuristic_design, p.modern_design, p.weapon_colours, p.weapon_effects, u.created_at, u.nickname_changed_at FROM users u JOIN profiles p ON p.user_id = u.id WHERE u.id = ?',
+      'SELECT p.avatar_seed, p.country, p.locale, p.public, p.ship_base, p.ship_decal, p.visual_style, p.futuristic_design, p.modern_design, p.weapon_colours, p.weapon_effects, u.created_at, u.nickname_changed_at, u.nick_token FROM users u JOIN profiles p ON p.user_id = u.id WHERE u.id = ?',
     )
     .bind(userId)
     .first();
   return row === null ? null : profileRowSchema.parse(row);
-}
-
-/** When the nickname may change next, or null when it may change now. */
-export function nicknameChangeAt(changedAt: number | null, now: number): number | null {
-  if (changedAt === null) return null;
-  const next = changedAt + NICKNAME_CHANGE_INTERVAL_MS;
-  return next > now ? next : null;
 }
 
 /**
@@ -60,7 +53,7 @@ function shipColumn(custom: string | null | undefined, id: string | null | undef
 
 const jsonColumn = (value: object | null): string | null => (value === null ? null : JSON.stringify(value));
 
-/** Apply a profile edit; a nickname change also reserves the old name. */
+/** Apply a profile edit; for a changed nickname (`renameForToken`) it reserves the old one. */
 export async function updateProfile(
   db: SqlDatabase,
   userId: string,
@@ -95,9 +88,6 @@ export async function updateProfile(
       db
         .prepare('INSERT OR REPLACE INTO nickname_reservations (nickname, user_id, until) VALUES (?, ?, ?)')
         .bind(oldNickname, userId, now + NICKNAME_RESERVATION_MS),
-      db
-        .prepare('UPDATE users SET nickname = ?, nickname_changed_at = ?, updated_at = ? WHERE id = ?')
-        .bind(update.nickname, now, now, userId),
     );
   }
   if (statements.length > 0) await db.batch(statements);

@@ -5658,8 +5658,8 @@
       "path": "assets/images/styles/futuristic/collectables/nick_changer_token.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 25264,
-      "sha256": "d8fccc0c25dbe2d87030373caa31dea4427395b2894e78b32a41a4b0640f2d7b",
+      "fileSize": 15052,
+      "sha256": "4d75aa915358872add146e767227b3c1ac902cc3a34d5e6fc6b5b1676e94e9b4",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
@@ -5691,8 +5691,8 @@
       "path": "assets/images/styles/futuristic/collectables/present.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 27156,
-      "sha256": "ee7ffa7ffc7f71de435be0b92ebeecc8293ffd48251ec5a73f53bb82082e4c10",
+      "fileSize": 15084,
+      "sha256": "25669b1a6a94422accd36523cdac8cae94e4f3fbe5d05000c09a0bc3feaf1bc6",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
@@ -20639,6 +20639,60 @@
         "embeddedNotices": []
       },
       "verificationDate": "2026-12-24",
+      "creationClassification": "third-party icon"
+    },
+    {
+      "path": "assets/images/styles/modern/collectables/solid/collectable-present.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 601,
+      "sha256": "9445250580b0a1d17c2bc641d326fe33af28f60cd7ad6d6f49075d28f23f5050",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Ant Design Icons",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Icon ant-design:gift-filled fetched from the Iconify API on 2026-12-24; Iconify lists the collection as MIT"
+      ],
+      "sourceUrl": "https://github.com/ant-design/ant-design-icons",
+      "originalAssetName": "ant-design:gift-filled",
+      "originalCreator": "Ant Design contributors",
+      "iconSet": "Ant Design Icons",
+      "collectionPrefix": "ant-design",
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Geometry taken from assets/images/styles/modern/ships/vfx/gift.svg, which holds the named icon.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The licence file of the source repository was not read; the licence record awaits owner clearance."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 1024 1024",
+        "width": null,
+        "height": null,
+        "elementCounts": {
+          "path": 2,
+          "svg": 1,
+          "title": 1
+        },
+        "pathCount": 2,
+        "pathDataCharacterCount": 453,
+        "fillStrokeValues": [
+          "#ff4d5e",
+          "#ffd23f"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-26",
       "creationClassification": "third-party icon"
     },
     {
