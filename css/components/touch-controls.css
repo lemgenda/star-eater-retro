@@ -198,18 +198,6 @@
   }
 }
 
-/* The touch settings: only where there is a touch screen. */
-.touch-settings {
-  display: none;
-}
-
-@media (any-pointer: coarse) {
-  .touch-settings {
-    display: grid;
-    gap: 0.75rem;
-  }
-}
-
 /* Mute stands in the pause dialog while a run is on a phone or tablet. */
 .touch-mute {
   display: none;

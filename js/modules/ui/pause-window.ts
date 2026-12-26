@@ -1,0 +1,100 @@
+/** The window of a paused run: go on, save, settings or leave, beside what the run has reached so far. */
+import type { GameSession } from '../app/game-session.ts';
+import type { AudioPort } from '../audio/audio-port.ts';
+import { detach } from '../core/detach.ts';
+import type { World } from '../world/types.ts';
+import { byId, make, setText } from './dom.ts';
+import { getLocale, t } from './i18n.ts';
+import type { ModalController } from './modal-controller.ts';
+import { slotNumber, type SaveSlotsView } from './save-slots-view.ts';
+import { duration } from './stats-panel.ts';
+
+export interface PauseWindowOptions {
+  readonly modals: ModalController;
+  readonly session: Pick<GameSession, 'state' | 'world' | 'savePoint' | 'pause' | 'resume' | 'quitToTitle'>;
+  readonly audio: Pick<AudioPort, 'setPaused'>;
+  /** The saves of the account; null without an accounts server. */
+  readonly slots: () => Pick<SaveSlotsView, 'renderSaveButton' | 'save'> | null;
+  readonly muted: () => boolean;
+  readonly mute: (muted: boolean) => void;
+  readonly openSettings: () => void;
+  readonly say: (message: string) => void;
+  readonly backToTitle: () => Promise<void>;
+}
+
+/** What the run has reached: Survival counts the hull, every other mode counts lives. */
+export function runFacts(world: World): readonly (readonly [string, string])[] {
+  const count = new Intl.NumberFormat(getLocale());
+  const { health, lives } = world.player;
+  return [
+    [t('hud.level'), count.format(world.run.level)],
+    [t('hud.score'), count.format(world.run.score)],
+    health === null ? [t('hud.lives'), count.format(lives)] : [t('hud.hull'), `${count.format(Math.round((health.hull / health.hullMax) * 100))} %`],
+    [t('pause.time'), duration(world.run.playTime)],
+  ];
+}
+
+export class PauseWindow {
+  readonly #o: PauseWindowOptions;
+  readonly #dialog = byId('dlg-pause', HTMLDialogElement);
+  readonly #facts = byId('pause-facts', HTMLElement);
+  readonly #saved = byId('pause-saved', HTMLElement);
+  readonly #muted = byId('pause-muted', HTMLInputElement);
+
+  constructor(options: PauseWindowOptions) {
+    this.#o = options;
+    byId('pause-save', HTMLButtonElement).addEventListener('click', () => {
+      detach(this.#save(), 'slots.saveRejected');
+    });
+    byId('pause-settings', HTMLButtonElement).addEventListener('click', options.openSettings);
+    this.#muted.addEventListener('change', () => {
+      options.mute(this.#muted.checked);
+    });
+  }
+
+  /** Pause a running game; nothing happens in any other state. */
+  open(): void {
+    const { session, audio, modals } = this.#o;
+    if (session.state !== 'playing') return;
+    this.#renderSave();
+    setText(this.#saved, '');
+    this.#muted.checked = this.#o.muted();
+    const world = session.world;
+    if (world !== null) this.#facts.replaceChildren(...runFacts(world).flatMap(([name, value]) => [make('dt', name), make('dd', value)]));
+    session.pause();
+    audio.setPaused(true);
+    detach(modals.open(this.#dialog, { dismissable: true }).then((choice) => {
+      audio.setPaused(false);
+      if (choice === 'quit') this.#quit();
+      else session.resume();
+    }), 'pause.dialogRejected');
+  }
+
+  /** Leave the run for the cockpit, through the open window if there is one. */
+  leave(): boolean {
+    if (this.#dialog.open) this.#o.modals.close(this.#dialog, 'quit');
+    else if (this.#o.session.state === 'playing') this.#quit();
+    else return false;
+    return true;
+  }
+
+  #quit(): void {
+    this.#o.session.quitToTitle();
+    detach(this.#o.backToTitle(), 'intro.showRejected');
+  }
+
+  #renderSave(): void {
+    this.#o.slots()?.renderSaveButton(this.#o.session.savePoint !== null);
+  }
+
+  async #save(): Promise<void> {
+    const point = this.#o.session.savePoint;
+    const slots = this.#o.slots();
+    if (point === null || slots === null) return;
+    const slot = await slots.save(point);
+    this.#renderSave();
+    const words = slot === null ? '' : t('slots.saved', { slot: slotNumber(slot) });
+    setText(this.#saved, words);
+    if (words !== '') this.#o.say(words);
+  }
+}

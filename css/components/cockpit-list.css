@@ -12,7 +12,7 @@
   flex: none;
 }
 
-.cockpit[data-view="list"] .start-head > h2 {
+.cockpit[data-view="list"] .holo-head > h2 {
   overflow: visible;
   overflow-wrap: anywhere;
   white-space: normal;

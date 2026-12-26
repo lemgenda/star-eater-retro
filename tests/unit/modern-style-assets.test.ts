@@ -13,11 +13,15 @@ describe('Modern style asset paths', () => {
     expect(modernEntry).toContain('@import url("icons-modern.css");');
   });
 
-  it('maps every button icon exactly once', () => {
+  it('maps the icon of every button on the console exactly once', () => {
     const folder = 'hud/icon-buttons';
     const icons = readdirSync(join(ROOT, MODERN, folder)).filter((name) => name.endsWith('.svg'));
-    expect(icons).toHaveLength(28);
-    for (const icon of icons) {
+    // The green windows (v0.85.0) have words on their buttons; these wait for the owner's word before they go.
+    const unused = ['close', 'continue', 'finish-game', 'load-game', 'replay', 'reset', 'resume', 'save-game'].map((name) => `${name}.svg`);
+    expect(icons).toEqual(expect.arrayContaining(unused));
+    const used = icons.filter((icon) => !unused.includes(icon));
+    expect(used).toHaveLength(20);
+    for (const icon of used) {
       const url = `../../${MODERN}/${folder}/${icon}`;
       expect(urls.filter((entry) => entry === url), icon).toHaveLength(1);
       expect(css).toContain(`  [data-icon="${icon.slice(0, -4)}"]::before {\n    mask-image: url("${url}");`);
@@ -25,7 +29,7 @@ describe('Modern style asset paths', () => {
   });
 
   it('resolves every icon URL and stays vector-only', () => {
-    expect(urls).toHaveLength(28);
+    expect(urls).toHaveLength(20);
     for (const url of urls) {
       expect(url.endsWith('.svg'), url).toBe(true);
       expect(existsSync(join(ROOT, 'css/components', url)), url).toBe(true);

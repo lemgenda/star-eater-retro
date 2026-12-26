@@ -9,6 +9,7 @@ import { AccountsError } from '../accounts/api-transport.ts';
 import { detach } from '../core/detach.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import { byId, make, setText } from './dom.ts';
+import { HoloPages } from './holo/holo-pages.ts';
 import { getLocale, t } from './i18n.ts';
 import type { ModalController } from './modal-controller.ts';
 import { santaTable } from './santa-board.ts';
@@ -40,6 +41,7 @@ export class SantaInvitation {
 
   constructor(options: SantaInvitationOptions) {
     this.#o = options;
+    new HoloPages(this.dialog);
     this.#button.addEventListener('click', () => {
       this.open();
     });

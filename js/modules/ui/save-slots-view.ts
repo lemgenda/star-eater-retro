@@ -10,7 +10,7 @@ import type { SavePoint } from '../app/game-session.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import type { SaveWriter } from '../saves/save-writer.ts';
 import type { ChoicePopup } from './choice-popup.ts';
-import { byId, labelOf, setText } from './dom.ts';
+import { byId, setText } from './dom.ts';
 import { t } from './i18n.ts';
 import { manualSaves, saveChoices } from './start-options.ts';
 
@@ -34,7 +34,7 @@ export class SaveSlotsView {
   renderSaveButton(canSave: boolean): void {
     const button = byId('pause-save', HTMLButtonElement);
     button.hidden = !this.available || !canSave;
-    setText(labelOf(button), t('slots.saveButtonCount', { count: this.#writer.state.tokens.save }));
+    setText(byId('pause-tokens', HTMLElement), t('slots.tokensLeft', { count: this.#writer.state.tokens.save }));
   }
 
   /** Save the run; the slot once written, null when it was not saved. */

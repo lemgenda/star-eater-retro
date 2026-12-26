@@ -1,17 +1,17 @@
 /*
- * Ending scenes at the top of the Game Over and The End dialogs. Victory:
+ * Ending scenes at the top of the Game Over and The End windows. Victory:
  * a warp of stars, the ship crossing in triumph, fireworks, and after a
  * few seconds a red eye opening in the dark (Endless Mode is coming).
  * Fallen: a drifting, tumbling wreck while embers of light rise and the
- * stars dim. Decoration only (aria-hidden); the words are real text below.
+ * stars dim. The scene is decoration; its line is real text.
  */
 .ending {
   position: relative;
-  height: 9rem;
-  margin-block-end: 1rem;
+  display: grid;
+  align-items: end;
+  height: 90px;
   overflow: hidden;
-  border: 1px solid var(--surface-2);
-  border-radius: var(--radius);
+  border: 1px solid rgb(89 255 155 / 28%);
   background: radial-gradient(ellipse at 50% 100%, #141a44 0%, #05060f 70%);
 }
 
@@ -159,9 +159,12 @@
   inset-inline-start: 91%;
 }
 
-.ending-title-victory {
-  color: var(--accent);
-  text-shadow: 0 0 14px rgb(255 215 0 / 60%);
+.ending-line {
+  position: relative;
+  padding: 6px 12px;
+  background: linear-gradient(transparent, rgb(3 3 8 / 85%) 40%);
+  color: #dcffe9;
+  text-align: center;
 }
 
 .ending-omen {
@@ -218,15 +221,7 @@ body:not(.reduced-motion) .ending-omen {
   animation: ending-fade-in 1.5s ease-out 5s both;
 }
 
-body:not(.reduced-motion) .ending-title-victory {
-  animation: ending-glow 2.4s ease-in-out infinite alternate;
-}
-
-body:not(.reduced-motion) .ending-fallen ~ .ending-title {
-  animation: ending-fade-in 2s ease-out both;
-}
-
-body:not(.reduced-motion) .ending-fallen ~ .ending-line {
+body:not(.reduced-motion) body:not(.reduced-motion) .ending-fallen > .ending-line {
   animation: ending-fade-in 2s ease-out 1.2s both;
 }
 
@@ -376,16 +371,6 @@ body.reduced-motion .threat-eye {
   to {
     opacity: 1;
     translate: 0 0;
-  }
-}
-
-@keyframes ending-glow {
-  from {
-    text-shadow: 0 0 6px rgb(255 215 0 / 40%);
-  }
-
-  to {
-    text-shadow: 0 0 22px rgb(255 215 0 / 95%);
   }
 }
 

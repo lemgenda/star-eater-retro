@@ -1,6 +1,6 @@
 /* The Modern cockpit: vector shapes in solid colours, cut corners, no gradients. */
 body[data-style="modern"] {
-  .cockpit {
+  :is(.cockpit, .holo) {
     --holo-line: #38e08c;
     --holo-fill: #0a3a25;
     --holo-title: #ffd23f;
@@ -137,14 +137,16 @@ body[data-style="modern"] {
     color: #dfe6ff;
   }
 
-  .start-window {
+  .start-window,
+  .holo {
     border-width: 2px;
     background: #06281a;
     clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
   }
 
   /* The edge along the two cut corners */
-  .start-window::before {
+  .start-window::before,
+  .holo::before {
     position: absolute;
     z-index: 1;
     inset: -2px;
@@ -154,16 +156,16 @@ body[data-style="modern"] {
     pointer-events: none;
   }
 
-  .start-window[data-open] {
+  :is(.start-window[data-open], .holo[open]) {
     animation: holo-open 180ms ease-out;
   }
 
-  .start-head {
+  .holo-head {
     border-block-end: 2px solid #1d7a4c;
   }
 
-  .start-close,
-  .start-tabs > button:not([aria-selected="true"]),
+  .holo-close,
+  :is(.start-tabs, .holo-tabs) > button:not([aria-selected="true"]),
   .start-name > input {
     border: 2px solid #1d7a4c;
     background: #0a3a25;

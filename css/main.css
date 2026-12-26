@@ -2,17 +2,12 @@
 @import url("components/boss-bar.css") layer(components);
 @import url("components/touch-controls.css") layer(components);
 @import url("components/touch-play.css") layer(components);
-@import url("components/scores.css") layer(components);
-@import url("components/settings.css") layer(components);
 @import url("components/starfield.css") layer(components);
 @import url("components/cutscene.css") layer(components);
 @import url("components/endings.css") layer(components);
-@import url("components/perks.css") layer(components);
-@import url("components/accounts.css") layer(components);
 @import url("components/hud-cues.css") layer(components);
-@import url("components/run-screens.css") layer(components);
 @import url("components/icon-buttons.css") layer(components);
-@import url("components/folds.css") layer(components);
+@import url("components/holo-parts.css") layer(cockpit);
 @import url("components/choice-popup.css") layer(cockpit);
 @import url("components/font-exo-2.css") layer(components);
 @import url("components/hud-rows.css") layer(components);
@@ -20,7 +15,7 @@
 @import url("components/hud-layout.css") layer(components);
 @import url("components/style-modern.css") layer(components);
 @import url("components/hud-modern.css") layer(components);
-@import url("components/badges-modern.css") layer(components);
+@import url("components/badges-modern.css") layer(cockpit);
 @import url("components/style-retro.css") layer(components);
 @import url("components/style-futuristic.css") layer(components);
 @import url("components/hangar-bay.css") layer(components);

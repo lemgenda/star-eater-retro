@@ -47,7 +47,7 @@ import { Cutscene } from './modules/ui/cutscene.ts';
 import { Notice } from './modules/ui/notice.ts';
 import { connectRunNotices } from './modules/ui/run-notices.ts';
 import { RunSummary } from './modules/ui/run-summary.ts';
-import { wireFolds } from './modules/ui/folds.ts';
+import { wirePagers } from './modules/ui/holo/holo-pager.ts';
 import { LevelMap } from './modules/ui/level-map.ts';
 import { applyTouchLayout } from './modules/ui/touch-layout.ts';
 import { byId } from './modules/ui/dom.ts';
@@ -65,7 +65,6 @@ import { browserScreen, LandscapePlay, onChosenRun } from './modules/app/landsca
 import { AccountBar } from './modules/ui/account-bar.ts';
 import { IntroName } from './modules/ui/intro-name.ts';
 import { CloudProgressView, isSaveSlot, NO_SAVES } from './modules/ui/cloud-progress-view.ts';
-import { slotNumber } from './modules/ui/save-slots-view.ts';
 import { StatsApi } from './modules/accounts/stats-api.ts';
 import { drawnWeapons, loadShipLook, saveShipLook, type ShipLook } from './modules/accounts/ship-look.ts';
 import { StatTracker } from './modules/stats/stat-tracker.ts';
@@ -76,6 +75,9 @@ import { ModalController } from './modules/ui/modal-controller.ts';
 import { Parallax } from './modules/ui/parallax.ts';
 import { PerkModal } from './modules/ui/perk-modal.ts';
 import { SettingsModal } from './modules/ui/settings-modal.ts';
+import { watchDeviceControls } from './modules/ui/device-controls.ts';
+import { RulesModal } from './modules/ui/rules-modal.ts';
+import { PauseWindow } from './modules/ui/pause-window.ts';
 import { StylePicker } from './modules/ui/style-picker.ts';
 import { chooseRun } from './modules/ui/start-menu.ts';
 import { isSantaChoice } from './modules/ui/santa-invitation.ts';
@@ -150,8 +152,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
     text: byId('notice-text', HTMLElement),
   });
   const runSummary = new RunSummary();
-  const phone = window.matchMedia('(width <= 30rem), (height <= 30rem)');
-  wireFolds(phone);
+  wirePagers();
   const levelMap = new LevelMap(config, byId('level-map', HTMLOListElement), byId('level-map-best', HTMLElement));
   const parallax = new Parallax(byId('starfield', HTMLElement));
   const modals = new ModalController();
@@ -222,9 +223,6 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
             shipLook = loadShipLook(storage);
             detach(styles.profile(profile?.visualStyle ?? null).then(renderStyles), 'style.profileRejected');
           },
-          () => {
-            openHangar();
-          },
         );
   if (accountBar !== null) {
     cloud = new CloudProgressView({
@@ -278,7 +276,8 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
     detach(accountBar?.syncEmailLocale(next.locale), 'accounts.emailLocaleRejected');
   };
   wireAdminTestRun({ get: () => settings, change: changeSettings });
-  const settingsModal = new SettingsModal({ get: () => settings, change: changeSettings, admin: () => adminAvailable });
+  const settingsModal = new SettingsModal({ get: () => settings, change: changeSettings, admin: () => adminAvailable, device: watchDeviceControls(window) });
+  const rulesModal = new RulesModal(config, sprites);
   const stylePicker = new StylePicker({
     current: () => styles.current,
     allowed: () => styles.allowed,
@@ -487,38 +486,27 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
     });
   }
 
-  const renderPauseSave = (): void => cloud?.slots.renderSaveButton(session.savePoint !== null);
-  byId('pause-save', HTMLButtonElement).addEventListener('click', () => {
-    const point = session.savePoint;
-    if (point === null || cloud === null) return;
-    detach(cloud.slots.save(point).then((slot) => {
-      renderPauseSave();
-      if (slot !== null) announcer.say(t('slots.saved', { slot: slotNumber(slot) }));
-      byId('pause-saved', HTMLElement).textContent = slot === null ? '' : t('slots.saved', { slot: slotNumber(slot) });
-    }), 'slots.saveRejected');
+  const openSettings = (): void => {
+    settingsModal.render();
+    detach(modals.open(settingsModal.dialog, { dismissable: true }), 'settings.openRejected');
+  };
+  const pauseWindow = new PauseWindow({
+    modals,
+    session,
+    audio,
+    slots: () => cloud?.slots ?? null,
+    muted: () => settings.muted,
+    mute: (muted) => {
+      changeSettings({ ...settings, muted });
+    },
+    openSettings,
+    say: (message) => {
+      announcer.say(message);
+    },
+    backToTitle: () => showIntro(),
   });
-
-  const pauseMuted = byId('pause-muted', HTMLInputElement);
-  pauseMuted.addEventListener('change', () => {
-    changeSettings({ ...settings, muted: pauseMuted.checked });
-  });
-
   const togglePause = (): void => {
-    if (session.state !== 'playing') return;
-    renderPauseSave();
-    byId('pause-saved', HTMLElement).textContent = '';
-    pauseMuted.checked = settings.muted;
-    session.pause();
-    audio.setPaused(true);
-    detach(modals.open(byId('dlg-pause', HTMLDialogElement), { dismissable: true }).then((choice) => {
-      audio.setPaused(false);
-      if (choice === 'quit') {
-        session.quitToTitle();
-        detach(showIntro(), 'intro.showRejected');
-      } else {
-        session.resume();
-      }
-    }), 'pause.dialogRejected');
+    pauseWindow.open();
   };
   const landscape = new LandscapePlay({
     root: document.documentElement,
@@ -576,10 +564,6 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
   consoleMusic.addEventListener('click', () => {
     changeSettings({ ...settings, musicMuted: !settings.musicMuted });
   });
-  byId('pause-settings', HTMLButtonElement).addEventListener('click', () => {
-    settingsModal.render();
-    detach(modals.open(settingsModal.dialog, { dismissable: true }), 'settings.openRejected');
-  });
   document.addEventListener('visibilitychange', () => {
     audio.setHidden(document.hidden);
     if (document.hidden) {
@@ -612,7 +596,12 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
       detach(best.update(), 'best.updateRejected');
     },
     backToTitle: () => showIntro(),
+    again: (mode) => {
+      beginPlay();
+      return play(mode);
+    },
     summary: () => runSummary.lines(),
+    tiles: () => runSummary.tiles(),
     gate: survivalGate,
     santaSettled: () => santa?.settle() ?? Promise.resolve(true),
   });
@@ -659,7 +648,8 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
     detach(modals.open(dialog, { dismissable: true }), 'modal.openRejected');
   };
   byId('intro-rules', HTMLButtonElement).addEventListener('click', () => {
-    openNested(byId('dlg-rules', HTMLDialogElement));
+    rulesModal.render();
+    openNested(rulesModal.dialog);
   });
   byId('intro-scores', HTMLButtonElement).addEventListener('click', () => {
     detach(playWhile(audio, WINNER_THEME, modals.open(scores.dialog, { dismissable: true })), 'scores.musicRejected');
@@ -683,10 +673,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
     detach(hangarDoor.open(), 'hangar.openRejected');
   };
   byId('intro-hangar', HTMLButtonElement).addEventListener('click', openHangar);
-  byId('intro-settings', HTMLButtonElement).addEventListener('click', () => {
-    settingsModal.render();
-    openNested(settingsModal.dialog);
-  });
+  byId('intro-settings', HTMLButtonElement).addEventListener('click', openSettings);
 
   const santaDoor = new SantaDoor({
     transport: accountBar?.transport ?? null,
@@ -695,15 +682,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
     intro,
     session: () => session,
     styles,
-    leave: () => {
-      const pause = byId('dlg-pause', HTMLDialogElement);
-      if (pause.open) modals.close(pause, 'quit');
-      else if (session.state === 'playing') {
-        session.quitToTitle();
-        detach(showIntro(), 'intro.showRejected');
-      } else return false;
-      return true;
-    },
+    leave: () => pauseWindow.leave(),
   });
   santa = santaDoor;
   const waitForIntro = (): Promise<string> => {
@@ -731,7 +710,11 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
     audio.playMusic(MENU_THEME);
     // A finished or abandoned run may have grown the hangar: merge it into the account.
     detach(cloud?.sync.push(), 'cloud.pushRejected');
-    const choice = await chooseRun(waitForIntro);
+    await play(await chooseRun(waitForIntro));
+  };
+
+  /** Start what the start screen answered: a mode, a saved game or Santa Adventure. */
+  const play = async (choice: string): Promise<void> => {
     const admin = adminAvailable ? settings.adminPlay : NO_ADMIN_PLAY;
     const invincible = dev.invincible || admin.indestructible;
     // The dev ?invincible run has always allowed level jumps.

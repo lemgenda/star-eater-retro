@@ -82,8 +82,8 @@ describe('PerkModal', () => {
     const picked = modal.choose(ids(), { [second]: 2 }, 'miniBoss');
     const buttons = byId('perk-choices', HTMLElement).querySelectorAll('button');
     expect(buttons).toHaveLength(3);
-    expect(buttons[1]?.querySelector('.perk-held')?.textContent).not.toBe('');
-    expect(buttons[0]?.querySelector('.perk-held')?.textContent).toBe('');
+    expect(buttons[1]?.querySelector('small')?.textContent).toMatch(/^Picked 2 of/u);
+    expect(buttons[0]?.querySelector('small')?.textContent).toMatch(/^Picked 0 of/u);
     buttons[1]?.click();
     expect(await picked).toBe(second);
     expect(modal.dialog.open).toBe(false);

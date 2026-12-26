@@ -32,7 +32,7 @@ describe('overStatus', () => {
 
   it('words every outcome, with the device rank when there is one', () => {
     const cases: readonly [SubmitOutcome, string][] = [
-      [{ status: 'ranked', result, localRank: 2 }, 'Global rank: 3 Device rank: 2'],
+      [{ status: 'ranked', result, localRank: 2 }, 'Device rank: 2'],
       [{ status: 'ranked', result: { ...result, rank: null }, localRank: null }, ''],
       [{ status: 'pending', localRank: null }, 'Saved, will upload when online.'],
       [{ status: 'offline', localRank: 1 }, 'Offline run: saved on this device only. Device rank: 1'],
@@ -55,8 +55,9 @@ describe('RunEndDialogs', () => {
     } satisfies RunEndSession;
     const scoreSubmitted = vi.fn();
     const backToTitle = vi.fn(() => Promise.resolve());
-    const dialogs = new RunEndDialogs({ modals, session, scoreSubmitted, backToTitle, summary: () => [], gate, santaSettled: () => Promise.resolve(kept) });
-    return { gate, modals, session, scoreSubmitted, backToTitle, dialogs };
+    const again = vi.fn(() => Promise.resolve());
+    const dialogs = new RunEndDialogs({ modals, session, scoreSubmitted, backToTitle, again, summary: () => [], tiles: () => [], gate, santaSettled: () => Promise.resolve(kept) });
+    return { gate, modals, session, scoreSubmitted, backToTitle, again, dialogs };
   }
 
   it('continues from the checkpoint when the player chooses to', async () => {
@@ -79,7 +80,7 @@ describe('RunEndDialogs', () => {
       world.run.bestScore = 12;
       const done = dialogs.gameOver(world, false);
       await Promise.resolve();
-      expect(text('over-score')).toBe('Presents: 12');
+      expect(text('over-tiles')).toContain('Presents12');
       expect(text('over-note')).toContain('After midnight');
       expect(text('over-status')).toContain(kept ? 'are stored' : 'may be missing');
       modals.close(byId('dlg-over', HTMLDialogElement), 'finish');
@@ -98,12 +99,26 @@ describe('RunEndDialogs', () => {
     expect(session.finish).toHaveBeenCalledWith(false);
     expect(text('over-status')).toBe('Offline run: saved on this device only. Device rank: 4');
     expect(byId('over-continue', HTMLButtonElement).hidden).toBe(true);
-    expect(text('over-finish')).toBe('Play again');
+    expect(text('over-finish')).toBe('Back to the cockpit');
     expect(scoreSubmitted).toHaveBeenCalledOnce();
     modals.close(byId('dlg-over', HTMLDialogElement), 'finish');
     await done;
     expect(session.quitToTitle).toHaveBeenCalledOnce();
     expect(backToTitle).toHaveBeenCalledOnce();
+  });
+
+  it('shows the place on the board and starts the same mode again', async () => {
+    const { modals, session, backToTitle, again, dialogs } = setup(() => Promise.resolve({ status: 'ranked', result: { accepted: true, name: 'ACE', board: 'campaign', rank: 3, weeklyRank: null }, localRank: 1 }));
+    const done = dialogs.gameOver(newWorld(), false);
+    expect(byId('over-again', HTMLButtonElement).hidden).toBe(false);
+    expect(text('over-tiles')).toContain('Place on the board-');
+    await settle();
+    expect(text('over-tiles')).toContain('Place on the board3');
+    modals.close(byId('dlg-over', HTMLDialogElement), 'again');
+    await done;
+    expect(session.quitToTitle).toHaveBeenCalledOnce();
+    expect(again).toHaveBeenCalledWith('campaign');
+    expect(backToTitle).not.toHaveBeenCalled();
   });
 
   it('ends the run from the game over dialog when the player finishes', async () => {

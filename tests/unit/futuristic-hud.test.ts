@@ -32,13 +32,12 @@ describe('Futuristic prepared-image HUD', () => {
     for (const url of urls) expect(existsSync(join(ROOT, 'css/components', url)), url).toBe(true);
   });
 
-  it('covers panels, meters, counters, buttons, dialogs and form controls', () => {
+  it('covers panels, meters, counters and gauges', () => {
     const names = new Set(urls.map((url) => url.slice(url.lastIndexOf('/') + 1, -'.webp'.length)));
     for (const name of [
       'current-score', 'level', 'lives', 'lives-pip-2', 'gold-stars', 'gold-stars-pip-2', 'ammo-storage',
       'shield-hp', 'shield-hp-fill', 'hull-hp', 'hull-hp-fill', 'laser-energy', 'laser-energy-fill',
       'radar-on', 'radar-off', 'tactical-slot-standard', 'important-normal', 'critical-normal',
-      'textbox', 'dropdown', 'slider', 'selectbox-on', 'selectbox-off', 'checkbox-on', 'checkbox-off',
     ]) expect(names, name).toContain(name);
   });
 
@@ -49,7 +48,7 @@ describe('Futuristic prepared-image HUD', () => {
   it('keeps text at 4.5:1 or more on every solid interior', () => {
     const interiors = [...css.matchAll(/background: (#[0-9a-f]{6}) padding-box/gu)].map((match) => match[1] ?? '');
     const panels = ['hud-ink', 'hud-gold-ink', 'hud-alert-ink'].map((name) => token(css, name));
-    expect(interiors).toHaveLength(2);
+    expect(interiors).toHaveLength(1);
     for (const interior of [...interiors, ...panels]) expect(contrast(token(base, 'text'), interior), interior).toBeGreaterThanOrEqual(4.5);
     // Status text on a panel uses the muted colour.
     for (const panel of panels) expect(contrast(token(base, 'muted'), panel), panel).toBeGreaterThanOrEqual(4.5);

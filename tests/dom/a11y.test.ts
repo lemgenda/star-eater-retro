@@ -44,7 +44,9 @@ describe('accessibility (axe-core)', () => {
     applyStaticText();
     // Open every dialog at once so one run sees all of their content.
     for (const dialog of document.querySelectorAll('dialog')) dialog.showModal();
-    expect(document.querySelectorAll('dialog[open]').length).toBeGreaterThan(20);
+    expect(document.querySelectorAll('dialog[open]')).toHaveLength(document.querySelectorAll('dialog').length);
+    // And every page in them.
+    for (const page of document.querySelectorAll<HTMLElement>('.holo-page')) page.hidden = false;
     expect(await violations()).toEqual([]);
   }, 30_000);
 });

@@ -15,13 +15,12 @@ const SIX_DIGITS = /^\d{6}$/;
 export class StaffMfaView {
   readonly #api: StaffApi;
   readonly #onUnlocked: () => void;
-  readonly #section = byId('staff-mfa', HTMLElement);
   readonly #enrol = byId('mfa-enrol-form', HTMLFormElement);
   readonly #confirm = byId('mfa-confirm-form', HTMLFormElement);
   readonly #verify = byId('mfa-verify-form', HTMLFormElement);
   readonly #recovery = byId('mfa-recovery', HTMLElement);
   readonly #error = byId('mfa-error', HTMLElement);
-  /** Each step's submit button sits in the dialog's bottom row, beside Close. */
+  /** Each step's submit button sits in the bottom row of the page. */
   readonly #submits = new Map<HTMLElement, HTMLButtonElement>([
     [this.#enrol, byId('mfa-enrol-submit', HTMLButtonElement)],
     [this.#confirm, byId('mfa-confirm-submit', HTMLButtonElement)],
@@ -74,7 +73,6 @@ export class StaffMfaView {
       this.#hide();
       return true;
     }
-    this.#section.hidden = false;
     this.#show(status.state === 'enrolled' ? this.#verify : this.#enrol);
     return false;
   }
@@ -85,8 +83,12 @@ export class StaffMfaView {
   }
 
   #hide(): void {
-    this.#section.hidden = true;
-    for (const button of this.#submits.values()) button.hidden = true;
+    for (const part of [this.#enrol, this.#confirm, this.#verify, this.#recovery, ...this.#submits.values()]) part.hidden = true;
+  }
+
+  /** Whether the recovery codes are on show: they never come back, so their page stays until the window closes. */
+  get showsCodes(): boolean {
+    return !this.#recovery.hidden;
   }
 
   #on(form: HTMLFormElement, action: () => Promise<void>): void {

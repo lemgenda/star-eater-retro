@@ -19,6 +19,7 @@ export class ModalController {
     };
     dialog.addEventListener('cancel', onCancel);
     this.#stack.push({ dialog, returnFocus });
+    this.#cover();
     dialog.showModal();
     return new Promise((resolve) => {
       dialog.addEventListener(
@@ -27,6 +28,7 @@ export class ModalController {
           dialog.removeEventListener('cancel', onCancel);
           const index = this.#stack.findIndex((s) => s.dialog === dialog);
           const entry = index >= 0 ? this.#stack.splice(index, 1)[0] : undefined;
+          this.#cover();
           const target = entry?.returnFocus;
           if (target instanceof HTMLElement && target.isConnected) target.focus();
           resolve(dialog.returnValue);
@@ -34,6 +36,12 @@ export class ModalController {
         { once: true },
       );
     });
+  }
+
+  /** All windows of the holoscreen stand in one place: only the last one shows (holo.css). */
+  #cover(): void {
+    const windows = this.#stack.map((entry) => entry.dialog).filter((dialog) => dialog.classList.contains('holo'));
+    for (const dialog of windows) dialog.toggleAttribute('data-covered', dialog !== windows.at(-1));
   }
 
   close(dialog: HTMLDialogElement, value = ''): void {

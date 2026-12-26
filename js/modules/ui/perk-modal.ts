@@ -1,8 +1,8 @@
 /**
  * The run perk choice at the start of Endless Mode and after a mini-boss
  * (design Section 8). Shows the
- * offered perks as buttons with their effect and, for a perk already
- * held, the total after this pick; the dialog cannot be dismissed
+ * offered perks as cards with their effect and how often each was
+ * picked, out of how often it can be; the dialog cannot be dismissed
  * without a choice.
  */
 import type { PerkId, PerkOfferReason } from '../config/endless-schema.ts';
@@ -43,19 +43,18 @@ export class PerkModal {
   }
 
   #button(id: PerkId, held: number): HTMLButtonElement {
-    const value = this.#config.endless.perks.list.find((p) => p.id === id)?.value ?? 0;
+    const perk = this.#config.endless.perks.list.find((p) => p.id === id);
+    if (perk === undefined) throw new Error(`No perk is called "${id}"`);
     const text = PERK_TEXT[id];
-    const effect = (picks: number): string => t(text.effect, { value: Math.round(value * picks * 100), steps: value * picks });
-    const button = make('button', undefined, 'button perk-choice');
+    const button = make('button', undefined, 'perk-choice');
     button.type = 'button';
     button.addEventListener('click', () => {
       this.#modals.close(this.dialog, id);
     });
     button.append(
       make('strong', t(text.name)),
-      make('span', effect(1)),
-      // Already held: the total this pick brings the perk to.
-      make('span', held > 0 ? t('perk.total', { name: t(text.name), count: held + 1, effect: effect(held + 1) }) : '', 'perk-held'),
+      make('span', t(text.effect, { value: Math.round(perk.value * 100), steps: perk.value })),
+      make('small', t('perk.picked', { count: held, max: perk.maxPicks })),
     );
     return button;
   }

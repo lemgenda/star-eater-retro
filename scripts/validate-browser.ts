@@ -34,6 +34,7 @@ import { sandboxShowroom } from './sandbox-showroom.ts';
 import { reloadSandbox } from './sandbox-reload.ts';
 import { sandboxSite } from './sandbox-site.ts';
 import { serveGameSetup } from './serve-game-setup.ts';
+import { eachPage, misplaced, tooWide } from './holo-windows.ts';
 import { startCampaign, startScreen } from './start-screen.ts';
 
 const root = join(import.meta.dirname, '..');
@@ -46,22 +47,6 @@ const INTRO_DIALOGS = [
   ['#intro-settings', '#dlg-settings'],
   ['#intro-profile', '#dlg-profile'],
 ] as const;
-
-/** The way over the profile; the start screen has a button of its own too. */
-async function openHangar(page: Page): Promise<boolean> {
-  await page.click('#intro-profile');
-  if (!(await opened(page, '#dlg-profile'))) return false;
-  await page.click('#profile-hangar');
-  return opened(page, '#dlg-bay');
-}
-
-/** Closes the hangar and then the profile under it. */
-async function closeHangar(page: Page): Promise<boolean> {
-  await page.keyboard.press('Escape');
-  if (!(await opened(page, '#dlg-profile'))) return false;
-  await page.keyboard.press('Escape');
-  return opened(page, '#dlg-intro');
-}
 
 const RUN_ID = new Date().toISOString().replaceAll(/[:.]/gu, '-');
 const SHOTS = join(root, 'test-results', 'browser-gate', RUN_ID);
@@ -160,27 +145,30 @@ async function opened(page: Page, selector: string): Promise<boolean> {
 }
 
 /** Checks the open dialog in `style` and saves a screenshot of it. */
-async function styled(page: Page, label: string, name: string, style: CheckedStyle): Promise<void> {
+async function styled(page: Page, label: string, name: string, style: CheckedStyle, part = ''): Promise<void> {
   const check = STYLE_CHECKS[style];
-  const found = await page.evaluate(async ({ minFontPx: minPx, font, selector }) => {
+  const found = await page.evaluate(async ({ minFontPx: minPx, square, font, selector }) => {
     const shown = document.body.dataset['style'] ?? '';
     const dialog = document.querySelector<HTMLDialogElement>(`${selector}[open]`);
-    const radius = dialog === null ? '0px' : getComputedStyle(dialog).borderTopLeftRadius;
+    const looks = dialog === null ? null : getComputedStyle(dialog);
+    const radius = looks?.borderTopLeftRadius ?? '0px';
+    // The green windows of Modern and Futuristic have two corners cut off instead; those of Retro have pixel steps.
+    const plain = radius === '0px' && (square || dialog?.classList.contains('holo') !== true || looks?.clipPath === 'none');
     const small = [...(dialog?.querySelectorAll<HTMLElement>('*') ?? [])]
       .filter((el) => el.checkVisibility() && [...el.childNodes].some((n) => n.nodeType === Node.TEXT_NODE && (n.textContent ?? '').trim() !== ''))
       .filter((el) => Number.parseFloat(getComputedStyle(el).fontSize) < minPx)
       .map((el) => (el.id === '' ? el.tagName.toLowerCase() : `#${el.id}`));
     const fontLoaded = font === null || (await document.fonts.load(font)).length > 0;
-    return { shown, radius, small, fontLoaded, open: dialog !== null };
+    return { shown, plain, radius, small, fontLoaded, open: dialog !== null };
   }, { ...check, selector: name });
-  const where = `${label} ${style} ${name}`;
+  const where = `${label} ${style} ${name} ${part}`.trimEnd();
   if (!found.open) problems.push(`${where}: the dialog is not open`);
   if (found.shown !== style) problems.push(`${where}: the style is "${found.shown}"`);
   // The start screen fills the window: it has no corners.
-  if (name !== '#dlg-intro' && (found.radius === '0px') !== check.square) problems.push(`${where}: unexpected dialog corners (${found.radius})`);
+  if (name !== '#dlg-intro' && found.plain !== check.square) problems.push(`${where}: unexpected dialog corners (${found.radius})`);
   if (!found.fontLoaded) problems.push(`${where}: the style font did not load`);
   for (const el of found.small) problems.push(`${where}: text below ${String(check.minFontPx)} px at ${el}`);
-  await page.screenshot({ path: join(SHOTS, `${label.replace(/\W+/gu, '-')}-${style}-${name.replace(/\W+/gu, '')}.png`) });
+  await page.screenshot({ path: join(SHOTS, `${label.replace(/\W+/gu, '-')}-${style}-${name.replace(/\W+/gu, '')}${part === '' ? '' : `-${part}`}.png`) });
 }
 
 /** The hangar: a part stops the ship and opens its card; Escape closes the card first. */
@@ -206,19 +194,24 @@ async function dialogsIn(page: Page, label: string, style: CheckedStyle): Promis
   for (const [button, dialog] of INTRO_DIALOGS) {
     await page.click(button);
     if (await opened(page, dialog)) {
-      if (style === 'retro') await audit(page, `${label} ${dialog}`);
-      else await audit(page, `${label} ${style} ${dialog}`);
-      await styled(page, label, dialog, style);
+      await eachPage(page, dialog, async (name) => {
+        const where = `${label} ${style} ${dialog} ${name}`;
+        await audit(page, where);
+        await styled(page, label, dialog, style, name);
+        for (const part of await misplaced(page, dialog)) problems.push(`${where}: outside the window: ${part}`);
+      });
     }
     await page.keyboard.press('Escape');
     await opened(page, '#dlg-intro');
   }
-  if (await openHangar(page)) {
+  await page.click('#intro-hangar');
+  if (await opened(page, '#dlg-bay')) {
     await audit(page, `${label} ${style} #dlg-bay`);
     await styled(page, label, '#dlg-bay', style);
     await hangarBay(page, label, style);
-  } else problems.push(`${label} ${style}: the hangar did not open from the profile`);
-  await closeHangar(page);
+  } else problems.push(`${label} ${style}: the hangar did not open`);
+  await page.keyboard.press('Escape');
+  await opened(page, '#dlg-intro');
 }
 
 /** The game in one language: runtime in a normal context, axe in a CSP-bypassing one. */
@@ -1413,7 +1406,7 @@ async function chooseStyle(page: Page, style: CheckedStyle): Promise<void> {
   await page.selectOption('#profile-style', style);
   await page.waitForFunction((wanted) =>
     document.body.dataset['style'] === wanted && (window as unknown as StageWindow).__STAR_EATER_TEST__.activeStyle() === wanted, style);
-  await page.click('#dlg-profile .modal-close');
+  await page.click('#dlg-profile .holo-close');
   await page.waitForSelector('#dlg-profile', { state: 'hidden' });
 }
 
@@ -1421,8 +1414,8 @@ async function chooseStyle(page: Page, style: CheckedStyle): Promise<void> {
 async function changeASetting(page: Page): Promise<void> {
   await page.click('#intro-settings');
   await page.waitForSelector('#dlg-settings[open]');
-  for (let turn = 0; turn < 2; turn += 1) await page.click('#set-landscape');
-  await page.click('#dlg-settings .modal-close');
+  for (let turn = 0; turn < 2; turn += 1) await page.click('label[for="set-music-muted"]');
+  await page.click('#dlg-settings .holo-close');
   await page.waitForSelector('#dlg-settings', { state: 'hidden' });
 }
 
@@ -1464,6 +1457,7 @@ async function switchStage1Style(page: Page, style: CheckedStyle, reduceMotion =
     list.value = wanted;
     list.dispatchEvent(new Event('change', { bubbles: true }));
   }, style);
+  await page.click('#settings-tab-game');
   if (reduceMotion) await page.check('#set-motion');
   await page.waitForFunction(({ wanted, still }) =>
     document.body.dataset['style'] === wanted &&
@@ -1890,7 +1884,7 @@ async function gaugesFit(page: Page, label: string): Promise<void> {
   }
 }
 
-/** The canvas is as large as the 16:9 field in a low, wide window, and fields and statistics stay inside a 320 px window. */
+/** The canvas is as large as the 16:9 field in a low, wide window, and every page of every window fits a 320 px screen. */
 async function layoutFits(page: Page, label: string, style: CheckedStyle): Promise<void> {
   const size = page.viewportSize();
   await page.setViewportSize({ width: 1366, height: 650 });
@@ -1901,25 +1895,9 @@ async function layoutFits(page: Page, label: string, style: CheckedStyle): Promi
   if (Math.abs(ratio - 16 / 9) > 0.02) problems.push(`${label}: the ${style} play field is not 16:9 in a low, wide window (${ratio.toFixed(2)})`);
   await gaugesFit(page, `${label} ${style}`);
   await page.setViewportSize({ width: 320, height: 568 });
-  const outside = await page.evaluate(() => {
-    const dialog = document.querySelector<HTMLDialogElement>('#dlg-login');
-    if (dialog === null) return ['no sign-in dialog'];
-    dialog.showModal();
-    const found = [...dialog.querySelectorAll('.field input')].filter((input) => {
-      const field = input.closest('.field')?.getBoundingClientRect();
-      return field === undefined || input.getBoundingClientRect().right > field.right + 1;
-    }).map((input) => input.id);
-    dialog.close();
-    const profile = document.querySelector<HTMLDialogElement>('#dlg-profile');
-    const stats = document.querySelector<HTMLElement>('#stats-list');
-    if (profile === null || stats === null) return [...found, 'no profile'];
-    profile.showModal();
-    if (stats.childElementCount === 0) found.push('no statistics');
-    if (stats.scrollWidth > stats.clientWidth) found.push('stats-list');
-    profile.close();
-    return found;
-  });
-  if (outside.length > 0) problems.push(`${label}: ${style} fields or statistics leave a 320 px window: ${outside.join(', ')}`);
+  const outside = await tooWide(page);
+  if (await page.locator('#stats-list > *').count() === 0) outside.push('no statistics');
+  if (outside.length > 0) problems.push(`${label}: ${style} windows leave a 320 px screen: ${outside.join(', ')}`);
   if (size !== null) await page.setViewportSize(size);
 }
 
@@ -2059,8 +2037,6 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
   if (!(await opened(page, '#dlg-bay'))) problems.push(`${label}: the hangar did not open from the start screen`);
   await page.keyboard.press('Escape');
   if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: the intro did not return after the hangar`);
-  if (!(await openHangar(page))) problems.push(`${label}: the hangar did not open from the profile`);
-  if (!(await closeHangar(page))) problems.push(`${label}: the intro did not return after the hangar`);
   const nameInput = page.locator('#intro-name');
   if (await nameInput.isEditable()) await nameInput.fill('TESTER');
   await page.waitForFunction(() => {
@@ -2273,10 +2249,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     await layoutFits(page, label, style);
     await page.click('#btn-pause');
     if (!(await opened(page, '#dlg-pause'))) problems.push(`${label}: the pause dialog did not open in ${style}`);
-    const bare = await page.locator('#dlg-pause [data-icon]').evaluateAll((buttons) => buttons
-      .filter((button) => button.querySelector('.button-label') === null || button.querySelector('canvas') === null)
-      .map((button) => button.id));
-    if (bare.length > 0) problems.push(`${label}: buttons of the pause window lost their icon or label in ${style}: ${bare.join(', ')}`);
+    for (const part of await misplaced(page, '#dlg-pause')) problems.push(`${label}: ${style} pause window: outside the window: ${part}`);
     await page.click('#dlg-pause button[value="quit"]');
     if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: quitting did not return to the title after ${style}`);
   }
@@ -2385,7 +2358,10 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
   await axePage.goto(origin, { waitUntil: 'networkidle' });
   await opened(axePage, '#dlg-intro');
   await axePage.click('#intro-settings');
-  if (await opened(axePage, '#dlg-settings')) await axePage.check('#set-motion');
+  if (await opened(axePage, '#dlg-settings')) {
+    await axePage.click('#settings-tab-game');
+    await axePage.check('#set-motion');
+  }
   await axePage.keyboard.press('Escape');
   await opened(axePage, '#dlg-intro');
   await audit(axePage, `${label} intro`);

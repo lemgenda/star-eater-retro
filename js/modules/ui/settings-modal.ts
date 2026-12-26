@@ -1,4 +1,4 @@
-/** Settings form: audio, accessibility, language and key remapping. */
+/** The settings: sound and language, the game, keys and touch. The last two show only where the device has them. */
 import {
   ACTIONS,
   ADMIN_ACTIONS,
@@ -10,7 +10,9 @@ import {
   type Action,
   type Settings,
 } from '../persistence/settings.ts';
+import type { DeviceControls } from './device-controls.ts';
 import { byId, make, setText } from './dom.ts';
+import { HoloPages } from './holo/holo-pages.ts';
 import { getLocale, t } from './i18n.ts';
 import { isLocale } from '../../../shared/locales.ts';
 
@@ -19,6 +21,7 @@ export interface SettingsModalOptions {
   change(next: Settings): void;
   /** True for accounts with the `devTools` right: shows the admin keys. */
   admin(): boolean;
+  readonly device: DeviceControls;
 }
 
 interface Slot {
@@ -62,6 +65,9 @@ export class SettingsModal {
   readonly #leftHanded = byId('set-left-handed', HTMLInputElement);
   readonly #vibration = byId('set-vibration', HTMLInputElement);
   readonly #keys = byId('keys-body', HTMLElement);
+  readonly #keysTab = byId('settings-tab-keys', HTMLButtonElement);
+  readonly #touchTab = byId('settings-tab-touch', HTMLButtonElement);
+  readonly #pages = new HoloPages(this.dialog);
   readonly #options: SettingsModalOptions;
   #listening: Slot | null = null;
 
@@ -69,7 +75,7 @@ export class SettingsModal {
     this.#options = options;
     percentRange(this.#touchSize, TOUCH_SIZE);
     percentRange(this.#touchOpacity, TOUCH_OPACITY);
-    const form = byId('settings-form', HTMLFormElement);
+    const form = byId('settings-form', HTMLElement);
     form.addEventListener('input', () => {
       this.#commit();
     });
@@ -96,6 +102,8 @@ export class SettingsModal {
       this.#options.change({ ...s, bindings: rebind(s.bindings, slot, event.code) });
     }
     this.render();
+    // The keys were drawn anew: stay on the same one.
+    this.#keys.querySelector<HTMLElement>(`[data-slot="${slot.action}-${slot.set}"]`)?.focus();
   }
 
   #commit(): void {
@@ -128,6 +136,9 @@ export class SettingsModal {
   render(): void {
     const s = this.#options.get();
     const admin = this.#options.admin();
+    const { keys, touch } = this.#options.device;
+    this.#pages.offer((tab) => (tab === this.#keysTab ? keys : tab === this.#touchTab ? touch : true));
+    this.#single.closest('.holo-row')?.toggleAttribute('hidden', !keys);
     this.#locale.value = getLocale();
     this.#music.value = String(Math.round(s.musicVolume * 100));
     this.#sfx.value = String(Math.round(s.sfxVolume * 100));
@@ -165,8 +176,10 @@ export class SettingsModal {
     const cell = make('td');
     const listening = this.#listening?.action === action && this.#listening.set === set;
     const label = listening ? t('settings.pressKey') : code === '' ? t('settings.unbound') : code;
-    const button = make('button', label, 'button button-small key-slot');
+    const button = make('button', label, 'key-slot');
     button.type = 'button';
+    button.dataset['slot'] = `${action}-${set}`;
+    button.toggleAttribute('data-listening', listening);
     // WCAG 2.5.3: the accessible name starts with the visible text.
     const show = (text: string): void => {
       setText(button, text);
@@ -174,6 +187,8 @@ export class SettingsModal {
     };
     show(label);
     button.addEventListener('click', () => {
+      for (const other of this.#keys.querySelectorAll('[data-listening]')) other.removeAttribute('data-listening');
+      button.dataset['listening'] = '';
       this.#listening = { action, set };
       show(t('settings.pressKey'));
     });

@@ -5,15 +5,19 @@
  * named buttons. Loaded with the page, in a layer of its own over the
  * components. The looks: cockpit-futuristic, -modern and -retro.css.
  */
-.cockpit {
+.cockpit,
+.holo {
   /* One pixel at the normal text size. */
   --px: 0.0625rem;
-  --blue: #3fe0ff;
-  --gold: #ffc83d;
   --holo-line: #59ff9b;
   --holo-fill: #07311a;
   --holo-title: #ffe45c;
   --holo-note: #a6e8c0;
+}
+
+.cockpit {
+  --blue: #3fe0ff;
+  --gold: #ffc83d;
 
   position: fixed;
   inset: 0;
@@ -35,7 +39,7 @@
   background: #05070b;
 }
 
-body:is([data-style="futuristic"], [data-style="modern"]) .cockpit {
+body:is([data-style="futuristic"], [data-style="modern"]) :is(.cockpit, .holo) {
   --px: 0.05rem;
 }
 
@@ -62,7 +66,7 @@ body:is([data-style="futuristic"], [data-style="modern"]) .cockpit {
 .cockpit-pixels,
 .cockpit-vector,
 .console-pixels,
-.cockpit[data-view="list"] :is(.cockpit-picture, .cockpit-side, .cockpit-plate, .start-close) {
+.cockpit[data-view="list"] :is(.cockpit-picture, .cockpit-side, .cockpit-plate, .holo-close) {
   display: none;
 }
 
@@ -293,7 +297,7 @@ body:is([data-style="futuristic"], [data-style="modern"]) .cockpit {
   display: grid;
 }
 
-.start-head {
+.holo-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -302,7 +306,7 @@ body:is([data-style="futuristic"], [data-style="modern"]) .cockpit {
   border-block-end: 1px solid rgb(89 255 155 / 40%);
 }
 
-.start-head > h2 {
+.holo-head > h2 {
   margin: 0;
   overflow: hidden;
   color: var(--holo-title);
@@ -312,7 +316,7 @@ body:is([data-style="futuristic"], [data-style="modern"]) .cockpit {
   white-space: nowrap;
 }
 
-.start-close {
+.holo-close {
   display: grid;
   flex: none;
   place-items: center;
@@ -323,7 +327,7 @@ body:is([data-style="futuristic"], [data-style="modern"]) .cockpit {
   background: #0a3a1f;
 }
 
-.start-close::before {
+.holo-close::before {
   width: 16px;
   height: 16px;
   background: currentcolor;
@@ -331,7 +335,7 @@ body:is([data-style="futuristic"], [data-style="modern"]) .cockpit {
   content: "";
 }
 
-.start-close:hover {
+.holo-close:hover {
   background: #13693a;
 }
 
@@ -344,6 +348,9 @@ body:is([data-style="futuristic"], [data-style="modern"]) .cockpit {
 
 .start-tabs > button {
   flex: 1;
+}
+
+:is(.start-tabs, .holo-tabs) > button {
   min-height: 44px;
   padding: 0 8px;
   border: 1px solid rgb(89 255 155 / 33%);
@@ -351,7 +358,7 @@ body:is([data-style="futuristic"], [data-style="modern"]) .cockpit {
   background: var(--holo-fill);
 }
 
-.start-tabs > button[aria-selected="true"] {
+:is(.start-tabs, .holo-tabs) > button[aria-selected="true"] {
   background: var(--holo-line);
   color: #032312;
   font-weight: 700;
@@ -462,12 +469,12 @@ body:is([data-style="futuristic"], [data-style="modern"]) .cockpit {
   line-height: 1.25;
 }
 
-.cockpit[data-view="phone"] .start-head {
+.cockpit[data-view="phone"] .holo-head {
   grid-column: 1 / -1;
   padding-block: 0;
 }
 
-.cockpit[data-view="phone"] .start-head > h2 {
+.cockpit[data-view="phone"] .holo-head > h2 {
   font-size: calc(17 * var(--px));
 }
 

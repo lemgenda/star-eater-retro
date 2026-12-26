@@ -4,103 +4,79 @@
  * same files serve every style. A boss medal has the colour of its boss.
  */
 body[data-style="modern"] {
-  .badge-card {
+  .holo-badge {
     --medal: #2563a8;
     --medal-rim: #7fc4ff;
-
-    border-radius: 0.75rem;
-    background: var(--surface);
-    box-shadow: none;
   }
 
-  .badge-card[data-badge="bossMeteorCommander"] {
+  .holo-badge[value="bossMeteorCommander"] {
     --medal: #14756f;
     --medal-rim: #4fd6cd;
   }
 
-  .badge-card[data-badge="bossSkullReaper"] {
+  .holo-badge[value="bossSkullReaper"] {
     --medal: #5c6470;
     --medal-rim: #d5d9df;
   }
 
-  .badge-card[data-badge="bossTheMachine"] {
+  .holo-badge[value="bossTheMachine"] {
     --medal: #155fae;
     --medal-rim: #5fb0ff;
   }
 
-  .badge-card[data-badge="bossBiohazardTitan"] {
+  .holo-badge[value="bossBiohazardTitan"] {
     --medal: #b0306f;
     --medal-rim: #ff9ccc;
   }
 
-  .badge-card[data-badge="bossCosmicHorror"] {
+  .holo-badge[value="bossCosmicHorror"] {
     --medal: #5f3fae;
     --medal-rim: #b79cf0;
   }
 
-  .badge-card:is([data-badge="firstBlood"], [data-badge="beamMaster"], [data-badge="marathon"]) {
+  .holo-badge:is([value="firstBlood"], [value="beamMaster"], [value="marathon"]) {
     --medal: #b3421f;
     --medal-rim: #ffa27a;
   }
 
-  .badge-card:is([data-badge="starHero"], [data-badge="veteran"], [data-badge="untouchable"]) {
+  .holo-badge:is([value="starHero"], [value="veteran"], [value="untouchable"]) {
     --medal: #8f6200;
     --medal-rim: #ffd34d;
   }
 
-  .badge-card:is([data-badge="sharpshooter"], [data-badge="hoarder"]) {
+  .holo-badge:is([value="sharpshooter"], [value="hoarder"]) {
     --medal: #2b7a34;
     --medal-rim: #86e08f;
   }
 
-  .badge-card.badge-earned {
-    border-color: var(--medal-rim);
-  }
-
-  .badge-card.badge-locked {
+  .holo-badge[aria-disabled="true"] {
     --medal: #3a4152;
     --medal-rim: #7b8499;
   }
 
   /* A hexagon in the rim colour with a smaller one on it. */
-  .badge-card-medal {
+  .badge-medal {
     position: relative;
     display: grid;
-    grid-row: 1 / 3;
-    grid-column: 1;
     place-items: center;
-    width: 3.25rem;
-    height: 3.5rem;
+    width: 46px;
+    height: 50px;
     background: var(--medal-rim);
     clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
     isolation: isolate;
   }
 
-  .badge-card-medal::before {
+  .badge-medal::before {
     position: absolute;
-    inset: 0.2rem;
+    inset: 3px;
     background: var(--medal);
     clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
     content: "";
   }
 
-  .badge-card-icon {
+  .badge-medal > img {
     position: relative;
-    width: 2.1rem;
-    height: 2.1rem;
-    padding: 0;
-    border: 0;
-    background: none;
-    mix-blend-mode: screen;
-  }
-
-  .badge-card-name {
-    font-size: 0.95rem;
-    line-height: 1.3;
-  }
-
-  .badge-card-description {
-    font-size: 0.85rem;
-    line-height: 1.4;
+    width: 30px;
+    height: 30px;
   }
 }

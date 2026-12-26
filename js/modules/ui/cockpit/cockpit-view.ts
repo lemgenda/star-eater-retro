@@ -5,29 +5,23 @@
  * size of the window, the style of the page and buttons that come and go with
  * the account.
  */
-import { DEFAULT_VISUAL_STYLE, VISUAL_STYLE_IDS, type VisualStyleId } from '../../../../shared/visual-styles.ts';
+import type { VisualStyleId } from '../../../../shared/visual-styles.ts';
 import { make } from '../dom.ts';
 import { RETRO_ICONS } from '../retro-icons.ts';
 import { CONSOLE_GROUPS, cockpitScene, glassOf, onSurface, type Box, type CockpitScene, type ConsoleGroup, type Spot } from './cockpit-layout.ts';
 import { modernCockpit, pathOf, svg } from './cockpit-modern.ts';
 import { paintRetroCockpit } from './cockpit-retro.ts';
 import { SIDE_GLASS, type SideScreen } from './cockpit-shapes.ts';
+import { NORMAL_TEXT, STYLE_TEXT, styleNow } from './cockpit-style.ts';
 import { retroButton, retroSwitch } from './retro-console.ts';
 
 /** The text of a side screen before it is fitted into the picture, in pixels. */
 const SIDE_TEXT = { width: 360, height: 310, retroWidth: 250, retroHeight: 190 } as const;
-const NORMAL_TEXT = 16;
-/** Two styles enlarge all text by themselves (style-modern.css, style-futuristic.css). */
-const STYLE_TEXT: Readonly<Record<VisualStyleId, number>> = { retro: 1, modern: 1.25, futuristic: 1.25 };
 const FILLER_LAMPS = ['green', 'blue', 'amber'] as const;
 
 const isGroup = (value: string | undefined): value is ConsoleGroup => (CONSOLE_GROUPS as readonly string[]).includes(value ?? '');
 const isIcon = (name: string): name is keyof typeof RETRO_ICONS => Object.hasOwn(RETRO_ICONS, name);
 const px = (value: number): string => `${String(Math.round(value * 100) / 100)}px`;
-
-function styleNow(): VisualStyleId {
-  return VISUAL_STYLE_IDS.find((id) => id === document.body.dataset['style']) ?? DEFAULT_VISUAL_STYLE;
-}
 
 function putBox(node: HTMLElement, box: Box): void {
   Object.assign(node.style, { left: px(box.left), top: px(box.top), width: px(box.width), height: px(box.height) });

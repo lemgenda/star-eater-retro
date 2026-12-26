@@ -67,10 +67,6 @@ body:not(.reduced-motion) .notice {
   display: none;
 }
 
-.ending-note {
-  color: var(--muted);
-}
-
 @keyframes notice-in {
   from {
     opacity: 0;

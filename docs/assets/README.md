@@ -55,9 +55,9 @@ share).
 
 | Usage status | Files | Note |
 | --- | ---: | --- |
-| active | 627 | |
-| unused | 40 | |
-| referenced | 33 | |
+| active | 590 | |
+| unused | 78 | |
+| referenced | 32 | |
 | duplicate | 1 | |
 
 | Licence | Files | Note |
@@ -139,7 +139,7 @@ design SVG, tinted as in the other styles.
 
 Every WebP in a style's `background/spawnable-objects/` folder joins the
 random background pick (`js/modules/ui/parallax.ts`). The icon stylesheets
-are `css/components/icon-buttons-futuristic.css` and
+are `css/components/cockpit-futuristic-buttons.css` and
 `css/components/icons-modern.css`; asset folders hold no icon stylesheets.
 
 The six chassis sheets are loaded from
