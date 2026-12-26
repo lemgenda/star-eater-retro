@@ -8,8 +8,7 @@ this document describes how those files are loaded, selected and drawn.
 
 ### Base sprite set: `assets/images/design/*.svg`
 
-- **Inventory:** 59 files, including the ten project-owned achievement
-  emblems and the shared logical sprite set.
+- **Inventory:** 49 files, the shared logical sprite set.
 - **Registry:** `js/modules/render/asset-registry.ts` eagerly registers the
   base SVG URLs and registers style-specific files through separate Vite
   globs.
@@ -28,7 +27,7 @@ this document describes how those files are loaded, selected and drawn.
   where needed and returns that canvas, in all three styles. An SVG sprite is
   therefore a raster image by the time it is on screen, at the size it is drawn.
   The arena then copies it with `drawImage`.
-- **References:** collectable, enemy, boss and achievement IDs come from the
+- **References:** collectable, enemy and boss IDs come from the
   JSON data files; projectile and player sprite IDs are also used by render
   modules. See each manifest entry's `usageReferences` for the recorded
   code/data references.
@@ -41,9 +40,10 @@ The registry loads style-owned sprites only for the active visual style:
   art. `assets/images/styles/retro/` holds backgrounds only.
 - **Modern: none.** Objects use the base SVG files, drawn through `SpriteCache`
   as canvas rasters, not as live SVG. The former 32-file WebP pack is no longer
-  in the tree. The 25 outline SVGs in `modern/collectables/` are
-  not mapped; the game loads the solid ones in `modern/collectables/solid/` and
-  the shots in `modern/projectiles/` (`js/modules/render/modern-sprites.ts`).
+  in the tree. The four outline SVGs in `modern/collectables/` are masks of the
+  part buttons in the drawn hangars; the game loads the solid ones in
+  `modern/collectables/solid/` and the shots in `modern/projectiles/`
+  (`js/modules/render/modern-sprites.ts`).
 - **Futuristic: 50.** Five boss, 16 enemy and 23 collectable WebP sprites are
   mapped from nested paths to the logical IDs in `data/*.json`, and four boss
   projectiles to projectile IDs. `futuristic-projectile-art.ts` lays the solid
@@ -97,19 +97,19 @@ four galaxy tiles) and 18 space objects. These facts about it are separate:
 
 ## Futuristic images that the game does not show
 
-`assets/images/styles/futuristic/` holds 337 files. The game loads the six
+`assets/images/styles/futuristic/` holds 281 files. The game loads the six
 chassis sheets, the 21 boss and enemy sprites, the 18 space objects, the 25
 background tiles, 23 collectables, 12 projectile sheets, eight enemy beams, four
 player beams, six ion bursts, two explosion strips, 13 boss effects, 53 HUD
 elements, 40 icon button images, two mode icons, five mission icons and 25
-hangar images: 263 files. The other 74 are not loaded:
+hangar images: 263 files. The other 18 wait for the new start screen:
 
-- 16 VFX files: beams, explosions and projectiles that no weapon or enemy uses,
-  and earlier versions of the player effects;
-- 12 single-frame projectiles that the sheets replace;
-- 20 HUD elements, five game-mode icons and five uncut sheets;
-- two collectables that no game data names;
-- 14 icon button images of seven icons that no control uses yet.
+- the popup `info-confirmation-popup.webp`;
+- five icons of later game modes;
+- 12 icon button images of six icons that no control uses yet.
+
+Files that nothing used were deleted on 2026-12-26 at the request of the owner,
+who has a copy. The git history keeps them too.
 
 ### Boss effects
 
@@ -138,24 +138,20 @@ The tentacle whip has no prepared art and keeps its drawn shape.
 
 Each needs a provenance and licence review before it can be considered
 production-ready. The manifest records the
-measured dimensions and transparency of all 337 files, and the frame counts of
-the 73 VFX files, but no licence for any of them. The VFX sheets were inspected
+measured dimensions and transparency of all 281 files, and the frame counts of
+the VFX files, but no licence for any of them. The VFX sheets were inspected
 at source resolution on 2026-12-24: strips have six square frames, beam sheets
 ten rows of 128 px, and no sheet has an opaque background. Exact duplicates stay
 in place pending owner confirmation.
 
 ## Achievement badge icons
 
-- The ten in-game achievement emblems under
-  `assets/images/design/achievement-*.svg` are part of the sprite registry
-  and are project-owned.
-- The separate 32-file set under `assets/images/badge-icons/` is loaded by
+- The 32-file set under `assets/images/badge-icons/` is loaded by
   the eager Vite glob in `js/modules/ui/stats-panel.ts`. The stats panel
   maps an achievement icon ID to its SVG URL and displays it as an image.
 - The owner confirmed that those 32 badge icons come from the Game-icons.net
   Space group. No licence is recorded, so they are marked `needs-licence` in the
-  manifest and need licence evidence and credit, or replacement. This is
-  separate from the ten project-owned in-game emblems.
+  manifest and need licence evidence and credit, or replacement.
 
 ## Futuristic player ship sheets
 
@@ -190,8 +186,6 @@ in place pending owner confirmation.
   elements on the panels, counters, meters, dials, buttons, form controls and
   dialogs of the Futuristic style; `js/modules/ui/modern-hud-icons.ts` swaps the
   HUD icons per style.
-- `futuristic/hud/uncut/` keeps five uncut source sheets. They must
-  not be rendered as runtime art.
 - The icon buttons are mapped by `css/components/icon-buttons-futuristic.css`
   and `css/components/icons-modern.css`.
 - Branding files are referenced by the document metadata, app UI and

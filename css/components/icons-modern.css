@@ -2,16 +2,6 @@
  * Modern vector icons as CSS masks, so each one takes the text colour. The
  * geometry lives only in the SVG files under assets/images/styles/modern/.
  */
-.collectable-icon {
-  display: inline-block;
-  background-color: currentcolor;
-  mask-repeat: no-repeat;
-  mask-position: center;
-  mask-size: contain;
-  inline-size: 1.25em;
-  block-size: 1.25em;
-  vertical-align: -0.2em;
-}
 
 /* HUD icons that ui/modern-hud-icons.ts swaps per style. */
 img[data-hud-icon] {
@@ -23,106 +13,6 @@ img[data-hud-icon] {
 
 body[data-style="modern"] img[data-hud-icon] {
   filter: drop-shadow(0 0 0.18em rgb(0 229 255 / 35%));
-}
-
-.collectable-icon-alien-laser {
-  mask-image: url("../../assets/images/styles/modern/collectables/alien_laser.svg");
-}
-
-.collectable-icon-ammo-storage {
-  mask-image: url("../../assets/images/styles/modern/collectables/ammo_storage.svg");
-}
-
-.collectable-icon-armour-plate {
-  mask-image: url("../../assets/images/styles/modern/collectables/armour_plate.svg");
-}
-
-.collectable-icon-azure-bomb {
-  mask-image: url("../../assets/images/styles/modern/collectables/azure_bomb.svg");
-}
-
-.collectable-icon-battery-bank {
-  mask-image: url("../../assets/images/styles/modern/collectables/battery_bank.svg");
-}
-
-.collectable-icon-battery-pack {
-  mask-image: url("../../assets/images/styles/modern/collectables/battery_pack.svg");
-}
-
-.collectable-icon-blue-star {
-  mask-image: url("../../assets/images/styles/modern/collectables/blue_star.svg");
-}
-
-.collectable-icon-bullet {
-  mask-image: url("../../assets/images/styles/modern/collectables/bullet.svg");
-}
-
-.collectable-icon-bullet-pack {
-  mask-image: url("../../assets/images/styles/modern/collectables/bullet_pack.svg");
-}
-
-.collectable-icon-engine-parts {
-  mask-image: url("../../assets/images/styles/modern/collectables/engine_parts.svg");
-}
-
-.collectable-icon-gold-star {
-  mask-image: url("../../assets/images/styles/modern/collectables/gold_star.svg");
-}
-
-.collectable-icon-green-star {
-  mask-image: url("../../assets/images/styles/modern/collectables/green_star.svg");
-}
-
-.collectable-icon-hull-plate {
-  mask-image: url("../../assets/images/styles/modern/collectables/hull_plate.svg");
-}
-
-.collectable-icon-load-token {
-  mask-image: url("../../assets/images/styles/modern/collectables/load_token.svg");
-}
-
-.collectable-icon-nick-changer-token {
-  mask-image: url("../../assets/images/styles/modern/collectables/nick_changer_token.svg");
-}
-
-.collectable-icon-present {
-  mask-image: url("../../assets/images/styles/modern/collectables/present.svg");
-}
-
-.collectable-icon-purple-star {
-  mask-image: url("../../assets/images/styles/modern/collectables/purple_star.svg");
-}
-
-.collectable-icon-red-rocket {
-  mask-image: url("../../assets/images/styles/modern/collectables/red_rocket.svg");
-}
-
-.collectable-icon-save-token {
-  mask-image: url("../../assets/images/styles/modern/collectables/save_token.svg");
-}
-
-.collectable-icon-shield-generator {
-  mask-image: url("../../assets/images/styles/modern/collectables/shield_generator.svg");
-}
-
-.collectable-icon-shield-upgrade {
-  mask-image: url("../../assets/images/styles/modern/collectables/shield_upgrade.svg");
-}
-
-.collectable-icon-star-blaster {
-  mask-image: url("../../assets/images/styles/modern/collectables/star_blaster.svg");
-}
-
-.collectable-icon-star-energy {
-  mask-image: url("../../assets/images/styles/modern/collectables/star_energy.svg");
-}
-
-.collectable-icon-structural-element {
-  mask-image: url("../../assets/images/styles/modern/collectables/structural_element.svg");
-}
-
-.collectable-icon-welding-set {
-  mask-image: url("../../assets/images/styles/modern/collectables/welding_set.svg");
 }
 
 /* Icon buttons (components/icon-buttons.css). */
@@ -209,10 +99,6 @@ body[data-style="modern"] {
 
   [data-icon="resume"]::before {
     mask-image: url("../../assets/images/styles/modern/hud/icon-buttons/resume.svg");
-  }
-
-  [data-icon="sandbox"]::before {
-    mask-image: url("../../assets/images/styles/modern/hud/icon-buttons/sandbox.svg");
   }
 
   [data-icon="save-game"]::before {

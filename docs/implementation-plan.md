@@ -290,12 +290,13 @@ Licences and origin:
 
 - [ ] Licence of the 25 sounds (75 files), or replacements.
 - [ ] Licence and credit of the 32 badge icons, or replacements.
-- [ ] Origin of the 162 images added on 2026-12-23.
-- [ ] Origin of the 16 enemy shot and beam images replaced on 2026-12-24.
+- [ ] Origin of the 143 images added on 2026-12-23 that are left.
+- [ ] Origin of the eight enemy beam images replaced on 2026-12-24.
 - [ ] Which file belongs to the teal and which to the silver enemies; the sheets
       look alike.
 - [ ] Licence of the remaining Futuristic and Modern files.
-- [ ] Duplicate files: keep or remove.
+- [x] Unused files deleted at the request of the owner: 101 of 745 (v0.76.10).
+- [ ] Duplicate files that are both in use: keep or merge.
 
 Look:
 
@@ -313,13 +314,14 @@ Look:
       Modern as pixel art in Retro (design approved 2026-12-25, v0.74.0).
 - [x] The owner accepts the hangars of Modern and Retro and the Retro ships
       (2026-12-25).
-- [ ] Try the hangars on a real phone.
+- [x] The hangars on a real phone: the owner found no fault (2026-12-25).
 - [x] The player's ship and the enemies are 50 % bigger in every style, and the
       Futuristic background is shown at 44 % instead of 12 %, asked for by the
       owner from pictures of an Android phone (v0.75.0).
 - [x] The owner accepts the bigger ships and the brighter background, from
       pictures (2026-12-25).
-- [ ] Try the bigger ships and the brighter background on a real phone.
+- [x] The bigger ships and the brighter background on a real phone: no fault found
+      (2026-12-25).
 - [x] Origin of the six hangar films and their stills: made in Canva from images
       generated with Gemini, from the prompts of the owner (2026-12-26).
 - [ ] Origin of the other 19 hangar images: part pictures, emblems and frame.
@@ -339,7 +341,7 @@ Game rules:
 Repository and hosting:
 
 - [ ] Protect `main` on GitHub: pull request and checks required.
-- [ ] Set the `SITE_URL` variable for the build, if it is still missing.
+- [x] The `SITE_URL` variable for the build is set (seen on 2026-12-26).
 
 **Done when** each line has an answer, recorded in the document it affects.
 
@@ -367,18 +369,21 @@ Decided by the owner on 2026-12-25: all three styles have the same layout, each
 in its own look. Every window opens from the start screen, the hangar too, and no
 window opens another one.
 
-Asked for by the owner on 2026-12-26; a second preview with it waits for approval:
+Asked for by the owner on 2026-12-26; the owner approved the preview that day:
 
 - **Start window:** open in the holoscreen when the page loads, and it can be
   closed. Tab 1 has "Ready, pilot?", the text, the pilot name and assist mode;
   tab 2 the campaign map. The right screen lights up yellow for tab 1, the
-  left one blue for tab 2.
+  left one blue for tab 2. The title greets with rank and nickname, "Ready,
+  Rookie Pero?", once a player is signed in or has typed a nickname; without one
+  it stays "Ready, pilot?".
 - **Game modes** (middle, top): Campaign and Survival. Home Team, Team, SkyNet,
   SkyNet Home Team and SkyNet Team are shown but switched off; they come after
   version 1.0. Above each is a switch for show, on for the first two.
-- **Pilot** (middle, bottom): Profile, Hangar, High scores. **Account**
-  (left, top): Sign up and Sign in, or Sign out. **Service** (left, bottom): Mute
-  music, Mute all.
+- **Pilot** (middle, bottom): Profile, Hangar, High scores, starting on the left
+  below Campaign. Switches and lamps for show fill the rest of the row until new
+  buttons take their place. **Account** (left, top): Sign up and Sign in, or
+  Sign out. **Service** (left, bottom): Mute music, Mute all.
 - **Help** (right, top), in one row: How to play, Full manual, Game
   specifications; the last two open in a tab of their own. **Settings** (right,
   bottom): Settings, and Staff tools for moderators and admins.
@@ -388,16 +393,79 @@ Asked for by the owner on 2026-12-26; a second preview with it waits for approva
   and Cancel. With more than one saved game, "load" and Continue open a second
   window with a list, the latest chosen beforehand. Continue closes both and loads
   it; Cancel goes back to the first window.
+- **Buttons sit in the painted panels** of the console and follow their tilt, on
+  every screen size. On phones the console picture is stretched for that (width
+  0.83, height 0.64 at 844 x 390), so that buttons keep 44 px, 40 px on the
+  smallest phone.
 - **Pictures:** new console buttons, game mode icons in the gold of the mission
   icons, and badges and buttons in the windows that suit the holoscreen.
 
+Gaps found on 2026-12-26 by comparing the design with every window of the game
+and with its code. Decided by the owner the same day:
+
+- **Retro and Modern looks.** Only Futuristic has a design. Both looks are
+  designed and approved before anything is built.
+- **Saves and tokens.** Every load costs one Load Token and every save one Save
+  Token; at most five of each are kept, and at most five saves per player. So far
+  as today. New: a save takes a free place without asking. With five saves, the
+  player sees the list and picks the one to overwrite, the oldest chosen
+  beforehand. The popup shows the cost and the tokens left; without a token the
+  choice is off, with the reason. Continuing the current run stays free.
+- **Restart** shows what will be lost as soon as it is chosen.
+- **On phones** the popup always opens, with the name of the mode and assist mode
+  in it.
+- **Pictures of the cockpit** have a budget of their own of 2 MiB. The owner
+  supplied the clean picture, 1344 x 756.
+- **Landscape by default**, with a setting to stay upright. The setting warns that
+  the game is not pleasant to play upright and advises against it.
+
+The solutions below are proposals; the owner has not decided them.
+
+Has no place in the design yet:
+
+- **Best score and record holder**, now in the top bar: on the right screen.
+- **Choice of style** is in the Profile, which guests do not have. It fits
+  Settings, with the locked styles and the reason shown.
+- **Terms and Privacy Notice**, linked only from the account windows, and the
+  credits: last page of How to play.
+- **Windows during a run** (pause, save, warp, perk, game over, the end): the same
+  holoscreen over the play field. Pause opens Settings and Save, so "no window
+  opens another" holds for the start screen only.
+- **Steps of the account windows** (forgotten password, links from mails, second
+  sign-in step, taking over progress, deleting the account): pages inside the
+  window that is open. A link from a mail opens its page at once.
+- **Survival for guests** needs an account, and players without the finished
+  campaign are asked about the bonus perk: amber lamp, and the question as a
+  step of the popup.
+- **No connection, or the server is down:** a warning lamp with a text, so that
+  a player knows why sign-in or scores do not work.
+- **Mute music** is a new setting; today there is one switch for everything.
+- **The way back:** "Quit to title" and the end of a run lead to the cockpit,
+  with the start window closed after the first time.
+
+Quality:
+
+- **First picture on screen:** the cockpit must not delay the page. Buttons and
+  text are real page elements over it and work before it has loaded.
+- **Croatian labels** are longer; try them on the smallest phone.
+- **Large text** (200 %) and narrow windows: the console becomes a plain list of
+  buttons with names.
+- **Keyboard and screen reader:** order of the buttons, Escape closes, focus goes
+  back to the button; later modes are announced as not available.
+- **Effects** follow the setting "reduced motion" of the game.
+- **Tests:** the browser checks click the buttons of today's start window. They
+  move to the new screen in the same change.
+
+Order of building, one pull request each:
+
+- [ ] Designs of the Retro and Modern cockpit, approved by the owner.
+- [x] Six decisions above, and the clean cockpit picture (2026-12-26).
 - [ ] A start screen of its own instead of a window over the play field; the play
       field appears when a run starts.
 - [ ] Landscape for the entire game on phones and tablets, windows too. This
       replaces upright windows. Safari on iPhone cannot lock, so it gets the
       request to turn the phone. To decide with the design: sign-in with the
-      keyboard open, and a way to stay upright for players who cannot turn the
-      device.
+      keyboard open.
 - [ ] Windows more compact.
 - [ ] "How to play" shows the picture of each item in the style that is on show.
 - [ ] Settings show only what the device can use: no touch controls and no

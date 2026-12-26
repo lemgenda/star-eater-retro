@@ -23,16 +23,16 @@ objects, renamed 49 files without changing their bytes and added 162 images.
   - Status and finding: Owner-confirmed Game-icons Space source group; no
     individual geometry match is verified.
 - Group: Futuristic
-  - Files: 337
-  - File types: 337 WebP
-  - Status and finding: 184 owner-confirmed Gemini generation based on Iconify;
-    source icon/set/licence and transformation remain unresolved. 112 added on
-    2026-12-23 without an origin statement: unverified. 11 made in this project
-    on 2026-12-24 from owner-supplied art: ten button images and a dialog frame.
-    Five mission icons of the same day are rendered from Game Icons (CC BY 3.0).
-    25 hangar images made on 2026-12-25 from files the owner supplied: six are
-    stills of the films below, owner-confirmed; 19 have no origin statement and
-    are unverified.
+  - Files: 281
+  - File types: 281 WebP
+  - Status and finding: 140 owner-confirmed Gemini generation based on Iconify;
+    source icon/set/licence and transformation remain unresolved. 93 added on
+    2026-12-23 and eight of 2026-12-24 have no origin statement: unverified. 11
+    made in this project on 2026-12-24 from owner-supplied art: ten button
+    images and a dialog frame. Five mission icons of the same day are rendered
+    from Game Icons (CC BY 3.0). 25 hangar images made on 2026-12-25 from files
+    the owner supplied: six are stills of the films below, owner-confirmed; 19
+    have no origin statement and are unverified.
 - Group: Hangar films
   - Files: 6
   - File types: 6 MP4
@@ -40,13 +40,13 @@ objects, renamed 49 files without changing their bytes and added 162 images.
     Owner-confirmed on 2026-12-26: made in Canva from the prompts of the owner and
     images generated with Gemini (Nano Banana 3). No licence is recorded.
 - Group: Modern
-  - Files: 166
-  - File types: 122 SVG, 42 WebP, 1 CSS, 1 SCSS
-  - Status and finding: 78 images owner-confirmed as an Iconify source group,
+  - Files: 131
+  - File types: 89 SVG, 42 WebP
+  - Status and finding: 46 images owner-confirmed as an Iconify source group,
     except Santa (Gemini); 13 HUD SVGs partially verified through embedded Font
-    Awesome Free notices; 32 images added on 2026-12-23 and 2 stylesheets
+    Awesome Free notices; 32 images added on 2026-12-23
     unverified; 5 button icons from Material Design Icons and the
-    gift of the Santa ship from Ant Design Icons partially verified. 30 icons of
+    gift of the Santa ship from Ant Design Icons partially verified. 29 icons of
     projectiles and collectables from Phosphor, Material Design Icons, Font
     Awesome 6, Fluent UI, Game Icons and Emoji One, partially verified. Five
     mission icons from Game Icons (CC BY 3.0), partially verified. The Retro
@@ -58,16 +58,16 @@ objects, renamed 49 files without changing their bytes and added 162 images.
   - Status and finding: Added on 2026-12-23 without an origin statement:
     unverified.
 - Group: **Total**
-  - Files: **634**
+  - Files: **543**
 
-Register statuses: **365 owner-confirmed** (75 audio, 32 badges, 174 Futuristic,
-78 Modern, 6 films), **69 partially-verified** (13 Modern HUD SVGs with an embedded
+Register statuses: **305 owner-confirmed** (75 audio, 32 badges, 146 Futuristic,
+46 Modern, 6 films), **68 partially-verified** (13 Modern HUD SVGs with an embedded
 Font Awesome Free 7.1.0 notice, including the pause icon, 15 button images
-with Material Design Icons, one Ant Design icon, 30 projectile and
-collectable icons and ten mission icon files), **200 unverified**
-(198 images added on 2026-12-23 to 25, and two Modern stylesheets) and
+with Material Design Icons, one Ant Design icon, 29 projectile and
+collectable icons and ten mission icon files), **170 unverified**
+(images added on 2026-12-23 to 25) and
 **0 verified**. The owner statements of 2026-12-22 predate the added images, so
-the register does not apply them. In the asset manifest, 611 of these files
+the register does not apply them. In the asset manifest, 520 of these files
 keep `license: null` and `needs-licence`; the 13 Font Awesome files
 record `CC-BY-4.0`. No Iconify set or individual Game-icons icon is marked
 verified because source-asset comparison was unavailable. No file is treated as
@@ -124,8 +124,8 @@ path, measured file sizes, parsed the 81 Modern SVGs of that date as XML,
 extracted their viewBox, dimensions, element counts, path data lengths,
 fills/strokes, transforms, groups, clipping paths, comments, generator metadata,
 and embedded notices. Pillow inspected format, dimensions, mode, and frame count
-for the 42 Modern WebP files. The two Modern CSS/SCSS files were inspected for
-embedded data, imports, external URLs, and local references.
+for the 42 Modern WebP files. 101 files that nothing loaded were deleted on
+2026-12-26, and their records with them.
 
 The official Iconify `collections.md` and `collections.json` were consulted as
 collection-level sources, but the official icon corpus was not locally
@@ -360,69 +360,6 @@ bytes. All files parsed as XML; no exact Iconify source match is asserted unless
 the file's own attribution provides source evidence. `no-match` means no source
 match was established in this audit, not proof that no source exists.
 
-- Path: `assets/images/styles/modern/collectables/alien_laser.svg`
-  - SHA-256: `9a62ad8ee9465883cb707506c4a53e9d9f9060b086770eabed0c6fe45126b1a5`
-  - viewBox: 0 0 24 24
-  - Extracted geometry and metadata: 5 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor, none
-  - Match result: no-match
-  - Licence: unresolved
-- Path: `assets/images/styles/modern/collectables/ammo_storage.svg`
-  - SHA-256: `a7d9b75fb3534febc45ed0a3d5cbd59ef43a353e85bc2ce65e1cef3ce989ab2c`
-  - viewBox: 0 0 24 24
-  - Extracted geometry and metadata: 4 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor, none
-  - Match result: no-match
-  - Licence: unresolved
-- Path: `assets/images/styles/modern/collectables/armour_plate.svg`
-  - SHA-256: `313412a47126871d9cc4422359057fff124f641f9e7f20c03cc7835597532a30`
-  - viewBox: 0 0 24 24
-  - Extracted geometry and metadata: 2 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor, none
-  - Match result: no-match
-  - Licence: unresolved
-- Path: `assets/images/styles/modern/collectables/azure_bomb.svg`
-  - SHA-256: `dc2cbd151002c52964e6ec047a270d6728c0176f9d0874449345ed6b3e3cb24d`
-  - viewBox: 0 0 24 24
-  - Extracted geometry and metadata: 2 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor, none
-  - Match result: no-match
-  - Licence: unresolved
-- Path: `assets/images/styles/modern/collectables/battery_bank.svg`
-  - SHA-256: `f508ca4d857e30f0d362a48ff9e05164e3a86c96b19dc969af4466b23a5ed546`
-  - viewBox: 0 0 24 24
-  - Extracted geometry and metadata: 0 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor, none
-  - Match result: no-match
-  - Licence: unresolved
-- Path: `assets/images/styles/modern/collectables/battery_pack.svg`
-  - SHA-256: `8b283adbe62b6721a736544555bc4e22d2e6a5ac2cbe5052a7bd079ff22e0a57`
-  - viewBox: 0 0 24 24
-  - Extracted geometry and metadata: 3 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor, none
-  - Match result: no-match
-  - Licence: unresolved
-- Path: `assets/images/styles/modern/collectables/blue_star.svg`
-  - SHA-256: `32c2e939fb5e2db97cf1043ddea053e21ffb1148135bca85ccfe0e89b62bd951`
-  - viewBox: 0 0 24 24
-  - Extracted geometry and metadata: 1 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor, none
-  - Match result: no-match
-  - Licence: unresolved
-- Path: `assets/images/styles/modern/collectables/bullet.svg`
-  - SHA-256: `9e44019907a6819463d98b7f1ac7b24a6822d631c98a84c63109e2109eb19116`
-  - viewBox: 0 0 24 24
-  - Extracted geometry and metadata: 0 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor, none
-  - Match result: no-match
-  - Licence: unresolved
-- Path: `assets/images/styles/modern/collectables/bullet_pack.svg`
-  - SHA-256: `328782d8c21818f63705d3de663fc687476baef7ceff7435c1b9955bca0f1d3b`
-  - viewBox: 0 0 24 24
-  - Extracted geometry and metadata: 4 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor, none
-  - Match result: no-match
-  - Licence: unresolved
 - Path: `assets/images/styles/modern/collectables/engine_parts.svg`
   - SHA-256: `4a09b3bd4c2ae4abd8bcdb93be8fd1c3acc069ae138cc03e8130b97f77d6275e`
   - viewBox: 0 0 24 24
@@ -430,64 +367,8 @@ match was established in this audit, not proof that no source exists.
     transform(s); fill/stroke: currentColor, none
   - Match result: no-match
   - Licence: unresolved
-- Path: `assets/images/styles/modern/collectables/gold_star.svg`
-  - SHA-256: `7cc3c1d1b328bf30d739be8ad13c67a5791b4fdb7822d7027b0566ad3ee68590`
-  - viewBox: 0 0 24 24
-  - Extracted geometry and metadata: 1 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor, none
-  - Match result: no-match
-  - Licence: unresolved
-- Path: `assets/images/styles/modern/collectables/green_star.svg`
-  - SHA-256: `02b9e7391f61ac09f42f07c10bd3a5c073cd77cfc766a6ab8bad37f95df768b4`
-  - viewBox: 0 0 24 24
-  - Extracted geometry and metadata: 4 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor, none
-  - Match result: no-match
-  - Licence: unresolved
 - Path: `assets/images/styles/modern/collectables/hull_plate.svg`
   - SHA-256: `c76908baaaba269e4d529b8585819a1412768e0a123533184865fe4c4c9c5896`
-  - viewBox: 0 0 24 24
-  - Extracted geometry and metadata: 3 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor, none
-  - Match result: no-match
-  - Licence: unresolved
-- Path: `assets/images/styles/modern/collectables/load_token.svg`
-  - SHA-256: `763a04a46fbd0f02212e985220ff806b1d557c95e109e90972d78d843f0674c0`
-  - viewBox: 0 0 24 24
-  - Extracted geometry and metadata: 3 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor, none
-  - Match result: no-match
-  - Licence: unresolved
-- Path: `assets/images/styles/modern/collectables/nick_changer_token.svg`
-  - SHA-256: `12448428070f5f8f6e55e0f3906f89d9e9f199cfea9089a9fc02cbf0ec2e967a`
-  - viewBox: 0 0 24 24
-  - Extracted geometry and metadata: 2 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor, none
-  - Match result: no-match
-  - Licence: unresolved
-- Path: `assets/images/styles/modern/collectables/present.svg`
-  - SHA-256: `357f3c32b11196fdbffb02349d21b447290b62cf4be84c63fa381dfb66453b03`
-  - viewBox: 0 0 24 24
-  - Extracted geometry and metadata: 3 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor, none
-  - Match result: no-match
-  - Licence: unresolved
-- Path: `assets/images/styles/modern/collectables/purple_star.svg`
-  - SHA-256: `0f4067e62771808875c3f2d3d24dfe13f0791d4c6791182393d4ea702df87933`
-  - viewBox: 0 0 24 24
-  - Extracted geometry and metadata: 3 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor, none
-  - Match result: no-match
-  - Licence: unresolved
-- Path: `assets/images/styles/modern/collectables/red_rocket.svg`
-  - SHA-256: `0c19978ce683703f26e6cdbe37e6105d2accccfd7829c81c79fe892c4b3947a2`
-  - viewBox: 0 0 24 24
-  - Extracted geometry and metadata: 4 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor, none
-  - Match result: no-match
-  - Licence: unresolved
-- Path: `assets/images/styles/modern/collectables/save_token.svg`
-  - SHA-256: `18e95aec0fe2e15693d92be492c8f5e71ad65389ebb0e44a10b2885033071555`
   - viewBox: 0 0 24 24
   - Extracted geometry and metadata: 3 path(s); 0 group(s); 0 clipPath(s); 0
     transform(s); fill/stroke: currentColor, none
@@ -500,38 +381,10 @@ match was established in this audit, not proof that no source exists.
     transform(s); fill/stroke: currentColor, none
   - Match result: no-match
   - Licence: unresolved
-- Path: `assets/images/styles/modern/collectables/shield_upgrade.svg`
-  - SHA-256: `42274dfaebc4e38646d065155b928c6d2cae8d9541ff2031f0b5b733e5e1077a`
-  - viewBox: 0 0 24 24
-  - Extracted geometry and metadata: 3 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor, none
-  - Match result: no-match
-  - Licence: unresolved
 - Path: `assets/images/styles/modern/collectables/star_blaster.svg`
   - SHA-256: `e22bf67668a4c2f4f08fafb8463c4bb6431930329f64515f90af43c74b4f7a10`
   - viewBox: 0 0 24 24
   - Extracted geometry and metadata: 0 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor, none
-  - Match result: no-match
-  - Licence: unresolved
-- Path: `assets/images/styles/modern/collectables/star_energy.svg`
-  - SHA-256: `60934d5602fb4b59da6a591e548c34eee57354c57d5fb80929c66108eac81b78`
-  - viewBox: 0 0 24 24
-  - Extracted geometry and metadata: 1 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor, none
-  - Match result: no-match
-  - Licence: unresolved
-- Path: `assets/images/styles/modern/collectables/structural_element.svg`
-  - SHA-256: `94bda30f4d33f3036e78ff49f7cddf66a5b47c12b4b3165bd23d6b5e622eddbd`
-  - viewBox: 0 0 24 24
-  - Extracted geometry and metadata: 7 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor, none
-  - Match result: no-match
-  - Licence: unresolved
-- Path: `assets/images/styles/modern/collectables/welding_set.svg`
-  - SHA-256: `a3921501d5e3199111cdb2df87eb23a657c3340d10b1201c75567e325a509050`
-  - viewBox: 0 0 24 24
-  - Extracted geometry and metadata: 1 path(s); 0 group(s); 0 clipPath(s); 0
     transform(s); fill/stroke: currentColor, none
   - Match result: no-match
   - Licence: unresolved
@@ -815,13 +668,6 @@ match was established in this audit, not proof that no source exists.
     transform(s); fill/stroke: currentColor
   - Match result: no-match
   - Licence: unresolved
-- Path: `assets/images/styles/modern/hud/icon-buttons/sandbox.svg`
-  - SHA-256: `012147f0e3b8e580a6e0148e0e346b58121db544f8e9a883f9d5a541a19c9fbc`
-  - viewBox: 0 0 24 24
-  - Extracted geometry and metadata: 1 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor
-  - Match result: no-match
-  - Licence: unresolved
 - Path: `assets/images/styles/modern/hud/icon-buttons/skynet-home-team.svg`
   - SHA-256: `023aa9a2f2fb1ca97d6399fd6d1380ee8fa09698bd4a227c1fecbf004c569719`
   - viewBox: 0 0 24 24
@@ -850,55 +696,6 @@ match was established in this audit, not proof that no source exists.
     transform(s); fill/stroke: currentColor
   - Match result: no-match
   - Licence: unresolved
-- Path: `assets/images/styles/modern/ships/beam-shooter.svg`
-  - SHA-256: `b7338f2e73aa6c494225bd4f09ec2cc6304545df986d819164f676a189f7c58b`
-  - viewBox: 0 0 512 512
-  - Extracted geometry and metadata: 1 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor
-  - Match result: no-match
-  - Licence: unresolved
-- Path: `assets/images/styles/modern/ships/biohazard-titan.svg`
-  - SHA-256: `2ca3b0a58aa3c6d656aea1f0245c7d3256aeefbbf5befbb953e2b7bec4e43d34`
-  - viewBox: 0 0 512 512
-  - Extracted geometry and metadata: 1 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor
-  - Match result: no-match
-  - Licence: unresolved
-- Path: `assets/images/styles/modern/ships/cosmic-horror.svg`
-  - SHA-256: `e404ad3f9ba62b75e1a4b1dd8ecf037a89da3c8a97140078682483bef72d256b`
-  - viewBox: 0 0 512 512
-  - Extracted geometry and metadata: 1 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor
-  - Match result: no-match
-  - Licence: unresolved
-- Path: `assets/images/styles/modern/ships/destroyer.svg`
-  - SHA-256: `d36801a5fd4d02c0414d641b785771f04bd939b5484400aec8d8c4681e35c42b`
-  - viewBox: 0 0 512 512
-  - Extracted geometry and metadata: 1 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor
-  - Match result: no-match
-  - Licence: unresolved
-- Path: `assets/images/styles/modern/ships/meteor-commander.svg`
-  - SHA-256: `0cf0fb28267a1209cc0e7e5a779eaf3ec45e2b60045e2dbbf8cd1c07a27f02e0`
-  - viewBox: 0 0 512 512
-  - Extracted geometry and metadata: 1 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor
-  - Match result: no-match
-  - Licence: unresolved
-- Path: `assets/images/styles/modern/ships/player-ship.svg`
-  - SHA-256: `d3f98eac497dcd091313f7ad4f2977e8bb6c68a7db6f6765228971a186644b91`
-  - viewBox: 279 -323.1 800 800
-  - Extracted geometry and metadata: 10 path(s); 9 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: none
-  - Match result: no-match
-  - Licence: unresolved
-- Path: `assets/images/styles/modern/ships/rammer.svg`
-  - SHA-256: `d0deea4ba973f9e1a11d75c4609122c49d7ce5f82e106a00bf46b2ee6fac1fe0`
-  - viewBox: 0 0 512 512
-  - Extracted geometry and metadata: 1 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor
-  - Match result: no-match
-  - Licence: unresolved
 - Path: `assets/images/styles/modern/ships/santa.svg`
   - SHA-256: `d397dc9f20b964c00abb047726b797c09cfef15d3d3e88198f25b591a7a51a93`
   - viewBox: 0 0 300 300
@@ -906,29 +703,8 @@ match was established in this audit, not proof that no source exists.
     transform(s); fill/stroke: none
   - Match result: not-applicable
   - Licence: unresolved
-- Path: `assets/images/styles/modern/ships/shooter.svg`
-  - SHA-256: `c6a9e49f4cea254727420920624885e44afef0b10efe156faf29afecc210346d`
-  - viewBox: 0 0 640 512
-  - Extracted geometry and metadata: 1 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor
-  - Match result: no-match
-  - Licence: unresolved
-- Path: `assets/images/styles/modern/ships/skull-reaper.svg`
-  - SHA-256: `ce2adb15e34e8f3141832ad44468573308f6b25714b1ed181c1548923dc77a2f`
-  - viewBox: 0 0 512 512
-  - Extracted geometry and metadata: 1 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor
-  - Match result: no-match
-  - Licence: unresolved
-- Path: `assets/images/styles/modern/ships/the-machine.svg`
-  - SHA-256: `e6517aabeb3997d3cdad7f026634da642c98e40f8d5a180a967b4104da4b4b36`
-  - viewBox: 0 0 512 512
-  - Extracted geometry and metadata: 1 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor
-  - Match result: no-match
-  - Licence: unresolved
 
-## Modern WebP, CSS and SCSS
+## Modern WebP
 
 All 42 WebP files were individually hashed and inspected for format, pixel
 dimensions, mode and frame count in the register. The 24 background tiles
@@ -940,11 +716,6 @@ an asset is a direct icon, an adaptation, or a generated composition.
 The 14 SVGs added on 2026-12-23 carry a `data-iconify` attribute that names an
 icon, such as `mdi:earth`. The attribute is a label inside the file. The path
 data was not compared with the named icon, so no source or licence is recorded.
-
-The two stylesheets in `modern/ships/` are inventoried and hashed. They contain
-presentation rules and references to local sibling SVG files. They are project
-code with undocumented authorship and are `unverified`. Any rights in the
-referenced SVGs are tracked on those SVG records.
 
 ## Button icons of 2026-12-24
 
@@ -969,20 +740,21 @@ share their open questions.
 
 ## Futuristic group
 
-The 337 individual files are inventoried and hashed. Except for the ten button
+The 281 individual files are inventoried and hashed. Except for the ten button
 images and five mission icons of 2026-12-24, none has a source icon, collection
-or comparison record; only the mission icons have a licence record. For 184
+or comparison record; only the mission icons have a licence record. For 140
 files the register records the owner-confirmed Gemini/Iconify statement and the
-exact missing source, licence, transformation and attribution evidence. The 112
-files added on 2026-12-23 have no origin statement, nor do 19 of the 25 hangar
-images of 2026-12-25. On 2026-12-26 the owner stated that all 3D ship renders they
-supply are generated with Gemini (Nano Banana 3) from their own prompts. The
-sheets of the player ships and Santa carry that statement beside the earlier one.
+exact missing source, licence, transformation and attribution evidence. The 93
+files added on 2026-12-23 and eight of 2026-12-24 have no origin statement, nor
+do 19 of the 25 hangar images of 2026-12-25. On 2026-12-26 the owner stated that
+all 3D ship renders they supply are generated with Gemini (Nano Banana 3) from
+their own prompts. The sheets of the player ships and Santa carry that statement
+beside the earlier one.
 
 The mission icons (`hud-icons/mission-*.webp`) are metal renderings of
 crossed-swords, missile-swarm and crowned-skull by Lorc and of crosshair and
 heart-shield by Delapouite, from Game-icons.net under CC BY 3.0. The game credits
-both authors in its footer and in How to play. The group is not classified as 337
+both authors in its footer and in How to play. The group is not classified as 281
 independent original works.
 
 ## Audio group

@@ -240,8 +240,8 @@ command.
   844 x 390 (v0.68.0).
 - **Owner review:** the owner accepted the Futuristic campaign HUD and the
   Endless HUD, the controls and HUD on phones, and the Futuristic boss attacks
-  with the light behind the bosses. Dialogs, gameplay and the
-  Campaign HUD in Modern and Retro still wait for a review.
+  with the light behind the bosses. On 2026-12-25 the
+  owner approved the look of all three styles.
 
 - **Ship settings in the sandbox (v0.76.8):** all five designs and Santa, each
   with its own picture, shield and threshold, through selecting, change of style,
@@ -251,9 +251,9 @@ command.
 
 ## 4. Assets
 
-- 745 files; 570 are `active`, 58 need review. Totals are in
+- 644 files; 580 are `active`, 13 unused. Totals are in
   `docs/assets/README.md`.
-- 611 files have no recorded licence. The origin of 200 is unverified. An
+- 520 files have no recorded licence. The origin of 170 is unverified. An
   origin that the owner confirmed is not a licence.
 - The Futuristic files in use are 14.97 MiB; the owner set the budget to
   15 MiB on 2026-12-24. The six hangar films are 5.38 MiB, with a budget of
@@ -264,11 +264,11 @@ command.
 The full list is in `docs/implementation-plan.md`, Phase 10. Those that hold up
 the next steps:
 
-1. **Enemy shot and beam files:** say how the 16 images replaced on 2026-12-24
-were made. 2. **Futuristic HUD:** approve the look, now with the repaired
-buttons and dialog window. 3. **Modern effects:** accept or replace the ion
-ring, the transition ring and the boss wrecks in the SVG layer. 4. **Licences:**
-the 580 files above.
+1. **Licences:** the 520 files above, and the origin of 170 of them.
+2. **Enemy beam files:** say how the eight images replaced on 2026-12-24 were
+   made.
+3. **Modern effects:** accept or replace the ion ring and the transition ring.
+4. **GitHub:** protect `main`; it was not protected on 2026-12-26.
 
 ## 6. Release checklist
 
