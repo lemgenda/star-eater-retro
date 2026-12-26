@@ -60,5 +60,5 @@
   },
   "shieldCapacitor": { "stats": { "capacity": { "start": 50, "best": 500, "milestone": 3600 } } },
   "shieldRegulator": { "stats": { "regen": { "start": 1, "best": 10, "milestone": 50000 } } },
-  "rearJets": { "stats": { "speed": { "start": 1, "best": 3, "milestone": 18000 } } }
+  "rearJets": { "stats": { "speed": { "start": 1, "best": 3, "milestone": 18000 } }, "santaMax": 1.5 }
 }

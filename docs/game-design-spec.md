@@ -1516,6 +1516,8 @@ Implementation notes (v0.42.0):
 - Every component stands at `round(steps x skill / 10)` and every mastery
   track has `milestone x skill / 10` uses lent to it. The run's own counters
   hold real use only, so a badge is earned as in any other run.
+- The Rear Jets give at most 1.5 times the speed (`rearJets.santaMax`, owner,
+  2026-12-26); in Survival they reach 3 times. The ship was hard to steer.
 - Destroying the hull costs a life and restarts the level with a whole ship;
   there is no checkpoint continue. Shots cost no bullets.
 - Only a Present scores (1 point). The spawn table is `santa` in

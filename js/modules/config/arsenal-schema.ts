@@ -124,7 +124,10 @@ export const arsenalFileSchema = z.object({
   /** Shield HP per second from shield HP regenerated (Endless). */
   shieldRegulator: shipTrack('regen'),
   /** Speed multiplier from seconds of thrust (Endless only, P-07). */
-  rearJets: shipTrack('speed'),
+  rearJets: shipTrack('speed').extend({
+    /** The most the Santa ship gets, whose skill comes from the day and not from flying. */
+    santaMax: z.number().min(1),
+  }),
 });
 
 export type MasteryMilestone = z.infer<ReturnType<typeof milestoneSchema>>;
