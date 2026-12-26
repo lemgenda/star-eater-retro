@@ -35,6 +35,7 @@ import { reloadSandbox } from './sandbox-reload.ts';
 import { sandboxSite } from './sandbox-site.ts';
 import { serveGameSetup } from './serve-game-setup.ts';
 import { eachPage, misplaced, tooWide } from './holo-windows.ts';
+import { landscape } from './landscape.ts';
 import { cutScenes, SCENE_STYLES } from './cut-scenes.ts';
 import { startCampaign, startScreen } from './start-screen.ts';
 
@@ -1929,6 +1930,27 @@ async function startScreens(browser: Browser, origin: string, locale: string, la
   }
 }
 
+/** The request to turn an upright phone, and typing on a sideways one. */
+async function phoneTurns(browser: Browser, origin: string, locale: string, label: string): Promise<void> {
+  const context = await browser.newContext({ locale, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, bypassCSP: true });
+  try {
+    await mockAceAccount(context, locale);
+    const page = await context.newPage();
+    watch(page, `${label} phone`);
+    await page.goto(origin + NO_SCENES, { waitUntil: 'networkidle' });
+    await opened(page, '#dlg-turn');
+    await landscape(page, `${label} phone`, {
+      shots: SHOTS,
+      audit,
+      check: (condition, message) => {
+        if (!condition) problems.push(message);
+      },
+    });
+  } finally {
+    await context.close();
+  }
+}
+
 /** The scenes at the start and around a boss, in every style; a context where axe may run. */
 async function scenesOf(browser: Browser, origin: string, locale: string, label: string): Promise<void> {
   const context = await browser.newContext({ locale, viewport: { width: 1280, height: 800 }, bypassCSP: true, reducedMotion: 'no-preference' });
@@ -2432,6 +2454,7 @@ async function run(): Promise<void> {
     await documents(browser, origin);
     for (const locale of ['en-US', 'hr-HR']) {
       await startScreens(browser, origin, locale, `index.html (${locale})`);
+      await phoneTurns(browser, origin, locale, `index.html (${locale})`);
       await scenesOf(browser, origin, locale, `index.html (${locale})`);
       await game(browser, origin, locale);
     }

@@ -4,7 +4,7 @@
 
 Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
 
-**662 files · 34934.4 KiB total.**
+**662 files · 34645.1 KiB total.**
 
 ## Animation and Particle Definitions
 
@@ -365,7 +365,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a 
 
 ## HUD and Gameplay UI
 
-126 files · 1551.2 KiB.
+126 files · 1262.0 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
@@ -396,7 +396,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a 
 | `assets/images/styles/futuristic/hud/hud-elements/gold-stars-pip-2.webp` | 54 × 128 | 2.5 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/gold-stars.webp` | 343 × 77 | 27.2 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/high-score.webp` | 242 × 84 | 19.8 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/hull-hp-fill.webp` | 983 × 152 | 176.0 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/hull-hp-fill.webp` | 983 × 152 | 34.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/hull-hp.webp` | 459 × 79 | 33.1 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/important-normal.webp` | 266 × 76 | 4.5 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/info-confirmation-popup.webp` | 448 × 276 | 119.8 KiB | Not recorded | active | needs-licence |
@@ -404,7 +404,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a 
 | `assets/images/styles/futuristic/hud/hud-elements/ion-pulse-cooldown.webp` | 128 × 128 | 17.5 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/laser-cooldown-fill.webp` | 128 × 128 | 8.5 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/laser-cooldown.webp` | 128 × 128 | 17.8 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/laser-energy-fill.webp` | 982 × 153 | 180.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-elements/laser-energy-fill.webp` | 982 × 153 | 33.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/laser-energy.webp` | 459 × 78 | 31.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/level.webp` | 313 × 76 | 24.1 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/lives-pip-2.webp` | 54 × 128 | 2.5 KiB | Not recorded | active | needs-licence |

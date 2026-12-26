@@ -1,0 +1,56 @@
+/*
+ * The request to turn a phone or tablet that is held upright
+ * (ui/turn-prompt.ts). It covers the whole screen, over every other window.
+ */
+.turn-prompt {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 1.5rem;
+  border: 0;
+  background: #060a18;
+  color: #eef2ff;
+  overflow: auto;
+}
+
+.turn-prompt[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+  justify-content: safe center;
+  text-align: center;
+}
+
+.turn-prompt > * {
+  flex: none;
+  max-width: 24rem;
+  margin: 0;
+}
+
+.turn-picture {
+  width: 7.5rem;
+  height: 7.5rem;
+  fill: none;
+  stroke: #57c7ff;
+  stroke-width: 4;
+}
+
+.turn-prompt .button {
+  min-width: 14rem;
+  min-height: 3rem;
+}
+
+.turn-prompt .turn-main {
+  border-color: #ffd23f;
+  background: #ffd23f;
+  color: #1a1300;
+}
+
+.turn-warning {
+  color: #ffc9a3;
+}

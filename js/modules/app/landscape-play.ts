@@ -1,44 +1,47 @@
 /**
- * Touch play: on phones and tablets a run takes the whole screen in
- * landscape, and the page drops everything that is not needed to play
- * (`html[data-play="touch"]` in the stylesheets). Browsers allow the
- * orientation lock only in fullscreen and only after a tap, so `enter` is
- * called from the tap that starts a run and `play` turns the screen once the
- * run is on. A perk offer, Game Over and Victory turn it upright (`rest`); a
- * pause stays in landscape. Where the lock is not available (iOS Safari), a run
- * does not play while the device is upright: it pauses, and the pause dialog
- * asks the player to turn the device.
+ * Phones and tablets show the whole game sideways and on the full screen, its
+ * windows too. Browsers allow that only after a tap, so every tap that finds the
+ * page out of fullscreen asks for it (`hold`). Where the screen cannot be
+ * held (Safari on iPhone and iPad), ui/turn-prompt.ts asks the player to turn
+ * the device, and a run pauses while it is upright.
  *
- * WCAG 1.3.4: the lock is a setting (on by default) that a player who
- * needs portrait can turn off; menus and documents never lock.
+ * During a run the page also drops everything that is not needed to play
+ * (`html[data-play="touch"]` in the stylesheets).
+ *
+ * WCAG 1.3.4: the lock is a setting (on by default) that a player who needs an
+ * upright screen can turn off; the documents never lock.
  */
 import { errorContext, logger } from '../core/logger.ts';
 
-type PlayOrientation = 'landscape' | 'portrait';
-
 /** The browser screen APIs this module uses, injected for tests. */
 export interface ScreenPort {
+  /** The browser can show the page on the full screen (Safari on iPhone cannot). */
+  canFill(): boolean;
   isFullscreen(): boolean;
   enterFullscreen(): Promise<void>;
   exitFullscreen(): Promise<void>;
-  lock(orientation: PlayOrientation): Promise<void>;
+  /** The browser can hold the screen in one direction. */
+  canLock(): boolean;
+  lockLandscape(): Promise<void>;
   unlockOrientation(): void;
 }
 
 interface OrientationLock {
-  lock?: (orientation: PlayOrientation) => Promise<void>;
+  lock?: (orientation: 'landscape') => Promise<void>;
   unlock?: () => void;
 }
 
 const orientation = (): OrientationLock => screen.orientation;
 
 export const browserScreen: ScreenPort = {
+  canFill: () => document.fullscreenEnabled,
   isFullscreen: () => document.fullscreenElement !== null,
   enterFullscreen: () => document.documentElement.requestFullscreen({ navigationUI: 'hide' }),
   exitFullscreen: () => document.exitFullscreen(),
-  lock: (to) => {
+  canLock: () => document.fullscreenEnabled && orientation().lock !== undefined,
+  lockLandscape: () => {
     const lock = orientation().lock;
-    return lock === undefined ? Promise.reject(new TypeError('Screen orientation lock is not supported')) : lock.call(screen.orientation, to);
+    return lock === undefined ? Promise.reject(new TypeError('Screen orientation lock is not supported')) : lock.call(screen.orientation, 'landscape');
   },
   unlockOrientation: () => {
     orientation().unlock?.call(screen.orientation);
@@ -67,7 +70,7 @@ export interface LandscapePlayOptions {
 const isRefusal = (error: unknown): boolean => error instanceof DOMException || error instanceof TypeError;
 
 /** Runs a request to the browser; a refusal is logged and the caller goes on without it. */
-export async function requestScreen(request: () => Promise<void>): Promise<void> {
+async function requestScreen(request: () => Promise<void>): Promise<void> {
   try {
     await request();
   } catch (error) {
@@ -88,17 +91,13 @@ export function onChosenRun(intro: HTMLDialogElement, play: Pick<LandscapePlay, 
 
 export class LandscapePlay {
   readonly #o: LandscapePlayOptions;
-  /** The last request for fullscreen; the lock works only after it. */
-  #entering: Promise<void> = Promise.resolve();
-  /** The browser is still answering: a tap allows one request, and a second one would be refused. */
-  #asking = false;
-  /** The way the screen should be now; a turn that is out of date is dropped. */
-  #wanted: PlayOrientation | null = null;
+  /** The last request for the screen. A tap allows one, and a second one would be refused. */
+  #entering: Promise<void> | null = null;
 
   constructor(options: LandscapePlayOptions) {
     this.#o = options;
     options.portrait.addEventListener('change', () => {
-      if (this.active && options.portrait.matches) options.pause();
+      if (this.active && options.portrait.matches && options.lockEnabled()) options.pause();
     });
   }
 
@@ -106,45 +105,49 @@ export class LandscapePlay {
     return this.#o.root.dataset['play'] === 'touch';
   }
 
-  /** From the tap that starts or resumes a run, the moment the browser allows fullscreen. */
+  /** From any tap: the full screen, held sideways. */
+  hold(): Promise<void> {
+    const { touch, lockEnabled, screen } = this.#o;
+    if (!touch.matches || !lockEnabled() || !screen.canFill()) return Promise.resolve();
+    if (this.#entering === null && !screen.isFullscreen()) {
+      this.#entering = this.#take().finally(() => {
+        this.#entering = null;
+      });
+    }
+    return this.#entering ?? Promise.resolve();
+  }
+
+  async #take(): Promise<void> {
+    const { screen, lockEnabled } = this.#o;
+    await requestScreen(() => screen.enterFullscreen());
+    // Without fullscreen there is no lock, and the device turns freely.
+    if (!screen.isFullscreen()) return;
+    if (lockEnabled()) await requestScreen(() => screen.lockLandscape());
+    else await this.release();
+  }
+
+  /** From the tap that starts a run. */
   enter(): Promise<void> {
-    if (!this.#o.touch.matches) return Promise.resolve();
-    this.#o.root.dataset['play'] = 'touch';
-    if (!this.#o.lockEnabled() || this.#asking || this.#o.screen.isFullscreen()) return this.#entering;
-    this.#asking = true;
-    this.#entering = requestScreen(() => this.#o.screen.enterFullscreen()).finally(() => {
-      this.#asking = false;
-    });
-    return this.#entering;
+    if (this.#o.touch.matches) this.#o.root.dataset['play'] = 'touch';
+    return this.hold();
   }
 
-  /** When play begins or goes on: turns the screen, and pauses at once if the device stays upright. */
+  /** When play begins or goes on: pauses at once if the device stays upright. */
   async play(): Promise<void> {
-    if (!this.active) return;
-    await this.#turn('landscape');
-    if (this.#wanted === 'landscape' && this.#o.portrait.matches) this.#o.pause();
+    await this.hold();
+    if (this.active && this.#o.lockEnabled() && this.#o.portrait.matches) this.#o.pause();
   }
 
-  /** A dialog that ends or interrupts the run is open: the screen turns upright. */
-  async rest(): Promise<void> {
-    if (this.active) await this.#turn('portrait');
-  }
-
-  async #turn(to: PlayOrientation): Promise<void> {
-    if (!this.#o.lockEnabled()) return;
-    this.#wanted = to;
-    await (to === 'landscape' ? this.enter() : this.#entering);
-    // Without fullscreen there is no lock to change, and the device turns freely.
-    if (this.#wanted === to && this.#o.screen.isFullscreen()) await requestScreen(() => this.#o.screen.lock(to));
-  }
-
-  /** Back at the title: the page and the screen are the player's again. */
-  async leave(): Promise<void> {
-    if (!this.active) return;
-    this.#wanted = null;
+  /** Back at the title: the page is whole again, and the screen stays sideways. */
+  leave(): void {
     delete this.#o.root.dataset['play'];
-    this.#o.screen.unlockOrientation();
-    if (!this.#o.screen.isFullscreen()) return;
-    await requestScreen(() => this.#o.screen.exitFullscreen());
+  }
+
+  /** The player wants to stay upright: the screen is theirs again. */
+  async release(): Promise<void> {
+    const { screen, touch } = this.#o;
+    if (!touch.matches || !screen.isFullscreen()) return;
+    screen.unlockOrientation();
+    await requestScreen(() => screen.exitFullscreen());
   }
 }

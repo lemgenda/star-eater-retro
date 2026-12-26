@@ -1457,11 +1457,14 @@ requirement), **project** (a rule of `CLAUDE.md` or `.claude/rules/`) or
   of the game changes. Squarer windows keep the rows above it.
 - Also in v0.63.0 (owner, 2026-12-24), in every style: the mission stands at the
   right of the gauges, not in a third row, and the next mini-boss is hidden
-  where it does not fit. On phones and tablets a run plays in landscape and
-  takes the whole screen; where the browser cannot hold landscape, it pauses
-  while the device is upright. A perk offer, Game Over and Victory turn the
-  screen upright; a pause stays in landscape. The setting that turns the lock off
-  stays. The touch stick looks the same in every style.
+  where it does not fit. The touch stick looks the same in every style.
+- Since v0.90.0 (owner, 2026-12-26) phones and tablets show the whole game in
+  landscape and on the full screen, its windows too, from the first tap on. An
+  upright device is asked to turn; where the browser cannot hold landscape
+  (Safari on iPhone), a run also pauses while it is upright. The player can stay
+  upright, with a warning against it, by the button of that request or in the
+  settings. On a sideways phone with the keyboard up, a form of the holoscreen
+  shows only the field being typed in and its button.
 - Ranks on the name plate (owner, 2026-12-24), each needing the one before it:
   Rookie, not registered; Pilot, registered; Ace, completed the campaign; Elite
   Ace, had every ship component and every mastery track at its maximum in one

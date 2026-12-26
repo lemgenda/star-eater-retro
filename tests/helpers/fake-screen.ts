@@ -6,6 +6,7 @@ export function fakeScreen(overrides: Partial<ScreenPort> = {}): ScreenPort & { 
   let full = false;
   return {
     calls,
+    canFill: () => true,
     isFullscreen: () => full,
     enterFullscreen: () => {
       calls.push('fullscreen');
@@ -17,8 +18,9 @@ export function fakeScreen(overrides: Partial<ScreenPort> = {}): ScreenPort & { 
       full = false;
       return Promise.resolve();
     },
-    lock: (to) => {
-      calls.push(to);
+    canLock: () => true,
+    lockLandscape: () => {
+      calls.push('landscape');
       return Promise.resolve();
     },
     unlockOrientation: () => {

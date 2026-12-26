@@ -3,7 +3,8 @@
  * stands. A low window takes more height and covers the middle of the
  * console, so that its page fits. During a run there is no cockpit: the
  * window stands in the middle of the picture. Without room for a cockpit it is
- * a sheet over the whole page that scrolls.
+ * a sheet over the whole page that scrolls. While the player types on a sideways
+ * phone it fills the room above the keyboard (typing-view.ts).
  */
 import { NORMAL_TEXT, STYLE_TEXT, styleNow } from '../cockpit/cockpit-style.ts';
 import { cockpitScene, type Box, type ViewSize } from '../cockpit/cockpit-layout.ts';
@@ -53,6 +54,12 @@ export class HoloPlacer {
     for (const dialog of this.#windows) {
       dialog.dataset['view'] = box === null ? 'sheet' : 'screen';
       dialog.toggleAttribute('data-run', inRun);
+      const above = window.visualViewport;
+      if (dialog.hasAttribute('data-typing') && above !== null) {
+        dialog.removeAttribute('style');
+        Object.assign(dialog.style, { left: px(above.offsetLeft), top: px(above.offsetTop), width: px(above.width), height: px(above.height) });
+        continue;
+      }
       if (box === null) {
         dialog.removeAttribute('style');
         continue;

@@ -14,7 +14,7 @@ files under `assets/`. The manifest is the file-level source of truth.
 - The six player and Xmas chassis sheets are loaded from
   `assets/images/styles/futuristic/ships/{player,xmas}/` by production and
   sandbox.
-- The Futuristic folder holds 268 files, 14.60 MiB:
+- The Futuristic folder holds 268 files, 14.32 MiB:
   - 263 have the manifest status `active`; `asset-usage-map.md` lists them by
     kind.
   - 5 have the status `unused`: icons of later game modes.
@@ -23,7 +23,7 @@ files under `assets/`. The manifest is the file-level source of truth.
 - 96 files that nothing loaded, 5.71 MiB, were deleted on 2026-12-26 at the
   request of the owner. The 26 images of icon buttons of v0.89.0 (0.45 MiB) and
   38 more pictures of v0.89.1 (0.68 MiB) followed on the same day.
-- The active Futuristic files without the cockpit total 14.29 MiB of the 15 MiB
+- The active Futuristic files without the cockpit total 14.01 MiB of the 15 MiB
   that the owner set on 2026-12-24.
 - The pictures of the cockpit have a budget of their own of 2 MiB (owner,
   2026-12-26). They take 0.21 MiB, both styles together.

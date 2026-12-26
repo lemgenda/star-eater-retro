@@ -418,7 +418,6 @@
               <button type="submit" class="holo-button" value="quit" data-i18n="pause.quit">Quit to title</button>
             </div>
             <div class="holo-side">
-              <p class="rotate-hint" data-i18n="pause.rotate">Turn your device sideways to keep playing.</p>
               <h3 data-i18n="pause.thisRun">This run</h3>
               <dl class="holo-facts" id="pause-facts"></dl>
               <p class="holo-row touch-mute">
@@ -577,12 +576,6 @@
     </dialog>
 
     <dialog id="dlg-bay" class="hangar-bay" aria-labelledby="bay-title">
-      <div class="bay-turn">
-        <svg class="bay-turn-picture" viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="8" width="34" height="60" rx="5" opacity=".45"/><rect x="34" y="58" width="60" height="34" rx="5"/><path d="M58 20q20 2 22 24m-8-8 8 9 8-9"/></svg>
-        <p data-i18n="bay.turn">Turn your phone sideways to open the hangar.</p>
-        <button type="button" class="button" id="bay-stay" data-i18n="bay.stay">Stay upright</button>
-        <button type="button" class="button" id="bay-turn-close" data-i18n="settings.close">Close</button>
-      </div>
       <div class="bay-stage">
         <h2 class="bay-title" id="bay-title" data-i18n="bay.heading">Pimp your Ride</h2>
         <div class="bay-window" id="bay-window">
@@ -1370,11 +1363,21 @@
           </p>
           <p class="holo-row">
             <label for="set-landscape" data-i18n="settings.landscapeLock">Keep the game sideways</label>
-            <input id="set-landscape" name="landscape" type="checkbox">
+            <input id="set-landscape" name="landscape" type="checkbox" aria-describedby="set-landscape-hint">
+            <small id="set-landscape-hint" data-i18n="settings.landscapeHint">Upright, the game is not pleasant to play. We advise you to leave this on.</small>
           </p>
           </div>
         </div>
       </div>
+    </dialog>
+
+    <dialog id="dlg-turn" class="turn-prompt" aria-labelledby="turn-title" aria-describedby="turn-text turn-warning">
+      <svg class="turn-picture" viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="8" width="34" height="60" rx="5" opacity=".45"/><rect x="34" y="58" width="60" height="34" rx="5"/><path d="M58 20q20 2 22 24m-8-8 8 9 8-9"/></svg>
+      <h2 id="turn-title" data-i18n="turn.title">Turn your device sideways</h2>
+      <p id="turn-text" data-i18n="turn.text">Star Eater Retro is made for a wide screen.</p>
+      <button type="button" class="button turn-main" id="turn-play" data-i18n="turn.play">Play sideways</button>
+      <button type="button" class="button" id="turn-stay" aria-describedby="turn-warning" data-i18n="turn.stay">Stay upright</button>
+      <p class="turn-warning" id="turn-warning" data-i18n="turn.warning">Upright, the game is not pleasant to play. We advise against it.</p>
     </dialog>
 
     <dialog id="dlg-error" class="holo" aria-labelledby="error-title" data-small>

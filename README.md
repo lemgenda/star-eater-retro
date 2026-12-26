@@ -36,6 +36,67 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.90.0] - 2026-12-26
+
+#### Features & Architecture (v0.90.0)
+
+- **[FEAT] App: The Whole Game Sideways on Phones and Tablets**
+  (`js/modules/app/landscape-play.ts`, `js/modules/ui/turn-prompt.ts`,
+  `css/components/turn-prompt.css`)
+  - **Mechanism**: every tap that finds the page out of fullscreen asks for it
+    and holds landscape (`LandscapePlay.hold`), so the start screen and every
+    window are sideways too. The upright turn for a perk offer, Game Over and
+    Victory is gone, and so is the separate lock of the hangar. An upright
+    device sees `#dlg-turn` over every other window until it is turned.
+  - **Control Planes**: any tap; `#turn-play` (only where the browser can lock),
+    `#turn-stay`, `#set-landscape`.
+  - **Invariants & Config**: `landscapeLock` (default on) is the choice of the
+    player; `#turn-stay` turns it off, and both places warn that the game is not
+    pleasant to play upright. A run still pauses while the device is upright.
+  - **Status**: `ACTIVE`
+- **[FEAT] UI: Typing on a Sideways Phone**
+  (`js/modules/ui/holo/typing-view.ts`, `js/modules/ui/holo/holo-place.ts`,
+  `css/components/holo.css`)
+  - **Mechanism**: when the keyboard leaves less than 300 px and less than 60 %
+    of the short side of the screen, a form of the holoscreen fills the room
+    above it with the field being typed in and the button of the form.
+  - **Control Planes**: the fields of `#dlg-account` and of the other forms in
+    the holoscreen.
+  - **Invariants & Config**: the button stays where it is until the press on it
+    counts, and the other fields stay within reach of the "Next" key and of the
+    check of the form. `scripts/landscape.ts` checks both views in every style.
+  - **Status**: `ACTIVE`
+- **[FEAT] Assets: Two HUD Pictures at a Fifth of Their Size**
+  (`assets/images/styles/futuristic/hud/hud-elements/hull-hp-fill.webp`,
+  `assets/images/styles/futuristic/hud/hud-elements/laser-energy-fill.webp`)
+  - **Mechanism**: saved again as WebP of quality 90, the transparency as it
+    was: 357 KiB became 68 KiB. At three times their size they were compared
+    with the old ones; only faint streaks are slightly softer.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: 662 files, 33.83 MiB.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.90.0)
+
+- **[PATHOLOGY-NEW] The Check of the Staff Tools Cancelled Its Own Pictures**
+  (`scripts/sandbox-site.ts`)
+  - **Symptom / Recognition**: one of two runs of `npm run validate:browser`
+    reported `net::ERR_ABORTED` for a background picture of the sandbox.
+  - **Root Cause**: the check went on to the showroom while pictures of the
+    chosen style were still loading, and the browser cancels those.
+  - **Remediation**: it waits for every started request before it leaves the
+    page, changes the style again or ends.
+  - **Verification**: `npm run validate:browser` with 0 problems.
+
+#### Boundaries & Negative Constraints (v0.90.0)
+
+- **[BOUNDARY] Build: No Orientation in the Web App Manifest**
+  (`tooling/web-manifest.ts`)
+  - **Limitation**: the installed game is not forced into landscape by its
+    manifest, because that would overrule a player who has to stay upright
+    (WCAG 1.3.4).
+  - **Enforcement**: the lock is taken only through `landscapeLock`.
+
 ### [v0.89.2] - 2026-12-26
 
 #### Pathologies & Remediations (v0.89.2)

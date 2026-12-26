@@ -13,6 +13,7 @@ import { wireModalClose } from './modules/ui/modal-close.ts';
 import { CockpitView } from './modules/ui/cockpit/cockpit-view.ts';
 import { StartWindow } from './modules/ui/cockpit/start-window.ts';
 import { HoloPlacer } from './modules/ui/holo/holo-place.ts';
+import { TypingView } from './modules/ui/holo/typing-view.ts';
 import { pickLocale, setLocale } from './modules/ui/i18n.ts';
 import { isLocale, type Locale } from '../shared/locales.ts';
 
@@ -45,7 +46,10 @@ const cockpit = new CockpitView(intro);
 const startWindow = new StartWindow(intro, (side) => {
   cockpit.light(side);
 });
-new HoloPlacer(intro);
+const windows = new HoloPlacer(intro);
+new TypingView(() => {
+  windows.place();
+});
 intro.showModal();
 
 import('./main.ts')

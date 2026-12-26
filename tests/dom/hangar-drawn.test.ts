@@ -36,7 +36,7 @@ function open(style: 'modern' | 'retro', over: Partial<Profile> = {}, calm = fal
     return Promise.resolve();
   });
   const bay = new HangarBay({
-    config: config(), progress: defaultProfile, levels: noComponents, profile: () => current, save, click: vi.fn(), calm: () => calm, wantsLandscape: () => true,
+    config: config(), progress: defaultProfile, levels: noComponents, profile: () => current, save, click: vi.fn(), calm: () => calm,
   });
   const show = (which = style): void => {
     bay.dialog.showModal();
