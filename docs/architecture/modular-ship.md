@@ -138,7 +138,7 @@ still replace a sheet for experimentation.
 
 ## 5. For the Owner to Decide
 
-1. **Approve marks A to F**, or move them. The diagram uses today's
+1. **Marks A to F.** Approved by the owner on 2026-12-26. The diagram uses today's
    Modern sprite; the Retro and Futuristic sprites have other outlines
    and get their own tables with their art.
 2. **Wing beam origin.** Resolved in PR #95: combat now takes the initial
@@ -148,8 +148,8 @@ still replace a sheet for experimentation.
 3. **Extra blasters fire.** Built in PR #98: in Survival Mode every active mount
    fires one projectile, from mark B at the inner-wing milestone and also from
    mark C at the third-blaster milestone. A volley of one, two or three
-   projectiles uses one unit of ammunition. The owner still has to confirm the
-   balance.
+   projectiles uses one unit of ammunition. The owner confirmed the balance on
+   2026-12-26.
 4. **Shield colour.** Resolved by P-17, approved on 2026-12-13: the shield takes
    the hull colour, so the default ship's shield is gold instead of green.
 

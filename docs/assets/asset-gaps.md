@@ -83,14 +83,14 @@ made for Modern; its contract forbids it.
 
 ## Blockers and Owner Decisions
 
-- **Licences:** 525 files are marked `needs-licence`: 75 audio files, 32 badge
-  icons, 278 Futuristic files, 116 Modern files, 18 Retro space objects and six
-  hangar films. This
-  is an unresolved clearance status, not a finding of infringement. See
-  `asset-licensing.md`.
-- **Origin:** 143 images added on 2026-12-23 have no origin statement. 54 of
-  them, the space objects, are shown in the game.
-- **Reference material:** `Futuristic3D.jpg` has not been supplied. Existing
+- **Licences:** 493 files are marked `needs-licence`: 75 audio files, 278
+  Futuristic files, 116 Modern files, 18 Retro space objects and six hangar
+  films. This is an unresolved clearance status, not a finding of infringement.
+  See `asset-licensing.md`.
+- **Origin:** the 14 game mode icons of Modern name an Iconify icon but are
+  different drawings; who drew them is not recorded.
+- **Reference material:** `Futuristic3D.jpg` is no longer needed (owner,
+  2026-12-26). Existing
   owner reference sheets in `references/` guide visual direction but have no
   recorded licence. Confirm whether these references remain approved for
   internal art direction.

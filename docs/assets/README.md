@@ -23,7 +23,7 @@ files drift apart:
 - a listed file is gone, or its size has changed;
 - a sprite or recorded sound named in `data/*.json` is not active;
 - an asset with an unrecorded licence is not flagged for owner review;
-- the 32 badge icons with unknown provenance are not flagged for review.
+- a badge icon has no author or licence.
 
 Update the manifest in the same commit as any asset change.
 
@@ -62,11 +62,11 @@ share).
 
 | Licence | Files | Note |
 | --- | ---: | --- |
-| Not recorded | 525 | |
+| Not recorded | 493 | |
 | OFL-1.1 | 9 | |
 | project-owned | 48 | |
 | CC-BY-4.0 | 57 | |
-| CC-BY-3.0 | 10 | |
+| CC-BY-3.0 | 42 | |
 
 The usage status is a manifest label. It answers only one of four separate
 questions about a file:
@@ -91,18 +91,19 @@ SHA-256 for each file and the exact evidence limits. Thirteen Modern HUD SVGs,
 including the pause icon, have an embedded Font Awesome Free 7.1.0 notice and
 are recorded as CC-BY-4.0 with attribution. The five mission icons come from
 Game Icons, as SVG for Modern and rendered for Futuristic; all ten files are
-recorded as CC-BY-3.0 with their authors. The other 525 records retain `license:
+recorded as CC-BY-3.0 with their authors. The 32 badge
+icons are CC-BY-3.0 as well, by Delapouite. The other 493 records retain `license:
 null` and `needs-licence`, which says that no licence is recorded, not where a
 file came from.
 
 | Provenance status | Files | Groups |
 | --- | ---: | --- |
-| owner-confirmed | 309 | 303 listed below, 6 hangar films |
+| owner-confirmed | 433 | 427 listed below, 6 hangar films |
 | partially-verified | 69 | 13 HUD SVGs, 56 Iconify icons |
-| unverified | 170 | files of 2026-12-23 to 25 |
-| verified | 0 | |
+| unverified | 14 | game mode icons of Modern |
+| verified | 32 | badge icons |
 
-The 303 are 75 audio, 32 badges, 148 Futuristic and 48 Modern files.
+The 427 are 75 audio, 268 Futuristic, 66 Modern and 18 Retro files.
 
 A provenance status describes origin only. It does not establish copyright
 ownership, a licence or legal clearance. The definitions are in

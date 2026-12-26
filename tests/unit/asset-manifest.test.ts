@@ -114,12 +114,12 @@ describe('asset manifest', () => {
     }
   });
 
-  it('keeps badge icons with unknown provenance flagged for licence review', () => {
+  it('records author and licence of the badge icons', () => {
     const badgeIcons = manifest.assets.filter((asset) => asset.path.startsWith('assets/images/badge-icons/'));
     expect(badgeIcons).toHaveLength(32);
     for (const asset of badgeIcons) {
-      expect(asset.license, asset.path).toBeNull();
-      expect(asset.replacementStatus, asset.path).toBe('needs-licence');
+      expect(asset.license, asset.path).toBe('CC-BY-3.0');
+      expect(asset.attribution, asset.path).toMatch(/^Icon [a-z-]+ by Delapouite, game-icons\.net, CC BY 3\.0$/u);
     }
   });
 
@@ -129,7 +129,7 @@ describe('asset manifest', () => {
     expect(Object.fromEntries(provenance.statusValues.map((status) => [
       status,
       provenance.records.filter((record) => record.verificationStatus === status).length,
-    ]))).toEqual({ 'verified': 0, 'owner-confirmed': 309, 'partially-verified': 69, 'unverified': 170, 'requires-replacement': 0 });
+    ]))).toEqual({ 'verified': 32, 'owner-confirmed': 433, 'partially-verified': 69, 'unverified': 14, 'requires-replacement': 0 });
     expect(Object.keys(provenance.statusDefinitions).sort()).toEqual([...provenance.statusValues].sort());
     expect(Object.fromEntries(['audio', 'badges', 'futuristic', 'modern', 'retro', 'video'].map((category) => [
       category,
@@ -145,7 +145,7 @@ describe('asset manifest', () => {
       expect(asset?.fileSize, record.path).toBe(record.fileSize);
       expect(createHash('sha256').update(readFileSync(path)).digest('hex'), record.path).toBe(record.sha256);
       expect(asset?.license, record.path).toBe(record.license);
-      if (record.verificationStatus !== 'partially-verified') expect(record.license, record.path).toBeNull();
+      if (!['verified', 'partially-verified'].includes(record.verificationStatus)) expect(record.license, record.path).toBeNull();
     }
   }, 30_000);
 
@@ -172,7 +172,7 @@ describe('asset manifest', () => {
   });
 
   it('records author, source and licence of the mission icons of Futuristic and Modern, made from Game Icons', () => {
-    const made = provenance.records.filter((record) => record.license === 'CC-BY-3.0');
+    const made = provenance.records.filter((record) => record.license === 'CC-BY-3.0' && record.category !== 'badges');
     const files = (extension: string): string[] => ['bosses', 'hunt', 'kill-all', 'survive', 'waves'].map((name) => `mission-${name}.${extension}`);
     expect(made.map((record) => record.path.split('/').at(-1))).toEqual([...files('webp'), ...files('svg')]);
     for (const record of made) {
@@ -195,7 +195,7 @@ describe('asset manifest', () => {
 
   it('claims no origin or licence for art that has no owner statement', () => {
     const unstated = provenance.records.filter((record) => record.verificationStatus === 'unverified');
-    expect(unstated).toHaveLength(170);
+    expect(unstated).toHaveLength(14);
     for (const record of unstated) {
       expect(record.ownerProvenanceStatement, record.path).toBeNull();
       expect(record.license, record.path).toBeNull();
