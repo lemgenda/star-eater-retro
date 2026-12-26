@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="24" height="24" fill="currentColor">
+  <mask id="gap"><path fill="#fff" d="M0 0h256v256H0z"/><path fill="none" stroke="#000" stroke-width="40" d="M30 30l196 196"/></mask>
+  <g mask="url(#gap)">
+    <path d="M96 40l108-20v136a32 26 0 1 1-20-24V70L116 82v98a32 26 0 1 1-20-24z"/>
+  </g>
+  <path d="M39 21l196 196-18 18L21 39z"/>
+</svg>
