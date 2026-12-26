@@ -381,6 +381,10 @@ Repository and hosting:
 - [x] On the live site: files and boards.
 - [x] On a local copy of the server: every tier in Chromium, Firefox and WebKit
       (v0.82.1).
+- [x] Hitches at the start of a level in Futuristic, seen by the owner in Santa
+      Adventure: fixed (v0.89.2).
+- [x] On the live site: signing in and out, on the phone and the laptop (owner,
+      2026-12-26).
 - [ ] On the live site, by the owner: sign-in at every tier, saved style and
       design.
 

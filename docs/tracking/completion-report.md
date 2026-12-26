@@ -312,6 +312,8 @@ and removes nothing that an older version reads.
   Android.
 - The server trusts the lives that Santa Adventure reports between two
   midnights. Only staff play it now; look at this before it opens to everyone.
+  On the live site a lost life stayed lost after the tab was closed and opened
+  again (owner, 2026-12-26); three lives after midnight are still to be seen.
 - The Futuristic pictures are within 0.2 MiB of their budget.
 - The site and the Worker do not go live at the same moment. In between, Santa
   Adventure can say that the server does not answer.

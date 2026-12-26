@@ -10,6 +10,7 @@ import type { AudioPort, Bus } from './audio-port.ts';
 import type { MusicId, SoundId } from '../config/schemas.ts';
 import { ContextKeeper } from './context-keeper.ts';
 import { ChipVoices } from './music/chip-voices.ts';
+import { RecordedVoices } from './music/recorded-voices.ts';
 import { MusicPlayer } from './music/music-player.ts';
 import { gameScore } from './music/score.ts';
 import { EffectPlayer } from './sfx/effect-player.ts';
@@ -127,7 +128,7 @@ export class SynthAudio implements AudioPort {
       this.#musicInitScheduled = false;
       const output = this.#musicOut;
       if (this.#ctx !== ctx || this.#music !== null || output === null || this.#wanted === null) return;
-      this.#music = new MusicPlayer(ctx, new ChipVoices(ctx, output), gameScore());
+      this.#music = new MusicPlayer(ctx, new RecordedVoices(ctx, output, new ChipVoices(ctx, output)), gameScore());
       this.#music.play(this.#wanted);
       this.#music.setIntensity(this.#musicIntensity);
     };

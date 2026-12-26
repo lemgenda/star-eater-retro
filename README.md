@@ -36,6 +36,52 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.89.2] - 2026-12-26
+
+#### Pathologies & Remediations (v0.89.2)
+
+- **[PATHOLOGY-NEW] Hitches at the Start of a Level**
+  (`js/modules/ui/tile-background.ts`, `js/modules/ui/background-layers.ts`,
+  `js/modules/ui/parallax.ts`, `css/components/starfield.css`)
+  - **Symptom / Recognition**: the owner saw Santa Adventure lag, most of all at
+    the start of a level, in Futuristic. With the processor slowed to half, the
+    first 1.5 s of a level had 51 frames and hitches of 117 ms on average.
+  - **Root Cause**: three costs of the background. Up to 30 pictures were
+    dimmed and blended one by one; a custom property on the background made the
+    browser recalculate the style of all 43 elements in every frame; and a new
+    level changed every picture in one frame.
+  - **Remediation**: one element per depth holds the pictures of all six tiles,
+    the place is set on the four moving layers themselves, and a new level
+    changes one layer every third frame. Speeds and dimming are unchanged. The
+    same measurement: 83 frames, hitches of 58 ms, and 16 instead of 27 ms of
+    work per frame.
+  - **Verification**: `tests/dom/parallax-background.test.ts`, "holds the six
+    tiles of futuristic in five layers, so five are blended and moved and not
+    thirty" and "changes futuristic layer by layer at the start of a level,
+    never all pictures in one frame".
+- **[PATHOLOGY-NEW] The Music Built Every Note Anew**
+  (`js/modules/audio/music/recorded-voices.ts`,
+  `js/modules/audio/music/chip-voices.ts`)
+  - **Symptom / Recognition**: in a profile of Santa Adventure the music took
+    2.1 of 18 s, half as much as all the work of the frames.
+  - **Root Cause**: a loop has up to 1,115 notes but only 51 to 80 different
+    ones, and each was built from new oscillators, filters and gains.
+  - **Remediation**: a note is played live once and recorded beside the game;
+    from then on `RecordedVoices` replays the recording. Notes longer than 4 s
+    stay live, and at most 180 s of recordings are kept (about 33 MB).
+  - **Verification**: `tests/unit/recorded-voices.test.ts`, "builds a note once
+    and replays it from then on".
+
+#### Features & Architecture (v0.89.2)
+
+- **[FEAT] UI: The Old Star Layers Are Gone**
+  (`index.html`, `css/components/starfield.css`)
+  - **Mechanism**: the drawn nebula and star layers were hidden in all three
+    styles; their elements, rules and animations are removed.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: nothing visible changes.
+  - **Status**: `ACTIVE`
+
 ### [v0.89.1] - 2026-12-26
 
 #### Features & Architecture (v0.89.1)

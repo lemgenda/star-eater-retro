@@ -16,7 +16,7 @@ export interface NoteSink {
 }
 
 const HARMONICS = 48;
-const CUT_FADE = 0.03;
+export const CUT_FADE = 0.03;
 
 /** Fourier series of a pulse wave with the given duty cycle. */
 export function pulseCoefficients(duty: number, harmonics = HARMONICS): { real: Float32Array; imag: Float32Array } {
@@ -38,12 +38,12 @@ const NATIVE: Readonly<Partial<Record<Wave, OscillatorType>>> = {
 };
 
 export class ChipVoices implements NoteSink {
-  readonly #ctx: AudioContext;
+  readonly #ctx: BaseAudioContext;
   readonly #out: AudioNode;
   readonly #waves = new Map<Wave, PeriodicWave>();
   #noise: AudioBuffer | null = null;
 
-  constructor(ctx: AudioContext, out: AudioNode) {
+  constructor(ctx: BaseAudioContext, out: AudioNode) {
     this.#ctx = ctx;
     this.#out = out;
   }

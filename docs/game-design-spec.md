@@ -1222,7 +1222,8 @@ bars, F, G, then Dm, Am, F, G, Am. There is no closing cadence, so the
 loop never sounds like an ending. The score lives in `data/music.json`
 (instruments, parts in step notation, variants) and is synthesised at
 runtime by a look-ahead step sequencer (`js/modules/audio/music/`), so
-loops are seamless and need no audio files.
+loops are seamless and need no audio files. Each different note is built once
+and recorded in memory; its repeats play the recording (since v0.89.2).
 
 | Variant                | Plays on          | BPM | Key      | Layers |
 | ---------------------- | ----------------- | --- | -------- | ------ |

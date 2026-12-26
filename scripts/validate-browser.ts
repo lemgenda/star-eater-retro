@@ -2098,11 +2098,11 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
           failures.push(style + ' background is visible while ' + activeStyle + ' is active');
         }
       }
-      // Modern keeps the pictures of all six cells in one element per layer.
-      const kind = activeStyle === 'modern' ? 'layer' : 'tile';
-      const tiles = activeStyle === 'modern' ? (active === null ? [] : [active]) : [...(active?.querySelectorAll<HTMLElement>(`.${activeStyle}-tile`) ?? [])];
-      const basePictures = [...(active?.querySelectorAll<HTMLElement>(`.${activeStyle}-${kind}-base`) ?? [])]
-        .reduce((sum, element) => sum + [...getComputedStyle(element).backgroundImage.matchAll(/url\(/gu)].length, 0);
+      // Every style has one element per layer: Modern paints its pictures on it, the others hold a tile for each.
+      const tiles = active === null ? [] : [active];
+      const picturesOf = (layer: string): string[] => [...(active?.querySelectorAll<HTMLElement>(`.${activeStyle}-layer-${layer}, .${activeStyle}-layer-${layer} > *`) ?? [])]
+        .flatMap((element) => [...getComputedStyle(element).backgroundImage.matchAll(/url\(["']?(.*?)["']?\)/gu)].flatMap((match) => match[1] ?? []));
+      const basePictures = picturesOf('base').length;
       if (basePictures !== 6) failures.push(activeStyle + ' must render exactly six background base pictures; found ' + String(basePictures));
       const layerClasses = ['base', 'stars', 'gas', 'galaxy', 'object'] as const;
       const urls = new Set<string>();
@@ -2111,7 +2111,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
       let objectCount = 0;
       for (const [index, tile] of tiles.entries()) {
         for (const layer of layerClasses) {
-          const element = tile.querySelector<HTMLElement>(`.${activeStyle}-${kind}-${layer}`);
+          const element = tile.querySelector<HTMLElement>(`.${activeStyle}-layer-${layer}`);
           if (element === null) {
             failures.push(activeStyle + ' tile ' + String(index + 1) + ' is missing ' + layer);
             continue;
@@ -2120,15 +2120,9 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
           if (layer === 'gas') gasCount += 1;
           if (layer === 'galaxy') galaxyCount += 1;
           if (layer === 'object') objectCount += 1;
-          const image = getComputedStyle(element).backgroundImage;
-          if (image === 'none') {
-            failures.push(activeStyle + ' tile ' + String(index + 1) + ' has no ' + layer + ' image');
-            continue;
-          }
-          for (const match of image.matchAll(/url\(["']?(.*?)["']?\)/gu)) {
-            const raw = match[1];
-            if (raw !== undefined) urls.add(new URL(raw, location.href).href);
-          }
+          const pictures = picturesOf(layer);
+          if (pictures.length === 0) failures.push(activeStyle + ' background has no ' + layer + ' image');
+          for (const raw of pictures) urls.add(new URL(raw, location.href).href);
         }
       }
       if (gasCount === 0) failures.push(activeStyle + ' has no visible gas layer');
@@ -2150,10 +2144,11 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
       }
       if (decoded.length === 0) failures.push(activeStyle + ' did not decode any background images');
 
-      root.style.setProperty('--px', '0.4');
-      root.style.setProperty('--py', '0.3');
+      const { player } = (window as unknown as { __STAR_EATER_TEST__: { world: () => { player: { pos: { x: number; y: number } } } } }).__STAR_EATER_TEST__.world();
+      Object.assign(player.pos, { x: 896, y: 468 });
+      for (let frame = 0; frame < 2; frame++) await new Promise(requestAnimationFrame);
       const matrixFor = (layer: string): DOMMatrixReadOnly | null => {
-        const elements = active?.querySelectorAll<HTMLElement>(`.${activeStyle}-${kind}-${layer}`) ?? [];
+        const elements = active?.querySelectorAll<HTMLElement>(`.${activeStyle}-layer-${layer}`) ?? [];
         const element = [...elements].find((candidate) =>
           !candidate.hidden && getComputedStyle(candidate).display !== 'none',
         );
@@ -2175,12 +2170,10 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
           failures.push(activeStyle + ' parallax speed order must be stars < gas < galaxy');
         }
       }
-      root.style.removeProperty('--px');
-      root.style.removeProperty('--py');
 
       document.body.classList.add('reduced-motion');
       const reduced = ['stars', 'gas', 'galaxy', 'object'].map((layer) => {
-        const element = active?.querySelector<HTMLElement>(`.${activeStyle}-${kind}-${layer}`);
+        const element = active?.querySelector<HTMLElement>(`.${activeStyle}-layer-${layer}`);
         return element === null || element === undefined || element.hidden
           ? true
           : getComputedStyle(element).transform === 'none';

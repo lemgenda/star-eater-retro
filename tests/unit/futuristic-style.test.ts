@@ -112,8 +112,9 @@ describe('Futuristic enemy avatar orientation', () => {
 describe('combat readability in Futuristic', () => {
   const starfield = read('css', 'components', 'starfield.css');
   const light = (part: string): number => {
-    const rule = new RegExp(`\\n\\.futuristic-tile-${part} \\{([^}]*)\\}`, 'u').exec(starfield)?.[1] ?? '';
-    return Number(/brightness\(([\d.]+)\)/u.exec(rule)?.[1]) * Number(/opacity: ([\d.]+)/u.exec(rule)?.[1] ?? 1);
+    // A layer can have a rule of its own and share one with others.
+    const rule = [...starfield.matchAll(new RegExp(`\\n\\.futuristic-layer-${part} \\{([^}]*)\\}`, 'gu'))].map((match) => match[1] ?? '').join('');
+    return Number(/brightness\(([\d.]+)\)/u.exec(rule)?.[1] ?? 1) * Number(/opacity: ([\d.]+)/u.exec(rule)?.[1] ?? 1);
   };
   const lights = ['base', 'stars', 'gas', 'galaxy', 'object'].map(light);
 
