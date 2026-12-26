@@ -36,6 +36,40 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.83.0] - 2026-12-26
+
+#### Features & Architecture (v0.83.0)
+
+- **[FEAT] UI: Gauges Beside the Field in Wide Windows**
+  (`css/components/hud-sides.css`)
+  - **Mechanism**: in a window at least 5:3 wide the counters stand left of the
+    play field; pause, sound, the best score, the power gauges and the mission
+    stand right of it. The field takes the height that the rows used. The bar of
+    a boss stands right above the field, which moves or shrinks for it only where
+    there is no room. Squarer windows keep the rows above the field. The frame
+    around the field ends where the field ends.
+  - **Control Planes**: the size of the window; `#hud-row`, `.powers`,
+    `#mission`, `#boss-bar-wrap`, `.topbar`.
+  - **Invariants & Config**: the field stays 16:9 and 1280 x 720 units, so the
+    game and the scores do not change. Measured width of the field: 1,611 of
+    2,000 px (window 970 px high), 1,560 of 1,920 px (1,080 px high), 1,026 of
+    1,366 px (768 px high). Touch play and the sandbox keep their layouts.
+  - **Status**: `ACTIVE`
+- **[FEAT] Render: Retro Breaks Long HUD Words into Lines**
+  (`js/modules/render/retro-hud-layer.ts`)
+  - **Mechanism**: `#words` measures each word and starts a new line where the
+    box ends, which the next mini-boss needs in the narrow column.
+  - **Control Planes**: `#hud-miniboss-item`.
+  - **Invariants & Config**: a box with room keeps one line.
+  - **Status**: `ACTIVE`
+- **[FEAT] Build: Browser Gate for the Gauges**
+  (`scripts/validate-browser.ts`)
+  - **Mechanism**: `gaugesFit` checks four windows in every style: the width of
+    the field, and that no gauge leaves the window or covers the field.
+  - **Control Planes**: `npm run validate:browser`.
+  - **Invariants & Config**: the field gets at least 70 to 80 % of the width.
+  - **Status**: `ACTIVE`
+
 ### [v0.82.1] - 2026-12-26
 
 #### Pathologies & Remediations (v0.82.1)

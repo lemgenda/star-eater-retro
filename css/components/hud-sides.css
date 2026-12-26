@@ -1,0 +1,186 @@
+/*
+ * A window that is wide for its height, without touch controls: the counters
+ * stand left of the field and the gauges right of it, so the field gets the
+ * height. A squarer window keeps the rows above the field (hud-rows.css).
+ * Phones and tablets have touch-landscape.css. The pages of the sandbox borrow
+ * the HUD without the top bar and keep the rows.
+ */
+html:not([data-play="touch"]) body[data-style]:has(> .topbar) {
+  /* The frame ends where the field ends. */
+  .arena {
+    width: min(100%, max(12rem, 100dvh - var(--above-arena, 13.75rem) - var(--boss-room, 0rem)) * 16 / 9);
+    border: 0;
+    border-radius: 0;
+    outline: 2px solid rgb(110 130 220 / 60%);
+  }
+
+  .arena > .arena-canvas {
+    outline: 0;
+  }
+}
+
+/* The first row of Futuristic stays one row in a narrower window. */
+@media (width > 48rem) {
+  html:not([data-play="touch"]) body[data-style="futuristic"]:has(> .topbar) {
+    --hud-bar: min(2rem, 3.1vw);
+
+    .game:has(> .hud[data-mode="endless"]) {
+      --hud-bar: min(1.85rem, 2.8vw);
+    }
+  }
+}
+
+@media (aspect-ratio >= 5/3) and (width >= 64rem) and (height >= 30rem) {
+  html:not([data-play="touch"]) body[data-style]:has(> .topbar) {
+    .game {
+      grid-template: auto minmax(0, 1fr) / var(--side-room) minmax(0, 1fr) var(--side-room);
+      gap: 0 calc(2 * var(--edge));
+      max-width: none;
+      height: 100dvh;
+      padding: var(--edge);
+    }
+
+    /* On the game too, because Futuristic sets sizes there for Survival. */
+    &,
+    .game:has(> .hud[data-mode]) {
+      --edge: 10px;
+      --height: calc(100dvh - 2 * var(--edge));
+
+      /* At least room for the gauges, and all that the field leaves. */
+      --side: clamp(140px, 7.8vw, 240px);
+      --side-room: clamp(var(--side), (100vw - var(--height) * 16 / 9) / 2 - 2 * var(--edge), 260px);
+      --field-width: min(100vw - 2 * var(--side-room) - 6 * var(--edge), (var(--height) - var(--boss-room, 0px)) * 16 / 9);
+
+      /* What the field leaves above and below. It moves down only as far as the boss needs. */
+      --spare: calc(var(--height) - var(--field-width) * 9 / 16);
+      --moved: max(0px, 2 * var(--boss-room, 0px) - var(--spare));
+
+      /* The widest counter is about five times as wide as it is high. */
+      --hud-bar: calc(var(--side-room) / 4.8);
+      --hud-dial: calc(var(--hud-bar) * 1.7);
+      --hud-target: calc(var(--hud-bar) * 2);
+      --hud-text: max(12px, var(--hud-bar) * 0.42);
+      --record: calc(var(--side-room) * 0.33);
+      --above-gauges: calc(44px + var(--hud-bar) + var(--record) + 5 * var(--edge));
+    }
+
+    .game:has(> .boss-bar:not([hidden])) {
+      --boss-room: 44px;
+    }
+
+    .topbar {
+      position: absolute;
+      inset: 0 0 auto auto;
+      z-index: 1;
+      flex-flow: column nowrap;
+      gap: var(--edge);
+      width: calc(var(--side-room) + 2 * var(--edge));
+      padding: var(--edge);
+      background: none;
+    }
+
+    .topbar > .brand {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .topbar > .topbar-actions {
+      order: -1;
+    }
+
+    .topbar-record {
+      flex-direction: column;
+      gap: var(--edge);
+    }
+
+    .topbar-best {
+      --plate: var(--record);
+    }
+
+    .game > :is(.hud, .powers) {
+      display: flex;
+      min-width: 0;
+      margin: 0;
+      font-size: var(--hud-text);
+    }
+
+    .game > .hud:not(.mission) {
+      flex-flow: column nowrap;
+      grid-area: 1 / 1 / 3 / 2;
+      align-items: flex-start;
+      align-self: start;
+      gap: calc(var(--hud-bar) * 0.3);
+    }
+
+    .game > .powers {
+      flex-flow: row wrap;
+      grid-area: 1 / 3 / 3 / 4;
+      justify-content: center;
+      align-self: start;
+      gap: calc(var(--hud-bar) * 0.3);
+      margin-block-start: var(--above-gauges);
+    }
+
+    .game > .powers > .power[data-hud="radar"] {
+      margin-inline: calc(var(--side-room) / 5);
+    }
+
+    .game > .mission {
+      flex-flow: row wrap;
+      grid-area: 1 / 3 / 3 / 4;
+      justify-content: center;
+      align-self: end;
+      gap: calc(var(--hud-bar) * 0.3);
+    }
+
+    /* The next mini-boss: its words on lines of their own. */
+    #hud-miniboss-item {
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+      height: auto;
+      text-align: center;
+    }
+
+    #hud-miniboss {
+      min-width: 0;
+      white-space: normal;
+    }
+
+    .game > .boss-bar {
+      grid-area: 1 / 2 / 3 / 3;
+      align-self: start;
+      height: var(--boss-room);
+      margin-block-start: calc((var(--spare) + var(--moved)) / 2 - var(--boss-room));
+    }
+
+    .game > .arena {
+      grid-area: 1 / 2 / 3 / 3;
+      place-self: center;
+      width: min(100%, var(--field-width));
+      margin-block-start: var(--moved);
+      max-height: none;
+    }
+  }
+
+  /* The wide letters of Retro. */
+  html:not([data-play="touch"]) body[data-style="retro"]:has(> .topbar) {
+    &,
+    .game:has(> .hud[data-mode]) {
+      --hud-text: max(10px, var(--hud-bar) * 0.3);
+    }
+
+    [data-hud="lives"],
+    [data-hud="stars"] {
+      --pitch: calc(var(--hud-bar) * 0.44);
+    }
+
+    #hud-miniboss-item {
+      height: calc(var(--hud-text) * 5.5);
+    }
+  }
+}

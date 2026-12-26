@@ -1866,6 +1866,30 @@ async function noticeStandsClear(page: Page): Promise<boolean> {
   return clear;
 }
 
+/** Wide windows have the gauges beside the field, squarer ones above it. Nothing covers it, and it gets most of the width. */
+async function gaugesFit(page: Page, label: string): Promise<void> {
+  for (const [width, height, least] of [[1920, 1080, 0.8], [2000, 970, 0.8], [1366, 768, 0.74], [1180, 820, 0.7]] as const) {
+    await page.setViewportSize({ width, height });
+    const found = await page.evaluate((wanted) => {
+      window.scrollTo(0, 0);
+      const field = document.querySelector('#arena')?.getBoundingClientRect();
+      if (field === undefined) return ['no play field'];
+      const faults: string[] = [];
+      if (field.width / window.innerWidth < wanted) faults.push(`the play field has ${String(Math.round(field.width))} px`);
+      if (field.bottom > window.innerHeight + 1) faults.push('the play field leaves the window');
+      for (const item of document.querySelectorAll<HTMLElement>('.hud-item, .power, .boss-bar, .topbar-best, .icon-button')) {
+        const box = item.getBoundingClientRect();
+        if (box.width === 0 || !item.checkVisibility() || item.closest('dialog') !== null) continue;
+        const name = item.id === '' ? item.dataset['hud'] ?? item.className : item.id;
+        if (box.left < -1 || box.right > window.innerWidth + 1) faults.push(`${name} leaves the window`);
+        if (box.right > field.left + 1 && box.left < field.right - 1 && box.bottom > field.top + 1 && box.top < field.bottom - 1) faults.push(`${name} covers the play field`);
+      }
+      return faults;
+    }, least);
+    for (const fault of found) problems.push(`${label} at ${String(width)} x ${String(height)}: ${fault}`);
+  }
+}
+
 /** The canvas is as large as the 16:9 field in a low, wide window, and fields and statistics stay inside a 320 px window. */
 async function layoutFits(page: Page, label: string, style: CheckedStyle): Promise<void> {
   const size = page.viewportSize();
@@ -1875,6 +1899,7 @@ async function layoutFits(page: Page, label: string, style: CheckedStyle): Promi
     return box === undefined ? 0 : box.width / box.height;
   });
   if (Math.abs(ratio - 16 / 9) > 0.02) problems.push(`${label}: the ${style} play field is not 16:9 in a low, wide window (${ratio.toFixed(2)})`);
+  await gaugesFit(page, `${label} ${style}`);
   await page.setViewportSize({ width: 320, height: 568 });
   const outside = await page.evaluate(() => {
     const dialog = document.querySelector<HTMLDialogElement>('#dlg-login');
