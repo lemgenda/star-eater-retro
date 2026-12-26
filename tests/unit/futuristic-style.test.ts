@@ -23,7 +23,7 @@ const FUTURISTIC_BUDGET_BYTES = 15 * 1024 * 1024;
 /** The six films of the hangar have a budget of their own (owner, 2026-12-25: 5.6 MB). */
 const HANGAR_FILMS_BUDGET_BYTES = 5.7 * 1000 * 1000;
 /** The 18 films of the cut scenes, fetched one by one when their scene is near. */
-const SCENE_FILMS_BUDGET_BYTES = 13.5 * 1000 * 1000;
+const SCENE_FILMS_BUDGET_BYTES = 8.5 * 1000 * 1000;
 
 /** The pictures of the start screen in all styles have a third one (owner, 2026-12-26: 2 MB). */
 const COCKPIT_BUDGET_BYTES = 2 * 1000 * 1000;
@@ -44,7 +44,7 @@ describe('the Futuristic style pack', () => {
     const files = walk(dir);
     const entries = manifest.assets.filter((asset) => asset.path.startsWith('assets/images/styles/futuristic/'));
     const relativePaths = files.map((file) => file.slice(ROOT.length + 1).replaceAll('\\', '/')).sort();
-    expect(entries).toHaveLength(299);
+    expect(entries).toHaveLength(268);
     expect(relativePaths).toEqual(entries.map((asset) => asset.path).sort());
     const totalBytes = files.reduce((sum, file) => sum + statSync(file).size, 0);
     expect(totalBytes).toBe(entries.reduce((sum, asset) => sum + asset.fileSize, 0));

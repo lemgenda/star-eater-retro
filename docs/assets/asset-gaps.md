@@ -1,11 +1,11 @@
 # Asset Gaps
 
-Genuine gaps, duplicates and owner decisions, checked on 2026-12-26 against 700
+Genuine gaps, duplicates and owner decisions, checked on 2026-12-26 against 662
 files under `assets/`. The manifest is the file-level source of truth.
 
 ## Broken or Missing Today
 
-- The manifest matches all 700 files exactly once, with exact sizes.
+- The manifest matches all 662 files exactly once, with exact sizes.
   `tests/unit/asset-manifest.test.ts` checks file presence, size, duplicate
   paths and ids, and references from game data. No referenced file is missing.
 - The 32 achievement badge icons are present and loaded by the statistics panel.
@@ -14,27 +14,24 @@ files under `assets/`. The manifest is the file-level source of truth.
 - The six player and Xmas chassis sheets are loaded from
   `assets/images/styles/futuristic/ships/{player,xmas}/` by production and
   sandbox.
-- The Futuristic folder holds 299 files, 15.27 MiB:
+- The Futuristic folder holds 268 files, 14.60 MiB:
   - 263 have the manifest status `active`; `asset-usage-map.md` lists them by
     kind.
-  - 36 have the status `unused`: 26 images of icon buttons that the start screen
-    of v0.82.0 and the green windows of v0.85.0 replaced, five pieces of the old
-    windows, and five icons of later game modes. Deleting them needs the owner's
-    word.
+  - 5 have the status `unused`: icons of later game modes.
 - Modern keeps two older line icons of the present and the nickname token; Santa
   Adventure uses the solid ones.
 - 96 files that nothing loaded, 5.71 MiB, were deleted on 2026-12-26 at the
-  request of the owner, and 26 images of icon buttons, 0.45 MiB, on the same day
-  (v0.89.0).
+  request of the owner. The 26 images of icon buttons of v0.89.0 (0.45 MiB) and
+  38 more pictures of v0.89.1 (0.68 MiB) followed on the same day.
 - The active Futuristic files without the cockpit total 14.29 MiB of the 15 MiB
   that the owner set on 2026-12-24.
 - The pictures of the cockpit have a budget of their own of 2 MiB (owner,
   2026-12-26). They take 0.21 MiB, both styles together.
 - The six films of the hangar are in `assets/video/hangar/`, 5.38 MiB (5.6 MB),
   with a budget of their own that the owner approved on 2026-12-25.
-- The 18 films of the cut scenes are in `assets/video/scenes/`, 12.62 MiB
-  (13.2 MB), outside the 15 MiB of the style. The owner asked for them smaller
-  than the originals (40.9 MiB); their test allows 13.5 MB.
+- The 18 films of the cut scenes are in `assets/video/scenes/`, 7.62 MiB
+  (8.0 MB), outside the 15 MiB of the style. The owner asked for them smaller
+  than the originals (40.9 MiB); their test allows 8.5 MB.
 - Every raster image was audited on 2026-12-24, and 127 damaged ones were
   repaired: fringed or holed HUD parts, pickups and ships with missing pieces,
   black or white remains of a removed background, and Modern space objects with

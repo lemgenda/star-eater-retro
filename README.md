@@ -36,6 +36,30 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.89.1] - 2026-12-26
+
+#### Features & Architecture (v0.89.1)
+
+- **[FEAT] Scenes: Smaller Films**
+  (`assets/video/scenes/`, `tests/unit/futuristic-style.test.ts`)
+  - **Mechanism**: the 18 films are converted again from the originals of the
+    owner with x264 at CRF 32 instead of 28. Picture size, 24 frames per second
+    and length stay as they were.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: 8.0 MB instead of 13.2 MB, 0.24 to 0.69 MB a film.
+    Their test allows 8.5 MB instead of 13.5 MB.
+  - **Status**: `ACTIVE`
+- **[FEAT] Build: 38 More Unused Pictures Removed**
+  (`assets/images/styles/`)
+  - **Mechanism**: the last 26 icon buttons of the Futuristic style, five pieces
+    of its old windows and seven Modern icon buttons, which nothing has loaded
+    since v0.85.0, are deleted at the request of the owner. The test of the
+    Futuristic icon buttons went with its folder.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: 662 files, 34.12 MiB, and 556 provenance records
+    remain; 14 files are unused.
+  - **Status**: `ACTIVE`
+
 ### [v0.89.0] - 2026-12-26
 
 #### Features & Architecture (v0.89.0)

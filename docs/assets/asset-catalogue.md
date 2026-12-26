@@ -4,7 +4,7 @@
 
 Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
 
-**700 files · 40746.6 KiB total.**
+**662 files · 34934.4 KiB total.**
 
 ## Animation and Particle Definitions
 
@@ -365,7 +365,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a 
 
 ## HUD and Gameplay UI
 
-164 files · 2243.5 KiB.
+126 files · 1551.2 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
@@ -398,7 +398,6 @@ Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a 
 | `assets/images/styles/futuristic/hud/hud-elements/high-score.webp` | 242 × 84 | 19.8 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/hull-hp-fill.webp` | 983 × 152 | 176.0 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/hull-hp.webp` | 459 × 79 | 33.1 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/important-hover.webp` | 266 × 76 | 9.2 KiB | Not recorded | unused | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/important-normal.webp` | 266 × 76 | 4.5 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/info-confirmation-popup.webp` | 448 × 276 | 119.8 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/ion-pulse-cooldown-fill.webp` | 128 × 128 | 8.6 KiB | Not recorded | active | needs-licence |
@@ -410,8 +409,6 @@ Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a 
 | `assets/images/styles/futuristic/hud/hud-elements/level.webp` | 313 × 76 | 24.1 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/lives-pip-2.webp` | 54 × 128 | 2.5 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/lives.webp` | 343 × 77 | 25.8 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/main-modal-window-close.webp` | 928 × 444 | 35.5 KiB | Not recorded | unused | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/main-modal-window.webp` | 928 × 444 | 48.2 KiB | Not recorded | unused | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/pause.webp` | 83 × 82 | 7.6 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/pilot-tag.webp` | 244 × 76 | 4.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/radar-off.webp` | 218 × 83 | 20.4 KiB | Not recorded | active | needs-licence |
@@ -423,7 +420,6 @@ Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a 
 | `assets/images/styles/futuristic/hud/hud-elements/shield-cooldown.webp` | 128 × 128 | 19.0 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/shield-hp-fill.webp` | 983 × 153 | 180.1 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/shield-hp.webp` | 459 × 78 | 32.0 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/slider.webp` | 244 × 36 | 2.5 KiB | Not recorded | unused | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/sound-off.webp` | 218 × 82 | 18.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/sound-on.webp` | 219 × 82 | 19.4 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/stage.webp` | 324 × 76 | 23.8 KiB | Not recorded | active | needs-licence |
@@ -432,7 +428,6 @@ Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a 
 | `assets/images/styles/futuristic/hud/hud-elements/tactical-slot-critical.webp` | 212 × 212 | 10.4 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/tactical-slot-important.webp` | 212 × 219 | 9.7 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/tactical-slot-standard.webp` | 212 × 212 | 7.4 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-elements/textbox.webp` | 245 × 52 | 2.1 KiB | Not recorded | unused | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-elements/veteran-tag.webp` | 260 × 77 | 5.8 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-icons/ace-icon.webp` | 256 × 253 | 15.1 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-icons/campaign-hud.webp` | 256 × 256 | 13.6 KiB | Not recorded | active | needs-licence |
@@ -451,32 +446,6 @@ Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a 
 | `assets/images/styles/futuristic/hud/hud-icons/skynet-team-hud.webp` | 256 × 256 | 21.2 KiB | Not recorded | unused | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-icons/survival-hud.webp` | 256 × 256 | 18.7 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-icons/veteran-icon.webp` | 256 × 253 | 21.4 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/close-hover.webp` | 256 × 256 | 24.8 KiB | Not recorded | unused | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/close.webp` | 256 × 256 | 23.4 KiB | Not recorded | unused | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/continue-hover.webp` | 256 × 256 | 12.2 KiB | Not recorded | unused | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/continue.webp` | 256 × 256 | 5.2 KiB | Not recorded | unused | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/finish-game-hover.webp` | 256 × 256 | 35.7 KiB | Not recorded | unused | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/finish-game.webp` | 256 × 256 | 24.8 KiB | Not recorded | unused | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/game-settings-hover.webp` | 256 × 256 | 34.8 KiB | Not recorded | unused | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/game-settings.webp` | 256 × 256 | 23.9 KiB | Not recorded | unused | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/hangar-hover.webp` | 256 × 256 | 35.7 KiB | Not recorded | unused | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/hangar.webp` | 256 × 256 | 24.8 KiB | Not recorded | unused | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/log-in-hover.webp` | 256 × 256 | 34.6 KiB | Not recorded | unused | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/log-in.webp` | 256 × 256 | 23.8 KiB | Not recorded | unused | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/log-out-hover.webp` | 256 × 256 | 34.8 KiB | Not recorded | unused | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/log-out.webp` | 256 × 256 | 24.2 KiB | Not recorded | unused | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/register-hover.webp` | 256 × 256 | 33.9 KiB | Not recorded | unused | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/register.webp` | 256 × 256 | 23.1 KiB | Not recorded | unused | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/replay-hover.webp` | 256 × 256 | 34.3 KiB | Not recorded | unused | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/replay.webp` | 256 × 256 | 23.6 KiB | Not recorded | unused | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/reset-hover.webp` | 256 × 256 | 34.9 KiB | Not recorded | unused | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/reset.webp` | 256 × 256 | 24.2 KiB | Not recorded | unused | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/resume-hover.webp` | 256 × 256 | 11.9 KiB | Not recorded | unused | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/resume.webp` | 256 × 256 | 4.9 KiB | Not recorded | unused | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/save-game-hover.webp` | 256 × 256 | 12.1 KiB | Not recorded | unused | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/save-game.webp` | 256 × 256 | 5.2 KiB | Not recorded | unused | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/survival-hover.webp` | 256 × 256 | 13.7 KiB | Not recorded | unused | needs-licence |
-| `assets/images/styles/futuristic/hud/icon-buttons/survival.webp` | 256 × 256 | 9.0 KiB | Not recorded | unused | needs-licence |
 | `assets/images/styles/modern/hud/hud-controls-pause.svg` | not measured | 0.5 KiB | CC-BY-4.0 | active | keep |
 | `assets/images/styles/modern/hud/hud-controls-sound-off.svg` | not measured | 0.5 KiB | CC-BY-4.0 | active | keep |
 | `assets/images/styles/modern/hud/hud-controls-sound-on.svg` | not measured | 1.3 KiB | CC-BY-4.0 | active | keep |
@@ -508,8 +477,6 @@ Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a 
 | `assets/images/styles/modern/hud/icon-buttons/admin-settings.svg` | 24 × 24 | 0.8 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/campaign.svg` | 24 × 24 | 0.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/close.svg` | 24 × 24 | 0.2 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/continue.svg` | 24 × 24 | 0.2 KiB | Not recorded | unused | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/finish-game.svg` | 24 × 24 | 0.2 KiB | Not recorded | unused | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/game-manual.svg` | 24 × 24 | 0.4 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/game-settings.svg` | 24 × 24 | 0.8 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/game-specs.svg` | 24 × 24 | 0.3 KiB | Not recorded | active | needs-licence |
@@ -517,7 +484,6 @@ Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a 
 | `assets/images/styles/modern/hud/icon-buttons/hangar.svg` | 24 × 24 | 0.2 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/high-scores.svg` | 24 × 24 | 0.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/hotseat-coop.svg` | 24 × 24 | 0.5 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/load-game.svg` | 24 × 24 | 0.3 KiB | Not recorded | unused | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/log-in.svg` | 24 × 24 | 0.2 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/log-out.svg` | 24 × 24 | 0.2 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/mute-all.svg` | 256 × 256 | 0.5 KiB | Not recorded | active | needs-licence |
@@ -525,10 +491,6 @@ Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a 
 | `assets/images/styles/modern/hud/icon-buttons/network-coop.svg` | 24 × 24 | 0.4 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/profile.svg` | 24 × 24 | 0.4 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/register.svg` | 24 × 24 | 0.4 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/replay.svg` | 24 × 24 | 0.2 KiB | Not recorded | unused | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/reset.svg` | 24 × 24 | 0.3 KiB | Not recorded | unused | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/resume.svg` | 24 × 24 | 0.2 KiB | Not recorded | unused | needs-licence |
-| `assets/images/styles/modern/hud/icon-buttons/save-game.svg` | 24 × 24 | 0.3 KiB | Not recorded | unused | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/skynet-home-team.svg` | 24 × 24 | 0.6 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/skynet-team.svg` | 24 × 24 | 0.5 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/skynet.svg` | 24 × 24 | 0.4 KiB | Not recorded | active | needs-licence |
@@ -536,7 +498,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a 
 
 ## Menus and Modals
 
-128 files · 19140.2 KiB.
+128 files · 14020.3 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
@@ -650,24 +612,24 @@ Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a 
 | `assets/video/hangar/shadow.mp4` | 960 × 540 | 927.4 KiB | Not recorded | active | needs-licence |
 | `assets/video/hangar/striker.mp4` | 960 × 540 | 826.4 KiB | Not recorded | active | needs-licence |
 | `assets/video/hangar/thunder.mp4` | 960 × 540 | 875.5 KiB | Not recorded | active | needs-licence |
-| `assets/video/scenes/biohazard-titan-defeat-intro.mp4` | 1280 × 720 | 697.1 KiB | Not recorded | active | needs-licence |
-| `assets/video/scenes/biohazard-titan-defeat.mp4` | 1280 × 720 | 622.5 KiB | Not recorded | active | needs-licence |
-| `assets/video/scenes/biohazard-titan-intro.mp4` | 1280 × 720 | 656.7 KiB | Not recorded | active | needs-licence |
-| `assets/video/scenes/cosmic-horror-defeat-intro.mp4` | 1280 × 720 | 1150.0 KiB | Not recorded | active | needs-licence |
-| `assets/video/scenes/cosmic-horror-defeat.mp4` | 1280 × 720 | 561.1 KiB | Not recorded | active | needs-licence |
-| `assets/video/scenes/cosmic-horror-intro.mp4` | 1280 × 720 | 781.5 KiB | Not recorded | active | needs-licence |
-| `assets/video/scenes/game-over.mp4` | 1280 × 720 | 843.8 KiB | Not recorded | active | needs-licence |
-| `assets/video/scenes/main-intro.mp4` | 1280 × 720 | 825.7 KiB | Not recorded | active | needs-licence |
-| `assets/video/scenes/meteor-commander-defeat-intro.mp4` | 1280 × 720 | 812.8 KiB | Not recorded | active | needs-licence |
-| `assets/video/scenes/meteor-commander-defeat.mp4` | 1280 × 720 | 621.0 KiB | Not recorded | active | needs-licence |
-| `assets/video/scenes/meteor-commander-intro.mp4` | 1280 × 720 | 666.1 KiB | Not recorded | active | needs-licence |
-| `assets/video/scenes/skull-reaper-defeat-intro.mp4` | 1280 × 720 | 992.5 KiB | Not recorded | active | needs-licence |
-| `assets/video/scenes/skull-reaper-defeat.mp4` | 1280 × 720 | 591.1 KiB | Not recorded | active | needs-licence |
-| `assets/video/scenes/skull-reaper-intro.mp4` | 1280 × 720 | 508.3 KiB | Not recorded | active | needs-licence |
-| `assets/video/scenes/the-machine-defeat-intro.mp4` | 1280 × 720 | 831.5 KiB | Not recorded | active | needs-licence |
-| `assets/video/scenes/the-machine-defeat.mp4` | 1280 × 720 | 636.5 KiB | Not recorded | active | needs-licence |
-| `assets/video/scenes/the-machine-intro.mp4` | 1280 × 720 | 771.6 KiB | Not recorded | active | needs-licence |
-| `assets/video/scenes/victory.mp4` | 1280 × 720 | 356.5 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/biohazard-titan-defeat-intro.mp4` | 1280 × 720 | 417.3 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/biohazard-titan-defeat.mp4` | 1280 × 720 | 376.6 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/biohazard-titan-intro.mp4` | 1280 × 720 | 389.5 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/cosmic-horror-defeat-intro.mp4` | 1280 × 720 | 671.8 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/cosmic-horror-defeat.mp4` | 1280 × 720 | 353.1 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/cosmic-horror-intro.mp4` | 1280 × 720 | 476.7 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/game-over.mp4` | 1280 × 720 | 510.3 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/main-intro.mp4` | 1280 × 720 | 430.9 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/meteor-commander-defeat-intro.mp4` | 1280 × 720 | 482.4 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/meteor-commander-defeat.mp4` | 1280 × 720 | 380.9 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/meteor-commander-intro.mp4` | 1280 × 720 | 391.3 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/skull-reaper-defeat-intro.mp4` | 1280 × 720 | 623.2 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/skull-reaper-defeat.mp4` | 1280 × 720 | 359.8 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/skull-reaper-intro.mp4` | 1280 × 720 | 318.0 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/the-machine-defeat-intro.mp4` | 1280 × 720 | 504.0 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/the-machine-defeat.mp4` | 1280 × 720 | 399.4 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/the-machine-intro.mp4` | 1280 × 720 | 487.7 KiB | Not recorded | active | needs-licence |
+| `assets/video/scenes/victory.mp4` | 1280 × 720 | 233.8 KiB | Not recorded | active | needs-licence |
 
 ## Player Ship
 

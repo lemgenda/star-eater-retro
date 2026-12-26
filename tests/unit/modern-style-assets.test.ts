@@ -16,10 +16,9 @@ describe('Modern style asset paths', () => {
   it('maps the icon of every button on the console exactly once', () => {
     const folder = 'hud/icon-buttons';
     const icons = readdirSync(join(ROOT, MODERN, folder)).filter((name) => name.endsWith('.svg'));
-    // The green windows (v0.85.0) have words on their buttons; these wait for the owner's word before they go.
-    const unused = ['close', 'continue', 'finish-game', 'load-game', 'replay', 'reset', 'resume', 'save-game'].map((name) => `${name}.svg`);
-    expect(icons).toEqual(expect.arrayContaining(unused));
-    const used = icons.filter((icon) => !unused.includes(icon));
+    // The cross closes the windows and is no button of the console.
+    expect(icons).toContain('close.svg');
+    const used = icons.filter((icon) => icon !== 'close.svg');
     expect(used).toHaveLength(20);
     for (const icon of used) {
       const url = `../../${MODERN}/${folder}/${icon}`;

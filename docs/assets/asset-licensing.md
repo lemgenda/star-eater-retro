@@ -24,26 +24,26 @@ objects, renamed 49 files without changing their bytes and added 162 images.
   - Status and finding: Icons by Delapouite from Game-icons.net (CC BY 3.0),
     each compared with its original on 2026-12-26.
 - Group: Futuristic
-  - Files: 283
-  - File types: 283 WebP
-  - Status and finding: 142 owner-confirmed Gemini generation based on Iconify;
-    source icon/set/licence and transformation remain unresolved. 120 added on
-    2026-12-23 to 25 are owner-confirmed on 2026-12-26: Gemini (Nano Banana 3),
-    from the prompts of the owner. 11
-    made in this project on 2026-12-24 from owner-supplied art: ten button
-    images and a dialog frame. Five mission icons of the same day are rendered
-    from Game Icons (CC BY 3.0). 25 hangar images made on 2026-12-25 from files
-    the owner supplied: six are stills of the films below, 19 are part of the 120.
-- Group: Hangar films
-  - Files: 6
-  - File types: 6 MP4
-  - Status and finding: Converted on 2026-12-25 from films the owner supplied.
+  - Files: 268
+  - File types: 268 WebP
+  - Status and finding: 242 owner-confirmed as Gemini generation from the prompts
+    of the owner; for those based on Iconify the source icon, set, licence and
+    transformation remain unresolved. 26 partially verified: 21 made in this
+    project from art of the owner or from Material Design Icons, such as the
+    pictures of the start screen and the logo, and five mission icons rendered
+    from Game Icons (CC BY 3.0). Six of the 25 hangar images are stills of the
+    films below.
+- Group: Films
+  - Files: 24
+  - File types: 24 MP4
+  - Status and finding: Six for the hangar, converted on 2026-12-25, and 18 cut
+    scenes, converted on 2026-12-26, from films the owner supplied.
     Owner-confirmed on 2026-12-26: made in Canva from the prompts of the owner
     and images generated with Gemini (Nano Banana 3). No licence is recorded.
 - Group: Modern
-  - Files: 135
-  - File types: 93 SVG, 42 WebP
-  - Status and finding: 48 images owner-confirmed as an Iconify source group,
+  - Files: 139
+  - File types: 97 SVG, 42 WebP
+  - Status and finding: 45 images owner-confirmed as an Iconify source group,
     except Santa (Gemini); 13 HUD SVGs partially verified through embedded Font
     Awesome Free notices; 18 space objects owner-confirmed on 2026-12-26
     (Gemini); 14 game mode icons unverified: each names an Iconify icon but is
@@ -62,16 +62,15 @@ objects, renamed 49 files without changing their bytes and added 162 images.
   - Status and finding: Added on 2026-12-23. Owner-confirmed on 2026-12-26:
     Gemini (Nano Banana 3), from the prompts of the owner.
 - Group: **Total**
-  - Files: **549**
+  - Files: **556**
 
-Register statuses: **433 owner-confirmed** (75 audio, 268 Futuristic, 66
-Modern, 18 Retro, 6 films), **70 partially-verified** (13 Modern HUD SVGs with
-an embedded Font Awesome Free 7.1.0 notice, including the pause icon, 15 button
-images with Material Design Icons, two Ant Design icons, 30 projectile and
-collectable icons and ten mission icon files), **14 unverified** (game mode
-icons of Modern) and **32 verified** (the badge icons). In the asset manifest,
-494 of these files keep `license: null` and `needs-licence`; the 13 Font
-Awesome files record `CC-BY-4.0`. No Iconify set or other Game-icons icon is
+Register statuses: **422 owner-confirmed** (75 audio, 242 Futuristic, 63
+Modern, 18 Retro, 24 films), **88 partially-verified** (62 Modern, among them 13
+HUD SVGs with an embedded Font Awesome Free 7.1.0 notice, and 26 Futuristic),
+**14 unverified** (game mode icons of Modern) and **32 verified** (the badge
+icons). In the asset manifest, 501 of these files keep `license: null` and
+`needs-licence`; the 13 Font Awesome files record `CC-BY-4.0`, and 42 icons from
+Game Icons record `CC-BY-3.0`. No Iconify set or other Game-icons icon is
 marked verified because source-asset comparison was unavailable. No file is
 treated as licensed without a recorded licence, and none is recorded as legally
 cleared. `requires-replacement` is not assigned: provenance uncertainty alone
@@ -457,13 +456,6 @@ match was established in this audit, not proof that no source exists.
     transform(s); fill/stroke: currentColor
   - Match result: no-match
   - Licence: unresolved
-- Path: `assets/images/styles/modern/hud/icon-buttons/finish-game.svg`
-  - SHA-256: `20d18733f62f1836aeaf4d6f7b62e1721964389a4d05805c3c1ececa11cef66a`
-  - viewBox: 0 0 24 24
-  - Extracted geometry and metadata: 1 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor
-  - Match result: no-match
-  - Licence: unresolved
 - Path: `assets/images/styles/modern/hud/icon-buttons/game-manual.svg`
   - SHA-256: `7dc776b9d9127c13f8b06387bdf4d335804cdb079d4ac86003b10b06aee241b8`
   - viewBox: 0 0 24 24
@@ -536,20 +528,6 @@ match was established in this audit, not proof that no source exists.
   - Licence: unresolved
 - Path: `assets/images/styles/modern/hud/icon-buttons/register.svg`
   - SHA-256: `91f31d249ebaa779ba77ae7c7acac95829a76f8bc53ed46c22e2ce8c88660feb`
-  - viewBox: 0 0 24 24
-  - Extracted geometry and metadata: 1 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor
-  - Match result: no-match
-  - Licence: unresolved
-- Path: `assets/images/styles/modern/hud/icon-buttons/replay.svg`
-  - SHA-256: `534107be1f80ca29449ddfd5e82eb40510f546e18512cfeb970e0b9fa839cc36`
-  - viewBox: 0 0 24 24
-  - Extracted geometry and metadata: 1 path(s); 0 group(s); 0 clipPath(s); 0
-    transform(s); fill/stroke: currentColor
-  - Match result: no-match
-  - Licence: unresolved
-- Path: `assets/images/styles/modern/hud/icon-buttons/reset.svg`
-  - SHA-256: `1ac5eb3ee970a716da596fc4128ba39482431b306f6f687bbdf9162e87e00e75`
   - viewBox: 0 0 24 24
   - Extracted geometry and metadata: 1 path(s); 0 group(s); 0 clipPath(s); 0
     transform(s); fill/stroke: currentColor
