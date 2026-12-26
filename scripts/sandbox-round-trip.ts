@@ -38,7 +38,17 @@ export async function sandboxRoundTrip(page: Page, root: string, check: (conditi
   await choose('visualStyle', '3d');
   await choose('chassisPreset', 'striker');
   check(await page.locator('#hullColor').inputValue() === '#112233', 'choosing a Futuristic design must leave the colours of the drawn ships alone.');
-  await choose('part-engine-x', '-0.1');
+  // In one go, before a frame is drawn: the change must reach the new ship on a slow computer too.
+  await page.evaluate(() => {
+    const change = (id: string, value: string, kind: string): void => {
+      const control = document.getElementById(id) as HTMLSelectElement | HTMLInputElement;
+      control.value = value;
+      control.dispatchEvent(new Event(kind, { bubbles: true }));
+    };
+    change('chassisPreset', 'comet', 'change');
+    change('chassisPreset', 'striker', 'change');
+    change('part-engine-x', '-0.1', 'input');
+  });
   await page.locator('#part-hull-front').evaluate((button) => { (button as HTMLButtonElement).click(); });
   await giveOwnPicture();
   const exported = await session();
