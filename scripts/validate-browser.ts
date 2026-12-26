@@ -32,6 +32,7 @@ import { sandboxBots } from './sandbox-bots.ts';
 import { sandboxRoundTrip } from './sandbox-round-trip.ts';
 import { sandboxShowroom } from './sandbox-showroom.ts';
 import { sandboxSite } from './sandbox-site.ts';
+import { serveGameSetup } from './serve-game-setup.ts';
 
 const root = join(import.meta.dirname, '..');
 const AXE = join(root, 'node_modules', 'axe-core', 'axe.min.js');
@@ -258,6 +259,7 @@ async function sandbox(browser: Browser): Promise<void> {
   const origin = `http://127.0.0.1:${address.port}`;
   const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, acceptDownloads: true });
   cleanupContext = context;
+  await serveGameSetup(context);
   const page = await context.newPage();
   watch(page, label);
   const captureMobile = async (filename: string): Promise<void> => {
@@ -1070,6 +1072,7 @@ async function sandbox(browser: Browser): Promise<void> {
     await sandboxBots(page, check);
     const showroom = await browser.newPage();
     watch(showroom, 'sandbox/showroom.html');
+    await serveGameSetup(showroom);
     await sandboxShowroom(showroom, origin, SHOTS, check);
     await showroom.close();
     check(await page.locator('input[data-k="shield"]').inputValue() === '7', 'the upgrade sliders should survive the reloads.');
@@ -1287,6 +1290,7 @@ async function mockAceAccount(context: BrowserContext, locale: string): Promise<
     visualStyle: 'retro',
     futuristicDesign: 'comet',
   };
+  await serveGameSetup(context);
   await context.route('**/api/v1/me', async (route) => {
     if (route.request().method() === 'GET') {
       await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(me) });

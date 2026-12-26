@@ -181,6 +181,11 @@
   text-align: start;
 }
 
+.staff .auth-form-inner:not([hidden]) {
+  display: grid;
+  gap: 0.5rem;
+}
+
 .admin-tools {
   display: grid;
   gap: 0.5rem;

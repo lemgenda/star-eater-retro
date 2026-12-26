@@ -15,7 +15,7 @@ const NOW = Date.UTC(2026, 11, 23);
 const TICKET: RunTicket = { runId: '00000000-0000-4000-8000-000000000001', seed: 7, mode: 'campaign', issuedAt: NOW, expiresAt: NOW + 1 };
 const START: StartOptions = { mode: 'campaign', assist: false, name: 'Ace', options: { disableInversion: false } };
 
-function session() {
+function session(bonusPerk?: () => boolean) {
   const storage = new VersionedStorage(new MemoryStore());
   const log: string[] = [];
   const submitted: RunSubmission[] = [];
@@ -33,6 +33,7 @@ function session() {
     gameOver: () => log.push('over'),
     victory: () => log.push('victory'),
     perkOffer: () => log.push('perk'),
+    ...(bonusPerk === undefined ? {} : { bonusPerk }),
     tokenCollected: (kind, _world, ticket) => log.push(`token:${kind}:${String(ticket.seed)}`),
   });
   const pending = (): number => storage.read(STORAGE_KEYS.pendingRuns, z.array(z.unknown()))?.length ?? 0;
@@ -73,6 +74,17 @@ describe('ranked runs', () => {
       for (let i = 0; i < 10; i++) s.step(NO_INPUT, 1 / 60);
       expect(s.state).toBe(finished ? 'choosing' : 'playing');
       expect(log).toEqual(finished ? ['perk'] : []);
+    }
+  });
+
+  it('asks its host about the bonus perk before the progress on this device', async () => {
+    for (const given of [true, false]) {
+      const { s, storage, log } = session(() => given);
+      if (!given) updateMeta(storage, { level: 75, bosses: 5, endless: true });
+      await s.start({ ...START, mode: 'endless' });
+      for (let i = 0; i < 10; i++) s.step(NO_INPUT, 1 / 60);
+      expect(log).toEqual(given ? ['perk'] : []);
+      expect(loadMeta(storage).endlessUnlocked).toBe(!given);
     }
   });
 

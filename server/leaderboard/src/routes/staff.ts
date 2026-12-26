@@ -1,6 +1,6 @@
 /**
  * Staff routes (design Sections 5 and 13, phase D). Moderators search
- * users, ban and unban, and hide scores; admins also change roles, invite
+ * users, ban and unban, give ranks and hide scores; admins also change roles, invite
  * and delete users, send password resets, reset a second factor and read
  * the audit log. Every action is audited.
  */
@@ -8,6 +8,7 @@ import {
   banRequestSchema,
   hideScoreRequestSchema,
   inviteRequestSchema,
+  rankChangeSchema,
   roleChangeSchema,
   tierOf,
   type AuditEntry,
@@ -27,6 +28,7 @@ import {
   getListRow,
   recentScores,
   searchUsers,
+  setGivenRank,
   setRole,
   setScoreHidden,
   type StaffListRow,
@@ -43,7 +45,8 @@ const toStaffUser = (row: StaffListRow): StaffUser => ({
   id: row.id,
   nickname: row.nickname,
   role: row.role,
-  tier: tierOf({ role: row.role, endlessUnlocked: row.endless_unlocked === 1 }),
+  tier: tierOf({ role: row.role, endlessUnlocked: row.endless_unlocked === 1, givenRank: row.given_rank }),
+  givenRank: row.given_rank,
   status: row.status,
   createdAt: row.created_at,
 });
@@ -125,6 +128,19 @@ export async function unban(ctx: AuthContext): Promise<Response> {
   const now = ctx.deps.now();
   await liftBan(ctx.deps.db, row.id, now);
   await audit(ctx.deps.db, actor.user.id, 'unban', row.id, now);
+  return userDetail(ctx);
+}
+
+/** PUT /admin/users/:id/rank: give a rank by hand, or bring the earned one back. */
+export async function changeRank(ctx: AuthContext): Promise<Response> {
+  const actor = await requireStaff(ctx, 'moderate');
+  const row = await target(ctx);
+  assertOutranks(actor, row);
+  const { rank } = await parse(ctx.request, rankChangeSchema);
+  if (row.status !== 'active') throw new HttpError(409, 'conflict', 'Only active accounts change rank');
+  const now = ctx.deps.now();
+  await setGivenRank(ctx.deps.db, row.id, rank, now);
+  await audit(ctx.deps.db, actor.user.id, 'rank-change', row.id, now, { from: row.given_rank ?? 'automatic', to: rank ?? 'automatic' });
   return userDetail(ctx);
 }
 

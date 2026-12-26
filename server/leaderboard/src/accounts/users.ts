@@ -6,6 +6,7 @@ import {
   ACCOUNT_STATUSES,
   type ConsentKind,
 } from '../../../../shared/accounts-contract.ts';
+import { GIVEN_RANKS } from '../../../../shared/pilot-rank.ts';
 import { PASSWORD_SALT_BYTES } from '../../../../shared/password-proof.ts';
 import type { SqlDatabase } from '../env.ts';
 import { base64url } from '../../../../shared/base64url.ts';
@@ -19,13 +20,14 @@ const userRowSchema = z.object({
   role: z.enum(ROLES),
   status: z.enum(ACCOUNT_STATUSES),
   endless_unlocked: z.number().int(),
+  given_rank: z.enum(GIVEN_RANKS).nullable(),
   locale: z.enum(['en', 'hr']).nullable(),
 });
 
 export type UserRow = z.infer<typeof userRowSchema>;
 
 const SELECT_USER =
-  'SELECT u.id, u.email, u.nickname, u.password_hash, u.role, u.status, u.endless_unlocked, p.locale FROM users u LEFT JOIN profiles p ON p.user_id = u.id';
+  'SELECT u.id, u.email, u.nickname, u.password_hash, u.role, u.status, u.endless_unlocked, u.given_rank, p.locale FROM users u LEFT JOIN profiles p ON p.user_id = u.id';
 
 const parseUser = (row: Record<string, unknown> | null): UserRow | null => (row === null ? null : userRowSchema.parse(row));
 

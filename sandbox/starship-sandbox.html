@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' __CONNECT_SRC__; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
@@ -98,6 +98,9 @@
   .part-ship { font-size: 11px; font-weight: 700; color: #94a3b8; }
   .part-order { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
   .part-name { flex: 1; color: #cbd5e1; }
+  .setup-hint, #setupSaver { font-size: 11px; color: #94a3b8; }
+  .setup-versions { display: grid; gap: 6px; padding-left: 18px; }
+  .setup-versions .btn { padding: 4px 8px; }
   #missingSheets {
     display: grid;
     gap: 6px;
@@ -415,6 +418,13 @@
   </div>
 
   <div class="acc-item">
+    <button type="button" class="acc-head"><span>Save for the Game</span><span>▼</span></button>
+    <div class="acc-body" id="setupSaver">
+      <p class="setup-hint">For admins. Saves the ships, their mount points and parts, and the flight for every player. Colours and the style on show stay out of it. Reset above shows what players have now.</p>
+    </div>
+  </div>
+
+  <div class="acc-item">
     <button type="button" class="acc-head"><span>3. Ship Geometry & Mount Positions</span><span>▼</span></button>
     <div class="acc-body">
       <div style="font-size:10px;color:#94a3b8;">Positions are normalized to ship size. Mirrored mounts stay symmetric.</div>
@@ -566,7 +576,11 @@
 
 <script type="module">
 import { stepShipFlight } from '../shared/ship-flight-physics.js';
-import shipFlightConfig from '../data/ship-flight.json';
+import { shipFlightSettings } from '../shared/ship-flight-settings.ts';
+import { gameSetupSchema } from '../shared/game-setup.ts';
+import { ApiTransport } from '../js/modules/accounts/api-transport.ts';
+import { SetupApi, useSavedSetup } from '../js/modules/config/saved-setup.ts';
+import { browserStorage } from '../js/modules/persistence/storage-port.ts';
 import gameConfig from '../data/game.json';
 import { shipAppearanceConfig as shipAppearanceDefaults } from '../shared/ship-appearance.ts';
 import { buildShipPresentation } from '../shared/ship-presentation.ts';
@@ -598,11 +612,17 @@ import { drawSheetCell, sheetRowCuts } from '../js/modules/render/ship-sheet-row
 import { drawShipParts, PREPARED_SHIP_HULL } from '../js/modules/render/ship-parts-painter.ts';
 import { beamNumbers, blasterNumbers, pulseNumbers } from './weapon-numbers.ts';
 import { gamePartLayouts, PartEditor } from './part-editor.ts';
+import { SetupSaver } from './setup-saver.ts';
 import { damageShip, newlyReached, rescaled } from './bot-combat.ts';
 import { appearanceFile, gameSettings, gameSheet, isSheetFile, MAPPER_BUCKETS, mirroredMount, mountSliders, ownSheet, parseWorkbenchFile, STYLE_OPTIONS, WORKBENCH_VERSION } from './workbench-config.ts';
 import { ENEMY_IDS, GameArena, SHIP_SIZE } from './game-arena.ts';
 
 import { ION_COLOUR, drawBeamSegment as drawSharedBeamSegment, drawPlayerShot as drawSharedPlayerShot, ionPulseRing as drawIonPulseRing, playerBeamStrokes, shield as drawShipShield, WEAPON_COLOUR } from '../js/modules/render/ship-module-painter.ts';
+
+// What players have now, before anything here reads the ships.
+const serverUrl = import.meta.env.VITE_LEADERBOARD_URL ?? '';
+const server = serverUrl === '' ? null : new ApiTransport(serverUrl);
+if (server !== null) await useSavedSetup(server, browserStorage());
 
 const SLIDERS = [
   { group: '4. Core Ship Modules', items: [
@@ -715,7 +735,7 @@ const requestedSheets = new Set();
 
 const PRESET_CONFIG_STORAGE_KEY = 'star-eater-sandbox-preset-config-v1';
 
-const FLIGHT_DEFAULTS = shipFlightConfig.flight;
+const FLIGHT_DEFAULTS = shipFlightSettings.flight;
 const FLIGHT_CONTROL_IDS = ['zeroG', 'driftPct', 'turnSpd', 'spinPct', 'flightAcceleration', 'flightBrakeRatio', 'flightMaxSpeed'];
 const MOUNT_CONTROL_IDS = ['mountNoseX', 'mountNoseY', 'mountWingX', 'mountWingY', 'mountThirdX', 'mountEmitterX', 'mountTipX', 'mountTipY', 'mountEngineX', 'mountEngineY'];
 
@@ -1285,24 +1305,41 @@ document.getElementById('exportGameFlightConfigBtn').addEventListener('click', (
   document.getElementById('presetConfigStatus').textContent = 'Game flight settings exported — replace data/ship-flight.json';
 });
 
+/** The settings on show as `data/ship-appearance.json`. */
+function currentAppearance() {
+  saveVisibleAssetMapperSettings();
+  const [missing] = designsWithoutSheet();
+  if (missing !== undefined) throw new Error('Missing top-down sheet for ' + missing + ': choose the picture first.');
+  const styleOf = Object.fromEntries(Object.entries(STYLE_OPTIONS).map(([style, option]) => [option, style]));
+  return appearanceFile(
+    {
+      visualStyle: styleOf[document.getElementById('visualStyle').value],
+      futuristicDesign: document.getElementById('chassisPreset').value,
+      hullColor: document.getElementById('hullColor').value,
+      decalColor: document.getElementById('decalNone').checked ? null : document.getElementById('decalColor').value
+    },
+    assetMapperSettings,
+    Object.fromEntries(DESIGNS.map(key => [key, sheetCache[key].top])),
+    mountTablesByStyle,
+    partEditor.layouts
+  );
+}
+
+new SetupSaver(document.getElementById('setupSaver'), {
+  api: server === null ? null : new SetupApi(server),
+  current() {
+    const own = DESIGNS.find(key => sheetCache[key].top.own);
+    if (own !== undefined) throw new Error('The picture of ' + own + ' is your own. A new picture needs a new version of the game, so choose a picture of the game first.');
+    const setup = gameSetupSchema.safeParse({ version: 1, appearance: currentAppearance(), flight: readFlightSettings() });
+    if (!setup.success) throw new Error('The game cannot use this setup: ' + setup.error.issues[0].path.join('.') + ' (' + setup.error.issues[0].message + ').');
+    return setup.data;
+  },
+  confirm: question => window.confirm(question)
+});
+
 document.getElementById('exportGameAppearanceConfigBtn').addEventListener('click', () => {
   try {
-    saveVisibleAssetMapperSettings();
-    const [missing] = designsWithoutSheet();
-    if (missing !== undefined) throw new Error('Missing top-down sheet for ' + missing + ': choose the picture first.');
-    const styleOf = Object.fromEntries(Object.entries(STYLE_OPTIONS).map(([style, option]) => [option, style]));
-    const gameConfig = appearanceFile(
-      {
-        visualStyle: styleOf[document.getElementById('visualStyle').value],
-        futuristicDesign: document.getElementById('chassisPreset').value,
-        hullColor: document.getElementById('hullColor').value,
-        decalColor: document.getElementById('decalNone').checked ? null : document.getElementById('decalColor').value
-      },
-      assetMapperSettings,
-      Object.fromEntries(DESIGNS.map(key => [key, sheetCache[key].top])),
-      mountTablesByStyle,
-      partEditor.layouts
-    );
+    const gameConfig = currentAppearance();
     const blob = new Blob([JSON.stringify(gameConfig, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');

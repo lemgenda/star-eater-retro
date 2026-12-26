@@ -32,6 +32,7 @@ export const partLayoutSchema = z.object({
 });
 const appearanceSchema = z.object({
   version: z.literal(1),
+  /** What a new player starts with. */
   defaults: z.object({
     visualStyle: z.enum(['retro', 'modern', 'futuristic']),
     futuristicDesign: z.enum(FUTURISTIC_SHIP_DESIGN_IDS),
@@ -52,6 +53,9 @@ const appearanceSchema = z.object({
   /** Ships whose parts are moved or in another order; the others are drawn as they come. */
   parts: z.partialRecord(z.enum(PART_LAYOUT_KEYS), partLayoutSchema).optional(),
 });
+/** What an admin can save for every player: all but what a new player starts with. */
+export const shipSetupSchema = appearanceSchema.omit({ version: true, defaults: true });
+
 export const shipAppearanceConfig = appearanceSchema.parse(appearanceJson);
 
 /** The layout of a ship in the game: a style whose ships are drawn, or a Futuristic design. */

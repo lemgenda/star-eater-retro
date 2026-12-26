@@ -67,10 +67,18 @@ describe('accounts contract', () => {
 
   it('derives the tier from role and progress', () => {
     expect(tierOf(null)).toBe('tourist');
-    expect(tierOf({ role: 'player', endlessUnlocked: false })).toBe('pilot');
-    expect(tierOf({ role: 'player', endlessUnlocked: true })).toBe('ace');
-    expect(tierOf({ role: 'moderator', endlessUnlocked: false })).toBe('moderator');
-    expect(tierOf({ role: 'admin', endlessUnlocked: false })).toBe('admin');
+    expect(tierOf({ role: 'player', endlessUnlocked: false, givenRank: null })).toBe('pilot');
+    expect(tierOf({ role: 'player', endlessUnlocked: true, givenRank: null })).toBe('ace');
+    expect(tierOf({ role: 'moderator', endlessUnlocked: false, givenRank: null })).toBe('moderator');
+    expect(tierOf({ role: 'admin', endlessUnlocked: false, givenRank: null })).toBe('admin');
+  });
+
+  it('lets a rank given by hand take the place of the earned one, for players only', () => {
+    expect(tierOf({ role: 'player', endlessUnlocked: true, givenRank: 'pilot' })).toBe('pilot');
+    for (const givenRank of ['ace', 'elite', 'veteran'] as const) {
+      expect(tierOf({ role: 'player', endlessUnlocked: false, givenRank })).toBe('ace');
+    }
+    expect(tierOf({ role: 'moderator', endlessUnlocked: false, givenRank: 'pilot' })).toBe('moderator');
   });
 
   it('matches the rights table of design Section 5', () => {

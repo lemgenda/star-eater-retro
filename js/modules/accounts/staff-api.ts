@@ -19,6 +19,7 @@ import {
 } from '../../../shared/accounts-contract.ts';
 import type { ApiTransport } from './api-transport.ts';
 import type { PasswordProver } from './password-proof-client.ts';
+import type { GivenRank } from '../../../shared/pilot-rank.ts';
 import type { Locale } from '../../../shared/locales.ts';
 
 export type SecondFactor = { readonly code: string } | { readonly recoveryCode: string };
@@ -72,6 +73,11 @@ export class StaffApi {
 
   setRole(id: string, role: Role): Promise<StaffUserDetail> {
     return this.#t.request(user(id), staffUserDetailSchema, { role }, 'PATCH');
+  }
+
+  /** Give a rank by hand; null brings the earned one back. */
+  setRank(id: string, rank: GivenRank | null): Promise<StaffUserDetail> {
+    return this.#t.request(`${user(id)}/rank`, staffUserDetailSchema, { rank }, 'PUT');
   }
 
   async deleteUser(id: string): Promise<void> {

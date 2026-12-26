@@ -15,6 +15,8 @@ import { engineLevel } from './modules/audio/engine-level.ts';
 import { MENU_THEME, playWhile, unlockOnFirstGesture, WINNER_THEME } from './modules/audio/menu-music.ts';
 import { SynthAudio } from './modules/audio/synth-audio.ts';
 import { spawnProjectile } from './modules/combat/spawn.ts';
+import { ApiTransport } from './modules/accounts/api-transport.ts';
+import { useSavedSetup } from './modules/config/saved-setup.ts';
 import { ConfigError, loadConfig, type GameConfig } from './modules/config/game-config.ts';
 import { startLoop } from './modules/core/game-loop.ts';
 import { errorContext, logger } from './modules/core/logger.ts';
@@ -37,7 +39,7 @@ import { wireAdminTestRun } from './modules/ui/admin-test-run.ts';
 import { Announcer } from './modules/ui/announcer.ts';
 import { loadProfile } from './modules/profile/hangar-profile.ts';
 import { showPilotTag, showProfileRank } from './modules/ui/pilot-tag.ts';
-import { ELITE_BADGE, pilotRank, type PilotRank } from '../shared/pilot-rank.ts';
+import { campaignRewards, ELITE_BADGE, pilotRank, type PilotRank } from '../shared/pilot-rank.ts';
 import { BestScoreBadge } from './modules/ui/best-score-badge.ts';
 import { RunEndDialogs } from './modules/ui/run-end-dialogs.ts';
 import { WarpPrompt } from './modules/ui/warp-prompt.ts';
@@ -114,13 +116,15 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     return;
   }
   const storage = browserStorage();
+  const url = import.meta.env.VITE_LEADERBOARD_URL ?? '';
+  // Before anything reads the ships.
+  if (url !== '') await useSavedSetup(new ApiTransport(url), storage);
   let settings: Settings = loadSettings(storage);
   const dev = readDevOptions(location.search, import.meta.env.DEV || import.meta.env.MODE === 'browser-test');
   if (dev.invincible) logger.info('dev.invincible', { ranked: false });
   if (dev.startLevel !== null) logger.info('dev.startLevel', { level: dev.startLevel, ranked: false });
   const audio = new SynthAudio();
   unlockOnFirstGesture(audio, document);
-  const url = import.meta.env.VITE_LEADERBOARD_URL ?? '';
   const leaderboard = new LeaderboardService(url === '' ? new OfflineLeaderboard() : new HttpLeaderboard(url), storage);
   const sprites = new SpriteCache();
   const effects = new Effects();
@@ -155,9 +159,11 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
     signIn: () => accountBar?.openSignIn(),
   });
   const endlessRun = new EndlessRunView({ storage, modals, intro, gate: survivalGate });
+  /** Whether the player gets what a finished campaign gives: earned, or by the rank staff gave. */
+  const hasCampaignRewards = (): boolean => campaignRewards(accountBar?.account?.givenRank ?? null, loadMeta(storage).endlessUnlocked);
   const syncIntroProgress = (): void => {
     const meta = loadMeta(storage);
-    endlessRun.sync(meta.endlessUnlocked);
+    endlessRun.sync(hasCampaignRewards());
     survivalGate.sync();
     const campaignKey = meta.endlessUnlocked ? 'intro.restart' : 'intro.start';
     const campaignButton = labelOf(byId('intro-start', HTMLButtonElement));
@@ -318,6 +324,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
         session.choosePerk(id);
       }), 'perk.chooseRejected');
     },
+    bonusPerk: hasCampaignRewards,
     autosave(point) {
       detach(cloud?.writer.autosave(point), 'cloud.autosaveRejected');
     },
@@ -564,6 +571,7 @@ export async function boot(intro: HTMLDialogElement): Promise<void> {
         campaignCompleted: account?.tier === 'ace' || (account?.role !== 'player' && loadMeta(storage).endlessUnlocked),
         fullyUpgraded: loadProfile(storage).badges.includes(ELITE_BADGE),
         joinedAt,
+        given: account?.givenRank ?? null,
       },
       Date.now(),
     );

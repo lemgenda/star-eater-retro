@@ -20,6 +20,7 @@ const detail = (over: Partial<StaffUserDetail> = {}): StaffUserDetail => ({
   nickname: 'Comet',
   role: 'player',
   tier: 'pilot',
+  givenRank: null,
   status: 'active',
   createdAt: Date.UTC(2026, 0, 2),
   email: 'comet@example.com',
@@ -217,6 +218,29 @@ describe('StaffPanel', () => {
       expect(text('staff-detail-ban')).toContain('cheating');
     });
     expect(backend.sent('POST', `${USER}/ban`)[0]?.body).toEqual({ reason: 'cheating', days: null });
+  });
+
+  it('gives a rank as a moderator, then brings the earned one back', async () => {
+    const backend = new FakeBackend().on('GET', USER, detail()).on('PUT', `${USER}/rank`, detail({ tier: 'ace', givenRank: 'elite' }));
+    await unlocked(backend, MODERATOR);
+    await pickFirstResult(backend);
+    const rank = byId('staff-rank', HTMLSelectElement);
+    expect(hidden('staff-rank-form')).toBe(false);
+    expect(rank.value).toBe('');
+    rank.value = 'elite';
+    submit('staff-rank-form');
+    await vi.waitFor(() => {
+      expect(byId('staff-detail-error', HTMLElement).dataset['ok']).toBe('true');
+    });
+    expect(rank.value).toBe('elite');
+    expect(text('staff-detail-meta')).toContain('Enlisted Ace');
+    backend.on('PUT', `${USER}/rank`, detail());
+    rank.value = '';
+    submit('staff-rank-form');
+    await vi.waitFor(() => {
+      expect(text('staff-detail-meta')).toContain('Enlisted Pilot');
+    });
+    expect(backend.sent('PUT', `${USER}/rank`).map((r) => r.body)).toEqual([{ rank: 'elite' }, { rank: null }]);
   });
 
   it('changes the role, sends a reset link and resets the second factor', async () => {

@@ -11,6 +11,7 @@ import { weaponColoursSchema, weaponEffectsSchema } from './weapon-loadout.ts';
 import { publicStatsSchema } from './stats-contract.ts';
 import { COUNTRY_CODES } from './countries.ts';
 import { NAME_PATTERN } from './leaderboard-contract.ts';
+import { campaignRewards, GIVEN_RANKS, type GivenRank } from './pilot-rank.ts';
 import { passwordProofSchema, passwordSaltSchema } from './password-proof.ts';
 import { DEFAULT_VISUAL_STYLE, VISUAL_STYLE_IDS, type VisualStyleId } from './visual-styles.ts';
 import { CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS, FUTURISTIC_SHIP_DESIGN_IDS, MODERN_SHIP_DESIGN_IDS } from './ship-designs.ts';
@@ -63,8 +64,8 @@ export type EmailTokenPurpose = 'setup' | 'login' | 'reset' | 'email-change';
 
 /**
  * What a player is to the rights table. Tourists have no account; Pilot
- * and Ace share the `player` role and differ only by progress, so the
- * tier can never disagree with it (design Section 5).
+ * and Ace share the `player` role and differ by progress, or by the rank
+ * staff gave by hand (design Section 5).
  */
 export const TIERS = ['tourist', 'pilot', 'ace', 'moderator', 'admin'] as const;
 export type Tier = (typeof TIERS)[number];
@@ -72,13 +73,17 @@ export type Tier = (typeof TIERS)[number];
 export interface AccountFacts {
   readonly role: Role;
   readonly endlessUnlocked: boolean;
+  readonly givenRank: GivenRank | null;
 }
 
 export function tierOf(account: AccountFacts | null): Tier {
   if (account === null) return 'tourist';
   if (account.role !== 'player') return account.role;
-  return account.endlessUnlocked ? 'ace' : 'pilot';
+  return campaignRewards(account.givenRank, account.endlessUnlocked) ? 'ace' : 'pilot';
 }
+
+/** The rank staff gave by hand; null is the earned one. Added in v0.80.0: a Worker that predates it reads as none. */
+const givenRankSchema = z.enum(GIVEN_RANKS).nullable();
 
 export const RIGHTS = [
   'playCampaign',
@@ -198,6 +203,7 @@ export const meSchema = z.object({
   tier: z.enum(TIERS),
   rights: z.array(z.enum(RIGHTS)),
   locale: localeSchema,
+  givenRank: givenRankSchema.default(null),
 });
 
 export type Me = z.infer<typeof meSchema>;
@@ -347,6 +353,7 @@ const staffUserSchema = z.object({
   nickname: z.string().nullable(),
   role: roleSchema,
   tier: z.enum(TIERS),
+  givenRank: givenRankSchema.default(null),
   status: z.enum(ACCOUNT_STATUSES),
   createdAt: isoTime,
 });
@@ -382,6 +389,8 @@ export const banRequestSchema = z.object({
 
 export const hideScoreRequestSchema = z.object({ hidden: z.boolean() });
 export const roleChangeSchema = z.object({ role: roleSchema });
+/** PUT /admin/users/:id/rank: null brings the earned rank back. */
+export const rankChangeSchema = z.object({ rank: givenRankSchema });
 export const inviteRequestSchema = z.object({ email: emailSchema, locale: localeSchema });
 
 /** GET /admin/audit */

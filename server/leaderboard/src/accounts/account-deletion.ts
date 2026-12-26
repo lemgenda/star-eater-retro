@@ -50,6 +50,7 @@ export async function purgeDeletedAccounts(db: SqlDatabase, now: number): Promis
     db.prepare(`DELETE FROM bans WHERE user_id IN (${PURGEABLE})`).bind(before),
     db.prepare(`UPDATE scores SET user_id = NULL WHERE user_id IN (${PURGEABLE})`).bind(before),
     db.prepare(`UPDATE runs SET user_id = NULL WHERE user_id IN (${PURGEABLE})`).bind(before),
+    db.prepare(`UPDATE game_setups SET created_by = NULL WHERE created_by IN (${PURGEABLE})`).bind(before),
     db.prepare(`UPDATE audit_log SET actor_id = NULL WHERE actor_id IN (${PURGEABLE})`).bind(before),
   ]);
   const gone = await db.prepare(`DELETE FROM users WHERE id IN (${PURGEABLE})`).bind(before).run();

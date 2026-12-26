@@ -1,7 +1,7 @@
 import * as z from 'zod';
 import raw from '../data/ship-flight.json' with { type: 'json' };
 
-const flightSchema = z.object({
+export const flightSchema = z.object({
   zeroG: z.boolean(),
   driftPct: z.number().min(0).max(0.98),
   turnSpeed: z.number().positive(),

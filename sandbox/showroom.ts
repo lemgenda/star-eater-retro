@@ -4,6 +4,8 @@
  */
 import '../css/main.css';
 import { drawnWeapons, loadShipLook } from '../js/modules/accounts/ship-look.ts';
+import { ApiTransport } from '../js/modules/accounts/api-transport.ts';
+import { useSavedSetup } from '../js/modules/config/saved-setup.ts';
 import type { BossAttackId, BossDef, EnemyDef } from '../js/modules/config/schemas.ts';
 import { detach } from '../js/modules/core/detach.ts';
 import { browserStorage } from '../js/modules/persistence/storage-port.ts';
@@ -30,6 +32,10 @@ declare global {
 const STEP = 1 / 60;
 /** A page that was hidden does not catch up. */
 const LONGEST_FRAME = 0.1;
+
+const storage = browserStorage();
+const server = import.meta.env.VITE_LEADERBOARD_URL ?? '';
+if (server !== '') await useSavedSetup(new ApiTransport(server), storage);
 
 const game = gameMarkup();
 byId('showroom-stage', HTMLElement).append(game);

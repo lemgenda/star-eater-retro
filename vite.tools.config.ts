@@ -6,13 +6,15 @@
 import { resolve } from 'node:path';
 import { defineConfig } from 'vite';
 import { TOOL_PAGES } from './tooling/pages.ts';
+import { contentSecurityPolicy } from './tooling/security-policy.ts';
 import { siteOutput } from './tooling/site-output.ts';
 
 const root = import.meta.dirname;
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   base: './',
   appType: 'mpa',
+  plugins: [contentSecurityPolicy(mode, root)],
   // The game's build has copied it.
   publicDir: false,
   build: {
@@ -24,4 +26,4 @@ export default defineConfig({
       output: siteOutput,
     },
   },
-});
+}));

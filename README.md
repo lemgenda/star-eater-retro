@@ -36,6 +36,41 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.80.0] - 2026-12-26
+
+#### Features & Architecture (v0.80.0)
+
+- **[FEAT] Ranks Set by Staff** (`shared/pilot-rank.ts`,
+  `server/leaderboard/src/routes/staff.ts`)
+  - **Mechanism**: moderators and admins give a player a rank in Staff tools.
+    It takes the place of the earned rank and unlocks the same; Automatic brings
+    the earned one back.
+  - **Control Planes**: `PUT /admin/users/:id/rank`; column `users.given_rank`
+    (migration `0014_given_rank.sql`); `campaignRewards` decides for the tier, the
+    bonus perk in Survival and the start screen.
+  - **Invariants & Config**: progress is never changed; the limits are those of
+    a ban; every change is audited; a private profile shows Pilot at most.
+  - **Status**: complete.
+- **[FEAT] Save a Ship Setup for the Game** (`shared/game-setup.ts`,
+  `sandbox/setup-saver.ts`)
+  - **Mechanism**: an admin saves the ships, mount points, part layouts and flight
+    of the sandbox for every player, sees all versions, and brings one back.
+  - **Control Planes**: `GET /game-setup`, `/admin/game-setups`; table
+    `game_setups` (migration `0015_game_setups.sql`);
+    `js/modules/config/saved-setup.ts` loads it before the game reads the ships.
+  - **Invariants & Config**: the server checks right, second factor, slider limits
+    and pictures. Versions are never changed. A setup that does not fit counts as
+    none, and the game's own files apply. The start waits one second at most.
+  - **Status**: complete.
+
+#### System Boundaries (v0.80.0)
+
+- **[BOUNDARY] A Saved Setup Stands Over the Files**
+  - **Limitation**: later changes of `data/ship-appearance.json` and
+    `data/ship-flight.json` reach players only after a new save or a return to
+    the game's own files.
+  - **Enforcement**: "Use the Game's Own Files" in the sandbox.
+
 ### [v0.79.0] - 2026-12-26
 
 #### Features & Architecture (v0.79.0)
