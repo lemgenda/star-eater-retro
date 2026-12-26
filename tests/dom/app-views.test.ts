@@ -213,6 +213,18 @@ describe('BestScoreBadge', () => {
     expect(holder().dataset['rank']).toBe('veteran');
   });
 
+  it('writes the record in words on the right screen and says whether the server answers', async () => {
+    const answers: boolean[] = [];
+    const badge = (board: BestScoreBoard): BestScoreBadge => new BestScoreBadge(node(), number(), board, () => null, rookie, (reached) => answers.push(reached));
+    await badge({ online: true, board: () => Promise.resolve([{ ...entry, pilotRank: 'ace' }]) }).update();
+    expect(byId('cockpit-best', HTMLElement).textContent).toBe('Best score: 9000');
+    expect(byId('cockpit-holder', HTMLElement).textContent).toBe('Ace NOVA');
+    await badge({ online: true, board: () => Promise.reject(new LeaderboardError('offline', 'down')) }).update();
+    await badge({ online: true, board: () => Promise.reject(new LeaderboardError('rejected', 'no')) }).update();
+    expect(answers).toEqual([true, false, true]);
+    expect(byId('cockpit-best', HTMLElement).textContent).toBe('');
+  });
+
   it('rethrows errors that are not leaderboard errors', async () => {
     const broken = { online: true, board: () => Promise.reject(new TypeError('bug')) };
     await expect(new BestScoreBadge(node(), number(), broken, () => null, rookie).update()).rejects.toThrow(TypeError);

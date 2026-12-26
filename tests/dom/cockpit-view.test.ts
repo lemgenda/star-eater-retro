@@ -5,6 +5,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { CockpitView } from '../../js/modules/ui/cockpit/cockpit-view.ts';
+import { showLamps } from '../../js/modules/ui/cockpit/console-lamps.ts';
 import { StartWindow } from '../../js/modules/ui/cockpit/start-window.ts';
 import { byId } from '../../js/modules/ui/dom.ts';
 import { setLocale } from '../../js/modules/ui/i18n.ts';
@@ -106,6 +107,22 @@ describe('CockpitView', () => {
   });
 });
 
+describe('console lamps', () => {
+  const label = (): string => button('intro-endless').querySelector('.button-label')?.textContent ?? '';
+  const texts = (): (boolean | string)[] => ['cockpit-offline', 'start-offline'].map((id) => byId(id, HTMLElement).hidden);
+
+  it('lights amber for a guest, red without the server, and nothing for a player', () => {
+    showLamps({ guest: true, offline: false });
+    expect([button('intro-endless').dataset['lamp'], label()]).toEqual(['amber', 'Survival, needs an account']);
+    expect(texts()).toEqual([true, true]);
+    showLamps({ guest: true, offline: true });
+    expect([button('intro-endless').dataset['lamp'], label()]).toEqual(['red', 'Survival, no connection to the server']);
+    expect(texts()).toEqual([false, false]);
+    showLamps({ guest: false, offline: false });
+    expect([button('intro-endless').dataset['lamp'], label()]).toEqual([undefined, 'Survival']);
+  });
+});
+
 describe('StartWindow', () => {
   const setup = () => {
     const lit: (string | null)[] = [];
@@ -126,6 +143,13 @@ describe('StartWindow', () => {
     button('cockpit-pilot').click();
     expect([window.isOpen, document.activeElement?.id]).toEqual([true, 'start-tab-pilot']);
     expect(lit).toEqual(['pilot', 'map', null, 'pilot']);
+  });
+
+  it('stays closed after a run without taking the focus', () => {
+    const { window, lit } = setup();
+    button('intro-start').focus();
+    window.rest();
+    expect([window.isOpen, document.activeElement?.id, lit.at(-1)]).toEqual([false, 'intro-start', null]);
   });
 
   it('changes pages with the arrow keys and closes with Escape, except in the list', () => {

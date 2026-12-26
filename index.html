@@ -245,7 +245,7 @@
     <dialog id="dlg-intro" class="cockpit" data-view="list" aria-labelledby="intro-title">
       <div class="cockpit-picture" aria-hidden="true"></div>
       <button type="button" class="cockpit-side" id="cockpit-map" data-side="map" aria-expanded="false" aria-controls="start-window"><b data-i18n="map.heading">Campaign map</b> <span id="cockpit-map-best"></span></button>
-      <button type="button" class="cockpit-side" id="cockpit-pilot" data-side="pilot" aria-expanded="false" aria-controls="start-window"><b data-i18n="hud.pilot">Pilot</b> <span id="cockpit-pilot-name"></span></button>
+      <button type="button" class="cockpit-side" id="cockpit-pilot" data-side="pilot" aria-expanded="false" aria-controls="start-window"><b data-i18n="hud.pilot">Pilot</b> <span id="cockpit-pilot-name"></span> <span id="cockpit-best"></span> <span id="cockpit-holder"></span> <span class="cockpit-warning" id="cockpit-offline" hidden data-i18n="console.offline">No connection to the server</span></button>
       <div class="cockpit-plate" aria-hidden="true"></div>
       <div class="cockpit-logo" aria-hidden="true"></div>
       <section class="start-window" id="start-window" aria-labelledby="intro-title" tabindex="-1" autofocus>
@@ -268,6 +268,7 @@
             <label for="intro-assist" data-i18n="intro.assist">Assist mode (slower game, 2 extra lives, separate boards)</label>
           </p>
           <p class="form-error" id="intro-saves-error" role="alert"></p>
+          <p class="cockpit-warning" id="start-offline" hidden data-i18n="console.offlineNote">No connection to the server. Signing in, shared scores and saved games do not work now. You can still play the campaign.</p>
           <button type="button" class="start-santa" id="intro-santa" hidden data-i18n="santa.heading">Santa Adventure</button>
           <p class="start-note"><span id="intro-account" hidden></span> <span id="intro-name-hint" data-i18n="intro.nameHint">1 to 12 letters, digits, spaces, - or _</span></p>
           <p class="start-note" data-i18n="intro.public">Names and scores on the shared leaderboard are public.</p>
@@ -279,7 +280,7 @@
       </section>
       <div class="console-group" role="group" data-console="modes" aria-label="Game modes" data-i18n-label="console.modes">
         <button type="button" class="console-button" id="intro-start" data-icon="campaign" data-tone="gold"><span class="button-label" data-i18n="mode.campaign">Campaign</span></button>
-        <button type="button" class="console-button" id="intro-endless" data-icon="survival" data-tone="gold"><span class="button-label" data-i18n="mode.survival">Survival</span></button>
+        <button type="button" class="console-button" id="intro-endless" data-icon="survival" data-tone="gold"><span class="button-label" data-i18n="mode.survival">Survival</span><span class="button-lamp" aria-hidden="true"></span></button>
         <button type="button" class="console-button" id="console-home-team" aria-disabled="true" data-icon="hotseat-coop" data-tone="gold"><span class="button-label" data-i18n="mode.homeTeam">Home Team, coming later</span></button>
         <button type="button" class="console-button" id="console-team" aria-disabled="true" data-icon="network-coop" data-tone="gold"><span class="button-label" data-i18n="mode.team">Team, coming later</span></button>
         <button type="button" class="console-button" id="console-skynet" aria-disabled="true" data-icon="skynet" data-tone="gold"><span class="button-label" data-i18n="mode.skynet">SkyNet, coming later</span></button>

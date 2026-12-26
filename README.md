@@ -36,6 +36,49 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.89.0] - 2026-12-26
+
+#### Features & Architecture (v0.89.0)
+
+- **[FEAT] UI: Best Score and Its Holder in the Cockpit**
+  (`js/modules/ui/best-score-badge.ts`, `index.html`)
+  - **Mechanism**: `BestScoreBadge.render` writes the best campaign score and
+    the rank and name of its holder on the right screen of the cockpit, next to
+    the top bar, and again after a language change.
+  - **Control Planes**: `#cockpit-best`, `#cockpit-holder`.
+  - **Invariants & Config**: strings `console.best` and `console.pilotName`.
+    Without a shared score the best score of the device shows. The list view and
+    a sideways phone have no side screens, so they do not show it.
+  - **Status**: `ACTIVE`
+- **[FEAT] UI: Warning Lamps on the Start Screen**
+  (`js/modules/ui/cockpit/console-lamps.ts`, `js/main.ts`)
+  - **Mechanism**: `showLamps` lights amber on Survival for a guest, who needs an
+    account, and red when the server does not answer. The name of the button
+    says the same in words, and a red lamp with a text stands on the right
+    screen and in the start window.
+  - **Control Planes**: `#intro-endless[data-lamp]`, `#cockpit-offline`,
+    `#start-offline`.
+  - **Invariants & Config**: no lamp before the first answer about the account,
+    and none in a build without a server. The answer of the leaderboard and the
+    events `offline` and `online` of the browser decide; coming back from a run
+    asks again.
+  - **Status**: `ACTIVE`
+- **[FEAT] UI: The Start Window Stays Closed After a Run**
+  (`js/modules/ui/cockpit/start-window.ts`, `js/main.ts`)
+  - **Mechanism**: `StartWindow.rest` closes it without moving the focus before
+    the start screen returns. It opens by itself only when the page loads.
+  - **Control Planes**: `#cockpit-pilot`, `#cockpit-map`.
+  - **Invariants & Config**: the list view always shows its content.
+  - **Status**: `ACTIVE`
+- **[FEAT] Build: 26 Unused Button Pictures Removed**
+  (`assets/images/styles/futuristic/hud/icon-buttons/`)
+  - **Mechanism**: 13 icon buttons, normal and hover, which the console of the
+    cockpit replaced in v0.82.0, are deleted at the request of the owner.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: 700 files, 39.79 MiB, and 594 provenance records
+    remain.
+  - **Status**: `ACTIVE`
+
 ### [v0.88.0] - 2026-12-26
 
 #### Features & Architecture (v0.88.0)

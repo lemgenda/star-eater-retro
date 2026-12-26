@@ -5,12 +5,12 @@ import { describe, expect, it } from 'vitest';
 const DIR = join(process.cwd(), 'assets/images/styles/futuristic/hud/icon-buttons');
 /**
  * No window uses these pictures since the green windows (v0.85.0): their
- * buttons carry words, and the console paints its own. They wait for the
- * owner's word before they go.
+ * buttons carry words, and the console paints its own. The owner had 13
+ * others deleted in v0.89.0; these wait for the owner's word.
  */
 const names = [
-  'admin-settings', 'campaign', 'close', 'continue', 'finish-game', 'game-manual', 'game-settings', 'game-specs', 'game-tips', 'hangar', 'high-scores', 'hotseat-coop', 'load-game', 'log-in',
-  'log-out', 'network-coop', 'profile', 'register', 'replay', 'reset', 'resume', 'save-game', 'skynet', 'skynet-home-team', 'skynet-team', 'survival',
+  'close', 'continue', 'finish-game', 'game-settings', 'hangar', 'log-in',
+  'log-out', 'register', 'replay', 'reset', 'resume', 'save-game', 'survival',
 ];
 
 describe('Futuristic icon-button pictures', () => {

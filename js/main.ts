@@ -55,6 +55,7 @@ import { showFatal } from './modules/ui/fatal-error.ts';
 import { SurvivalGate } from './modules/ui/survival-gate.ts';
 import { ChoicePopup } from './modules/ui/choice-popup.ts';
 import { ModeLauncher } from './modules/ui/mode-launcher.ts';
+import { showLamps } from './modules/ui/cockpit/console-lamps.ts';
 import type { StartWindow } from './modules/ui/cockpit/start-window.ts';
 import { hangarLevels, hangarView, loadEndlessRun } from './modules/endless/endless-run.ts';
 import { HighScoreModal } from './modules/ui/high-score-modal.ts';
@@ -170,8 +171,15 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
   const greet = (): void => {
     startWindow.greet({ name: byId('intro-name', HTMLInputElement).value.trim(), rank: ownRank(), bestLevel: loadMeta(storage).bestLevel });
   };
+  // The first answer about the account is still to come: no lamp before it.
+  let accountKnown = url === '';
+  let serverAnswers = true;
+  const lightLamps = (): void => {
+    showLamps({ guest: accountKnown && survivalGate.closed, offline: url !== '' && !serverAnswers });
+  };
   const syncIntroProgress = (): void => {
     survivalGate.sync();
+    lightLamps();
     levelMap.render(loadMeta(storage));
     greet();
   };
@@ -269,6 +277,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
         accountBar?.render();
         introName?.sync();
         greet();
+        best.render();
       },
     });
   };
@@ -496,6 +505,13 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
     settingsModal.render();
     detach(modals.open(settingsModal.dialog, { dismissable: true }), 'settings.openRejected');
   };
+  // The start window opens by itself only when the page loads.
+  const backToTitle = (): Promise<void> => {
+    startWindow.rest();
+    // Perhaps the server answers again.
+    if (!serverAnswers) detach(best.update(), 'best.updateRejected');
+    return showIntro();
+  };
   const pauseWindow = new PauseWindow({
     modals,
     session,
@@ -509,7 +525,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
     say: (message) => {
       announcer.say(message);
     },
-    backToTitle: () => showIntro(),
+    backToTitle,
   });
   const togglePause = (): void => {
     pauseWindow.open();
@@ -599,14 +615,24 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
       Date.now(),
     );
   };
-  const best = new BestScoreBadge(byId('global-best', HTMLElement), byId('global-best-number', HTMLElement), leaderboard, () => deviceBest(storage), (name) => (name === accountBar?.account?.nickname ? ownRank() : 'rookie'));
+  const best = new BestScoreBadge(byId('global-best', HTMLElement), byId('global-best-number', HTMLElement), leaderboard, () => deviceBest(storage), (name) => (name === accountBar?.account?.nickname ? ownRank() : 'rookie'), (reached) => {
+    serverAnswers = reached;
+    lightLamps();
+  });
+  window.addEventListener('offline', () => {
+    serverAnswers = false;
+    lightLamps();
+  });
+  window.addEventListener('online', () => {
+    detach(best.update(), 'best.updateRejected');
+  });
   const runEnd = new RunEndDialogs({
     modals,
     session,
     scoreSubmitted: () => {
       detach(best.update(), 'best.updateRejected');
     },
-    backToTitle: () => showIntro(),
+    backToTitle,
     again: (mode) => {
       beginPlay();
       return play(mode);
@@ -780,7 +806,10 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow): 
 
   applySettings();
   detach(best.update(), 'best.updateRejected');
-  detach(accountBar?.start(), 'accounts.startRejected');
+  detach(accountBar?.start().then(() => {
+    accountKnown = true;
+    lightLamps();
+  }), 'accounts.startRejected');
   leaderboard.retryPending().then(
     (sent) => {
       if (sent > 0) logger.info('leaderboard.pendingSent', { sent });

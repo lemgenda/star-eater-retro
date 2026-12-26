@@ -505,9 +505,9 @@ Order of building, one pull request each:
       phones (v0.82.1).
 - [x] A larger play field: gauges beside it in wide windows, above it in squarer
       ones (owner, 2026-12-26; v0.83.0).
-- [ ] Record holder on the right screen, amber lamp for guests on Survival, red
+- [x] Record holder on the right screen, amber lamp for guests on Survival, red
       lamp without a connection, the start window closed after a run, and the 26
-      unused button pictures deleted (owner, 2026-12-26).
+      unused button pictures deleted (owner, 2026-12-26; v0.89.0).
 - [ ] Landscape for the entire game on phones and tablets, windows too. This
       replaces upright windows. Safari on iPhone cannot lock, so it gets the
       request to turn the phone.
