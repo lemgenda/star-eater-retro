@@ -60,6 +60,16 @@ describe('ready pilot navigation', () => {
     }
   });
 
+  it('opens every link to another page in a safe new tab, so that no run or form is lost', () => {
+    load('index.html');
+    const links = [...document.querySelectorAll('a[href$=".html"]')];
+    expect(links.map((link) => link.getAttribute('href'))).toContain('legal.html');
+    for (const link of links) {
+      expect(link.getAttribute('target'), link.outerHTML).toBe('_blank');
+      expect(link.getAttribute('rel')?.split(/\s+/), link.outerHTML).toContain('noopener');
+    }
+  });
+
   it('keeps the start-screen actions in the requested groups', () => {
     load('index.html');
     const intro = document.querySelector('#intro-form');

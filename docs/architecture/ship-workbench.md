@@ -15,6 +15,8 @@ The sandbox draws with the modules of the game and keeps only its controls:
   Game"; they are not part of an exported configuration.
 - `sandbox/weapon-numbers.ts` reads the upgrade sliders from the mastery tracks
   in `data/arsenal.json`.
+- `sandbox/bot-combat.ts` passes every hit of a bot to the damage rule of the
+  game. Absorption, repair and armour belong to a Survival run and are left out.
 - The ship has the size of `data/game.json` at every rank.
 
 ## Flight configuration

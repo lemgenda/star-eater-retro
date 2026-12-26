@@ -265,8 +265,8 @@ is still open here.
 ### Phase 9. Sandbox and staff tools
 
 - [x] Three export buttons in one row, with Import and Reset below.
-- [ ] Bot controls: hull, shield, projectile, beam and Ion Pulse values change
-      the real result, including an empty and a switched-off shield.
+- [x] Bot controls: hull, shield, projectile, beam and Ion Pulse values change
+      the real result, including an empty and a switched-off shield (v0.76.11).
 - [ ] Ship editor: move single modules and change their order, without moving
       the points where shots start.
 - [ ] Boss showroom: every boss, phase and attack in three styles.
@@ -274,7 +274,7 @@ is still open here.
 - [ ] Sandbox button for signed-in staff, in a new tab.
 - [ ] Saving a configuration for the game: checked on the server, admins only,
       with a log and a way back.
-- [ ] Links to documents and files open in a new tab, safely.
+- [x] Links to documents and files open in a new tab, safely (v0.76.11).
 - [ ] Layout on desktop and phone, and long tasks in the console.
 - [ ] Moderators and admins set the rank of a player in Staff tools (owner,
       2026-12-26). To decide: whether a rank set by hand also unlocks what an
