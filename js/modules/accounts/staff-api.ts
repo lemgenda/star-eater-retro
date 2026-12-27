@@ -17,6 +17,7 @@ import {
   type StaffUser,
   type StaffUserDetail,
 } from '../../../shared/accounts-contract.ts';
+import type { AccountToken } from '../../../shared/account-tokens.ts';
 import type { ApiTransport } from './api-transport.ts';
 import type { PasswordProver } from './password-proof-client.ts';
 import type { GivenRank } from '../../../shared/pilot-rank.ts';
@@ -78,6 +79,11 @@ export class StaffApi {
   /** Give a rank by hand; null brings the earned one back. */
   setRank(id: string, rank: GivenRank | null): Promise<StaffUserDetail> {
     return this.#t.request(`${user(id)}/rank`, staffUserDetailSchema, { rank }, 'PUT');
+  }
+
+  /** Give one token; a `conflict` when the player holds the most already. */
+  gift(id: string, token: AccountToken): Promise<StaffUserDetail> {
+    return this.#t.request(`${user(id)}/gift`, staffUserDetailSchema, { token });
   }
 
   async deleteUser(id: string): Promise<void> {

@@ -51,6 +51,8 @@ export class SceneDirector {
   #line: Promise<unknown> = Promise.resolve();
   /** The short scenes of this level that a full scene has replaced. */
   readonly #replaced = new Set<Scene>();
+  /** Bosses whose last stand was announced. */
+  readonly #lastStands = new Set<BossId>();
   #running = false;
   /** Skipping stops everything that waits, too. */
   #skipped = false;
@@ -105,6 +107,7 @@ export class SceneDirector {
   attach(world: World): () => void {
     this.#running = true;
     this.#replaced.clear();
+    this.#lastStands.clear();
     const play = (boss: BossId, moment: BossMoment): void => {
       detach(this.show(bossScene(boss, moment), caption(world, boss, moment)).then((shown) => {
         if (shown && moment !== 'defeat-intro') this.#replaced.add(moment);
@@ -114,12 +117,16 @@ export class SceneDirector {
       world.events.on('boss:intro', ({ boss }) => {
         // One arrival for a fight against several bosses.
         this.#replaced.clear();
+        this.#lastStands.delete(boss);
         if (boss === world.run.plan.bosses[0]) play(boss, 'intro');
       }),
       world.events.on('boss:critical', ({ boss }) => {
+        this.#lastStands.add(boss);
         play(boss, 'defeat-intro');
       }),
       world.events.on('boss:defeated', ({ boss }) => {
+        // A blow that skipped the last stand: both scenes, one after the other.
+        if (!this.#lastStands.delete(boss)) play(boss, 'defeat-intro');
         play(boss, 'defeat');
       }),
       world.events.on('level:started', () => {

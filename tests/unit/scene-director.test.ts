@@ -108,6 +108,41 @@ describe('scene director', () => {
     expect(director.busy).toBe(false);
   });
 
+  it('plays the last stand and the fall after a blow that skipped the last stand', async () => {
+    const { director, played, end } = setup();
+    const world = newWorld({ invincible: true, startLevel: 15, seed: 3 });
+    const stop = director.attach(world);
+    run(world, 4, botInput);
+    await settled();
+    end();
+    await settled();
+    const boss = world.bosses[0];
+    if (boss === undefined) throw new Error('no boss');
+    boss.transition = 0;
+    boss.hp = boss.maxHp * 0.06;
+    damageBossBy(world, boss, boss.maxHp);
+    run(world, 0.1);
+    await settled();
+    expect(played).toEqual(['meteorCommander-intro', 'meteorCommander-defeat-intro']);
+    end();
+    await settled();
+    expect(played.slice(2)).toEqual(['meteorCommander-defeat']);
+    end();
+    await settled();
+    expect(director.busy).toBe(false);
+    // The next fight against it announces its last stand anew.
+    world.events.emit('boss:critical', { boss: 'meteorCommander' });
+    world.events.emit('boss:intro', { boss: 'meteorCommander', mini: false });
+    world.events.emit('boss:defeated', { boss: 'meteorCommander', reward: null, score: 0, pos: { x: 0, y: 0 }, size: 1, last: true });
+    for (let scene = 0; scene < 4; scene++) {
+      await settled();
+      end();
+    }
+    await settled();
+    expect(played.slice(-2)).toEqual(['meteorCommander-defeat-intro', 'meteorCommander-defeat']);
+    stop();
+  });
+
   it('fetches only the films that a level or the next one can need', () => {
     expect(filmsAhead(newWorld({ startLevel: 3 }))).toEqual(['game-over']);
     expect(filmsAhead(newWorld({ startLevel: 14 }))).toEqual(['game-over', 'meteorCommander-intro']);

@@ -25,6 +25,16 @@ export async function tokensOf(db: SqlDatabase, userId: string): Promise<TokenPu
   return { save: parsed.save_tokens, load: parsed.load_tokens, pilot: parsed.pilot_tokens };
 }
 
+/** Add one token; false when the account holds the maximum. */
+export async function addToken(db: SqlDatabase, userId: string, kind: TokenKind): Promise<boolean> {
+  const c = COLUMN[kind];
+  const added = await db
+    .prepare(`UPDATE profiles SET ${c.held} = ${c.held} + 1 WHERE user_id = ? AND ${c.held} < ?`)
+    .bind(userId, TOKEN_MAX[kind])
+    .run();
+  return added.meta.changes === 1;
+}
+
 /** Gains this run may still report for `kind`, given its proven play time in whole seconds. */
 const gainsAllowed = (kind: TokenKind, playS: number): number => Math.floor(playS / Math.floor(TOKEN_GAIN_SECONDS[kind]));
 
@@ -39,11 +49,7 @@ export async function gainToken(db: SqlDatabase, userId: string, runId: string, 
     .bind(runId, userId, gainsAllowed(kind, playS))
     .run();
   if (counted.meta.changes !== 1) return false;
-  const added = await db
-    .prepare(`UPDATE profiles SET ${c.held} = ${c.held} + 1 WHERE user_id = ? AND ${c.held} < ?`)
-    .bind(userId, TOKEN_MAX[kind])
-    .run();
-  return added.meta.changes === 1;
+  return addToken(db, userId, kind);
 }
 
 type SpentKind = Exclude<TokenKind, 'pilot'>;
@@ -53,10 +59,4 @@ export async function spendToken(db: SqlDatabase, userId: string, kind: SpentKin
   const c = COLUMN[kind];
   const spent = await db.prepare(`UPDATE profiles SET ${c.held} = ${c.held} - 1 WHERE user_id = ? AND ${c.held} > 0`).bind(userId).run();
   return spent.meta.changes === 1;
-}
-
-/** Give a token back after a spend whose write did not happen. */
-export async function refundToken(db: SqlDatabase, userId: string, kind: SpentKind): Promise<void> {
-  const c = COLUMN[kind];
-  await db.prepare(`UPDATE profiles SET ${c.held} = ${c.held} + 1 WHERE user_id = ? AND ${c.held} < ?`).bind(userId, TOKEN_MAX[kind]).run();
 }

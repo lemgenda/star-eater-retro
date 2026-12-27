@@ -45,7 +45,7 @@ export async function pilotPortrait(page: Page, painted: readonly VisualStyleId[
   check(await page.locator('#profile-avatar svg').count() === 1, `${label}: no creature before the first pilot`);
   await page.click('#profile-reroll');
   await page.waitForSelector('#profile-avatar img');
-  const pilotTokens = await page.locator('[data-token="pilot"] .locker-count').textContent();
+  const pilotTokens = await page.locator('#profile-locker [data-token="pilot"] .locker-count').textContent();
   check(pilotTokens?.startsWith('0') === true, `${label}: the new pilot took no token from the Footlocker: ${pilotTokens ?? ''}`);
   for (const style of VISUAL_STYLE_IDS) {
     await page.selectOption('#profile-style', style);
@@ -80,7 +80,7 @@ export async function pilotPortrait(page: Page, painted: readonly VisualStyleId[
       await page.click('#portrait-full');
       check(await page.evaluate(() => document.activeElement?.id) === 'profile-avatar', `${where}: the enlarged picture does not give the Profile back`);
       await page.click('#profile-tab-locker');
-      const tokens = await page.locator('.locker-count').allTextContents();
+      const tokens = await page.locator('#profile-locker .locker-count').allTextContents();
       const wide = await page.locator('#profile-locker .holo-body').evaluate((body) => body.scrollWidth > body.clientWidth + 1);
       check(tokens.map((text) => text.charAt(0)).join('').startsWith('201') && !wide, `${where}: the Footlocker shows ${tokens.join(', ')}${wide ? ' and is too wide' : ''}`);
       await page.screenshot({ path: join(shots, `${where.replace(/\W+/gu, '-')}-locker.png`) });

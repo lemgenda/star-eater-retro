@@ -1,6 +1,6 @@
 /**
  * Staff routes (design Sections 5 and 13, phase D). Moderators search
- * users, ban and unban, give ranks and hide scores; admins also change roles, invite
+ * users, ban and unban, give ranks and hide scores; admins also give tokens, change roles, invite
  * and delete users, send password resets, reset a second factor and read
  * the audit log. Every action is audited.
  */
@@ -15,6 +15,7 @@ import {
   type StaffUser,
   type StaffUserDetail,
 } from '../../../../shared/accounts-contract.ts';
+import { tokenGiftSchema } from '../../../../shared/account-tokens.ts';
 import { anonymiseAccount } from '../accounts/account-deletion.ts';
 import { audit } from '../accounts/audit.ts';
 import { checkEmailSend } from '../accounts/auth-limits.ts';
@@ -33,6 +34,7 @@ import {
   setScoreHidden,
   type StaffListRow,
 } from '../accounts/staff-queries.ts';
+import { accountTokens, giveToken } from '../accounts/token-gifts.ts';
 import { createPendingUser, findUserByEmailHash, getUser } from '../accounts/users.ts';
 import { HttpError, json } from '../services/http.ts';
 import { parse, sendLink, step, type AuthContext, type SignedIn } from './account-context.ts';
@@ -79,11 +81,13 @@ export async function userDetail(ctx: AuthContext): Promise<Response> {
   const actor = await requireStaff(ctx, 'moderate');
   const row = await target(ctx);
   const now = ctx.deps.now();
-  const full = actor.user.role === 'admin' ? await getUser(ctx.deps.db, row.id) : null;
+  const admin = actor.user.role === 'admin';
+  const full = admin ? await getUser(ctx.deps.db, row.id) : null;
   const ban = await activeBan(ctx.deps.db, row.id, now);
   const detail: StaffUserDetail = {
     ...toStaffUser(row),
     email: full?.email ?? null,
+    tokens: admin ? await accountTokens(ctx.deps.db, row.id, now) : null,
     ban,
     bans: (await banHistory(ctx.deps.db, row.id)).map((b) => ({
       reason: b.reason,
@@ -141,6 +145,19 @@ export async function changeRank(ctx: AuthContext): Promise<Response> {
   const now = ctx.deps.now();
   await setGivenRank(ctx.deps.db, row.id, rank, now);
   await audit(ctx.deps.db, actor.user.id, 'rank-change', row.id, now, { from: row.given_rank ?? 'automatic', to: rank ?? 'automatic' });
+  return userDetail(ctx);
+}
+
+/** POST /admin/users/:id/gift: one token, unless the player holds the most already. */
+export async function giftToken(ctx: AuthContext): Promise<Response> {
+  const actor = await requireStaff(ctx, 'manageUsers');
+  const row = await target(ctx);
+  assertOutranks(actor, row);
+  const { token } = await parse(ctx.request, tokenGiftSchema);
+  if (row.status !== 'active') throw new HttpError(409, 'conflict', 'Only active accounts get tokens');
+  const now = ctx.deps.now();
+  if (!(await giveToken(ctx.deps.db, row.id, token, now))) throw new HttpError(409, 'conflict', 'The player holds the most of this token');
+  await audit(ctx.deps.db, actor.user.id, 'token-gift', row.id, now, { token });
   return userDetail(ctx);
 }
 

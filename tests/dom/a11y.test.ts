@@ -75,8 +75,10 @@ describe('ready pilot navigation', () => {
   it('shows the sandbox to staff only, after their second factor', () => {
     load('index.html');
     const link = document.querySelector('#staff-sandbox');
-    expect(link?.closest('[hidden]')?.id).toBe('staff-tools');
+    expect(link?.closest('[hidden]')?.id).toBe('staff-sandbox');
     expect(link?.closest('dialog')?.id).toBe('dlg-staff');
+    // Below the tabs, not one of them: it leaves the window.
+    expect(link?.previousElementSibling?.lastElementChild?.id).toBe('staff-tab-security');
   });
 
   it('keeps the buttons of the console in the groups and the order of the owner', () => {

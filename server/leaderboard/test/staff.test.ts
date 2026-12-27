@@ -171,6 +171,51 @@ describe('ranks given by hand', () => {
   });
 });
 
+describe('tokens as gifts', () => {
+  const gift = (nickname: string, token: unknown): Promise<Response> => h.call('POST', `/admin/users/${idOf(nickname)}/gift`, { token });
+  const tokensOf = async (res: Response): Promise<unknown> => staffUserDetailSchema.parse(await res.json()).tokens;
+
+  it('add one of any kind, up to the most a player can hold, and go into the log', async () => {
+    sql(`UPDATE profiles SET save_tokens = 4, load_tokens = 0, pilot_tokens = 0 WHERE user_id = '${idOf('Player')}'`);
+    sql(`UPDATE users SET nickname_changed_at = ${String(h.deps.clock)} WHERE nickname = 'Player'`);
+    expect(await tokensOf(await gift('Player', 'save'))).toEqual({ save: 5, load: 0, nickname: 0, pilot: 0 });
+    expect(await tokensOf(await gift('Player', 'load'))).toEqual({ save: 5, load: 1, nickname: 0, pilot: 0 });
+    expect(await tokensOf(await gift('Player', 'nickname'))).toEqual({ save: 5, load: 1, nickname: 1, pilot: 0 });
+    expect(await tokensOf(await gift('Player', 'pilot'))).toEqual({ save: 5, load: 1, nickname: 1, pilot: 1 });
+    for (const token of ['save', 'nickname', 'pilot']) {
+      const refused = await gift('Player', token);
+      expect(refused.status, token).toBe(409);
+      expect(await errorOf(refused)).toBe('conflict');
+    }
+    expect(await tokensOf(await h.call('GET', `/admin/users/${idOf('Player')}`))).toEqual({ save: 5, load: 1, nickname: 1, pilot: 1 });
+    const { entries } = auditListSchema.parse(await (await h.call('GET', '/admin/audit')).json());
+    // Only what was given is in the log.
+    expect(entries.filter((e) => e.action === 'token-gift').map((e) => [e.actor, e.target, e.detail])).toEqual(
+      ['pilot', 'nickname', 'load', 'save'].map((token) => ['Boss', 'Player', `{"token":"${token}"}`]),
+    );
+  });
+
+  it('come from admins with their second factor only, and never go to an admin', async () => {
+    expect((await gift('Player', 'gold')).status).toBe(400);
+    expect((await gift('Boss', 'save')).status).toBe(403);
+    expect((await gift('Moddy', 'save')).status).toBe(200);
+    sql(`UPDATE users SET status = 'banned' WHERE nickname = 'Player'`);
+    expect((await gift('Player', 'save')).status).toBe(409);
+    sql(`UPDATE users SET status = 'active' WHERE nickname = 'Player'`);
+    h.cookie = '';
+    await h.call('POST', '/auth/login', { email: 'admin@example.com', password: PASSWORD });
+    expect(await errorOf(await gift('Player', 'save'))).toBe('mfaRequired');
+    h.cookie = '';
+    await h.call('POST', '/auth/login', { email: 'mod@example.com', password: PASSWORD });
+    await enrolStaff();
+    expect((await gift('Player', 'save')).status).toBe(403);
+    expect(await tokensOf(await h.call('GET', `/admin/users/${idOf('Player')}`))).toBeNull();
+    h.cookie = '';
+    await h.call('POST', '/auth/login', { email: 'player@example.com', password: PASSWORD });
+    expect((await gift('Player', 'save')).status).toBe(403);
+  });
+});
+
 describe('administration', () => {
   it('changes roles, ends the target sessions and never demotes oneself', async () => {
     const player = idOf('Player');

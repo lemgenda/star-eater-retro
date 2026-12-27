@@ -15,10 +15,16 @@ import { byId, setText } from './dom.ts';
 import { ProfileDialog } from './profile-dialog.ts';
 import { getLocale, t } from './i18n.ts';
 import type { ModalController } from './modal-controller.ts';
+import type { ItemPictures } from './item-pictures.ts';
 import type { StaffPanel } from './staff-panel.ts';
 import { StatsPanel } from './stats-panel.ts';
 import { StatsApi } from '../accounts/stats-api.ts';
 import { detach } from '../core/detach.ts';
+
+export interface AccountLook {
+  readonly style: () => VisualStyleId;
+  readonly pictures: Pick<ItemPictures, 'draw'>;
+}
 
 export class AccountBar {
   readonly #label = byId('intro-account', HTMLElement);
@@ -29,6 +35,7 @@ export class AccountBar {
   readonly #staffButton = byId('intro-staff', HTMLButtonElement);
   readonly #api: AccountsApi;
   readonly #modals: ModalController;
+  readonly #pictures: AccountLook['pictures'];
   #staff: Promise<StaffPanel> | null = null;
   readonly #onChange: (me: Me | null) => void;
   readonly #onProfile: (profile: Profile | null) => void;
@@ -42,7 +49,8 @@ export class AccountBar {
   #notified: Me | null | undefined = undefined;
 
   /**
-   * `style` is the one on show. `onChange` hears every sign-in and sign-out, for example to show admin
+   * `look` knows the style on show and draws items in it. `onChange` hears
+   * every sign-in and sign-out, for example to show admin
    * play tools; `onProfile` hears the profile after a sign-in and every
    * profile load or save (null when signed out), for the ship's look;
    * `onPilotToken` hears the tokens left after a new pilot.
@@ -50,7 +58,7 @@ export class AccountBar {
   constructor(
     apiBase: string,
     modals: ModalController,
-    style: () => VisualStyleId,
+    look: AccountLook,
     onChange: (me: Me | null) => void = () => undefined,
     onProfile: (profile: Profile | null) => void = () => undefined,
     onPilotToken: (left: number) => void = () => undefined,
@@ -63,6 +71,7 @@ export class AccountBar {
       onProfile(profile);
     };
     this.#modals = modals;
+    this.#pictures = look.pictures;
     const stats = new StatsPanel(new StatsApi(this.#api.transport));
     this.#dialogs = new AuthDialogs({
       api: this.#api,
@@ -82,7 +91,7 @@ export class AccountBar {
     this.#profile = new ProfileDialog({
       api: this.#api,
       modals,
-      style,
+      style: look.style,
       message: (text) => this.#dialogs.showMessage(text),
       onSignedOut: () => {
         this.#me = null;
@@ -202,7 +211,7 @@ export class AccountBar {
 
   async #loadStaff(): Promise<StaffPanel> {
     const [{ StaffPanel: Panel }, { StaffApi }] = await Promise.all([import('./staff-panel.ts'), import('../accounts/staff-api.ts')]);
-    return new Panel(new StaffApi(this.#api.transport, this.#api.prover), this.#modals);
+    return new Panel(new StaffApi(this.#api.transport, this.#api.prover), this.#modals, this.#pictures);
   }
 
   async #loadProfile(me: Me | null): Promise<void> {

@@ -755,7 +755,8 @@ counts while the player has saved no settings. When it does not start within
   outcome and no fairness rule.
 - Any key, click, tap or gamepad button ends a scene. The first 0.7 s ignore
   presses, which belong to the fight before.
-- A hit that takes a boss from above 5 % to 0 plays the defeat only.
+- A hit that takes a boss from above 5 % to 0 plays the defeat intro and then
+  the defeat, about 10 seconds together (owner, 2026-12-27).
 - "Cut scenes" in Settings (on at first) and Reduce motion switch them off. Then,
   and when a film does not start within 2.5 s, the short boss scenes of the
   phases above show as before.

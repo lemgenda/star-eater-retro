@@ -5,6 +5,7 @@
  * Free of DOM and Worker APIs.
  */
 import * as z from 'zod';
+import { accountTokensSchema } from './account-tokens.ts';
 import { LOCALES } from './locales.ts';
 import { customColourSchema, shipBaseSchema, shipDecalSchema } from './ship-colours.ts';
 import { weaponColoursSchema, weaponEffectsSchema } from './weapon-loadout.ts';
@@ -27,8 +28,6 @@ export const SETUP_SESSION_TTL_MS = 15 * MINUTE_MS;
 export const SESSION_TTL_MS = 30 * DAY_MS;
 /** Nickname changes (decision 10) and reservations (Section 13). */
 export const NICKNAME_CHANGE_INTERVAL_MS = 30 * DAY_MS;
-/** Nickname tokens an account keeps at most. */
-export const NICK_TOKEN_MAX = 1;
 export const NICKNAME_RESERVATION_MS = 30 * DAY_MS;
 
 const EMAIL_MAX = 254;
@@ -215,8 +214,6 @@ export type NextStep = z.infer<typeof nextStepSchema>['next'];
 export const AVATAR_SEED_MAX = 0xffff_ffff;
 const avatarSeedSchema = z.int().min(0).max(AVATAR_SEED_MAX);
 
-const tokenCount = z.int().min(0);
-
 /** GET /me/profile: the owner's own account and profile (design Section 9). */
 export const profileSchema = z.object({
   nickname: z.string(),
@@ -253,7 +250,7 @@ export const profileSchema = z.object({
   weaponColours: weaponColoursSchema.nullable().default(null),
   weaponEffects: weaponEffectsSchema.nullable().default(null),
   /** Every token the account holds, for the Footlocker. Added in v0.94.0, optional like the above. */
-  tokens: z.object({ save: tokenCount, load: tokenCount, nickname: tokenCount, pilot: tokenCount }).nullable().default(null),
+  tokens: accountTokensSchema.nullable().default(null),
 });
 
 /** PATCH /me/profile: any subset of the editable fields. */
@@ -370,6 +367,8 @@ export const staffUserListSchema = z.object({ users: z.array(staffUserSchema) })
 export const staffUserDetailSchema = staffUserSchema.extend({
   /** Shown to admins only. */
   email: z.string().nullable(),
+  /** The tokens the player holds, for admins only. Added in v0.96.0: a Worker that predates it sends none. */
+  tokens: accountTokensSchema.nullable().default(null),
   ban: z.object({ reason: z.string(), createdAt: isoTime, expiresAt: isoTime.nullable() }).nullable(),
   bans: z.array(
     z.object({ reason: z.string(), by: z.string().nullable(), createdAt: isoTime, expiresAt: isoTime.nullable(), liftedAt: isoTime.nullable() }),

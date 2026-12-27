@@ -87,6 +87,7 @@ const ACCOUNT_ROUTES: readonly AccountRoute[] = [
   accountRoute('POST', `/admin/users/(${UUID})/ban`, staff.ban),
   accountRoute('POST', `/admin/users/(${UUID})/unban`, staff.unban),
   accountRoute('PUT', `/admin/users/(${UUID})/rank`, staff.changeRank),
+  accountRoute('POST', `/admin/users/(${UUID})/gift`, staff.giftToken),
   accountRoute('POST', `/admin/users/(${UUID})/reset`, staff.sendReset),
   accountRoute('DELETE', `/admin/users/(${UUID})/mfa`, staff.resetMfa),
   accountRoute('POST', '/admin/scores/([0-9]{1,15})/hide', staff.hideScore),
