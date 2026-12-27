@@ -1,137 +1,225 @@
 /**
  * @vitest-environment jsdom
  *
- * The Futuristic parallax compositor owns six tile cells and refreshes the
- * generated layout when the simulation enters a new level.
+ * The parallax background: the pictures of a level in five layers on one
+ * canvas, painted once and only put together in a frame.
  */
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { World } from '../../js/modules/world/types.ts';
+import { LAYERS, type Composition } from '../../js/modules/ui/background-layers.ts';
+import { modernComposition } from '../../js/modules/ui/modern-background.ts';
 import { Parallax } from '../../js/modules/ui/parallax.ts';
 
-/** The pictures of one layer of Modern with their places. */
-function pictures(root: HTMLElement, layer: string): { url: string; at: string }[] {
-  const style = root.querySelector<HTMLElement>(`.modern-layer-${layer}`)?.style;
-  const places = style?.backgroundPosition.split(', ') ?? [];
-  return [...(style?.backgroundImage ?? '').matchAll(/url\("?([^")]+)"?\)/gu)].map((match, index) => ({ url: match[1] ?? '', at: places[index] ?? '' }));
+const SIZE = { width: 1000, height: 500 };
+const STYLES = ['retro', 'modern', 'futuristic'] as const;
+
+interface Drawn { readonly canvas: HTMLCanvasElement; readonly source: unknown; readonly args: readonly number[]; readonly blend: string; readonly alpha: number }
+
+/** Everything drawn on any canvas, in order. */
+let drawn: Drawn[] = [];
+let resize: (size: { width: number; height: number }) => void = () => undefined;
+let frames: (() => void)[] = [];
+let asked: string[] = [];
+
+beforeEach(() => {
+  drawn = [];
+  frames = [];
+  asked = [];
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(function (this: HTMLCanvasElement) {
+    const own: Record<string, unknown> = { canvas: this };
+    own['drawImage'] = (source: unknown, ...args: number[]) => {
+      drawn.push({ canvas: this, source, args, blend: String(own['globalCompositeOperation']), alpha: Number(own['globalAlpha']) });
+    };
+    own['createLinearGradient'] = () => ({ addColorStop: () => undefined });
+    return new Proxy(own, {
+      get: (target, key) => (typeof key === 'string' && key in target ? target[key] : () => undefined),
+    }) as unknown as CanvasRenderingContext2D & ImageBitmapRenderingContext & WebGLRenderingContext & WebGL2RenderingContext;
+  });
+  vi.stubGlobal('ResizeObserver', class {
+    constructor(tell: (entries: { contentRect: { width: number; height: number } }[]) => void) {
+      resize = (contentRect) => { tell([{ contentRect }]); };
+    }
+    observe(): void { resize(SIZE); }
+  });
+});
+
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+  delete document.body.dataset['style'];
+  document.body.className = '';
+});
+
+const settled = async (): Promise<void> => { for (let turn = 0; turn < 20; turn++) await Promise.resolve(); };
+
+/** A background in `style`, with its pictures loaded; `missing` ones cannot be. */
+async function backgroundOf(style: string, missing: (url: string) => boolean = () => false): Promise<{ root: HTMLElement; parallax: Parallax; canvas: HTMLCanvasElement }> {
+  document.body.dataset['style'] = style;
+  const root = document.createElement('div');
+  const parallax = new Parallax(root, {
+    load: (url) => {
+      asked.push(url);
+      return Promise.resolve(missing(url) ? null : { url, naturalWidth: 100, naturalHeight: 100 } as unknown as HTMLImageElement);
+    },
+    nextFrame: (run) => { frames.push(run); },
+  });
+  await settled();
+  const canvas = root.querySelector('canvas');
+  if (canvas === null) throw new Error('no canvas');
+  return { root, parallax, canvas };
 }
 
-/** The tiles of one layer of Retro or Futuristic that show a picture. */
-const shownTiles = (root: HTMLElement, style: string, layer: string): HTMLElement[] =>
-  [...root.querySelectorAll<HTMLElement>(`.${style}-layer-${layer} > *`)].filter((element) => element.style.backgroundImage !== 'none');
+const worldAt = (level: number, x = 640, y = 360): World =>
+  ({ run: { level }, config: { rules: { arena: { width: 1280, height: 720 } } }, player: { pos: { x, y } } }) as unknown as World;
 
-describe('Futuristic parallax compositor', () => {
-  it.each(['retro', 'futuristic'] as const)('holds the six tiles of %s in five layers, so five are blended and moved and not thirty', (style) => {
-    const root = document.createElement('div');
-    new Parallax(root);
-    const layers = [...root.querySelectorAll(`.${style}-background > *`)];
-    expect(layers.map((element) => element.className.split('-').at(-1))).toEqual(['base', 'stars', 'gas', 'galaxy', 'object']);
-    for (const layer of layers) expect(layer.querySelectorAll(`.${style}-tile`)).toHaveLength(6);
+/** The layers as last put together on the canvas on show. */
+const together = (canvas: HTMLCanvasElement): Drawn[] => drawn.filter((entry) => entry.canvas === canvas).slice(-LAYERS.length);
+
+/** How far each layer stands from where it rests, in pixels. */
+const shifts = (canvas: HTMLCanvasElement): number[][] => together(canvas).map(({ args }) => [(args[0] ?? 0) + 0.12 * SIZE.width, (args[1] ?? 0) + 0.12 * SIZE.height]);
+
+describe('the parallax background', () => {
+  it.each(STYLES)('puts five layers of %s together, the black ones by light only', async (style) => {
+    const { root, canvas } = await backgroundOf(style);
     expect(root.dataset['backgroundLevel']).toBe('0');
+    expect(together(canvas).map(({ blend }) => blend)).toEqual(['source-over', 'screen', 'screen', 'screen', 'source-over']);
+    expect(new Set(together(canvas).map(({ source }) => source)).size).toBe(5);
+    const counts = (canvas.dataset['pictures'] ?? '').split(' ').map(Number);
+    expect(counts[0]).toBe(6);
+    expect(counts[1]).toBe(style === 'modern' ? 2 : 6);
+    for (const count of counts) expect(count).toBeGreaterThan(0);
   });
 
-  it('holds the six cells of Modern in five layers, every picture whole', () => {
-    const root = document.createElement('div');
-    new Parallax(root);
-    expect([...root.querySelectorAll('.modern-background > *')].map((element) => element.className.split('-').at(-1))).toEqual(['base', 'stars', 'gas', 'galaxy', 'object']);
-    const base = pictures(root, 'base');
-    expect(new Set(base.map(({ url }) => url)).size).toBe(6);
-    expect(base.map(({ at }) => at)).toEqual(['8% 0%', '50% 0%', '92% 0%', '8% 100%', '50% 100%', '92% 100%']);
-    expect(pictures(root, 'stars')).toHaveLength(2);
-    // A cropped picture ends in a straight line across the arena.
-    const rules = readFileSync(join(process.cwd(), 'css/components/starfield.css'), 'utf8').split('}').filter((rule) => rule.includes('\n.modern-'));
-    expect(rules.length).toBeGreaterThan(5);
-    for (const rule of rules) expect(rule).not.toMatch(/background-size: (cover|100%)|mask/u);
-  });
-
-  it('guarantees visible gas, galaxy and object layers in Retro and Modern even when random picks omit every cell', () => {
-    const random = vi.spyOn(Math, 'random').mockReturnValue(0.99);
-    try {
-      for (const style of ['retro', 'modern'] as const) {
-        document.body.dataset['style'] = style;
-        const root = document.createElement('div');
-        new Parallax(root);
-        for (const layer of ['gas', 'galaxy', 'object'] as const) {
-          const visible = style === 'modern' ? pictures(root, layer) : shownTiles(root, style, layer);
-          expect(visible.length, `${style} should retain at least one visible ${layer} cell`).toBeGreaterThan(0);
-        }
-      }
-    } finally {
-      random.mockRestore();
-      delete document.body.dataset['style'];
-    }
-  });
-
-  it('draws one whole transparent sprite per object cell in every style', () => {
-    const root = document.createElement('div');
-    new Parallax(root);
-    for (const style of ['retro', 'futuristic'] as const) {
-      const shown = shownTiles(root, style, 'object');
-      expect(shown.length, style).toBeGreaterThan(0);
-      for (const element of shown) {
-        expect(element.style.backgroundImage, style).toMatch(new RegExp(`styles/${style}/background/spawnable-objects/[a-z-]+\\.webp`, 'u'));
-        const position = /^(\d+)% (\d+)%$/u.exec(element.style.backgroundPosition);
-        for (const percent of [Number(position?.[1]), Number(position?.[2])]) {
-          expect(percent, style).toBeGreaterThanOrEqual(15);
-          expect(percent, style).toBeLessThanOrEqual(85);
-        }
-      }
-    }
-    const objects = pictures(root, 'object');
-    expect(objects).toHaveLength(pictures(root, 'galaxy').length);
-    for (const { url, at } of objects) {
-      expect(url).toMatch(/styles\/modern\/background\/spawnable-objects\/[a-z-]+\.webp/u);
-      for (const percent of at.split(' ').map((part) => Number.parseFloat(part))) {
-        expect(percent).toBeGreaterThanOrEqual(5);
-        expect(percent).toBeLessThanOrEqual(95);
-      }
-    }
-    const starfield = readFileSync(join(process.cwd(), 'css/components/starfield.css'), 'utf8');
-    expect(starfield.match(/background-size: auto 50%;/gu)).toHaveLength(2);
-    expect(starfield).not.toContain('300% 300%');
-  });
-
-  it('regenerates the composition on level changes and updates parallax offsets', () => {
-    const root = document.createElement('div');
-    const parallax = new Parallax(root);
-    const world = {
-      run: { level: 7 },
-      config: { rules: { arena: { width: 1280, height: 720 } } },
-      player: { pos: { x: 960, y: 180 } },
-    } as unknown as World;
-
-    parallax.update(world);
-    expect(root.dataset['backgroundLevel']).toBe('7');
-    // Against the ship, the far layers slowest; the ground stands still.
-    const speeds = { retro: [5, 15, 25, 25], modern: [5, 15, 25, 25], futuristic: [5, 13, 25, 25] };
-    for (const [style, expected] of Object.entries(speeds)) {
-      const moved = [...root.querySelectorAll<HTMLElement>(`.${style}-background > *`)].map((element) => element.style.transform);
-      expect(moved, style).toEqual(['', ...expected.map((speed) => `translate3d(${(-speed / 2).toFixed(2)}px, ${(speed / 2).toFixed(2)}px, 0)`)]);
-    }
+  it('loads the pictures of the style on the page only', async () => {
+    const { parallax, canvas } = await backgroundOf('retro');
+    expect(asked.every((url) => url.includes('/styles/retro/'))).toBe(true);
+    asked = [];
+    document.body.dataset['style'] = 'modern';
     parallax.update(null);
-    expect(root.dataset['backgroundLevel']).toBe('7');
+    await settled();
+    expect(asked.length).toBeGreaterThan(0);
+    expect(asked.every((url) => url.includes('/styles/modern/'))).toBe(true);
+    expect(frames, 'a new style is there at once').toHaveLength(0);
+    // Back in the first style, the level looks as before.
+    asked = [];
+    const before = canvas.dataset['pictures'];
+    document.body.dataset['style'] = 'retro';
+    parallax.update(null);
+    document.body.dataset['style'] = 'modern';
+    parallax.update(null);
+    await settled();
+    expect(canvas.dataset['pictures']).toBe(before);
   });
 
-  it.each(['retro', 'modern', 'futuristic'])('changes %s layer by layer at the start of a level, never all pictures in one frame', (style) => {
-    const root = document.createElement('div');
-    const parallax = new Parallax(root);
-    const world = {
-      run: { level: 7 },
-      config: { rules: { arena: { width: 1280, height: 720 } } },
-      player: { pos: { x: 640, y: 360 } },
-    } as unknown as World;
-    const layers = (): string[] => [...root.querySelectorAll(`.${style}-background > *`)].map((element) => element.outerHTML);
-    let before = layers();
-    let changed = 0;
-    for (let frame = 0; frame < 20; frame++) {
-      parallax.update(world);
-      const after = layers();
-      const now = after.filter((html, index) => html !== before[index]).length;
-      expect(now).toBeLessThanOrEqual(1);
-      changed += now;
-      before = after;
+  it('moves the layers against the ship, the far ones slowest, and paints none again', async () => {
+    const speeds = { retro: [0, 5, 15, 25, 25], modern: [0, 5, 15, 25, 25], futuristic: [0, 5, 13, 25, 25] };
+    for (const style of STYLES) {
+      const { parallax, canvas } = await backgroundOf(style);
+      drawn = [];
+      parallax.update(worldAt(0, 1280, 0));
+      expect(drawn, style).toHaveLength(5);
+      expect(shifts(canvas).slice(1).every(([x, y]) => (x ?? 0) < 0 && (y ?? 0) > 0), style).toBe(true);
+      expect(shifts(canvas).map(([x, y]) => [Math.abs(Math.round(x ?? 0)), Math.round(y ?? 0)]), style).toEqual(speeds[style].map((speed) => [speed, speed]));
+      parallax.update(worldAt(0, 1280, 0));
+      expect(drawn, 'a ship that stands still costs nothing').toHaveLength(5);
     }
-    expect(changed).toBeGreaterThanOrEqual(3);
+  });
+
+  it('stands still with less motion', async () => {
+    const { parallax, canvas } = await backgroundOf('futuristic');
+    parallax.update(worldAt(0, 1280, 720));
+    document.body.classList.add('reduced-motion');
+    parallax.update(worldAt(0, 1280, 720));
+    for (const [x, y] of shifts(canvas)) expect([Math.round(x ?? 1), Math.round(y ?? 1)]).toEqual([0, 0]);
+  });
+
+  it.each(STYLES)('changes %s layer by layer at the start of a level, never all in one frame', async (style) => {
+    const { root, parallax } = await backgroundOf(style);
+    drawn = [];
+    parallax.update(worldAt(7));
+    expect(root.dataset['backgroundLevel']).toBe('7');
+    await settled();
+    const painted = (): number => new Set(drawn.map(({ canvas }) => canvas).filter((canvas) => canvas.className === '')).size;
+    let layers = 0;
+    let steps = 0;
+    for (; steps < 40; steps++) {
+      // The base of Futuristic goes over a spare canvas.
+      expect(painted()).toBeLessThanOrEqual(2);
+      layers += Math.min(1, painted());
+      drawn = [];
+      const run = frames.shift();
+      if (run === undefined) break;
+      run();
+    }
+    expect(layers).toBe(5);
+    expect(steps).toBeGreaterThan(8);
+  });
+
+  it('drops the pictures of a level that is over before they are loaded', async () => {
+    const { parallax, canvas } = await backgroundOf('retro');
+    parallax.update(worldAt(1));
+    parallax.update(worldAt(2));
+    await settled();
+    expect(frames).toHaveLength(1);
+    parallax.update(worldAt(3));
+    frames.shift()?.();
+    expect(frames, 'level 2 stops when level 3 comes').toHaveLength(0);
+    await settled();
+    expect(frames).toHaveLength(1);
+    expect(together(canvas)).toHaveLength(5);
+  });
+
+  it('leaves out a picture that cannot be loaded', async () => {
+    const { canvas } = await backgroundOf('retro', (url) => url.includes('stars'));
+    expect(canvas.dataset['pictures']).toMatch(/^6 0 /u);
+    expect(together(canvas)).toHaveLength(5);
+  });
+
+  it('has the size of its room, in whole pixels, and paints anew for another one', async () => {
+    const { canvas } = await backgroundOf('retro');
+    expect([canvas.width, canvas.height, canvas.style.width]).toEqual([1000, 500, '1000px']);
+    drawn = [];
+    resize({ width: 800.4, height: 450 });
+    expect([canvas.width, canvas.height, canvas.style.width]).toEqual([800, 450, '800px']);
+    expect(drawn.length).toBeGreaterThan(15);
+    drawn = [];
+    resize({ width: 800.4, height: 450 });
+    resize({ width: 0, height: 0 });
+    expect(drawn).toHaveLength(0);
+    // The pictures are not sharper than this.
+    resize({ width: 3840, height: 2160 });
+    expect(canvas.width).toBe(1920);
+  });
+});
+
+describe('the pictures of Modern', () => {
+  const urls = (composition: Composition, layer: (typeof LAYERS)[number]): string[] => composition.pictures[layer].map(({ url }) => url);
+
+  it('shows six different base pictures, each whole', () => {
+    const composition = modernComposition(() => 0.4);
+    expect(new Set(urls(composition, 'base')).size).toBe(6);
+    expect(composition.pictures.base.map(({ at }) => at)).toEqual([[0.08, 0], [0.5, 0], [0.92, 0], [0.08, 1], [0.5, 1], [0.92, 1]]);
+    // A cropped picture ends in a straight line across the arena.
+    for (const layer of LAYERS) {
+      for (const { fit, window, fade } of composition.pictures[layer]) {
+        expect(fit).toBeLessThan(1);
+        expect([window, fade]).toEqual([undefined, undefined]);
+      }
+    }
+  });
+
+  it('keeps gas, a galaxy and an object even when the random picks leave out every cell', () => {
+    for (const roll of [0, 0.5, 0.99]) {
+      const composition = modernComposition(() => roll);
+      for (const layer of ['gas', 'galaxy', 'object'] as const) expect(urls(composition, layer).length, layer).toBeGreaterThan(0);
+      expect(urls(composition, 'object')).toHaveLength(urls(composition, 'galaxy').length);
+      for (const { url, at } of composition.pictures.object) {
+        expect(url).toMatch(/styles\/modern\/background\/spawnable-objects\/[a-z-]+\.webp/u);
+        for (const share of at) {
+          expect(share).toBeGreaterThan(0.04);
+          expect(share).toBeLessThan(0.96);
+        }
+      }
+    }
   });
 });

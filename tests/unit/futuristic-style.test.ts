@@ -14,6 +14,8 @@ import { enemySpriteRotation } from '../../js/modules/render/entity-presenter.ts
 import { MOUNT_TABLES } from '../../js/modules/render/ship-mounts.ts';
 import { filmName } from '../../js/modules/scenes/film-shelf.ts';
 import { SCENE_IDS } from '../../js/modules/scenes/scene-ids.ts';
+import { LAYERS } from '../../js/modules/ui/background-layers.ts';
+import { TILE_LOOKS } from '../../js/modules/ui/tile-background.ts';
 
 const ROOT = process.cwd();
 const read = (...path: string[]): string => readFileSync(join(ROOT, ...path), 'utf8');
@@ -117,13 +119,7 @@ describe('Futuristic enemy avatar orientation', () => {
 });
 
 describe('combat readability in Futuristic', () => {
-  const starfield = read('css', 'components', 'starfield.css');
-  const light = (part: string): number => {
-    // A layer can have a rule of its own and share one with others.
-    const rule = [...starfield.matchAll(new RegExp(`\\n\\.futuristic-layer-${part} \\{([^}]*)\\}`, 'gu'))].map((match) => match[1] ?? '').join('');
-    return Number(/brightness\(([\d.]+)\)/u.exec(rule)?.[1] ?? 1) * Number(/opacity: ([\d.]+)/u.exec(rule)?.[1] ?? 1);
-  };
-  const lights = ['base', 'stars', 'gas', 'galaxy', 'object'].map(light);
+  const lights = LAYERS.map((id) => TILE_LOOKS.futuristic[id].brightness * TILE_LOOKS.futuristic[id].opacity);
 
   it('dims every background picture so its whitest pixel stays below every projectile', () => {
     // One dimming only: a second one over the whole starfield made the pictures nearly black.
@@ -139,7 +135,7 @@ describe('combat readability in Futuristic', () => {
   });
 
   it('keeps the still background pictures bright enough to be seen on a phone', () => {
-    expect(light('base')).toBeGreaterThanOrEqual(0.4);
+    expect(lights[0]).toBeGreaterThanOrEqual(0.4);
   });
 
   it('keeps every projectile at 3:1 or more against the arena background', () => {

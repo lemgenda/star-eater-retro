@@ -3,8 +3,7 @@
 
 /*
  * Futuristic 3D style (Stage 11): prepared sprites and layered
- * background tiles. The Stars, Gasses and Galaxy Objects layers are
- * composited over each base tile with screen blending to key out black.
+ * background tiles.
  */
 :root:has(> body[data-style="futuristic"]) {
   font-size: 125%;

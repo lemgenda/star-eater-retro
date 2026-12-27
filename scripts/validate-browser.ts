@@ -1545,7 +1545,7 @@ async function settleNotice(page: Page): Promise<void> {
 
 /** What a player can see and reach right now, read from layout rather than from markup alone. */
 async function inspectStage1(page: Page): Promise<{
-  tint: number; flash: number; effectNodes: number; notice: boolean; noticeAboveEffects: boolean; pause: boolean; mute: boolean;
+  tint: number; flash: number; effectNodes: number; effectShapes: number; notice: boolean; noticeAboveEffects: boolean; pause: boolean; mute: boolean;
   arenaReachable: boolean; hudReadable: boolean; retroCanvas: boolean; retroPainted: boolean; effectsPointerEvents: string | null;
 }> {
   return page.evaluate(() => {
@@ -1579,6 +1579,7 @@ async function inspectStage1(page: Page): Promise<{
     return {
       tint: opacityOf('rect[fill="#ff283c"]'),
       flash: opacityOf('rect[fill="#fff"]'),
+      effectShapes: document.querySelectorAll('.modern-effect:not([hidden])').length,
       effectNodes: (layer?.querySelector('svg')?.childElementCount ?? 0) + document.querySelectorAll('.modern-effect:not([hidden])').length,
       notice: !notice.hidden && getComputedStyle(notice).opacity === '1' && notice.textContent.trim() !== '' &&
         noticeBox.width > 0 && noticeBox.left >= 0 && noticeBox.right <= innerWidth,
@@ -1686,6 +1687,8 @@ async function stage1(browser: Browser, page: Page, origin: string, locale: stri
   };
   await page.setViewportSize({ width: 1280, height: 1040 });
   await startStage1Run(page, origin);
+  // Modern loads its object layer on demand and draws on the canvas until then.
+  await page.waitForSelector('.modern-object-layer', { state: 'attached' });
 
   const modernOverlay = await holdStage1Effects(page);
   const modern = await inspectStage1(page);
@@ -1733,7 +1736,7 @@ async function stage1(browser: Browser, page: Page, origin: string, locale: stri
   await page.click('#btn-mute');
   record(
     'Modern effects render with interactive HUD controls',
-    modern.effectNodes > 5 && modern.hudReadable && modern.pause && modern.mute && modern.effectsPointerEvents === 'none' &&
+    modern.effectNodes > 5 && modern.effectShapes > 5 && modern.hudReadable && modern.pause && modern.mute && modern.effectsPointerEvents === 'none' &&
       modern.arenaReachable && !modern.retroCanvas && !modernOverlay && mutedBefore !== mutedAfter,
     await shoot(page, 'modern-effects-and-hud'),
     { ...modern, canvasOverlay: modernOverlay, mutedBefore, mutedAfter },
@@ -2163,108 +2166,44 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     await startCampaign(page);
     await page.waitForTimeout(1800);
 
-    // Verify the live production background compositor, not only the DOM
-    // structure: every active tile image must decode, parallax speeds and
-    // direction must be ordered correctly, and reduced motion must stop drift.
+    // The live background: its pictures are there, it is seen behind the arena, it
+    // moves with the ship, and it stands still with less motion.
     const backgroundAudit = await page.evaluate(async (activeStyle) => {
       const failures: string[] = [];
-      const root = document.querySelector<HTMLElement>('.starfield');
-      if (root === null) return { failures: ['the live starfield root is missing'], decodedCount: 0, tileCount: 0 };
-      const styles = ['retro', 'modern', 'futuristic'] as const;
-      const active = root.querySelector<HTMLElement>(`.${activeStyle}-background`);
-      if (active === null || getComputedStyle(active).display === 'none') {
-        failures.push(activeStyle + ' background compositor is not visible');
-      }
-      for (const style of styles) {
-        const element = root.querySelector<HTMLElement>(`.${style}-background`);
-        if (element === null) failures.push(style + ' background compositor is missing');
-        else if (style !== activeStyle && getComputedStyle(element).display !== 'none') {
-          failures.push(style + ' background is visible while ' + activeStyle + ' is active');
-        }
-      }
-      // Every style has one element per layer: Modern paints its pictures on it, the others hold a tile for each.
-      const tiles = active === null ? [] : [active];
-      const picturesOf = (layer: string): string[] => [...(active?.querySelectorAll<HTMLElement>(`.${activeStyle}-layer-${layer}, .${activeStyle}-layer-${layer} > *`) ?? [])]
-        .flatMap((element) => [...getComputedStyle(element).backgroundImage.matchAll(/url\(["']?(.*?)["']?\)/gu)].flatMap((match) => match[1] ?? []));
-      const basePictures = picturesOf('base').length;
-      if (basePictures !== 6) failures.push(activeStyle + ' must render exactly six background base pictures; found ' + String(basePictures));
-      const layerClasses = ['base', 'stars', 'gas', 'galaxy', 'object'] as const;
-      const urls = new Set<string>();
-      let gasCount = 0;
-      let galaxyCount = 0;
-      let objectCount = 0;
-      for (const [index, tile] of tiles.entries()) {
-        for (const layer of layerClasses) {
-          const element = tile.querySelector<HTMLElement>(`.${activeStyle}-layer-${layer}`);
-          if (element === null) {
-            failures.push(activeStyle + ' tile ' + String(index + 1) + ' is missing ' + layer);
-            continue;
-          }
-          if (element.hidden || getComputedStyle(element).display === 'none') continue;
-          if (layer === 'gas') gasCount += 1;
-          if (layer === 'galaxy') galaxyCount += 1;
-          if (layer === 'object') objectCount += 1;
-          const pictures = picturesOf(layer);
-          if (pictures.length === 0) failures.push(activeStyle + ' background has no ' + layer + ' image');
-          for (const raw of pictures) urls.add(new URL(raw, location.href).href);
-        }
-      }
-      if (gasCount === 0) failures.push(activeStyle + ' has no visible gas layer');
-      if (galaxyCount === 0) failures.push(activeStyle + ' has no visible galaxy layer');
-      if (objectCount === 0) failures.push(activeStyle + ' has no visible galaxy-object layer');
-
-      const decoded: string[] = [];
-      for (const url of urls) {
-        try {
-          const response = await fetch(url);
-          if (!response.ok) throw new Error('HTTP ' + String(response.status));
-          const bitmap = await createImageBitmap(await response.blob());
-          if (bitmap.width < 1 || bitmap.height < 1) throw new Error('zero-sized decoded image');
-          bitmap.close();
-          decoded.push(url);
-        } catch (error) {
-          failures.push(activeStyle + ' background image failed to decode: ' + url + ' (' + String(error) + ')');
-        }
-      }
-      if (decoded.length === 0) failures.push(activeStyle + ' did not decode any background images');
-
+      const canvas = document.querySelector<HTMLCanvasElement>('.starfield > .starfield-canvas');
+      if (canvas?.checkVisibility() !== true) return { failures: [activeStyle + ' background is not visible'] };
+      const counts = (canvas.dataset['pictures'] ?? '').split(' ').map(Number);
+      if (counts[0] !== 6) failures.push(activeStyle + ' must show exactly six base pictures; found ' + String(counts[0]));
+      if (counts.length !== 5 || counts.some((count) => !(count > 0))) failures.push(activeStyle + ' background has a layer without a picture: ' + counts.join(' '));
+      const room = canvas.parentElement?.getBoundingClientRect();
+      const box = canvas.getBoundingClientRect();
+      if (room === undefined || Math.abs(room.width - box.width) > 1 || Math.abs(room.height - box.height) > 1) failures.push(activeStyle + ' background does not fill its room');
       const { player } = (window as unknown as { __STAR_EATER_TEST__: { world: () => { player: { pos: { x: number; y: number } } } } }).__STAR_EATER_TEST__.world();
-      Object.assign(player.pos, { x: 896, y: 468 });
-      for (let frame = 0; frame < 2; frame++) await new Promise(requestAnimationFrame);
-      const matrixFor = (layer: string): DOMMatrixReadOnly | null => {
-        const elements = active?.querySelectorAll<HTMLElement>(`.${activeStyle}-layer-${layer}`) ?? [];
-        const element = [...elements].find((candidate) =>
-          !candidate.hidden && getComputedStyle(candidate).display !== 'none',
-        );
-        if (element === undefined) return null;
-        const transform = getComputedStyle(element).transform;
-        return transform === 'none' ? null : new DOMMatrixReadOnly(transform);
+      // Read a copy: reading the canvas back would change how Chromium draws it.
+      const copy = document.createElement('canvas');
+      copy.width = canvas.width;
+      copy.height = canvas.height;
+      const ctx = copy.getContext('2d', { willReadFrequently: true });
+      if (ctx === null) throw new Error('Canvas 2D is not available for the background audit');
+      const seenAt = async (x: number, y: number): Promise<string> => {
+        for (let frame = 0; frame < 3; frame++) {
+          Object.assign(player.pos, { x, y });
+          await new Promise(requestAnimationFrame);
+        }
+        ctx.clearRect(0, 0, copy.width, copy.height);
+        ctx.drawImage(canvas, 0, 0);
+        return copy.toDataURL();
       };
-      const star = matrixFor('stars');
-      const gas = matrixFor('gas');
-      const galaxy = matrixFor('galaxy');
-      const magnitude = (matrix: DOMMatrixReadOnly | null): number => matrix === null ? -1 : Math.hypot(matrix.m41, matrix.m42);
-      if (star === null || gas === null || galaxy === null) {
-        failures.push(activeStyle + ' parallax layers must all have active transforms');
-      } else {
-        if (!(star.m41 < 0 && star.m42 < 0 && gas.m41 < 0 && gas.m42 < 0 && galaxy.m41 < 0 && galaxy.m42 < 0)) {
-          failures.push(activeStyle + ' parallax layers must move opposite positive player movement');
-        }
-        if (!(magnitude(star) < magnitude(gas) && magnitude(gas) < magnitude(galaxy))) {
-          failures.push(activeStyle + ' parallax speed order must be stars < gas < galaxy');
-        }
-      }
-
+      const left = await seenAt(200, 200);
+      const pixels = ctx.getImageData(0, 0, copy.width, copy.height).data;
+      let lit = 0;
+      for (let at = 0; at < pixels.length; at += 4) if (Math.max(pixels[at] ?? 0, pixels[at + 1] ?? 0, pixels[at + 2] ?? 0) > 16) lit += 1;
+      if (lit < pixels.length / 4 / 50) failures.push(activeStyle + ' background is nearly black: ' + String(lit) + ' lit pixels');
+      if (left === await seenAt(1080, 520)) failures.push(activeStyle + ' background does not move with the ship');
       document.body.classList.add('reduced-motion');
-      const reduced = ['stars', 'gas', 'galaxy', 'object'].map((layer) => {
-        const element = active?.querySelector<HTMLElement>(`.${activeStyle}-layer-${layer}`);
-        return element === null || element === undefined || element.hidden
-          ? true
-          : getComputedStyle(element).transform === 'none';
-      });
-      if (reduced.some((stopped) => !stopped)) failures.push(activeStyle + ' parallax must stop when reduced-motion is active');
+      if (await seenAt(200, 200) !== await seenAt(1080, 520)) failures.push(activeStyle + ' background must stand still with less motion');
       document.body.classList.remove('reduced-motion');
-      return { failures, decodedCount: decoded.length, tileCount: tiles.length };
+      return { failures };
     }, style);
     for (const failure of backgroundAudit.failures) problems.push(label + ': background audit: ' + failure);
     await page.screenshot({ path: join(SHOTS, label + '-production-background-' + style + '-desktop.png') });
