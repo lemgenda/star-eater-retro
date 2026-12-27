@@ -19,7 +19,7 @@ import {
 } from '../../../../shared/progress-contract.ts';
 import { loadProgress, mergeIntoProgress } from '../accounts/cloud-progress.ts';
 import { claimRun, getSave, listSaves, writeSave } from '../accounts/saves.ts';
-import { gainToken, refundToken, spendToken, tokensOf } from '../accounts/tokens.ts';
+import { addToken, gainToken, spendToken, tokensOf } from '../accounts/tokens.ts';
 import { HttpError, json } from '../services/http.ts';
 import { log } from '../services/log.ts';
 import { elapsedSeconds, issueResumeTicket, openTicket } from '../services/run-tickets.ts';
@@ -97,7 +97,7 @@ export async function putSave(ctx: AuthContext): Promise<Response> {
   if (manual && !(await spendToken(ctx.deps.db, user.id, 'save'))) throw new HttpError(409, 'noToken', 'No Save Token left');
   const revision = await writeSave(ctx.deps.db, user.id, record, body.revision, ctx.deps.now());
   if (revision === null) {
-    if (manual) await refundToken(ctx.deps.db, user.id, 'save');
+    if (manual) await addToken(ctx.deps.db, user.id, 'save');
     throw new HttpError(409, 'conflict', 'The slot changed on another device');
   }
   return json({ revision });

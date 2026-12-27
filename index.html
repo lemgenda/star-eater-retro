@@ -953,13 +953,16 @@
         <button type="button" class="holo-close" aria-label="Close" data-i18n-label="settings.close"></button>
       </div>
       <div class="holo-main">
-        <div class="holo-tabs" role="tablist" aria-orientation="vertical" aria-labelledby="staff-title">
-          <button type="button" role="tab" id="staff-tab-players" aria-controls="staff-search-page" aria-selected="true" autofocus data-i18n="staff.users">Players</button>
-          <button type="button" role="tab" id="staff-tab-scores" aria-controls="staff-scores-page" aria-selected="false" tabindex="-1" data-i18n="staff.tab.scores">Scores</button>
-          <button type="button" role="tab" id="staff-tab-invite" aria-controls="staff-invite-page" aria-selected="false" tabindex="-1" data-i18n="staff.tab.invite">Invite</button>
-          <button type="button" role="tab" id="staff-tab-audit" aria-controls="staff-audit-page" aria-selected="false" tabindex="-1" data-i18n="staff.audit">Audit log</button>
-          <button type="button" role="tab" id="staff-tab-tools" aria-controls="staff-tools" aria-selected="false" tabindex="-1" data-i18n="staff.tab.tools">Test tools</button>
-          <button type="button" role="tab" id="staff-tab-security" aria-controls="staff-security" aria-selected="false" tabindex="-1" data-i18n="staff.tab.security">Security</button>
+        <div class="holo-side">
+          <div class="holo-tabs" role="tablist" aria-orientation="vertical" aria-labelledby="staff-title">
+            <button type="button" role="tab" id="staff-tab-players" aria-controls="staff-search-page" aria-selected="true" autofocus data-i18n="staff.users">Players</button>
+            <button type="button" role="tab" id="staff-tab-scores" aria-controls="staff-scores-page" aria-selected="false" tabindex="-1" data-i18n="staff.tab.scores">Scores</button>
+            <button type="button" role="tab" id="staff-tab-invite" aria-controls="staff-invite-page" aria-selected="false" tabindex="-1" data-i18n="staff.tab.invite">Invite</button>
+            <button type="button" role="tab" id="staff-tab-audit" aria-controls="staff-audit-page" aria-selected="false" tabindex="-1" data-i18n="staff.audit">Audit log</button>
+            <button type="button" role="tab" id="staff-tab-tools" aria-controls="staff-tools" aria-selected="false" tabindex="-1" data-i18n="staff.tab.tools">Test tools</button>
+            <button type="button" role="tab" id="staff-tab-security" aria-controls="staff-security" aria-selected="false" tabindex="-1" data-i18n="staff.tab.security">Security</button>
+          </div>
+          <a class="holo-link" id="staff-sandbox" href="sandbox/starship-sandbox.html" target="_blank" rel="noopener" data-i18n="staff.sandbox" hidden>Sandbox</a>
         </div>
         <div class="holo-page" id="staff-search-page" role="tabpanel" aria-labelledby="staff-tab-players">
           <form class="holo-form" id="staff-search-form" role="search">
@@ -1042,7 +1045,6 @@
           </p>
             <p class="holo-note" data-i18n="admin.nextRun">Changes apply from the next run.</p>
           </fieldset>
-          <p><a class="holo-button" id="staff-sandbox" href="sandbox/starship-sandbox.html" target="_blank" rel="noopener" data-i18n="staff.sandbox">Open the ship sandbox</a></p>
           </div>
         </div>
         <div class="holo-page" id="staff-security" role="tabpanel" aria-labelledby="staff-tab-security" data-title="mfa.heading" hidden>
@@ -1090,6 +1092,7 @@
             <p id="staff-detail-ban"></p>
             <div class="holo-choices">
               <button type="button" class="holo-button" id="staff-rank-open" data-step="staff-rank-page" data-i18n="staff.rank">Rank</button>
+              <button type="button" class="holo-button" id="staff-gift-open" data-step="staff-gift-page" data-admin data-i18n="staff.gift">Gift a token</button>
               <button type="button" class="holo-button" id="staff-role-open" data-step="staff-role-page" data-admin data-i18n="staff.role">Role</button>
               <button type="button" class="holo-button is-danger" id="staff-ban" data-step="staff-ban-page" data-i18n="staff.ban">Ban</button>
               <button type="button" class="holo-button" id="staff-unban" data-i18n="staff.unban">Lift ban</button>
@@ -1124,6 +1127,42 @@
             <button type="submit" class="holo-button is-main" data-i18n="staff.setRank">Set rank</button>
           </div>
           </form>
+        </div>
+        <div class="holo-page" id="staff-gift-page" role="group" aria-labelledby="staff-title" data-of="staff-tab-players" data-title="staff.gift" hidden>
+          <div class="holo-body">
+            <h3 id="staff-gift-title">Player</h3>
+            <p class="holo-note" data-i18n="staff.giftHint">One at a time, up to the most a player can hold. Save and Load Tokens work from the rank of Ace.</p>
+            <ul class="locker is-short">
+              <li data-token="save">
+                <canvas data-item="saveToken" width="48" height="48" aria-hidden="true"></canvas>
+                <h4 id="staff-gift-save" data-i18n="item.saveToken">Save Token</h4>
+                <b class="locker-count"></b>
+                <button type="button" class="holo-button" aria-describedby="staff-gift-save"><span data-i18n="staff.giftOne">Gift</span></button>
+              </li>
+              <li data-token="load">
+                <canvas data-item="loadToken" width="48" height="48" aria-hidden="true"></canvas>
+                <h4 id="staff-gift-load" data-i18n="item.loadToken">Load Token</h4>
+                <b class="locker-count"></b>
+                <button type="button" class="holo-button" aria-describedby="staff-gift-load"><span data-i18n="staff.giftOne">Gift</span></button>
+              </li>
+              <li data-token="nickname">
+                <canvas data-item="nickToken" width="48" height="48" aria-hidden="true"></canvas>
+                <h4 id="staff-gift-nickname" data-i18n="item.nickToken">Nickname Token</h4>
+                <b class="locker-count"></b>
+                <button type="button" class="holo-button" aria-describedby="staff-gift-nickname"><span data-i18n="staff.giftOne">Gift</span></button>
+              </li>
+              <li data-token="pilot">
+                <canvas data-item="pilotToken" width="48" height="48" aria-hidden="true"></canvas>
+                <h4 id="staff-gift-pilot" data-i18n="item.pilotToken">Pilot Change Token</h4>
+                <b class="locker-count"></b>
+                <button type="button" class="holo-button" aria-describedby="staff-gift-pilot"><span data-i18n="staff.giftOne">Gift</span></button>
+              </li>
+            </ul>
+          </div>
+          <div class="holo-foot">
+            <p class="form-error" id="staff-gift-error" role="alert"></p>
+            <button type="button" class="holo-button" data-back="staff-detail" data-i18n="holo.back">Back</button>
+          </div>
         </div>
         <div class="holo-page" id="staff-role-page" role="group" aria-labelledby="staff-title" data-of="staff-tab-players" data-title="staff.role" hidden>
           <form class="holo-form" id="staff-role-form">

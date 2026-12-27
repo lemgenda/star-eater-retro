@@ -24,6 +24,7 @@ const detail = (over: Partial<StaffUserDetail> = {}): StaffUserDetail => ({
   status: 'active',
   createdAt: Date.UTC(2026, 0, 2),
   email: 'comet@example.com',
+  tokens: { save: 4, load: 5, nickname: 1, pilot: 0 },
   ban: null,
   bans: [],
   scores: [
@@ -46,9 +47,11 @@ const click = (id: string): void => {
   byId(id, HTMLButtonElement).click();
 };
 
+const draw = vi.fn();
+
 const panel = (backend: FakeBackend): StaffPanel => {
   const api = backend.api();
-  return new StaffPanel(new StaffApi(api.transport, api.prover), new ModalController());
+  return new StaffPanel(new StaffApi(api.transport, api.prover), new ModalController(), { draw });
 };
 
 beforeEach(() => {
@@ -248,6 +251,69 @@ describe('StaffPanel', () => {
       expect(text('staff-detail-meta')).toContain('Enlisted Pilot');
     });
     expect(backend.sent('PUT', `${USER}/rank`).map((r) => r.body)).toEqual([{ rank: 'elite' }, { rank: null }]);
+  });
+
+  it('gives tokens one at a time, up to the most a player can hold', async () => {
+    const gift = `${USER}/gift`;
+    const backend = new FakeBackend().on('GET', USER, detail()).on('POST', gift, detail({ tokens: { save: 5, load: 5, nickname: 1, pilot: 0 } }));
+    await unlocked(backend);
+    await pickFirstResult(backend);
+    click('staff-gift-open');
+    const page = byId('staff-gift-page', HTMLElement);
+    const button = (token: string): HTMLButtonElement => {
+      const found = page.querySelector<HTMLButtonElement>(`[data-token="${token}"] button`);
+      if (found === null) throw new Error(token);
+      return found;
+    };
+    const counts = (): string[] => [...page.querySelectorAll('.locker-count')].map((node) => node.textContent);
+    expect(page.hidden).toBe(false);
+    expect(draw).toHaveBeenLastCalledWith(page);
+    expect(text('staff-gift-title')).toBe('Comet');
+    expect(counts()).toEqual(['4 of 5', '5 of 5', '1 of 1', '0 of 1']);
+    expect(['save', 'load', 'nickname', 'pilot'].map((token) => button(token).disabled)).toEqual([false, true, true, false]);
+
+    button('save').focus();
+    button('save').click();
+    await vi.waitFor(() => {
+      expect(text('staff-gift-error')).toBe('Given: Save Token.');
+    });
+    expect(byId('staff-gift-error', HTMLElement).dataset['ok']).toBe('true');
+    expect(backend.sent('POST', gift).map((call) => call.body)).toEqual([{ token: 'save' }]);
+    expect(counts()[0]).toBe('5 of 5');
+    expect(button('save').disabled).toBe(true);
+    expect((document.activeElement as HTMLElement).dataset['back']).toBe('staff-detail');
+
+    // The player found one while the page was open.
+    backend.fail('POST', gift, 'conflict', 409).on('GET', USER, detail({ tokens: { save: 5, load: 5, nickname: 1, pilot: 1 } }));
+    button('pilot').click();
+    await vi.waitFor(() => {
+      expect(text('staff-gift-error')).toContain('Nothing was given');
+    });
+    expect(byId('staff-gift-error', HTMLElement).dataset['ok']).toBeUndefined();
+    expect(counts()[3]).toBe('1 of 1');
+  });
+
+  it('offers no gift to moderators, for admins, for banned players or with an older server', async () => {
+    for (const [who, over] of [
+      [MODERATOR, { tokens: null }],
+      [ADMIN, { role: 'admin', tier: 'admin' }],
+      [ADMIN, { status: 'banned' }],
+      [ADMIN, { tokens: null }],
+    ] as const) {
+      loadIndexHtml();
+      const backend = new FakeBackend().on('GET', USER, detail(over));
+      await unlocked(backend, who);
+      await pickFirstResult(backend);
+      expect(hidden('staff-gift-open'), JSON.stringify(over)).toBe(true);
+    }
+  });
+
+  it('shows the way to the sandbox only with the tools', async () => {
+    await unlocked(new FakeBackend(), MODERATOR);
+    expect(hidden('staff-sandbox')).toBe(false);
+    loadIndexHtml();
+    await panel(new FakeBackend().on('GET', '/me/mfa', { state: 'enrolled', verified: false })).open(ADMIN);
+    expect(hidden('staff-sandbox')).toBe(true);
   });
 
   it('changes the role, sends a reset link and resets the second factor', async () => {

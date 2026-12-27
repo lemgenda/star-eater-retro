@@ -36,6 +36,48 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.96.0] - 2026-12-27
+
+#### Features & Architecture (v0.96.0)
+
+- **[FEAT] Worker: Tokens as Gifts**
+  (`server/leaderboard/src/accounts/token-gifts.ts`,
+  `js/modules/ui/staff-gift-view.ts`, `shared/account-tokens.ts`)
+  - **Mechanism**: `giveToken` adds one Save, Load, Nickname or Pilot Change
+    Token with a guarded `UPDATE`. The page of a player shows what they hold and
+    switches off the kinds they hold the most of.
+  - **Control Planes**: `POST /admin/users/:id/gift`; `#staff-gift-open` and
+    `#staff-gift-page` in `#dlg-staff`.
+  - **Invariants & Config**: admins only (`manageUsers`), after the second
+    factor, for active players and moderators. Never beyond
+    `ACCOUNT_TOKEN_MAX`: then 409 `conflict`, and nothing changes. Each gift is
+    a `token-gift` in the audit log. `GET /admin/users/:id` sends `tokens` to
+    admins only.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] UI: Sandbox in the Menu of Staff Tools**
+  (`index.html`, `css/components/holo.css`)
+  - **Mechanism**: `.holo-side` holds the tabs and, below them, `.holo-link`,
+    which looks like a tab. It is outside the `tablist`, since it opens a page
+    and not a panel.
+  - **Control Planes**: `#staff-sandbox`; it opens in a new tab.
+  - **Invariants & Config**: hidden until the second factor is entered.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.96.0)
+
+- **[PATHOLOGY-NEW] No Last Stand After a Heavy Blow**
+  (`js/modules/scenes/scene-director.ts`)
+  - **Symptom / Recognition**: the owner saw a boss fall to a bomb without its
+    last stand scene.
+  - **Root Cause**: `boss:critical` is sent for a living boss at 5 % of its HP or
+    less. A blow from above 5 % to 0 never gets there.
+  - **Remediation**: at `boss:defeated` the director plays the last stand first
+    when it was not announced, then the fall: about 10 seconds. The simulation
+    is unchanged.
+  - **Verification**: `tests/unit/scene-director.test.ts`, "plays the last stand
+    and the fall after a blow that skipped the last stand".
+
 ### [v0.95.3] - 2026-12-27
 
 #### Features & Architecture (v0.95.3)

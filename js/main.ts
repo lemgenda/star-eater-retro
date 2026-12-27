@@ -220,7 +220,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
       : new AccountBar(
           url,
           modals,
-          (): VisualStyleId => styles.current,
+          { style: (): VisualStyleId => styles.current, pictures: itemPictures },
           (me) => {
             adminAvailable = me?.rights.includes('devTools') === true;
             syncIntroProgress();

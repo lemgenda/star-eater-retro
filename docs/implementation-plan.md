@@ -776,11 +776,13 @@ Steps:
       during play (v0.95.2).
 - [x] The starfield of all three styles is drawn on one canvas, with the same
       look: its blended layers halved the frame rate in large windows (v0.95.3).
-- [ ] Sandbox as an entry of its own in the menu of Staff tools (owner,
-      2026-12-27).
-- [ ] Tokens as gifts from Staff tools: admins only, all four kinds, one at a time
-  (owner, 2026-12-27). Each gift goes into the staff log and never exceeds what
-  a player may hold.
+- [x] Sandbox as an entry of its own in the menu of Staff tools (owner,
+      2026-12-27; v0.96.0).
+- [x] Tokens as gifts from Staff tools: admins only, all four kinds, one at a
+      time (owner, 2026-12-27; v0.96.0). Each gift goes into the staff log and
+      never exceeds what a player may hold.
+- [x] After a blow that takes a boss from above 5 % to 0, the last stand and the
+      fall play one after the other (owner, 2026-12-27; v0.96.0).
 
 ## 4. Not planned
 

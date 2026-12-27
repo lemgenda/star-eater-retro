@@ -14,7 +14,6 @@ import {
   type Profile,
   type PublicProfile,
   type SessionInfo,
-  NICK_TOKEN_MAX,
 } from '../../../../shared/accounts-contract.ts';
 import { BASE_IDS, DECAL_IDS, isCustomColour } from '../../../../shared/ship-colours.ts';
 import { weaponColoursSchema, weaponEffectsSchema } from '../../../../shared/weapon-loadout.ts';
@@ -27,6 +26,7 @@ import { checkEmailSend } from '../accounts/auth-limits.ts';
 import { exportAccount } from '../accounts/data-export.ts';
 import { noticeEmail } from '../accounts/email-templates.ts';
 import { hashPassword } from '../accounts/passwords.ts';
+import { ACCOUNT_TOKEN_MAX } from '../../../../shared/account-tokens.ts';
 import { nextNickTokenAt, renameForToken } from '../accounts/nick-token.ts';
 import { getProfileRow, updateProfile } from '../accounts/profiles.ts';
 import { sha256Hex } from '../accounts/secrets.ts';
@@ -79,7 +79,7 @@ export async function getProfile(ctx: AuthContext): Promise<Response> {
     // A stored effect that is no longer offered reads as no choice.
     weaponColours: weaponColoursSchema.nullable().safeParse(JSON.parse(row.weapon_colours ?? 'null')).data ?? null,
     weaponEffects: weaponEffectsSchema.nullable().safeParse(JSON.parse(row.weapon_effects ?? 'null')).data ?? null,
-    tokens: { save: row.save_tokens, load: row.load_tokens, nickname: nicknameChangeAt === null ? NICK_TOKEN_MAX : 0, pilot: row.pilot_tokens },
+    tokens: { save: row.save_tokens, load: row.load_tokens, nickname: nicknameChangeAt === null ? ACCOUNT_TOKEN_MAX.nickname : 0, pilot: row.pilot_tokens },
   };
   return json(profile);
 }

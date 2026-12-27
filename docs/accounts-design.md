@@ -438,6 +438,7 @@ best streak is kept. The day boundary is a single time zone (Decision 8).
 | `POST /admin/users/:id/unban`   | mod, admin | Lift a ban                  |
 | `PUT /admin/users/:id/rank`     | mod, admin | Give a rank, or none        |
 | `POST /admin/scores/:id/hide`   | mod, admin | Hide or show one score      |
+| `POST /admin/users/:id/gift`    | admin      | Give one token              |
 | `POST /admin/users`             | admin      | Invite by email             |
 | `POST /admin/users/:id/reset`   | admin      | Send a reset email          |
 | `PATCH /admin/users/:id`        | admin      | Change the role             |
@@ -631,16 +632,22 @@ entry, like the Survival evolution.
   the earned rank back. There is no Rookie: that is a player without an
   account. A private profile shows Pilot at most, as before. The game reads
   the rank when it opens or the player signs in.
+- Tokens as gifts (v0.96.0; owner, 2026-12-27): admins give a Save, Load,
+  Nickname or Pilot Change Token, one with each request, with the limits of a
+  ban. A player never holds more than `ACCOUNT_TOKEN_MAX`
+  (`shared/account-tokens.ts`); beyond it the answer is 409 `conflict` and
+  nothing changes. Each gift is audited as `token-gift`. Only admins see how
+  many tokens a player holds. A Save or Load Token works from the rank of Ace.
 - Admins invite by email (a setup link; the invitee gives the sign-up
   consents in the setup form), send reset links, delete non-admin
   accounts, reset a lost second factor and read the audit log. Every
   staff action is audited.
-- The ship sandbox (since v0.79.0): a link in Staff tools for moderators
-  and admins, in a new tab. The page holds no secrets, so its address is not
-  protected. Saving from it for every player (v0.80.0, `game_setups`,
-  migration `0015_game_setups.sql`) needs the `devTools` right and the second
-  factor, is audited, and never changes or deletes an older version
-  (`docs/architecture/ship-workbench.md`).
+- The ship sandbox (since v0.79.0): an entry below the tabs of Staff tools
+  (v0.96.0), for moderators and admins, in a new tab. The page holds no secrets,
+  so its address is not protected. Saving from it for every player (v0.80.0,
+  `game_setups`, migration `0015_game_setups.sql`) needs the `devTools` right
+  and the second factor, is audited, and never changes or deletes an older
+  version (`docs/architecture/ship-workbench.md`).
 - Admin test runs: Indestructible, Warp and Killer Ram in Staff tools
   (since v0.64.0), shown to admins after the second factor and applied
   from the next run. Warp's key opens a level box during

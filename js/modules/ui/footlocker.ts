@@ -3,16 +3,10 @@
  * the tokens of the account, how many of each and what they do. A token that
  * is used on the page Pilot leads there.
  */
-import { NICK_TOKEN_MAX, type Profile } from '../../../shared/accounts-contract.ts';
-import { TOKEN_MAX } from '../../../shared/progress-contract.ts';
+import { ACCOUNT_TOKEN_MAX, ACCOUNT_TOKENS, type AccountToken, type AccountTokens } from '../../../shared/account-tokens.ts';
 import { byId, setText } from './dom.ts';
 import { t } from './i18n.ts';
 import type { ItemPictures } from './item-pictures.ts';
-
-type Tokens = NonNullable<Profile['tokens']>;
-type Token = keyof Tokens;
-
-const MOST: Readonly<Record<Token, number>> = { ...TOKEN_MAX, nickname: NICK_TOKEN_MAX };
 
 export class Footlocker {
   readonly #page = byId('profile-locker', HTMLElement);
@@ -24,20 +18,20 @@ export class Footlocker {
   }
 
   /** The tokens of a loaded profile; without them, from an older server, the page stays away. */
-  show(tokens: Tokens | null): void {
+  show(tokens: AccountTokens | null): void {
     this.#tab.hidden = tokens === null;
     if (tokens === null) return;
-    for (const token of ['save', 'load', 'nickname', 'pilot'] as const) this.count(token, tokens[token]);
+    for (const token of ACCOUNT_TOKENS) this.count(token, tokens[token]);
     this.render();
   }
 
   /** `held` tokens of one kind are left. */
-  count(token: Token, held: number): void {
+  count(token: AccountToken, held: number): void {
     const row = this.#page.querySelector<HTMLElement>(`[data-token="${token}"]`);
     if (row === null) throw new Error(`The Footlocker has no place for "${token}"`);
     row.classList.toggle('is-none', held === 0);
     const amount = row.querySelector<HTMLElement>('.locker-count');
-    if (amount !== null) setText(amount, t('locker.count', { count: held, max: MOST[token] }));
+    if (amount !== null) setText(amount, t('locker.count', { count: held, max: ACCOUNT_TOKEN_MAX[token] }));
     const use = row.querySelector('button');
     if (use !== null) use.hidden = held === 0;
   }

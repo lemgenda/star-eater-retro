@@ -104,10 +104,34 @@ body.readable-font .holo :is(p, li, label) {
   overflow: hidden auto;
 }
 
-.holo-tabs > button {
+.holo-tabs > button,
+.holo-link {
   flex: none;
   text-align: start;
   overflow-wrap: anywhere;
+}
+
+/* Tabs with a way out below them, which looks like one of them. */
+.holo-side {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+  padding: 10px 0 10px 10px;
+  overflow: hidden auto;
+}
+
+.holo-side > .holo-tabs {
+  flex: none;
+  padding: 0;
+  overflow: visible;
+}
+
+.holo-link {
+  display: flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
 }
 
 .holo-page {
@@ -185,7 +209,7 @@ body.readable-font .holo :is(p, li, label) {
   padding: 4px 16px;
 }
 
-.holo a.holo-button {
+.holo :is(a.holo-button, .holo-link) {
   color: inherit;
 }
 
@@ -265,7 +289,7 @@ body.readable-font .holo :is(p, li, label) {
 }
 
 /* The longest word on a tab, "Preživljavanje", stays whole. */
-body[data-style="retro"] .holo-tabs > button {
+body[data-style="retro"] :is(.holo-tabs > button, .holo-link) {
   padding-inline: 4px;
   font-size: calc(8 * var(--px));
 }
@@ -419,7 +443,8 @@ body[data-style="retro"] .holo-tabs > button {
 
 /* Under the pointer */
 :is(.holo-button:not(.is-main), .holo-go):is(:hover, :focus-visible),
-.holo-tabs > button:not([aria-selected="true"]):hover {
+.holo-tabs > button:not([aria-selected="true"]):hover,
+.holo-link:hover {
   background: #13693a;
 }
 
@@ -467,13 +492,26 @@ body[data-style="retro"] .holo-tabs > button {
   text-align: center;
 }
 
+.holo[data-view="sheet"] .holo-side {
+  padding: 10px 14px 0;
+  overflow: visible;
+}
+
+.holo[data-view="sheet"] .holo-side > .holo-tabs {
+  padding: 0;
+}
+
+.holo[data-view="sheet"] .holo-link {
+  justify-content: center;
+}
+
 .holo[data-view="sheet"] .holo-body {
   overflow: visible;
 }
 
 /* Typing on a sideways phone: only the field and the button of its form, above
    the keyboard (ui/holo/typing-view.ts). */
-.holo[data-typing] :is(.holo-head, .holo-tabs),
+.holo[data-typing] :is(.holo-head, .holo-tabs, .holo-side),
 .holo[data-typing] .holo-body > :not(.holo-row, .form-error),
 .holo[data-typing] .holo-foot > :not([type="submit"]) {
   display: none;

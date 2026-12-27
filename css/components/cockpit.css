@@ -416,7 +416,8 @@ body:not([data-style="retro"]) .button-lamp {
   flex: 1;
 }
 
-:is(.start-tabs, .holo-tabs) > button {
+:is(.start-tabs, .holo-tabs) > button,
+.holo-link {
   min-height: 44px;
   padding: 0 8px;
   border: 1px solid rgb(89 255 155 / 33%);

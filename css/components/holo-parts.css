@@ -385,6 +385,22 @@ body[data-style="retro"] .holo :is(b, dd, h3, button) {
   height: 48px;
 }
 
+/* Without the words on what a token does: one low line each. */
+.is-short > li {
+  grid-template-columns: 36px minmax(0, 1fr) auto auto;
+  padding-block: 1px;
+}
+
+.is-short h4 {
+  margin: 0;
+}
+
+.is-short canvas {
+  grid-row: 1;
+  width: 36px;
+  height: 36px;
+}
+
 .locker .is-none canvas {
   opacity: 0.35;
   filter: grayscale(1);
@@ -401,6 +417,10 @@ body[data-style="retro"] .holo :is(b, dd, h3, button) {
 
 .locker .holo-button {
   grid-area: 2 / 3;
+}
+
+.is-short .holo-button {
+  grid-area: 1 / 4;
 }
 
 body[data-style="retro"] :is(.holo-items, .locker) canvas {

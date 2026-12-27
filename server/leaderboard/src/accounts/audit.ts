@@ -9,6 +9,7 @@ export type AuditAction =
   | 'unban'
   | 'role-change'
   | 'rank-change'
+  | 'token-gift'
   | 'status-change'
   | 'user-delete'
   | 'reset-sent'

@@ -1,10 +1,11 @@
 /**
  * The staff panel (docs/accounts-design.md, phase D): user search and
- * detail with ban, unban, rank and score hiding for moderators, and role
- * changes, reset links, second-factor resets, deletion, invitations and
+ * detail with ban, unban, rank and score hiding for moderators, and token
+ * gifts, role changes, reset links, second-factor resets, deletion, invitations and
  * the audit log for admins. Admin-only parts carry `data-admin`. Until the
  * second factor is entered, only its page is there.
  */
+import type { AccountToken } from '../../../shared/account-tokens.ts';
 import type { Me, Role, StaffUser, StaffUserDetail } from '../../../shared/accounts-contract.ts';
 import { GIVEN_RANKS, type GivenRank } from '../../../shared/pilot-rank.ts';
 import { AccountsError } from '../accounts/api-transport.ts';
@@ -14,7 +15,9 @@ import { authErrorText } from './auth-dialogs.ts';
 import { byId, make, setText } from './dom.ts';
 import { HoloPages } from './holo/holo-pages.ts';
 import { getLocale, t } from './i18n.ts';
+import type { ItemPictures } from './item-pictures.ts';
 import type { ModalController } from './modal-controller.ts';
+import { StaffGiftView, tokenName } from './staff-gift-view.ts';
 import { StaffMfaView } from './staff-mfa-view.ts';
 import { detach } from '../core/detach.ts';
 
@@ -32,16 +35,21 @@ export class StaffPanel {
   readonly #api: StaffApi;
   readonly #modals: ModalController;
   readonly #mfa: StaffMfaView;
+  readonly #gifts: StaffGiftView;
+  readonly #sandbox = byId('staff-sandbox', HTMLAnchorElement);
   readonly #pages = new HoloPages(this.dialog);
   readonly #security = byId('staff-tab-security', HTMLButtonElement);
   #current: StaffUserDetail | null = null;
   #isAdmin = false;
 
-  constructor(api: StaffApi, modals: ModalController) {
+  constructor(api: StaffApi, modals: ModalController, pictures: Pick<ItemPictures, 'draw'>) {
     this.#api = api;
     this.#modals = modals;
     this.#mfa = new StaffMfaView(api, () => {
       this.#offer(true);
+    });
+    this.#gifts = new StaffGiftView(pictures, (token) => {
+      detach(this.#guard('staff-gift-error', () => this.#give(token)), 'staff.actionRejected');
     });
     this.#form('staff-search-form', 'staff-search-error', async () => {
       const users = await this.#api.users(byId('staff-query', HTMLInputElement).value);
@@ -122,6 +130,7 @@ export class StaffPanel {
 
   /** The pages this account may open now; without the second factor only the one that asks for it. */
   #offer(unlocked: boolean): void {
+    this.#sandbox.hidden = !unlocked;
     this.#pages.offer((tab) => {
       if (tab === this.#security) return !unlocked || this.#mfa.showsCodes;
       return unlocked && (this.#isAdmin || tab.dataset['admin'] === undefined);
@@ -140,6 +149,19 @@ export class StaffPanel {
     const id = this.#current?.id;
     if (id === undefined) throw new AccountsError('notFound');
     return id;
+  }
+
+  async #give(token: AccountToken): Promise<void> {
+    try {
+      this.#showDetail(await this.#api.gift(this.#id(), token));
+      this.#ok('staff-gift-error', t('staff.gifted', { token: tokenName(token) }));
+    } catch (error) {
+      if (!(error instanceof AccountsError) || error.code !== 'conflict') throw error;
+      logger.info('staff.giftRefused', { token });
+      // They found one in the meantime: show what they hold now.
+      this.#showDetail(await this.#api.user(this.#id()));
+      setText(byId('staff-gift-error', HTMLElement), t('staff.giftFull'));
+    }
   }
 
   #resultItem(user: StaffUser): HTMLLIElement {
@@ -187,6 +209,7 @@ export class StaffPanel {
     byId('staff-ban', HTMLButtonElement).hidden = detail.status !== 'active';
     byId('staff-unban', HTMLButtonElement).hidden = detail.status !== 'banned';
     byId('staff-rank-open', HTMLButtonElement).hidden = detail.status !== 'active';
+    this.#gifts.show(name, this.#isAdmin && detail.status === 'active' && detail.role !== 'admin' ? detail.tokens : null);
     byId('staff-rank', HTMLSelectElement).value = detail.givenRank ?? '';
     byId('staff-role', HTMLSelectElement).value = detail.role;
     byId('staff-reset-mfa', HTMLButtonElement).hidden = detail.role === 'player';
