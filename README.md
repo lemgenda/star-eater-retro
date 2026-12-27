@@ -36,6 +36,46 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.95.2] - 2026-12-27
+
+#### Features & Architecture (v0.95.2)
+
+- **[FEAT] UI: The Game Page Ends With the Arena**
+  (`index.html`, `css/above-the-fold.css`, `scripts/validate-browser.ts`)
+  - **Mechanism**: the page has no footer any more. It was below the arena and
+    gave the window a scroll bar during play (owner, 2026-12-27).
+  - **Control Planes**: the manual and the specification open with
+    `#intro-manual` and `#intro-specs`; the credits are in `#rules-credits`.
+  - **Invariants & Config**: the string keys `footer.manual` and `footer.spec`
+    are gone. The browser gate checks in each style that nothing is left to
+    scroll during play.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.95.2)
+
+- **[PATHOLOGY-NEW] Lag While a Boss Announced Many Attacks**
+  (`js/modules/render/hazard-hatch.ts`, `js/modules/render/arena-presenter.ts`)
+  - **Symptom / Recognition**: severe lag when five or six boss attacks started
+    together (owner, 2026-12-27). Measured on an Intel UHD 630 with 24 warnings
+    on a field of 1085x610: 25 frames a second and slow frames of 71 ms, against
+    58 frames once the attacks were live.
+  - **Root Cause**: each warning drew about 160 stripes across the whole arena,
+    one by one and clipped to its shape, in every frame.
+  - **Remediation**: the stripes of the arena are drawn once for each size and
+    kept as a pattern; a warning is filled with it. Their spacing, width, colour
+    and opacity are the same.
+  - **Verification**: `tests/unit/hazard-hatch.test.ts`, "strokes one edge for
+    each and clips none".
+
+#### Boundaries & Negative Constraints (v0.95.2)
+
+- **[BOUNDARY] Render: The Starfield Is Still Slow in Large Windows**
+  (`css/components/starfield.css`)
+  - **Limitation**: with its three blended layers the empty arena in a window of
+    1900x960 ran at 21 to 35 frames a second on the same graphics chip. A trial
+    that drew the layers on one canvas reached 60.
+  - **Enforcement**: open item in `docs/implementation-plan.md`.
+
 ### [v0.95.1] - 2026-12-27
 
 #### Pathologies & Remediations (v0.95.1)

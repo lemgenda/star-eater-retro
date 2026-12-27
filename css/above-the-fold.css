@@ -250,22 +250,6 @@
     touch-action: none;
     image-rendering: var(--style-canvas-rendering, auto);
   }
-
-  .site-footer {
-    padding: var(--space);
-    text-align: center;
-    color: var(--muted);
-  }
-
-  /* Target size (WCAG 2.5.8): the footer links are at least 24 px tall. */
-  .site-footer a {
-    display: inline-block;
-    padding-block: 0.375rem;
-  }
-
-  .credits {
-    font-size: 0.625rem;
-  }
 }
 
 @layer components {

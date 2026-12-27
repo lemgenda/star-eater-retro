@@ -307,8 +307,6 @@ export const stringsEn = {
   'reward.starBlaster': 'StarBlaster',
   'error.config': 'The game data failed to load. Please reload the page.',
   'error.crash': 'The game stopped after an internal error. Please reload the page.',
-  'footer.manual': 'Manual',
-  'footer.spec': 'Game specification',
   'link.manual': 'manual.html',
   'link.legal': 'legal.html',
   'saves.resumeFailed': 'That save could not be loaded. Try again, or start a new run.',
