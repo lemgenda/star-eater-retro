@@ -36,6 +36,82 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.95.0] - 2026-12-27
+
+#### Features & Architecture (v0.95.0)
+
+- **[FEAT] Shared: Santa Adventure for Every Player**
+  (`shared/santa-season-2026.ts`)
+  - **Mechanism**: `SANTA_ACCESS` is `everyone`, so `maySantaPlay` admits every
+    role on the site and on the Worker.
+  - **Control Planes**: the invitation and the button on the start screen,
+    `GET /santa`, `POST /santa/runs`, `PUT /santa/runs`.
+  - **Invariants & Config**: an account with the right `playEndless`; guests get
+    HTTP 401. The calendar and the rules of the event stay as they are.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.95.0)
+
+- **[PATHOLOGY-NEW] Santa Adventure Counted Presents and Lives Nobody Found**
+  (`server/leaderboard/src/accounts/santa-credit.ts`,
+  `server/leaderboard/src/routes/santa.ts`,
+  `server/leaderboard/migrations/0019_santa_credit.sql`)
+  - **Symptom / Recognition**: found by reading the code before the event opened:
+    a changed game could open visit after visit and report two more Presents each
+    time, let an open visit gather allowance, and report up to nine lives at once.
+  - **Root Cause**: the limit was counted from the start of each visit, always at
+    the cooldown of rarity 1 (17 s), and the reported lives had no limit at all.
+  - **Remediation**: each run keeps a credit of Presents and of lives that no
+    visit renews. It grows with the cooldown of the rarity of the hour, and of
+    the Red Rocket, by at most ten minutes between two reports. What exceeds
+    it is not counted and is logged as `santa.reportTrimmed`; the request is
+    not refused, so a later report catches up.
+  - **Verification**: `server/leaderboard/test/santa.test.ts`, "gives nothing for
+    opening the event again and again", "counts a long silence as ten minutes" and
+    "lets lives grow no faster than Red Rockets come, and fall at any time".
+
+- **[PATHOLOGY-NEW] No Invitation After the Opening Film** (`js/main.ts`)
+  - **Symptom / Recognition**: a player whose account was known before the film
+    ended, or before the phone was turned, never saw the invitation open.
+  - **Root Cause**: `SantaInvitation.sync` stays quiet while another window is
+    open, and nothing called it again once that window had closed.
+  - **Remediation**: `TurnPrompt` calls `settled` when neither film nor
+    question is left; it now syncs the invitation too.
+  - **Verification**: `npm run validate:browser`: `scripts/opening.ts` and
+    `scripts/landscape.ts` wait for the invitation after the film and the turn.
+- **[PATHOLOGY-NEW] Santa Button Cut Off the Start Window on Phones**
+  (`css/components/cockpit.css`, `index.html`)
+  - **Symptom / Recognition**: at 844x390 and 667x375 up to 24 px of the start
+    window lay below its edge once a player had the button of the event, and the
+    text of the invitation could not be scrolled with the keyboard.
+  - **Root Cause**: only staff saw both, and no check signed in as staff.
+  - **Remediation**: on a sideways phone the button takes the place of the first
+    words about the campaign; the two pages of the invitation take the focus.
+  - **Verification**: `npm run validate:browser` plays as a player with the event:
+    `scripts/start-screen.ts`, and `scripts/santa-invitation.ts` in every style.
+
+- **[PATHOLOGY-NEW] Windows Unfolded With Less Motion**
+  (`css/components/cockpit.css`)
+  - **Symptom / Recognition**: the browser gate failed on GitHub with axe
+    `target-size` at `#intro-assist` in Modern, and passed on a desktop.
+  - **Root Cause**: the start window unfolds for 180 to 300 ms, also with the
+    setting "Reduce motion" on. The check measured the tick box in its first
+    20 ms, when the new button of the event was close to it.
+  - **Remediation**: `body.reduced-motion` stops the motion of the start window
+    and of every green window. The gate also waits until such motion has ended.
+  - **Verification**: `npm run validate:browser` looks for the motion in every
+    style with the setting on. Held at 20 ms by hand, the page gave the same
+    message; at rest it gives none.
+
+#### Boundaries & Negative Constraints (v0.95.0)
+
+- **[BOUNDARY] Worker: Santa Runs Are Limited, Not Replayed**
+  (`server/leaderboard/src/accounts/santa-credit.ts`)
+  - **Limitation**: a program that reports at the pace of perfect play, and a lost
+    life that is never reported, cannot be told from an honest run.
+  - **Enforcement**: the credits limit what such a program can gain; a banned
+    account is not on the board.
+
 ### [v0.94.0] - 2026-12-27
 
 #### Features & Architecture (v0.94.0)

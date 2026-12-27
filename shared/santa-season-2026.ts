@@ -33,8 +33,8 @@ export const SANTA_2026 = {
 /** The season in stored rows. */
 export const SANTA_SEASON = 'santa-2026';
 
-/** Who may play: staff until the owner opens the event to everyone. */
-const SANTA_ACCESS: 'staff' | 'everyone' = 'staff';
+/** Who may play: every player with an account (owner, 2026-12-27). */
+const SANTA_ACCESS: 'staff' | 'everyone' = 'everyone';
 
 /** Whether an account of `role` may play and is invited. */
 export const maySantaPlay = (role: 'player' | 'moderator' | 'admin', access: 'staff' | 'everyone' = SANTA_ACCESS): boolean =>

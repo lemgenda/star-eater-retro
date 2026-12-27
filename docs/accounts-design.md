@@ -261,7 +261,7 @@ the canonical schema. Its tables:
 | `pilots`                | the pilot drawn by lot, day count (0017)      |
 | `pilot_pictures`        | which picture belongs to which style (0017)   |
 | `portrait_days`         | neurons spent on pictures each day (0017)     |
-| `santa_runs`            | the Santa Adventure run of each player (0016) |
+| `santa_runs`            | the Santa run of each player (0016, 0019)     |
 | `auth_attempts`         | failed logins and sent emails, for limits     |
 
 `runs` and `scores` gain a nullable `user_id`.
@@ -424,10 +424,10 @@ best streak is kept. The day boundary is a single time zone (Decision 8).
 | `POST /me/avatar/pictures`      | full       | The pilot in another style  |
 | `GET /me/avatar/pictures/:id`   | full       | One own picture (WebP)      |
 | `GET /profiles/:nickname`       | anyone     | Public profile              |
-| `GET /santa`                    | invited    | Lives, skill, event board   |
-| `POST /santa/runs`              | invited    | Begin or go on with the run |
-| `PUT /santa/runs`               | invited    | Report Presents and lives   |
-| `POST /santa/nick-token`        | invited    | A nickname token was found  |
+| `GET /santa`                    | player     | Lives, skill, event board   |
+| `POST /santa/runs`              | player     | Begin or go on with the run |
+| `PUT /santa/runs`               | player     | Report Presents and lives   |
+| `POST /santa/nick-token`        | player     | A nickname token was found  |
 | `GET /me/mfa`                   | staff      | Second factor state         |
 | `POST /me/mfa/enrol`            | staff      | Start authenticator setup   |
 | `POST /me/mfa/confirm`          | staff      | First code, recovery codes  |

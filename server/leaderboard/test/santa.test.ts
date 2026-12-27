@@ -1,9 +1,10 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { profileSchema } from '../../../shared/accounts-contract.ts';
 import { errorResponseSchema } from '../../../shared/leaderboard-contract.ts';
-import { presentsWithin, santaAnswerSchema, santaStartSchema, santaStatusSchema, type SantaReport, type SantaStart, type SantaStatus } from '../../../shared/santa-contract.ts';
+import { santaAnswerSchema, santaStartSchema, santaStatusSchema, type SantaReport, type SantaStart, type SantaStatus } from '../../../shared/santa-contract.ts';
 import { DELETED_NAME } from '../src/accounts/account-deletion.ts';
 import { harness, PASSWORD, type Harness } from './helpers/account-harness.ts';
+import { quietly } from './helpers/quietly.ts';
 
 const at = (text: string): number => Date.parse(text);
 const MINUTE = 60_000;
@@ -22,18 +23,24 @@ async function staff(email = 'ace@example.com', nickname = 'StarAce'): Promise<s
   return h.cookie;
 }
 
+/** A player like any other. */
+async function player(): Promise<void> {
+  await h.signUp();
+}
+
 beforeEach(async () => {
   h = await harness();
   h.deps.clock = at('2026-12-27T18:00:00+01:00');
 });
 
 describe('who may play', () => {
-  it('is staff only this season', async () => {
+  it('is every player with an account', async () => {
     await h.signUp();
-    expect((await h.call('GET', '/santa')).status).toBe(403);
-    expect((await h.call('POST', '/santa/runs')).status).toBe(403);
+    expect((await h.call('GET', '/santa')).status).toBe(200);
+    expect((await h.call('POST', '/santa/runs')).status).toBe(201);
     h.cookie = '';
     expect((await h.call('GET', '/santa')).status).toBe(401);
+    expect((await h.call('POST', '/santa/runs')).status).toBe(401);
   });
 
   it('ends with the event', async () => {
@@ -71,17 +78,6 @@ describe('a run', () => {
     expect((await status()).presents).toBe(0);
   });
 
-  it('refuses more Presents than the time allows and never takes any back', async () => {
-    await staff();
-    const run = await start();
-    h.deps.clock += MINUTE;
-    const allowed = presentsWithin(60);
-    expect(await errorOf(await report(run, { presents: allowed + 1 }))).toBe('implausible');
-    expect((await report(run, { presents: allowed })).status).toBe(200);
-    expect((await report(run, { presents: 1 })).status).toBe(200);
-    expect((await status()).presents).toBe(allowed);
-  });
-
   it('waits for the next day once the lives are gone', async () => {
     await staff();
     const run = await start();
@@ -115,6 +111,78 @@ describe('a run', () => {
     const save = await h.call('PUT', '/me/saves/auto-endless', { runId: ticket.runId, revision: 0, format: 2, gameVer: '0.81.0', facts, data: '{}' });
     expect(await errorOf(save)).toBe('ticketInvalid');
     expect((await h.call('POST', '/me/tokens/gain', { runId: ticket.runId, mode: 'endless', kind: 'save', playS: 3000 })).status).toBe(200);
+  });
+});
+
+describe('fair play', () => {
+  const send = async (run: SantaStart, over: Partial<SantaReport>): Promise<SantaStatus> => {
+    expect((await report(run, over)).status).toBe(200);
+    return status();
+  };
+  /** A report that says more than can be, and the standing after it. */
+  const trimmed = async (run: SantaStart, over: Partial<SantaReport>): Promise<SantaStatus> => {
+    await quietly('warn', async () => {
+      await send(run, over);
+    });
+    return status();
+  };
+
+  // Two may lie ready when the season starts; at rarity 2 one more comes every 40 s.
+  it('counts no more Presents than the cooldown of the day allows, and catches up later', async () => {
+    await player();
+    const run = await start();
+    h.deps.clock += 2 * MINUTE;
+    expect((await trimmed(run, { presents: 50 })).presents).toBe(5);
+    expect((await send(run, { presents: 1 })).presents).toBe(5);
+    h.deps.clock += 2 * MINUTE;
+    expect((await send(run, { presents: 8 })).presents).toBe(8);
+  });
+
+  it('gives nothing for opening the event again and again', async () => {
+    await player();
+    for (let i = 0; i < 20; i++) expect((await trimmed(await start(), { presents: 1000 })).presents).toBe(2);
+    // Nor does the time between two visits count.
+    h.deps.clock += 5 * MINUTE;
+    expect((await trimmed(await start(), { presents: 1000 })).presents).toBe(2);
+  });
+
+  it('counts a long silence as ten minutes', async () => {
+    await player();
+    const run = await start();
+    h.deps.clock += 180 * MINUTE;
+    expect((await trimmed(run, { presents: 1000 })).presents).toBe(17);
+  });
+
+  it('follows the rarity of the hour', async () => {
+    await player();
+    h.deps.clock = at('2027-01-15T20:59:00+01:00');
+    const run = await start();
+    h.deps.clock += 3 * MINUTE;
+    // Last Chance: one every 17 s.
+    expect((await trimmed(run, { presents: 1000 })).presents).toBe(12);
+  });
+
+  it('lets lives grow no faster than Red Rockets come, and fall at any time', async () => {
+    await player();
+    const run = await start();
+    expect((await trimmed(run, { lives: 9 })).lives).toBe(4);
+    expect((await trimmed(run, { lives: 9 })).lives).toBe(4);
+    expect((await send(run, { lives: 1 })).lives).toBe(1);
+    expect((await trimmed(run, { lives: 3 })).lives).toBe(1);
+    h.deps.clock += 351_000;
+    expect((await trimmed(run, { lives: 3 })).lives).toBe(2);
+    h.deps.clock += 351_000;
+    expect((await send(run, { lives: 3 })).lives).toBe(3);
+  });
+
+  it('does not charge a life found across midnight', async () => {
+    await player();
+    h.deps.clock = at('2026-12-27T23:59:00+01:00');
+    const run = await start();
+    await send(run, { lives: 1 });
+    h.deps.clock += 2 * MINUTE;
+    expect((await send(run, { lives: 2 })).lives).toBe(3);
+    expect((await send(run, { lives: 4 })).lives).toBe(4);
   });
 });
 

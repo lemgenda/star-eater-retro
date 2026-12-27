@@ -585,6 +585,8 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     },
     settled: () => {
       opening.begin();
+      // An invitation that came during the film or the question has waited.
+      santa?.sync();
     },
   });
   detach(opening.over.then(() => {

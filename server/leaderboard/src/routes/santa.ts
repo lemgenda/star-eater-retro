@@ -1,12 +1,13 @@
 /**
  * Santa Adventure routes (docs/events/santa-season-2026.md). The calendar,
  * the lives and the Presents are the server's: a visit gets today's values,
- * and every report is checked against the time the visit has lasted.
+ * and every report is held against what the time of play can have brought.
  */
 import { SANTA_2026, SANTA_SEASON, isSantaEventActive, isSantaIdentityTokenAvailable, maySantaPlay, nextSantaLivesResetAt, santaDayAt, santaPresentRarityAt, santaSkillAt } from '../../../../shared/santa-season-2026.ts';
-import { presentsWithin, santaReportSchema, santaTokenSchema, type SantaAnswer, type SantaStart, type SantaStatus } from '../../../../shared/santa-contract.ts';
+import { santaReportSchema, santaTokenSchema, type SantaAnswer, type SantaStart, type SantaStatus } from '../../../../shared/santa-contract.ts';
 import { startLevelFor } from '../../../../shared/score-bounds.ts';
 import { holdsNickToken, keepNickToken } from '../accounts/nick-token.ts';
+import { creditAt } from '../accounts/santa-credit.ts';
 import { getSantaRun, openVisit, santaBoard, writeReport, type SantaRow } from '../accounts/santa-runs.ts';
 import { HttpError, json } from '../services/http.ts';
 import { log } from '../services/log.ts';
@@ -81,16 +82,19 @@ export async function reportSanta(ctx: AuthContext): Promise<Response> {
   const report = await parse(ctx.request, santaReportSchema);
   const row = await openRun(ctx, user.id, report.runId);
   const now = ctx.deps.now();
-  const allowed = row.run_presents + presentsWithin((now - row.run_started_at) / 1000);
-  if (report.presents > allowed) {
-    log('warning', 'santa.reportRefused', { runId: report.runId, presents: report.presents, allowed });
-    throw new HttpError(422, 'implausible', 'More Presents than the time allows');
-  }
+  const credit = creditAt({ presents: row.present_credit, lives: row.life_credit, seenAt: row.seen_at }, now);
+  // More than can have been found is not counted; every report carries the whole count, so an honest one catches up.
+  const presents = Math.min(report.presents, Math.floor(credit.presents));
   const day = santaDayAt(now);
   const renewed = row.lives_day !== day;
   // No lives left stays so until midnight, whatever a report says.
-  const count = renewed ? SANTA_2026.startLives : row.lives === 0 ? 0 : report.lives;
-  if (!(await writeReport(ctx.deps.db, SANTA_SEASON, user.id, report, { count, day }, now))) {
+  const found = row.lives === 0 ? 0 : Math.min(report.lives, row.lives + Math.floor(credit.lives));
+  const count = renewed ? SANTA_2026.startLives : found;
+  if (presents < report.presents || (!renewed && row.lives > 0 && found < report.lives)) {
+    log('warning', 'santa.reportTrimmed', { runId: report.runId, presents: report.presents, counted: presents, lives: report.lives, kept: count });
+  }
+  const spent = { ...credit, lives: credit.lives - (renewed ? 0 : Math.max(0, found - row.lives)) };
+  if (!(await writeReport(ctx.deps.db, SANTA_SEASON, user.id, { ...report, presents }, { count, day }, spent))) {
     throw new HttpError(409, 'conflict', 'The run goes on elsewhere');
   }
   const answer: SantaAnswer = { season: await seasonFor(ctx, user.id), newLives: renewed ? count : null };

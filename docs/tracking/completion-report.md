@@ -310,8 +310,9 @@ and removes nothing that an older version reads.
 - Real Safari (Mac, iPhone, iPad) was not tested. Firefox 155 and WebKit 26.6,
   the engine of Safari, were tested on Windows with v0.82.1; the owner tested
   Android.
-- The server trusts the lives that Santa Adventure reports between two
-  midnights. Only staff play it now; look at this before it opens to everyone.
+- Santa Adventure is open to everyone since v0.95.0. The server limits Presents
+  and found lives by the time of play, but cannot see a lost life that is never
+  reported, nor a program that keeps the pace of perfect play.
   On the live site a lost life stayed lost after the tab was closed and opened
   again (owner, 2026-12-26), and after midnight there were three (2026-12-27).
 - The Futuristic pictures have 1 MiB of their budget left (v0.90.0).
