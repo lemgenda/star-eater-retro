@@ -110,8 +110,15 @@ function watch(page: Page, label: string): void {
   });
 }
 
+/** A green window that still unfolds is smaller than it will be: judge it once it stands. */
+async function atRest(page: Page): Promise<void> {
+  await page.waitForFunction(() => [...document.querySelectorAll('.start-window, .holo')].every((view) =>
+    view.getAnimations().every((motion) => motion.playState !== 'running')));
+}
+
 async function audit(page: Page, label: string): Promise<void> {
   await page.addScriptTag({ path: AXE });
+  await atRest(page);
   const result = await page.evaluate(
     (tags) => (globalThis as unknown as { axe: { run: (context: Document, options: object) => Promise<AxeResults> } }).axe.run(document, { runOnly: { type: 'tag', values: tags } }),
     TAGS,
@@ -2465,6 +2472,16 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
   await axePage.keyboard.press('Escape');
   await opened(axePage, '#dlg-intro');
   await audit(axePage, `${label} intro`);
+  const unfolds = await axePage.evaluate(() => {
+    const shown = document.body.dataset['style'] ?? '';
+    const found = ['retro', 'modern', 'futuristic'].filter((style) => {
+      document.body.dataset['style'] = style;
+      return getComputedStyle(document.querySelector('.start-window') ?? document.body).animationName !== 'none';
+    });
+    document.body.dataset['style'] = shown;
+    return found;
+  });
+  if (unfolds.length > 0) problems.push(`${label}: the start window unfolds with less motion in ${unfolds.join(', ')}`);
   await dialogsIn(axePage, label, 'retro');
   await dialogsIn(axePage, label, 'modern');
   await audit(axePage, `${label} modern intro`);

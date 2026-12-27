@@ -604,3 +604,8 @@ body:not([data-style="retro"]) .button-lamp {
     min-height: 40px;
   }
 }
+
+/* The windows of every style unfold (cockpit-futuristic, -modern and -retro.css), but not with less motion. */
+body.reduced-motion[data-style] :is(.start-window[data-open], .holo[open]) {
+  animation: none;
+}
