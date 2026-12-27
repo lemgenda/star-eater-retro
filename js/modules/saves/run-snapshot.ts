@@ -167,8 +167,8 @@ export interface RestoreOptions {
   readonly hangar: HangarSnapshot;
   /** Whether the campaign is finished, which earns the opening perk of Survival. */
   readonly bonusPerk?: boolean;
-  /** The account's tokens; omitted where tokens cannot drop. */
-  readonly tokens?: TokenPurse;
+  /** The account's tokens of the kinds that may drop; omitted where none can. */
+  readonly tokens?: Partial<TokenPurse>;
   /** A Santa Adventure run goes on: what the server keeps wins over the snapshot. */
   readonly santa?: SantaEntry;
 }
@@ -215,10 +215,14 @@ export function restoreRun(config: GameConfig, snap: RunSnapshot, opts: RestoreO
     unlockTimer: null,
     beam: { status: 'ready', timer: 0, dual: false, powerDown: 0, previousSegments: [] },
   };
-  const table = newSpawnTable(config, opts.santa === undefined ? mode : 'santa');
+  const tableId = opts.santa === undefined ? mode : 'santa';
+  const table = newSpawnTable(config, tableId);
   for (const [kind, clock] of Object.entries(snap.spawnTable.clocks)) {
     const parsed = collectableKindSchema.safeParse(kind);
-    if (parsed.success && parsed.data in table.clocks) table.clocks[parsed.data] = { ...clock };
+    if (!parsed.success || !(parsed.data in table.clocks)) continue;
+    // The server knows only the time of this visit to the event, so what play earns begins again.
+    if (opts.santa !== undefined && config.spawnTables[tableId].items[parsed.data]?.earned === true) continue;
+    table.clocks[parsed.data] = { ...clock };
   }
   run.spawnTable = { ...table, turnTimer: snap.spawnTable.turnTimer };
   run.mastery = { counters: { ...snap.mastery.counters }, badges: new Set(snap.mastery.badges) };

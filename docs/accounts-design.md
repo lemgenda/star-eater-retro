@@ -199,6 +199,9 @@ Notes:
   190 s is the token's spawn cooldown: `TOKEN_GAIN_SECONDS` in
   `shared/progress-contract.ts` reads it from the token's rarity in the
   data, so the two cannot drift.
+- **Pilot Change Token** (v0.94.0; owner, 2026-12-27): rarity 9, in every mode
+  and for every player with an account; an account holds at most one. It pays for
+  a new pilot (Section 15.8).
 
 ### 6.3 Save format and conflicts
 
@@ -412,11 +415,11 @@ best streak is kept. The day boundary is a single time zone (Decision 8).
 | `GET /me/saves`                 | tier       | Slots and tokens            |
 | `PUT /me/saves/:slot`           | tier       | Write a save                |
 | `POST /me/saves/:slot/resume`   | tier       | New run from a save         |
-| `POST /me/tokens/gain`          | Ace        | Report a token pickup       |
+| `POST /me/tokens/gain`          | by token   | Report a token pickup       |
 | `GET /me/stats`                 | full       | Stats, streak, badges       |
 | `POST /me/stats`                | full       | Add stat deltas             |
 | `PUT /me/achievements/showcase` | full       | Badges shown on the profile |
-| `GET /me/avatar`                | full       | Pilot, tries left, pictures |
+| `GET /me/avatar`                | full       | Pilot, try, token, pictures |
 | `POST /me/avatar`               | full       | A new pilot, by lot         |
 | `POST /me/avatar/pictures`      | full       | The pilot in another style  |
 | `GET /me/avatar/pictures/:id`   | full       | One own picture (WebP)      |
@@ -570,8 +573,8 @@ entry, like the Survival evolution.
 
 ### 15.3 Phase C: profile
 
-- Profile window from the title screen, with the pages Pilot, Statistics, Badges
-  and Account since v0.85.0; the steps of Account (password, email, devices,
+- Profile window from the title screen, with the pages Pilot, Statistics, Badges,
+  Footlocker (v0.94.0) and Account; the steps of Account (password, email, devices,
   deletion) are pages too. It holds: avatar, nickname, tier, join
   date and email; nickname (a change costs a nickname token, see below; the
   old one is reserved for 30 days), avatar reroll, country (ISO codes in `shared/countries.ts`,
@@ -819,6 +822,15 @@ entry, like the Survival evolution.
   - Pictures are in the R2 bucket `star-eater-portraits` under
     `<user id>/<picture id>.webp`, handed out to their owner only. A new pilot
     and the deletion of the account take them away; the data export holds them.
+  - **Pilot Change Token (v0.94.0):** migration `0018_pilot_tokens.sql` adds
+    `profiles.pilot_tokens` (0 or 1), which starts at 1 for new and existing
+    accounts, and `runs.pilot_gains`. A new pilot without a token is refused
+    with 409 `noToken` before a neuron is spent. The token, the try and the
+    pilot are written in one batch, so a picture that fails costs the player
+    nothing. The same pilot in another style needs no token.
+  - A press on the picture shows it on the whole green screen (`#portrait-page`).
+  - The Footlocker (`js/modules/ui/footlocker.ts`) shows `tokens` of
+    `GET /me/profile`; from a Worker that does not send them the page stays away.
   - The generated creature of `avatar_seed` stays for everyone without a pilot
     and whenever the services are missing or used up.
 

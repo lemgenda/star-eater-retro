@@ -320,6 +320,10 @@ one rarity table, `collectables.rarities`, which the Survival table uses
 too. The amounts of the Bullet, Bullet Pack and Battery Pack live in
 `collectables.kinds` of the same file, for both modes.
 
+The Pilot Change Token (owner, 2026-12-27) stands in the table of every mode at
+rarity 9 (`collectables.everyMode`), for signed-in players who hold none. Its
+clock starts at zero, not ready, so the first takes about ten minutes of play.
+
 - **Gold Star.** First spawn 1.0 s after the level intro. Then one spawn
   every `max(0.5, 2.5 - 0.05 x level)` seconds while fewer than 5 are on
   screen and the level goal is not reached. Level goal: 10 Gold Stars.
@@ -1384,7 +1388,7 @@ requirement), **project** (a rule of `CLAUDE.md` or `.claude/rules/`) or
   subjects in Retro (owner, 2026-12-24). Each shooter colour and each kind of
   boss projectile has its own icon. The nose points along the flight, in eight
   directions in Retro; the skull stays upright. The solid body of a shot lies on
-  its hit circle. The save and load tokens are coins.
+  its hit circle. The tokens are coins, in Futuristic too since v0.94.0.
 - Since v0.59.0 Modern has one colour for each weapon, which follows the decal
   until it is chosen, and Futuristic has one prepared effect for each weapon,
   none of which enemies use (owner, 2026-12-24).
@@ -1652,7 +1656,7 @@ Implementation notes (v0.43.0, Stage 4):
   the hull's start and maximum (`hull.max` is now 1,000). Levels are
   `run.components`, run state of the one Survival run
   (`js/modules/endless/components.ts`).
-- Decimal rarity: `rarityTiming` in `js/modules/config/spawn-tables.ts`,
+- Decimal rarity: `rarityTiming` in `shared/rarity.ts`,
   with the P-10 fit as `collectables.rarityFit` in `data/game.json`.
 - A refused pickup raises `collectable:refused`; a raised level raises
   `component:raised`, which shows a notice card and is spoken.

@@ -51,7 +51,9 @@ clock on a device has no effect.
   happened on begins again with a whole ship. Red Rockets (rarity 7) give a life,
   up to nine.
 - No ship components and no Alien Laser appear. Repairs, supplies, stars, Save
-  and Load Tokens do, and the tokens stay after the event.
+  and Load Tokens do, and the tokens stay after the event. So does the Pilot
+  Change Token, whose ten minutes of play start again with every visit, because
+  the server knows the time of the present visit only.
 - Badges earned with real use stay with the player. Weapon mastery itself belongs
   to a run in this game (decision D-03), so it ends with the event.
 - The run counts for no other board, save slot or statistic.

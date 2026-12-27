@@ -78,12 +78,22 @@ the Survival table (v0.32.0, audit finding S-01).
 | `bullet`      | 4      | 61   | 133  | 4     | 20    | 133 | 555   | -    |
 | `ammoStorage` | 6      | 61   | 265  | 2     | 40    | 265 | 1,095 | -    |
 | `redRocket`   | 7      | 13   | 350  | 1.7   | 48    | 350 | 1,335 | 249  |
+| `pilotToken`  | 9      | 1    | 554  | 1     | 83    | 554 | 2,235 | -    |
 
 The Green and Blue means include boss-level spawns, which restart the
 same clocks. The Red Rocket mean counts boss drops too: 2.7 of the 7.7
 Red Rockets per campaign come from the table (0.3 before v0.31.0, audit
 finding C-02). Bullet and Ammo Storage appeared once or twice per
 campaign, too rarely for a mean.
+
+#### Pilot Change Token (`pilotToken`)
+
+- **Benefit:** pays for one new pilot on the Profile (v0.94.0). No points.
+- **Extra rules:** signed in, none held. It is in the tables of every mode
+  (`collectables.everyMode` in `data/game.json`), and its clock starts at zero
+  instead of ready, so the first comes after at least 554 s of play in a run. In
+  Santa Adventure the clock starts again with every visit.
+- **Life:** 12 s.
 
 #### Green Star (`greenStar`)
 
@@ -206,6 +216,7 @@ for the rarity shown.
 | `armourPlate`       | 6      | 265  | 2     | 40    | 265 | 881   | 15   |
 | `engineParts`       | 6      | 265  | 2     | 40    | 265 | 881   | 15   |
 | `alienLaser`        | 8      | 450  | 1.2   | 67    | 450 | 1,471 | -    |
+| `pilotToken`        | 9      | 554  | 1     | 83    | 554 | 1,811 | -    |
 
 At rarity 12 an item cools for 919 s with 0.59 recovery, at rarity 15
 for 1,360 s with 0.40 (P-10). Welding Sets need a damaged hull and
@@ -230,6 +241,7 @@ from Structural Integrity level 5 until it is picked up, once a run.
 | `starEnergy`        | Restores 50 shield                | none               |
 | `saveToken`         | +1 save token, up to 5            | signed in, below 5 |
 | `loadToken`         | +1 load token, up to 5            | signed in, below 5 |
+| `pilotToken`        | +1 Pilot Change Token, up to 1    | signed in, none    |
 | `batteryPack`       | +50 energy                        | beam, room in cell |
 | `bulletPack`        | +5 bullets                        | magazine not full  |
 | `structuralElement` | Structural Integrity +1, hull +90 | below level 10     |

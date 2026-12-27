@@ -204,6 +204,10 @@ body[data-style="retro"] .holo :is(b, dd, h3, button) {
   flex: none;
   width: 98px;
   height: 98px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
 }
 
 .avatar {
@@ -216,6 +220,30 @@ body[data-style="retro"] .holo :is(b, dd, h3, button) {
 
 .is-smooth > .avatar {
   image-rendering: auto;
+}
+
+/* The picture on the whole green screen; the next press gives the Profile back. */
+.holo:has(#portrait-page:not([hidden])) :is(.holo-head, .holo-tabs) {
+  display: none;
+}
+
+.holo:has(#portrait-page:not([hidden])) .holo-main {
+  grid-row: 1 / -1;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.portrait-full {
+  flex: 1;
+  min-height: 0;
+  padding: 8px;
+  border: 0;
+  background: none;
+  cursor: zoom-out;
+}
+
+.portrait-full > .avatar {
+  border: 0;
+  object-fit: contain;
 }
 
 .holo-badges {
@@ -315,6 +343,11 @@ body[data-style="retro"] .holo :is(b, dd, h3, button) {
   list-style: none;
 }
 
+/* Items with longer words stand under each other. */
+.holo-items.is-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .holo-items > li {
   display: flex;
   gap: 10px;
@@ -331,7 +364,46 @@ body[data-style="retro"] .holo :is(b, dd, h3, button) {
   height: 48px;
 }
 
-body[data-style="retro"] .holo-items canvas {
+/* The tokens of the account */
+.locker {
+  padding: 0;
+  list-style: none;
+}
+
+.locker > li {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  gap: 2px 14px;
+  align-items: center;
+  padding-block: 7px;
+  border-block-end: 1px solid rgb(89 255 155 / 16%);
+}
+
+.locker canvas {
+  grid-row: 1 / 3;
+  width: 48px;
+  height: 48px;
+}
+
+.locker .is-none canvas {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+
+.locker p {
+  grid-column: 2;
+}
+
+.locker-count {
+  justify-self: end;
+  white-space: nowrap;
+}
+
+.locker .holo-button {
+  grid-area: 2 / 3;
+}
+
+body[data-style="retro"] :is(.holo-items, .locker) canvas {
   image-rendering: pixelated;
 }
 

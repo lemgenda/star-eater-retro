@@ -471,7 +471,7 @@ interface RunState {
    * (accounts design Section 6.2); null where tokens cannot drop (signed
    * out, below Ace, offline or practice).
    */
-  tokens: TokenPurse | null;
+  tokens: Partial<TokenPurse> | null;
   /** Santa Adventure: what the season gives the run; null in every other run. */
   santa: SantaSeason | null;
   continues: number;

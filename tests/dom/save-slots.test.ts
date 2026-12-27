@@ -67,7 +67,7 @@ describe('CloudProgressView', () => {
     await h.view.accountChanged(ACE);
     expect(h.merged).toEqual(['merged']);
     expect(h.view.saves.saves.map((save) => save.slot)).toEqual(['auto-campaign', 'auto-endless', 'manual-2']);
-    expect(h.view.tokensForRun()).toEqual({ save: 2, load: 1 });
+    expect(h.view.tokensForRun()).toEqual({ save: 2, load: 1, pilot: 1 });
     expect([isSaveSlot('manual-3'), isSaveSlot('elsewhere')]).toEqual([true, false]);
   });
 
@@ -93,7 +93,7 @@ describe('CloudProgressView', () => {
     const resumed = await h.view.resume('auto-campaign');
     expect(resumed?.ticket).toEqual(TICKET);
     expect(resumed?.snapshot.level).toBe(snapshot.level);
-    expect(resumed?.tokens).toEqual({ save: 2, load: 1 });
+    expect(resumed?.tokens).toEqual({ save: 2, load: 1, pilot: 1 });
   });
 
   it('refuses an unknown format, a broken snapshot and a failed request', async () => {

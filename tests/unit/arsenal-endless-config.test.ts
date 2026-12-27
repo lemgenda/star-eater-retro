@@ -47,7 +47,7 @@ describe('arsenal and endless data files', () => {
 
   it('lets the Worker accept a token as often as the spawn table can place one', () => {
     const items = buildConfig(bundledRawConfig()).spawnTables.endless.items;
-    expect(TOKEN_GAIN_SECONDS).toEqual({ save: items.saveToken?.cooldown, load: items.loadToken?.cooldown });
+    expect(TOKEN_GAIN_SECONDS).toEqual({ save: items.saveToken?.cooldown, load: items.loadToken?.cooldown, pilot: items.pilotToken?.cooldown });
     expect(TOKEN_GAIN_SECONDS.save).toBe(190);
   });
 

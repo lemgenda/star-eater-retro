@@ -90,16 +90,25 @@ export async function spendNeurons(db: SqlDatabase, now: number): Promise<boolea
   return spent.meta.changes === 1;
 }
 
-/** Put a new pilot in the place of the old one and count it. False when the claim has run out or the account is gone. */
+/**
+ * Put a new pilot in the place of the old one, count it and take its token,
+ * all or nothing: a picture that failed never comes this far and costs none.
+ * False when the claim has run out, or the account or its token is gone.
+ */
 export async function storePilot(db: SqlDatabase, userId: string, claim: number, pilot: Pilot, now: number): Promise<boolean> {
   const day = dayOf(now);
-  const stored = await db
-    .prepare(
-      'UPDATE pilots SET pilot_id = ?, words = ?, made = CASE WHEN day = ? THEN made + 1 ELSE 1 END, day = ? WHERE user_id = ? AND busy_until = ?',
-    )
-    .bind(pilot.id, pilot.words, day, day, userId, claim)
-    .run();
-  return stored.meta.changes === 1;
+  const [stored] = await db.batch([
+    db
+      .prepare(
+        'UPDATE pilots SET pilot_id = ?, words = ?, made = CASE WHEN day = ? THEN made + 1 ELSE 1 END, day = ? ' +
+          'WHERE user_id = ? AND busy_until = ? AND EXISTS (SELECT 1 FROM profiles WHERE user_id = pilots.user_id AND pilot_tokens > 0)',
+      )
+      .bind(pilot.id, pilot.words, day, day, userId, claim),
+    db
+      .prepare('UPDATE profiles SET pilot_tokens = pilot_tokens - 1 WHERE user_id = ? AND EXISTS (SELECT 1 FROM pilots WHERE user_id = profiles.user_id AND pilot_id = ?)')
+      .bind(userId, pilot.id),
+  ]);
+  return stored?.meta.changes === 1;
 }
 
 /** File a picture under its pilot, while the claim still holds. */

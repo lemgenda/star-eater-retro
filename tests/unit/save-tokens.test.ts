@@ -26,10 +26,23 @@ describe('token pickups', () => {
     const w = newWorld({ mode: 'endless' });
     w.run.spawnTable.clocks.saveToken = { sinceSpawn: 9999, misses: 0 };
     expect(passesSpawnRules(w, 'saveToken')).toBe(false);
-    w.run.tokens = { save: TOKEN_MAX - 1, load: TOKEN_MAX };
+    w.run.tokens = { save: TOKEN_MAX.save - 1, load: TOKEN_MAX.load };
     expect(passesSpawnRules(w, 'saveToken')).toBe(true);
-    w.run.tokens.save = TOKEN_MAX;
+    w.run.tokens = { save: TOKEN_MAX.save };
     expect(passesSpawnRules(w, 'saveToken')).toBe(false);
+  });
+
+  it('drop only the kinds that the account may hold', () => {
+    const w = newWorld({ mode: 'endless' });
+    for (const kind of ['saveToken', 'pilotToken'] as const) w.run.spawnTable.clocks[kind] = { sinceSpawn: 9999, misses: 0 };
+    w.run.tokens = { pilot: 0 };
+    expect(passesSpawnRules(w, 'saveToken')).toBe(false);
+    expect(passesSpawnRules(w, 'pilotToken')).toBe(true);
+    collect(w, spawnCollectable(w, 'pilotToken', { x: 100, y: 100 }));
+    expect(w.run.tokens).toEqual({ pilot: 1 });
+    w.run.spawnTable.clocks.pilotToken = { sinceSpawn: 9999, misses: 0 };
+    w.collectables = [];
+    expect(passesSpawnRules(w, 'pilotToken')).toBe(false);
   });
 
   it('count in the run and raise an event', () => {
@@ -88,7 +101,7 @@ describe('save writer', () => {
   const point = { ticket: TICKET, snapshot: captureRun(newWorld({ mode: 'endless' })) };
 
   it('spends a Save Token on a manual slot and keeps the server count', async () => {
-    const state = { list: { saves: [], tokens: { save: 2, load: 0 } }, writes: [] as SaveSlot[] };
+    const state = { list: { saves: [], tokens: { save: 2, load: 0, pilot: 0 } }, writes: [] as SaveSlot[] };
     const writer = new SaveWriter(fakeApi(state), () => ACE);
     await writer.refresh();
     await writer.saveManual(point, 'manual-3');
@@ -99,7 +112,7 @@ describe('save writer', () => {
   });
 
   it('refuses manual slots below Ace and passes a conflict to the dialog', async () => {
-    const state = { list: { saves: [], tokens: { save: 0, load: 0 } }, writes: [] as SaveSlot[] };
+    const state = { list: { saves: [], tokens: { save: 0, load: 0, pilot: 0 } }, writes: [] as SaveSlot[] };
     const pilot = new SaveWriter(fakeApi(state), () => ['playCampaign', 'campaignAutosave']);
     await expect(pilot.saveManual(point, 'manual-1')).rejects.toThrow(RangeError);
     const failing = { ...state, fail: new AccountsError('conflict') };

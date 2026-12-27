@@ -34,6 +34,8 @@ export interface ProfileDialogOptions {
   readonly onOpened?: () => void;
   /** The profile was loaded or saved (ship colours follow it). */
   readonly onProfile?: (profile: Profile) => void;
+  /** A new pilot was paid for; so many Pilot Change Tokens are left. */
+  readonly onPilotToken?: (left: number) => void;
 }
 
 const formatDate = (ms: number): string =>
@@ -55,7 +57,7 @@ export class ProfileDialog {
 
   constructor(options: ProfileDialogOptions) {
     this.#o = options;
-    this.#portrait = new PilotPortrait(new PilotApi(options.api.transport), options.style);
+    this.#portrait = new PilotPortrait(new PilotApi(options.api.transport), options.style, options.onPilotToken);
     new HoloPages(this.dialog);
     this.#form('profile-form', 'profile-error', () => this.#saveProfile());
     this.#form('password-form', 'password-error', () => this.#changePassword());

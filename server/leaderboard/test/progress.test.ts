@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { errorResponseSchema, runTicketSchema, submitResultSchema } from '../../../shared/leaderboard-contract.ts';
-import { emptyProgress, progressSchema, resumeSchema, saveListSchema, type SaveWrite } from '../../../shared/progress-contract.ts';
+import { emptyProgress, progressSchema, resumeSchema, saveListSchema, type SaveWrite, type TokenKind } from '../../../shared/progress-contract.ts';
+import { profileSchema } from '../../../shared/accounts-contract.ts';
 import { validRun } from '../../../tests/helpers/runs.ts';
 import { harness, type Harness } from './helpers/account-harness.ts';
 
@@ -145,7 +146,7 @@ describe('save and load tokens', () => {
     ...saveBody(runId, revision),
     facts: { ...saveBody(runId).facts, mode: 'endless', level: 77, bosses: 5 },
   });
-  const gain = (runId: string, kind: 'save' | 'load', playS: number): Promise<Response> =>
+  const gain = (runId: string, kind: TokenKind, playS: number): Promise<Response> =>
     h.call('POST', '/me/tokens/gain', { runId, mode: 'endless', kind, playS });
 
   it('gains one token per spawn cooldown of play (190 s for rarity 5) and at most 5', async () => {
@@ -158,7 +159,7 @@ describe('save and load tokens', () => {
     for (let i = 0; i < 4; i++) expect((await gain(runId, 'save', 2000)).status).toBe(200);
     expect(await errorOf(await gain(runId, 'save', 2000))).toBe('implausible');
     const list = saveListSchema.parse(await (await h.call('GET', '/me/saves')).json());
-    expect(list.tokens).toEqual({ save: 5, load: 0 });
+    expect(list.tokens).toEqual({ save: 5, load: 0, pilot: 1 });
   });
 
   it('caps the claimed play time at the ticket time', async () => {
@@ -176,7 +177,7 @@ describe('save and load tokens', () => {
     await gain(runId, 'save', 400);
     await gain(runId, 'load', 400);
     expect((await h.call('PUT', '/me/saves/manual-2', manual(runId))).status).toBe(200);
-    expect(saveListSchema.parse(await (await h.call('GET', '/me/saves')).json()).tokens).toEqual({ save: 0, load: 1 });
+    expect(saveListSchema.parse(await (await h.call('GET', '/me/saves')).json()).tokens).toEqual({ save: 0, load: 1, pilot: 1 });
     const resumed = resumeSchema.parse(await (await h.call('POST', '/me/saves/manual-2/resume')).json());
     expect(resumed.ticket.mode).toBe('endless');
     expect(await errorOf(await h.call('POST', '/me/saves/manual-2/resume'))).toBe('noToken');
@@ -196,7 +197,34 @@ describe('save and load tokens', () => {
     const runId = await newRun('endless');
     h.deps.clock += 400_000;
     expect((await gain(runId, 'save', 400)).status).toBe(403);
-    expect(saveListSchema.parse(await (await h.call('GET', '/me/saves')).json()).tokens).toEqual({ save: 0, load: 0 });
+    expect((await gain(runId, 'load', 400)).status).toBe(403);
+    expect(saveListSchema.parse(await (await h.call('GET', '/me/saves')).json()).tokens).toEqual({ save: 0, load: 0, pilot: 1 });
+  });
+});
+
+describe('the Pilot Change Token', () => {
+  const held = async (): Promise<number> => saveListSchema.parse(await (await h.call('GET', '/me/saves')).json()).tokens.pilot;
+  const gain = (runId: string, mode: 'campaign' | 'endless', playS: number): Promise<Response> =>
+    h.call('POST', '/me/tokens/gain', { runId, mode, kind: 'pilot', playS });
+
+  it('is given to every account once', async () => {
+    expect(await held()).toBe(1);
+    const { tokens } = profileSchema.parse(await (await h.call('GET', '/me/profile')).json());
+    expect(tokens).toEqual({ save: 0, load: 0, nickname: 1, pilot: 1 });
+  });
+
+  it('is gained in a run of either mode after a full cooldown, by any player who has none', async () => {
+    for (const mode of ['campaign', 'endless'] as const) {
+      h.db.raw.run('UPDATE profiles SET pilot_tokens = 0');
+      const runId = await newRun(mode);
+      h.deps.clock += 3600_000;
+      expect(await errorOf(await gain(runId, mode, 552))).toBe('implausible');
+      expect((await gain(runId, mode, 553)).status).toBe(200);
+      expect(await held()).toBe(1);
+      // One is the most an account keeps.
+      expect(await errorOf(await gain(runId, mode, 3600))).toBe('implausible');
+      expect(await held()).toBe(1);
+    }
   });
 });
 

@@ -1,4 +1,5 @@
 /** Polite live region, at most one message per 500 ms (spec 16). */
+import type { TokenKind } from '../../../shared/progress-contract.ts';
 import { PERK_TEXT } from './perk-text.ts';
 import type { EventBus } from '../core/event-bus.ts';
 import type { GameEvents } from '../world/events.ts';
@@ -6,6 +7,7 @@ import { t } from './i18n.ts';
 import type { StringKey } from './strings-en.ts';
 
 const GAP_MS = 500;
+const TOKEN_LINES: Readonly<Record<TokenKind, StringKey>> = { save: 'announce.saveToken', load: 'announce.loadToken', pilot: 'announce.pilotToken' };
 
 export class Announcer {
   readonly #region: HTMLElement;
@@ -62,7 +64,7 @@ export class Announcer {
         this.say(t('announce.unlocked', { power: t(`reward.${e.id}` as StringKey) }));
       }),
       events.on('token:collected', (e) => {
-        this.say(t(e.kind === 'save' ? 'announce.saveToken' : 'announce.loadToken'));
+        this.say(t(TOKEN_LINES[e.kind]));
       }),
       events.on('mastery:badge', (e) => {
         this.say(t('announce.badge', { badge: e.badge }));

@@ -182,6 +182,10 @@ export function connectRunNotices(events: EventBus<GameEvents>, world: World, o:
     events.on('nickToken:collected', () => {
       tell({ title: t('santa.nickToken'), text: t('santa.nickTokenText') });
     }),
+    events.on('token:collected', (e) => {
+      // The announcer has named the token.
+      if (e.kind === 'pilot') o.show({ title: t('announce.pilotToken'), text: t('notice.pilotToken') });
+    }),
     events.on('component:raised', (e) => {
       tell(componentCard(world, e.id, e.level, e.value, o.kept()));
     }),

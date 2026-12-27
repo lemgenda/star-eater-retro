@@ -204,10 +204,10 @@ describe('statistics and progress clients', () => {
     const { transport, calls } = recording({
       'GET /me/progress': progress,
       'POST /me/progress': progress,
-      'GET /me/saves': { saves: [], tokens: { save: 0, load: 0 } },
+      'GET /me/saves': { saves: [], tokens: { save: 0, load: 0, pilot: 0 } },
       'PUT /me/saves/manual-1': { revision: 3 },
       'POST /me/saves/manual-1/resume': resume,
-      'POST /me/tokens/gain': { save: 1, load: 0 },
+      'POST /me/tokens/gain': { save: 1, load: 0, pilot: 0 },
     });
     const api = new ProgressApi(transport);
     expect(await api.progress()).toEqual(progress);
@@ -216,7 +216,7 @@ describe('statistics and progress clients', () => {
     const facts = { mode: 'campaign', level: 1, score: 0, bosses: 0, durationS: 0, continues: 0 } as const;
     expect(await api.writeSave('manual-1', { runId: resume.ticket.runId, revision: 2, format: 2, gameVer: '1.0.0', facts, data: '{}' })).toBe(3);
     expect((await api.resume('manual-1')).ticket.runId).toBe(resume.ticket.runId);
-    expect(await api.gainToken({ runId: resume.ticket.runId, mode: 'campaign', kind: 'save', playS: 1 })).toEqual({ save: 1, load: 0 });
+    expect(await api.gainToken({ runId: resume.ticket.runId, mode: 'campaign', kind: 'save', playS: 1 })).toEqual({ save: 1, load: 0, pilot: 0 });
     expect(calls).toHaveLength(6);
   });
 });

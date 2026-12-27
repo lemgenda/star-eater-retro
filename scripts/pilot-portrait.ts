@@ -1,5 +1,6 @@
 /**
- * Browser gate: the pilot's portrait on the page Pilot of the Profile. A
+ * Browser gate: the pilot's portrait on the page Pilot of the Profile, alone on
+ * the whole green screen, and the Footlocker that pays for a new one. A
  * stand-in for the server counts what it is asked for; the picture it hands
  * out is one of the game's own, as no gate may spend the daily neurons.
  */
@@ -16,9 +17,9 @@ const idOf = (style: VisualStyleId): string => `00000000-0000-4000-8000-00000000
 /** Serves `/me/avatar`: no pilot at first; answers the styles that were painted, in order. */
 export async function servePilot(context: BrowserContext): Promise<readonly VisualStyleId[]> {
   const painted: VisualStyleId[] = [];
-  let status: PilotStatus = { ready: true, left: PILOTS_PER_DAY, pilot: false, pictures: {} };
+  let status: PilotStatus = { ready: true, left: PILOTS_PER_DAY, tokens: 1, pilot: false, pictures: {} };
   await context.route('**/api/v1/me/avatar', async (route) => {
-    if (route.request().method() === 'POST') status = { ...status, pilot: true, left: status.left - 1, pictures: paint(route.request().postData()) };
+    if (route.request().method() === 'POST') status = { ...status, pilot: true, left: status.left - 1, tokens: status.tokens - 1, pictures: paint(route.request().postData()) };
     await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(status) });
   });
   await context.route('**/api/v1/me/avatar/pictures', async (route) => {
@@ -44,6 +45,8 @@ export async function pilotPortrait(page: Page, painted: readonly VisualStyleId[
   check(await page.locator('#profile-avatar svg').count() === 1, `${label}: no creature before the first pilot`);
   await page.click('#profile-reroll');
   await page.waitForSelector('#profile-avatar img');
+  const pilotTokens = await page.locator('[data-token="pilot"] .locker-count').textContent();
+  check(pilotTokens?.startsWith('0') === true, `${label}: the new pilot took no token from the Footlocker: ${pilotTokens ?? ''}`);
   for (const style of VISUAL_STYLE_IDS) {
     await page.selectOption('#profile-style', style);
     await page.waitForFunction((wanted) => document.body.dataset['style'] === wanted, style);
@@ -66,6 +69,23 @@ export async function pilotPortrait(page: Page, painted: readonly VisualStyleId[
       }));
       check(squeezed.length === 0, `${where}: squeezed words: ${squeezed.join(', ')}`);
       await page.screenshot({ path: join(shots, `${where.replace(/\W+/gu, '-')}.png`) });
+      await page.click('#profile-avatar');
+      const small = await page.evaluate(() => {
+        const box = document.querySelector('#dlg-profile')?.getBoundingClientRect();
+        const own = document.querySelector('#portrait-full')?.getBoundingClientRect();
+        return box === undefined || own === undefined || own.width < box.width - 12 || own.height < box.height - 12;
+      });
+      check(!small, `${where}: the enlarged picture does not fill the green screen`);
+      await page.screenshot({ path: join(shots, `${where.replace(/\W+/gu, '-')}-full.png`) });
+      await page.click('#portrait-full');
+      check(await page.evaluate(() => document.activeElement?.id) === 'profile-avatar', `${where}: the enlarged picture does not give the Profile back`);
+      await page.click('#profile-tab-locker');
+      const tokens = await page.locator('.locker-count').allTextContents();
+      const wide = await page.locator('#profile-locker .holo-body').evaluate((body) => body.scrollWidth > body.clientWidth + 1);
+      check(tokens.map((text) => text.charAt(0)).join('').startsWith('201') && !wide, `${where}: the Footlocker shows ${tokens.join(', ')}${wide ? ' and is too wide' : ''}`);
+      await page.screenshot({ path: join(shots, `${where.replace(/\W+/gu, '-')}-locker.png`) });
+      if (width === 1366) await audit(page, `${where} Footlocker`);
+      await page.click('#profile-tab-pilot');
     }
     await page.setViewportSize({ width: 1366, height: 768 });
     await audit(page, `${label} ${style}`);

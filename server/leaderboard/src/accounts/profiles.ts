@@ -27,6 +27,9 @@ const profileRowSchema = z.object({
   created_at: z.number().int(),
   nickname_changed_at: z.number().int().nullable(),
   nick_token: z.number().int(),
+  save_tokens: z.number().int(),
+  load_tokens: z.number().int(),
+  pilot_tokens: z.number().int(),
 });
 
 export type ProfileRow = z.infer<typeof profileRowSchema>;
@@ -34,7 +37,7 @@ export type ProfileRow = z.infer<typeof profileRowSchema>;
 export async function getProfileRow(db: SqlDatabase, userId: string): Promise<ProfileRow | null> {
   const row = await db
     .prepare(
-      'SELECT p.avatar_seed, p.country, p.locale, p.public, p.ship_base, p.ship_decal, p.visual_style, p.futuristic_design, p.modern_design, p.weapon_colours, p.weapon_effects, u.created_at, u.nickname_changed_at, u.nick_token FROM users u JOIN profiles p ON p.user_id = u.id WHERE u.id = ?',
+      'SELECT p.avatar_seed, p.country, p.locale, p.public, p.ship_base, p.ship_decal, p.visual_style, p.futuristic_design, p.modern_design, p.weapon_colours, p.weapon_effects, p.save_tokens, p.load_tokens, p.pilot_tokens, u.created_at, u.nickname_changed_at, u.nick_token FROM users u JOIN profiles p ON p.user_id = u.id WHERE u.id = ?',
     )
     .bind(userId)
     .first();

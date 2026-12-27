@@ -11,7 +11,7 @@ import { CloudSync } from '../accounts/cloud-sync.ts';
 import { ProgressApi } from '../accounts/progress-api.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import type { StoragePort } from '../persistence/storage-port.ts';
-import { SaveWriter, type SaveState } from '../saves/save-writer.ts';
+import { NO_TOKENS, SaveWriter, type SaveState } from '../saves/save-writer.ts';
 import { runSnapshotSchema, snapshotFormatSchema, type RunSnapshot } from '../saves/run-snapshot.ts';
 import type { ChoicePopup } from './choice-popup.ts';
 import { byId } from './dom.ts';
@@ -32,10 +32,10 @@ export interface ResumableRun {
   readonly ticket: RunTicket;
   readonly snapshot: RunSnapshot;
   /** The account's tokens after the resume, so token pickups keep dropping. */
-  readonly tokens?: TokenPurse;
+  readonly tokens?: Partial<TokenPurse>;
 }
 
-export const NO_SAVES: SaveState = { saves: [], tokens: { save: 0, load: 0 } };
+export const NO_SAVES: SaveState = { saves: [], tokens: NO_TOKENS };
 
 export const isSaveSlot = (value: string): value is SaveSlot => (SAVE_SLOTS as readonly string[]).includes(value);
 
@@ -45,7 +45,7 @@ export class CloudProgressView {
   readonly sync: CloudSync;
   readonly #api: ProgressApi;
   /** The last refresh failed, so what the writer still holds may belong to another account. */
-  #stale = false;
+  #stale = true;
 
   constructor(o: CloudProgressOptions) {
     this.#api = new ProgressApi(o.transport);
@@ -76,9 +76,16 @@ export class CloudProgressView {
     }
   }
 
-  /** The account's tokens for a new run, or undefined where tokens cannot drop. */
-  tokensForRun(): TokenPurse | undefined {
-    return this.slots.available ? this.writer.state.tokens : undefined;
+  /** The account's tokens of the kinds that may drop for it in a new run; undefined for a guest, or while they are not known. */
+  tokensForRun(): Partial<TokenPurse> | undefined {
+    if (this.#stale || !this.writer.may('auto-campaign')) return undefined;
+    const { tokens } = this.writer.state;
+    return this.slots.available ? tokens : { pilot: tokens.pilot };
+  }
+
+  /** A token was spent outside a run. */
+  tokenSpent(): Promise<void> {
+    return this.#refreshQuietly();
   }
 
   /** The run was already granted; a failed refresh only leaves the token count stale. */

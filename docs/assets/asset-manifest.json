@@ -9818,7 +9818,7 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 23966,
+      "fileSize": 16004,
       "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
@@ -9841,7 +9841,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
+      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself. Set on a metal coin drawn in this project on 2026-12-27, approved by the owner; the symbol is the one of the former file."
     },
     {
       "id": "asset.images-styles-futuristic-collectables-nick-changer-token-webp",
@@ -9853,15 +9853,15 @@
       "subcategory": "collectables",
       "description": "Futuristic collectable of Santa Adventure",
       "dimensions": {
-        "width": 192,
-        "height": 192,
+        "width": 256,
+        "height": 256,
         "unit": "px"
       },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 15052,
+      "fileSize": 17228,
       "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
@@ -9882,7 +9882,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself. Reduced from 256 to 192 px on 2026-12-26 for the size budget; it is drawn smaller than that."
+      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself. Reduced from 256 to 192 px on 2026-12-26 for the size budget; it is drawn smaller than that. Set on a metal coin drawn in this project on 2026-12-27, approved by the owner; the symbol is the one of the former file."
     },
     {
       "id": "asset.images-styles-futuristic-collectables-present-webp",
@@ -10029,7 +10029,7 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 20560,
+      "fileSize": 15530,
       "transparency": true,
       "colourSpace": null,
       "source": "Owner-confirmed Gemini-agent generation based on free Iconify icons; individual source icon, collection, licence and transformation status are unverified. See asset-provenance.json.",
@@ -10052,7 +10052,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
+      "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself. Set on a metal coin drawn in this project on 2026-12-27, approved by the owner; the symbol is the one of the former file."
     },
     {
       "id": "asset.images-styles-futuristic-collectables-shield-generator-webp",
@@ -27976,6 +27976,471 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "Converted from the owner's film: 1280 x 720, H.264 at 24 frames per second, no sound, 5.2 seconds. The owner stated its origin on 2026-12-26; no licence is recorded. See asset-provenance.json."
+    },
+    {
+      "id": "images.design.collectable-pilot-token",
+      "name": "collectable pilot token",
+      "path": "assets/images/design/collectable-pilot-token.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": "pilot-token",
+      "description": "Collectable sprite: Pilot Change Token",
+      "dimensions": {
+        "width": 100,
+        "height": 100,
+        "unit": "viewBox"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 685,
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Drawn in this project on 2026-12-27.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/sprite-cache.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": "static",
+      "replacementStatus": "needs-licence",
+      "notes": "A helmet between two circling arrows, drawn for this project; tinted at run time. No licence is recorded for the original work of this project."
+    },
+    {
+      "id": "images.styles.modern.collectables.solid.collectable-pilot-token",
+      "name": "collectable-pilot-token",
+      "path": "assets/images/styles/modern/collectables/solid/collectable-pilot-token.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Modern collectable icon: Pilot Change Token",
+      "dimensions": {
+        "width": 100,
+        "height": 100,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 814,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-27. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Drawn for this project. No licence is recorded for the original work of this project."
+    },
+    {
+      "id": "asset.images-styles-futuristic-collectables-pilot-token-webp",
+      "name": "Pilot Token",
+      "path": "assets/images/styles/futuristic/collectables/pilot_token.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "collectibles",
+      "subcategory": "collectables",
+      "description": "Futuristic collectable: Pilot Change Token",
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 16012,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-27. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/futuristic-sprites.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Drawn for this project. No licence is recorded for the original work of this project."
+    },
+    {
+      "id": "images.manual.save-token-retro",
+      "name": "save-token-retro",
+      "path": "assets/images/manual/save-token-retro.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "The Save Token in Retro, for the manual",
+      "dimensions": {
+        "width": 16,
+        "height": 16,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 894,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "The bitmap of js/modules/render/retro-collectables.ts as an SVG.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "manual.html",
+        "manual-hr.html"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "retro"
+      ],
+      "layer": null,
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Made from the bitmap in the code; it shares the open questions of that bitmap."
+    },
+    {
+      "id": "images.manual.save-token-modern",
+      "name": "save-token-modern",
+      "path": "assets/images/manual/save-token-modern.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "The Save Token in Modern, for the manual",
+      "dimensions": {
+        "width": 100,
+        "height": 100,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 428,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "assets/images/styles/modern/collectables/solid/collectable-save-token.svg in the colour of the item.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "manual.html",
+        "manual-hr.html"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": null,
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "A coloured copy; origin and licence are those of the source file."
+    },
+    {
+      "id": "images.manual.load-token-retro",
+      "name": "load-token-retro",
+      "path": "assets/images/manual/load-token-retro.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "The Load Token in Retro, for the manual",
+      "dimensions": {
+        "width": 16,
+        "height": 16,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 894,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "The bitmap of js/modules/render/retro-collectables.ts as an SVG.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "manual.html",
+        "manual-hr.html"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "retro"
+      ],
+      "layer": null,
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Made from the bitmap in the code; it shares the open questions of that bitmap."
+    },
+    {
+      "id": "images.manual.load-token-modern",
+      "name": "load-token-modern",
+      "path": "assets/images/manual/load-token-modern.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "The Load Token in Modern, for the manual",
+      "dimensions": {
+        "width": 100,
+        "height": 100,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 405,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "assets/images/styles/modern/collectables/solid/collectable-load-token.svg in the colour of the item.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "manual.html",
+        "manual-hr.html"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": null,
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "A coloured copy; origin and licence are those of the source file."
+    },
+    {
+      "id": "images.manual.nickname-token-retro",
+      "name": "nickname-token-retro",
+      "path": "assets/images/manual/nickname-token-retro.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "The nickname token in Retro, for the manual",
+      "dimensions": {
+        "width": 16,
+        "height": 16,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 867,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "The bitmap of js/modules/render/retro-collectables.ts as an SVG.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "manual.html",
+        "manual-hr.html"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "retro"
+      ],
+      "layer": null,
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Made from the bitmap in the code; it shares the open questions of that bitmap."
+    },
+    {
+      "id": "images.manual.nickname-token-modern",
+      "name": "nickname-token-modern",
+      "path": "assets/images/manual/nickname-token-modern.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "The nickname token in Modern, for the manual",
+      "dimensions": {
+        "width": 100,
+        "height": 100,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 755,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "assets/images/styles/modern/collectables/solid/collectable-nick-changer-token.svg in the colour of the item.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "manual.html",
+        "manual-hr.html"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": null,
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "A coloured copy; origin and licence are those of the source file."
+    },
+    {
+      "id": "images.manual.pilot-token-retro",
+      "name": "pilot-token-retro",
+      "path": "assets/images/manual/pilot-token-retro.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "The Pilot Change Token in Retro, for the manual",
+      "dimensions": {
+        "width": 16,
+        "height": 16,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 1019,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "The bitmap of js/modules/render/retro-collectables.ts as an SVG.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "manual.html",
+        "manual-hr.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "retro"
+      ],
+      "layer": null,
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Made from the bitmap in the code; it shares the open questions of that bitmap."
+    },
+    {
+      "id": "images.manual.pilot-token-modern",
+      "name": "pilot-token-modern",
+      "path": "assets/images/manual/pilot-token-modern.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "The Pilot Change Token in Modern, for the manual",
+      "dimensions": {
+        "width": 100,
+        "height": 100,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 817,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "assets/images/styles/modern/collectables/solid/collectable-pilot-token.svg in the colour of the item.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "manual.html",
+        "manual-hr.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": null,
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "A coloured copy; origin and licence are those of the source file."
     }
   ]
 }

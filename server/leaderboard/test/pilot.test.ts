@@ -55,6 +55,11 @@ const newPilot = (style = 'retro'): Promise<Response> => h.call('POST', '/me/ava
 const addPicture = (style: string): Promise<Response> => h.call('POST', '/me/avatar/pictures', { style });
 const spent = (): number => Number(h.db.raw.exec('SELECT COALESCE(SUM(neurons), 0) FROM portrait_days')[0]?.values[0]?.[0]);
 
+/** A Pilot Change Token for every account, as if it had been found. */
+const giveTokens = (): void => {
+  h.db.raw.run('UPDATE profiles SET pilot_tokens = 1');
+};
+
 /** What a refused or failed picture logs is part of the test, not of its output. */
 async function quietly(run: () => Promise<void>): Promise<void> {
   const error = vi.spyOn(console, 'error').mockReturnValue(undefined);
@@ -75,9 +80,9 @@ beforeEach(async () => {
 
 describe('pilot portraits', () => {
   it('starts without a pilot and draws one in the style on show', async () => {
-    expect(await status(h.call('GET', '/me/avatar'))).toEqual({ ready: true, left: PILOTS_PER_DAY, pilot: false, pictures: {} });
+    expect(await status(h.call('GET', '/me/avatar'))).toEqual({ ready: true, left: PILOTS_PER_DAY, tokens: 1, pilot: false, pictures: {} });
     const drawn = await status(newPilot());
-    expect(drawn).toMatchObject({ ready: true, left: PILOTS_PER_DAY - 1, pilot: true });
+    expect(drawn).toMatchObject({ ready: true, left: PILOTS_PER_DAY - 1, tokens: 0, pilot: true });
     expect(Object.keys(drawn.pictures)).toEqual(['retro']);
     expect(studio.asked[0]?.px).toBe(32);
     expect(studio.asked[0]?.prompt).toContain('8-bit pixel art');
@@ -103,6 +108,7 @@ describe('pilot portraits', () => {
     const old = await status(newPilot());
     await addPicture('modern');
     h.deps.clock += DAY_MS;
+    giveTokens();
     const next = await status(newPilot());
     expect(Object.keys(next.pictures)).toEqual(['retro']);
     expect(studio.files.size).toBe(1);
@@ -111,6 +117,7 @@ describe('pilot portraits', () => {
 
   it('gives one new pilot a day, counted in UTC', async () => {
     for (let i = 0; i < PILOTS_PER_DAY; i++) expect((await newPilot()).status).toBe(200);
+    giveTokens();
     const res = await newPilot();
     expect(res.headers.get('retry-after')).toBe(String(12 * 60 * 60));
     expect(await refusal(res)).toBe('429 rateLimited');
@@ -119,13 +126,33 @@ describe('pilot portraits', () => {
     expect((await status(newPilot())).left).toBe(PILOTS_PER_DAY - 1);
   });
 
-  it('gives the try back when the picture fails, and frees the place', async () => {
+  it('takes a Pilot Change Token for a new pilot, and none for another style', async () => {
+    await newPilot();
+    h.deps.clock += DAY_MS;
+    expect(await refusal(await newPilot())).toBe('409 noToken');
+    expect(await status(addPicture('modern'))).toMatchObject({ left: PILOTS_PER_DAY, tokens: 0 });
+    expect(studio.asked).toHaveLength(2);
+    giveTokens();
+    expect(await status(newPilot())).toMatchObject({ left: PILOTS_PER_DAY - 1, tokens: 0 });
+  });
+
+  it('keeps the old pilot when the token is gone before the picture is done', async () => {
+    studio.meanwhile = () => {
+      h.db.raw.run('UPDATE profiles SET pilot_tokens = 0');
+      return Promise.resolve();
+    };
+    expect(await refusal(await newPilot())).toBe('409 conflict');
+    expect(studio.files.size).toBe(0);
+    expect(await status(h.call('GET', '/me/avatar'))).toMatchObject({ left: PILOTS_PER_DAY, pilot: false });
+  });
+
+  it('gives the try and the token back when the picture fails, and frees the place', async () => {
     studio.meanwhile = () => Promise.reject(new Error('model down'));
     await quietly(async () => {
       expect(await refusal(await newPilot())).toBe('503 unavailable');
     });
     studio.meanwhile = () => Promise.resolve();
-    expect(await status(h.call('GET', '/me/avatar'))).toMatchObject({ left: PILOTS_PER_DAY, pilot: false });
+    expect(await status(h.call('GET', '/me/avatar'))).toMatchObject({ left: PILOTS_PER_DAY, tokens: 1, pilot: false });
     // The model may have charged for it, so the neurons stay counted.
     expect(spent()).toBe(NEURONS_PER_PICTURE);
     expect((await newPilot()).status).toBe(200);

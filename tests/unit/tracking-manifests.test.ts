@@ -45,7 +45,7 @@ function expectedRows(table: SpawnTable, withLevel: boolean): Map<string, string
       const item = table.items[kind];
       if (item === undefined) return [];
       const head = withLevel ? [item.rarity, item.fromLevel] : [item.rarity];
-      return [[kind, [...head, item.cooldown, item.recovery].map(String)] as const];
+      return [[kind, [...head, Math.round(item.cooldown), Number(item.recovery.toFixed(1))].map(String)] as const];
     }),
   );
 }

@@ -27,6 +27,8 @@ export const SETUP_SESSION_TTL_MS = 15 * MINUTE_MS;
 export const SESSION_TTL_MS = 30 * DAY_MS;
 /** Nickname changes (decision 10) and reservations (Section 13). */
 export const NICKNAME_CHANGE_INTERVAL_MS = 30 * DAY_MS;
+/** Nickname tokens an account keeps at most. */
+export const NICK_TOKEN_MAX = 1;
 export const NICKNAME_RESERVATION_MS = 30 * DAY_MS;
 
 const EMAIL_MAX = 254;
@@ -213,6 +215,8 @@ export type NextStep = z.infer<typeof nextStepSchema>['next'];
 export const AVATAR_SEED_MAX = 0xffff_ffff;
 const avatarSeedSchema = z.int().min(0).max(AVATAR_SEED_MAX);
 
+const tokenCount = z.int().min(0);
+
 /** GET /me/profile: the owner's own account and profile (design Section 9). */
 export const profileSchema = z.object({
   nickname: z.string(),
@@ -248,6 +252,8 @@ export const profileSchema = z.object({
   /** Weapon colours (Modern) and effects (Futuristic); null is no choice. Added in v0.59.0, optional like the above. */
   weaponColours: weaponColoursSchema.nullable().default(null),
   weaponEffects: weaponEffectsSchema.nullable().default(null),
+  /** Every token the account holds, for the Footlocker. Added in v0.94.0, optional like the above. */
+  tokens: z.object({ save: tokenCount, load: tokenCount, nickname: tokenCount, pilot: tokenCount }).nullable().default(null),
 });
 
 /** PATCH /me/profile: any subset of the editable fields. */

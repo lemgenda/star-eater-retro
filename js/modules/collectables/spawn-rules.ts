@@ -4,7 +4,7 @@
  * item never appears when it cannot help (design Section 9). New
  * conditions are added here as rules; the spawn table itself never changes.
  */
-import { TOKEN_MAX } from '../../../shared/progress-contract.ts';
+import { TOKEN_MAX, type TokenKind } from '../../../shared/progress-contract.ts';
 import { canRepairHull, canUpgradeHull, canUpgradeShield } from '../combat/health-pool.ts';
 import type { CollectableKind } from '../config/schemas.ts';
 import { componentOf, isMaxed } from '../endless/components.ts';
@@ -52,10 +52,9 @@ const shieldCanGrow: SpawnRule = (world) =>
   world.player.health !== null && canUpgradeShield(world.player.health, world.config.endless);
 
 /** A token drops only where the account may hold it, and while it holds fewer than the maximum. */
-const tokenHasRoom: SpawnRule = (world, kind) => {
-  const tokens = world.run.tokens;
-  if (tokens === null) return false;
-  return (kind === 'saveToken' ? tokens.save : tokens.load) < TOKEN_MAX;
+const tokenHasRoom = (token: TokenKind): SpawnRule => (world) => {
+  const held = world.run.tokens?.[token];
+  return held !== undefined && held < TOKEN_MAX[token];
 };
 
 /** A ship component's collectable stops spawning once the component is at its maximum (spec 20.3). */
@@ -88,8 +87,9 @@ const KIND_SPAWN_RULES: Readonly<Partial<Record<CollectableKind, readonly SpawnR
   weldingSet: [hullDamaged],
   hullPlate: [hullCanGrow],
   shieldUpgrade: [shieldCanGrow],
-  saveToken: [tokenHasRoom],
-  loadToken: [tokenHasRoom],
+  saveToken: [tokenHasRoom('save')],
+  loadToken: [tokenHasRoom('load')],
+  pilotToken: [tokenHasRoom('pilot')],
 };
 
 /**

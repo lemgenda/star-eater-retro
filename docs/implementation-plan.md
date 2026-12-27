@@ -672,7 +672,7 @@ Steps:
 - [x] First real portraits in the three styles on the live site, the same pilot
   in each, and the neurons measured (owner, 2026-12-27).
 - [x] One new pilot a day for each player instead of three (owner, 2026-12-27).
-- [ ] The pilot change token takes the place of the daily pilot (section 3.6).
+- [x] A new pilot costs a pilot change token (section 3.6, v0.94.0).
 
 ### 3.3 Films at the start, the bosses and the end
 
@@ -762,13 +762,18 @@ Decisions of the owner on 2026-12-27, built together after section 3.5:
 
 Steps:
 
-- [ ] Owner: approve a preview of the Footlocker in the three styles.
-- [ ] Token, its rules on the Worker, and the grant to the present accounts.
-- [ ] The four coins in play, in "How to play" and in the Footlocker, with their
-  origin in the asset documents.
-- [ ] The manuals get one section on all tokens with pictures in the three
+- [x] Owner: approve a preview of the Footlocker in the three styles (2026-12-27).
+- [x] Token, its rules on the Worker, and the grant to the present accounts
+  (v0.94.0). In Santa Adventure its ten minutes start again with every visit.
+- [x] The four coins in play, in "How to play" and in the Footlocker, with their
+  origin in the asset documents (v0.94.0).
+- [x] The manuals get one section on all tokens with pictures in the three
   styles; "Your pilot", Santa Adventure and Survival, the specification and the
-  Privacy Notice follow.
+  Privacy Notice follow (v0.94.0).
+- [x] A press on the profile picture shows it on the whole green screen (owner,
+  2026-12-27; v0.94.0).
+- [ ] Tokens as gifts from Staff tools: the owner decides who may give them. Each
+  gift goes into the staff log and never exceeds what a player may hold.
 
 ## 4. Not planned
 

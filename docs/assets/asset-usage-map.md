@@ -45,7 +45,7 @@ The registry loads style-owned sprites only for the active visual style:
   part buttons in the drawn hangars; the game loads the solid ones in
   `modern/collectables/solid/` and the shots in `modern/projectiles/`
   (`js/modules/render/modern-sprites.ts`).
-- **Futuristic: 50.** Five boss, 16 enemy and 23 collectable WebP sprites are
+- **Futuristic: 53.** Five boss, 16 enemy and 26 collectable WebP sprites are
   mapped from nested paths to the logical IDs in `data/*.json`, and four boss
   projectiles to projectile IDs. `futuristic-projectile-art.ts` lays the solid
   body of each projectile image on its hit circle. Two explosion strips are
@@ -96,15 +96,22 @@ four galaxy tiles) and 18 space objects. These facts about it are separate:
   images, and no approval of a redesign or of replacement tiles is recorded. The
   existing background stays until the owner supplies or approves a replacement.
 
+## Pictures of the manuals
+
+`assets/images/manual/` holds each of the four tokens as it looks in Retro and in
+Modern (eight SVG files), made from the bitmaps of `retro-collectables.ts` and the
+icons of `modern/collectables/solid/`. For Futuristic the manuals show the picture
+of the game itself.
+
 ## Futuristic images that the game does not show
 
-`assets/images/styles/futuristic/` holds 268 files. The game loads the six
+`assets/images/styles/futuristic/` holds 269 files. The game loads the six
 chassis sheets, the 21 boss and enemy sprites, the 18 space objects, the 25
-background tiles, 25 collectables, 12 projectile sheets, eight enemy beams, four
+background tiles, 26 collectables, 12 projectile sheets, eight enemy beams, four
 player beams, six ion bursts, two explosion strips, 13 boss effects, 48 HUD
 elements, two mode icons, five mission icons, 25 hangar images, the 40 pictures
 of the cockpit (the background, 37 button images and two switches), the two shapes
-of the logo and the popup frame: 263 files. The other five are icons of later
+of the logo and the popup frame: 264 files. The other five are icons of later
 game modes.
 
 Files that nothing used were deleted on 2026-12-26 at the request of the owner,

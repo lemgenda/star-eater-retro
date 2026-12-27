@@ -762,13 +762,14 @@
           <button type="button" role="tab" id="profile-tab-pilot" aria-controls="profile-page" aria-selected="true" autofocus data-i18n="hud.pilot">Pilot</button>
           <button type="button" role="tab" id="profile-tab-stats" aria-controls="profile-stats" aria-selected="false" tabindex="-1" data-i18n="stats.heading">Statistics</button>
           <button type="button" role="tab" id="profile-tab-badges" aria-controls="profile-badges" aria-selected="false" tabindex="-1" data-i18n="profile.tab.badges">Badges</button>
+          <button type="button" role="tab" id="profile-tab-locker" aria-controls="profile-locker" aria-selected="false" tabindex="-1" data-i18n="locker.tab">Footlocker</button>
           <button type="button" role="tab" id="profile-tab-account" aria-controls="profile-account" aria-selected="false" tabindex="-1" data-i18n="auth.messageHeading">Account</button>
         </div>
         <div class="holo-page" id="profile-page" role="tabpanel" aria-labelledby="profile-tab-pilot">
           <form class="holo-form" id="profile-form">
           <div class="holo-body">
           <div class="holo-person">
-            <span class="profile-avatar" id="profile-avatar"></span>
+            <button type="button" class="profile-avatar" id="profile-avatar" data-step="portrait-page" aria-label="Enlarge the picture" data-i18n-label="pilot.enlarge"></button>
             <div>
               <h3><span class="rank-icon" id="profile-rank" data-rank="rookie" aria-hidden="true"><canvas class="rank-sign" id="profile-rank-sign"></canvas></span> <span id="profile-name">Profile</span></h3>
               <p id="profile-meta"></p>
@@ -825,6 +826,41 @@
               <span class="holo-count" role="status"></span>
               <button type="button" class="holo-button holo-turn" data-turn="next" aria-label="Next page" data-i18n-label="holo.next"></button>
             </div>
+          </div>
+        </div>
+        <div class="holo-page" id="portrait-page" role="group" aria-labelledby="profile-title" data-of="profile-tab-pilot" data-title="pilot.picture" hidden>
+          <button type="button" class="portrait-full" id="portrait-full" data-back="profile-page" aria-label="Make the picture small again" data-i18n-label="pilot.shrink"></button>
+        </div>
+        <div class="holo-page" id="profile-locker" role="tabpanel" aria-labelledby="profile-tab-locker" hidden>
+          <div class="holo-body" role="group" aria-labelledby="profile-tab-locker" tabindex="0">
+            <ul class="locker">
+              <li data-token="save">
+                <canvas data-item="saveToken" width="48" height="48" aria-hidden="true"></canvas>
+                <h3 data-i18n="item.saveToken">Save Token</h3>
+                <b class="locker-count"></b>
+                <p data-i18n="item.saveToken.text">Saves your Survival run. Found in Survival.</p>
+              </li>
+              <li data-token="load">
+                <canvas data-item="loadToken" width="48" height="48" aria-hidden="true"></canvas>
+                <h3 data-i18n="item.loadToken">Load Token</h3>
+                <b class="locker-count"></b>
+                <p data-i18n="item.loadToken.text">Loads a saved run. Found in Survival.</p>
+              </li>
+              <li data-token="nickname">
+                <canvas data-item="nickToken" width="48" height="48" aria-hidden="true"></canvas>
+                <h3 id="locker-nickname" data-i18n="item.nickToken">Nickname Token</h3>
+                <b class="locker-count"></b>
+                <p data-i18n="item.nickToken.text">Changes your nickname. A new one every 30 days.</p>
+                <button type="button" class="holo-button" data-step="profile-page" data-focus="profile-nickname" aria-describedby="locker-nickname"><span data-i18n="locker.use">Use</span></button>
+              </li>
+              <li data-token="pilot">
+                <canvas data-item="pilotToken" width="48" height="48" aria-hidden="true"></canvas>
+                <h3 id="locker-pilot" data-i18n="item.pilotToken">Pilot Change Token</h3>
+                <b class="locker-count"></b>
+                <p data-i18n="item.pilotToken.text">Draws a new pilot. Very rare, found in every mode.</p>
+                <button type="button" class="holo-button" data-step="profile-page" data-focus="profile-reroll" aria-describedby="locker-pilot"><span data-i18n="locker.use">Use</span></button>
+              </li>
+            </ul>
           </div>
         </div>
         <div class="holo-page" id="profile-account" role="tabpanel" aria-labelledby="profile-tab-account" hidden>
@@ -1212,6 +1248,7 @@
         <div class="holo-tabs" role="tablist" aria-orientation="vertical" aria-labelledby="rules-title">
           <button type="button" role="tab" id="rules-tab-basics" aria-controls="rules-basics" aria-selected="true" autofocus data-i18n="rules.tab.basics">Basics</button>
           <button type="button" role="tab" id="rules-tab-stars" aria-controls="rules-stars" aria-selected="false" tabindex="-1" data-i18n="hud.stars">Stars</button>
+          <button type="button" role="tab" id="rules-tab-tokens" aria-controls="rules-tokens" aria-selected="false" tabindex="-1" data-i18n="rules.tab.tokens">Tokens</button>
           <button type="button" role="tab" id="rules-tab-powers" aria-controls="rules-powers" aria-selected="false" tabindex="-1" data-i18n="rules.tab.powers">Powers</button>
           <button type="button" role="tab" id="rules-tab-credits" aria-controls="rules-credits" aria-selected="false" tabindex="-1" data-i18n="rules.tab.credits">Credits</button>
         </div>
@@ -1234,6 +1271,16 @@
               <li><canvas data-item="purpleStar" width="48" height="48" aria-hidden="true"></canvas><span><b data-i18n="item.purpleStar">Purple Star</b> <span data-i18n="item.purpleStar.text">Sends out a shock wave</span></span></li>
               <li><canvas data-item="redRocket" width="48" height="48" aria-hidden="true"></canvas><span><b data-i18n="item.redRocket">Red Rocket</b> <span data-i18n="item.redRocket.text">One more life</span></span></li>
               <li><canvas data-item="azureBomb" width="48" height="48" aria-hidden="true"></canvas><span><b data-i18n="item.azureBomb">Azure Bomb</b> <span data-i18n="item.azureBomb.text">Damages the boss</span></span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="holo-page" id="rules-tokens" role="tabpanel" aria-labelledby="rules-tab-tokens" hidden>
+          <div class="holo-body" role="group" aria-labelledby="rules-tab-tokens" tabindex="0">
+            <ul class="holo-items is-single">
+              <li><canvas data-item="saveToken" width="48" height="48" aria-hidden="true"></canvas><span><b data-i18n="item.saveToken">Save Token</b> <span data-i18n="item.saveToken.text">Saves your Survival run. Found in Survival.</span></span></li>
+              <li><canvas data-item="loadToken" width="48" height="48" aria-hidden="true"></canvas><span><b data-i18n="item.loadToken">Load Token</b> <span data-i18n="item.loadToken.text">Loads a saved run. Found in Survival.</span></span></li>
+              <li><canvas data-item="nickToken" width="48" height="48" aria-hidden="true"></canvas><span><b data-i18n="item.nickToken">Nickname Token</b> <span data-i18n="item.nickToken.text">Changes your nickname. A new one every 30 days.</span></span></li>
+              <li><canvas data-item="pilotToken" width="48" height="48" aria-hidden="true"></canvas><span><b data-i18n="item.pilotToken">Pilot Change Token</b> <span data-i18n="item.pilotToken.text">Draws a new pilot. Very rare, found in every mode.</span></span></li>
             </ul>
           </div>
         </div>

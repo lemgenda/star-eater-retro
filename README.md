@@ -36,6 +36,69 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.94.0] - 2026-12-27
+
+#### Features & Architecture (v0.94.0)
+
+- **[FEAT] Collectables: Pilot Change Token**
+  (`data/game.json`, `js/modules/config/spawn-tables.ts`, `shared/rarity.ts`)
+  - **Mechanism**: `collectables.everyMode` puts `pilotToken` into the spawn
+    tables of the campaign, Survival and Santa Adventure. `earned` starts its
+    clock at zero, so it needs a full cooldown of play before its first roll.
+    `run.tokens` holds only the kinds an account may collect; a missing kind
+    cannot drop.
+  - **Control Planes**: `POST /me/tokens/gain` with `kind: 'pilot'`.
+  - **Invariants & Config**: rarity 9 (554 s, recovery 1), at most one held
+    (`TOKEN_MAX.pilot`), signed-in players only. `rarityTiming` moved to
+    `shared/`, because the Worker computes the 554 s from the same data.
+  - **Status**: `ACTIVE`
+- **[FEAT] Worker: A New Pilot Costs a Token**
+  (`server/leaderboard/src/routes/pilot.ts`, `accounts/pilots.ts`)
+  - **Mechanism**: `storePilot` writes the token, the try of the day and the
+    pilot in one batch after the picture is made, so a failed picture costs the
+    player nothing. Without a token the answer is 409 `noToken`, before any
+    neuron is spent. The same pilot in another style needs no token.
+  - **Control Planes**: `POST /me/avatar`, `#profile-reroll`.
+  - **Invariants & Config**: migration `0018_pilot_tokens.sql` gives one token to
+    every new and every existing account. `PILOTS_PER_DAY` stays 1.
+  - **Status**: `ACTIVE`
+- **[FEAT] UI: Footlocker**
+  (`js/modules/ui/footlocker.ts`, `js/modules/ui/item-pictures.ts`)
+  - **Mechanism**: a page of the Profile with the four tokens in the style on
+    show, how many are held of how many, and a button that leads to the field
+    where a Nickname or Pilot Change Token is spent. `ItemPictures` draws the
+    items here and in How to play, which has a page for tokens now.
+  - **Control Planes**: `#profile-tab-locker`, `#rules-tab-tokens`.
+  - **Invariants & Config**: `tokens` in `GET /me/profile`; the page stays hidden
+    while a Worker does not send it.
+  - **Status**: `ACTIVE`
+- **[FEAT] UI: Profile Picture on the Whole Green Screen**
+  (`js/modules/ui/pilot-portrait.ts`)
+  - **Mechanism**: a press on the picture opens a copy of it that covers the
+    head and the tabs of the window; a press on that, or Escape, goes back.
+  - **Control Planes**: `#profile-avatar`, `#portrait-full`.
+  - **Invariants & Config**: `HoloPages` returns the focus to the small picture.
+  - **Status**: `ACTIVE`
+- **[FEAT] Docs: Tokens as Coins, With Their Own Section**
+  (`manual.html`, `manual-hr.html`, `assets/images/manual/`)
+  - **Mechanism**: the four Futuristic tokens are round metal coins. Section 11
+    of the manuals shows every token in the three styles.
+    `tests/unit/manual-pictures.test.ts` compares the pictures with those of the
+    game. Croatian texts say "žeton" everywhere.
+  - **Control Planes**: `manual.html#tokens`.
+  - **Invariants & Config**: 11 new files, 674 in all.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.94.0)
+
+- **[BOUNDARY] Santa Adventure: The Token Clock Restarts With Each Visit**
+  (`js/modules/saves/run-snapshot.ts`)
+  - **Limitation**: the stored run does not carry the clock of the Pilot Change
+    Token on, because the server knows the time of the present visit only and
+    would refuse the gain.
+  - **Enforcement**: `restoreRun` sets the clock to zero;
+    `tests/unit/santa-adventure.test.ts`.
+
 ### [v0.93.0] - 2026-12-27
 
 #### Features & Architecture (v0.93.0)

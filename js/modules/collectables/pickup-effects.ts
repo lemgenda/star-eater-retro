@@ -69,7 +69,8 @@ function capacity(id: 'ammoMagazine' | 'energyCell', campaign: (world: World) =>
 /** Count a token in the run and tell the session, which reports it to the account. */
 function collectToken(world: World, kind: TokenKind): number {
   const tokens = world.run.tokens;
-  if (tokens !== null) tokens[kind] = Math.min(TOKEN_MAX, tokens[kind] + 1);
+  const held = tokens?.[kind];
+  if (tokens !== null && held !== undefined) tokens[kind] = Math.min(TOKEN_MAX[kind], held + 1);
   world.events.enqueue('token:collected', { kind });
   return 0;
 }
@@ -182,6 +183,7 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
   },
   saveToken: { combo: false, apply: (world) => collectToken(world, 'save') },
   loadToken: { combo: false, apply: (world) => collectToken(world, 'load') },
+  pilotToken: { combo: false, apply: (world) => collectToken(world, 'pilot') },
   structuralElement: component('structuralIntegrity'),
   armourPlate: component('armourPlating'),
   shieldGenerator: component('shieldGenerators'),

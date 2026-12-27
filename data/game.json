@@ -72,10 +72,11 @@
       "starEnergy": { "life": 10, "max": 1, "radius": 14, "sprite": "collectable-star-energy" },
       "alienLaser": { "life": 12, "max": 1, "radius": 14, "sprite": "collectable-alien-laser" },
       "present": { "life": 12, "max": 1, "radius": 14, "sprite": "collectable-present" },
-      "nickToken": { "life": 12, "max": 1, "radius": 14, "sprite": "collectable-nick-changer-token" }
+      "nickToken": { "life": 12, "max": 1, "radius": 14, "sprite": "collectable-nick-changer-token" },
+      "pilotToken": { "life": 12, "max": 1, "radius": 14, "sprite": "collectable-pilot-token" }
     },
     "blinkLast": 3,
-    "rareCue": ["redRocket", "blueStar", "starBlaster", "present", "nickToken"],
+    "rareCue": ["redRocket", "blueStar", "starBlaster", "present", "nickToken", "pilotToken"],
     "gold": { "base": 2.5, "perLevel": 0.05, "min": 0.5, "firstDelay": 1.0 },
     "purple": { "fromLevel": 10, "combo": 10, "maxPerLevel": 2 },
     "rarities": {
@@ -101,6 +102,9 @@
         "bullet": { "rarity": 4, "fromLevel": 61 },
         "ammoStorage": { "rarity": 6, "fromLevel": 61 }
       }
+    },
+    "everyMode": {
+      "pilotToken": { "rarity": 9 }
     },
     "boss": {
       "bombEvery": 5,

@@ -56,14 +56,16 @@ export async function getSaves(ctx: AuthContext): Promise<Response> {
   const signedIn = await requireRight(ctx, 'campaignAutosave');
   const tier = tierOfUser(signedIn.user);
   const saves = (await listSaves(ctx.deps.db, signedIn.user.id)).filter((s) => can(tier, rightOfSlot(s.slot)));
-  const tokens = can(tier, 'saveTokens') ? await tokensOf(ctx.deps.db, signedIn.user.id) : { save: 0, load: 0 };
-  return json({ saves, tokens });
+  const tokens = await tokensOf(ctx.deps.db, signedIn.user.id);
+  return json({ saves, tokens: can(tier, 'saveTokens') ? tokens : { ...tokens, save: 0, load: 0 } });
 }
 
 /** POST /me/tokens/gain: a token picked up in a run, within the run's gain allowance. */
 export async function postTokenGain(ctx: AuthContext): Promise<Response> {
-  const { user } = await requireRight(ctx, 'saveTokens');
+  const { user } = await requireRight(ctx, 'cloudProgress');
   const body = await parse(ctx.request, tokenGainSchema);
+  // Every player may find a Pilot Change Token; the other two are for Aces.
+  if (body.kind !== 'pilot' && !can(tierOfUser(user), 'saveTokens')) throw new HttpError(403, 'forbidden', 'These tokens need an Ace account');
   const ticket = await openTicket(ctx.deps, body.runId, body.mode, 'any');
   if (!(await claimRun(ctx.deps.db, body.runId, user.id))) throw new HttpError(403, 'forbidden', 'This run belongs to another player');
   const playS = Math.min(body.playS, elapsedSeconds(ctx.deps, ticket));

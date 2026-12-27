@@ -210,6 +210,14 @@ describe('the nickname token', () => {
 });
 
 describe('a stored Santa run', () => {
+  it('starts the wait for a Pilot Change Token again, as the server knows only this visit', () => {
+    const world = active(santaRun());
+    for (const kind of ['pilotToken', 'saveToken'] as const) world.run.spawnTable.clocks[kind] = { sinceSpawn: 400, misses: 0 };
+    const back = restoreRun(config(), captureRun(world), { seed: 1, options: { disableInversion: false }, hangar: EMPTY_HANGAR, santa: entry() });
+    expect(back.run.spawnTable.clocks.pilotToken?.sinceSpawn).toBe(0);
+    expect(back.run.spawnTable.clocks.saveToken?.sinceSpawn).toBe(400);
+  });
+
   it('goes on with the lives and Presents the server keeps', () => {
     const world = active(santaRun({ presents: 2 }));
     world.run.level = 80;
