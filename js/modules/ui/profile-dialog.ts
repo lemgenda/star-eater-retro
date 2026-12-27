@@ -1,26 +1,29 @@
 /**
  * The profile window (docs/accounts-design.md, Section 9, phase C): pilot
- * details with avatar reroll, and on the Account page password and email
+ * details with the pilot's portrait, and on the Account page password and email
  * changes, signed-in devices, data export and account deletion.
  */
-import { AVATAR_SEED_MAX, type Profile, type SessionInfo } from '../../../shared/accounts-contract.ts';
+import type { Profile, SessionInfo } from '../../../shared/accounts-contract.ts';
 import { COUNTRY_CODES } from '../../../shared/countries.ts';
 import { type AccountsApi } from '../accounts/accounts-api.ts';
 import { AccountsError } from '../accounts/api-transport.ts';
 import { deviceName } from '../accounts/device-name.ts';
-import { randomSeed } from '../core/rng.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import { authErrorText } from './auth-dialogs.ts';
-import { renderAvatar } from './avatar-view.ts';
 import { byId, setText } from './dom.ts';
 import { HoloPages } from './holo/holo-pages.ts';
 import { getLocale, t } from './i18n.ts';
 import type { ModalController } from './modal-controller.ts';
+import { PilotPortrait } from './pilot-portrait.ts';
+import { PilotApi } from '../accounts/pilot-api.ts';
+import type { VisualStyleId } from '../../../shared/visual-styles.ts';
 import { detach } from '../core/detach.ts';
 
 export interface ProfileDialogOptions {
   readonly api: AccountsApi;
   readonly modals: ModalController;
+  /** The style on show, for the pilot's portrait. */
+  readonly style: () => VisualStyleId;
   /** Show a short message in the shared account message dialog. */
   readonly message: (text: string) => Promise<unknown>;
   /** The account was signed out (deleted, or this device ended). */
@@ -45,22 +48,19 @@ export class ProfileDialog {
   readonly #o: ProfileDialogOptions;
   readonly dialog = byId('dlg-profile', HTMLDialogElement);
   readonly #country = byId('profile-country', HTMLSelectElement);
+  readonly #portrait: PilotPortrait;
   readonly #sessions = byId('profile-sessions', HTMLUListElement);
   #profile: Profile | null = null;
-  #avatarSeed = 0;
   #countryOptionsLocale: string | null = null;
 
   constructor(options: ProfileDialogOptions) {
     this.#o = options;
+    this.#portrait = new PilotPortrait(new PilotApi(options.api.transport), options.style);
     new HoloPages(this.dialog);
     this.#form('profile-form', 'profile-error', () => this.#saveProfile());
     this.#form('password-form', 'password-error', () => this.#changePassword());
     this.#form('email-form', 'email-error', () => this.#changeEmail());
     this.#form('delete-form', 'delete-error', () => this.#deleteAccount());
-    byId('profile-reroll', HTMLButtonElement).addEventListener('click', () => {
-      this.#avatarSeed = randomSeed() % (AVATAR_SEED_MAX + 1);
-      renderAvatar(byId('profile-avatar', HTMLElement), this.#avatarSeed);
-    });
     byId('profile-signout-all', HTMLButtonElement).addEventListener('click', () => {
       detach(this.#guard('devices-error', async () => {
         await this.#o.api.logout(true);
@@ -88,6 +88,12 @@ export class ProfileDialog {
     }
     detach(this.#o.modals.open(this.dialog, { dismissable: true }), 'profile.dialogRejected');
     this.#o.onOpened?.();
+    detach(this.#portrait.open(), 'pilot.openRejected');
+  }
+
+  /** Another style is on show: the pilot follows it. */
+  restyle(): void {
+    if (this.dialog.open) detach(this.#portrait.restyle(), 'pilot.restyleRejected');
   }
 
   #show(profile: Profile): void {
@@ -96,8 +102,7 @@ export class ProfileDialog {
       input(id).value = profile.email;
     }
     this.#o.onProfile?.(profile);
-    this.#avatarSeed = profile.avatarSeed;
-    renderAvatar(byId('profile-avatar', HTMLElement), profile.avatarSeed);
+    this.#portrait.profile(profile.avatarSeed);
     setText(byId('profile-name', HTMLElement), profile.nickname);
     setText(byId('profile-email', HTMLElement), profile.email);
     setText(
@@ -168,7 +173,7 @@ export class ProfileDialog {
     const country = this.#country.value;
     const updated = await this.#o.api.updateProfile({
       ...(nickname === old.nickname ? {} : { nickname }),
-      avatarSeed: this.#avatarSeed,
+      avatarSeed: this.#portrait.seed,
       country: COUNTRY_CODES.find((c) => c === country) ?? null,
       // Emails come in the language of the game.
       locale: getLocale(),

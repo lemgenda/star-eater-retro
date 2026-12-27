@@ -178,7 +178,7 @@ export async function deleteUser(ctx: AuthContext): Promise<Response> {
   if (row.role === 'admin') throw new HttpError(403, 'forbidden', 'Demote an admin before deleting the account');
   if (row.id === actor.user.id) throw new HttpError(403, 'forbidden', 'Not on your own account');
   const now = ctx.deps.now();
-  await anonymiseAccount(ctx.deps.db, row.id, now);
+  await anonymiseAccount(ctx.deps, row.id, now);
   await audit(ctx.deps.db, actor.user.id, 'user-delete', row.id, now);
   return step('signedIn');
 }

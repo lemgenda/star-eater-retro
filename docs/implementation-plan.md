@@ -585,8 +585,9 @@ game has neither, so the same behaviour is built on what is here:
 - **Server:** routes under `/me/avatar` in `server/leaderboard/src/routes/`,
   with schemas and limits in `shared/accounts-contract.ts`. The player can never
   send words for the picture.
-- **Database:** a new migration adds the columns to `profiles`, which has
-  `avatar_seed` already. Only additions; nothing is removed.
+- **Database:** migration `0017_pilot_portraits.sql` adds three tables. The
+  pilot is kept as its drawn words, so a longer list never changes it;
+  `avatar_seed` stays for the creature. Only additions; nothing is removed.
 - **Files:** in an R2 bucket, handed out by the Worker on the address of the
   game. The security rule for pictures (`img-src 'self'`) stays as it is, and
   each version has its own address, so an old picture is never shown.
@@ -660,12 +661,16 @@ Steps:
   The server takes the cost off the day's rest before it asks for a picture
   and does not ask when too little is left. It counts 173 neurons a picture
   (57 a day) until the real cost is measured; pictures are kept at 512 x 512.
-- [ ] Samples of the three looks for a few pilots, approved by the owner.
-- [ ] Contract, migration, Worker routes and tests with a stand-in for the
-  model.
-- [ ] Profile page, texts, manuals, Privacy Notice and tests.
-- [ ] Owner: create the bucket, run the migration and deploy the Worker, with
-  the exact commands in `docs/accounts-setup.md`.
+- [x] Owner: every pilot is fine that is a space pilot and follows the three
+  styles (2026-12-26). The samples were made outside the game.
+- [x] Contract, migration, Worker routes and tests with a stand-in for the
+  model (v0.92.0).
+- [x] Profile page, texts, manuals, Privacy Notice and tests (v0.92.0).
+- [ ] Owner: create the bucket before the merge, which deploys the Worker
+  (`docs/accounts-setup.md`, section 6).
+- [ ] Look at the first real portraits in the three styles, and measure the
+  neurons of a picture. Until then no portrait of the real model was seen in
+  the game.
 
 ### 3.3 Films at the start, the bosses and the end
 

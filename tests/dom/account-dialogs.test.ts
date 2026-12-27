@@ -3,6 +3,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Me, Profile } from '../../shared/accounts-contract.ts';
+import type { VisualStyleId } from '../../shared/visual-styles.ts';
 import { AccountsError } from '../../js/modules/accounts/api-transport.ts';
 import { AccountBar } from '../../js/modules/ui/account-bar.ts';
 import { AuthDialogs, authErrorText } from '../../js/modules/ui/auth-dialogs.ts';
@@ -15,6 +16,7 @@ import { installDialogs, loadIndexHtml } from '../helpers/dom-doubles.ts';
 import { FakeBackend, me, profile } from '../helpers/fake-backend.ts';
 import { logRecords } from '../setup.ts';
 
+const retro = (): VisualStyleId => 'retro';
 const SECRET = 'a'.repeat(43);
 const text = (id: string): string => byId(id, HTMLElement).textContent;
 const isOpen = (id: string): boolean => byId(id, HTMLDialogElement).open;
@@ -236,6 +238,7 @@ describe('ProfileDialog', () => {
     const dialog = new ProfileDialog({
       api: backend.api(),
       modals: new ModalController(),
+      style: retro,
       message: (m) => {
         messages.push(m);
         return Promise.resolve();
@@ -406,7 +409,7 @@ describe('AccountBar', () => {
     withFetch(backend);
     const changes: (Me | null)[] = [];
     const profiles: (Profile | null)[] = [];
-    const bar = new AccountBar('https://lb.test', new ModalController(), (m) => changes.push(m), (p) => profiles.push(p));
+    const bar = new AccountBar('https://lb.test', new ModalController(), retro, (m) => changes.push(m), (p) => profiles.push(p));
     expect(bar.transport).toBeDefined();
     await bar.start();
     expect(bar.account).toEqual(moderator);
@@ -423,7 +426,7 @@ describe('AccountBar', () => {
 
   it('loads the staff tools at the first click and opens them', async () => {
     withFetch(new FakeBackend().on('GET', '/me', me({ role: 'moderator', tier: 'moderator', rights: ['moderate'] })));
-    const bar = new AccountBar('https://lb.test', new ModalController(), () => undefined, () => undefined);
+    const bar = new AccountBar('https://lb.test', new ModalController(), retro, () => undefined, () => undefined);
     await bar.start();
     byId('intro-staff', HTMLButtonElement).click();
     await vi.waitFor(() => {
@@ -435,7 +438,7 @@ describe('AccountBar', () => {
     const backend = new FakeBackend().on('GET', '/me', me({ rights: [] })).on('POST', '/auth/logout', { next: 'signedOut' });
     withFetch(backend);
     const profiles: (Profile | null)[] = [];
-    const bar = new AccountBar('https://lb.test', new ModalController(), undefined, (p) => profiles.push(p));
+    const bar = new AccountBar('https://lb.test', new ModalController(), retro, undefined, (p) => profiles.push(p));
     await bar.start();
     expect(profiles).toEqual([null]);
     click('intro-signout');
@@ -449,7 +452,7 @@ describe('AccountBar', () => {
 
   it('offers Sign up beside Sign in while nobody is signed in', async () => {
     withFetch(new FakeBackend().fail('GET', '/me', 'unauthorized', 401));
-    const bar = new AccountBar('https://lb.test', new ModalController());
+    const bar = new AccountBar('https://lb.test', new ModalController(), retro);
     await bar.start();
     expect(byId('intro-register', HTMLButtonElement).hidden).toBe(false);
     expect(byId('intro-profile', HTMLButtonElement).hidden).toBe(true);
@@ -461,7 +464,7 @@ describe('AccountBar', () => {
     const backend = new FakeBackend().on('GET', '/me', me({ rights: ['profile'] })).on('GET', '/me/profile', profile({ locale: 'en' }));
     withFetch(backend);
     const loaded = vi.fn();
-    const bar = new AccountBar('https://lb.test', new ModalController(), undefined, loaded);
+    const bar = new AccountBar('https://lb.test', new ModalController(), retro, undefined, loaded);
     await bar.start();
     await vi.waitFor(() => {
       expect(loaded).toHaveBeenCalled();
@@ -482,7 +485,7 @@ describe('AccountBar', () => {
     history.replaceState(null, '', `/#auth=login:${SECRET}`);
     const backend = new FakeBackend().fail('GET', '/me', 'unauthorized', 401).on('POST', '/auth/link', me({ rights: [] }));
     withFetch(backend);
-    const bar = new AccountBar('https://lb.test', new ModalController());
+    const bar = new AccountBar('https://lb.test', new ModalController(), retro);
     await bar.start();
     expect(bar.account?.nickname).toBe('Comet');
     expect(location.hash).toBe('');

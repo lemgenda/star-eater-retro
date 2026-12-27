@@ -87,7 +87,34 @@ UPDATE users SET role = 'admin' WHERE nickname = 'YourNickname'
 Later admins and moderators are promoted from the staff panel. Keep the
 recovery codes offline; another admin can reset a lost second factor.
 
-## 6. Legal texts (decision 9)
+## 6. Pilot portraits
+
+The portraits need a storage bucket for the pictures; the AI model and the
+picture converter need no setup. R2 has to be switched on once in the
+Cloudflare dashboard (Storage, R2). Create the bucket **before** the change is
+merged to `main`, because the merge deploys the Worker, and a deploy without
+the bucket fails (the Worker that is live then simply stays):
+
+```text
+npx wrangler r2 bucket create star-eater-portraits
+```
+
+If GitHub deploys the Worker, its API token needs the right to edit Workers R2
+Storage and to use Workers AI besides the rights it has. By hand:
+
+```text
+npx wrangler d1 migrations apply leaderboard --remote
+npx wrangler deploy
+```
+
+- **Cost:** the Worker counts 173 neurons a picture and stops at the 10,000
+  free ones a day (`accounts/pilots.ts`). Other uses of Workers AI in the same
+  account are not in that count. Compare it with the dashboard (AI, Workers AI)
+  after the first day and correct `NEURONS_PER_PICTURE`.
+- **Off switch:** remove the three bindings from `wrangler.toml` and deploy;
+  the game shows the pixel creature again.
+
+## 7. Legal texts (decision 9)
 
 Approve the Terms and the Privacy Notice in English and Croatian before
 phase B goes live. Drafts are in `legal.html` and `legal-hr.html`: add the

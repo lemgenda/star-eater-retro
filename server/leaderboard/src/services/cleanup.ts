@@ -7,6 +7,7 @@
 import { TICKET_TTL_MS } from '../../../../shared/leaderboard-contract.ts';
 import { purgeDeletedAccounts } from '../accounts/account-deletion.ts';
 import { liftExpiredBans } from '../accounts/bans.ts';
+import { forgetPortraitDays } from '../accounts/pilots.ts';
 import type { SqlDatabase } from '../env.ts';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -21,6 +22,7 @@ export interface CleanupResult {
   readonly emailTokens: number;
   readonly purgedAccounts: number;
   readonly liftedBans: number;
+  readonly portraitDays: number;
 }
 
 export async function cleanup(db: SqlDatabase, now: number): Promise<CleanupResult> {
@@ -39,6 +41,7 @@ export async function cleanup(db: SqlDatabase, now: number): Promise<CleanupResu
   await db.prepare('DELETE FROM nickname_reservations WHERE until <= ?').bind(now).run();
   const purgedAccounts = await purgeDeletedAccounts(db, now);
   const liftedBans = await liftExpiredBans(db, now);
+  const portraitDays = await forgetPortraitDays(db, now);
   return {
     expired: expired.meta.changes,
     deleted: deleted.meta.changes,
@@ -46,5 +49,6 @@ export async function cleanup(db: SqlDatabase, now: number): Promise<CleanupResu
     emailTokens: emailTokens.meta.changes,
     purgedAccounts,
     liftedBans,
+    portraitDays,
   };
 }

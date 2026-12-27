@@ -34,6 +34,8 @@ export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 export interface RequestOptions {
   /** Let the request outlive the page (a report sent on page hide). */
   readonly keepalive?: boolean;
+  /** For an answer that takes longer than usual. */
+  readonly timeoutMs?: number;
 }
 
 export class ApiTransport {
@@ -52,40 +54,9 @@ export class ApiTransport {
     method: HttpMethod = body === undefined ? 'GET' : 'POST',
     options: RequestOptions = {},
   ): Promise<T> {
-    const controller = new AbortController();
-    const timer = setTimeout(() => {
-      controller.abort();
-    }, TIMEOUT_MS);
-    let response: Response;
-    try {
-      response = await this.#fetch(`${this.#base}/${API_VERSION}${path}`, {
-        method,
-        credentials: 'include',
-        signal: controller.signal,
-        headers: { 'content-type': 'application/json' },
-        ...(options.keepalive === true ? { keepalive: true } : {}),
-        ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-      });
-    } catch (error) {
-      logger.warning('accounts.network', { path, ...errorContext(error) });
-      throw new AccountsError('offline');
-    } finally {
-      clearTimeout(timer);
-    }
-    let json: unknown;
-    try {
-      json = await response.json();
-    } catch (error) {
-      logger.warning('accounts.badJson', { path, status: response.status, ...errorContext(error) });
-      throw new AccountsError('invalid');
-    }
-    if (!response.ok) {
-      const parsed = errorResponseSchema.safeParse(json);
-      if (!parsed.success) throw new AccountsError('invalid');
-      logger.info('accounts.rejected', { path, status: response.status, code: parsed.data.error });
-      throw new AccountsError(parsed.data.error, parsed.data.retryAfter ?? null, parsed.data.reason ?? null);
-    }
-    const parsed = schema.safeParse(json);
+    const response = await this.#send(path, method, body, options);
+    if (!response.ok) await this.#refuse(response, path);
+    const parsed = schema.safeParse(await this.#json(response, path));
     if (!parsed.success) {
       // Paths and issue codes are sufficient to diagnose contract drift.
       // Never log the response body or Zod's received input.
@@ -99,6 +70,52 @@ export class ApiTransport {
       throw new AccountsError('invalid');
     }
     return parsed.data;
+  }
+
+  /** A file kept by the Worker, for example a picture. */
+  async file(path: string): Promise<Blob> {
+    const response = await this.#send(path, 'GET', undefined, {});
+    if (!response.ok) await this.#refuse(response, path);
+    return response.blob();
+  }
+
+  async #send(path: string, method: HttpMethod, body: unknown, options: RequestOptions): Promise<Response> {
+    const controller = new AbortController();
+    const timer = setTimeout(() => {
+      controller.abort();
+    }, options.timeoutMs ?? TIMEOUT_MS);
+    try {
+      return await this.#fetch(`${this.#base}/${API_VERSION}${path}`, {
+        method,
+        credentials: 'include',
+        signal: controller.signal,
+        headers: { 'content-type': 'application/json' },
+        ...(options.keepalive === true ? { keepalive: true } : {}),
+        ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+      });
+    } catch (error) {
+      logger.warning('accounts.network', { path, ...errorContext(error) });
+      throw new AccountsError('offline');
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async #json(response: Response, path: string): Promise<unknown> {
+    try {
+      return (await response.json()) as unknown;
+    } catch (error) {
+      logger.warning('accounts.badJson', { path, status: response.status, ...errorContext(error) });
+      throw new AccountsError('invalid');
+    }
+  }
+
+  /** The Worker said no: its error code, as a typed error. */
+  async #refuse(response: Response, path: string): Promise<never> {
+    const parsed = errorResponseSchema.safeParse(await this.#json(response, path));
+    if (!parsed.success) throw new AccountsError('invalid');
+    logger.info('accounts.rejected', { path, status: response.status, code: parsed.data.error });
+    throw new AccountsError(parsed.data.error, parsed.data.retryAfter ?? null, parsed.data.reason ?? null);
   }
 
   async step(path: string, body?: unknown, method: HttpMethod = 'POST'): Promise<NextStep> {

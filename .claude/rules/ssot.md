@@ -27,6 +27,8 @@ canonical one below and delete the other in the same change.
   `shared/progress-contract.ts`.
 - **Statistics keys, kill causes, showcase size:**
   `shared/stats-contract.ts`.
+- **Pilot portraits** (tries a day, picture sizes): `shared/pilot-contract.ts`;
+  the lists of traits: `data/pilot-traits.json`.
 - **Score plausibility bounds:** `shared/score-bounds.ts` (computed from
   `data/`).
 - **Game version:** `package.json` (`GAME_VERSION` reads it).

@@ -98,6 +98,7 @@ export function testDeps(db: SqlDatabase): TestDeps {
     seed: () => 4242 + n,
     salt: 'test-salt',
     accounts: null,
+    studio: null,
   };
   return deps;
 }

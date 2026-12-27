@@ -36,6 +36,53 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.92.0] - 2026-12-27
+
+#### Features & Architecture (v0.92.0)
+
+- **[FEAT] Worker: Pilot Portraits by Lot**
+  (`server/leaderboard/src/routes/pilot.ts`,
+  `server/leaderboard/src/accounts/pilots.ts`,
+  `server/leaderboard/src/accounts/pilot-words.ts`,
+  `server/leaderboard/src/services/pilot-studio.ts`)
+  - **Mechanism**: `drawPilot(seed)` draws one word from each list and leaves
+    out what does not fit. Workers AI (`flux-1-schnell`, 4 steps) paints it, the
+    Images binding makes the WebP and an R2 bucket keeps it. The words are
+    stored, so the same pilot returns in every style.
+  - **Control Planes**: `GET` and `POST /me/avatar`,
+    `POST /me/avatar/pictures`, `GET /me/avatar/pictures/:id`.
+  - **Invariants & Config**: `data/pilot-traits.json`; `PILOTS_PER_DAY` 3 and
+    `PORTRAIT_PX` 32 and 512 in `shared/pilot-contract.ts`;
+    `NEURONS_PER_DAY` 10,000 and `NEURONS_PER_PICTURE` 173, taken off before the
+    model is asked; one picture at a time per player; migration
+    `0017_pilot_portraits.sql`; bindings `AI`, `IMAGES`, `PORTRAITS`. Pictures
+    are in the data export and leave with the account.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] UI: The Pilot on the Profile**
+  (`js/modules/ui/pilot-portrait.ts`, `js/modules/accounts/pilot-api.ts`,
+  `index.html`, `css/components/holo-parts.css`)
+  - **Mechanism**: the button draws a new pilot and says how many are left
+    today; a change of style shows the same pilot there and asks for its picture
+    once. The portrait field grows from 48 to 98 px.
+  - **Control Planes**: `#profile-reroll`, `#profile-avatar`,
+    `#profile-pilot-status`.
+  - **Invariants & Config**: strings `pilot.*`; an answer that arrives after the
+    Profile was opened again is dropped. The browser gate paints with a
+    stand-in (`scripts/pilot-portrait.ts`).
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.92.0)
+
+- **[BOUNDARY] Worker: No Portraits Without the Services or the Free Neurons**
+  (`server/leaderboard/src/worker.ts`)
+  - **Limitation**: without the three bindings, or when the day's neurons are
+    used up, no picture is made and the 8 x 8 creature stands in. No portrait of
+    the real model was seen in the game yet, and the cost of a picture is an
+    estimate.
+  - **Enforcement**: HTTP 503 `unavailable`; `ready: false` in
+    `GET /me/avatar`.
+
 ### [v0.91.1] - 2026-12-27
 
 #### Features & Architecture (v0.91.1)

@@ -4,7 +4,7 @@
  * and leaderboard scores keep a neutral label. The daily cron removes the
  * remaining account row after 30 days.
  */
-import type { SqlDatabase } from '../env.ts';
+import type { Deps, SqlDatabase } from '../env.ts';
 
 /** Board name shown for scores of deleted accounts (fits `NAME_PATTERN`). */
 export const DELETED_NAME = 'DeletedPilot';
@@ -19,6 +19,8 @@ const PERSONAL_TABLES = [
   'daily_logins',
   'user_achievements',
   'santa_runs',
+  'pilots',
+  'pilot_pictures',
   'sessions',
   'email_tokens',
   'nickname_reservations',
@@ -26,7 +28,9 @@ const PERSONAL_TABLES = [
   'mfa_recovery',
 ] as const;
 
-export async function anonymiseAccount(db: SqlDatabase, userId: string, now: number): Promise<void> {
+export async function anonymiseAccount({ db, studio }: Pick<Deps, 'db' | 'studio'>, userId: string, now: number): Promise<void> {
+  // The pictures first: should their storage fail, the account is still there to delete again.
+  await studio?.clear(userId, null);
   await db.batch([
     ...PERSONAL_TABLES.map((table) => db.prepare(`DELETE FROM ${table} WHERE user_id = ?`).bind(userId)),
     db.prepare('UPDATE scores SET name = ? WHERE user_id = ?').bind(DELETED_NAME, userId),

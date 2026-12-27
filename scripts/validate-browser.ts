@@ -38,6 +38,8 @@ import { eachPage, misplaced, tooWide } from './holo-windows.ts';
 import { landscape } from './landscape.ts';
 import { cutScenes, SCENE_STYLES } from './cut-scenes.ts';
 import { openingFilm } from './opening.ts';
+import type { VisualStyleId } from '../shared/visual-styles.ts';
+import { pilotPortrait, servePilot } from './pilot-portrait.ts';
 import { startCampaign, startScreen } from './start-screen.ts';
 
 const root = join(import.meta.dirname, '..');
@@ -1260,7 +1262,7 @@ async function sandbox(browser: Browser): Promise<void> {
   }
 }
 
-async function mockAceAccount(context: BrowserContext, locale: string): Promise<void> {
+async function mockAceAccount(context: BrowserContext, locale: string): Promise<readonly VisualStyleId[]> {
   const language = locale === 'hr-HR' ? 'hr' : 'en';
   const me = {
     nickname: 'BROWSERTEST',
@@ -1291,6 +1293,7 @@ async function mockAceAccount(context: BrowserContext, locale: string): Promise<
     futuristicDesign: 'comet',
   };
   await serveGameSetup(context);
+  const painted = await servePilot(context);
   await context.route('**/api/v1/me', async (route) => {
     if (route.request().method() === 'GET') {
       await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(me) });
@@ -1353,6 +1356,7 @@ async function mockAceAccount(context: BrowserContext, locale: string): Promise<
       body: JSON.stringify({ accepted: true, name: payload.name, board: payload.mode, rank: null, weeklyRank: null }),
     });
   });
+  return painted;
 }
 
 /** The slice of the browser-test API (`js/main.ts`) the Stage 1 scenarios drive. */
@@ -1931,6 +1935,27 @@ async function startScreens(browser: Browser, origin: string, locale: string, la
   }
 }
 
+/** A new pilot, and its picture in each style; a context where axe may run. */
+async function portraits(browser: Browser, origin: string, locale: string, label: string): Promise<void> {
+  const context = await browser.newContext({ locale, viewport: { width: 1366, height: 768 }, bypassCSP: true });
+  try {
+    const painted = await mockAceAccount(context, locale);
+    const page = await context.newPage();
+    watch(page, `${label} pilot`);
+    await page.goto(origin + NO_SCENES, { waitUntil: 'networkidle' });
+    await opened(page, '#dlg-intro');
+    await pilotPortrait(page, painted, `${label} pilot`, {
+      shots: SHOTS,
+      audit,
+      check: (condition, message) => {
+        if (!condition) problems.push(message);
+      },
+    });
+  } finally {
+    await context.close();
+  }
+}
+
 /** The request to turn an upright phone, and typing on a sideways one. */
 async function phoneTurns(browser: Browser, origin: string, locale: string, label: string): Promise<void> {
   const context = await browser.newContext({ locale, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, bypassCSP: true });
@@ -1959,7 +1984,9 @@ async function scenesOf(browser: Browser, origin: string, locale: string, label:
     locale,
     label,
     shots: SHOTS,
-    serve: (context) => mockAceAccount(context, locale),
+    serve: async (context) => {
+      await mockAceAccount(context, locale);
+    },
     watch,
     audit,
     check: (condition, message) => {
@@ -2467,6 +2494,7 @@ async function run(): Promise<void> {
     await documents(browser, origin);
     for (const locale of ['en-US', 'hr-HR']) {
       await startScreens(browser, origin, locale, `index.html (${locale})`);
+      await portraits(browser, origin, locale, `index.html (${locale})`);
       await phoneTurns(browser, origin, locale, `index.html (${locale})`);
       await scenesOf(browser, origin, locale, `index.html (${locale})`);
       await game(browser, origin, locale);

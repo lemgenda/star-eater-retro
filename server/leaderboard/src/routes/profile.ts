@@ -172,7 +172,7 @@ export async function deleteSession(ctx: AuthContext): Promise<Response> {
 /** GET /me/export: a JSON download of every row about the account. */
 export async function exportData(ctx: AuthContext): Promise<Response> {
   const { user } = await requireUser(ctx);
-  const data = await exportAccount(ctx.deps.db, user.id, ctx.deps.now());
+  const data = await exportAccount(ctx.deps, user.id, ctx.deps.now());
   return json(data, 200, { 'content-disposition': 'attachment; filename="star-eater-account.json"', 'cache-control': 'no-store' });
 }
 
@@ -185,7 +185,7 @@ export async function deleteAccount(ctx: AuthContext): Promise<Response> {
   const now = ctx.deps.now();
   const to = user.email;
   const locale = user.locale ?? 'en';
-  await anonymiseAccount(ctx.deps.db, user.id, now);
+  await anonymiseAccount(ctx.deps, user.id, now);
   await audit(ctx.deps.db, user.id, 'self-delete', user.id, now);
   await ctx.accounts.email.send(noticeEmail(to, 'account-deleted', locale));
   return step('signedOut', 200, { 'set-cookie': clearedSessionCookie() });

@@ -4,7 +4,7 @@
  */
 import '../css/main.css';
 import { playerNameSchema } from '../shared/leaderboard-contract.ts';
-import { CHIP_SOUND_STYLES } from '../shared/visual-styles.ts';
+import { CHIP_SOUND_STYLES, type VisualStyleId } from '../shared/visual-styles.ts';
 import { Autopilot } from './modules/app/autopilot.ts';
 import { readDevOptions } from './modules/app/dev-options.ts';
 import { GameSession } from './modules/app/game-session.ts';
@@ -198,6 +198,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
       renderer.requestWeapons();
       audio.setChipSounds(CHIP_SOUND_STYLES.includes(style));
       scenes.prepareIntro();
+      accountBar?.restyle();
     },
   });
   // Accounts share the leaderboard Worker; without one the game stays local only.
@@ -213,6 +214,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
       : new AccountBar(
           url,
           modals,
+          (): VisualStyleId => styles.current,
           (me) => {
             adminAvailable = me?.rights.includes('devTools') === true;
             syncIntroProgress();
