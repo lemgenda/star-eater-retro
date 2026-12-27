@@ -44,7 +44,7 @@ beforeEach(() => {
 
 describe('SaveSlotsView', () => {
   it('shows the Save button with the tokens that are left', () => {
-    const { writer, view } = setup({ save: 2, load: 0 }, []);
+    const { writer, view } = setup({ save: 2, load: 0, pilot: 0 }, []);
     const button = byId('pause-save', HTMLButtonElement);
     view.renderSaveButton(true);
     expect(button.hidden).toBe(false);
@@ -58,7 +58,7 @@ describe('SaveSlotsView', () => {
   });
 
   it('takes the first free place without a question', async () => {
-    const { writer, popup, view } = setup({ save: 2, load: 0 }, ['manual-1', 'manual-3']);
+    const { writer, popup, view } = setup({ save: 2, load: 0, pilot: 0 }, ['manual-1', 'manual-3']);
     expect(await view.save(point)).toBe('manual-2');
     expect(writer.saveManual).toHaveBeenCalledWith(point, 'manual-2');
     expect(popup.dialog.open).toBe(false);
@@ -66,7 +66,7 @@ describe('SaveSlotsView', () => {
   });
 
   it('asks which saved game to overwrite when all five places are taken, the oldest chosen', async () => {
-    const { writer, popup, view } = setup({ save: 1, load: 0 }, MANUAL_SLOTS);
+    const { writer, popup, view } = setup({ save: 1, load: 0, pilot: 0 }, MANUAL_SLOTS);
     const given = view.save(point);
     expect(byId('choice-text', HTMLElement).textContent).toContain('1 of 1 Save Tokens (at most 5)');
     expect(document.querySelectorAll('#choice-list input')).toHaveLength(5);
@@ -80,7 +80,7 @@ describe('SaveSlotsView', () => {
   });
 
   it('says so when no token is left', async () => {
-    const { writer, popup, view } = setup({ save: 0, load: 1 }, []);
+    const { writer, popup, view } = setup({ save: 0, load: 1, pilot: 0 }, []);
     const done = view.save(point);
     expect(byId('choice-text', HTMLElement).textContent).toContain('no token');
     expect(byId('choice-cancel', HTMLButtonElement).hidden).toBe(true);
@@ -92,7 +92,7 @@ describe('SaveSlotsView', () => {
   it('says why a save failed and fetches the state again', async () => {
     const reasons = [[new AccountsError('conflict'), 'changed on another device'], [new AccountsError('noToken'), 'no token'], [new TypeError('bug'), 'Saving did not work']] as const;
     for (const [error, words] of reasons) {
-      const { writer, popup, view } = setup({ save: 1, load: 0 }, [], () => Promise.reject(error));
+      const { writer, popup, view } = setup({ save: 1, load: 0, pilot: 0 }, [], () => Promise.reject(error));
       writer.refresh.mockRejectedValue(new AccountsError('internal'));
       const done = view.save(point);
       await settle();

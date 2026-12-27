@@ -1,7 +1,7 @@
 # Asset Inventory
 
 Taken on 2026-12-13 at v0.38.2, and kept current since. The manifest below is
-the current inventory snapshot (updated 2026-12-26).
+the current inventory snapshot (updated 2026-12-27).
 
 ## Files
 
@@ -32,7 +32,7 @@ Every image in the repository is an SVG or a WebP
 
 ## Totals
 
-663 files, 34.95 MiB (files under `assets/`, which the game and the sandbox
+674 files, 34.96 MiB (files under `assets/`, which the game and the sandbox
 share).
 
 | Category | Files | Notes |
@@ -41,7 +41,7 @@ share).
 | Backgrounds and Environments | 127 | |
 | Bosses | 11 | |
 | Branding | 10 | |
-| Collectibles | 78 | |
+| Collectibles | 89 | |
 | Enemies | 32 | |
 | Enemy Weapons | 8 | |
 | Explosions and Impacts | 2 | |
@@ -55,14 +55,14 @@ share).
 
 | Usage status | Files | Note |
 | --- | ---: | --- |
-| active | 616 | |
+| active | 627 | |
 | unused | 14 | |
 | referenced | 32 | |
 | duplicate | 1 | |
 
 | Licence | Files | Note |
 | --- | ---: | --- |
-| Not recorded | 508 | |
+| Not recorded | 520 | |
 | OFL-1.1 | 9 | |
 | project-owned | 46 | |
 | CC-BY-4.0 | 40 | |
@@ -83,22 +83,22 @@ questions about a file:
   `docs/architecture/style-contract.md`, Section 1, and in
   `docs/tracking/completion-report.md`.
 
-The provenance register contains exactly 557 records: 75 audio files,
-32 badge SVGs, 268 Futuristic files, 139 Modern files (97 SVG, 42
+The provenance register contains exactly 559 records: 75 audio files,
+32 badge SVGs, 269 Futuristic files, 140 Modern files (98 SVG, 42
 WebP), 18 Retro space objects and 25 films. It records a
 SHA-256 for each file and the exact evidence limits. Thirteen Modern HUD SVGs,
 including the pause icon, have an embedded Font Awesome Free 7.1.0 notice and
 are recorded as CC-BY-4.0 with attribution. The five mission icons come from
 Game Icons, as SVG for Modern and rendered for Futuristic; all ten files are
 recorded as CC-BY-3.0 with their authors. The 32 badge
-icons are CC-BY-3.0 as well, by Delapouite. The other 502 records retain `license:
+icons are CC-BY-3.0 as well, by Delapouite. The other 504 records retain `license:
 null` and `needs-licence`, which says that no licence is recorded, not where a
 file came from.
 
 | Provenance status | Files | Groups |
 | --- | ---: | --- |
 | owner-confirmed | 422 | 75 audio, 24 films, rest style pictures |
-| partially-verified | 89 | icons, start screen pictures, logo, opening film |
+| partially-verified | 91 | icons, start screen pictures, logo, opening film |
 | unverified | 14 | game mode icons of Modern |
 | verified | 32 | badge icons |
 
@@ -120,10 +120,10 @@ tiles and space objects are WebP, an approved exception to the vector-only rule
 that covers no other Modern artwork. The full SVG/CSS-only world-renderer
 contract is Phase 3 of `docs/implementation-plan.md`.
 
-`assets/images/styles/futuristic/` contains 268 files, including 44 single HUD
+`assets/images/styles/futuristic/` contains 269 files, including 44 single HUD
 elements, five rank icons, seven game-mode icons, five mission icons, 25 hangar
 images, 18 space objects, backgrounds, boss/enemy art, player/Xmas ship art and
-VFX. The registry maps 21 boss/enemy sprites, 23 collectables, four boss
+VFX. The registry maps 21 boss/enemy sprites, 26 collectables, four boss
 projectile and four enemy shot sheets, eight enemy beams and two explosion
 strips to logical IDs, and `js/modules/render/boss-attack-sprites.ts` maps the
 13 boss effects; six player/Xmas chassis sheets are loaded by production and

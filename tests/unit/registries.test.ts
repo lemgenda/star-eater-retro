@@ -21,6 +21,7 @@ describe('pickup effect registry', () => {
       'shieldUpgrade',
       'saveToken',
       'loadToken',
+      'pilotToken',
       'structuralElement',
       'armourPlate',
       'shieldGenerator',

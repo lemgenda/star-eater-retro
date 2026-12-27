@@ -23,7 +23,7 @@ const settle = (): Promise<void> => new Promise((resolve) => setTimeout(resolve,
 const saved = (slot: SaveSummary['slot'], over: Partial<SaveSummary> = {}): SaveSummary => ({
   slot, mode: 'campaign', revision: 1, format: 1, gameVer: '0.0.0', level: 16, score: 900, savedAt: 1, ...over,
 });
-const NOTHING: SaveState = { saves: [], tokens: { save: 0, load: 0 } };
+const NOTHING: SaveState = { saves: [], tokens: { save: 0, load: 0, pilot: 0 } };
 
 interface Setup {
   readonly run?: boolean;
@@ -97,7 +97,7 @@ describe('starting a game mode', () => {
   });
 
   it('chooses going on beforehand, and does nothing when the player goes back', async () => {
-    const { intro, popup } = setup({ saves: { saves: [saved('auto-campaign')], tokens: { save: 0, load: 0 } } });
+    const { intro, popup } = setup({ saves: { saves: [saved('auto-campaign')], tokens: { save: 0, load: 0, pilot: 0 } } });
     await press('intro-start');
     expect(answers().map((node) => [node.value, node.checked])).toEqual([['auto-campaign', true], ['fresh', false]]);
     expect(byId('choice-assist', HTMLElement).hidden).toBe(true);
@@ -116,7 +116,7 @@ describe('starting a game mode', () => {
 });
 
 describe('loading a saved game', () => {
-  const tokens = { save: 1, load: 2 };
+  const tokens = { save: 1, load: 2, pilot: 0 };
 
   it('loads the only saved game of the mode without a second question', async () => {
     const { intro, popup } = setup({ saves: { saves: [saved('manual-2'), saved('manual-3', { mode: 'endless' })], tokens } });
@@ -143,7 +143,7 @@ describe('loading a saved game', () => {
   });
 
   it('switches loading off without a token and says why', () => {
-    const [load] = startOptions('campaign', { storedLevel: null, saves: [saved('manual-1')], tokens: { save: 1, load: 0 } });
+    const [load] = startOptions('campaign', { storedLevel: null, saves: [saved('manual-1')], tokens: { save: 1, load: 0, pilot: 0 } });
     expect([load?.value, load?.off]).toEqual(['load', true]);
     expect(load?.note).toContain('no Load Token');
   });
@@ -174,7 +174,7 @@ describe('Survival', () => {
   it('offers the run of the account beside another one on this device', () => {
     const inAccount = saved('auto-endless', { mode: 'endless', level: 90 });
     const values = (storedLevel: number | null): string[] =>
-      startOptions('endless', { storedLevel, saves: [inAccount], tokens: { save: 0, load: 0 } }).map((choice) => choice.value);
+      startOptions('endless', { storedLevel, saves: [inAccount], tokens: { save: 0, load: 0, pilot: 0 } }).map((choice) => choice.value);
     expect(values(81)).toEqual(['resume', 'auto-endless', 'fresh']);
     expect(values(90)).toEqual(['resume', 'fresh']);
     expect(values(null)).toEqual(['auto-endless', 'fresh']);

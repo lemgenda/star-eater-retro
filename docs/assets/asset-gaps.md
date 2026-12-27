@@ -1,11 +1,11 @@
 # Asset Gaps
 
-Genuine gaps, duplicates and owner decisions, checked on 2026-12-27 against 663
+Genuine gaps, duplicates and owner decisions, checked on 2026-12-27 against 674
 files under `assets/`. The manifest is the file-level source of truth.
 
 ## Broken or Missing Today
 
-- The manifest matches all 663 files exactly once, with exact sizes.
+- The manifest matches all 674 files exactly once, with exact sizes.
   `tests/unit/asset-manifest.test.ts` checks file presence, size, duplicate
   paths and ids, and references from game data. No referenced file is missing.
 - The 32 achievement badge icons are present and loaded by the statistics panel.
@@ -14,8 +14,8 @@ files under `assets/`. The manifest is the file-level source of truth.
 - The six player and Xmas chassis sheets are loaded from
   `assets/images/styles/futuristic/ships/{player,xmas}/` by production and
   sandbox.
-- The Futuristic folder holds 268 files, 14.32 MiB:
-  - 263 have the manifest status `active`; `asset-usage-map.md` lists them by
+- The Futuristic folder holds 269 files, 14.32 MiB:
+  - 264 have the manifest status `active`; `asset-usage-map.md` lists them by
     kind.
   - 5 have the status `unused`: icons of later game modes.
 - Modern keeps two older line icons of the present and the nickname token; Santa
@@ -61,7 +61,7 @@ files under `assets/`. The manifest is the file-level source of truth.
 ## Existing Fallbacks and Style Coverage
 
 - `AssetRegistry` resolves style files by logical ID. Retro and Modern own no
-  generic sprite; Futuristic owns 60 (five bosses, 16 enemies, 25 collectables,
+  generic sprite; Futuristic owns 61 (five bosses, 16 enemies, 26 collectables,
   eight projectile sheets, eight enemy beams and two explosion strips).
   Every other ID falls back to the base SVG file in `assets/images/design/`.
   `SpriteCache` draws all of these as canvas rasters.
@@ -82,10 +82,11 @@ made for Modern; its contract forbids it.
 
 ## Blockers and Owner Decisions
 
-- **Licences:** 509 files are marked `needs-licence`: 75 audio files, 263
-  Futuristic files, 121 Modern files, 18 Retro space objects, 25 films,
-  the five app and tab icons made from the logo of the owner, and the two base
-  pictures of the Santa Adventure items. This is an unresolved
+- **Licences:** 520 files are marked `needs-licence`: 75 audio files, 264
+  Futuristic files, 122 Modern files, 18 Retro space objects, 25 films,
+  the five app and tab icons made from the logo of the owner, the base pictures
+  of the present, the nickname token and the pilot change token, and the eight
+  pictures of tokens in the manuals. This is an unresolved
   clearance status, not a finding of infringement.
   See `asset-licensing.md`.
 - **Origin:** the 14 game mode icons of Modern name an Iconify icon but are

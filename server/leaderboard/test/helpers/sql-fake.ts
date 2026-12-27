@@ -58,10 +58,10 @@ export class FakeD1 implements SqlDatabase {
   }
 
   /** Atomic like D1: all statements commit or none do. */
-  async batch(statements: SqlStatement[]): Promise<unknown[]> {
+  async batch(statements: SqlStatement[]): Promise<SqlResult[]> {
     this.raw.run('BEGIN');
     try {
-      const out: unknown[] = [];
+      const out: SqlResult[] = [];
       for (const s of statements) out.push(await s.run());
       this.raw.run('COMMIT');
       return out;

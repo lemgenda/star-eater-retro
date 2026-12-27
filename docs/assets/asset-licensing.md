@@ -24,11 +24,11 @@ objects, renamed 49 files without changing their bytes and added 162 images.
   - Status and finding: Icons by Delapouite from Game-icons.net (CC BY 3.0),
     each compared with its original on 2026-12-26.
 - Group: Futuristic
-  - Files: 268
-  - File types: 268 WebP
+  - Files: 269
+  - File types: 269 WebP
   - Status and finding: 242 owner-confirmed as Gemini generation from the prompts
     of the owner; for those based on Iconify the source icon, set, licence and
-    transformation remain unresolved. 26 partially verified: 21 made in this
+    transformation remain unresolved. 27 partially verified: 22 made in this
     project from art of the owner or from Material Design Icons, such as the
     pictures of the start screen and the logo, and five mission icons rendered
     from Game Icons (CC BY 3.0). Six of the 25 hangar images are stills of the
@@ -45,8 +45,8 @@ objects, renamed 49 files without changing their bytes and added 162 images.
     verified. The owner stated on 2026-12-27 that the picture was made with
     Gemini.
 - Group: Modern
-  - Files: 139
-  - File types: 97 SVG, 42 WebP
+  - Files: 140
+  - File types: 98 SVG, 42 WebP
   - Status and finding: 45 images owner-confirmed as an Iconify source group,
     except Santa (Gemini); 13 HUD SVGs partially verified through embedded Font
     Awesome Free notices; 18 space objects owner-confirmed on 2026-12-26
@@ -66,14 +66,14 @@ objects, renamed 49 files without changing their bytes and added 162 images.
   - Status and finding: Added on 2026-12-23. Owner-confirmed on 2026-12-26:
     Gemini (Nano Banana 3), from the prompts of the owner.
 - Group: **Total**
-  - Files: **557**
+  - Files: **559**
 
 Register statuses: **422 owner-confirmed** (75 audio, 242 Futuristic, 63
-Modern, 18 Retro, 24 films), **89 partially-verified** (62 Modern, among them 13
-HUD SVGs with an embedded Font Awesome Free 7.1.0 notice, 26 Futuristic, and the
+Modern, 18 Retro, 24 films), **91 partially-verified** (63 Modern, among them 13
+HUD SVGs with an embedded Font Awesome Free 7.1.0 notice, 27 Futuristic, and the
 opening film),
 **14 unverified** (game mode icons of Modern) and **32 verified** (the badge
-icons). In the asset manifest, 502 of these files keep `license: null` and
+icons). In the asset manifest, 504 of these files keep `license: null` and
 `needs-licence`; the 13 Font Awesome files record `CC-BY-4.0`, and 42 icons from
 Game Icons record `CC-BY-3.0`. No Iconify set or other Game-icons icon is
 marked verified because source-asset comparison was unavailable. No file is

@@ -8,6 +8,7 @@ import arsenalJson from '../data/arsenal.json' with { type: 'json' };
 import endlessJson from '../data/endless.json' with { type: 'json' };
 import gameJson from '../data/game.json' with { type: 'json' };
 import { gameModeSchema } from './leaderboard-contract.ts';
+import { rarityTiming } from './rarity.ts';
 
 /** Mastery counters kept in the hangar profile; the single list for client and Worker. */
 export const MASTERY_COUNTERS = [
@@ -115,24 +116,31 @@ export type SaveSlot = (typeof SAVE_SLOTS)[number];
 export const saveSlotSchema = z.enum(SAVE_SLOTS);
 export const isManualSlot = (slot: SaveSlot): slot is ManualSlot => slot.startsWith('manual-');
 
-/** Save and Load Tokens (design Section 6.2): at most this many of each. */
-export const TOKEN_MAX = 5;
-const TOKEN_KINDS = ['save', 'load'] as const;
+/** Tokens a run can add to the account: Save and Load Tokens (design Section 6.2) and the Pilot Change Token. */
+const TOKEN_KINDS = ['save', 'load', 'pilot'] as const;
 export type TokenKind = (typeof TOKEN_KINDS)[number];
+/** At most this many of each are kept. */
+export const TOKEN_MAX: Readonly<Record<TokenKind, number>> = { save: 5, load: 5, pilot: 1 };
 
-type RarityKey = keyof typeof gameJson.collectables.rarities;
 /** The spawn cooldown of a token's rarity in the data: no token can appear more often. */
-const tokenCooldown = (rarity: number): number => gameJson.collectables.rarities[String(rarity) as RarityKey].cooldown;
+const tokenCooldown = (rarity: number): number => rarityTiming(gameJson.collectables, rarity).cooldown;
 /**
  * At most one token of each kind per this many seconds of play in a run:
- * its spawn cooldown, from its rarity in data/endless.json.
+ * its spawn cooldown, from its rarity in the data.
  */
 export const TOKEN_GAIN_SECONDS: Readonly<Record<TokenKind, number>> = {
   save: tokenCooldown(endlessJson.collectables.saveToken.rarity),
   load: tokenCooldown(endlessJson.collectables.loadToken.rarity),
+  pilot: tokenCooldown(gameJson.collectables.everyMode.pilotToken.rarity),
 };
 
-export const tokenPurseSchema = z.object({ save: z.int().min(0).max(TOKEN_MAX), load: z.int().min(0).max(TOKEN_MAX) });
+const held = (kind: TokenKind) => z.int().min(0).max(TOKEN_MAX[kind]);
+export const tokenPurseSchema = z.object({
+  save: held('save'),
+  load: held('load'),
+  /** Added in v0.94.0: a Worker that predates it keeps none, so none may drop. */
+  pilot: held('pilot').default(TOKEN_MAX.pilot),
+});
 export type TokenPurse = z.infer<typeof tokenPurseSchema>;
 
 /** A token picked up in a run; `playS` is the run's play time so far. */
@@ -183,7 +191,7 @@ const saveSummarySchema = z.object({
 });
 export type SaveSummary = z.infer<typeof saveSummarySchema>;
 
-/** The slots this account may use, and its tokens (zero below Ace). */
+/** The slots this account may use, and its tokens (Save and Load Tokens are zero below Ace). */
 export const saveListSchema = z.object({ saves: z.array(saveSummarySchema), tokens: tokenPurseSchema });
 export type SaveList = z.infer<typeof saveListSchema>;
 export const saveRevisionSchema = z.object({ revision: z.int().min(1) });

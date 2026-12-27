@@ -44,8 +44,8 @@ export interface NewRunOptions {
   readonly hangar?: HangarSnapshot;
   /** False for a player who skipped the campaign: Survival then opens without the bonus perk. Default true. */
   readonly bonusPerk?: boolean;
-  /** The account's Save and Load Tokens; omitted where tokens cannot drop. */
-  readonly tokens?: TokenPurse;
+  /** The account's tokens of the kinds that may drop; omitted where none can. */
+  readonly tokens?: Partial<TokenPurse>;
   /** A Santa Adventure run: the values of the season and what the player has so far. */
   readonly santa?: SantaEntry;
 }
@@ -98,11 +98,14 @@ export const newPower = (unlocked: boolean): PowerState => ({
   buffered: 0,
 });
 
-/** Fresh clocks for a table; every item starts off cooldown. */
+/** Fresh clocks for a table: an item is ready at once, except one that is earned by play. */
 export function newSpawnTable(config: GameConfig, table: keyof SpawnTables): SpawnTableState {
   const t = config.spawnTables[table];
   const clocks: Partial<Record<CollectableKind, SpawnClock>> = {};
-  for (const kind of t.kinds) clocks[kind] = { sinceSpawn: t.items[kind]?.cooldown ?? 0, misses: 0 };
+  for (const kind of t.kinds) {
+    const item = t.items[kind];
+    clocks[kind] = { sinceSpawn: item === undefined || item.earned === true ? 0 : item.cooldown, misses: 0 };
+  }
   return { turnTimer: t.spawnTime, clocks, pending: [] };
 }
 

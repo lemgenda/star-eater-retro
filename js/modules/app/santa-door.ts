@@ -79,7 +79,7 @@ export class SantaDoor {
   }
 
   /** Begin or go on with the run; false when the server does not allow it now. */
-  async start(choice: SantaChoice, player: { readonly name: string; readonly options: SimulationOptions; readonly tokens?: TokenPurse }): Promise<boolean> {
+  async start(choice: SantaChoice, player: { readonly name: string; readonly options: SimulationOptions; readonly tokens?: Partial<TokenPurse> }): Promise<boolean> {
     if (this.#run === null) return false;
     try {
       const visit = await this.#run.begin();

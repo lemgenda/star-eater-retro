@@ -2,9 +2,10 @@
  * The pages of a window in the green holoscreen. Its tabs stand in one column
  * and name their page with `aria-controls`; the arrow keys walk through them.
  * A page may lead on to a step, such as a new password: a button with
- * `data-step` opens it and one with `data-back` leaves it. A step names the
- * tab it belongs to in `data-of`, and any page may bring a title of its own
- * in `data-title`. A closed window shows its first page the next time.
+ * `data-step` opens it, on the field it may name in `data-focus`, and one with
+ * `data-back` leaves it. A step names the tab it belongs to in `data-of`, and
+ * any page may bring a title of its own in `data-title`. A closed window shows
+ * its first page the next time.
  */
 import { byId, setText } from '../dom.ts';
 import { isStringKey, t } from '../i18n.ts';
@@ -120,6 +121,8 @@ export class HoloPages {
     const step = button.dataset['step'];
     if (step !== undefined) {
       this.enter(step, button);
+      const field = button.dataset['focus'];
+      if (field !== undefined) byId(field, HTMLElement).focus();
       return;
     }
     this.leave(button.closest('.holo-page')?.id ?? '', button.dataset['back'] ?? '');

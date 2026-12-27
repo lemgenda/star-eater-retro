@@ -273,7 +273,9 @@ keys.
   the level after a boss.
 - **Tokens:** up to 5 save and 5 load tokens per account
   (`TOKEN_MAX`), collected in Survival Mode, spent on manual saves and
-  loads.
+  loads; one Pilot Change Token, collected in every mode, spent on a new
+  pilot; one Nickname Token (`NICK_TOKEN_MAX`). The page Footlocker of
+  the Profile shows all four.
 
 ### 3.4 Local Storage Keys
 

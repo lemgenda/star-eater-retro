@@ -14,6 +14,7 @@ import {
   type Profile,
   type PublicProfile,
   type SessionInfo,
+  NICK_TOKEN_MAX,
 } from '../../../../shared/accounts-contract.ts';
 import { BASE_IDS, DECAL_IDS, isCustomColour } from '../../../../shared/ship-colours.ts';
 import { weaponColoursSchema, weaponEffectsSchema } from '../../../../shared/weapon-loadout.ts';
@@ -55,6 +56,7 @@ export async function getProfile(ctx: AuthContext): Promise<Response> {
   const { user } = await requireUser(ctx);
   const row = await getProfileRow(ctx.deps.db, user.id);
   if (row === null) throw new HttpError(404, 'notFound', 'No profile');
+  const nicknameChangeAt = nextNickTokenAt(row, ctx.deps.now());
   const profile: Profile = {
     nickname: user.nickname ?? '',
     email: user.email,
@@ -64,7 +66,7 @@ export async function getProfile(ctx: AuthContext): Promise<Response> {
     locale: row.locale ?? 'en',
     public: row.public === 1,
     joinedAt: row.created_at,
-    nicknameChangeAt: nextNickTokenAt(row, ctx.deps.now()),
+    nicknameChangeAt,
     // A palette id that left the palette falls back to the default ship; a column holds an id or a custom colour.
     shipBase: BASE_IDS.includes(row.ship_base ?? '') ? row.ship_base : null,
     shipDecal: DECAL_IDS.includes(row.ship_decal ?? '') ? row.ship_decal : null,
@@ -77,6 +79,7 @@ export async function getProfile(ctx: AuthContext): Promise<Response> {
     // A stored effect that is no longer offered reads as no choice.
     weaponColours: weaponColoursSchema.nullable().safeParse(JSON.parse(row.weapon_colours ?? 'null')).data ?? null,
     weaponEffects: weaponEffectsSchema.nullable().safeParse(JSON.parse(row.weapon_effects ?? 'null')).data ?? null,
+    tokens: { save: row.save_tokens, load: row.load_tokens, nickname: nicknameChangeAt === null ? NICK_TOKEN_MAX : 0, pilot: row.pilot_tokens },
   };
   return json(profile);
 }

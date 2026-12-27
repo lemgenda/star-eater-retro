@@ -5625,15 +5625,16 @@
       "path": "assets/images/styles/futuristic/collectables/load_token.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 23966,
-      "sha256": "133df1241a72f96b67e42e7d42957f16706ed4a4dc8b289dcd11532c728e18c9",
+      "fileSize": 16004,
+      "sha256": "92ce5c7f05841a6c8ae0e4e58af1c4712015f5a4bdedbf81e53dc89e75e11393",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
         "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
-        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself.",
+        "Changed on 2026-12-27 with the approval of the owner: the symbol of the former file was set on a round metal coin drawn in this project."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -5658,15 +5659,16 @@
       "path": "assets/images/styles/futuristic/collectables/nick_changer_token.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 15052,
-      "sha256": "4d75aa915358872add146e767227b3c1ac902cc3a34d5e6fc6b5b1676e94e9b4",
+      "fileSize": 17228,
+      "sha256": "341b704545efc2cbbc2ad1788651c355f17468b8bca8fb092aa1a3694a6814a1",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
         "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
-        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself.",
+        "Changed on 2026-12-27 with the approval of the owner: the symbol of the former file was set on a round metal coin drawn in this project."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -5790,15 +5792,16 @@
       "path": "assets/images/styles/futuristic/collectables/save_token.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 20560,
-      "sha256": "da3cbdc9ba8d042f756c1a80765359d253e46e61ef5e7f25533bd1366b084f60",
+      "fileSize": 15530,
+      "sha256": "1abc1bcf722b1dfcab1202655de3cc926c5f671d89b36b2874657645d726c616",
       "verificationStatus": "owner-confirmed",
       "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
       "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
       "evidence": [
         "Owner statement in the A1 asset provenance reconciliation request (2026-12-22)",
         "No generation prompts/session records or local @iconify/json corpus found; individual source comparison remains outstanding",
-        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
+        "Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself.",
+        "Changed on 2026-12-27 with the approval of the owner: the symbol of the former file was set on a round metal coin drawn in this project."
       ],
       "sourceUrl": "https://github.com/iconify/icon-sets/blob/master/collections.md",
       "originalAssetName": null,
@@ -22023,6 +22026,100 @@
       },
       "verificationDate": "2026-12-26",
       "creationClassification": "owner-stated film made in Canva from Gemini-generated images"
+    },
+    {
+      "path": "assets/images/styles/futuristic/collectables/pilot_token.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 16012,
+      "sha256": "3eff243a6c6a9379394e07b969495130db54d192ddd49835f64123fae098f2a6",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-27 for the Pilot Change Token, approved by the owner; no outside source was used"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Original drawing; nothing to compare.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-27",
+      "creationClassification": "drawn in this project"
+    },
+    {
+      "path": "assets/images/styles/modern/collectables/solid/collectable-pilot-token.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 814,
+      "sha256": "12528b32c6caebbe2e524e550feb64a56d3b3119dae2b85019b4e0679311d31e",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-27 for the Pilot Change Token, approved by the owner; no outside source was used"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Original drawing; nothing to compare.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "verificationDate": "2026-12-27",
+      "creationClassification": "drawn in this project",
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 100 100",
+        "width": "100",
+        "height": "100",
+        "elementCounts": {
+          "circle": 2,
+          "g": 1,
+          "path": 5,
+          "svg": 1
+        },
+        "pathCount": 5,
+        "pathDataCharacterCount": 319,
+        "fillStrokeValues": [
+          "#10131f",
+          "#fff",
+          "none"
+        ],
+        "transformCount": 1,
+        "transforms": [
+          "translate(-13.500 -13.500) scale(1.27)"
+        ],
+        "groupCount": 1,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      }
     }
   ],
   "providerTerms": {

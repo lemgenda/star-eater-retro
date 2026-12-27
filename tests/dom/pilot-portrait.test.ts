@@ -6,24 +6,26 @@ import type { PilotStatus } from '../../shared/pilot-contract.ts';
 import type { VisualStyleId } from '../../shared/visual-styles.ts';
 import { PilotApi } from '../../js/modules/accounts/pilot-api.ts';
 import { byId } from '../../js/modules/ui/dom.ts';
+import { HoloPages } from '../../js/modules/ui/holo/holo-pages.ts';
 import { setLocale } from '../../js/modules/ui/i18n.ts';
 import { PilotPortrait } from '../../js/modules/ui/pilot-portrait.ts';
 import { loadIndexHtml } from '../helpers/dom-doubles.ts';
 import { FakeBackend } from '../helpers/fake-backend.ts';
 
 const ID = { retro: '00000000-0000-4000-8000-000000000001', modern: '00000000-0000-4000-8000-000000000002' };
-const status = (over: Partial<PilotStatus> = {}): PilotStatus => ({ ready: true, left: 1, pilot: false, pictures: {}, ...over });
+const status = (over: Partial<PilotStatus> = {}): PilotStatus => ({ ready: true, left: 1, tokens: 1, pilot: false, pictures: {}, ...over });
 
 let backend: FakeBackend;
 let style: VisualStyleId;
 let revoked: string[];
+let spent: number[];
 
 const picture = (): HTMLImageElement | null => byId('profile-avatar', HTMLElement).querySelector('img');
 const creature = (): string => byId('profile-avatar', HTMLElement).querySelector('svg')?.innerHTML ?? '';
 const button = (): HTMLButtonElement => byId('profile-reroll', HTMLButtonElement);
 const line = (): string => byId('profile-pilot-status', HTMLElement).textContent;
 const make = (): PilotPortrait => {
-  const portrait = new PilotPortrait(new PilotApi(backend.api().transport), () => style);
+  const portrait = new PilotPortrait(new PilotApi(backend.api().transport), () => style, (left) => spent.push(left));
   portrait.profile(7);
   return portrait;
 };
@@ -33,6 +35,7 @@ beforeEach(() => {
   setLocale('en');
   style = 'retro';
   revoked = [];
+  spent = [];
   let n = 0;
   Object.assign(URL, { createObjectURL: () => `blob:${String(++n)}`, revokeObjectURL: (url: string) => revoked.push(url) });
   backend = new FakeBackend();
@@ -60,11 +63,11 @@ describe('PilotPortrait', () => {
     expect(backend.sent('POST', '/me/avatar')).toHaveLength(0);
   });
 
-  it('paints a new pilot in the style on show and says how many are left', async () => {
+  it('paints a new pilot in the style on show and takes a token', async () => {
     backend.on('GET', '/me/avatar', status());
-    backend.on('POST', '/me/avatar', status({ left: 0, pilot: true, pictures: { retro: ID.retro } }));
+    backend.on('POST', '/me/avatar', status({ left: 0, tokens: 0, pilot: true, pictures: { retro: ID.retro } }));
     await make().open();
-    expect(button().textContent).toBe('New pilot (1 of 1 left today)');
+    expect(button().textContent).toBe('New pilot (uses your token)');
     expect(picture()).toBeNull();
     button().click();
     expect(button().disabled).toBe(true);
@@ -73,9 +76,9 @@ describe('PilotPortrait', () => {
       expect(picture()?.alt).toBe('Portrait of your pilot');
     });
     expect(backend.sent('POST', '/me/avatar')[0]?.body).toEqual({ style: 'retro' });
-    expect(button().textContent).toBe('New pilot (0 of 1 left today)');
     expect(button().disabled).toBe(true);
-    expect(line()).toBe('');
+    expect(line()).toContain('You have no Pilot Change Token');
+    expect(spent).toEqual([0]);
   });
 
   it('follows the style, and asks once for the picture that is missing there', async () => {
@@ -105,7 +108,7 @@ describe('PilotPortrait', () => {
       ['unavailable', 503, 'No new portraits right now'],
       ['conflict', 409, 'already being painted'],
       ['rateLimited', 429, 'You had your new pilot for today'],
-      ['internal', 500, 'Your try was not used up'],
+      ['internal', 500, 'Your token was not used up'],
     ] as const;
     const portrait = make();
     for (const [code, http, words] of cases) {
@@ -128,7 +131,31 @@ describe('PilotPortrait', () => {
     backend.on('GET', '/me/avatar', status({ left: 0, pilot: true, pictures: { retro: ID.retro } }));
     await portrait.open();
     expect(button().disabled).toBe(true);
-    expect(button().textContent).toBe('New pilot (0 of 1 left today)');
+    expect(line()).toContain('You had your new pilot for today');
+  });
+
+  it('fills the green screen with the picture, or the creature, and gives the Profile back', async () => {
+    const dialog = byId('dlg-profile', HTMLDialogElement);
+    new HoloPages(dialog);
+    backend.on('GET', '/me/avatar', status({ left: 0, tokens: 0, pilot: true, pictures: ID }));
+    const portrait = make();
+    const full = byId('portrait-full', HTMLButtonElement);
+    expect(full.querySelector('svg')).not.toBeNull();
+    await portrait.open();
+    byId('profile-avatar', HTMLButtonElement).click();
+    expect(byId('portrait-page', HTMLElement).hidden).toBe(false);
+    expect(byId('profile-page', HTMLElement).hidden).toBe(true);
+    expect(document.activeElement).toBe(full);
+    expect(full.querySelector('img')?.src).toBe(picture()?.src);
+    expect(full.classList.contains('is-smooth')).toBe(false);
+    style = 'modern';
+    await portrait.restyle();
+    expect(full.classList.contains('is-smooth')).toBe(true);
+    const key = new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true });
+    full.dispatchEvent(key);
+    expect(key.defaultPrevented).toBe(true);
+    expect(byId('profile-page', HTMLElement).hidden).toBe(false);
+    expect(document.activeElement?.id).toBe('profile-avatar');
   });
 
   it('stays with the creature when the picture cannot be loaded', async () => {
@@ -148,6 +175,6 @@ describe('PilotPortrait', () => {
     await portrait.open();
     await new Promise((done) => setTimeout(done, 20));
     expect(picture()).toBeNull();
-    expect(button().textContent).toBe('New pilot (1 of 1 left today)');
+    expect(button().disabled).toBe(false);
   });
 });

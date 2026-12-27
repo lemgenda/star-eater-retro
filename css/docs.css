@@ -286,6 +286,10 @@
     font-variant-numeric: tabular-nums;
   }
 
+  .token-table img {
+    min-inline-size: 48px;
+  }
+
   .note {
     padding: 0.75rem 1rem;
     border-inline-start: 4px solid var(--accent);

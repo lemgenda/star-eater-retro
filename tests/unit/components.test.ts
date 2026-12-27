@@ -10,7 +10,7 @@ import { spawnItem } from '../../js/modules/collectables/spawn-item.ts';
 import { isEligible } from '../../js/modules/collectables/spawn-table.ts';
 import { COMPONENT_IDS } from '../../js/modules/config/endless-schema.ts';
 import { buildConfig, bundledRawConfig, ConfigError } from '../../js/modules/config/game-config.ts';
-import { rarityTiming } from '../../js/modules/config/spawn-tables.ts';
+import { rarityTiming } from '../../shared/rarity.ts';
 import {
   coastDrag,
   componentValue,

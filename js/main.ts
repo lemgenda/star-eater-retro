@@ -78,6 +78,8 @@ import { PerkModal } from './modules/ui/perk-modal.ts';
 import { SettingsModal } from './modules/ui/settings-modal.ts';
 import { watchDeviceControls } from './modules/ui/device-controls.ts';
 import { RulesModal } from './modules/ui/rules-modal.ts';
+import { Footlocker } from './modules/ui/footlocker.ts';
+import { ItemPictures } from './modules/ui/item-pictures.ts';
 import { PauseWindow } from './modules/ui/pause-window.ts';
 import { StylePicker } from './modules/ui/style-picker.ts';
 import { chooseRun } from './modules/ui/start-menu.ts';
@@ -185,6 +187,8 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     levelMap.render(loadMeta(storage));
     greet();
   };
+  const itemPictures = new ItemPictures(config, sprites);
+  const footlocker = new Footlocker(itemPictures);
   const styles = new StylePresenter({
     sprites,
     root: document.body,
@@ -200,6 +204,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
       audio.setChipSounds(CHIP_SOUND_STYLES.includes(style));
       scenes.prepareIntro();
       accountBar?.restyle();
+      footlocker.render();
     },
   });
   // Accounts share the leaderboard Worker; without one the game stays local only.
@@ -237,7 +242,12 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
             if (saveAccountLocale(storage, profile?.locale ?? null)) applySettings();
             saveShipLook(storage, profile);
             shipLook = loadShipLook(storage);
+            footlocker.show(profile?.tokens ?? null);
             detach(styles.profile(profile?.visualStyle ?? null).then(renderStyles), 'style.profileRejected');
+          },
+          (left) => {
+            footlocker.count('pilot', left);
+            detach(cloud?.tokenSpent(), 'cloud.tokenSpentRejected');
           },
         );
   if (accountBar !== null) {
@@ -298,7 +308,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
   };
   wireAdminTestRun({ get: () => settings, change: changeSettings });
   const settingsModal = new SettingsModal({ get: () => settings, change: changeSettings, admin: () => adminAvailable, device: watchDeviceControls(window) });
-  const rulesModal = new RulesModal(config, sprites);
+  const rulesModal = new RulesModal(itemPictures);
   const stylePicker = new StylePicker({
     current: () => styles.current,
     allowed: () => styles.allowed,

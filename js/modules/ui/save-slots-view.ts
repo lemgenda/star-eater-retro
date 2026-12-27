@@ -66,7 +66,7 @@ export class SaveSlotsView {
     const oldestFirst = manualSaves(saves).toSorted((a, b) => a.savedAt - b.savedAt);
     const choice = await this.#popup.ask({
       title: t('slots.overwriteHeading'),
-      text: t('slots.overwriteBody', { count: tokens.save, max: TOKEN_MAX }),
+      text: t('slots.overwriteBody', { count: tokens.save, max: TOKEN_MAX.save }),
       choices: saveChoices(oldestFirst),
       confirm: t('slots.overwriteYes'),
     });

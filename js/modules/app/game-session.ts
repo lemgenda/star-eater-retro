@@ -46,7 +46,7 @@ export interface SessionHooks {
   bonusPerk?(): boolean;
   /** A boss level was cleared in a ranked run: the moment for an autosave (design Section 6.1). */
   autosave?(point: SavePoint): void;
-  /** A Save or Load Token was picked up in a ranked run (design Section 6.2). */
+  /** A token for the account was picked up in a ranked run (design Section 6.2). */
   tokenCollected?(kind: TokenKind, world: World, ticket: RunTicket): void;
   /** Santa Adventure: a level begins, any perk chosen; the server keeps the run from here. */
   santaLevel?(snapshot: RunSnapshot): void;
@@ -65,7 +65,7 @@ export interface ResumeOptions {
   readonly ticket: RunTicket;
   readonly snapshot: RunSnapshot;
   /** The account's tokens, so token pickups can drop in the continued run. */
-  readonly tokens?: TokenPurse;
+  readonly tokens?: Partial<TokenPurse>;
 }
 
 export interface StartOptions {
@@ -75,8 +75,8 @@ export interface StartOptions {
   readonly options: SimulationOptions;
   /** Dev-only start level; makes the run a practice run. */
   readonly startLevel?: number;
-  /** The account's tokens; token pickups drop only in ranked online runs of an Ace. */
-  readonly tokens?: TokenPurse;
+  /** The account's tokens; token pickups drop only in ranked online runs, and only the kinds given here. */
+  readonly tokens?: Partial<TokenPurse>;
   /** The stored Endless run to resume (spec 20.2): a new ranked run that carries its state on. */
   readonly resume?: RunSnapshot;
 }
@@ -88,7 +88,7 @@ export interface SantaOptions {
   readonly ticket: RunTicket;
   readonly entry: SantaEntry;
   readonly snapshot: RunSnapshot | null;
-  readonly tokens?: TokenPurse;
+  readonly tokens?: Partial<TokenPurse>;
 }
 
 export class GameSession {

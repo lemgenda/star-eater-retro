@@ -18,7 +18,7 @@ export interface SqlStatement {
 
 export interface SqlDatabase {
   prepare(sql: string): SqlStatement;
-  batch(statements: SqlStatement[]): Promise<unknown[]>;
+  batch(statements: SqlStatement[]): Promise<SqlResult[]>;
 }
 
 /** Account services; null when the Worker has no email provider configured. */

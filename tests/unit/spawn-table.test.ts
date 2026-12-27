@@ -4,6 +4,7 @@ import { spawnCollectable } from '../../js/modules/collectables/collectable-effe
 import { checkComboReward, collectableSystem } from '../../js/modules/collectables/collectable-system.ts';
 import { isEligible, rollChance, rollTurn, updateSpawnTable } from '../../js/modules/collectables/spawn-table.ts';
 import { gameFileSchema, type CollectableKind } from '../../js/modules/config/schemas.ts';
+import { newSpawnTable } from '../../js/modules/world/world.ts';
 import type { SpawnClock, World } from '../../js/modules/world/types.ts';
 import { advanceLevel } from '../../js/modules/progression/level-flow.ts';
 import { config, newWorld } from '../helpers/world.ts';
@@ -48,6 +49,22 @@ describe('spawn table config', () => {
 });
 
 describe('spawn table eligibility', () => {
+  it('has the Pilot Change Token in every mode, after a full cooldown of play', () => {
+    for (const id of ['campaign', 'endless', 'santa'] as const) {
+      const item = config().spawnTables[id].items.pilotToken;
+      expect(item).toMatchObject({ rarity: 9, fromLevel: 1, earned: true });
+      expect(item?.cooldown).toBeCloseTo(553.7, 1);
+      expect(newSpawnTable(config(), id).clocks.pilotToken).toEqual({ sinceSpawn: 0, misses: 0 });
+    }
+    const w = activeWorld(1);
+    w.run.tokens = { pilot: 0 };
+    expect(isEligible(w, 'pilotToken')).toBe(false);
+    clock(w, 'pilotToken').sinceSpawn = 554;
+    expect(isEligible(w, 'pilotToken')).toBe(true);
+    w.run.tokens = null;
+    expect(isEligible(w, 'pilotToken')).toBe(false);
+  });
+
   it('starts every item off cooldown and gates it by level', () => {
     expect(isEligible(activeWorld(3), 'greenStar')).toBe(false);
     const w = activeWorld(13);

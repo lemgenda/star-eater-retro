@@ -24,7 +24,7 @@ import { GAME_VERSION } from '../app/game-version.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import { SNAPSHOT_FORMAT } from './run-snapshot.ts';
 
-const NO_TOKENS: TokenPurse = { save: 0, load: 0 };
+export const NO_TOKENS: TokenPurse = { save: 0, load: 0, pilot: 0 };
 
 export interface SaveState {
   readonly saves: readonly SaveSummary[];
@@ -122,7 +122,7 @@ export class SaveWriter {
 
   /** Report a token picked up in a run; the server's count replaces the local one. */
   async gainToken(point: Pick<SavePoint, 'ticket'>, kind: TokenKind, playS: number): Promise<void> {
-    if (!this.may('manual-1')) return;
+    if (!this.may(kind === 'pilot' ? 'auto-campaign' : 'manual-1')) return;
     try {
       const tokens = await this.#api.gainToken({ runId: point.ticket.runId, mode: point.ticket.mode, kind, playS: Math.floor(playS) });
       this.#publish({ ...this.#state, tokens });

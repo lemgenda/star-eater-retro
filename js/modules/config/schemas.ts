@@ -362,6 +362,7 @@ export const COLLECTABLE_KINDS = [
   'alienLaser',
   'present',
   'nickToken',
+  'pilotToken',
 ] as const;
 export const collectableKindSchema = z.enum(COLLECTABLE_KINDS);
 
@@ -495,6 +496,7 @@ export const gameFileSchema = z.object({
       alienLaser: collectableDef,
       present: collectableDef,
       nickToken: collectableDef,
+      pilotToken: collectableDef,
     }),
     blinkLast: positive,
     /** Kinds that chime and get an arena-edge marker while on the field. */
@@ -512,6 +514,8 @@ export const gameFileSchema = z.object({
      */
     rarityFit: z.object({ fromRarity: z.literal(8), cooldown: positive, exponent: positive, product: positive }),
     spawnTable: spawnTableSchema,
+    /** In the table of every mode, for signed-in players; the first one takes a full cooldown of play. */
+    everyMode: z.object({ pilotToken: z.object({ rarity: z.int().min(1) }) }),
     boss: z.object({
       bombEvery: positive,
       bombCount: z.int().min(1),
@@ -729,7 +733,6 @@ export type TierDef = z.infer<typeof tierSchema> & { readonly levels: readonly [
 export type ProgressionFile = z.infer<typeof progressionFileSchema>;
 export type ProgressionDef = Omit<ProgressionFile, 'tiers'> & { readonly tiers: readonly TierDef[] };
 export type GameRules = z.infer<typeof gameFileSchema>;
-export type RarityTable = z.infer<typeof rarityTableSchema>;
 export type CollectableKind = z.infer<typeof collectableKindSchema>;
 export type MusicId = z.infer<typeof musicIdSchema>;
 export type Wave = (typeof WAVES)[number];

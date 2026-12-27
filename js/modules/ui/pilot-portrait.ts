@@ -4,7 +4,7 @@
  * be none, the generated 8 x 8 creature stands in.
  */
 import { AVATAR_SEED_MAX } from '../../../shared/accounts-contract.ts';
-import { PILOTS_PER_DAY, PORTRAIT_PX, type PilotStatus } from '../../../shared/pilot-contract.ts';
+import { PORTRAIT_PX, type PilotStatus } from '../../../shared/pilot-contract.ts';
 import { PIXEL_ART_STYLES, type VisualStyleId } from '../../../shared/visual-styles.ts';
 import { AccountsError, type AccountsErrorCode } from '../accounts/api-transport.ts';
 import type { PilotApi } from '../accounts/pilot-api.ts';
@@ -18,6 +18,7 @@ import type { StringKey } from './strings-en.ts';
 
 const REFUSED: Partial<Record<AccountsErrorCode, StringKey>> = {
   rateLimited: 'pilot.noneLeft',
+  noToken: 'pilot.noToken',
   unavailable: 'pilot.closed',
   conflict: 'pilot.busy',
 };
@@ -26,6 +27,9 @@ export class PilotPortrait {
   readonly #api: PilotApi;
   readonly #style: () => VisualStyleId;
   readonly #host = byId('profile-avatar', HTMLElement);
+  /** The same picture as large as the green screen. */
+  readonly #full = byId('portrait-full', HTMLButtonElement);
+  readonly #tokenSpent: (left: number) => void;
   readonly #button = byId('profile-reroll', HTMLButtonElement);
   readonly #line = byId('profile-pilot-status', HTMLElement);
   #seed = 0;
@@ -36,11 +40,20 @@ export class PilotPortrait {
   /** Goes up each time the Profile opens: a late answer from before may belong to another account. */
   #visit = 0;
 
-  constructor(api: PilotApi, style: () => VisualStyleId) {
+  /** `tokenSpent` hears how many Pilot Change Tokens are left after a new pilot. */
+  constructor(api: PilotApi, style: () => VisualStyleId, tokenSpent: (left: number) => void = () => undefined) {
     this.#api = api;
     this.#style = style;
+    this.#tokenSpent = tokenSpent;
+    this.#full.addEventListener('keydown', (event) => {
+      // Escape makes the picture small; it does not close the window as well.
+      if (event.key !== 'Escape') return;
+      event.preventDefault();
+      event.stopPropagation();
+      this.#full.click();
+    });
     this.#button.addEventListener('click', () => {
-      if (this.#portraits) detach(this.#paint(() => this.#api.newPilot(this.#style())), 'pilot.newRejected');
+      if (this.#portraits) detach(this.#newPilot(), 'pilot.newRejected');
       else {
         this.#seed = randomSeed() % (AVATAR_SEED_MAX + 1);
         this.#creature();
@@ -96,6 +109,13 @@ export class PilotPortrait {
     return this.#status !== null && (this.#status.ready || this.#status.pilot);
   }
 
+  async #newPilot(): Promise<void> {
+    const before = this.#status?.tokens;
+    await this.#paint(() => this.#api.newPilot(this.#style()));
+    const left = this.#status?.tokens;
+    if (left !== undefined && left !== before) this.#tokenSpent(left);
+  }
+
   async #paint(ask: () => Promise<PilotStatus>): Promise<void> {
     const style = this.#style();
     const visit = this.#visit;
@@ -144,12 +164,20 @@ export class PilotPortrait {
     img.alt = t('pilot.picture');
     this.#host.classList.toggle('is-smooth', !PIXEL_ART_STYLES.includes(style));
     this.#host.replaceChildren(img);
+    this.#enlarge();
   }
 
   #creature(): void {
     this.#forget();
     this.#host.classList.remove('is-smooth');
     renderAvatar(this.#host, this.#seed);
+    this.#enlarge();
+  }
+
+  /** The large picture is a copy of the small one. */
+  #enlarge(): void {
+    this.#full.className = `portrait-full${this.#host.classList.contains('is-smooth') ? ' is-smooth' : ''}`;
+    this.#full.replaceChildren(...[...this.#host.childNodes].map((node) => node.cloneNode(true)));
   }
 
   #forget(): void {
@@ -160,8 +188,10 @@ export class PilotPortrait {
   #label(): void {
     const status = this.#status;
     const portraits = this.#portraits;
-    setText(this.#button, portraits ? t('pilot.new', { left: status?.left ?? 0, limit: PILOTS_PER_DAY }) : t('profile.reroll'));
-    this.#button.disabled = this.#working || (portraits && (status?.ready !== true || status.left === 0));
-    if (portraits && status?.ready === false && !this.#working) setText(this.#line, t('pilot.closed'));
+    setText(this.#button, portraits ? t('pilot.new') : t('profile.reroll'));
+    this.#button.disabled = this.#working || (portraits && (status?.ready !== true || status.left === 0 || status.tokens === 0));
+    if (this.#working || status === null || !portraits) return;
+    const why = !status.ready ? 'pilot.closed' : status.tokens === 0 ? 'pilot.noToken' : status.left === 0 ? 'pilot.noneLeft' : null;
+    if (why !== null) setText(this.#line, t(why));
   }
 }

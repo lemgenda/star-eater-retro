@@ -1,7 +1,8 @@
 /**
  * Pilot portraits (docs/implementation-plan.md, Section 3.2). The player
- * asks for a new pilot, or for the present one in the style on show, and can
- * never send words for the picture. A failed picture costs no try.
+ * asks for a new pilot, which costs a Pilot Change Token, or for the present one
+ * in the style on show, and can never send words for the picture. A failed
+ * picture costs neither the try nor the token.
  */
 import { canUseStyle } from '../../../../shared/accounts-contract.ts';
 import { PORTRAIT_PX, portraitRequestSchema, type PilotStatus } from '../../../../shared/pilot-contract.ts';
@@ -19,6 +20,7 @@ import {
   storePilot,
   type Pilot,
 } from '../accounts/pilots.ts';
+import { tokensOf } from '../accounts/tokens.ts';
 import type { PilotStudio } from '../env.ts';
 import { HttpError, json } from '../services/http.ts';
 import { log } from '../services/log.ts';
@@ -27,7 +29,8 @@ import { parse, requireUser, tierOfUser, type AuthContext } from './account-cont
 async function statusOf(ctx: AuthContext, userId: string): Promise<PilotStatus> {
   const now = ctx.deps.now();
   const { pilot, left, pictures } = await getPilot(ctx.deps.db, userId, now);
-  return { ready: ctx.deps.studio !== null && (await neuronsLeft(ctx.deps.db, now)), left, pilot: pilot !== null, pictures };
+  const { pilot: tokens } = await tokensOf(ctx.deps.db, userId);
+  return { ready: ctx.deps.studio !== null && (await neuronsLeft(ctx.deps.db, now)), left, tokens, pilot: pilot !== null, pictures };
 }
 
 /** GET /me/avatar */
@@ -69,6 +72,7 @@ async function order(ctx: AuthContext, { choose, isNew }: Order): Promise<Respon
   if (!canUseStyle(tierOfUser(user), style)) throw new HttpError(403, 'forbidden', 'That style needs a higher tier');
   const { db, studio } = ctx.deps;
   if (studio === null) throw new HttpError(503, 'unavailable', 'Portraits are not set up');
+  if (isNew && (await tokensOf(db, user.id)).pilot === 0) throw new HttpError(409, 'noToken', 'No Pilot Change Token');
   const now = ctx.deps.now();
   const claim = await claimStudio(db, user.id, now);
   if (claim === null) throw new HttpError(409, 'conflict', 'A picture is being made');
@@ -93,7 +97,7 @@ async function order(ctx: AuthContext, { choose, isNew }: Order): Promise<Respon
   return json(await statusOf(ctx, user.id));
 }
 
-/** POST /me/avatar: a new pilot, drawn by lot, in the style on show. */
+/** POST /me/avatar: a new pilot, drawn by lot, in the style on show, for a Pilot Change Token. */
 export function newPilot(ctx: AuthContext): Promise<Response> {
   return order(ctx, {
     isNew: true,

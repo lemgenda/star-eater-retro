@@ -14,6 +14,7 @@ import { HoloPlacer, holoBox } from '../../js/modules/ui/holo/holo-place.ts';
 import { setLocale } from '../../js/modules/ui/i18n.ts';
 import { ModalController } from '../../js/modules/ui/modal-controller.ts';
 import { PauseWindow, runFacts, type PauseWindowOptions } from '../../js/modules/ui/pause-window.ts';
+import { ItemPictures } from '../../js/modules/ui/item-pictures.ts';
 import { RulesModal } from '../../js/modules/ui/rules-modal.ts';
 import { detach } from '../../js/modules/core/detach.ts';
 import { installCanvas, installDialogs, loadIndexHtml } from '../helpers/dom-doubles.ts';
@@ -248,9 +249,9 @@ describe('How to play', () => {
   it('draws every item in the style on show', () => {
     const drawn = installCanvas();
     const sprites = { style: 'retro' as 'retro' | 'modern', get: vi.fn(() => document.createElement('canvas')) };
-    const rules = new RulesModal(config(), sprites);
+    const rules = new RulesModal(new ItemPictures(config(), sprites));
     const items = [...rules.dialog.querySelectorAll<HTMLCanvasElement>('canvas[data-item]')];
-    expect(items.length).toBeGreaterThanOrEqual(6);
+    expect(items.length).toBe(10);
     rules.render();
     expect(drawn.calls.filter((call) => call === 'drawImage')).toHaveLength(items.length);
     expect(items[0]?.width).toBe(48);

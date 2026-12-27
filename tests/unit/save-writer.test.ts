@@ -14,7 +14,7 @@ import { logRecords } from '../setup.ts';
 const TICKET: RunTicket = { runId: '00000000-0000-4000-8000-000000000001', seed: 9, mode: 'campaign', issuedAt: 0, expiresAt: 1 };
 const PILOT: Right[] = ['campaignAutosave'];
 const ACE: Right[] = ['campaignAutosave', 'endlessAutosave', 'saveTokens'];
-const NONE: TokenPurse = { save: 0, load: 0 };
+const NONE: TokenPurse = { save: 0, load: 0, pilot: 0 };
 
 const point = (mode: GameMode = 'campaign'): SavePoint => ({ ticket: { ...TICKET, mode }, snapshot: captureRun(newWorld({ mode })) });
 
@@ -37,7 +37,7 @@ class FakeProgress extends ProgressApi {
   failWrites: AccountsError | null = null;
   failSaves: AccountsError | null = null;
   failGains: AccountsError | null = null;
-  tokens: TokenPurse = { save: 1, load: 2 };
+  tokens: TokenPurse = { save: 1, load: 2, pilot: 0 };
 
   constructor() {
     super(new ApiTransport('https://api.example', () => Promise.reject(new TypeError('no network in this test'))));
@@ -59,7 +59,7 @@ class FakeProgress extends ProgressApi {
 
   override gainToken(gain: TokenGain): Promise<TokenPurse> {
     this.gains.push(gain);
-    return this.failGains === null ? Promise.resolve({ save: 2, load: 2 }) : Promise.reject(this.failGains);
+    return this.failGains === null ? Promise.resolve({ save: 2, load: 2, pilot: 0 }) : Promise.reject(this.failGains);
   }
 }
 
@@ -142,7 +142,7 @@ describe('manual saves and tokens', () => {
     const { api, saves } = writer(ACE);
     await saves.gainToken(point(), 'save', 190.9);
     expect(api.gains).toEqual([{ runId: TICKET.runId, mode: 'campaign', kind: 'save', playS: 190 }]);
-    expect(saves.state.tokens).toEqual({ save: 2, load: 2 });
+    expect(saves.state.tokens).toEqual({ save: 2, load: 2, pilot: 0 });
   });
 
   it('keeps the count and logs when a token report fails, and reports none below Ace', async () => {
@@ -150,7 +150,7 @@ describe('manual saves and tokens', () => {
     await saves.refresh();
     api.failGains = new AccountsError('offline');
     await saves.gainToken(point(), 'load', 10);
-    expect(saves.state.tokens).toEqual({ save: 1, load: 2 });
+    expect(saves.state.tokens).toEqual({ save: 1, load: 2, pilot: 0 });
     expect(events()).toEqual(['token.gainFailed']);
     const pilot = writer(PILOT);
     await pilot.saves.gainToken(point(), 'save', 10);

@@ -38,6 +38,7 @@ export const COLLECTABLE_COLORS: Readonly<Record<CollectableKind, string>> = {
   alienLaser: '#9dff4f',
   present: '#ff4d5e',
   nickToken: '#7dd3fc',
+  pilotToken: '#8b7cff',
 };
 
 const POP_TIME = 0.35;

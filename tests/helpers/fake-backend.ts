@@ -76,6 +76,7 @@ export const me = (over: Partial<Me> = {}): Me => ({
 });
 
 export const profile = (over: Partial<Profile> = {}): Profile => ({
+  tokens: null,
   nickname: 'Comet',
   email: 'comet@example.com',
   tier: 'ace',

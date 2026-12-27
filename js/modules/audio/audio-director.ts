@@ -47,6 +47,7 @@ const COLLECT_SOUND: Readonly<Record<CollectableKind, SoundId>> = {
   batteryBank: 'collectable-life',
   saveToken: 'player-powerup',
   loadToken: 'player-powerup',
+  pilotToken: 'player-powerup',
   structuralElement: 'player-powerup',
   armourPlate: 'player-powerup',
   shieldGenerator: 'player-powerup',

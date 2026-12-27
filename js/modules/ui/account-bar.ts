@@ -44,7 +44,8 @@ export class AccountBar {
   /**
    * `style` is the one on show. `onChange` hears every sign-in and sign-out, for example to show admin
    * play tools; `onProfile` hears the profile after a sign-in and every
-   * profile load or save (null when signed out), for the ship's look.
+   * profile load or save (null when signed out), for the ship's look;
+   * `onPilotToken` hears the tokens left after a new pilot.
    */
   constructor(
     apiBase: string,
@@ -52,6 +53,7 @@ export class AccountBar {
     style: () => VisualStyleId,
     onChange: (me: Me | null) => void = () => undefined,
     onProfile: (profile: Profile | null) => void = () => undefined,
+    onPilotToken: (left: number) => void = () => undefined,
   ) {
     this.#api = new AccountsApi(apiBase);
     this.#onChange = onChange;
@@ -94,6 +96,7 @@ export class AccountBar {
         detach(stats.load(), 'stats.loadRejected');
       },
       onProfile: this.#onProfile,
+      onPilotToken,
     });
     this.#signOut.addEventListener('click', () => {
       detach(this.#dialogs.signOut(), 'accounts.signOutRejected');

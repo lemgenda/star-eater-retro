@@ -1292,6 +1292,7 @@ async function mockAceAccount(context: BrowserContext, locale: string): Promise<
     shipDecalCustom: null,
     visualStyle: 'retro',
     futuristicDesign: 'comet',
+    tokens: { save: 2, load: 0, nickname: 1, pilot: 1 },
   };
   await serveGameSetup(context);
   const painted = await servePilot(context);
@@ -1326,7 +1327,7 @@ async function mockAceAccount(context: BrowserContext, locale: string): Promise<
     await route.fulfill({
       status: 200,
       contentType: 'application/json',
-      body: JSON.stringify({ saves: [], tokens: { save: 0, load: 0 } }),
+      body: JSON.stringify({ saves: [], tokens: { save: 0, load: 0, pilot: 0 } }),
     });
   });
   let runSequence = 0;
@@ -1918,7 +1919,7 @@ async function startScreens(browser: Browser, origin: string, locale: string, la
     await mockAceAccount(context, locale);
     const save = { mode: 'campaign', revision: 1, format: 1, gameVer: '0.0.0', level: 16, score: 900, savedAt: 1_760_000_000_000 };
     await context.route('**/api/v1/me/saves', async (route) => {
-      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ saves: [...['auto-campaign', 'manual-1', 'manual-2'].map((slot) => ({ ...save, slot })), { ...save, slot: 'auto-endless', mode: 'endless', level: 81 }], tokens: { save: 1, load: 2 } }) });
+      await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ saves: [...['auto-campaign', 'manual-1', 'manual-2'].map((slot) => ({ ...save, slot })), { ...save, slot: 'auto-endless', mode: 'endless', level: 81 }], tokens: { save: 1, load: 2, pilot: 0 } }) });
     });
     const page = await context.newPage();
     watch(page, `${label} start screen`);
