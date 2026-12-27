@@ -18,6 +18,9 @@ export const STORAGE_KEYS = {
   gameSetup: 'star-eater:v1:game-setup',
 } as const;
 
+/** Kept only until the game is closed (`sessionStorage`). */
+export const OPENING_SEEN_KEY = 'star-eater:v1:opening-seen';
+
 export type StorageKey = (typeof STORAGE_KEYS)[keyof typeof STORAGE_KEYS];
 
 /** Every stored value is wrapped as `{ v: STORAGE_VERSION, data }`. */

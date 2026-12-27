@@ -521,7 +521,7 @@ Order of building, one pull request each:
       steps of the account as pages; design approved by the owner on 2026-12-26
       (v0.85.0).
 - [x] The logo in three looks (section 3.1, v0.86.0).
-- [ ] Pilot portraits that follow the style (section 3.2).
+- [x] Pilot portraits that follow the style (section 3.2, v0.92.0).
 - [x] "How to play" shows the picture of each item in the style that is on show
       (v0.85.0).
 - [x] Settings show only what the device can use: no touch controls and no
@@ -572,7 +572,8 @@ Asked for by the owner on 2026-12-26 with a written prompt. One pilot (role,
 headgear, colours, place) and one seed are drawn by lot and saved. The picture
 is made by Workers AI (`flux-1-schnell`) only for the style on show; another
 style gets its picture the first time the player changes to it, without costing
-a new pilot. Three new pilots a day, counted in UTC. A failed picture gives the
+a new pilot. One new pilot a day, counted in UTC
+(three until v0.92.1). A failed picture gives the
 try back.
 
 The prompt describes a React project with a token sign-in and new folders. This
@@ -646,8 +647,8 @@ game has neither, so the same behaviour is built on what is here:
 - **Same pilot, not the same face:** the model has no memory of a face. Role,
   headgear and colours stay the same in the three styles; the features differ.
 - **Amount:** 10,000 neurons a day are free, for all uses of the account
-  together. By the price list a picture of 1024 x 1024 in four steps takes about
-  58, so about 170 pictures a day; to be measured with the samples.
+  together. A picture takes about 173 (measured on 2026-12-27: 1,560 for nine),
+  so 57 pictures a day, or one pilot in all styles for 19 players.
 - **Safety:** one picture at a time for each player, a limit per day for the
   whole game, and pictures deleted with the account and part of "Download my
   data".
@@ -660,17 +661,18 @@ Steps:
   game. Decided on 2026-12-26: never more than the 10,000 free neurons a day.
   The server takes the cost off the day's rest before it asks for a picture
   and does not ask when too little is left. It counts 173 neurons a picture
-  (57 a day) until the real cost is measured; pictures are kept at 512 x 512.
+  (57 a day), the measured cost; pictures are kept at 512 x 512.
 - [x] Owner: every pilot is fine that is a space pilot and follows the three
   styles (2026-12-26). The samples were made outside the game.
 - [x] Contract, migration, Worker routes and tests with a stand-in for the
   model (v0.92.0).
 - [x] Profile page, texts, manuals, Privacy Notice and tests (v0.92.0).
-- [ ] Owner: create the bucket before the merge, which deploys the Worker
+- [x] Owner: create the bucket before the merge, which deploys the Worker
   (`docs/accounts-setup.md`, section 6).
-- [ ] Look at the first real portraits in the three styles, and measure the
-  neurons of a picture. Until then no portrait of the real model was seen in
-  the game.
+- [x] First real portraits in the three styles on the live site, the same pilot
+  in each, and the neurons measured (owner, 2026-12-27).
+- [x] One new pilot a day for each player instead of three (owner, 2026-12-27).
+- [ ] The pilot change token takes the place of the daily pilot (section 3.6).
 
 ### 3.3 Films at the start, the bosses and the end
 
@@ -715,11 +717,57 @@ alive in Futuristic, the logo drops in at 2.5 s, and a ring of light turns
 picture and logo into Modern at 4 s and into Retro at 5.9 s.
 
 - [x] The film: 8 seconds, 1280 x 720, no sound, 1.11 MiB.
-- [x] It plays once for each opening of the page. Any key, click, tap or gamepad
+- [x] After the owner's try on the phone and the desktop (2026-12-27, v0.92.1):
+  a phone is asked to turn before the film; the film plays once until the game is
+  closed; the game's own Reduce motion decides once settings are saved, because
+  the desktop has the animations of Windows off. To be seen again there.
+- [x] It plays when the game is opened. Any key, click, tap or gamepad
       button ends it; "Cut scenes" off and Reduce motion leave it out.
 - [x] Tests, a check in the browser gate, manuals, specification and inventory.
 - [x] Origin of the picture for the asset register: made with Gemini (owner,
       2026-12-27).
+
+### 3.5 The language before a player chooses one
+
+Asked for by the owner on 2026-12-27. The first of these that applies:
+
+1. The language set in the game on this device.
+2. The language kept with the account, once the player is signed in.
+3. Croatian when the time zone of the device is Zagreb, Belgrade, Sarajevo or
+   Podgorica. Nothing about the place is sent or stored.
+4. Croatian when the browser is set to Croatian, anywhere.
+5. English.
+
+- [ ] Build it with tests, the manuals and the Privacy Notice.
+
+### 3.6 Pilot change token, coins and the Footlocker
+
+Decisions of the owner on 2026-12-27, built together after section 3.5:
+
+- **Price:** a new pilot costs one token, at most one new pilot a day. The same
+  pilot in another style stays free. A failed picture gives the token back.
+- **Start:** one token for every new account, and one for every account that
+  exists when this goes live, with a pilot or without.
+- **Finding one:** rarity 9, in every mode. A player keeps at most one, and none
+  appears while they have it. It is not ready when a run starts, so the first
+  takes about ten minutes of play.
+- **Look (approved):** a helmet with two arrows in violet (`#8b7cff`); in Retro
+  the helmet alone, because 16 pixels are too few for the arrows.
+- **Futuristic tokens become coins (approved):** save, load, nickname and pilot
+  token get a round metal coin with a ring of light around the same symbols.
+- **Footlocker ("Pilotski sanduk"):** a page of the Profile with every token, its
+  picture in the style on show, how many the player has of how many, what it is
+  for and how to get one.
+
+Steps:
+
+- [ ] Owner: approve a preview of the Footlocker in the three styles.
+- [ ] Token, its rules on the Worker, and the grant to the present accounts.
+- [ ] The four coins in play, in "How to play" and in the Footlocker, with their
+  origin in the asset documents.
+- [ ] The manuals get one section on all tokens with pictures in the three
+  styles; "Your pilot", Santa Adventure and Survival, the specification and the
+  Privacy Notice follow.
 
 ## 4. Not planned
 

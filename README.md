@@ -36,6 +36,57 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.92.1] - 2026-12-27
+
+#### Features & Architecture (v0.92.1)
+
+- **[FEAT] Shared: One New Pilot a Day**
+  (`shared/pilot-contract.ts`)
+  - **Mechanism**: `PILOTS_PER_DAY` is 1 instead of 3. Nine pictures cost 1,560
+    neurons on the live site, so the 173 counted for each are right: 57
+    pictures a day, now enough for 19 players in all three styles.
+  - **Control Planes**: `#profile-reroll`; `POST /me/avatar`.
+  - **Invariants & Config**: `left` in `pilotStatusSchema` has no upper bound
+    any more, because the game and the Worker do not go live together.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.92.1)
+
+- **[PATHOLOGY-NEW] The Opening Film Played on an Upright Phone**
+  (`js/modules/scenes/opening.ts`, `js/modules/ui/turn-prompt.ts`,
+  `tooling/web-manifest.ts`)
+  - **Symptom / Recognition**: the owner saw the film upright, and the request to
+    turn the phone only after it.
+  - **Root Cause**: `TurnPrompt` was held back while `opening.playing`.
+  - **Remediation**: on an upright phone `Opening` stays black until `begin`,
+    which `TurnPrompt` calls through `settled`. The manifest has
+    `orientation: 'landscape'`, so an installed game opens sideways without a
+    tap; `release` frees it with "Keep the game sideways" off.
+  - **Verification**: `tests/dom/opening.test.ts`, "waits, black, until it may
+    begin, and then starts once"; `scripts/opening.ts` on a phone.
+
+- **[PATHOLOGY-NEW] No Opening Film Where the System Has Animations Off**
+  (`js/above-the-fold.ts`, `js/modules/persistence/saved-settings.ts`)
+  - **Symptom / Recognition**: no film on the owner's desktop, though all other
+    scenes play there.
+  - **Root Cause**: Windows reports `prefers-reduced-motion` with "Animation
+    effects" off. Only the opening obeyed it; the scenes follow the setting of
+    the game.
+  - **Remediation**: `films` is null while nothing is saved, and only then the
+    system decides.
+  - **Verification**: `tests/unit/saved-settings.test.ts`, "asks the system
+    about motion only while nothing is saved"; `scripts/opening.ts`.
+
+- **[PATHOLOGY-NEW] The Opening Film Played Twice**
+  (`js/above-the-fold.ts`, `js/modules/persistence/storage-keys.ts`)
+  - **Symptom / Recognition**: the owner saw it again once around the sign-in;
+    it did not happen a second time.
+  - **Root Cause**: not reproduced. Only a new load of the page can play it.
+  - **Remediation**: `firstOpening` keeps `OPENING_SEEN_KEY` in
+    `sessionStorage`, so a page that loads again shows no film.
+  - **Verification**: `tests/unit/saved-settings.test.ts`, "is the first page
+    only once until the game is closed".
+
 ### [v0.92.0] - 2026-12-27
 
 #### Features & Architecture (v0.92.0)

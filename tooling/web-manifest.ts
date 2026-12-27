@@ -23,6 +23,8 @@ export function manifestJson(icon: string, maskable: string): string {
       start_url: './',
       scope: './',
       display: 'fullscreen',
+      // Sideways from the first moment; the player's setting frees it again (landscape-play.ts).
+      orientation: 'landscape',
       background_color: '#05060f',
       theme_color: '#05060f',
       categories: ['games'],

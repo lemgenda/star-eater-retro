@@ -13,12 +13,13 @@ function setup(o: { touch?: boolean; upright?: boolean; wanted?: boolean; canTur
   let wanted = o.wanted ?? true;
   const turn = vi.fn();
   const stay = vi.fn(() => { wanted = false; });
-  new TurnPrompt({ touch: { matches: o.touch ?? true }, portrait, wanted: () => wanted, canTurn: o.canTurn ?? true, turn, stay });
+  const settled = vi.fn();
+  new TurnPrompt({ settled, touch: { matches: o.touch ?? true }, portrait, wanted: () => wanted, canTurn: o.canTurn ?? true, turn, stay });
   const hold = (upright: boolean): void => {
     portrait.matches = upright;
     changed();
   };
-  return { dialog: byId('dlg-turn', HTMLDialogElement), turn, stay, hold };
+  return { dialog: byId('dlg-turn', HTMLDialogElement), turn, stay, settled, hold };
 }
 
 describe('the request to turn the device', () => {
@@ -34,6 +35,19 @@ describe('the request to turn the device', () => {
     expect(dialog.open).toBe(false);
     hold(true);
     expect(dialog.open).toBe(true);
+  });
+
+  it('lets what waited go on once the device is sideways, or the player stays upright', () => {
+    const { settled, hold } = setup();
+    expect(settled).not.toHaveBeenCalled();
+    hold(false);
+    expect(settled).toHaveBeenCalledOnce();
+    loadIndexHtml();
+    const upright = setup();
+    byId('turn-stay', HTMLButtonElement).click();
+    expect(upright.settled).toHaveBeenCalled();
+    loadIndexHtml();
+    expect(setup({ upright: false }).settled).toHaveBeenCalled();
   });
 
   it.each([{ touch: false }, { upright: false }, { wanted: false }])('stays away for %o', (o) => {

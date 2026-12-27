@@ -9,7 +9,8 @@
  * (`html[data-play="touch"]` in the stylesheets).
  *
  * WCAG 1.3.4: the lock is a setting (on by default) that a player who needs an
- * upright screen can turn off; the documents never lock.
+ * upright screen can turn off. A game on the home screen opens sideways by its
+ * manifest, and turns freely again with the setting off.
  */
 import { errorContext, logger } from '../core/logger.ts';
 
@@ -24,14 +25,23 @@ export interface ScreenPort {
   canLock(): boolean;
   lockLandscape(): Promise<void>;
   unlockOrientation(): void;
+  /** Opened from the home screen, where the manifest holds it sideways. */
+  isInstalled(): boolean;
+  /** Let an installed game turn with the device. */
+  allowAnyDirection(): Promise<void>;
 }
 
 interface OrientationLock {
-  lock?: (orientation: 'landscape') => Promise<void>;
+  lock?: (orientation: 'landscape' | 'any') => Promise<void>;
   unlock?: () => void;
 }
 
 const orientation = (): OrientationLock => screen.orientation;
+
+function lockTo(direction: 'landscape' | 'any'): Promise<void> {
+  const lock = orientation().lock;
+  return lock === undefined ? Promise.reject(new TypeError('Screen orientation lock is not supported')) : lock.call(screen.orientation, direction);
+}
 
 export const browserScreen: ScreenPort = {
   canFill: () => document.fullscreenEnabled,
@@ -39,13 +49,12 @@ export const browserScreen: ScreenPort = {
   enterFullscreen: () => document.documentElement.requestFullscreen({ navigationUI: 'hide' }),
   exitFullscreen: () => document.exitFullscreen(),
   canLock: () => document.fullscreenEnabled && orientation().lock !== undefined,
-  lockLandscape: () => {
-    const lock = orientation().lock;
-    return lock === undefined ? Promise.reject(new TypeError('Screen orientation lock is not supported')) : lock.call(screen.orientation, 'landscape');
-  },
+  lockLandscape: () => lockTo('landscape'),
   unlockOrientation: () => {
     orientation().unlock?.call(screen.orientation);
   },
+  isInstalled: () => window.matchMedia('(display-mode: fullscreen)').matches,
+  allowAnyDirection: () => lockTo('any'),
 };
 
 /** The slice of `MediaQueryList` used to watch a query. */
@@ -146,8 +155,11 @@ export class LandscapePlay {
   /** The player wants to stay upright: the screen is theirs again. */
   async release(): Promise<void> {
     const { screen, touch } = this.#o;
-    if (!touch.matches || !screen.isFullscreen()) return;
-    screen.unlockOrientation();
-    await requestScreen(() => screen.exitFullscreen());
+    if (!touch.matches) return;
+    if (screen.isFullscreen()) {
+      screen.unlockOrientation();
+      await requestScreen(() => screen.exitFullscreen());
+    }
+    if (screen.isInstalled()) await requestScreen(() => screen.allowAnyDirection());
   }
 }

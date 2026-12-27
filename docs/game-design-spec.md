@@ -739,11 +739,13 @@ films of the owner; Modern and Retro draw the same scenes on a canvas
 
 Before the start screen one more film plays, the same for every style (owner,
 2026-12-26): a battle that turns from Futuristic into Modern and Retro, with the
-logo (`js/modules/scenes/opening.ts`, 8 seconds, no sound). It plays once for
-each opening of the page, not after a run. Any key, click, tap or gamepad button
-ends it at once. It stays away when "Cut scenes" is off, with Reduce motion or
-the same setting of the system, and behind a link from an email. When it does not
-start within 2.5 s, the start screen shows.
+logo (`js/modules/scenes/opening.ts`, 8 seconds, no sound). It plays once
+until the game is closed, not after a run or when the page loads again. An
+upright phone is asked to turn first, and the film waits for that. Any key, click,
+tap or gamepad button ends it at once. It stays away when "Cut scenes" is off,
+with Reduce motion, and behind a link from an email; the same wish of the system
+counts while the player has saved no settings. When it does not start within
+2.5 s, the start screen shows.
 
 - The simulation does not step while a scene plays, so a scene changes no
   outcome and no fairness rule.

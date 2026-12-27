@@ -507,7 +507,7 @@ export const stringsEn = {
   'pilot.new': 'New pilot ({left} of {limit} left today)',
   'pilot.picture': 'Portrait of your pilot',
   'pilot.painting': 'Painting your pilot. This takes a few seconds.',
-  'pilot.noneLeft': 'No new pilots left today. Tomorrow there are more.',
+  'pilot.noneLeft': 'You had your new pilot for today. Tomorrow you can have another.',
   'pilot.closed': 'No new portraits right now. Try again tomorrow.',
   'pilot.busy': 'A portrait is already being painted. Try again in a minute.',
   'pilot.failed': 'The portrait did not work out. Your try was not used up.',

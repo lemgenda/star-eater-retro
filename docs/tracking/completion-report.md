@@ -313,7 +313,7 @@ and removes nothing that an older version reads.
 - The server trusts the lives that Santa Adventure reports between two
   midnights. Only staff play it now; look at this before it opens to everyone.
   On the live site a lost life stayed lost after the tab was closed and opened
-  again (owner, 2026-12-26); three lives after midnight are still to be seen.
+  again (owner, 2026-12-26), and after midnight there were three (2026-12-27).
 - The Futuristic pictures have 1 MiB of their budget left (v0.90.0).
 - Landscape for the whole game was tried in Chromium at phone sizes only; the
   lock on a real Android phone and the request on an iPhone are to be seen.

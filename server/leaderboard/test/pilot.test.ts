@@ -102,13 +102,14 @@ describe('pilot portraits', () => {
   it('takes the pictures of the old pilot away with a new one', async () => {
     const old = await status(newPilot());
     await addPicture('modern');
+    h.deps.clock += DAY_MS;
     const next = await status(newPilot());
     expect(Object.keys(next.pictures)).toEqual(['retro']);
     expect(studio.files.size).toBe(1);
     expect(await refusal(await h.call('GET', `/me/avatar/pictures/${old.pictures.retro ?? ''}`))).toBe('404 notFound');
   });
 
-  it('gives three new pilots a day, counted in UTC', async () => {
+  it('gives one new pilot a day, counted in UTC', async () => {
     for (let i = 0; i < PILOTS_PER_DAY; i++) expect((await newPilot()).status).toBe(200);
     const res = await newPilot();
     expect(res.headers.get('retry-after')).toBe(String(12 * 60 * 60));
@@ -133,9 +134,11 @@ describe('pilot portraits', () => {
   it('never spends more than the free neurons of a day', async () => {
     await newPilot();
     h.db.raw.run('UPDATE portrait_days SET neurons = ?', [NEURONS_PER_DAY - NEURONS_PER_PICTURE]);
-    expect((await newPilot()).status).toBe(200);
+    expect((await addPicture('modern')).status).toBe(200);
     expect(spent()).toBe(NEURONS_PER_DAY);
-    expect(await status(h.call('GET', '/me/avatar'))).toMatchObject({ ready: false, pilot: true, left: 1 });
+    expect(await status(h.call('GET', '/me/avatar'))).toMatchObject({ ready: false, pilot: true, left: PILOTS_PER_DAY - 1 });
+    // Another player, with a try of their own, gets none either.
+    await h.signUp('other@example.com', 'Other');
     expect(await refusal(await newPilot())).toBe('503 unavailable');
     expect(studio.asked).toHaveLength(2);
     expect(spent()).toBe(NEURONS_PER_DAY);
