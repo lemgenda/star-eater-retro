@@ -21289,11 +21289,12 @@
       "fileSize": 1167427,
       "sha256": "8abf8b8d0f638e13b0338a43859554539d0b57a0cec0633597024ec801b921fa",
       "verificationStatus": "partially-verified",
-      "sourceProvider": "Made in this project; the picture of the first part was supplied by the owner",
-      "ownerProvenanceStatement": null,
+      "sourceProvider": "Made in this project; the picture of the first part was made with Gemini (owner statement)",
+      "ownerProvenanceStatement": "Owner statement, 2026-12-27, asked whether the battle picture was made with Gemini like the other pictures: \"Yes, with Gemini\"",
       "evidence": [
         "2026-12-26: Made in this project from a picture the owner supplied and from the drawings and logos of the game: 1280 x 720, H.264 at 24 frames per second, no sound, 8 seconds.",
         "The Modern and Retro parts are drawn by code of this project.",
+        "Owner statement of 2026-12-27",
         "File metadata recorded below"
       ],
       "sourceUrl": null,
@@ -21308,7 +21309,7 @@
       "matchClassification": "no-match",
       "modifiedFromSource": true,
       "uncertainty": [
-        "The owner did not state the origin of the picture the first part is made from.",
+        "The prompt and the account terms of the picture are not recorded, so the statement was not independently checked.",
         "Licence, ownership and required attribution are unknown."
       ],
       "rasterMetadata": {

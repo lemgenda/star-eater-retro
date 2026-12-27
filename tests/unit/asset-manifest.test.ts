@@ -183,10 +183,10 @@ describe('asset manifest', () => {
     }
   });
 
-  it('records that nobody stated where the picture of the opening film comes from', () => {
+  it('records the origin of the picture in the opening film as the owner stated it, without a licence', () => {
     const opening = provenance.records.find((record) => record.path === 'assets/video/opening.mp4');
     expect(opening?.verificationStatus).toBe('partially-verified');
-    expect(opening?.ownerProvenanceStatement).toBeNull();
+    expect(opening?.ownerProvenanceStatement).toContain('Owner statement, 2026-12-27');
     expect(opening?.license).toBeNull();
   });
 
