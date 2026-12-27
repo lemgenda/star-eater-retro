@@ -1,6 +1,7 @@
 /** Browser gate: phones play sideways. The request to turn the device, and typing above the keyboard. */
 import { join } from 'node:path';
 import type { Page } from 'playwright';
+import { declineSanta } from './santa-invitation.ts';
 import type { StartScreenTools } from './start-screen.ts';
 
 const STYLES = ['retro', 'modern', 'futuristic'] as const;
@@ -31,6 +32,10 @@ async function turnRequest(page: Page, label: string, { shots, audit, check }: S
   }
   await page.setViewportSize({ width: 844, height: 390 });
   await page.waitForSelector('#dlg-turn', { state: 'hidden' });
+  // The invitation has waited for the turn. A press also fills the screen, and such a window keeps its size.
+  await declineSanta(page);
+  await page.waitForTimeout(300);
+  await page.evaluate(() => (document.fullscreenElement === null ? undefined : document.exitFullscreen()));
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForSelector('#dlg-turn[open]');
   await page.tap('#turn-stay');

@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import traits from '../../../data/pilot-traits.json' with { type: 'json' };
 import { errorResponseSchema } from '../../../shared/leaderboard-contract.ts';
 import { PILOTS_PER_DAY, PORTRAIT_WAIT_MS, pilotStatusSchema, type PilotStatus } from '../../../shared/pilot-contract.ts';
@@ -7,6 +7,7 @@ import { NEURONS_PER_DAY, NEURONS_PER_PICTURE } from '../src/accounts/pilots.ts'
 import type { PilotStudio } from '../src/env.ts';
 import { cleanup } from '../src/services/cleanup.ts';
 import { pilotStudio, type StudioBindings } from '../src/services/pilot-studio.ts';
+import { quietly } from './helpers/quietly.ts';
 import { harness, PASSWORD, type Harness } from './helpers/account-harness.ts';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -59,17 +60,6 @@ const spent = (): number => Number(h.db.raw.exec('SELECT COALESCE(SUM(neurons), 
 const giveTokens = (): void => {
   h.db.raw.run('UPDATE profiles SET pilot_tokens = 1');
 };
-
-/** What a refused or failed picture logs is part of the test, not of its output. */
-async function quietly(run: () => Promise<void>): Promise<void> {
-  const error = vi.spyOn(console, 'error').mockReturnValue(undefined);
-  try {
-    await run();
-    expect(error).toHaveBeenCalled();
-  } finally {
-    error.mockRestore();
-  }
-}
 
 beforeEach(async () => {
   h = await harness();
@@ -148,7 +138,7 @@ describe('pilot portraits', () => {
 
   it('gives the try and the token back when the picture fails, and frees the place', async () => {
     studio.meanwhile = () => Promise.reject(new Error('model down'));
-    await quietly(async () => {
+    await quietly('error', async () => {
       expect(await refusal(await newPilot())).toBe('503 unavailable');
     });
     studio.meanwhile = () => Promise.resolve();
@@ -218,7 +208,7 @@ describe('pilot portraits', () => {
 
   it('keeps the new pilot when the old pictures cannot be cleared', async () => {
     studio.clear = () => Promise.reject(new Error('storage down'));
-    await quietly(async () => {
+    await quietly('error', async () => {
       expect((await newPilot()).status).toBe(200);
     });
   });

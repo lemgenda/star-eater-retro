@@ -7,6 +7,7 @@
 import { join } from 'node:path';
 import type { Browser, BrowserContext, Page } from 'playwright';
 import { NEUTRAL_ZONE } from './first-language.ts';
+import { declineSanta } from './santa-invitation.ts';
 import { defaultSettings } from '../js/modules/persistence/settings.ts';
 import { STORAGE_KEYS, STORAGE_VERSION } from '../js/modules/persistence/storage-keys.ts';
 
@@ -59,6 +60,8 @@ async function onComputer(browser: Browser, tools: OpeningTools): Promise<void> 
     await tools.audit(page, where);
     tools.check(await ended(page, WHOLE_FILM_MS), `${where}: the film did not end by itself`);
     tools.check(await page.isVisible('#dlg-intro'), `${where}: no start screen after the film`);
+    // The account was known during the film; the invitation comes after it.
+    await declineSanta(page);
 
     await page.reload({ waitUntil: 'load' });
     tools.check(await page.locator(OPEN).count() === 0, `${where}: the film plays again before the game is closed`);

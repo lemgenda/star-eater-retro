@@ -41,7 +41,8 @@ import { firstLanguage, NEUTRAL_ZONE } from './first-language.ts';
 import { openingFilm } from './opening.ts';
 import type { VisualStyleId } from '../shared/visual-styles.ts';
 import { pilotPortrait, servePilot } from './pilot-portrait.ts';
-import { startCampaign, startScreen } from './start-screen.ts';
+import { declineSanta, lookAtSanta, serveSanta } from './santa-invitation.ts';
+import { startCampaign, startScreen, type StartScreenTools } from './start-screen.ts';
 
 const root = join(import.meta.dirname, '..');
 const AXE = join(root, 'node_modules', 'axe-core', 'axe.min.js');
@@ -1295,6 +1296,7 @@ async function mockAceAccount(context: BrowserContext, locale: string): Promise<
     tokens: { save: 2, load: 0, nickname: 1, pilot: 1 },
   };
   await serveGameSetup(context);
+  await serveSanta(context);
   const painted = await servePilot(context);
   await context.route('**/api/v1/me', async (route) => {
     if (route.request().method() === 'GET') {
@@ -1432,6 +1434,7 @@ async function changeASetting(page: Page): Promise<void> {
 
 async function startStage1Run(page: Page, origin: string): Promise<void> {
   await page.goto(origin + NO_SCENES + '&invincible&level=15', { waitUntil: 'networkidle' });
+  await declineSanta(page);
   await page.waitForSelector('#dlg-intro[open]');
   await chooseStyle(page, 'modern');
   await changeASetting(page);
@@ -1924,14 +1927,17 @@ async function startScreens(browser: Browser, origin: string, locale: string, la
     const page = await context.newPage();
     watch(page, `${label} start screen`);
     await page.goto(origin + NO_SCENES, { waitUntil: 'networkidle' });
-    await opened(page, '#dlg-intro');
-    await startScreen(page, label, {
+    const tools: StartScreenTools = {
       shots: SHOTS,
       audit,
       check: (condition, message) => {
         if (!condition) problems.push(message);
       },
-    });
+    };
+    await lookAtSanta(page, label, tools);
+    await declineSanta(page);
+    await opened(page, '#dlg-intro');
+    await startScreen(page, label, tools);
   } finally {
     await context.close();
   }
@@ -1945,6 +1951,7 @@ async function portraits(browser: Browser, origin: string, locale: string, label
     const page = await context.newPage();
     watch(page, `${label} pilot`);
     await page.goto(origin + NO_SCENES, { waitUntil: 'networkidle' });
+    await declineSanta(page);
     await opened(page, '#dlg-intro');
     await pilotPortrait(page, painted, `${label} pilot`, {
       shots: SHOTS,
@@ -2119,6 +2126,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     response.url().endsWith('/api/v1/me/profile') && response.request().method() === 'GET' && response.status() === 200,
   );
   await page.goto(origin + NO_SCENES, { waitUntil: 'networkidle' });
+  await declineSanta(page);
   await profileLoaded;
   if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: the intro dialog did not open`);
   await checkLinks(page, origin, label);
@@ -2354,6 +2362,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     const bossPage = await play.newPage();
     watch(bossPage, label + ' boss ' + style);
     await bossPage.goto(origin + NO_SCENES + '&invincible&level=15', { waitUntil: 'networkidle' });
+    await declineSanta(bossPage);
     if (!(await opened(bossPage, '#dlg-intro'))) problems.push(label + ': boss fixture intro did not open for ' + style);
     await chooseStyle(bossPage, style);
     await startCampaign(bossPage);
@@ -2386,6 +2395,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
     const bossPage = await play.newPage();
     watch(bossPage, label + ' boss ' + bossId);
     await bossPage.goto(origin + NO_SCENES + '&invincible&level=' + String(level), { waitUntil: 'networkidle' });
+    await declineSanta(bossPage);
     if (!(await opened(bossPage, '#dlg-intro'))) problems.push(label + ': boss fixture intro did not open for ' + bossId);
     await chooseStyle(bossPage, 'futuristic');
     await startCampaign(bossPage);
@@ -2445,6 +2455,7 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
 
   const axePage = await axe.newPage();
   await axePage.goto(origin + NO_SCENES, { waitUntil: 'networkidle' });
+  await declineSanta(axePage);
   await opened(axePage, '#dlg-intro');
   await axePage.click('#intro-settings');
   if (await opened(axePage, '#dlg-settings')) {

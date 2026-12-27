@@ -62,9 +62,3 @@ export const santaAnswerSchema = z.object({ season: seasonSchema, newLives: live
 export type SantaAnswer = z.infer<typeof santaAnswerSchema>;
 
 export const santaTokenSchema = z.object({ runId: z.uuid() });
-
-/**
- * Most Presents `seconds` of a visit can give: one per cooldown of the most
- * common rarity, one that was ready at once, and one for clock differences.
- */
-export const presentsWithin = (seconds: number): number => Math.floor(Math.max(0, seconds) / gameJson.collectables.rarities['1'].cooldown) + 2;

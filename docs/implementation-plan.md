@@ -358,8 +358,8 @@ Game rules:
       (v0.81.0), see `docs/events/santa-season-2026.md`.
 - [x] No nickname change without a token; every registered player without one gets
       one each 30 days (owner, 2026-12-26, v0.81.0).
-- [x] Santa Adventure stays with moderators and admins (owner, 2026-12-26). It
-      opens to every player only when the owner says so.
+- [x] Santa Adventure is open to every player with an account (owner, 2026-12-27,
+      v0.95.0). The server limits Presents and found lives by the time of play.
 
 Repository and hosting:
 
@@ -772,8 +772,9 @@ Steps:
   Privacy Notice follow (v0.94.0).
 - [x] A press on the profile picture shows it on the whole green screen (owner,
   2026-12-27; v0.94.0).
-- [ ] Tokens as gifts from Staff tools: the owner decides who may give them. Each
-  gift goes into the staff log and never exceeds what a player may hold.
+- [ ] Tokens as gifts from Staff tools: admins only, all four kinds, one at a time
+  (owner, 2026-12-27). Each gift goes into the staff log and never exceeds what
+  a player may hold.
 
 ## 4. Not planned
 

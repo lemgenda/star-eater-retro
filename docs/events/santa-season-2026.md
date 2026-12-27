@@ -1,12 +1,13 @@
 # Santa Season 2026/27: Event Design
 
-Built in v0.81.0 for the season of 2026/27. **This season only moderators and
-admins can play it** (owner, 2026-12-26). `SANTA_ACCESS` in
-`shared/santa-season-2026.ts` opens it to every registered player.
+Built in v0.81.0 for the season of 2026/27. **Every player with an account can
+play it since v0.95.0** (owner, 2026-12-27; before that staff only). The switch
+is `SANTA_ACCESS` in `shared/santa-season-2026.ts`. Guests have to register first.
 
 ## Decisions of the Owner (2026-12-26)
 
-1. Only staff play this season; the owner opens the event to everyone later.
+1. Only staff play at first; the owner opened the event to everyone on
+   2026-12-27.
 2. Lives go back to three at midnight in Zagreb. Without lives the player waits
    until the next day.
 3. The skill level of each day is fixed, see the table below.
@@ -18,7 +19,7 @@ admins can play it** (owner, 2026-12-26). `SANTA_ACCESS` in
    only when the nickname really changes.
 8. A nickname cannot be changed without a token. Every registered player who
    holds none gets one each 30 days. This holds for all players and all year.
-9. No achievements this season, while only staff play.
+9. No achievements this season.
 10. The Santa ship flies at most 1.5 times as fast as a new ship. Everything else
     follows the skill of the day.
 
@@ -74,13 +75,29 @@ clock on a device has no effect.
 - A visit opens with `POST /santa/runs`. The game reports each Present, lost or
   gained life and level start with `PUT /santa/runs`. Only the latest visit may
   write; an older tab or device is told and stops.
-- A report with more Presents than the time of the visit allows is refused
-  (`presentsWithin` in `shared/santa-contract.ts`).
-- Known limit: the server trusts the reported lives between two midnights. For a
-  season that all players take part in, this should be reviewed first.
+
+### Fair Play
+
+The server sees reports, not play. So it holds each report against what the time
+of play can have brought (`server/leaderboard/src/accounts/santa-credit.ts`,
+migration `0019_santa_credit.sql`):
+
+- **Presents:** two at the start of the season, then one for each cooldown of the
+  rarity of the hour (40 s at rarity 2). A new visit adds nothing.
+- **Lives:** they may fall at any time. They rise by one at the start, then by one
+  for each cooldown of the Red Rocket (350 s). Without lives nothing brings one
+  back before midnight.
+- **Time:** from report to report, at most ten minutes each. The time between two
+  visits does not count.
+- What is too much is not counted and is logged as `santa.reportTrimmed`. The
+  player goes on, and a later report catches up when the time allows it.
+
+Known limits: a program that reports at the pace of perfect play, and a lost life
+that is never reported, cannot be told from an honest run. Staff can ban such an
+account, which takes it off the board.
 
 ## Not Built
 
 The source design had six achievements (Xmas Miracle, Fresh Starter, Grinch,
 Santa's Right Hand, Elf of the Season, Santa's Little Helper). They wait for a
-season that is open to everyone (decision 9).
+later season (decision 9).

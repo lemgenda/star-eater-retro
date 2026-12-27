@@ -562,6 +562,11 @@ body:not([data-style="retro"]) .button-lamp {
   line-height: 1.2;
 }
 
+/* No room for the first words about the campaign when the event has its button there. */
+.cockpit[data-view="phone"] .start-page:has(> .start-santa:not([hidden])) > p[itemprop] {
+  display: none;
+}
+
 /* A sideways phone has no room for the notes below the warning. */
 .cockpit[data-view="phone"] .cockpit-warning:not([hidden]) ~ .start-note {
   display: none;
