@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { ConfigError, buildConfig, bundledRawConfig } from '../../js/modules/config/game-config.ts';
-import { getLocale, isStringKey, pickLocale, setLocale, t } from '../../js/modules/ui/i18n.ts';
+import { getLocale, isStringKey, pickLocale, setLocale, t, type LocaleHints } from '../../js/modules/ui/i18n.ts';
 import { stringsEn } from '../../js/modules/ui/strings-en.ts';
 import { stringsHr } from '../../js/modules/ui/strings-hr.ts';
 
@@ -70,10 +70,22 @@ describe('i18n', () => {
     }
   });
 
-  it('picks a saved locale, then the browser, then English', () => {
-    expect(pickLocale('hr', ['en-US'])).toBe('hr');
-    expect(pickLocale(null, ['hr-HR', 'en'])).toBe('hr');
-    expect(pickLocale(null, ['de-DE'])).toBe('en');
+  const first = (hints: Partial<LocaleHints> = {}): string => pickLocale({ device: null, account: null, timeZone: 'Europe/Berlin', languages: ['de-DE'], ...hints });
+
+  it('takes the choice on the device, then that of the account, over every hint', () => {
+    expect(first({ device: 'en', account: 'hr', timeZone: 'Europe/Zagreb', languages: ['hr'] })).toBe('en');
+    expect(first({ account: 'en', timeZone: 'Europe/Zagreb', languages: ['hr'] })).toBe('en');
+    expect(first({ account: 'hr' })).toBe('hr');
+  });
+
+  it.each(['Europe/Zagreb', 'Europe/Belgrade', 'Europe/Sarajevo', 'Europe/Podgorica'])('starts in Croatian in %s, whatever the browser speaks', (timeZone) => {
+    expect(first({ timeZone, languages: ['en-US'] })).toBe('hr');
+  });
+
+  it('elsewhere starts in Croatian for a Croatian browser only', () => {
+    expect(first({ languages: ['hr-HR', 'en'] })).toBe('hr');
+    expect(first({ languages: ['de-DE'] })).toBe('en');
+    for (const timeZone of ['Europe/Ljubljana', 'Europe/Skopje', 'UTC']) expect(first({ timeZone, languages: ['sl', 'en'] })).toBe('en');
   });
 
   it('interpolates parameters in the active locale', () => {

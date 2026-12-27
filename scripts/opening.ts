@@ -6,6 +6,7 @@
  */
 import { join } from 'node:path';
 import type { Browser, BrowserContext, Page } from 'playwright';
+import { NEUTRAL_ZONE } from './first-language.ts';
 import { defaultSettings } from '../js/modules/persistence/settings.ts';
 import { STORAGE_KEYS, STORAGE_VERSION } from '../js/modules/persistence/storage-keys.ts';
 
@@ -48,7 +49,7 @@ async function look(page: Page, where: string, tools: OpeningTools): Promise<voi
 
 async function onComputer(browser: Browser, tools: OpeningTools): Promise<void> {
   const where = `${tools.label} opening`;
-  const context = await browser.newContext({ locale: tools.locale, viewport: { width: 1280, height: 800 }, bypassCSP: true, reducedMotion: 'no-preference' });
+  const context = await browser.newContext({ locale: tools.locale, timezoneId: NEUTRAL_ZONE, viewport: { width: 1280, height: 800 }, bypassCSP: true, reducedMotion: 'no-preference' });
   try {
     await tools.serve(context);
     const page = await context.newPage();
@@ -83,7 +84,7 @@ async function onComputer(browser: Browser, tools: OpeningTools): Promise<void> 
 
 async function onPhone(browser: Browser, tools: OpeningTools): Promise<void> {
   const where = `${tools.label} opening on a phone`;
-  const context = await browser.newContext({ locale: tools.locale, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: 'no-preference' });
+  const context = await browser.newContext({ locale: tools.locale, timezoneId: NEUTRAL_ZONE, viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, reducedMotion: 'no-preference' });
   try {
     await tools.serve(context);
     const page = await context.newPage();

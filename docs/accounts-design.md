@@ -804,12 +804,14 @@ entry, like the Survival evolution.
   unlocks. Signed out there is no profile and no choice: Retro.
 - The profile has no language choice (since v0.64.0). The account's
   `locale`, the language of its emails, follows the language chosen in
-  Settings, on a change and on the next profile load.
+  Settings, on a change and on the next profile load. On a device where no
+  language was chosen, the game follows the account's (since v0.93.0,
+  `accounts/account-locale.ts`).
 
 - **Pilot portraits (v0.92.0):** `routes/pilot.ts` with the contract
   `shared/pilot-contract.ts`. A new pilot is drawn from
   `data/pilot-traits.json` and kept as words (`pilots.words`), so it stays the
-  same person in every style; three a day (UTC). The player sends only the
+  same person in every style; one a day (UTC). The player sends only the
   style, which must be within the tier.
   - One claim per player (`busy_until`, 60 s) lets one picture be made at a
     time. The day's neurons are taken off before the model is asked and are not

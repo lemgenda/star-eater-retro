@@ -5,13 +5,16 @@
 import type { AudioPort } from '../audio/audio-port.ts';
 import type { Settings } from '../persistence/settings.ts';
 import { applyStaticText } from '../ui/dom.ts';
-import { pickLocale, setLocale, t } from '../ui/i18n.ts';
+import { browserHints, pickLocale, setLocale, t } from '../ui/i18n.ts';
 import { setHudIcon } from '../ui/modern-hud-icons.ts';
+import type { Locale } from '../../../shared/locales.ts';
 import type { VisualStyleId } from '../../../shared/visual-styles.ts';
 
 // Literal paths, so Vite rewrites them to the hashed build assets.
 
 export interface SettingsTargets {
+  /** The language of the account, for a device without a choice of its own. */
+  readonly accountLocale: Locale | null;
   readonly audio: Pick<AudioPort, 'setVolume' | 'setMuted'>;
   /** Everything that animates and honours the reduced-motion option. */
   readonly motion: readonly { reducedMotion: boolean }[];
@@ -24,7 +27,7 @@ export interface SettingsTargets {
 }
 
 export function presentSettings(settings: Settings, targets: SettingsTargets): void {
-  const locale = pickLocale(settings.locale, navigator.languages);
+  const locale = pickLocale({ device: settings.locale, account: targets.accountLocale, ...browserHints() });
   setLocale(locale);
   document.documentElement.lang = locale;
   applyStaticText();
