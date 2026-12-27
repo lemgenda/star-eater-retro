@@ -109,6 +109,17 @@ describe('StylePresenter', () => {
     expect(fallbacks()).toEqual([{ wanted: 'futuristic', style: 'retro', tier: 'tourist' }]);
   });
 
+  it('says it once, though the account and its profile both ask', async () => {
+    const r = rig('futuristic');
+    await r.styles.account('tourist', false);
+    await r.styles.profile(null);
+    await r.styles.account('tourist', false);
+    expect(fallbacks()).toHaveLength(1);
+    await r.styles.account('ace', true);
+    await r.styles.account('tourist', false);
+    expect(fallbacks()).toHaveLength(2);
+  });
+
   it('keeps a saved style the tier permits, for Pilot, Ace and moderator', async () => {
     const cases: [Tier, VisualStyleId][] = [
       ['pilot', 'modern'],

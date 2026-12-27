@@ -36,6 +36,51 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.95.1] - 2026-12-27
+
+#### Pathologies & Remediations (v0.95.1)
+
+- **[PATHOLOGY-NEW] The Film Showed Upright Before the Request to Turn**
+  (`js/above-the-fold.ts`, `js/modules/scenes/opening.ts`,
+  `js/modules/ui/turn-prompt.ts`)
+  - **Symptom / Recognition**: on a phone held upright the first picture of the
+    opening film stood there for about a second before `#dlg-turn` came (owner,
+    2026-12-27).
+  - **Root Cause**: the waiting film showed its first picture, and the request
+    came only with the game, which loads after the page.
+  - **Remediation**: the film is `hidden` until `begin`. The boot script opens
+    `#dlg-turn` at once, with its look in `css/above-the-fold.css`; its buttons
+    are enabled when `TurnPrompt` takes over.
+  - **Verification**: `tests/dom/opening.test.ts`, "waits, unseen, until it may
+    begin"; `tests/dom/turn-prompt.test.ts`, "takes over the question that the
+    boot script has shown"; `scripts/opening.ts` holds the game back meanwhile.
+- **[PATHOLOGY-NEW] Scroll Bar Beside the Start Screen**
+  (`css/components/cockpit.css`)
+  - **Symptom / Recognition**: a scroll bar at the right edge of the cockpit in
+    a window of 1366x768; the page behind it is 891 px high.
+  - **Root Cause**: the start screen is a dialog over a page that could scroll.
+  - **Remediation**: the page does not scroll while the cockpit is open.
+  - **Verification**: `scripts/start-screen.ts` in `npm run validate:browser`.
+- **[PATHOLOGY-NEW] Forced Layouts While the Game Starts**
+  (`js/modules/ui/cockpit/cockpit-style.ts`,
+  `js/modules/ui/holo/typing-view.ts`)
+  - **Symptom / Recognition**: Chrome reported forced reflows of 84 to 97 ms.
+    A trace at half processor speed found 1067 to 1437 ms in 50 to 53 forced
+    style and layout passes.
+  - **Root Cause**: `clientWidth` laid out the whole page just before everything
+    moved, and each change of focus asked for the height above the keyboard.
+  - **Remediation**: `viewNow` reads `innerWidth`; the keyboard is looked at only
+    while a field of a form has the focus. The same trace: 610 ms in 35 passes.
+  - **Verification**: `tests/dom/typing-view.test.ts`, "does not ask for the
+    room, which costs a layout, while nobody types".
+- **[PATHOLOGY-NEW] `style.fallback` Logged Twice**
+  (`js/modules/app/style-presenter.ts`)
+  - **Symptom / Recognition**: the console said twice that a guest gets Retro.
+  - **Root Cause**: the account and its profile each check the style.
+  - **Remediation**: the same fallback is logged once until something changes.
+  - **Verification**: `tests/unit/style-access.test.ts`, "says it once, though
+    the account and its profile both ask".
+
 ### [v0.95.0] - 2026-12-27
 
 #### Features & Architecture (v0.95.0)

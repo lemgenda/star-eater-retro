@@ -16,7 +16,7 @@ const button = (id: string): HTMLButtonElement => byId(id, HTMLButtonElement);
 const settle = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 0));
 
 function resize(width: number, height: number): void {
-  vi.spyOn(document.documentElement, 'clientWidth', 'get').mockReturnValue(width);
+  vi.spyOn(window, 'innerWidth', 'get').mockReturnValue(width);
   vi.stubGlobal('innerHeight', height);
   window.dispatchEvent(new Event('resize'));
 }

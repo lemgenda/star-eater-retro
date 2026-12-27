@@ -73,16 +73,18 @@ describe('the film before the start screen', () => {
     opening.skip();
   });
 
-  it('waits, black, until it may begin, and then starts once', async () => {
+  it('waits, unseen, until it may begin, and then starts once', async () => {
     const play = vi.spyOn(HTMLMediaElement.prototype, 'play');
     play.mockClear();
     const opening = new Opening(true, true);
     vi.advanceTimersByTime(60_000);
     expect(dialog()?.open).toBe(true);
     expect(opening.playing).toBe(false);
+    expect(film().hidden).toBe(true);
     expect(press('Enter').defaultPrevented).toBe(false);
     opening.begin();
     opening.begin();
+    expect(film().hidden).toBe(false);
     expect(opening.playing).toBe(true);
     expect(play).toHaveBeenCalledOnce();
     film().dispatchEvent(new Event('ended'));

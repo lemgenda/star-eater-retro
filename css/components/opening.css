@@ -26,6 +26,10 @@
   object-fit: contain;
 }
 
+.opening-film[hidden] {
+  display: none;
+}
+
 .opening-skip {
   position: absolute;
   inset-block-start: max(1rem, env(safe-area-inset-top));

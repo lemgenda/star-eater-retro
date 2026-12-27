@@ -6,7 +6,7 @@
  * a sheet over the whole page that scrolls. While the player types on a sideways
  * phone it fills the room above the keyboard (typing-view.ts).
  */
-import { NORMAL_TEXT, STYLE_TEXT, styleNow } from '../cockpit/cockpit-style.ts';
+import { styleNow, viewNow } from '../cockpit/cockpit-style.ts';
 import { cockpitScene, type Box, type ViewSize } from '../cockpit/cockpit-layout.ts';
 import type { VisualStyleId } from '../../../../shared/visual-styles.ts';
 
@@ -47,10 +47,8 @@ export class HoloPlacer {
 
   place(): void {
     const style = styleNow();
-    const text = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || NORMAL_TEXT;
-    const view = { width: document.documentElement.clientWidth, height: window.innerHeight, textScale: text / NORMAL_TEXT / STYLE_TEXT[style] };
     const inRun = !this.#cockpit.open;
-    const box = holoBox(view, style, inRun);
+    const box = holoBox(viewNow(style), style, inRun);
     for (const dialog of this.#windows) {
       dialog.dataset['view'] = box === null ? 'sheet' : 'screen';
       dialog.toggleAttribute('data-run', inRun);

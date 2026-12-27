@@ -186,7 +186,7 @@ describe('the place of a window', () => {
   });
 
   it('follows the size of the page and whether the cockpit is open', async () => {
-    const wide = vi.spyOn(document.documentElement, 'clientWidth', 'get').mockReturnValue(1366);
+    const wide = vi.spyOn(window, 'innerWidth', 'get').mockReturnValue(1366);
     vi.stubGlobal('innerHeight', 768);
     const cockpit = byId('dlg-intro', HTMLDialogElement);
     cockpit.showModal();

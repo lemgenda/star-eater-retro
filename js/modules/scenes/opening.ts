@@ -2,8 +2,8 @@
  * The film before the start screen: one battle that turns from Futuristic into
  * Modern and Retro, with the logo of the game. It belongs to the boot script and
  * plays once until the game is closed, whatever the style: a page that loads
- * again in between shows none. On an upright phone it waits, black, until the
- * device is sideways (`begin`). Any key, click or tap ends it, and a film that
+ * again in between shows none. On an upright phone the page asks for the turn at
+ * once, and the film waits, unseen, until the device is sideways (`begin`). Any key, click or tap ends it, and a film that
  * cannot start in time never holds the page.
  */
 import { errorContext, logger } from '../core/logger.ts';
@@ -85,9 +85,12 @@ export class Opening {
         resolve();
       }, { once: true });
     });
+    // Its first picture would show while it waits.
+    video.hidden = true;
     dialog.prepend(video);
     dialog.showModal();
     this.#start = (): void => {
+      video.hidden = false;
       this.#running = true;
       limit = setTimeout(skip, START_LIMIT_MS);
       window.addEventListener('keydown', onKey, { capture: true });

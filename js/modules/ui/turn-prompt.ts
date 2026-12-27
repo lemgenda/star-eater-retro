@@ -1,7 +1,8 @@
 /**
  * Asks the player to turn a phone or tablet that is held upright (`#dlg-turn`).
  * It lies over every other window, at the start and during a run, and goes away
- * by itself once the device is sideways. Where the browser can hold the screen, a
+ * by itself once the device is sideways. The boot script may have opened it
+ * already; its buttons work from now on. Where the browser can hold the screen, a
  * button turns it; a player who has to stay upright can say so.
  */
 import type { QueryWatch } from '../app/landscape-play.ts';
@@ -30,8 +31,11 @@ export class TurnPrompt {
     this.#o = options;
     const turn = byId('turn-play', HTMLButtonElement);
     turn.hidden = !options.canTurn;
+    turn.disabled = false;
     turn.addEventListener('click', options.turn);
-    byId('turn-stay', HTMLButtonElement).addEventListener('click', () => {
+    const stay = byId('turn-stay', HTMLButtonElement);
+    stay.disabled = false;
+    stay.addEventListener('click', () => {
       options.stay();
       this.sync();
     });

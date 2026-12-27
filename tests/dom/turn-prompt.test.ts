@@ -37,6 +37,22 @@ describe('the request to turn the device', () => {
     expect(dialog.open).toBe(true);
   });
 
+  it('takes over the question that the boot script has shown, and closes it when nobody asks any more', () => {
+    const early = byId('dlg-turn', HTMLDialogElement);
+    const stay = byId('turn-stay', HTMLButtonElement);
+    early.showModal();
+    expect(stay.disabled).toBe(true);
+    const { settled } = setup();
+    expect(early.open).toBe(true);
+    expect(stay.disabled).toBe(false);
+    expect(settled).not.toHaveBeenCalled();
+    loadIndexHtml();
+    byId('dlg-turn', HTMLDialogElement).showModal();
+    const turned = setup({ upright: false });
+    expect(turned.dialog.open).toBe(false);
+    expect(turned.settled).toHaveBeenCalled();
+  });
+
   it('lets what waited go on once the device is sideways, or the player stays upright', () => {
     const { settled, hold } = setup();
     expect(settled).not.toHaveBeenCalled();
