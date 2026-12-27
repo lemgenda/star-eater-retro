@@ -36,6 +36,55 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.97.0] - 2026-12-28
+
+#### Features & Architecture (v0.97.0)
+
+- **[FEAT] Audio: Volumes, Pause Level and Crossfade**
+  (`js/modules/audio/synth-audio.ts`, `js/modules/audio/music/music-decks.ts`,
+  `js/modules/audio/music/music-player.ts`)
+  - **Mechanism**: in the pause both buses glide to `mix.pause` in place of
+    suspending the `AudioContext`. A volume changed in the pause is heard for
+    `mix.preview` seconds, then sinks. `MusicPlayer` schedules the last piece
+    on for the crossfade, and `MusicDecks` gives each piece a gain of its own,
+    so two pieces never run on after a change.
+  - **Control Planes**: `#set-music`, `#set-sfx`, `#dlg-pause`.
+  - **Invariants & Config**: `musicVolume` 0.2 and `sfxVolume` 0.5 for new
+    players; saved volumes stay. `mix` in `data/sounds.json`: `pause` 0.05,
+    `change` 0.3, `preview` 1.5; `crossfade` 0.4 in `data/music.json`. The
+    pause is never louder than the volume of the player. A hidden page still
+    suspends everything. Measured in Chromium: RMS 0.025 in play, 0.007 in the
+    pause.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Scenes: An Arrival for Each of Several Bosses**
+  (`js/modules/scenes/scene-director.ts`)
+  - **Mechanism**: every `boss:intro` plays the arrival of its boss, one after
+    the other, under its own name. The last stand and the fall already played
+    for each boss.
+  - **Control Planes**: a Survival level with two to five bosses; any press ends
+    the scene on show.
+  - **Invariants & Config**: up to five scenes of about 5 seconds. The
+    simulation stands still meanwhile.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Docs: Plan for Version 1.0**
+  (`docs/implementation-plan.md`)
+  - **Mechanism**: Section 5 plans the 8-bit sound engine with a music display
+    and the Survival levels that follow the player, with the decisions of the
+    owner of 2026-12-27.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: six steps each, one pull request a step.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.97.0)
+
+- **[BOUNDARY] Audio: No Slow Theme in the Pause Yet**
+  (`js/modules/ui/pause-window.ts`)
+  - **Limitation**: the music of the level plays on at the pause level. The
+    slow theme comes with the new music, step 2 of the plan.
+  - **Enforcement**: `MUSIC_IDS` has no such variant.
+
 ### [v0.96.0] - 2026-12-27
 
 #### Features & Architecture (v0.96.0)

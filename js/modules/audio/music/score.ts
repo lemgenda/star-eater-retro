@@ -132,3 +132,6 @@ export function gameScore(): Score {
   cached ??= compileScore(musicJson);
   return cached;
 }
+
+/** Seconds one piece fades into the next; checked with the score. */
+export const gameCrossfade = (): number => musicJson.crossfade;

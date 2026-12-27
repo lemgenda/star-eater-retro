@@ -14,7 +14,7 @@ export interface AudioPort {
   setMusicIntensity(level: number): void;
   /** Engine loop level, 0 (silent) to 1 (full speed). */
   setThrust(level: number): void;
-  /** Silence everything (music and effects) while the game is paused. */
+  /** Music and effects sink to the pause level while the game is paused. */
   setPaused(paused: boolean): void;
   /** Silence everything while the page is hidden (another tab, minimised), on every screen. */
   setHidden(hidden: boolean): void;

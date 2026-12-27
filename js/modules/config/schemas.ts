@@ -657,6 +657,15 @@ export const soundsFileSchema = z.object({
   /** Format ladder, best first: the first one the browser can play is used. */
   ladder: z.array(z.object({ ext: z.string().regex(/^[a-z0-9]+$/), mime: z.string().min(1) })).min(1),
   fadeOut: positive,
+  /** Levels while the game is paused (design spec Section 17). */
+  mix: z.object({
+    /** The most either bus plays at in the pause. */
+    pause: z.number().min(0).max(1),
+    /** Seconds a change of level takes. */
+    change: positive,
+    /** Seconds a slider moved in the pause is heard at its real level. */
+    preview: positive,
+  }),
   samples: z.partialRecord(soundIdSchema, sampleSchema),
   thrust: z.object({ file: audioFileName, gain: z.number().positive().max(4) }),
 });
@@ -708,6 +717,8 @@ const musicVariantSchema = z.object({
 export const musicFileSchema = z.object({
   stepsPerBar: z.int().min(4),
   bars: z.int().min(1),
+  /** Seconds one piece fades into the next. */
+  crossfade: positive,
   instruments: z.record(z.string(), instrumentSchema),
   parts: z.record(z.string(), partSchema),
   variants: z.record(musicIdSchema, musicVariantSchema),

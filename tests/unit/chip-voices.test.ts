@@ -79,7 +79,7 @@ const PAD: InstrumentDef = { wave: 'triangle', gain: 0.2, attack: 0.05, decay: 0
 
 function setup(): { ctx: FakeContext; voices: ChipVoices } {
   const ctx = new FakeContext();
-  const voices = new ChipVoices(ctx as unknown as AudioContext, new FakeNode() as unknown as AudioNode);
+  const voices = new ChipVoices(ctx as unknown as AudioContext, () => new FakeNode() as unknown as AudioNode);
   return { ctx, voices };
 }
 

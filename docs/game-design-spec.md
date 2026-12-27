@@ -735,7 +735,7 @@ films of the owner; Modern and Retro draw the same scenes on a canvas
 | Scene        | When                                                      |
 | ------------ | --------------------------------------------------------- |
 | Main intro   | Before a new campaign or a new Survival run               |
-| Boss intro   | A boss arrives; with several bosses, the first one's      |
+| Boss intro   | A boss arrives; several bosses one after the other        |
 | Defeat intro | A boss has 5 % of its HP or less (`bossRules.critical`)   |
 | Defeat       | A boss dies, each boss its own                            |
 | Game over    | The last life is lost; not in Santa Adventure             |
@@ -1219,9 +1219,12 @@ without the movement. While the arena is frozen (title, pause, Game
 Over, dialogs) it is redrawn at most every 250 ms instead of every
 frame.
 
-Pausing (button, P, Escape, losing focus or hiding the tab) suspends the
-whole audio engine: music, effects and the engine loop stop at once and
-resume where they were.
+Volumes (owner, 2026-12-27): a new player starts with music at 20 % and
+effects at 50 %. In the pause (button, P, Escape or losing focus) both glide
+to 5 %, or stay at the volume of the player when that is lower, and glide
+back (`mix` in `data/sounds.json`). A volume slider moved in the pause is
+heard at its real level for 1.5 s. Hiding the page suspends the whole audio
+engine: everything stops at once and resumes where it was.
 
 Sprites missing for new projectiles (skull, missile, acid drop, toxic cloud,
 eye) and the `contact-ram-charge` and `beam-basic-beam` icons referenced in
@@ -1280,13 +1283,15 @@ and recorded in memory; its repeats play the recording (since v0.89.2).
   Game Over switches to `gameOver` while its dialog is open; continuing
   starts the checkpoint level, whose intro brings back its theme (or the
   boss's), and leaving returns to the menu theme. Music
-  pauses with the game and follows the Music volume slider and Mute.
+  plays on at the pause level and follows the Music volume slider and Mute.
+  One piece plays on for 0.4 s under the next while it fades (`crossfade`).
   Mini-bosses in Survival use their boss's variant.
 - **Menus:** the title screen and its dialogs (How to play, Settings) play
   the level theme, starting at the first click or key press, since
   browsers block audio until a gesture. High scores plays the `victory`
   (winner) theme while open, then returns to the theme that was playing.
-  The pause menu, including Settings opened from it, is silent.
+  In the pause menu, including Settings opened from it, the music of the
+  level plays on at the pause level.
 - **Hidden page:** on any screen, all audio is suspended while the page is
   hidden (another tab in front, window minimised) and resumes when it is
   shown again, so a second open copy of the game never plays under the
@@ -1295,8 +1300,9 @@ and recorded in memory; its repeats play the recording (since v0.89.2).
   a main-thread timer), so throttled timers on a busy or background page
   do not starve the music. If the browser suspends the audio engine while
   the game runs, it is resumed at once or on the next key or tap.
-- Mix: peaks stay below 0.65 of full scale at the default music volume;
-  loudness rises from about -24 dB (levels) to -19.5 dB (Cosmic Horror).
+- Mix: at a music volume of 50 % peaks stay below 0.65 of full scale, and
+  loudness rises from about -24 dB (levels) to -19.5 dB (Cosmic Horror). The
+  20 % of a new player is 8 dB lower.
 
 ## 18. Cut and deferred features
 

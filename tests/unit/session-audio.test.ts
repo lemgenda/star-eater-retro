@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GameSession } from '../../js/modules/app/game-session.ts';
 import { SynthAudio } from '../../js/modules/audio/synth-audio.ts';
+import { gameSounds } from '../../js/modules/audio/sfx/sample-bank.ts';
 import { SOUND_IDS } from '../../js/modules/config/schemas.ts';
 import { OfflineLeaderboard } from '../../js/modules/leaderboard/http-leaderboard.ts';
 import { LeaderboardService } from '../../js/modules/leaderboard/leaderboard-service.ts';
@@ -180,7 +181,7 @@ describe('SynthAudio', () => {
     expect(calls.length).toBe(played);
   });
 
-  it('plays recordings once loaded, loops the engine and silences everything on pause', async () => {
+  it('plays recordings once loaded, loops the engine and stops everything while the page is hidden', async () => {
     const calls: string[] = [];
     vi.stubGlobal('AudioContext', fakeAudioContext(calls));
     vi.stubGlobal('fetch', () => Promise.resolve(new Response(new ArrayBuffer(8))));
@@ -200,19 +201,19 @@ describe('SynthAudio', () => {
     audio.setThrust(0.8);
     audio.setThrust(0.2);
     expect(calls.filter((c) => c === 'noise.start')).toHaveLength(3);
-    audio.setPaused(true);
-    audio.setPaused(true);
+    audio.setHidden(true);
+    audio.setHidden(true);
     audio.play('enemy-die');
     audio.setThrust(1);
     await audio.unlock();
     expect(calls.filter((c) => c === 'suspend')).toHaveLength(1);
     expect(calls.filter((c) => c === 'noise.start')).toHaveLength(3);
     expect(calls).not.toContain('resume');
-    audio.setPaused(false);
+    audio.setHidden(false);
     expect(calls.at(-1)).toBe('resume');
   });
 
-  it('stays silent while the page is hidden, on any screen, until neither hidden nor paused', async () => {
+  it('stays silent while the page is hidden, on any screen, paused or not', async () => {
     const calls: string[] = [];
     vi.stubGlobal('AudioContext', fakeAudioContext(calls));
     const audio = new SynthAudio();
@@ -223,10 +224,42 @@ describe('SynthAudio', () => {
     audio.play('ui-click');
     expect(calls).toEqual(['suspend']);
     audio.setPaused(true);
-    audio.setHidden(false);
-    expect(calls).not.toContain('resume');
     audio.setPaused(false);
+    expect(calls).toEqual(['suspend']);
+    audio.setPaused(true);
+    audio.setHidden(false);
     expect(calls.at(-1)).toBe('resume');
+  });
+
+  it('sinks to the pause level in the pause, never above what the player chose, and glides back', async () => {
+    const targets: [number, number][] = [];
+    const Fake = fakeAudioContext([]) as new () => { createGain: () => { gain: Record<string, unknown> } };
+    vi.stubGlobal('AudioContext', class extends Fake {
+      constructor() {
+        super();
+        const make = this.createGain;
+        this.createGain = () => {
+          const node = make();
+          node.gain['setTargetAtTime'] = (value: number, at: number) => targets.push([value, at]);
+          return node;
+        };
+      }
+    });
+    const { pause, preview } = gameSounds().mix;
+    const audio = new SynthAudio(() => false);
+    audio.setVolume('music', 0.2);
+    audio.setVolume('sfx', 0.02);
+    await audio.unlock();
+    audio.setPaused(true);
+    expect(targets).toEqual([[pause, 0], [0.02, 0]]);
+    targets.length = 0;
+    // A slider moved in the pause is heard, then sinks again; the other one stays.
+    audio.setVolume('music', 0.6);
+    audio.setVolume('sfx', 0.02);
+    expect(targets).toEqual([[0.6, 0], [pause, preview]]);
+    targets.length = 0;
+    audio.setPaused(false);
+    expect(targets).toEqual([[0.6, 0], [0.02, 0]]);
   });
 
   it('keeps the synthesised effects when no recording format is playable or loads', async () => {

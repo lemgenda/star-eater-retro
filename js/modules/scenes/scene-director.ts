@@ -27,7 +27,7 @@ export interface SceneDirectorOptions {
 export function filmsAhead(world: World): SceneId[] {
   const { config, run } = world;
   const bosses = run.plan.kind === 'normal' ? [] : run.plan.bosses;
-  const scenes: SceneId[] = ['game-over', ...bosses.flatMap((boss, i) => (i === 0 ? BOSS_MOMENTS : BOSS_MOMENTS.slice(1)).map((moment) => bossScene(boss, moment)))];
+  const scenes: SceneId[] = ['game-over', ...bosses.flatMap((boss) => BOSS_MOMENTS.map((moment) => bossScene(boss, moment)))];
   const next = run.level + 1;
   if (run.mode === 'campaign') {
     const boss = bossForLevel(config, next);
@@ -41,8 +41,9 @@ export function filmsAhead(world: World): SceneId[] {
 }
 
 function caption(world: World, boss: BossId, moment: BossMoment): SceneCaption {
-  if (moment !== 'defeat-intro') return { ...sceneText(world, moment), ...(moment === 'defeat' ? { title: t(`boss.${boss}`) } : {}) };
-  return { kicker: t('scene.lastStand'), title: t(`boss.${boss}`), sub: '' };
+  // Each boss has scenes of its own, so its name stands alone also beside others.
+  const title = t(`boss.${boss}`);
+  return moment === 'defeat-intro' ? { kicker: t('scene.lastStand'), title, sub: '' } : { ...sceneText(world, moment), title };
 }
 
 export class SceneDirector {
@@ -115,10 +116,9 @@ export class SceneDirector {
     };
     const offs = [
       world.events.on('boss:intro', ({ boss }) => {
-        // One arrival for a fight against several bosses.
         this.#replaced.clear();
         this.#lastStands.delete(boss);
-        if (boss === world.run.plan.bosses[0]) play(boss, 'intro');
+        play(boss, 'intro');
       }),
       world.events.on('boss:critical', ({ boss }) => {
         this.#lastStands.add(boss);
