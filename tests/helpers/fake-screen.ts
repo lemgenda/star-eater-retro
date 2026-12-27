@@ -26,6 +26,11 @@ export function fakeScreen(overrides: Partial<ScreenPort> = {}): ScreenPort & { 
     unlockOrientation: () => {
       calls.push('unlock');
     },
+    isInstalled: () => false,
+    allowAnyDirection: () => {
+      calls.push('any');
+      return Promise.resolve();
+    },
     ...overrides,
   };
 }

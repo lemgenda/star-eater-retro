@@ -7,7 +7,7 @@ import type { SqlDatabase } from '../env.ts';
 const DAY_MS = 24 * 60 * 60 * 1000;
 /** Workers AI gives the account this many neurons a day for free; the owner allows not one more. */
 export const NEURONS_PER_DAY = 10_000;
-/** What one picture is counted as until its real cost is measured. */
+/** What one picture costs, measured on the live site (2026-12-27: 1,560 for nine). */
 export const NEURONS_PER_PICTURE = 173;
 
 const pilotRowSchema = z.object({

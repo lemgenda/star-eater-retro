@@ -12,7 +12,7 @@ import { loadIndexHtml } from '../helpers/dom-doubles.ts';
 import { FakeBackend } from '../helpers/fake-backend.ts';
 
 const ID = { retro: '00000000-0000-4000-8000-000000000001', modern: '00000000-0000-4000-8000-000000000002' };
-const status = (over: Partial<PilotStatus> = {}): PilotStatus => ({ ready: true, left: 3, pilot: false, pictures: {}, ...over });
+const status = (over: Partial<PilotStatus> = {}): PilotStatus => ({ ready: true, left: 1, pilot: false, pictures: {}, ...over });
 
 let backend: FakeBackend;
 let style: VisualStyleId;
@@ -62,9 +62,9 @@ describe('PilotPortrait', () => {
 
   it('paints a new pilot in the style on show and says how many are left', async () => {
     backend.on('GET', '/me/avatar', status());
-    backend.on('POST', '/me/avatar', status({ left: 2, pilot: true, pictures: { retro: ID.retro } }));
+    backend.on('POST', '/me/avatar', status({ left: 0, pilot: true, pictures: { retro: ID.retro } }));
     await make().open();
-    expect(button().textContent).toBe('New pilot (3 of 3 left today)');
+    expect(button().textContent).toBe('New pilot (1 of 1 left today)');
     expect(picture()).toBeNull();
     button().click();
     expect(button().disabled).toBe(true);
@@ -73,14 +73,14 @@ describe('PilotPortrait', () => {
       expect(picture()?.alt).toBe('Portrait of your pilot');
     });
     expect(backend.sent('POST', '/me/avatar')[0]?.body).toEqual({ style: 'retro' });
-    expect(button().textContent).toBe('New pilot (2 of 3 left today)');
-    expect(button().disabled).toBe(false);
+    expect(button().textContent).toBe('New pilot (0 of 1 left today)');
+    expect(button().disabled).toBe(true);
     expect(line()).toBe('');
   });
 
   it('follows the style, and asks once for the picture that is missing there', async () => {
-    const both = status({ left: 2, pilot: true, pictures: ID });
-    backend.on('GET', '/me/avatar', status({ left: 2, pilot: true, pictures: { retro: ID.retro } })).on('POST', '/me/avatar/pictures', both);
+    const both = status({ left: 0, pilot: true, pictures: ID });
+    backend.on('GET', '/me/avatar', status({ left: 0, pilot: true, pictures: { retro: ID.retro } })).on('POST', '/me/avatar/pictures', both);
     const portrait = make();
     await portrait.restyle();
     await portrait.open();
@@ -104,7 +104,7 @@ describe('PilotPortrait', () => {
     const cases = [
       ['unavailable', 503, 'No new portraits right now'],
       ['conflict', 409, 'already being painted'],
-      ['rateLimited', 429, 'No new pilots left today'],
+      ['rateLimited', 429, 'You had your new pilot for today'],
       ['internal', 500, 'Your try was not used up'],
     ] as const;
     const portrait = make();
@@ -128,7 +128,7 @@ describe('PilotPortrait', () => {
     backend.on('GET', '/me/avatar', status({ left: 0, pilot: true, pictures: { retro: ID.retro } }));
     await portrait.open();
     expect(button().disabled).toBe(true);
-    expect(button().textContent).toBe('New pilot (0 of 3 left today)');
+    expect(button().textContent).toBe('New pilot (0 of 1 left today)');
   });
 
   it('stays with the creature when the picture cannot be loaded', async () => {
@@ -141,13 +141,13 @@ describe('PilotPortrait', () => {
 
   it('drops a picture that arrives after the Profile was opened for another account', async () => {
     backend.on('GET', '/me/avatar', status());
-    backend.on('POST', '/me/avatar', status({ left: 2, pilot: true, pictures: { retro: ID.retro } }));
+    backend.on('POST', '/me/avatar', status({ left: 0, pilot: true, pictures: { retro: ID.retro } }));
     const portrait = make();
     await portrait.open();
     button().click();
     await portrait.open();
     await new Promise((done) => setTimeout(done, 20));
     expect(picture()).toBeNull();
-    expect(button().textContent).toBe('New pilot (3 of 3 left today)');
+    expect(button().textContent).toBe('New pilot (1 of 1 left today)');
   });
 });

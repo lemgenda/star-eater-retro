@@ -18,6 +18,8 @@ export interface TurnPromptOptions {
   readonly turn: () => void;
   /** The player stays upright: turn the setting off. */
   readonly stay: () => void;
+  /** Nothing is asked (any more): what waited for the answer may go on. */
+  readonly settled?: () => void;
 }
 
 export class TurnPrompt {
@@ -51,7 +53,9 @@ export class TurnPrompt {
     const { touch, portrait, wanted } = this.#o;
     const ask = touch.matches && portrait.matches && wanted();
     if (ask && !this.#dialog.open) this.#dialog.showModal();
-    if (!ask && this.#dialog.open) this.#dialog.close();
+    if (ask) return;
+    if (this.#dialog.open) this.#dialog.close();
+    this.#o.settled?.();
   }
 
   #raise(): void {

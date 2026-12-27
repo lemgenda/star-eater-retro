@@ -70,6 +70,30 @@ describe('the film before the start screen', () => {
     expect(press('Shift').defaultPrevented).toBe(false);
     expect(press('r', { ctrlKey: true }).defaultPrevented).toBe(false);
     expect(opening.playing).toBe(true);
+    opening.skip();
+  });
+
+  it('waits, black, until it may begin, and then starts once', async () => {
+    const play = vi.spyOn(HTMLMediaElement.prototype, 'play');
+    play.mockClear();
+    const opening = new Opening(true, true);
+    vi.advanceTimersByTime(60_000);
+    expect(dialog()?.open).toBe(true);
+    expect(opening.playing).toBe(false);
+    expect(press('Enter').defaultPrevented).toBe(false);
+    opening.begin();
+    opening.begin();
+    expect(opening.playing).toBe(true);
+    expect(play).toHaveBeenCalledOnce();
+    film().dispatchEvent(new Event('ended'));
+    await opening.over;
+
+    const left = new Opening(true, true);
+    left.skip();
+    await left.over;
+    left.begin();
+    expect(left.playing).toBe(false);
+    expect(play).toHaveBeenCalledOnce();
   });
 
   it('gives up a film that does not start in time, and one that stalls', async () => {

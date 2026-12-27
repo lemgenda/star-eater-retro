@@ -117,7 +117,7 @@ function devAutopilot(): Autopilot {
   });
 }
 
-export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, opening: Pick<Opening, 'playing' | 'over' | 'skip'>): Promise<void> {
+export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, opening: Pick<Opening, 'playing' | 'over' | 'skip' | 'begin'>): Promise<void> {
   const config = readConfig();
   if (config === null) {
     if (intro.open) intro.close();
@@ -561,7 +561,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
   const turnPrompt = new TurnPrompt({
     touch: touchScreen,
     portrait,
-    // The film comes first, however the device is held.
+    // Before the film and after it, but never over it.
     wanted: () => settings.landscapeLock && !opening.playing,
     canTurn: browserScreen.canLock(),
     turn: () => {
@@ -569,6 +569,9 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     },
     stay: () => {
       changeSettings({ ...settings, landscapeLock: false });
+    },
+    settled: () => {
+      opening.begin();
     },
   });
   detach(opening.over.then(() => {

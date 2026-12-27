@@ -509,7 +509,7 @@ export const stringsHr = {
   'pilot.new': 'Novi pilot (danas još {left} od {limit})',
   'pilot.picture': 'Portret tvojeg pilota',
   'pilot.painting': 'Slikamo tvojeg pilota. To traje nekoliko sekundi.',
-  'pilot.noneLeft': 'Danas više nema novih pilota. Sutra ih opet ima.',
+  'pilot.noneLeft': 'Današnji novi pilot već je izvučen. Sutra možeš dobiti drugog.',
   'pilot.closed': 'Trenutačno nema novih portreta. Pokušaj ponovno sutra.',
   'pilot.busy': 'Portret se već slika. Pokušaj ponovno za minutu.',
   'pilot.failed': 'Portret nije uspio. Pokušaj ti nije potrošen.',

@@ -163,6 +163,12 @@ describe('LandscapePlay', () => {
     await held;
     expect(late.calls).toEqual(['fullscreen', 'unlock', 'exit']);
   });
+
+  it('lets a game on the home screen turn freely again, against its manifest', async () => {
+    const { screen, play } = setup({ lock: false, screen: fakeScreen({ isInstalled: () => true }) });
+    await play.release();
+    expect((screen as ReturnType<typeof fakeScreen>).calls).toEqual(['any']);
+  });
 });
 
 describe('a run that starts while the screen is still changing', () => {

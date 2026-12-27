@@ -7,7 +7,7 @@ import './modules/config/zod-setup.ts';
 import { readDevOptions } from './modules/app/dev-options.ts';
 import { installCrashReporter } from './modules/core/crash-reporter.ts';
 import { errorContext, logger } from './modules/core/logger.ts';
-import { readEarlySettings, type EarlySettings } from './modules/persistence/saved-settings.ts';
+import { firstOpening, NOTHING_SAVED, readEarlySettings, type EarlySettings } from './modules/persistence/saved-settings.ts';
 import { Opening } from './modules/scenes/opening.ts';
 import { applyStaticText, byId } from './modules/ui/dom.ts';
 import { showFatal } from './modules/ui/fatal-error.ts';
@@ -29,7 +29,17 @@ function savedSettings(): EarlySettings {
   } catch (error) {
     if (!(error instanceof DOMException)) throw error;
     logger.warning('boot.settingsUnavailable', errorContext(error));
-    return { locale: null, films: true };
+    return NOTHING_SAVED;
+  }
+}
+
+function firstPage(): boolean {
+  try {
+    return firstOpening(sessionStorage);
+  } catch (error) {
+    if (!(error instanceof DOMException)) throw error;
+    logger.warning('boot.sessionUnavailable', errorContext(error));
+    return true;
   }
 }
 
@@ -55,8 +65,15 @@ new TypingView(() => {
 });
 intro.showModal();
 const { cutScenes } = readDevOptions(location.search, import.meta.env.DEV || import.meta.env.MODE === 'browser-test');
+const asks = (query: string): boolean => window.matchMedia(query).matches;
+// The wish of the system counts until the player has settings of their own, as everywhere in the game.
+const films = saved.films ?? !asks('(prefers-reduced-motion: reduce)');
 // Over the start screen, which is ready behind it. A link from an email leads straight to its window.
-const opening = new Opening(cutScenes && saved.films && location.hash === '' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+// An upright phone is asked to turn first (main.ts), and the film waits for the answer.
+const opening = new Opening(
+  cutScenes && films && location.hash === '' && firstPage(),
+  saved.landscape && asks('(pointer: coarse)') && asks('(orientation: portrait)'),
+);
 
 import('./main.ts')
   .then(async (mod) => {
@@ -64,6 +81,7 @@ import('./main.ts')
   })
   .catch((error: unknown) => {
     logger.error('boot.failed', errorContext(error));
+    opening.skip();
     if (intro.open) intro.close();
     showFatal('error.config');
   });

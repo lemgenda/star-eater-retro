@@ -1,8 +1,10 @@
 /**
  * The film before the start screen: one battle that turns from Futuristic into
  * Modern and Retro, with the logo of the game. It belongs to the boot script and
- * plays once for each opening of the page, whatever the style. Any key, click or
- * tap ends it, and a film that cannot start in time never holds the page.
+ * plays once until the game is closed, whatever the style: a page that loads
+ * again in between shows none. On an upright phone it waits, black, until the
+ * device is sideways (`begin`). Any key, click or tap ends it, and a film that
+ * cannot start in time never holds the page.
  */
 import { errorContext, logger } from '../core/logger.ts';
 import { byId } from '../ui/dom.ts';
@@ -19,19 +21,31 @@ export class Opening {
   /** Settles when the start screen is free, at once when no film is wanted. */
   readonly over: Promise<void>;
 
-  constructor(wanted: boolean) {
-    this.over = wanted ? this.#play() : Promise.resolve();
+  #start: (() => void) | null = null;
+  #running = false;
+
+  /** `held`: the screen stays black until `begin`. */
+  constructor(wanted: boolean, held = false) {
+    this.over = wanted ? this.#open() : Promise.resolve();
+    if (!held) this.begin();
   }
 
+  /** The film itself runs; not while it waits. */
   get playing(): boolean {
-    return this.#dialog.open;
+    return this.#running;
+  }
+
+  /** The device is as the player wants it: the film may start. */
+  begin(): void {
+    this.#start?.();
+    this.#start = null;
   }
 
   skip(): void {
     if (this.#dialog.open) this.#dialog.close();
   }
 
-  #play(): Promise<void> {
+  #open(): Promise<void> {
     const dialog = this.#dialog;
     const video = document.createElement('video');
     video.className = 'opening-film';
@@ -43,7 +57,7 @@ export class Opening {
     const skip = (): void => {
       this.skip();
     };
-    let limit = setTimeout(skip, START_LIMIT_MS);
+    let limit: ReturnType<typeof setTimeout> | undefined;
     video.addEventListener('playing', () => {
       clearTimeout(limit);
       limit = setTimeout(skip, LONGEST_MS);
@@ -59,10 +73,11 @@ export class Opening {
       event.stopImmediatePropagation();
       skip();
     };
-    window.addEventListener('keydown', onKey, { capture: true });
     dialog.addEventListener('click', skip);
     const over = new Promise<void>((resolve) => {
       dialog.addEventListener('close', () => {
+        this.#start = null;
+        this.#running = false;
         clearTimeout(limit);
         window.removeEventListener('keydown', onKey, { capture: true });
         video.pause();
@@ -72,12 +87,17 @@ export class Opening {
     });
     dialog.prepend(video);
     dialog.showModal();
-    video.play().catch((error: unknown) => {
-      // The player ended it before it began, or the browser saves power and plays nothing by itself.
-      if (!(error instanceof DOMException)) throw error;
-      if (error.name !== 'AbortError') logger.warning('opening.refused', errorContext(error));
-      skip();
-    });
+    this.#start = (): void => {
+      this.#running = true;
+      limit = setTimeout(skip, START_LIMIT_MS);
+      window.addEventListener('keydown', onKey, { capture: true });
+      video.play().catch((error: unknown) => {
+        // The player ended it before it began, or the browser saves power and plays nothing by itself.
+        if (!(error instanceof DOMException)) throw error;
+        if (error.name !== 'AbortError') logger.warning('opening.refused', errorContext(error));
+        skip();
+      });
+    };
     return over;
   }
 }

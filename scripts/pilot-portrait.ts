@@ -40,7 +40,7 @@ export async function servePilot(context: BrowserContext): Promise<readonly Visu
 export async function pilotPortrait(page: Page, painted: readonly VisualStyleId[], label: string, { shots, audit, check }: StartScreenTools): Promise<void> {
   await page.click('#intro-profile');
   await page.waitForSelector('#dlg-profile[open]');
-  await page.waitForFunction((left) => document.querySelector('#profile-reroll')?.textContent.includes(left), String(PILOTS_PER_DAY));
+  await page.waitForFunction(() => document.querySelector<HTMLButtonElement>('#profile-reroll')?.disabled === false);
   check(await page.locator('#profile-avatar svg').count() === 1, `${label}: no creature before the first pilot`);
   await page.click('#profile-reroll');
   await page.waitForSelector('#profile-avatar img');

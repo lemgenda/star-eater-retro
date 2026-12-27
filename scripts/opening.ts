@@ -1,10 +1,13 @@
 /**
  * Browser gate: the film before the start screen. It covers the page on a
- * computer and on an upright phone, ends with a key, a tap or by itself, and
- * stays away with less motion and behind a link from an email.
+ * computer, on a phone it waits until the device is sideways. It ends with a key,
+ * a tap or by itself, plays once until the game is closed, and stays away with
+ * less motion.
  */
 import { join } from 'node:path';
 import type { Browser, BrowserContext, Page } from 'playwright';
+import { defaultSettings } from '../js/modules/persistence/settings.ts';
+import { STORAGE_KEYS, STORAGE_VERSION } from '../js/modules/persistence/storage-keys.ts';
 
 export interface OpeningTools {
   readonly origin: string;
@@ -57,13 +60,22 @@ async function onComputer(browser: Browser, tools: OpeningTools): Promise<void> 
     tools.check(await page.isVisible('#dlg-intro'), `${where}: no start screen after the film`);
 
     await page.reload({ waitUntil: 'load' });
-    await look(page, `${where} again`, tools);
-    await page.keyboard.press('Enter');
-    tools.check(await ended(page, 1000), `${where}: a key does not end the film`);
+    tools.check(await page.locator(OPEN).count() === 0, `${where}: the film plays again before the game is closed`);
 
-    await page.emulateMedia({ reducedMotion: 'reduce' });
-    await page.reload({ waitUntil: 'load' });
-    tools.check(await page.locator(OPEN).count() === 0, `${where}: the film plays with less motion`);
+    // A new tab is a new opening of the game.
+    const calm = await context.newPage();
+    tools.watch(calm, `${where} calm`);
+    await calm.emulateMedia({ reducedMotion: 'reduce' });
+    await calm.goto(tools.origin, { waitUntil: 'load' });
+    tools.check(await calm.locator(OPEN).count() === 0, `${where}: the film plays with less motion`);
+    await calm.evaluate(({ key, record }) => {
+      sessionStorage.clear();
+      localStorage.setItem(key, record);
+    }, { key: STORAGE_KEYS.settings, record: JSON.stringify({ v: STORAGE_VERSION, data: defaultSettings() }) });
+    await calm.reload({ waitUntil: 'load' });
+    await look(calm, `${where} own setting`, tools);
+    await calm.keyboard.press('Enter');
+    tools.check(await ended(calm, 1000), `${where}: a key does not end the film`);
   } finally {
     await context.close();
   }
@@ -77,10 +89,18 @@ async function onPhone(browser: Browser, tools: OpeningTools): Promise<void> {
     const page = await context.newPage();
     tools.watch(page, where);
     await page.goto(tools.origin, { waitUntil: 'load' });
+    const first = await page.waitForSelector('#dlg-turn[open]', { timeout: 8000 }).then(() => true, () => false);
+    tools.check(first, `${where}: no request to turn before the film`);
+    tools.check(await page.evaluate(() => document.querySelector<HTMLVideoElement>('#dlg-opening[open] video')?.paused === true), `${where}: the film does not wait for the turn`);
+    await page.setViewportSize({ width: 844, height: 390 });
     await look(page, where, tools);
     tools.check(await page.locator('#dlg-turn[open]').count() === 0, `${where}: the request to turn covers the film`);
-    await page.touchscreen.tap(195, 420);
+    await page.touchscreen.tap(420, 195);
     tools.check(await ended(page, 1000), `${where}: a tap does not end the film`);
+    // The tap also filled the screen, and such a window keeps its size.
+    await page.waitForFunction(() => document.fullscreenElement !== null, undefined, { timeout: 3000 });
+    await page.evaluate(() => document.exitFullscreen());
+    await page.setViewportSize({ width: 390, height: 844 });
     const asked = await page.waitForSelector('#dlg-turn[open]', { timeout: 8000 }).then(() => true, () => false);
     tools.check(asked, `${where}: no request to turn after the film`);
   } finally {
