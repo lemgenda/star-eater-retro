@@ -772,6 +772,12 @@ Steps:
   Privacy Notice follow (v0.94.0).
 - [x] A press on the profile picture shows it on the whole green screen (owner,
   2026-12-27; v0.94.0).
+- [x] Boss warnings no longer slow the game down, and nothing is left to scroll
+      during play (v0.95.2).
+- [ ] The starfield of all three styles on one canvas, with the same look: its
+      blended layers halve the frame rate in large windows (v0.95.2, measured).
+- [ ] Sandbox as an entry of its own in the menu of Staff tools (owner,
+      2026-12-27).
 - [ ] Tokens as gifts from Staff tools: admins only, all four kinds, one at a time
   (owner, 2026-12-27). Each gift goes into the staff log and never exceeds what
   a player may hold.

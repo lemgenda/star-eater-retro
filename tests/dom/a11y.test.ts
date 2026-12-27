@@ -52,10 +52,10 @@ describe('accessibility (axe-core)', () => {
 });
 
 describe('ready pilot navigation', () => {
-  it('opens both manual links in a safe new tab', () => {
+  it('opens the manual in a safe new tab', () => {
     load('index.html');
     const links = [...document.querySelectorAll('a[href="manual.html"]')];
-    expect(links).toHaveLength(2);
+    expect(links).toHaveLength(1);
     for (const link of links) {
       expect(link.getAttribute('target')).toBe('_blank');
       expect(link.getAttribute('rel')?.split(/\s+/)).toContain('noopener');

@@ -1,6 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { spawnHazard } from '../../js/modules/combat/spawn.ts';
 import { ArenaPresenter } from '../../js/modules/render/arena-presenter.ts';
+import { HazardHatch } from '../../js/modules/render/hazard-hatch.ts';
 import { DANGER, TELEGRAPH, type DrawFrame } from '../../js/modules/render/presenter.ts';
 import type { SpriteCache } from '../../js/modules/render/sprite-cache.ts';
 import type { HazardKind, HazardShape } from '../../js/modules/world/types.ts';
@@ -59,6 +60,8 @@ function drawHazard(kind: HazardKind, shape: HazardShape, age: number, inPage = 
     pull: 120,
   }).age = age;
   const rec = canvasRecorder();
+  const hatch = new HazardHatch(() => null);
+  const hatched = vi.spyOn(hatch, 'fill').mockReturnValue(undefined);
   const frame: DrawFrame = {
     ctx: rec.ctx,
     time: 1,
@@ -68,8 +71,8 @@ function drawHazard(kind: HazardKind, shape: HazardShape, age: number, inPage = 
     width: world.config.rules.arena.width,
     height: world.config.rules.arena.height,
   };
-  new ArenaPresenter({ style: inPage ? 'modern' : 'retro', image: () => null } as unknown as SpriteCache, () => false, () => inPage).draw(frame, world);
-  return rec;
+  new ArenaPresenter({ style: inPage ? 'modern' : 'retro', image: () => null } as unknown as SpriteCache, () => false, () => inPage, hatch).draw(frame, world);
+  return Object.assign(rec, { hatched: hatched.mock.calls.length });
 }
 
 describe('black-hole hazard presentation', () => {
@@ -77,6 +80,7 @@ describe('black-hole hazard presentation', () => {
 
   it('uses a hatched dashed telegraph before the active singularity appears', () => {
     const rec = drawHazard('blackHole', shape, 0.59);
+    expect(rec.hatched).toBe(1);
     expect(rec.gradients).toBe(0);
     expect(rec.fills).toBe(0);
     expect(rec.strokes).toContain(TELEGRAPH);
@@ -86,6 +90,7 @@ describe('black-hole hazard presentation', () => {
 
   it('shows the singularity with a solid danger boundary only while live', () => {
     const rec = drawHazard('blackHole', shape, 0.6);
+    expect(rec.hatched).toBe(0);
     expect(rec.gradients).toBe(1);
     expect(rec.fills).toBe(1);
     expect(rec.strokes).toContain(DANGER);
@@ -122,6 +127,7 @@ describe('boss hazard presentation matrix', () => {
 
   it.each(fixtures)('$kind uses the expected telegraph geometry and live treatment', ({ kind, shape, fill, pathCount }) => {
     const telegraph = drawHazard(kind, shape, 0.59);
+    expect(telegraph.hatched).toBe(1);
     expect(telegraph.gradients).toBe(0);
     expect(telegraph.fills).toBe(0);
     expect(telegraph.strokes).toContain(TELEGRAPH);
@@ -131,6 +137,7 @@ describe('boss hazard presentation matrix', () => {
     expect(telegraph.fillRects.length).toBe(kind === 'sweep' ? 1 : 0);
 
     const live = drawHazard(kind, shape, 0.6);
+    expect(live.hatched).toBe(0);
     expect(live.gradients).toBe(0);
     expect(live.fills).toBe(1);
     expect(live.strokes).toContain(DANGER);

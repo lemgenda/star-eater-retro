@@ -309,8 +309,6 @@ export const stringsHr = {
   'reward.starBlaster': 'StarBlaster',
   'error.config': 'Podaci igre se nisu učitali. Osvježi stranicu.',
   'error.crash': 'Igra je stala zbog interne pogreške. Osvježi stranicu.',
-  'footer.manual': 'Priručnik',
-  'footer.spec': 'Specifikacija igre',
   'link.manual': 'manual-hr.html',
   'link.legal': 'legal-hr.html',
   'saves.resumeFailed': 'To spremanje nije moguće učitati. Pokušaj ponovno ili započni novu igru.',

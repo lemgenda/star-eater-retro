@@ -1706,6 +1706,8 @@ async function stage1(browser: Browser, page: Page, origin: string, locale: stri
   );
 
   const soleOwner = async (style: CheckedStyle, owner: 'canvas' | 'svg'): Promise<void> => {
+    const beyond = await page.evaluate(() => [document.documentElement.scrollWidth - innerWidth, document.documentElement.scrollHeight - innerHeight]);
+    record(`The page has nothing to scroll during play in ${style}`, beyond.every((pixels) => pixels <= 0), await shoot(page, `play-${style}`), beyond);
     const found = await paintedBy(page);
     record(
       `Each world effect has one painter in ${style}`,

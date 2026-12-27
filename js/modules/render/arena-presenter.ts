@@ -7,6 +7,7 @@ import type { BeamState, HazardState, World } from '../world/types.ts';
 import { enemyBeamStrokes } from './beam-strokes.ts';
 import { drawBeamArt } from './futuristic-beam-art.ts';
 import { BossArt, drawBossBeam } from './futuristic-boss-art.ts';
+import { HazardHatch } from './hazard-hatch.ts';
 import { arenaFont, DANGER, type DrawFrame, type Presenter, TELEGRAPH } from './presenter.ts';
 import type { SpriteCache } from './sprite-cache.ts';
 
@@ -28,24 +29,9 @@ export function drawGrid(ctx: CanvasRenderingContext2D, w: number, h: number): v
   }
 }
 
-function hatch(ctx: CanvasRenderingContext2D, path: () => void, color: string): void {
-  ctx.save();
-  path();
-  ctx.clip();
-  ctx.strokeStyle = color;
-  ctx.globalAlpha = 0.35;
-  ctx.lineWidth = 2;
-  for (let i = -720; i < 1280 + 720; i += 18) {
-    ctx.beginPath();
-    ctx.moveTo(i, 0);
-    ctx.lineTo(i + 720, 720);
-    ctx.stroke();
-  }
-  ctx.restore();
-}
-
 /** `pictured`: the style has drawn the hazard, so only its warning pattern and its edge are missing. */
-function hazard(ctx: CanvasRenderingContext2D, hz: HazardState, world: World, pictured: boolean): void {
+function hazard(ctx: CanvasRenderingContext2D, hz: HazardState, world: World, pictured: boolean, hatch: HazardHatch): void {
+  const { arena } = world.config.rules;
   const live = isHazardLive(hz);
   const color = live ? DANGER : TELEGRAPH;
   const sh = hz.shape;
@@ -60,7 +46,7 @@ function hazard(ctx: CanvasRenderingContext2D, hz: HazardState, world: World, pi
         break;
       case 'band':
         ctx.rect(0, sh.y - sh.h / 2, sh.gapX, sh.h);
-        ctx.rect(sh.gapX + sh.gapW, sh.y - sh.h / 2, world.config.rules.arena.width - sh.gapX - sh.gapW, sh.h);
+        ctx.rect(sh.gapX + sh.gapW, sh.y - sh.h / 2, arena.width - sh.gapX - sh.gapW, sh.h);
         break;
     }
   };
@@ -75,7 +61,8 @@ function hazard(ctx: CanvasRenderingContext2D, hz: HazardState, world: World, pi
     } else if (!live) {
       // A black hole is still a hazard during its wind-up: keep its danger
       // boundary visible without showing the active singularity early.
-      hatch(ctx, path, color);
+      path();
+      hatch.fill(ctx, arena.width, arena.height);
     }
     ctx.setLineDash(live ? [] : [10, 8]);
     ctx.strokeStyle = color;
@@ -95,7 +82,8 @@ function hazard(ctx: CanvasRenderingContext2D, hz: HazardState, world: World, pi
     path();
     ctx.fill();
   } else if (!live) {
-    hatch(ctx, path, color);
+    path();
+    hatch.fill(ctx, arena.width, arena.height);
   }
   ctx.setLineDash(live ? [] : [10, 8]);
   ctx.strokeStyle = color;
@@ -145,10 +133,12 @@ export class ArenaPresenter implements Presenter {
   readonly #santa: () => boolean;
   readonly #inPage: () => boolean;
   readonly #bossArt: BossArt;
+  readonly #hatch: HazardHatch;
 
   /** `santa` says whether the player flies the Santa ship, whose red beam enemy beams must not match; `inPage` that Modern shows the beams and the black holes as page elements. */
-  constructor(sprites: SpriteCache, santa: () => boolean = () => false, inPage: () => boolean = () => false) {
+  constructor(sprites: SpriteCache, santa: () => boolean = () => false, inPage: () => boolean = () => false, hatch: HazardHatch = new HazardHatch()) {
     this.#sprites = sprites;
+    this.#hatch = hatch;
     this.#santa = santa;
     this.#inPage = inPage;
     this.#bossArt = new BossArt(sprites);
@@ -161,7 +151,7 @@ export class ArenaPresenter implements Presenter {
   draw(f: DrawFrame, world: World): void {
     const pictures = this.#sprites.style === 'futuristic';
     if (pictures) this.#bossArt.begin(f, world);
-    for (const hz of world.hazards) hazard(f.ctx, hz, world, pictures ? this.#bossArt.hazard(f, hz) : hz.kind === 'blackHole' && this.#inPage());
+    for (const hz of world.hazards) hazard(f.ctx, hz, world, pictures ? this.#bossArt.hazard(f, hz) : hz.kind === 'blackHole' && this.#inPage(), this.#hatch);
     const santa = this.#santa();
     if (!this.#inPage()) for (const b of world.beams) beam(f.ctx, b, this.#sprites, santa);
     radar(f, world);

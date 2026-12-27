@@ -2,13 +2,12 @@
  * Touch play (`html[data-play="touch"]`, set by app/landscape-play.ts while
  * a run is on a phone or tablet): the arena gets the screen. The HUD shows
  * icons and values only, with each label kept for screen readers; the
- * title, best score and footer are hidden; pause and mute float in the
- * top-right corner.
+ * title and best score are hidden; pause and mute float in the top-right
+ * corner.
  */
 html[data-play="touch"] {
   .brand,
-  .topbar-best,
-  .site-footer {
+  .topbar-best {
     display: none;
   }
 

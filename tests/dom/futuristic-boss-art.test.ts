@@ -8,6 +8,7 @@ import { BOSS_ATTACK_SPRITES } from '../../js/modules/render/boss-attack-sprites
 import { BossPresenter } from '../../js/modules/render/boss-presenter.ts';
 import { Effects } from '../../js/modules/render/effects.ts';
 import { bossArtIds, drawBossSpiral, drawSummonPod, framesAt, HAZARD_SHEETS } from '../../js/modules/render/futuristic-boss-art.ts';
+import { HazardHatch } from '../../js/modules/render/hazard-hatch.ts';
 import { DANGER, type DrawFrame, TELEGRAPH } from '../../js/modules/render/presenter.ts';
 import type { SpriteCache } from '../../js/modules/render/sprite-cache.ts';
 import type { BossState, EnemyState, HazardState, World } from '../../js/modules/world/types.ts';
@@ -23,7 +24,7 @@ interface Recorder { readonly ctx: CanvasRenderingContext2D; readonly strokes: s
 function recorder(): Recorder {
   const strokes: string[] = [];
   const pictures: Picture[] = [];
-  const target: Record<string, unknown> = { globalAlpha: 1 };
+  const target: Record<string, unknown> = { globalAlpha: 1, getTransform: () => ({ a: 1 }) };
   target['drawImage'] = (image: { name: string }, ...args: number[]) => pictures.push({ name: image.name, alpha: Number(target['globalAlpha']), args });
   target['createRadialGradient'] = () => ({ addColorStop: () => undefined });
   const ctx = new Proxy(target, {
@@ -47,7 +48,7 @@ const spritesOf = (style: VisualStyleId, loaded = true): SpriteCache =>
 const frameOf = (rec: Recorder, over: Partial<DrawFrame> = {}): DrawFrame =>
   ({ ctx: rec.ctx, time: 0, dt: 0.1, reducedMotion: false, at: (body) => body.pos, width: 1280, height: 720, ...over });
 
-const presenterOf = (style: VisualStyleId = 'futuristic', loaded = true): ArenaPresenter => new ArenaPresenter(spritesOf(style, loaded), () => false);
+const presenterOf = (style: VisualStyleId = 'futuristic', loaded = true): ArenaPresenter => new ArenaPresenter(spritesOf(style, loaded), undefined, undefined, new HazardHatch(() => null));
 
 function paint(presenter: ArenaPresenter, world: World, over: Partial<DrawFrame> = {}): Recorder {
   const rec = recorder();
