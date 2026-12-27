@@ -133,7 +133,7 @@ describe('SettingsModal', () => {
       get: () => settings,
       change: (next) => {
         settings = next;
-        setLocale(pickLocale(next.locale, ['hr-HR']));
+        setLocale(pickLocale({ device: next.locale, account: null, timeZone: 'UTC', languages: ['hr-HR'] }));
       },
       admin: () => false,
       device: DEVICE,

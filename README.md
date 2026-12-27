@@ -36,6 +36,31 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.93.0] - 2026-12-27
+
+#### Features & Architecture (v0.93.0)
+
+- **[FEAT] UI: The Language Before a Player Chooses One**
+  (`js/modules/ui/i18n.ts`, `js/modules/accounts/account-locale.ts`)
+  - **Mechanism**: `pickLocale` takes the first of: the language set on the
+    device, the language of the account, Croatian in four time zones, Croatian
+    for a Croatian browser, English. The language of the account is kept on the
+    device, so the start screen of the next visit has it at once.
+  - **Control Planes**: `#set-locale` in `#dlg-settings`.
+  - **Invariants & Config**: `CROATIAN_ZONES`: Zagreb, Belgrade, Sarajevo and
+    Podgorica. `STORAGE_KEYS.accountLocale`. The time zone is neither stored nor
+    sent. `scripts/first-language.ts` checks it in the browser gate, whose other
+    checks now run in UTC.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.93.0)
+
+- **[BOUNDARY] UI: The Time Zone Is Not the Place**
+  (`js/modules/ui/i18n.ts`)
+  - **Limitation**: a computer in Croatia set to another time zone starts in
+    English, and one that names the whole region Belgrade starts in Croatian.
+  - **Enforcement**: `#set-locale` overrides both.
+
 ### [v0.92.1] - 2026-12-27
 
 #### Features & Architecture (v0.92.1)

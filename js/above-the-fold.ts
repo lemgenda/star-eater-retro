@@ -17,8 +17,8 @@ import { CockpitView } from './modules/ui/cockpit/cockpit-view.ts';
 import { StartWindow } from './modules/ui/cockpit/start-window.ts';
 import { HoloPlacer } from './modules/ui/holo/holo-place.ts';
 import { TypingView } from './modules/ui/holo/typing-view.ts';
-import { pickLocale, setLocale } from './modules/ui/i18n.ts';
-import { isLocale } from '../shared/locales.ts';
+import { browserHints, pickLocale, setLocale } from './modules/ui/i18n.ts';
+import { isLocale, type Locale } from '../shared/locales.ts';
 
 installCrashReporter(window);
 
@@ -44,7 +44,8 @@ function firstPage(): boolean {
 }
 
 const saved = savedSettings();
-const locale = pickLocale(saved.locale !== null && isLocale(saved.locale) ? saved.locale : null, navigator.languages);
+const known = (value: string | null): Locale | null => (value !== null && isLocale(value) ? value : null);
+const locale = pickLocale({ device: known(saved.locale), account: known(saved.accountLocale), ...browserHints() });
 setLocale(locale);
 document.documentElement.lang = locale;
 applyStaticText();

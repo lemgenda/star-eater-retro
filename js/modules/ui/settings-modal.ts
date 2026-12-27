@@ -114,7 +114,7 @@ export class SettingsModal {
     const relabel = chosen !== shown;
     this.#options.change({
       ...s,
-      // Saved only once the player picks another language; until then the browser's language applies.
+      // Saved only once the player picks another language; until then `pickLocale` decides.
       locale: relabel ? chosen : s.locale,
       musicVolume: Number(this.#music.value) / 100,
       sfxVolume: Number(this.#sfx.value) / 100,

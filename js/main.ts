@@ -66,6 +66,7 @@ import { AccountBar } from './modules/ui/account-bar.ts';
 import { IntroName } from './modules/ui/intro-name.ts';
 import { CloudProgressView, isSaveSlot, NO_SAVES } from './modules/ui/cloud-progress-view.ts';
 import { StatsApi } from './modules/accounts/stats-api.ts';
+import { loadAccountLocale, saveAccountLocale } from './modules/accounts/account-locale.ts';
 import { drawnWeapons, loadShipLook, saveShipLook, type ShipLook } from './modules/accounts/ship-look.ts';
 import { StatTracker } from './modules/stats/stat-tracker.ts';
 import { achievementName } from './modules/ui/achievement-text.ts';
@@ -233,6 +234,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
             showProfileRank(ownRank());
             greet();
             detach(accountBar?.syncEmailLocale(settings.locale), 'accounts.emailLocaleRejected');
+            if (saveAccountLocale(storage, profile?.locale ?? null)) applySettings();
             saveShipLook(storage, profile);
             shipLook = loadShipLook(storage);
             detach(styles.profile(profile?.visualStyle ?? null).then(renderStyles), 'style.profileRejected');
@@ -270,6 +272,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
   const applySettings = (): void => {
     applyTouchLayout(document.documentElement, settings);
     presentSettings(settings, {
+      accountLocale: loadAccountLocale(storage),
       audio,
       motion: [renderer, effects],
       muteButton: byId('btn-mute', HTMLButtonElement),

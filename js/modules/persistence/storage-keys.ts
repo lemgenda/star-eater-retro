@@ -12,6 +12,8 @@ export const STORAGE_KEYS = {
   cloudSync: 'star-eater:v1:cloud-sync',
   /** The signed-in account's ship colours, cached so the ship is drawn without a request. */
   shipLook: 'star-eater:v1:ship-look',
+  /** The language of the account last signed in here (accounts/account-locale.ts). */
+  accountLocale: 'star-eater:v1:account-locale',
   /** The player's one Endless run: the snapshot of its latest level start (spec 20.2). */
   endlessRun: 'star-eater:v1:endless-run',
   /** The ship setup admins saved for every player, as last seen (shared/game-setup.ts). */

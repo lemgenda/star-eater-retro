@@ -37,6 +37,7 @@ import { serveGameSetup } from './serve-game-setup.ts';
 import { eachPage, misplaced, tooWide } from './holo-windows.ts';
 import { landscape } from './landscape.ts';
 import { cutScenes, SCENE_STYLES } from './cut-scenes.ts';
+import { firstLanguage, NEUTRAL_ZONE } from './first-language.ts';
 import { openingFilm } from './opening.ts';
 import type { VisualStyleId } from '../shared/visual-styles.ts';
 import { pilotPortrait, servePilot } from './pilot-portrait.ts';
@@ -1912,7 +1913,7 @@ async function layoutFits(page: Page, label: string, style: CheckedStyle): Promi
 
 /** The start screen of a player who has a run and saved games, in a context where axe may run. */
 async function startScreens(browser: Browser, origin: string, locale: string, label: string): Promise<void> {
-  const context = await browser.newContext({ locale, viewport: { width: 1366, height: 768 }, bypassCSP: true });
+  const context = await browser.newContext({ locale, timezoneId: NEUTRAL_ZONE, viewport: { width: 1366, height: 768 }, bypassCSP: true });
   try {
     await mockAceAccount(context, locale);
     const save = { mode: 'campaign', revision: 1, format: 1, gameVer: '0.0.0', level: 16, score: 900, savedAt: 1_760_000_000_000 };
@@ -1937,7 +1938,7 @@ async function startScreens(browser: Browser, origin: string, locale: string, la
 
 /** A new pilot, and its picture in each style; a context where axe may run. */
 async function portraits(browser: Browser, origin: string, locale: string, label: string): Promise<void> {
-  const context = await browser.newContext({ locale, viewport: { width: 1366, height: 768 }, bypassCSP: true });
+  const context = await browser.newContext({ locale, timezoneId: NEUTRAL_ZONE, viewport: { width: 1366, height: 768 }, bypassCSP: true });
   try {
     const painted = await mockAceAccount(context, locale);
     const page = await context.newPage();
@@ -1958,7 +1959,7 @@ async function portraits(browser: Browser, origin: string, locale: string, label
 
 /** The request to turn an upright phone, and typing on a sideways one. */
 async function phoneTurns(browser: Browser, origin: string, locale: string, label: string): Promise<void> {
-  const context = await browser.newContext({ locale, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, bypassCSP: true });
+  const context = await browser.newContext({ locale, timezoneId: NEUTRAL_ZONE, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, bypassCSP: true });
   try {
     await mockAceAccount(context, locale);
     const page = await context.newPage();
@@ -1979,6 +1980,9 @@ async function phoneTurns(browser: Browser, origin: string, locale: string, labe
 
 /** The scenes at the start and around a boss, in every style; a context where axe may run. */
 async function scenesOf(browser: Browser, origin: string, locale: string, label: string): Promise<void> {
+  await firstLanguage(browser, origin, label, (context) => mockAceAccount(context, locale), (condition, message) => {
+    if (!condition) problems.push(message);
+  });
   await openingFilm(browser, {
     origin,
     locale,
@@ -1993,7 +1997,7 @@ async function scenesOf(browser: Browser, origin: string, locale: string, label:
       if (!condition) problems.push(message);
     },
   });
-  const context = await browser.newContext({ locale, viewport: { width: 1280, height: 800 }, bypassCSP: true, reducedMotion: 'no-preference' });
+  const context = await browser.newContext({ locale, timezoneId: NEUTRAL_ZONE, viewport: { width: 1280, height: 800 }, bypassCSP: true, reducedMotion: 'no-preference' });
   try {
     await mockAceAccount(context, locale);
     // One after another: films and three games at once are too much for a browser without a graphics card.
@@ -2026,7 +2030,7 @@ async function stage1Touch(
   record: (name: string, passed: boolean, screenshot: string, detail: unknown) => void,
 ): Promise<void> {
   // Landscape: a run does not play on an upright phone (app/landscape-play.ts).
-  const context = await browser.newContext({ locale, viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true });
+  const context = await browser.newContext({ locale, timezoneId: NEUTRAL_ZONE, viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true });
   try {
     await mockAceAccount(context, locale);
     const page = await context.newPage();
@@ -2082,8 +2086,8 @@ async function stage1Touch(
 async function game(browser: Browser, origin: string, locale: string): Promise<void> {
   const label = `index.html (${locale})`;
   const contexts: BrowserContext[] = [
-    await browser.newContext({ locale, viewport: { width: 1280, height: 800 } }),
-    await browser.newContext({ locale, viewport: { width: 1280, height: 800 }, bypassCSP: true, reducedMotion: 'no-preference' }),
+    await browser.newContext({ locale, timezoneId: NEUTRAL_ZONE, viewport: { width: 1280, height: 800 } }),
+    await browser.newContext({ locale, timezoneId: NEUTRAL_ZONE, viewport: { width: 1280, height: 800 }, bypassCSP: true, reducedMotion: 'no-preference' }),
   ];
   const [play, axe] = contexts;
   if (play === undefined || axe === undefined) throw new Error('Browser contexts did not open.');

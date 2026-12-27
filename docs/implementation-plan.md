@@ -738,7 +738,8 @@ Asked for by the owner on 2026-12-27. The first of these that applies:
 4. Croatian when the browser is set to Croatian, anywhere.
 5. English.
 
-- [ ] Build it with tests, the manuals and the Privacy Notice.
+- [x] Built with tests, the manuals and the Privacy Notice (v0.93.0). Signing out
+  keeps the language on show.
 
 ### 3.6 Pilot change token, coins and the Footlocker
 
