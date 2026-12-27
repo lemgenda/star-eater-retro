@@ -703,6 +703,18 @@ Steps:
 - [x] All drawn scenes, the asset inventory with the origin of the films, the
       design documents, manuals, tests and changelog.
 
+### 3.4 The film before the start screen
+
+One film for everybody (owner, 2026-12-26): the battle picture of the owner comes
+alive in Futuristic, the logo drops in at 2.5 s, and a ring of light turns
+picture and logo into Modern at 4 s and into Retro at 5.9 s.
+
+- [x] The film: 8 seconds, 1280 x 720, no sound, 1.11 MiB.
+- [x] It plays once for each opening of the page. Any key, click, tap or gamepad
+      button ends it; "Cut scenes" off and Reduce motion leave it out.
+- [x] Tests, a check in the browser gate, manuals, specification and inventory.
+- [ ] Owner: the origin of the picture, for the asset register.
+
 ## 4. Not planned
 
 - The five game modes for later (two teams, SkyNet and its two teams) before

@@ -268,9 +268,9 @@ command.
 
 ## 4. Assets
 
-- 701 files; 627 are `active`, 40 unused. Totals are in
+- 663 files; 616 are `active`, 14 unused. Totals are in
   `docs/assets/README.md`.
-- 545 files have no recorded licence. The origin of 14 is unverified. An
+- 509 files have no recorded licence. The origin of 14 is unverified. An
   origin that the owner confirmed is not a licence.
 - The Futuristic files in use are just under 15 MiB; the owner set the budget to
   15 MiB on 2026-12-24. The six hangar films are 5.38 MiB, with a budget of
@@ -281,7 +281,7 @@ command.
 The full list is in `docs/implementation-plan.md`, Phase 10. Those that hold up
 the next steps:
 
-1. **Licences:** the 545 files above, and the origin of 14 of them.
+1. **Licences:** the 509 files above, and the origin of 14 of them.
 
 The rule that protects `main` on GitHub is on since 2026-12-26: changes come by
 pull request with a green full validation, and the branch cannot be deleted or

@@ -2,9 +2,9 @@
 
 # Asset Catalogue
 
-Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
+Generated from `asset-manifest.json` (snapshot 2026-12-27). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
 
-**662 files · 34645.1 KiB total.**
+**663 files · 35785.2 KiB total.**
 
 ## Animation and Particle Definitions
 
@@ -498,7 +498,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a 
 
 ## Menus and Modals
 
-128 files · 14020.3 KiB.
+129 files · 15160.4 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
@@ -612,6 +612,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-26). This catalogue is a 
 | `assets/video/hangar/shadow.mp4` | 960 × 540 | 927.4 KiB | Not recorded | active | needs-licence |
 | `assets/video/hangar/striker.mp4` | 960 × 540 | 826.4 KiB | Not recorded | active | needs-licence |
 | `assets/video/hangar/thunder.mp4` | 960 × 540 | 875.5 KiB | Not recorded | active | needs-licence |
+| `assets/video/opening.mp4` | 1280 × 720 | 1140.1 KiB | Not recorded | active | needs-licence |
 | `assets/video/scenes/biohazard-titan-defeat-intro.mp4` | 1280 × 720 | 417.3 KiB | Not recorded | active | needs-licence |
 | `assets/video/scenes/biohazard-titan-defeat.mp4` | 1280 × 720 | 376.6 KiB | Not recorded | active | needs-licence |
 | `assets/video/scenes/biohazard-titan-intro.mp4` | 1280 × 720 | 389.5 KiB | Not recorded | active | needs-licence |

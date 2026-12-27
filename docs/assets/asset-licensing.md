@@ -34,12 +34,15 @@ objects, renamed 49 files without changing their bytes and added 162 images.
     from Game Icons (CC BY 3.0). Six of the 25 hangar images are stills of the
     films below.
 - Group: Films
-  - Files: 24
-  - File types: 24 MP4
+  - Files: 25
+  - File types: 25 MP4
   - Status and finding: Six for the hangar, converted on 2026-12-25, and 18 cut
     scenes, converted on 2026-12-26, from films the owner supplied.
     Owner-confirmed on 2026-12-26: made in Canva from the prompts of the owner
     and images generated with Gemini (Nano Banana 3). No licence is recorded.
+    The film before the start screen was made in this project on 2026-12-26 from
+    a picture the owner supplied and from drawings of the game: partially
+    verified, because the origin of that picture is not stated.
 - Group: Modern
   - Files: 139
   - File types: 97 SVG, 42 WebP
@@ -62,13 +65,14 @@ objects, renamed 49 files without changing their bytes and added 162 images.
   - Status and finding: Added on 2026-12-23. Owner-confirmed on 2026-12-26:
     Gemini (Nano Banana 3), from the prompts of the owner.
 - Group: **Total**
-  - Files: **556**
+  - Files: **557**
 
 Register statuses: **422 owner-confirmed** (75 audio, 242 Futuristic, 63
-Modern, 18 Retro, 24 films), **88 partially-verified** (62 Modern, among them 13
-HUD SVGs with an embedded Font Awesome Free 7.1.0 notice, and 26 Futuristic),
+Modern, 18 Retro, 24 films), **89 partially-verified** (62 Modern, among them 13
+HUD SVGs with an embedded Font Awesome Free 7.1.0 notice, 26 Futuristic, and the
+opening film),
 **14 unverified** (game mode icons of Modern) and **32 verified** (the badge
-icons). In the asset manifest, 501 of these files keep `license: null` and
+icons). In the asset manifest, 502 of these files keep `license: null` and
 `needs-licence`; the 13 Font Awesome files record `CC-BY-4.0`, and 42 icons from
 Game Icons record `CC-BY-3.0`. No Iconify set or other Game-icons icon is
 marked verified because source-asset comparison was unavailable. No file is

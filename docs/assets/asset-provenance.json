@@ -21283,6 +21283,45 @@
       "creationClassification": "owner-stated film made in Canva from Gemini-generated images"
     },
     {
+      "path": "assets/video/opening.mp4",
+      "category": "video",
+      "fileType": "mp4",
+      "fileSize": 1167427,
+      "sha256": "8abf8b8d0f638e13b0338a43859554539d0b57a0cec0633597024ec801b921fa",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Made in this project; the picture of the first part was supplied by the owner",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "2026-12-26: Made in this project from a picture the owner supplied and from the drawings and logos of the game: 1280 x 720, H.264 at 24 frames per second, no sound, 8 seconds.",
+        "The Modern and Retro parts are drawn by code of this project.",
+        "File metadata recorded below"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The owner did not state the origin of the picture the first part is made from.",
+        "Licence, ownership and required attribution are unknown."
+      ],
+      "rasterMetadata": {
+        "format": "MP4",
+        "width": 1280,
+        "height": 720,
+        "mode": "H.264 High, yuv420p",
+        "frames": 192
+      },
+      "verificationDate": "2026-12-27",
+      "creationClassification": "film made in this project from a supplied picture and own drawings"
+    },
+    {
       "path": "assets/video/scenes/biohazard-titan-defeat-intro.mp4",
       "category": "video",
       "fileType": "mp4",

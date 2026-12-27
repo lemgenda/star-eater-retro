@@ -27178,6 +27178,50 @@
       "notes": "Original work of this project; the owner has not recorded a licence for it."
     },
     {
+      "id": "video.opening",
+      "name": "opening film",
+      "path": "assets/video/opening.mp4",
+      "fileType": "mp4",
+      "mediaType": "video/mp4",
+      "category": "menus-and-modals",
+      "subcategory": "cut-scenes",
+      "description": "Film before the start screen: one battle turns from Futuristic into Modern and Retro",
+      "dimensions": {
+        "width": 1280,
+        "height": 720,
+        "unit": "px"
+      },
+      "frameCount": 192,
+      "frameRate": 24,
+      "duration": 8.0,
+      "format": "mp4",
+      "fileSize": 1167427,
+      "transparency": false,
+      "colourSpace": null,
+      "source": "Made in this project from a picture the owner supplied, whose origin is not stated for this file, and from the drawings of the game. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/scenes/opening.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "retro",
+        "modern",
+        "futuristic"
+      ],
+      "layer": "menu",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Made in this project from a picture the owner supplied and from the drawings and logos of the game: 1280 x 720, H.264 at 24 frames per second, no sound, 8 seconds. No licence is recorded. See asset-provenance.json."
+    },
+    {
       "id": "video.scenes.biohazard-titan-defeat-intro",
       "name": "scene film biohazard titan defeat intro",
       "path": "assets/video/scenes/biohazard-titan-defeat-intro.mp4",
