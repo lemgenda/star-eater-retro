@@ -90,6 +90,19 @@ cascade layers. A gamepad is optional (Gamepad API).
   - **Verification**: `npm run validate:browser` plays as a player with the event:
     `scripts/start-screen.ts`, and `scripts/santa-invitation.ts` in every style.
 
+- **[PATHOLOGY-NEW] Windows Unfolded With Less Motion**
+  (`css/components/cockpit.css`)
+  - **Symptom / Recognition**: the browser gate failed on GitHub with axe
+    `target-size` at `#intro-assist` in Modern, and passed on a desktop.
+  - **Root Cause**: the start window unfolds for 180 to 300 ms, also with the
+    setting "Reduce motion" on. The check measured the tick box in its first
+    20 ms, when the new button of the event was close to it.
+  - **Remediation**: `body.reduced-motion` stops the motion of the start window
+    and of every green window. The gate also waits until such motion has ended.
+  - **Verification**: `npm run validate:browser` looks for the motion in every
+    style with the setting on. Held at 20 ms by hand, the page gave the same
+    message; at rest it gives none.
+
 #### Boundaries & Negative Constraints (v0.95.0)
 
 - **[BOUNDARY] Worker: Santa Runs Are Limited, Not Replayed**
