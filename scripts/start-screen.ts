@@ -119,6 +119,7 @@ async function popup(page: Page, where: string, mode: 'campaign' | 'survival', h
 
 /** `page` shows the start screen of a signed-in player who has a run of each mode and two saved games. */
 export async function startScreen(page: Page, label: string, { shots, audit, check }: StartScreenTools): Promise<void> {
+  check(await page.evaluate(() => getComputedStyle(document.body).overflowY === 'hidden'), `${label}: the page behind the start screen can scroll`);
   for (const style of STYLES) {
     await page.evaluate((wanted) => {
       document.body.dataset['style'] = wanted;

@@ -35,6 +35,11 @@
   line-height: 1.4;
 }
 
+/* The game behind is higher than a low window: no scroll bar beside the cockpit. */
+body:has(> .cockpit[open]) {
+  overflow: hidden;
+}
+
 .cockpit::backdrop {
   background: #05070b;
 }

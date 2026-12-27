@@ -36,6 +36,14 @@ describe('typing on a sideways phone', () => {
     vi.unstubAllGlobals();
   });
 
+  it('does not ask for the room, which costs a layout, while nobody types', () => {
+    const height = vi.fn(() => 390);
+    vi.stubGlobal('visualViewport', { get height() { return height(); } });
+    byId('login-forgot', HTMLElement).focus();
+    vi.runAllTimers();
+    expect(height).not.toHaveBeenCalled();
+  });
+
   it('shows only the field once the keyboard is up, and follows to the next one', () => {
     byId('login-email', HTMLInputElement).focus();
     expect(typing()).toEqual([]);

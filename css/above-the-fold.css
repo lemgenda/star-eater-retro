@@ -1,6 +1,7 @@
 @layer reset, tokens, base, layout, components, cockpit;
 
 @import url("components/opening.css") layer(components);
+@import url("components/turn-prompt.css") layer(components);
 @import url("components/cockpit.css") layer(cockpit);
 @import url("components/cockpit-list.css") layer(cockpit);
 @import url("components/holo.css") layer(cockpit);

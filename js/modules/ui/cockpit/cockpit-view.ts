@@ -13,7 +13,7 @@ import { showLogo } from './cockpit-logo.ts';
 import { modernCockpit, pathOf, svg } from './cockpit-modern.ts';
 import { paintRetroCockpit } from './cockpit-retro.ts';
 import { SIDE_GLASS, type SideScreen } from './cockpit-shapes.ts';
-import { NORMAL_TEXT, STYLE_TEXT, styleNow } from './cockpit-style.ts';
+import { styleNow, viewNow } from './cockpit-style.ts';
 import { retroButton, retroSwitch } from './retro-console.ts';
 
 /** The text of a side screen before it is fitted into the picture, in pixels. */
@@ -70,10 +70,7 @@ export class CockpitView {
 
   layOut(): void {
     const style = styleNow();
-    const text = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || NORMAL_TEXT;
-    const width = document.documentElement.clientWidth;
-    const height = window.innerHeight;
-    this.#scene = cockpitScene({ width, height, textScale: text / NORMAL_TEXT / STYLE_TEXT[style] }, style);
+    this.#scene = cockpitScene(viewNow(style), style);
     this.#root.dataset['view'] = this.#scene === null ? 'list' : this.#scene.phone ? 'phone' : 'desk';
     if (this.#scene === null) this.#release();
     else this.#place(this.#scene, style);
@@ -189,7 +186,7 @@ export class CockpitView {
   #paint(): void {
     const scene = this.#scene;
     if (scene === null) return;
-    const width = document.documentElement.clientWidth;
+    const width = window.innerWidth;
     const height = window.innerHeight;
     const style = styleNow();
     this.#picture.style.setProperty('--picture-at', `${px(scene.picture.left)} ${px(scene.picture.top)}`);

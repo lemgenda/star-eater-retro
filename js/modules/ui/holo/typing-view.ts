@@ -42,7 +42,9 @@ export class TypingView {
   }
 
   #sync(): void {
-    const row = keyboardIsUp() ? typedRow() : null;
+    // The room is asked last: the answer costs a layout of the page.
+    const typed = typedRow();
+    const row = typed !== null && keyboardIsUp() ? typed : null;
     if (row === null && this.#row === null) return;
     if (row !== this.#row) {
       this.#row?.classList.remove('is-typing');

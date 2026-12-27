@@ -92,9 +92,23 @@ async function onPhone(browser: Browser, tools: OpeningTools): Promise<void> {
     await tools.serve(context);
     const page = await context.newPage();
     tools.watch(page, where);
-    await page.goto(tools.origin, { waitUntil: 'load' });
+    // The question is there before the game has loaded, and no picture of the film with it.
+    let load = (): void => undefined;
+    const held = new Promise<void>((resolve) => {
+      load = resolve;
+    });
+    await page.route('**/js/modules/main-*.js', async (route) => {
+      await held;
+      await route.continue();
+    });
+    await page.goto(tools.origin, { waitUntil: 'commit' });
     const first = await page.waitForSelector('#dlg-turn[open]', { timeout: 8000 }).then(() => true, () => false);
     tools.check(first, `${where}: no request to turn before the film`);
+    tools.check(await page.locator('#turn-stay').isDisabled(), `${where}: the game had loaded before the request to turn`);
+    tools.check(await page.locator('.opening-film').isHidden(), `${where}: a picture of the film shows before the turn`);
+    await page.screenshot({ path: join(tools.shots, `${where.replace(/\W+/gu, '-')}-question.png`) });
+    load();
+    await page.waitForSelector('#turn-stay:enabled', { timeout: 8000 });
     tools.check(await page.evaluate(() => document.querySelector<HTMLVideoElement>('#dlg-opening[open] video')?.paused === true), `${where}: the film does not wait for the turn`);
     await page.setViewportSize({ width: 844, height: 390 });
     await look(page, where, tools);

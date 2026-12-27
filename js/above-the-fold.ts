@@ -70,11 +70,12 @@ const asks = (query: string): boolean => window.matchMedia(query).matches;
 // The wish of the system counts until the player has settings of their own, as everywhere in the game.
 const films = saved.films ?? !asks('(prefers-reduced-motion: reduce)');
 // Over the start screen, which is ready behind it. A link from an email leads straight to its window.
-// An upright phone is asked to turn first (main.ts), and the film waits for the answer.
-const opening = new Opening(
-  cutScenes && films && location.hash === '' && firstPage(),
-  saved.landscape && asks('(pointer: coarse)') && asks('(orientation: portrait)'),
-);
+// An upright phone is asked to turn first, and the film waits for the answer. The question shows at
+// once; its buttons work as soon as the game has loaded (ui/turn-prompt.ts).
+const upright = saved.landscape && asks('(pointer: coarse)') && asks('(orientation: portrait)');
+const opening = new Opening(cutScenes && films && location.hash === '' && firstPage(), upright);
+const question = byId('dlg-turn', HTMLDialogElement);
+if (upright) question.showModal();
 
 import('./main.ts')
   .then(async (mod) => {
@@ -83,6 +84,7 @@ import('./main.ts')
   .catch((error: unknown) => {
     logger.error('boot.failed', errorContext(error));
     opening.skip();
+    question.close();
     if (intro.open) intro.close();
     showFatal('error.config');
   });

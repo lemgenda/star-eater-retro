@@ -32,6 +32,8 @@ export class StylePresenter {
   readonly #o: StylePresenterOptions;
   #tier: Tier = 'tourist';
   #signedIn = false;
+  /** What the last fallback was about: the account and its profile both ask, the log says it once. */
+  #fellBack = '';
   #profile: VisualStyleId | null = null;
   /** A style lent by an event, for as long as its run lasts. */
   #borrowed: VisualStyleId | null = null;
@@ -103,7 +105,9 @@ export class StylePresenter {
   #check(): Promise<void> {
     const wanted = this.wanted;
     const style = permittedStyle(this.#tier, wanted);
-    if (style !== wanted) logger.info('style.fallback', { wanted, style, tier: this.#tier });
+    const fallback = style === wanted ? '' : `${this.#tier} ${wanted}`;
+    if (fallback !== '' && fallback !== this.#fellBack) logger.info('style.fallback', { wanted, style, tier: this.#tier });
+    this.#fellBack = fallback;
     return this.show();
   }
 
