@@ -943,7 +943,8 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     },
     fault(error) {
       logger.error('loop.fault', errorContext(error));
-      audio.setPaused(true);
+      audio.setThrust(0);
+      audio.playMusic(null);
       showFatal('error.crash');
     },
   });

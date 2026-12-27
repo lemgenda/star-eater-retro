@@ -790,3 +790,207 @@ Steps:
   version 1.0. The new start screen shows them switched off.
 - More raster art for Modern. The contract forbids it, and the briefs M-1 to M-5
   are withdrawn.
+
+## 5. Before version 1.0
+
+Two pieces of work asked for by the owner on 2026-12-27: all sound made by the
+game itself with a music display in the cockpit (5.1), and Survival levels that
+follow the skill of the player (5.2). The prompts were written for a React
+project. What they ask for stays; how it is built follows this game:
+
+| The prompts say                      | Here                                 |
+| ------------------------------------ | ------------------------------------ |
+| React components and hooks           | TypeScript modules without React     |
+| `src/audio/`, `src/difficulty/`      | `js/modules/audio/`, `difficulty/`   |
+| Styles `8bit`, `2d`, `3d`            | Retro, Modern, Futuristic            |
+| Numbers in TypeScript files          | `data/*.json`, checked by zod        |
+| `localStorage` keys of their own     | `persistence/storage-keys.ts`        |
+| `schema.sql`, with MySQL in comments | A D1 migration; there is no MySQL    |
+| `/api/staff/...`, a secret header    | `/admin/...`, second sign-in step    |
+| Texts in English                     | English and Croatian                 |
+
+### 5.1 Sound engine and cockpit music display
+
+**What the game has (audit of v0.96.0).** One engine
+(`js/modules/audio/synth-audio.ts`), one map from events to sounds
+(`audio-director.ts`), and music that is already computed while playing
+(`data/music.json`): one motif, nine variants, one for each boss with a sound of
+its own and more layers in each phase. Starting on the first press, the volume
+sliders, and mute exist.
+
+**What is missing or different:**
+
+| Asked for                       | Today                                    |
+| ------------------------------- | ---------------------------------------- |
+| No sound files                  | 25 recordings: 75 files, 3.5 MB          |
+| 8-bit effects                   | In Retro only                            |
+| Music 20 %, effects 50 %        | 50 % and 70 %                            |
+| Slow theme at 5 % in the pause  | Silence                                  |
+| Main theme 115 BPM              | The level theme, 120 BPM                 |
+| Enemy theme 135 BPM             | 120 (Campaign) and 126 (Survival)        |
+| Bosses at 150 to 160 BPM        | 128 to 154                               |
+| A sound for each boss attack    | 16 attacks share 6 sounds                |
+| Explosions in three sizes       | One for enemies, one each for boss, ship |
+| Hum while the shield is on      | None                                     |
+| Front and rear engine sounds    | One engine loop                          |
+| Alarm for a damaged hull        | None                                     |
+| Sound on hover, tabs, hangar    | Not for all; list them in step 1         |
+| Tap for a music display         | None                                     |
+
+**Decisions of the owner (2026-12-27):**
+
+- [x] **A1. Sound files.** 8-bit effects in all three styles. The 75 files are
+      deleted after the owner has heard every new sound, which also settles the
+      missing licence of those files.
+- [x] **A2. Volume in the pause.** Music falls from 20 % to 5 %, and effects go
+      to 5 % too. A player with less than 5 % keeps their own volume.
+- [x] **A3. Present players** keep the volume they have. In the pause the 5 %
+      count for them as well. The new 20 % and 50 % apply to new players.
+- [x] **A4. Place of the music display.** Large in the hangar and beside the
+      volume sliders, small in the cockpit during play only where it has room.
+      The preview of step 4 shows whether a phone has any.
+
+**Steps, one pull request each:**
+
+- [x] 1. **Mixer** (v0.97.0). Default volumes, a pause level with a smooth
+      change, music changes in 0.4 s. A hidden page stays silent. The list of
+      what has no sound stands below. The tap for the display comes with step 5,
+      because nothing reads it before.
+- [ ] 2. **Music.** Themes `main`, `slow` and `enemy` from the present motif,
+      and the five bosses at 150 to 160 BPM. Victory and Game Over stay. With
+      several bosses in Survival, the first one named sets the music. *Owner
+      listens before it is merged.*
+- [ ] 3. **Effects.** Every weapon, three sizes of explosion, 16 boss attacks
+      with warning and hit, shield (on, hum, hit, empty), front and rear
+      engine, hull alarm, buttons and hangar. The ship has no brake: the front
+      engine sounds while it slows down. *The owner listens on a page of the
+      sandbox that plays every sound.*
+- [ ] 4. **Music display, preview.** Pictures in the three styles, for desktop
+      and phone, with track, tempo, boss alarm and pause. *Owner approves.*
+- [ ] 5. **Music display, built.** 16 to 24 bars on one canvas, nothing drawn
+      while hidden or muted. Its text is at least 12 px (Retro 8 px).
+- [ ] 6. **Clean-up.** After A1: the files, their entries in the asset
+      documents, the specification (Section 17), and both manuals.
+
+**Without a sound in v0.97.0:**
+
+- Buttons: 191, of which only those of the hangar click. All 32 tabs, 37 sliders,
+  switches and lists, and the opening and closing of the 23 windows.
+- Shooting: a shot that hits an enemy or the ship, a beam or a toxic cloud that
+  burns the ship.
+- Ship: a weapon unlocked, a part raised one level, a damaged hull.
+- Survival: a wave that starts or is beaten, a mission reached, a perk offered
+  and chosen.
+- Bosses: the last stand under 5 %.
+- Tokens, parts and capacities share four sounds of other items.
+
+**Points where the prompt gives way to a rule of the game:**
+
+- Modern stays flat; glow and glass are for Futuristic only.
+- No blurred glass over the moving field: blending there halved the frame rate
+  (v0.95.3). The glass is painted instead.
+- The red pulse of a boss stays below three flashes a second, and "Reduce motion"
+  makes it steady.
+
+**Done when** no event of the list is silent, no sound outlives its screen, the
+frame rate in a boss fight is not lower than before, and the owner has heard and
+approved the music and effects.
+
+### 5.2 Survival levels that follow the player
+
+**What the game has (audit of v0.96.0).** 16 enemies and 5 bosses with all their
+numbers in `data/`, five kinds of mission, bosses every 15 levels, and one server
+table with history for the ship setup of admins (`game_setups`), which is the
+pattern for the presets. Shots, hits, kills and damage are counted for the
+statistics. Difficulty grows with the level alone: a good and a weak player get
+the same enemies.
+
+**How it will work:**
+
+1. **Threat of an enemy** = a sum of five shares from 0 to 1, each times its
+   weight, times a factor for the kind: hull, damage each second, speed and
+   size, cleverness of movement and aim, special abilities.
+2. **Score of the player** = ship and weapons, levels cleared, kills for each
+   ship lost, accuracy, hull kept. The last three waves count more than old ones.
+3. **Budget of a level** = floor times level + score times a factor, between two
+   limits. Enemies are bought from it, with a surcharge for strong pairs.
+4. **Reinforcements** when 75 % of the threat falls in under 55 % of the expected
+   time with more than 65 % hull: 25 to 35 % more budget, at most twice a level,
+   with a warning and bonus points.
+
+**Starting numbers.** The prompt gives those of point 4 and none for the weights.
+Proposal: hull 1.0, damage 1.2, speed 0.8, cleverness 0.8, abilities 1.0;
+player: ship 1.0, levels 0.8, kills 0.4, accuracy 0.6, hull 0.8, smoothing 0.4.
+The budget is then set so that an *average* player meets the difficulty of
+today; better players get more, weaker ones less. Step 3 shows the result as a
+table before anything changes for players.
+
+**Decisions of the owner (2026-12-27):**
+
+- [x] **B1. High scores.** Points for a kill follow its threat, so harder waves
+      pay more. Present scores stay on the board.
+- [x] **B2. Bosses.** Every 15 levels as today, the first five in their order, up
+      to five at once; after that the score of the player decides which. Smaller
+      ships escort them, and at higher levels bosses do too. The report of step
+      3 proposes from which level.
+- [x] **B2a. Films with several bosses** (built, v0.97.0). The first films play
+      one after the other, one for each boss. The last stand and the fall play
+      for each boss when its turn comes.
+- [x] **B3. Missions.** All five stay and their goals too; only the enemies
+      change. Reinforcements come in "Kill 'em all" and "Keep 'em coming" only.
+- [x] **B4. A published change** counts from the next level of every run, as in
+      Santa Adventure, never in the middle of one.
+- [x] **B5. Publishing** is for admins only, after the second sign-in step, with
+      an entry in the staff log.
+- [x] **B6. Santa Adventure** stays unchanged this season, because its skill level
+      is set by the day.
+
+**Steps, one pull request each:**
+
+- [ ] 1. **Threat and numbers.** `data/difficulty.json` with its schema, and
+      the threat of every enemy and boss. Nothing changes in play.
+- [ ] 2. **Score of the player.** Counted inside the simulation from the run
+      alone, kept in the saved run. Old saved runs start with an average score.
+      A beam has no single shots, so its accuracy is the share of time on a
+      target.
+- [ ] 3. **Levels.** Planner, escorts, reinforcements, and a report that plays
+      many levels as a weak, an average and a strong player. *Owner approves
+      the numbers from the report.* Until then a switch keeps the levels of
+      today.
+- [ ] 4. **Server.** Migration for `difficulty_presets`, public reading, saving
+      and bringing back by admins, every number checked. The limits against
+      false scores must hold for every allowed setting. The game keeps the last
+      answer for playing offline.
+- [ ] 5. **Panel for staff, preview,** then built: threat with a live table,
+      score of the player, budget with "Simulate next 5 waves", saved versions.
+      Test here, publish after a question, factory numbers, copy and import. It
+      sits beside the ship setup in the Sandbox. *Owner approves the preview.*
+- [ ] 6. **Going live.** Specification (Section 13), manuals, published
+      specification, privacy text if needed, then the switch of step 3.
+
+**Points where the prompt gives way to a rule of the game:**
+
+- The same start and the same input must give the same run, so the simulation
+  reads no clock and no network. A published setting is handed to it at the start
+  of a level and saved with the run.
+- The fairness rules F1 to F11 hold: at most 16 enemies on the field, attacks at
+  once as today, distance when they appear.
+- History as in `game_setups`: the newest row counts and old rows are never
+  changed, in place of an `is_active` mark. The way back stays one press.
+- No secret header beside the sign-in: one leaked word would open the game.
+- No `Ctrl+Shift+D`: browsers use it to bookmark all tabs.
+- A run with settings under test never reaches a board or the statistics.
+
+**The AI model.** What it has learned so far comes from the game of today. After
+step 6 Survival has other enemies, and the model may play worse there. A copy of
+v0.96.0 for the training keeps both apart.
+
+**Done when** the report shows the approved difficulty for the three kinds of
+player, Campaign and Santa Adventure play as before (same seeds, same runs), and
+a published setting reaches a second device without a new version of the game.
+
+### 5.3 Order
+
+Sound first: every player hears it, and the warning of the reinforcements needs
+it. Then Survival. Version 1.0 follows after both, with the open points: files
+without a recorded licence, the name "SkyNet", and a real iPhone.

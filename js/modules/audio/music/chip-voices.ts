@@ -39,11 +39,11 @@ const NATIVE: Readonly<Partial<Record<Wave, OscillatorType>>> = {
 
 export class ChipVoices implements NoteSink {
   readonly #ctx: BaseAudioContext;
-  readonly #out: AudioNode;
+  readonly #out: () => AudioNode;
   readonly #waves = new Map<Wave, PeriodicWave>();
   #noise: AudioBuffer | null = null;
 
-  constructor(ctx: BaseAudioContext, out: AudioNode) {
+  constructor(ctx: BaseAudioContext, out: () => AudioNode) {
     this.#ctx = ctx;
     this.#out = out;
   }
@@ -108,7 +108,7 @@ export class ChipVoices implements NoteSink {
       filter.connect(amp);
       head = filter;
     }
-    amp.connect(this.#out);
+    amp.connect(this.#out());
 
     const sources: AudioScheduledSourceNode[] = [];
     if (inst.wave === 'noise' || hz === null) {

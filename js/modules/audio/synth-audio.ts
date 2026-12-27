@@ -1,18 +1,20 @@
 /**
  * Web Audio implementation of AudioPort. Effects play the recorded
  * samples in data/sounds.json, falling back to synthesised patches; music is
- * the chiptune score in data/music.json, played by MusicPlayer. Pausing,
- * or hiding the page on any screen, suspends the whole AudioContext, so every
- * sound stops at once and resumes exactly where it was.
+ * the chiptune score in data/music.json, played by MusicPlayer. In the pause
+ * everything sinks to the pause level of data/sounds.json. Hiding the page on
+ * any screen suspends the whole AudioContext, so every sound stops at once and
+ * resumes exactly where it was.
  */
 import { errorContext, logger } from '../core/logger.ts';
 import type { AudioPort, Bus } from './audio-port.ts';
 import type { MusicId, SoundId } from '../config/schemas.ts';
 import { ContextKeeper } from './context-keeper.ts';
 import { ChipVoices } from './music/chip-voices.ts';
+import { MusicDecks } from './music/music-decks.ts';
 import { RecordedVoices } from './music/recorded-voices.ts';
 import { MusicPlayer } from './music/music-player.ts';
-import { gameScore } from './music/score.ts';
+import { gameCrossfade, gameScore } from './music/score.ts';
 import { EffectPlayer } from './sfx/effect-player.ts';
 import { gameSounds, pickExtension, SampleBank } from './sfx/sample-bank.ts';
 import { ThrustLoop } from './sfx/thrust-loop.ts';
@@ -29,7 +31,8 @@ export class SynthAudio implements AudioPort {
   #ctx: AudioContext | null = null;
   #master: GainNode | null = null;
   #buses: Partial<Record<Bus, GainNode>> = {};
-  #volumes: Record<Bus, number> = { music: 0.5, sfx: 0.7 };
+  /** Silent until the settings are known. */
+  #volumes: Record<Bus, number> = { music: 0, sfx: 0 };
   #muted = false;
   #chip = false;
   #paused = false;
@@ -58,18 +61,18 @@ export class SynthAudio implements AudioPort {
     }
     if (this.#ctx === null) return;
     this.#scheduleMusic(this.#ctx);
-    if (this.#silenced()) return;
+    if (this.#hidden) return;
     await this.#resume(this.#ctx);
   }
 
   #build(ctx: AudioContext): void {
     this.#ctx = ctx;
-    this.#keeper = new ContextKeeper(ctx, () => this.#silenced(), typeof window === 'undefined' ? null : window);
+    this.#keeper = new ContextKeeper(ctx, () => this.#hidden, typeof window === 'undefined' ? null : window);
     this.#master = ctx.createGain();
     this.#master.connect(ctx.destination);
     for (const bus of ['music', 'sfx'] as const) {
       const g = ctx.createGain();
-      g.gain.value = this.#volumes[bus];
+      g.gain.value = this.#levelOf(bus);
       g.connect(this.#master);
       this.#buses[bus] = g;
     }
@@ -128,7 +131,9 @@ export class SynthAudio implements AudioPort {
       this.#musicInitScheduled = false;
       const output = this.#musicOut;
       if (this.#ctx !== ctx || this.#music !== null || output === null || this.#wanted === null) return;
-      this.#music = new MusicPlayer(ctx, new RecordedVoices(ctx, output, new ChipVoices(ctx, output)), gameScore());
+      const decks = new MusicDecks(ctx, output, gameCrossfade());
+      const deck = (): AudioNode => decks.input;
+      this.#music = new MusicPlayer(ctx, new RecordedVoices(ctx, deck, new ChipVoices(ctx, deck)), gameScore(), decks);
       this.#music.play(this.#wanted);
       this.#music.setIntensity(this.#musicIntensity);
     };
@@ -144,7 +149,7 @@ export class SynthAudio implements AudioPort {
   }
 
   play(id: SoundId, opts: { rate?: number; volume?: number } = {}): void {
-    if (this.#silenced()) return;
+    if (this.#hidden) return;
     this.#effects?.play(id, opts);
   }
 
@@ -164,7 +169,7 @@ export class SynthAudio implements AudioPort {
   }
 
   setThrust(level: number): void {
-    if (this.#silenced()) return;
+    if (this.#hidden) return;
     const file = gameSounds().thrust.file;
     this.#thrust?.set(level, this.#bank?.buffer(file) ?? null);
   }
@@ -172,25 +177,34 @@ export class SynthAudio implements AudioPort {
   setPaused(paused: boolean): void {
     if (this.#paused === paused) return;
     this.#paused = paused;
-    this.#applySilence();
+    for (const bus of ['music', 'sfx'] as const) this.#settle(bus);
   }
 
   setHidden(hidden: boolean): void {
     if (this.#hidden === hidden) return;
     this.#hidden = hidden;
-    this.#applySilence();
-  }
-
-  /** Paused or hidden: the context stays suspended until both are cleared. */
-  #silenced(): boolean {
-    return this.#paused || this.#hidden;
-  }
-
-  #applySilence(): void {
     const ctx = this.#ctx;
     if (ctx === null) return;
-    if (this.#silenced()) detach(this.#suspend(ctx), 'audio.suspendRejected');
+    if (hidden) detach(this.#suspend(ctx), 'audio.suspendRejected');
     else this.#keeper?.revive();
+  }
+
+  /** What the player chose, but never above the pause level while paused. */
+  #levelOf(bus: Bus): number {
+    const chosen = this.#volumes[bus];
+    return this.#paused ? Math.min(chosen, gameSounds().mix.pause) : chosen;
+  }
+
+  /** Glide to the level of now, after `hold` seconds at the chosen one. */
+  #settle(bus: Bus, hold = 0): void {
+    const gain = this.#buses[bus]?.gain;
+    if (gain === undefined || this.#ctx === null) return;
+    const now = this.#ctx.currentTime;
+    // A target is within 5 % after three time constants.
+    const glide = gameSounds().mix.change / 3;
+    gain.cancelScheduledValues(now);
+    if (hold > 0) gain.setTargetAtTime(this.#volumes[bus], now, glide);
+    gain.setTargetAtTime(this.#levelOf(bus), now + hold, glide);
   }
 
   setMuted(muted: boolean): void {
@@ -204,8 +218,9 @@ export class SynthAudio implements AudioPort {
   }
 
   setVolume(bus: Bus, value: number): void {
+    if (this.#volumes[bus] === value) return;
     this.#volumes[bus] = value;
-    const node = this.#buses[bus];
-    if (node !== undefined) node.gain.value = value;
+    // A slider moved in the pause is heard for a moment, or it would seem to do nothing.
+    this.#settle(bus, this.#paused ? gameSounds().mix.preview : 0);
   }
 }

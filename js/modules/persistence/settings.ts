@@ -105,8 +105,8 @@ export type Settings = z.infer<typeof settingsSchema>;
 
 export const defaultSettings = (): Settings => ({
   locale: null,
-  musicVolume: 0.5,
-  sfxVolume: 0.7,
+  musicVolume: 0.2,
+  sfxVolume: 0.5,
   muted: false,
   musicMuted: false,
   reducedMotion: false,

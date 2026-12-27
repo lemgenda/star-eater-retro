@@ -225,6 +225,35 @@ describe('music player', () => {
     expect(player.intensity).toBe(0);
   });
 
+  it('plays the last piece on under the next one for the length of the crossfade', () => {
+    vi.useFakeTimers();
+    const clock = { currentTime: 10 };
+    const cuts: number[] = [];
+    const starts: number[] = [];
+    const sink = {
+      play: (_i: unknown, _hz: unknown, at: number) => {
+        starts.push(at);
+        return { cut: (when: number) => cuts.push(when) };
+      },
+    };
+    const heard: number[] = [];
+    const crossfade = { seconds: 0.4, change: () => heard.push(starts.length) };
+    const player = new MusicPlayer(clock, sink, score, crossfade);
+    player.play('level');
+    // The first piece has nothing to fade from.
+    expect(heard).toEqual([]);
+    player.play('boss.theMachine');
+    const last = starts.slice(0, heard[0]);
+    expect(Math.max(...last)).toBeGreaterThan(10.2);
+    expect(Math.max(...last)).toBeLessThan(10.4);
+    expect(new Set(cuts)).toEqual(new Set([10.4]));
+    expect(starts[last.length]).toBeCloseTo(10.05);
+    const before = starts.length;
+    player.play(null);
+    expect(starts).toHaveLength(before);
+    expect(heard).toHaveLength(2);
+  });
+
   it('stops', () => {
     const { sink, player, advance } = setup();
     player.play('endless');

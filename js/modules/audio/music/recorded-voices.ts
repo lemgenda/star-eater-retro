@@ -26,13 +26,13 @@ type Recorder = (note: Note, sampleRate: number) => Promise<AudioBuffer>;
 
 const recordNote: Recorder = (note, sampleRate) => {
   const studio = new OfflineAudioContext(1, Math.ceil(note.seconds * sampleRate), sampleRate);
-  new ChipVoices(studio, studio.destination).play(note.inst, note.hz, 0, note.gate, note.velocity);
+  new ChipVoices(studio, () => studio.destination).play(note.inst, note.hz, 0, note.gate, note.velocity);
   return studio.startRendering();
 };
 
 export class RecordedVoices implements NoteSink {
   readonly #ctx: BaseAudioContext;
-  readonly #out: AudioNode;
+  readonly #out: () => AudioNode;
   readonly #live: NoteSink;
   readonly #record: Recorder;
   readonly #kept = new Map<string, AudioBuffer>();
@@ -40,7 +40,7 @@ export class RecordedVoices implements NoteSink {
   #seconds = 0;
   #recording = false;
 
-  constructor(ctx: BaseAudioContext, out: AudioNode, live: NoteSink, record: Recorder = recordNote) {
+  constructor(ctx: BaseAudioContext, out: () => AudioNode, live: NoteSink, record: Recorder = recordNote) {
     this.#ctx = ctx;
     this.#out = out;
     this.#live = live;
@@ -87,7 +87,7 @@ export class RecordedVoices implements NoteSink {
     source.buffer = buffer;
     const amp = this.#ctx.createGain();
     source.connect(amp);
-    amp.connect(this.#out);
+    amp.connect(this.#out());
     source.start(at);
     source.addEventListener('ended', () => {
       amp.disconnect();

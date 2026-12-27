@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { filmsAhead, SceneDirector } from '../../js/modules/scenes/scene-director.ts';
 import { filmName } from '../../js/modules/scenes/film-shelf.ts';
 import { SCENE_IDS, type SceneId } from '../../js/modules/scenes/scene-ids.ts';
+import { t } from '../../js/modules/ui/i18n.ts';
 import { damageBossBy } from '../../js/modules/combat/damage.ts';
 import { botInput } from '../helpers/bot.ts';
 import { newWorld, run } from '../helpers/world.ts';
@@ -140,6 +141,24 @@ describe('scene director', () => {
     }
     await settled();
     expect(played.slice(-2)).toEqual(['meteorCommander-defeat-intro', 'meteorCommander-defeat']);
+    stop();
+  });
+
+  it('plays an arrival for each of several bosses, one after the other, under its own name', async () => {
+    const { director, player, played, end } = setup();
+    const world = newWorld({ startLevel: 3 });
+    const stop = director.attach(world);
+    for (const boss of ['skullReaper', 'theMachine', 'cosmicHorror'] as const) world.events.emit('boss:intro', { boss, mini: true });
+    await settled();
+    expect(played).toEqual(['skullReaper-intro']);
+    for (let scene = 0; scene < 3; scene++) {
+      expect(director.busy).toBe(true);
+      end();
+      await settled();
+    }
+    expect(played).toEqual(['skullReaper-intro', 'theMachine-intro', 'cosmicHorror-intro']);
+    expect(player.play.mock.calls.map((call) => (call as unknown[])[1])).toMatchObject([{ title: t('boss.skullReaper') }, { title: t('boss.theMachine') }, { title: t('boss.cosmicHorror') }]);
+    expect(director.busy).toBe(false);
     stop();
   });
 

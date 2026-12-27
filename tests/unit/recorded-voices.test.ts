@@ -23,7 +23,7 @@ function setup(record: (note: Note) => Promise<AudioBuffer> = (note) => Promise.
   };
   const live = vi.fn<NoteSink['play']>(() => ({ cut: () => undefined }));
   const recorded = vi.fn(record);
-  const voices = new RecordedVoices(ctx as unknown as BaseAudioContext, {} as AudioNode, { play: live }, recorded);
+  const voices = new RecordedVoices(ctx as unknown as BaseAudioContext, () => ({}) as AudioNode, { play: live }, recorded);
   return { voices, live, recorded, replayed };
 }
 

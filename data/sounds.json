@@ -5,6 +5,7 @@
     {"ext": "mp3", "mime": "audio/mpeg"}
   ],
   "fadeOut": 0.08,
+  "mix": {"pause": 0.05, "change": 0.3, "preview": 1.5},
   "samples": {
     "player-collect-star": {"file": "collectable-gold-star", "gain": 0.73, "maxSeconds": 0.9, "maxVoices": 3},
     "collectable-freeze": {"file": "collectable-green-star", "gain": 0.6, "maxSeconds": 2.0},

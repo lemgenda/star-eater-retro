@@ -1,6 +1,7 @@
 {
   "stepsPerBar": 16,
   "bars": 16,
+  "crossfade": 0.4,
   "instruments": {
     "kick": {"wave": "sine", "fixedHz": 55, "pitchDrop": {"ratio": 2.5, "time": 0.05}, "gain": 0.85, "attack": 0.001, "decay": 0.25, "sustain": 0, "release": 0.02},
     "esnare": {"wave": "noise", "filter": {"type": "bandpass", "hz": 1800, "q": 1.5}, "gain": 1.0, "attack": 0.001, "decay": 0.15, "sustain": 0, "release": 0.03},
