@@ -3,7 +3,8 @@
  * JSON. Secrets and their hashes (password, session and link hashes, the
  * email hash) are left out; sessions appear under their public id.
  */
-import type { SqlDatabase } from '../env.ts';
+import * as z from 'zod';
+import type { Deps, PilotStudio } from '../env.ts';
 import { publicSessionId } from './sessions.ts';
 
 const QUERIES = {
@@ -22,12 +23,27 @@ const QUERIES = {
     'SELECT name, score, level, mode, bosses, duration_s, assist, continues, created_at, hidden FROM scores WHERE user_id = ? ORDER BY created_at',
   santaRuns:
     'SELECT season, presents, presents_at, lives, lives_day, level, game_ver, data_json, updated_at FROM santa_runs WHERE user_id = ? ORDER BY season',
+  pilot: 'SELECT words, day, made FROM pilots WHERE user_id = ?',
   nicknameReservations: 'SELECT nickname, until FROM nickname_reservations WHERE user_id = ?',
 } as const;
 
-export type DataExport = Record<keyof typeof QUERIES | 'sessions', unknown> & { readonly exportedAt: number };
+const pictureRowSchema = z.object({ style: z.string(), picture_id: z.string(), created_at: z.number() });
 
-export async function exportAccount(db: SqlDatabase, userId: string, now: number): Promise<DataExport> {
+/** The portraits themselves, each as a `data:` address that a browser opens. */
+async function portraitsOf(studio: PilotStudio | null, userId: string, rows: Record<string, unknown>[]): Promise<unknown[]> {
+  return Promise.all(
+    rows.map(async (raw) => {
+      const row = pictureRowSchema.parse(raw);
+      const picture = (await studio?.read(userId, row.picture_id)) ?? null;
+      const image = picture === null ? null : `data:image/webp;base64,${btoa(Array.from(new Uint8Array(picture), (b) => String.fromCharCode(b)).join(''))}`;
+      return { style: row.style, created_at: row.created_at, image };
+    }),
+  );
+}
+
+export type DataExport = Record<keyof typeof QUERIES | 'sessions' | 'portraits', unknown> & { readonly exportedAt: number };
+
+export async function exportAccount({ db, studio }: Pick<Deps, 'db' | 'studio'>, userId: string, now: number): Promise<DataExport> {
   const entries = await Promise.all(
     Object.entries(QUERIES).map(async ([name, sql]) => [name, (await db.prepare(sql).bind(userId).all()).results] as const),
   );
@@ -37,6 +53,8 @@ export async function exportAccount(db: SqlDatabase, userId: string, now: number
       .bind(userId)
       .all()
   ).results.map(({ id_hash: idHash, ...rest }) => ({ id: typeof idHash === 'string' ? publicSessionId(idHash) : null, ...rest }));
+  const pictures = await db.prepare('SELECT style, picture_id, created_at FROM pilot_pictures WHERE user_id = ? ORDER BY style').bind(userId).all();
+  const portraits = await portraitsOf(studio, userId, pictures.results);
   const data = Object.fromEntries(entries) as Record<keyof typeof QUERIES, unknown[]>;
-  return { exportedAt: now, ...data, sessions };
+  return { exportedAt: now, ...data, sessions, portraits };
 }

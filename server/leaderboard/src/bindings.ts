@@ -19,6 +19,10 @@ export interface Env {
   readonly SMTP_PASSWORD?: string;
   /** Secret; encrypts staff TOTP secrets. Without it staff tools stay off. */
   readonly MFA_KEY?: string;
+  /** Pilot portraits: painting, WebP and storage. Without all three they stay off. */
+  readonly AI?: Ai;
+  readonly IMAGES?: ImagesBinding;
+  readonly PORTRAITS?: R2Bucket;
 }
 
 /** Compile-time proof that D1 fits the port the services depend on. */

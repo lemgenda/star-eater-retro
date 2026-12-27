@@ -1,0 +1,287 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import traits from '../../../data/pilot-traits.json' with { type: 'json' };
+import { errorResponseSchema } from '../../../shared/leaderboard-contract.ts';
+import { PILOTS_PER_DAY, PORTRAIT_WAIT_MS, pilotStatusSchema, type PilotStatus } from '../../../shared/pilot-contract.ts';
+import { drawPilot, pilotTraitsSchema, portraitPrompt } from '../src/accounts/pilot-words.ts';
+import { NEURONS_PER_DAY, NEURONS_PER_PICTURE } from '../src/accounts/pilots.ts';
+import type { PilotStudio } from '../src/env.ts';
+import { cleanup } from '../src/services/cleanup.ts';
+import { pilotStudio, type StudioBindings } from '../src/services/pilot-studio.ts';
+import { harness, PASSWORD, type Harness } from './helpers/account-harness.ts';
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** A studio that paints the number of the picture and remembers what it was asked for. */
+class FakeStudio implements PilotStudio {
+  readonly asked: { prompt: string; px: number }[] = [];
+  readonly files = new Map<string, ArrayBuffer>();
+  /** Runs while a picture is being made. */
+  meanwhile: () => Promise<void> = () => Promise.resolve();
+
+  async paint(prompt: string, px: number): Promise<ArrayBuffer> {
+    this.asked.push({ prompt, px });
+    await this.meanwhile();
+    return Uint8Array.of(this.asked.length).buffer;
+  }
+
+  keep(userId: string, pictureId: string, picture: ArrayBuffer): Promise<void> {
+    this.files.set(`${userId}/${pictureId}`, picture);
+    return Promise.resolve();
+  }
+
+  read(userId: string, pictureId: string): Promise<ArrayBuffer | null> {
+    return Promise.resolve(this.files.get(`${userId}/${pictureId}`) ?? null);
+  }
+
+  remove(userId: string, pictureId: string): Promise<void> {
+    this.files.delete(`${userId}/${pictureId}`);
+    return Promise.resolve();
+  }
+
+  clear(userId: string, except: string | null): Promise<void> {
+    for (const key of [...this.files.keys()]) {
+      if (key.startsWith(`${userId}/`) && key !== `${userId}/${except ?? ''}`) this.files.delete(key);
+    }
+    return Promise.resolve();
+  }
+}
+
+let h: Harness;
+let studio: FakeStudio;
+
+const status = async (res: Response | Promise<Response>): Promise<PilotStatus> => pilotStatusSchema.parse(await (await res).json());
+const refusal = async (res: Response): Promise<string> => `${String(res.status)} ${errorResponseSchema.parse(await res.json()).error}`;
+const newPilot = (style = 'retro'): Promise<Response> => h.call('POST', '/me/avatar', { style });
+const addPicture = (style: string): Promise<Response> => h.call('POST', '/me/avatar/pictures', { style });
+const spent = (): number => Number(h.db.raw.exec('SELECT COALESCE(SUM(neurons), 0) FROM portrait_days')[0]?.values[0]?.[0]);
+
+/** What a refused or failed picture logs is part of the test, not of its output. */
+async function quietly(run: () => Promise<void>): Promise<void> {
+  const error = vi.spyOn(console, 'error').mockReturnValue(undefined);
+  try {
+    await run();
+    expect(error).toHaveBeenCalled();
+  } finally {
+    error.mockRestore();
+  }
+}
+
+beforeEach(async () => {
+  h = await harness();
+  studio = new FakeStudio();
+  Object.assign(h.deps, { studio });
+  await h.signUp();
+});
+
+describe('pilot portraits', () => {
+  it('starts without a pilot and draws one in the style on show', async () => {
+    expect(await status(h.call('GET', '/me/avatar'))).toEqual({ ready: true, left: PILOTS_PER_DAY, pilot: false, pictures: {} });
+    const drawn = await status(newPilot());
+    expect(drawn).toMatchObject({ ready: true, left: PILOTS_PER_DAY - 1, pilot: true });
+    expect(Object.keys(drawn.pictures)).toEqual(['retro']);
+    expect(studio.asked[0]?.px).toBe(32);
+    expect(studio.asked[0]?.prompt).toContain('8-bit pixel art');
+    const picture = await h.call('GET', `/me/avatar/pictures/${drawn.pictures.retro ?? ''}`);
+    expect(picture.headers.get('content-type')).toBe('image/webp');
+    expect(picture.headers.get('cache-control')).toContain('immutable');
+    expect(new Uint8Array(await picture.arrayBuffer())).toEqual(Uint8Array.of(1));
+  });
+
+  it('paints the same pilot once in another style without costing a new pilot', async () => {
+    const first = await status(newPilot());
+    const second = await status(addPicture('modern'));
+    expect(second.left).toBe(first.left);
+    expect(second.pictures.retro).toBe(first.pictures.retro);
+    expect(studio.asked[1]).toEqual({ px: 512, prompt: expect.stringContaining('flat vector') as string });
+    const pilotOf = (i: number): string => studio.asked[i]?.prompt.split(', ').slice(0, -5).join() ?? '';
+    expect(pilotOf(1)).toContain(pilotOf(0).slice(0, 40));
+    expect(await status(addPicture('modern'))).toEqual(second);
+    expect(studio.asked).toHaveLength(2);
+  });
+
+  it('takes the pictures of the old pilot away with a new one', async () => {
+    const old = await status(newPilot());
+    await addPicture('modern');
+    const next = await status(newPilot());
+    expect(Object.keys(next.pictures)).toEqual(['retro']);
+    expect(studio.files.size).toBe(1);
+    expect(await refusal(await h.call('GET', `/me/avatar/pictures/${old.pictures.retro ?? ''}`))).toBe('404 notFound');
+  });
+
+  it('gives three new pilots a day, counted in UTC', async () => {
+    for (let i = 0; i < PILOTS_PER_DAY; i++) expect((await newPilot()).status).toBe(200);
+    const res = await newPilot();
+    expect(res.headers.get('retry-after')).toBe(String(12 * 60 * 60));
+    expect(await refusal(res)).toBe('429 rateLimited');
+    expect((await addPicture('modern')).status).toBe(200);
+    h.deps.clock += DAY_MS;
+    expect((await status(newPilot())).left).toBe(PILOTS_PER_DAY - 1);
+  });
+
+  it('gives the try back when the picture fails, and frees the place', async () => {
+    studio.meanwhile = () => Promise.reject(new Error('model down'));
+    await quietly(async () => {
+      expect(await refusal(await newPilot())).toBe('503 unavailable');
+    });
+    studio.meanwhile = () => Promise.resolve();
+    expect(await status(h.call('GET', '/me/avatar'))).toMatchObject({ left: PILOTS_PER_DAY, pilot: false });
+    // The model may have charged for it, so the neurons stay counted.
+    expect(spent()).toBe(NEURONS_PER_PICTURE);
+    expect((await newPilot()).status).toBe(200);
+  });
+
+  it('never spends more than the free neurons of a day', async () => {
+    await newPilot();
+    h.db.raw.run('UPDATE portrait_days SET neurons = ?', [NEURONS_PER_DAY - NEURONS_PER_PICTURE]);
+    expect((await newPilot()).status).toBe(200);
+    expect(spent()).toBe(NEURONS_PER_DAY);
+    expect(await status(h.call('GET', '/me/avatar'))).toMatchObject({ ready: false, pilot: true, left: 1 });
+    expect(await refusal(await newPilot())).toBe('503 unavailable');
+    expect(studio.asked).toHaveLength(2);
+    expect(spent()).toBe(NEURONS_PER_DAY);
+    h.deps.clock += DAY_MS;
+    expect((await newPilot()).status).toBe(200);
+    expect((await cleanup(h.db, h.deps.clock)).portraitDays).toBe(1);
+  });
+
+  it('makes one picture at a time for each player', async () => {
+    let inside = '';
+    studio.meanwhile = async () => {
+      inside = await refusal(await newPilot());
+    };
+    expect((await newPilot()).status).toBe(200);
+    expect(inside).toBe('409 conflict');
+    expect(studio.asked).toHaveLength(1);
+  });
+
+  it('drops a picture that comes after its place was given away', async () => {
+    studio.meanwhile = async () => {
+      studio.meanwhile = () => Promise.resolve();
+      h.deps.clock += PORTRAIT_WAIT_MS;
+      expect((await newPilot()).status).toBe(200);
+    };
+    expect(await refusal(await newPilot())).toBe('409 conflict');
+    expect(studio.files.size).toBe(1);
+    expect(await status(h.call('GET', '/me/avatar'))).toMatchObject({ left: PILOTS_PER_DAY - 1, pilot: true });
+  });
+
+  it('refuses a locked style, words from the player, a missing pilot and a guest', async () => {
+    expect(await refusal(await newPilot('futuristic'))).toBe('403 forbidden');
+    expect(await refusal(await h.call('POST', '/me/avatar', { style: 'retro', prompt: 'anything' }))).toBe('400 badRequest');
+    expect(await refusal(await addPicture('retro'))).toBe('404 notFound');
+    h.cookie = '';
+    expect(await refusal(await newPilot())).toBe('401 unauthorized');
+    expect(studio.asked).toHaveLength(0);
+  });
+
+  it('says so when the services are not set up', async () => {
+    Object.assign(h.deps, { studio: null });
+    expect((await status(h.call('GET', '/me/avatar'))).ready).toBe(false);
+    expect(await refusal(await newPilot())).toBe('503 unavailable');
+  });
+
+  it('shows a picture to its owner only', async () => {
+    const { pictures } = await status(newPilot());
+    await h.signUp('other@example.com', 'Other');
+    expect(await refusal(await h.call('GET', `/me/avatar/pictures/${pictures.retro ?? ''}`))).toBe('404 notFound');
+  });
+
+  it('keeps the new pilot when the old pictures cannot be cleared', async () => {
+    studio.clear = () => Promise.reject(new Error('storage down'));
+    await quietly(async () => {
+      expect((await newPilot()).status).toBe(200);
+    });
+  });
+
+  it('is part of the data export and leaves with the account', async () => {
+    await newPilot();
+    const data = (await (await h.call('GET', '/me/export')).json()) as { pilot: { words: string }[]; portraits: { style: string; image: string }[] };
+    expect(data.pilot[0]?.words).toContain('as a space pilot');
+    expect(data.portraits).toEqual([expect.objectContaining({ style: 'retro', image: 'data:image/webp;base64,AQ==' })]);
+    expect((await h.call('DELETE', '/me', { password: PASSWORD })).status).toBe(200);
+    expect(studio.files.size).toBe(0);
+    expect(h.db.raw.exec('SELECT * FROM pilots UNION ALL SELECT user_id, style, pilot_id, 0, 0, 0 FROM pilot_pictures')).toEqual([]);
+  });
+});
+
+describe('drawing a pilot by lot', () => {
+  const pilots = Array.from({ length: 3000 }, (_, seed) => drawPilot(seed));
+  const of = (race: string): string[] => pilots.filter((p) => p.split(',')[0]?.includes(` ${race} as`));
+
+  it('has valid lists and draws the same pilot for the same seed', () => {
+    expect(pilotTraitsSchema.safeParse(traits).success).toBe(true);
+    expect(drawPilot(7)).toBe(pilots[7]);
+    expect(new Set(pilots).size).toBeGreaterThan(2990);
+    for (const race of ['human', 'alien', 'cyborg', 'robot']) expect(of(race).length).toBeGreaterThan(300);
+  });
+
+  it('leaves out what does not fit together', () => {
+    for (const pilot of pilots) {
+      expect(pilot).not.toMatch(/undefined|, ,/);
+      expect(pilot).not.toMatch(/(bald|shaved) head \w+ hair/);
+      if (pilot.includes('visor down')) expect(pilot).not.toMatch(/ skin| hair\b|beard|mustache|scar |glasses/);
+      if (/female|androgynous/.test(pilot)) expect(pilot).not.toMatch(/beard|mustache|goatee|sideburns|clean-shaven/);
+    }
+    for (const robot of of('robot')) expect(robot).not.toMatch(/ skin| hair\b|beard/);
+    for (const human of [...of('human'), ...of('cyborg')]) {
+      expect(human).not.toMatch(/horns|tentacles|trunk|(red|green|blue|grey) skin/);
+      expect(traits.faceSpecial.filter((special) => human.includes(`, ${special},`)).length).toBeLessThan(2);
+    }
+  });
+
+  it('asks for each look in its own words, within the length the model takes', () => {
+    for (const pilot of pilots.slice(0, 200)) {
+      const prompts = (['retro', 'modern', 'futuristic'] as const).map((style) => portraitPrompt(pilot, style));
+      expect(new Set(prompts).size).toBe(3);
+      for (const prompt of prompts) expect(prompt.length).toBeLessThan(2048);
+    }
+  });
+});
+
+describe('the studio on Cloudflare', () => {
+  it('turns the JPEG of the model into a square WebP, and clears page by page', async () => {
+    const calls: unknown[] = [];
+    const pages: { objects: { key: string }[]; truncated: boolean; cursor?: string }[] = [
+      { objects: [{ key: 'u/a.webp' }, { key: 'u/b.webp' }], truncated: true, cursor: 'next' },
+      { objects: [{ key: 'u/c.webp' }], truncated: false },
+    ];
+    let image: string | undefined = btoa('jpeg');
+    const made = pilotStudio({
+      AI: { run: (model, input) => (calls.push([model, input]), Promise.resolve(image === undefined ? {} : { image })) },
+      IMAGES: {
+        input: (stream) => {
+          expect(stream).toBeInstanceOf(ReadableStream);
+          const transformer: ReturnType<StudioBindings['IMAGES']['input']> = {
+            transform: (options) => (calls.push(options), transformer),
+            output: (options) => (calls.push(options), Promise.resolve({ response: () => new Response('webp') })),
+          };
+          return transformer;
+        },
+      },
+      PORTRAITS: {
+        put: (key, _, options) => (calls.push([key, options]), Promise.resolve(null)),
+        get: (key) => Promise.resolve(key === 'u/a.webp' ? new Response('kept') : null),
+        delete: (keys) => (calls.push(keys), Promise.resolve()),
+        list: (options) => (calls.push(options), Promise.resolve(pages.shift() ?? { objects: [], truncated: false })),
+      },
+    });
+
+    const picture = await made.paint('a pilot', 32);
+    expect(new TextDecoder().decode(picture)).toBe('webp');
+    expect(calls.splice(0)).toEqual([
+      ['@cf/black-forest-labs/flux-1-schnell', { prompt: 'a pilot', steps: 4 }],
+      { width: 32, height: 32, fit: 'cover' },
+      { format: 'image/webp', quality: 100 },
+    ]);
+    await made.keep('u', 'a', picture);
+    expect(calls.splice(0)).toEqual([['u/a.webp', { httpMetadata: { contentType: 'image/webp' } }]]);
+    expect(new TextDecoder().decode((await made.read('u', 'a')) ?? undefined)).toBe('kept');
+    expect(await made.read('u', 'z')).toBeNull();
+    await made.remove('u', 'a');
+    expect(calls.splice(0)).toEqual(['u/a.webp']);
+    await made.clear('u', 'b');
+    expect(calls).toEqual([{ prefix: 'u/' }, ['u/a.webp'], { prefix: 'u/', cursor: 'next' }, ['u/c.webp']]);
+    image = undefined;
+    await expect(made.paint('a pilot', 512)).rejects.toThrow('no picture');
+  });
+});

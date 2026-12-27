@@ -182,14 +182,28 @@ body[data-style="retro"] .holo :is(b, dd, h3, button) {
   overflow-wrap: anywhere;
 }
 
+.holo-person .holo-button {
+  margin-block-start: 6px;
+  text-wrap: balance;
+}
+
+.pilot-status {
+  color: var(--holo-note);
+}
+
+.pilot-status:empty {
+  display: none;
+}
+
 .holo-person .rank-icon {
   max-height: 28px;
 }
 
+/* A picture of 32 pixels stands on whole pixels here. */
 .profile-avatar {
   flex: none;
-  width: 48px;
-  height: 48px;
+  width: 98px;
+  height: 98px;
 }
 
 .avatar {
@@ -198,6 +212,10 @@ body[data-style="retro"] .holo :is(b, dd, h3, button) {
   height: 100%;
   border: 1px solid var(--holo-line);
   image-rendering: pixelated;
+}
+
+.is-smooth > .avatar {
+  image-rendering: auto;
 }
 
 .holo-badges {

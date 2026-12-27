@@ -7,6 +7,7 @@ import { createRun } from './routes/create-run.ts';
 import { getBoard } from './routes/get-board.ts';
 import * as gameSetup from './routes/game-setup.ts';
 import * as mfa from './routes/mfa.ts';
+import * as pilot from './routes/pilot.ts';
 import * as profile from './routes/profile.ts';
 import * as progress from './routes/progress.ts';
 import * as santa from './routes/santa.ts';
@@ -56,6 +57,10 @@ const ACCOUNT_ROUTES: readonly AccountRoute[] = [
   accountRoute('GET', '/me/sessions', profile.getSessions),
   accountRoute('DELETE', '/me/sessions/([0-9a-f]{16})', profile.deleteSession),
   accountRoute('GET', '/me/export', profile.exportData),
+  accountRoute('GET', '/me/avatar', pilot.getPilotStatus),
+  accountRoute('POST', '/me/avatar', pilot.newPilot),
+  accountRoute('POST', '/me/avatar/pictures', pilot.addPicture),
+  accountRoute('GET', `/me/avatar/pictures/(${UUID})`, pilot.getPicture),
   accountRoute('GET', '/profiles/([^/]{1,64})', profile.getPublicProfile),
   accountRoute('GET', '/me/progress', progress.getProgress),
   accountRoute('POST', '/me/progress', progress.postProgress),

@@ -30,6 +30,18 @@ database_name = "leaderboard"
 database_id = "95f7da46-d1b7-4177-a2f9-d89e184dbef6"
 migrations_dir = "migrations"
 
+# Pilot portraits (docs/accounts-setup.md, Section 6). The bucket must exist
+# before a deploy: npx wrangler r2 bucket create star-eater-portraits
+[ai]
+binding = "AI"
+
+[images]
+binding = "IMAGES"
+
+[[r2_buckets]]
+binding = "PORTRAITS"
+bucket_name = "star-eater-portraits"
+
 [triggers]
 crons = ["17 3 * * *"]
 

@@ -31,9 +31,22 @@ export interface AccountDeps {
   readonly mfaKey: string | null;
 }
 
+/** Makes and keeps the pilots' portraits. */
+export interface PilotStudio {
+  /** A square WebP of `px` pixels. */
+  paint(prompt: string, px: number): Promise<ArrayBuffer>;
+  keep(userId: string, pictureId: string, picture: ArrayBuffer): Promise<void>;
+  read(userId: string, pictureId: string): Promise<ArrayBuffer | null>;
+  remove(userId: string, pictureId: string): Promise<void>;
+  /** Take away every picture of a player but `except`. */
+  clear(userId: string, except: string | null): Promise<void>;
+}
+
 export interface Deps {
   readonly db: SqlDatabase;
   readonly accounts: AccountDeps | null;
+  /** Null while the portrait services are not set up; the game then shows the 8 x 8 creature. */
+  readonly studio: PilotStudio | null;
   readonly now: () => number;
   readonly uuid: () => string;
   readonly seed: () => number;

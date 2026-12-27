@@ -5,6 +5,7 @@
  */
 import type { Me, Profile, ProfileUpdate } from '../../../shared/accounts-contract.ts';
 import type { Locale } from '../../../shared/locales.ts';
+import type { VisualStyleId } from '../../../shared/visual-styles.ts';
 import { AccountsApi } from '../accounts/accounts-api.ts';
 import { AccountsError, type ApiTransport } from '../accounts/api-transport.ts';
 import { takeAuthLink } from '../accounts/auth-link.ts';
@@ -41,13 +42,14 @@ export class AccountBar {
   #notified: Me | null | undefined = undefined;
 
   /**
-   * `onChange` hears every sign-in and sign-out, for example to show admin
+   * `style` is the one on show. `onChange` hears every sign-in and sign-out, for example to show admin
    * play tools; `onProfile` hears the profile after a sign-in and every
    * profile load or save (null when signed out), for the ship's look.
    */
   constructor(
     apiBase: string,
     modals: ModalController,
+    style: () => VisualStyleId,
     onChange: (me: Me | null) => void = () => undefined,
     onProfile: (profile: Profile | null) => void = () => undefined,
   ) {
@@ -78,6 +80,7 @@ export class AccountBar {
     this.#profile = new ProfileDialog({
       api: this.#api,
       modals,
+      style,
       message: (text) => this.#dialogs.showMessage(text),
       onSignedOut: () => {
         this.#me = null;
@@ -131,6 +134,11 @@ export class AccountBar {
   /** Store a change of the profile, for example the presentation style (D-14); the Worker refuses one above the tier. */
   async saveProfile(update: ProfileUpdate): Promise<void> {
     this.#onProfile(await this.#api.updateProfile(update));
+  }
+
+  /** Another style is on show. */
+  restyle(): void {
+    this.#profile.restyle();
   }
 
   /** Emails follow the language chosen in Settings; null is no choice and changes nothing. */

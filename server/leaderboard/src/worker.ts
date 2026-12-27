@@ -4,11 +4,12 @@ import { connect } from 'cloudflare:sockets';
 import { ResendSender, type EmailSender } from './accounts/email.ts';
 import { SmtpSender, type SmtpSocket } from './accounts/smtp.ts';
 import { PBKDF2_ITERATIONS } from './accounts/passwords.ts';
-import type { AccountDeps, Deps } from './env.ts';
+import type { AccountDeps, Deps, PilotStudio } from './env.ts';
 import { handle } from './router.ts';
 import { cleanup } from './services/cleanup.ts';
 import { allowedOrigins } from './services/cors.ts';
 import { log } from './services/log.ts';
+import { pilotStudio } from './services/pilot-studio.ts';
 
 const fetcher = (input: string, init?: RequestInit): Promise<Response> => fetch(input, init);
 
@@ -48,10 +49,16 @@ function accounts(env: Env): AccountDeps | null {
   };
 }
 
+/** The portrait studio, or null until its three services are bound. */
+function studio({ AI, IMAGES, PORTRAITS }: Env): PilotStudio | null {
+  return AI === undefined || IMAGES === undefined || PORTRAITS === undefined ? null : pilotStudio({ AI, IMAGES, PORTRAITS });
+}
+
 function deps(env: Env): Deps {
   return {
     db: asSqlDatabase(env.DB),
     accounts: accounts(env),
+    studio: studio(env),
     now: () => Date.now(),
     uuid: () => crypto.randomUUID(),
     seed: () => crypto.getRandomValues(new Uint32Array(1))[0] ?? 0,

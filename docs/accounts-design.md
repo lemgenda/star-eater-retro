@@ -255,6 +255,9 @@ the canonical schema. Its tables:
 | `bans`                  | reason, author, expiry, lift time             |
 | `audit_log`             | every staff action                            |
 | `nickname_reservations` | released nicknames held for 30 days           |
+| `pilots`                | the pilot drawn by lot, day count (0017)      |
+| `pilot_pictures`        | which picture belongs to which style (0017)   |
+| `portrait_days`         | neurons spent on pictures each day (0017)     |
 | `santa_runs`            | the Santa Adventure run of each player (0016) |
 | `auth_attempts`         | failed logins and sent emails, for limits     |
 
@@ -413,6 +416,10 @@ best streak is kept. The day boundary is a single time zone (Decision 8).
 | `GET /me/stats`                 | full       | Stats, streak, badges       |
 | `POST /me/stats`                | full       | Add stat deltas             |
 | `PUT /me/achievements/showcase` | full       | Badges shown on the profile |
+| `GET /me/avatar`                | full       | Pilot, tries left, pictures |
+| `POST /me/avatar`               | full       | A new pilot, by lot         |
+| `POST /me/avatar/pictures`      | full       | The pilot in another style  |
+| `GET /me/avatar/pictures/:id`   | full       | One own picture (WebP)      |
 | `GET /profiles/:nickname`       | anyone     | Public profile              |
 | `GET /santa`                    | invited    | Lives, skill, event board   |
 | `POST /santa/runs`              | invited    | Begin or go on with the run |
@@ -798,6 +805,20 @@ entry, like the Survival evolution.
 - The profile has no language choice (since v0.64.0). The account's
   `locale`, the language of its emails, follows the language chosen in
   Settings, on a change and on the next profile load.
+
+- **Pilot portraits (v0.92.0):** `routes/pilot.ts` with the contract
+  `shared/pilot-contract.ts`. A new pilot is drawn from
+  `data/pilot-traits.json` and kept as words (`pilots.words`), so it stays the
+  same person in every style; three a day (UTC). The player sends only the
+  style, which must be within the tier.
+  - One claim per player (`busy_until`, 60 s) lets one picture be made at a
+    time. The day's neurons are taken off before the model is asked and are not
+    given back; the try is counted only when the picture is stored.
+  - Pictures are in the R2 bucket `star-eater-portraits` under
+    `<user id>/<picture id>.webp`, handed out to their owner only. A new pilot
+    and the deletion of the account take them away; the data export holds them.
+  - The generated creature of `avatar_seed` stays for everyone without a pilot
+    and whenever the services are missing or used up.
 
 ### 15.9 Revision: password proofs for Workers Free
 
