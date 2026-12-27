@@ -42,7 +42,8 @@ objects, renamed 49 files without changing their bytes and added 162 images.
     and images generated with Gemini (Nano Banana 3). No licence is recorded.
     The film before the start screen was made in this project on 2026-12-26 from
     a picture the owner supplied and from drawings of the game: partially
-    verified, because the origin of that picture is not stated.
+    verified. The owner stated on 2026-12-27 that the picture was made with
+    Gemini.
 - Group: Modern
   - Files: 139
   - File types: 97 SVG, 42 WebP

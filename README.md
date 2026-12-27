@@ -36,6 +36,20 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.91.1] - 2026-12-27
+
+#### Features & Architecture (v0.91.1)
+
+- **[FEAT] Docs: Origin of the Picture in the Opening Film**
+  (`docs/assets/asset-provenance.json`, `docs/assets/asset-manifest.json`)
+  - **Mechanism**: the owner stated on 2026-12-27 that the battle picture was
+    made with Gemini. The record of `assets/video/opening.mp4` quotes it.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: the film stays `partially-verified` and
+    `needs-licence`: the statement was not checked independently and is not a
+    licence. This replaces the boundary of v0.91.0.
+  - **Status**: `ACTIVE`
+
 ### [v0.91.0] - 2026-12-27
 
 #### Features & Architecture (v0.91.0)

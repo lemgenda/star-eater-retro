@@ -713,7 +713,8 @@ picture and logo into Modern at 4 s and into Retro at 5.9 s.
 - [x] It plays once for each opening of the page. Any key, click, tap or gamepad
       button ends it; "Cut scenes" off and Reduce motion leave it out.
 - [x] Tests, a check in the browser gate, manuals, specification and inventory.
-- [ ] Owner: the origin of the picture, for the asset register.
+- [x] Origin of the picture for the asset register: made with Gemini (owner,
+      2026-12-27).
 
 ## 4. Not planned
 
