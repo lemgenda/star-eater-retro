@@ -44,6 +44,7 @@
 <ul>
 <li>Your email address, the nickname you choose and a salted, slow hash of your password. We never store the password itself.</li>
 <li>Your profile choices: the language of your emails, which follows the language of the game, whether your profile is public, avatar, ship appearance (colours, a Modern ship or a fixed Futuristic design, and the colour or effect of each weapon) and the game style you chose.</li>
+<li>If you press <strong>New pilot</strong>: the pilot drawn by lot for you (a line of English words such as hair, headgear and suit), its portrait in each style you use, when each was made and how many you drew that day.</li>
 <li>Game progress, saves and play statistics such as kills, shots, pickups per game mode and time played. Survival runs and their scores are linked to your account. If our staff give you a rank, we store that rank too.</li>
 <li>Whether you hold a nickname token. If you play the seasonal event Santa Adventure: your run, its lives and the Presents you collected. The board of the event shows your nickname, Presents and level to those who can play it.</li>
 <li>Records of your sign-up confirmations, with a one-way hash of the network address used.</li>
@@ -62,10 +63,10 @@
 </ul>
 </section>
 <section id="share" aria-labelledby="share-h"><h2 id="share-h">6. Who else sees it</h2>
-<p>The service runs on Cloudflare. Emails are sent through an email provider chosen by the owner. Your password never leaves your browser: the page turns it into a proof first, and only the proof reaches the server. When you choose a password, your browser sends the first 5 characters of its SHA-1 hash to the Pwned Passwords service to check it against known breaches. Nicknames and scores on the shared leaderboard are public. Your profile is public only if you choose so.</p>
+<p>The service runs on Cloudflare. Pilot portraits are painted by an AI model on the same service (Workers AI, FLUX.1 [schnell]). It gets only words drawn by lot from fixed lists, never your name, your email address or anything you wrote. Only you see your portrait. Emails are sent through an email provider chosen by the owner. Your password never leaves your browser: the page turns it into a proof first, and only the proof reaches the server. When you choose a password, your browser sends the first 5 characters of its SHA-1 hash to the Pwned Passwords service to check it against known breaches. Nicknames and scores on the shared leaderboard are public. Your profile is public only if you choose so.</p>
 </section>
 <section id="rights" aria-labelledby="rights-h"><h2 id="rights-h">7. Your rights</h2>
-<p>You may get a copy of your data, correct it, or delete your account. The profile page has <strong>Download my data</strong> and <strong>Delete account</strong>; editing the profile corrects it. Deleting removes your profile, saves, statistics and sign-ins at once; the remaining account record is removed after 30 days, and leaderboard scores stay under a neutral label. You may also complain to the Croatian data protection authority (AZOP).</p>
+<p>You may get a copy of your data, correct it, or delete your account. The profile page has <strong>Download my data</strong> and <strong>Delete account</strong>; editing the profile corrects it. Deleting removes your profile, portraits, saves, statistics and sign-ins at once; the remaining account record is removed after 30 days, and leaderboard scores stay under a neutral label. You may also complain to the Croatian data protection authority (AZOP).</p>
 </section>
 <section id="cookies" aria-labelledby="cookies-h"><h2 id="cookies-h">8. Cookies</h2>
 <p>When you sign in, the game sets one strictly necessary cookie that keeps you signed in. It cannot be read by the page's scripts. There are no analytics or advertising cookies, so the game asks for no cookie consent.</p>
