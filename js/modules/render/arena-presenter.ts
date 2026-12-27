@@ -11,7 +11,7 @@ import { HazardHatch } from './hazard-hatch.ts';
 import { arenaFont, DANGER, type DrawFrame, type Presenter, TELEGRAPH } from './presenter.ts';
 import type { SpriteCache } from './sprite-cache.ts';
 
-/** The grid only: the starfield is CSS layers behind the transparent canvas. */
+/** The grid only: the starfield is a canvas of its own behind this transparent one. */
 export function drawGrid(ctx: CanvasRenderingContext2D, w: number, h: number): void {
   ctx.strokeStyle = 'rgba(80, 90, 160, 0.12)';
   ctx.lineWidth = 1;

@@ -1,14 +1,17 @@
 /**
- * CSS parallax for all three visual styles. Retro and Futuristic compose six
- * authored tile cells; Modern has its own module (`modern-background.ts`). Stars, gas and galaxy-object layers move at increasing parallax speeds.
- * Their black WebP backgrounds are removed visually with screen blending. The
- * space objects are transparent sprites, one per file: every WebP in a style's
- * `spawnable-objects/` folder joins the random pick.
+ * The parallax background of all three styles: picks the pictures of a level,
+ * and moves the layers against the ship. Stars, gas and galaxies have black
+ * backgrounds, which blending removes. The space objects are transparent
+ * sprites, one per file: every WebP in a style's `spawnable-objects/` folder
+ * joins the random pick. `background-canvas.ts` draws them.
  */
+import { DEFAULT_VISUAL_STYLE, VISUAL_STYLE_IDS, type VisualStyleId } from '../../../shared/visual-styles.ts';
 import type { World } from '../world/types.ts';
-import { ModernBackground } from './modern-background.ts';
+import { BackgroundCanvas, type BackgroundOptions } from './background-canvas.ts';
+import type { Composition } from './background-layers.ts';
+import { modernComposition } from './modern-background.ts';
 import { choose, randomCells, randomIndex, shuffled } from './random-pick.ts';
-import { TileBackground } from './tile-background.ts';
+import { tileComposition } from './tile-background.ts';
 
 const fileName = (path: string): string => path.slice(path.lastIndexOf('/') + 1);
 
@@ -78,78 +81,87 @@ function assetUrl(name: string): string {
   return url;
 }
 
-/** A new background arrives one layer every so many frames, a quarter of a second in all. */
-const FRAMES_PER_LAYER = 3;
+function futuristicComposition(): Composition {
+  const url = (name: string | null): string | null => (name === null ? null : assetUrl(name));
+  return tileComposition('futuristic', generateBackgroundLayout().map((tile) => ({
+    base: url(tile.base), stars: url(tile.stars), gas: url(tile.gas), galaxy: url(tile.galaxy), object: url(tile.object),
+  })));
+}
+
+function retroComposition(): Composition {
+  const url = (names: readonly string[]): string => {
+    const name = choose(names, Math.random);
+    const found = RETRO_URL_BY_NAME.get(name);
+    if (found === undefined) throw new Error(`Missing Retro background asset: ${name}`);
+    return found;
+  };
+  const bases = shuffled(RETRO_BASE_TILES, Math.random).slice(0, 6);
+  const gasCells = randomCells(bases.length, 0.65, Math.random);
+  const galaxyCells = randomCells(bases.length, 0.5, Math.random);
+  return tileComposition('retro', bases.map((base, cell) => ({
+    base: url([base]),
+    stars: url(RETRO_STAR_TILES),
+    gas: gasCells.has(cell) ? url(RETRO_GAS_TILES) : null,
+    galaxy: galaxyCells.has(cell) ? url(RETRO_GALAXY_TILES) : null,
+    object: galaxyCells.has(cell) ? url(RETRO_OBJECTS) : null,
+  })));
+}
+
+const COMPOSE: Readonly<Record<VisualStyleId, () => Composition>> = {
+  retro: retroComposition,
+  modern: () => modernComposition(),
+  futuristic: futuristicComposition,
+};
 
 export class Parallax {
   readonly #root: HTMLElement;
-  readonly #retro: TileBackground;
-  readonly #modern: ModernBackground;
-  readonly #futuristic: TileBackground;
+  readonly #background: BackgroundCanvas;
   #x = 0;
   #y = 0;
-  #level: number | null = null;
-  /** What is still to change for this level, one entry for each layer. */
-  #waiting: (() => void)[] = [];
-  #frame = 0;
+  #level = 0;
+  #style: VisualStyleId;
+  /** What each style shows at this level, once it was worn there. */
+  #compositions = new Map<VisualStyleId, Composition>();
 
-  constructor(root: HTMLElement) {
+  constructor(root: HTMLElement, options?: BackgroundOptions) {
     this.#root = root;
-    this.#futuristic = new TileBackground(root, 'futuristic', { stars: 5, gas: 13, galaxy: 25, object: 25 });
-    this.#retro = new TileBackground(root, 'retro', { stars: 5, gas: 15, galaxy: 25, object: 25 });
-    this.#modern = new ModernBackground(root);
-    this.#startLevel(0);
-    for (const change of this.#waiting) change();
-    this.#waiting = [];
+    this.#background = new BackgroundCanvas(root, options);
+    this.#style = this.#worn();
+    this.#show(true);
   }
 
+  /** Follows the style, the level and the ship. */
   update(world: World | null): void {
+    const style = this.#worn();
+    const level = world?.run.level ?? this.#level;
+    const restyled = style !== this.#style;
+    if (level !== this.#level) this.#compositions.clear();
+    if (restyled || level !== this.#level) {
+      this.#style = style;
+      this.#level = level;
+      this.#show(restyled);
+    }
     if (world === null) return;
-    if (world.run.level !== this.#level) this.#startLevel(world.run.level);
-    else if (this.#waiting.length > 0 && this.#frame++ % FRAMES_PER_LAYER === 0) this.#waiting.shift()?.();
     const { width, height } = world.config.rules.arena;
-    const x = (world.player.pos.x / width) * 2 - 1;
-    const y = (world.player.pos.y / height) * 2 - 1;
+    const still = this.#root.ownerDocument.body.classList.contains('reduced-motion');
+    const x = still ? 0 : (world.player.pos.x / width) * 2 - 1;
+    const y = still ? 0 : (world.player.pos.y / height) * 2 - 1;
     if (Math.abs(x - this.#x) < 0.004 && Math.abs(y - this.#y) < 0.004) return;
     this.#x = x;
     this.#y = y;
-    for (const background of [this.#retro, this.#modern, this.#futuristic]) background.move(x, y);
+    this.#background.move(x, y);
   }
 
-  #retroChange(): (() => void)[] {
-    const pick = <T,>(items: readonly T[]): T => items[Math.floor(Math.random() * items.length)] as T;
-    const url = (name: string): string => {
-      const found = RETRO_URL_BY_NAME.get(name);
-      if (found === undefined) throw new Error(`Missing Retro background asset: ${name}`);
-      return found;
-    };
-    const bases = shuffled(RETRO_BASE_TILES, Math.random).slice(0, 6);
-    const gasCells = randomCells(bases.length, 0.65, Math.random);
-    const galaxyCells = randomCells(bases.length, 0.5, Math.random);
-    return this.#retro.change(bases.map((base, cell) => ({
-      base: url(base),
-      stars: url(pick(RETRO_STAR_TILES)),
-      gas: gasCells.has(cell) ? url(pick(RETRO_GAS_TILES)) : null,
-      galaxy: galaxyCells.has(cell) ? url(pick(RETRO_GALAXY_TILES)) : null,
-      object: galaxyCells.has(cell) ? url(pick(RETRO_OBJECTS)) : null,
-    })));
+  /** The style on the page. */
+  #worn(): VisualStyleId {
+    const named = this.#root.ownerDocument.body.dataset['style'];
+    return VISUAL_STYLE_IDS.find((style) => style === named) ?? DEFAULT_VISUAL_STYLE;
   }
 
-  /** Pick the pictures of a level. They are shown layer by layer: all at once held up the first frames of the level. */
-  #startLevel(level: number): void {
-    this.#level = level;
-    this.#root.dataset['backgroundLevel'] = String(level);
-    const url = (name: string | null): string | null => (name === null ? null : assetUrl(name));
-    const changes = [this.#retroChange(), this.#modern.change(), this.#futuristic.change(generateBackgroundLayout().map((tile) => ({
-      base: assetUrl(tile.base),
-      stars: assetUrl(tile.stars),
-      gas: url(tile.gas),
-      galaxy: url(tile.galaxy),
-      object: url(tile.object),
-    })))];
-    this.#frame = 0;
-    this.#waiting = (changes[0] ?? []).map((_, layer) => () => {
-      for (const style of changes) style[layer]?.();
-    });
+  #show(atOnce: boolean): void {
+    this.#root.dataset['backgroundLevel'] = String(this.#level);
+    const composition = this.#compositions.get(this.#style) ?? COMPOSE[this.#style]();
+    this.#compositions.set(this.#style, composition);
+    this.#background.show(composition, atOnce);
   }
 }

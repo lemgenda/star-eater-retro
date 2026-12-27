@@ -36,6 +36,50 @@ cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
 
+### [v0.95.3] - 2026-12-27
+
+#### Features & Architecture (v0.95.3)
+
+- **[FEAT] UI: The Starfield on One Canvas**
+  (`js/modules/ui/background-canvas.ts`, `js/modules/ui/layer-painter.ts`,
+  `js/modules/ui/background-layers.ts`)
+  - **Mechanism**: `tileComposition` and `modernComposition` say which pictures
+    a level shows, and where; `paintLayer` paints each of the five layers once;
+    a frame puts the five together on `.starfield-canvas`, and only when the
+    ship has moved.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: pictures, places, dimming, blending and speeds are
+    those of v0.95.2. Only the pictures of the style on the page are loaded. The
+    canvas is at most 1920 pixels across. `data-pictures` holds the number of
+    pictures of each layer, for the browser gate.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.95.3)
+
+- **[PATHOLOGY-NEW] The Starfield Halved the Frame Rate in Large Windows**
+  (`css/components/starfield.css`, `js/modules/ui/background-canvas.ts`)
+  - **Symptom / Recognition**: the empty Futuristic arena in a window of
+    1900x960 ran at 28 frames a second on an Intel UHD 630, and at 60 without
+    the starfield.
+  - **Root Cause**: three layers larger than the arena were page elements with
+    `mix-blend-mode: screen`; the browser blended them again in every frame.
+  - **Remediation**: one canvas, see above. The same scenes ran at 47 to 56
+    frames with the ship in motion.
+  - **Verification**: `tests/dom/parallax-background.test.ts`, "moves the layers
+    against the ship, the far ones slowest, and paints none again". Old and new
+    pictures were compared in all three styles: the mean difference is at most
+    2.1 of 255, from layers that now stand on whole pixels.
+- **[PATHOLOGY-NEW] Browser Gate Counted Modern Effects Before They Loaded**
+  (`scripts/validate-browser.ts`)
+  - **Symptom / Recognition**: "Modern effects render with interactive HUD
+    controls" failed in one run for `hr-HR` with 5 effect nodes; its picture
+    showed every effect.
+  - **Root Cause**: Modern loads `ModernObjectLayer` on demand. The gate counted
+    before it was there: 5 nodes instead of 35.
+  - **Remediation**: the gate waits for `.modern-object-layer`, and wants more
+    than 5 shapes of that layer besides.
+  - **Verification**: the same scenario, in both languages, in two runs.
+
 ### [v0.95.2] - 2026-12-27
 
 #### Features & Architecture (v0.95.2)

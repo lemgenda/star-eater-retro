@@ -82,7 +82,7 @@ mount point lies on the hull.
   more against the arena background.
 - **No background detail at projectile brightness.** The Futuristic
   style shows the still pictures at 44 % and the moving layers at 24 % or
-  less (`css/components/starfield.css`), so the whitest pixel of a picture
+  less (`js/modules/ui/tile-background.ts`), so the whitest pixel of a picture
   stays at least 1.5:1 darker than the dimmest projectile. Until v0.75.0 a
   second dimming to 40 % made the pictures nearly black on a phone.
 - **Glows do not hide hits.** Bloom stays inside the sprite canvas and
