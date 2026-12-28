@@ -412,8 +412,6 @@
               <button type="submit" class="holo-button is-main" value="resume" autofocus data-i18n="pause.resume">Resume</button>
               <button type="button" class="holo-button" id="pause-save" hidden><span data-i18n="slots.saveButton">Save game</span> <small id="pause-tokens"></small></button>
               <button type="button" class="holo-button" id="pause-settings" data-i18n="intro.settings">Settings</button>
-              <button type="button" class="holo-button" id="pause-report" hidden data-i18n="pause.report">Report a problem</button>
-              <button type="button" class="holo-button" id="pause-recording" hidden data-i18n="recording.save">Save play recording</button>
               <button type="submit" class="holo-button" value="quit" data-i18n="pause.quit">Quit to title</button>
             </div>
             <div class="holo-side">
@@ -423,6 +421,10 @@
                 <label for="pause-muted" data-i18n="settings.muted">Mute all sound</label>
                 <input id="pause-muted" name="muted" type="checkbox">
               </p>
+              <div class="pause-tests">
+                <button type="button" class="holo-button" id="pause-report" hidden data-i18n="pause.report">Report a problem</button>
+                <button type="button" class="holo-button" id="pause-recording" hidden data-i18n="recording.save">Save play recording</button>
+              </div>
               <p id="pause-saved" role="status"></p>
             </div>
           </div>

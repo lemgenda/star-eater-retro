@@ -53,6 +53,19 @@
   margin-block-start: 14px;
 }
 
+/* The keys of a tester in the pause window: side by side, so that a phone shows every key at once. */
+.pause-tests {
+  display: flex;
+  gap: 8px;
+  margin-block: 8px;
+}
+
+.pause-tests button {
+  flex: 1;
+  min-height: 48px;
+  padding-inline: 6px;
+}
+
 /* The folder of a tester: room between the hint and its button. */
 #staff-folder-form button {
   margin-block-start: 8px;
