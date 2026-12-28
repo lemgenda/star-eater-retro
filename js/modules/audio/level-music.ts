@@ -35,7 +35,9 @@ export class LevelMusic {
   /** Another run or level, or the same level again after a continue. */
   #isNew(world: World): boolean {
     if (world !== this.#world || world.run.level !== this.#level) return true;
-    return world.bosses.length > 0 && (this.#lead === null || !world.bosses.includes(this.#lead));
+    if (world.bosses.length === 0) return false;
+    // A beaten boss leaves the field, but its level goes on.
+    return this.#lead === null || (!this.#lead.defeated && !world.bosses.includes(this.#lead));
   }
 
   #begin(world: World): void {

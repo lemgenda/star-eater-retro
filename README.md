@@ -40,6 +40,22 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.100.1] - 2026-12-28
+
+#### Pathologies & Remediations (v0.100.1)
+
+- **[PATHOLOGY-NEW] The Theme of a Fallen Boss Could Play On**
+  (`js/modules/audio/level-music.ts`)
+  - **Symptom / Recognition**: found while reading the code: with several bosses
+    the music could stay on a boss that had already fallen.
+  - **Root Cause**: `LevelMusic` looks at the world once a frame and moved on
+    only when it saw `defeated`. The boss leaves the field on the next tick, so
+    a frame that ran several ticks saw neither.
+  - **Remediation**: a leading boss that is no longer on the field passes the
+    theme on as well.
+  - **Verification**: `tests/unit/level-music.test.ts`, "moves on also when the
+    fallen boss has left the field already".
+
 ### [v0.100.0] - 2026-12-28
 
 #### Features & Architecture (v0.100.0)

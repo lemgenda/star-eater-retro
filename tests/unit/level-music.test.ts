@@ -107,6 +107,19 @@ describe('music of a level', () => {
     expect(heard).toEqual([0, 1, 0, 0]);
   });
 
+  it('moves on also when the fallen boss has left the field already', () => {
+    const world = threeBosses();
+    const { smooth, follow } = listen();
+    follow(world);
+    const [fallen] = world.bosses;
+    if (fallen === undefined) throw new Error('expected a boss');
+    // A slow frame sees neither the defeat nor the tick after it.
+    fallen.defeated = true;
+    world.bosses = world.bosses.slice(1);
+    follow(world);
+    expect(smooth).toEqual([next]);
+  });
+
   it('moves on when the boss of the theme falls, and stays with the last one', () => {
     const world = threeBosses();
     const { smooth, follow } = listen();
