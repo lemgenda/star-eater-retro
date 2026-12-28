@@ -2,6 +2,7 @@
  * Plain-data entity and world state. Logic lives in systems, not here.
  * All timers are "remaining seconds" counters unless named `age`.
  */
+import type { DifficultyRules } from '../config/difficulty-schema.ts';
 import type { GameConfig } from '../config/game-config.ts';
 import type {
   BossAttackId,
@@ -576,7 +577,10 @@ export interface SpawnerState {
 }
 
 export interface World {
-  readonly config: GameConfig;
+  /** Its difficulty changes between levels, when `nextDifficulty` comes in. */
+  config: GameConfig;
+  /** Published while the run was under way: the next level takes it. */
+  nextDifficulty: DifficultyRules | null;
   readonly rng: Rng;
   readonly events: EventBus<GameEvents>;
   readonly options: SimulationOptions;

@@ -455,6 +455,10 @@ best streak is kept. The day boundary is a single time zone (Decision 8).
 | `GET /admin/game-setups`        | admin      | Latest 20 saved versions    |
 | `POST /admin/game-setups`       | admin      | Save a setup for the game   |
 | `POST .../:id/restore`          | admin      | Bring a version back        |
+| `GET /difficulty`               | anyone     | Published difficulty        |
+| `GET /admin/difficulty`         | admin      | Latest 20 versions          |
+| `POST /admin/difficulty`        | admin      | Publish a difficulty        |
+| `POST .../:id/restore`          | admin      | Bring a version back        |
 
 Request and response schemas go in `shared/accounts-contract.ts` (Zod),
 next to the leaderboard contract, so client and Worker cannot drift.
@@ -656,6 +660,13 @@ entry, like the Survival evolution.
   `game_setups`, migration `0015_game_setups.sql`) needs the `devTools` right
   and the second factor, is audited, and never changes or deletes an older
   version (`docs/architecture/ship-workbench.md`).
+- The difficulty panel of Survival (since v0.108.0, `sandbox/difficulty.html`)
+  works the same way: rows in `difficulty_presets` (migration
+  `0020_difficulty_presets.sql`) are never changed, and publishing needs the
+  `devTools` right and the second factor and is audited. The numbers and their
+  limits are `shared/difficulty-settings.ts`. A run under way asks after each
+  cleared level. "Test here" opens the game with the settings on show for a
+  practice run with Warp; only an admin gets it.
 - Admin test runs: Indestructible, Warp and Killer Ram in Staff tools
   (since v0.64.0), shown to admins after the second factor and applied
   from the next run. Warp's key opens a level box during

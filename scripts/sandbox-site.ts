@@ -2,6 +2,7 @@
 import { join } from 'node:path';
 import type { Page, Request } from 'playwright';
 import { gameSetup } from '../tests/helpers/game-setup.ts';
+import { sandboxDifficulty } from './sandbox-difficulty.ts';
 import { sandboxSounds } from './sandbox-sounds.ts';
 import { VISUAL_STYLE_IDS } from '../shared/visual-styles.ts';
 import { serveGameSetup } from './serve-game-setup.ts';
@@ -79,4 +80,5 @@ export async function sandboxSite(page: Page, origin: string, shots: string, che
   await page.goBack({ waitUntil: 'load' });
   await page.locator('a[href="./sounds.html"]').evaluate((link) => { (link as HTMLAnchorElement).click(); });
   await sandboxSounds(page, shots, check);
+  await sandboxDifficulty(page, origin, shots, check);
 }

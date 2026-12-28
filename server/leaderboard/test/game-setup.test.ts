@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { auditListSchema, mfaEnrolSchema } from '../../../shared/accounts-contract.ts';
-import { currentSetupSchema, setupListSchema, type GameSetup, type SetupVersion } from '../../../shared/game-setup.ts';
+import { currentSetupSchema, type GameSetup } from '../../../shared/game-setup.ts';
+import { versionListSchema, type SavedVersion } from '../../../shared/version-list.ts';
 import { purgeDeletedAccounts } from '../src/accounts/account-deletion.ts';
 import { fromBase32, stepAt, totpCode } from '../src/accounts/totp.ts';
 import { gameSetup } from '../../../tests/helpers/game-setup.ts';
@@ -19,7 +20,7 @@ async function signUpAs(role: 'player' | 'moderator' | 'admin', nickname: string
 
 const inUse = async (): Promise<GameSetup | null> => currentSetupSchema.parse(await (await h.call('GET', '/game-setup')).json()).setup;
 const save = (setup: unknown): Promise<Response> => h.call('POST', '/admin/game-setups', { setup });
-const versions = async (res: Response): Promise<SetupVersion[]> => setupListSchema.parse(await res.json()).versions;
+const versions = async (res: Response): Promise<SavedVersion[]> => versionListSchema.parse(await res.json()).versions;
 
 describe('the ship setup of the game', () => {
   beforeEach(async () => {

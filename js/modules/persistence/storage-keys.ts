@@ -18,6 +18,10 @@ export const STORAGE_KEYS = {
   endlessRun: 'star-eater:v1:endless-run',
   /** The ship setup admins saved for every player, as last seen (shared/game-setup.ts). */
   gameSetup: 'star-eater:v1:game-setup',
+  /** The difficulty of Survival admins published for every player, as last seen (shared/difficulty-settings.ts). */
+  difficulty: 'star-eater:v1:difficulty',
+  /** An admin's difficulty settings under test, from the panel in the sandbox. */
+  difficultyTest: 'star-eater:v1:difficulty-test',
   /** The player goes on although the game was not tested on this device (ui/device-notice.ts). */
   untestedDevice: 'star-eater:v1:untested-device',
 } as const;

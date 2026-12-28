@@ -169,6 +169,7 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
   const components = endless ? componentsFromHangar(config.endless, hangar) : noComponents();
   return {
     config,
+    nextDifficulty: null,
     rng,
     events: new EventBus<GameEvents>(),
     options: opts.options ?? { disableInversion: false },

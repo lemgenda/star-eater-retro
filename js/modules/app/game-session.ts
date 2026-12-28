@@ -4,6 +4,7 @@
  */
 import type { RunTicket } from '../../../shared/leaderboard-contract.ts';
 import type { TokenKind, TokenPurse } from '../../../shared/progress-contract.ts';
+import type { DifficultyRules } from '../config/difficulty-schema.ts';
 import type { GameConfig } from '../config/game-config.ts';
 import { StateMachine } from '../core/state-machine.ts';
 import type { FinishedRun, LeaderboardService, SubmitOutcome } from '../leaderboard/leaderboard-service.ts';
@@ -49,6 +50,8 @@ export interface SessionHooks {
   autosave?(point: SavePoint): void;
   /** A token for the account was picked up in a ranked run (design Section 6.2). */
   tokenCollected?(kind: TokenKind, world: World, ticket: RunTicket): void;
+  /** The difficulty a run starts with; left out, that of the game's own file. */
+  difficulty?(): DifficultyRules;
   /** Santa Adventure: a level begins, any perk chosen; the server keeps the run from here. */
   santaLevel?(snapshot: RunSnapshot): void;
 }
@@ -143,9 +146,10 @@ export class GameSession {
     const hangar = hangarForRun(this.#storage, this.#config.endless, runStartOf(opts.mode, opts.resume !== undefined));
     const bonusPerk = this.#bonusPerk();
     const tokens = opts.tokens === undefined || started.ticket === null || this.#practice ? {} : { tokens: opts.tokens };
+    const config = this.#runConfig();
     const world =
       opts.resume === undefined
-        ? startRun(this.#config, {
+        ? startRun(config, {
             seed: started.seed,
             mode: opts.mode,
             assist: opts.assist,
@@ -155,7 +159,7 @@ export class GameSession {
             ...(opts.startLevel === undefined ? {} : practiceStart(this.#config, opts.startLevel)),
             ...tokens,
           })
-        : restoreRun(this.#config, opts.resume, { seed: started.seed, options: opts.options, hangar, bonusPerk, ...tokens });
+        : restoreRun(config, opts.resume, { seed: started.seed, options: opts.options, hangar, bonusPerk, ...tokens });
     this.#begin(world);
   }
 
@@ -166,7 +170,7 @@ export class GameSession {
     this.#name = opts.name;
     this.#detach?.();
     this.#practice = false;
-    const world = restoreRun(this.#config, opts.snapshot, {
+    const world = restoreRun(this.#runConfig(), opts.snapshot, {
       seed: opts.ticket.seed,
       options: opts.options,
       hangar: hangarForRun(this.#storage, this.#config.endless, 'resume'),
@@ -206,6 +210,10 @@ export class GameSession {
     if (world.run.santa === null || this.fsm.state === 'over' || this.fsm.state === 'title') return false;
     world.player.lives = Math.max(1, Math.min(world.config.rules.player.maxLives, world.player.lives + count));
     return true;
+  }
+
+  #runConfig(): GameConfig {
+    return { ...this.#config, difficulty: this.#hooks.difficulty?.() ?? this.#config.difficulty };
   }
 
   #bonusPerk(): boolean {

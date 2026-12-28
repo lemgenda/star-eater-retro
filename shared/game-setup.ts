@@ -47,19 +47,3 @@ export function applyGameSetup({ appearance, flight }: GameSetup): void {
 
 /** GET /game-setup, what every player gets, and POST /admin/game-setups, to save it; null is the game's own files. */
 export const currentSetupSchema = z.object({ setup: gameSetupSchema.nullable() });
-
-/** GET /admin/game-setups and the answer to every change: newest first, the first is in use. */
-export const setupListSchema = z.object({
-  versions: z.array(
-    z.object({
-      id: z.int(),
-      by: z.string().nullable(),
-      createdAt: z.int(),
-      /** The version this one brought back. */
-      restoredFrom: z.int().nullable(),
-      /** The game's own files. */
-      original: z.boolean(),
-    }),
-  ),
-});
-export type SetupVersion = z.infer<typeof setupListSchema>['versions'][number];

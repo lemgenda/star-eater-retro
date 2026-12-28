@@ -20,7 +20,9 @@ export type AuditAction =
   | 'mfa-enrolled'
   | 'mfa-cleared'
   | 'setup-saved'
-  | 'setup-restored';
+  | 'setup-restored'
+  | 'difficulty-saved'
+  | 'difficulty-restored';
 
 export async function audit(
   db: SqlDatabase,

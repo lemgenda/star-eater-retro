@@ -40,6 +40,49 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.108.0] - 2026-12-28
+
+#### Features & Architecture (v0.108.0)
+
+- **[FEAT] Worker: Published Difficulty of Survival**
+  (`server/leaderboard/src/routes/difficulty.ts`,
+  `server/leaderboard/src/accounts/saved-versions.ts`,
+  `shared/difficulty-settings.ts`)
+  - **Mechanism**: admins publish 29 numbers of `data/difficulty.json`; the
+    newest row counts and no row is ever changed. The ship setup now uses the
+    same class `SavedVersions` and the same route code.
+  - **Control Planes**: `GET /difficulty`, `GET /admin/difficulty`,
+    `POST /admin/difficulty`, `POST /admin/difficulty/:id/restore`.
+  - **Invariants & Config**: `DIFFICULTY_LIMITS`; migration
+    `0020_difficulty_presets.sql`; audit actions `difficulty-saved` and
+    `difficulty-restored`; `devTools` right and second factor.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Config: A Run Takes Published Numbers From Its Next Level**
+  (`js/modules/config/published-difficulty.ts`,
+  `js/modules/endless/adaptive-level.ts`)
+  - **Mechanism**: `PublishedDifficulty` asks the server at the start and after
+    each cleared level of Survival, and sets `world.nextDifficulty`; `planFor`
+    takes it. The last answer stays on the device for playing offline.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: local storage keys `difficulty` and
+    `difficultyTest`. While `active` is false the game asks nothing.
+    `threatPoints` never pays more than the dearest enemy of the campaign.
+  - **Status**: `INACTIVE (Unwired)`
+
+- **[FEAT] Sandbox: Difficulty Panel**
+  (`sandbox/difficulty.html`, `sandbox/difficulty.ts`,
+  `sandbox/difficulty-forecast.ts`)
+  - **Mechanism**: sliders in five groups; a chart, the next five levels and the
+    enemies by threat are worked out with the rules of the game. "Test here"
+    opens the game with the settings on show as a practice run with Warp.
+  - **Control Planes**: the link "Survival difficulty" in the sandbox;
+    `#difficulty-publish`, `#difficulty-test`, `#difficulty-factory`,
+    `#difficulty-copy`, `#difficulty-import`.
+  - **Invariants & Config**: only an admin gets the settings under test; such a
+    run is never ranked or saved, and the stored Survival run stays.
+  - **Status**: `ACTIVE`
+
 ### [v0.107.0] - 2026-12-28
 
 #### Features & Architecture (v0.107.0)

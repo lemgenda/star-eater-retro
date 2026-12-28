@@ -21,6 +21,8 @@ import { MENU_THEME, playWhile, unlockOnFirstGesture, WINNER_THEME } from './mod
 import { SynthAudio } from './modules/audio/synth-audio.ts';
 import { spawnProjectile } from './modules/combat/spawn.ts';
 import { ApiTransport } from './modules/accounts/api-transport.ts';
+import type { DifficultyRules } from './modules/config/difficulty-schema.ts';
+import { DIFFICULTY_TEST_HASH, PublishedDifficulty } from './modules/config/published-difficulty.ts';
 import { useSavedSetup } from './modules/config/saved-setup.ts';
 import { ConfigError, loadConfig, type GameConfig } from './modules/config/game-config.ts';
 import { startLoop } from './modules/core/game-loop.ts';
@@ -137,6 +139,8 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
   const url = import.meta.env.VITE_LEADERBOARD_URL ?? '';
   // Before anything reads the ships.
   if (url !== '') await useSavedSetup(new ApiTransport(url), storage);
+  const difficulty = new PublishedDifficulty({ own: config.difficulty, transport: url === '' ? null : new ApiTransport(url), storage, test: location.hash === DIFFICULTY_TEST_HASH });
+  detach(difficulty.refresh(), 'difficulty.refreshRejected');
   let settings: Settings = loadSettings(storage);
   const dev = readDevOptions(location.search, import.meta.env.DEV || import.meta.env.MODE === 'browser-test');
   if (dev.invincible) logger.info('dev.invincible', { ranked: false });
@@ -217,6 +221,8 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
   // Accounts share the leaderboard Worker; without one the game stays local only.
   // Admin test options live in Staff tools; they count only for accounts with the devTools right.
   let adminAvailable = false;
+  /** Settings under test count only for an admin, in a practice run with level jumps. */
+  const testedDifficulty = (): DifficultyRules | null => (adminAvailable ? difficulty.tested : null);
   let cloud: CloudProgressView | null = null;
   let introName: IntroName | null = null;
   let santa: SantaDoor | null = null;
@@ -363,11 +369,13 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
         // The event keeps its own counts.
         world.run.santa === null ? stats.attach(world) : () => undefined,
         santa?.attach(world) ?? (() => undefined),
+        difficulty.attach(world),
       ];
       return () => {
         for (const off of offs) off();
       };
     },
+    difficulty: () => testedDifficulty() ?? difficulty.rules,
     gameOver(world, canContinue) {
       // The lives of the event come back tomorrow: no scene of a lost war.
       const scene = world.run.santa === null ? scenes.show('game-over') : Promise.resolve(false);
@@ -742,6 +750,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     campaignFinished: hasCampaignRewards,
     phone: () => intro.dataset['view'] !== 'desk',
     ready: usableName,
+    testing: () => testedDifficulty() !== null,
   }).wire();
   const openNested = (dialog: HTMLDialogElement): void => {
     detach(modals.open(dialog, { dismissable: true }), 'modal.openRejected');
@@ -816,7 +825,8 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     const admin = adminAvailable ? settings.adminPlay : NO_ADMIN_PLAY;
     const invincible = dev.invincible || admin.indestructible;
     // The dev ?invincible run has always allowed level jumps.
-    const warpAllowed = dev.invincible || admin.warp;
+    const testing = choice === 'endless' && testedDifficulty() !== null;
+    const warpAllowed = dev.invincible || admin.warp || testing;
     warp.enabled = warpAllowed;
     const startLevel = dev.startLevel;
     const parsed = playerNameSchema.safeParse(nameInput.value);
@@ -849,7 +859,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
       await title;
       return;
     }
-    const stored = choice === 'endless' ? loadEndlessRun(storage) : null;
+    const stored = choice === 'endless' && !testing ? loadEndlessRun(storage) : null;
     const introduced = stored === null && await scenes.show('main-intro');
     await session.start({
       mode: choice === 'endless' ? 'endless' : 'campaign',
