@@ -105,13 +105,13 @@ of the game itself.
 
 ## Futuristic images that the game does not show
 
-`assets/images/styles/futuristic/` holds 269 files. The game loads the six
+`assets/images/styles/futuristic/` holds 273 files. The game loads the six
 chassis sheets, the 21 boss and enemy sprites, the 18 space objects, the 25
 background tiles, 26 collectables, 12 projectile sheets, eight enemy beams, four
 player beams, six ion bursts, two explosion strips, 13 boss effects, 48 HUD
-elements, two mode icons, five mission icons, 25 hangar images, the 40 pictures
-of the cockpit (the background, 37 button images and two switches), the two shapes
-of the logo and the popup frame: 264 files. The other five are icons of later
+elements, four role icons, two mode icons, five mission icons, 25 hangar images,
+the 40 pictures of the cockpit (the background, 37 button images and two
+switches), the two shapes of the logo and the popup frame: 268 files. The other five are icons of later
 game modes.
 
 Files that nothing used were deleted on 2026-12-26 at the request of the owner,
