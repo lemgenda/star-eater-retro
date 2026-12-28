@@ -5,17 +5,35 @@ import type { StaffApi } from '../accounts/staff-api.ts';
 import { byId, make, setText } from './dom.ts';
 import type { HoloPages } from './holo/holo-pages.ts';
 import { getLocale, t } from './i18n.ts';
+import { saveFile } from './save-file.ts';
+import { teamRow } from './staff-team-view.ts';
 import { duration } from './stats-panel.ts';
 import { surveyWords } from './survey-window.ts';
 
 type Report = ReportListing['reports'][number];
-type Api = Pick<StaffApi, 'reports' | 'markReport' | 'surveyResults'>;
+type Api = Pick<StaffApi, 'reports' | 'markReport' | 'surveyResults' | 'testers'>;
 type Guard = (errorId: string, action: () => Promise<void>) => void;
 
 const write = (id: string, text: string): void => {
   setText(byId(id, HTMLElement), text);
 };
 const dateOf = (time: number): string => new Intl.DateTimeFormat(getLocale(), { dateStyle: 'medium' }).format(new Date(time));
+
+/** Quoted for a spreadsheet; a line that starts like a formula stays a text. */
+const cell = (text: string): string => `"${(/^[=+\-@\t\r]/u.test(text) ? `'${text}` : text).replaceAll('"', '""')}"`;
+
+/** The counts and the written lines, one row each. */
+function resultsTable(survey: Survey, results: SurveyResults): string {
+  const rows = results.questions.flatMap(({ id, counts, texts }) => {
+    const question = surveyWords(survey.id, id);
+    return [
+      ...Object.entries(counts).map(([choice, count]) => [question, surveyWords(survey.id, id, choice), String(count)]),
+      ...texts.map((text) => [question, text, '']),
+    ];
+  });
+  // The mark at the front tells a spreadsheet that the text is UTF-8.
+  return `\uFEFF${rows.map((row) => row.map(cell).join(',')).join('\r\n')}\r\n`;
+}
 
 export class StaffFeedbackView {
   readonly #api: Api;
@@ -55,6 +73,14 @@ export class StaffFeedbackView {
     if (survey !== null) {
       const results = await this.#api.surveyResults(survey.id);
       if (this.#picker.value === picked) this.#showResults(survey, results);
+      return;
+    }
+    if (picked === 'team') {
+      const { testers } = await this.#api.testers();
+      if (this.#picker.value !== picked) return;
+      this.#results.replaceChildren();
+      this.#rows.replaceChildren(...testers.map((tester) => teamRow(tester, this.#pages)));
+      this.#empty(testers.length === 0);
       return;
     }
     const status: ReportStatus = picked === 'done' ? 'done' : 'open';
@@ -113,7 +139,12 @@ export class StaffFeedbackView {
       list.append(...texts.map((text) => make('li', text)));
       parts.push(list);
     }
-    this.#results.replaceChildren(...parts);
+    const save = make('button', t('feedback.download'), 'holo-button');
+    save.type = 'button';
+    save.addEventListener('click', () => {
+      saveFile(`survey-${survey.id}.csv`, resultsTable(survey, results), 'text/csv');
+    });
+    this.#results.replaceChildren(...parts, save);
     this.#empty(results.answered === 0);
   }
 }

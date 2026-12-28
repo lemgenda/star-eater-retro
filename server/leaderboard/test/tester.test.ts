@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { mfaEnrolSchema } from '../../../shared/accounts-contract.ts';
-import { REPORTS_PER_DAY, reportListSchema, surveyDueSchema, type ReportListing } from '../../../shared/tester-contract.ts';
+import { REPORTS_PER_DAY, reportListSchema, surveyDueSchema, testerTeamSchema, type ReportListing, type TesterTeam } from '../../../shared/tester-contract.ts';
 import { fromBase32, stepAt, totpCode } from '../src/accounts/totp.ts';
 import { EmailSendError, type EmailSender } from '../src/accounts/email.ts';
 import { remindOfSurveys, SURVEY_REMIND_MS } from '../src/accounts/survey-reminders.ts';
@@ -107,6 +107,34 @@ it('reports and answers leave with the account', async () => {
   expect((await h.call('GET', '/me/export')).status).toBe(200);
   expect((await h.call('DELETE', '/me', { password: PASSWORD })).status).toBe(200);
   expect(one('SELECT (SELECT COUNT(*) FROM tester_reports) + (SELECT COUNT(*) FROM survey_answers)')).toBe(0);
+});
+
+describe('the beta team', () => {
+  const team = async (): Promise<TesterTeam['testers'][number] | undefined> => testerTeamSchema.parse(await (await as(admin, 'GET', '/admin/testers')).json()).testers[0];
+  const save = (level: number, form: number): void => {
+    h.db.raw.run(
+      `INSERT OR REPLACE INTO saves (user_id, slot, format, game_ver, data_json, revision, saved_at) SELECT id, 'auto-endless', 2, '1', '${JSON.stringify({ level, form })}', 1, 1 FROM users WHERE nickname = 'Tess'`,
+    );
+  };
+
+  it('shows play time, accuracy, answers and reports', async () => {
+    played(3600, 0, 'after');
+    h.db.raw.run("INSERT INTO stats (user_id, key, value) SELECT id, 'shots.starBlaster', 200 FROM users WHERE nickname = 'Tess'");
+    h.db.raw.run("INSERT INTO stats (user_id, key, value) SELECT id, 'hits.starBlaster', 50 FROM users WHERE nickname = 'Tess'");
+    await as(tester, 'POST', '/me/reports', REPORT);
+    await as(tester, 'POST', '/me/surveys/first-flight', { answers: ANSWERS });
+    expect(await team()).toMatchObject({ nickname: 'Tess', playedS: 3600, shots: 200, hits: 50, surveys: 1, reports: 1, skill: null, claimed: null });
+    expect((await as(tester, 'GET', '/admin/testers')).status).toBe(403);
+  });
+
+  it('knows the skill once three levels of Survival are cleared', async () => {
+    save(78, 0.7);
+    expect((await team())?.skill).toBeNull();
+    save(79, 0.7);
+    expect((await team())?.skill).toBe(4);
+    save(79, 0);
+    expect((await team())?.skill).toBe(1);
+  });
 });
 
 describe('the reminder', () => {

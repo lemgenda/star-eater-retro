@@ -40,6 +40,22 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.116.0] - 2026-12-28
+
+#### Features & Architecture (v0.116.0)
+
+- **[FEAT] UI: The Beta Team in Staff Tools**
+  (`js/modules/ui/staff-team-view.ts`,
+  `server/leaderboard/src/accounts/tester-team.ts`)
+  - **Mechanism**: every tester with play time, accuracy, best level, surveys,
+    reports, and the skill from 1 to 5 beside the one from the application. The
+    results of a survey can be saved as a table.
+  - **Control Planes**: `#staff-feedback-list`, `GET /admin/testers`.
+  - **Invariants & Config**: `skillOf` takes the `form` of the latest saved
+    Survival run and gives null before three cleared levels. Cells that start
+    like a formula are marked as text.
+  - **Status**: `ACTIVE`
+
 ### [v0.115.0] - 2026-12-28
 
 #### Features & Architecture (v0.115.0)

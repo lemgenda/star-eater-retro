@@ -1097,12 +1097,12 @@ with the first three surveys (v0.112.0).
       may be named in the credits is asked when the test ends.
 - [ ] 5b. **End of the test.** Taking the names off reports and answers, and
       ending the role of all testers.
-- [ ] 6. **Beta team.** Tab in the Staff tools: play time, accuracy, best level,
-      surveys, reports and skill from 1 to 5 beside what the tester said in the
-      application. The skill is the form of section 13.3 of the design
-      specification, which only Survival moves; until three levels of Survival
-      are cleared it reads "not known yet". Results of each survey as counts and
-      as a file.
+- [x] 6. **Beta team** (v0.116.0). On the page Feedback of the Staff tools: play
+      time, accuracy, best level, surveys, reports and skill from 1 to 5 beside
+      what the tester said in the application. The skill is the form of section
+      13.3 of the design specification, which only Survival moves; until three
+      levels of Survival are cleared it reads "not known yet". Results of each
+      survey as counts and as a file.
 - [ ] 7. **Profile.** Age group and gender, both optional and hidden from other
       players unless the player shows them; part of "Download my data".
 - [ ] 8. **Pilot portraits.** With the player's consent the lot takes `sex` and

@@ -14,6 +14,7 @@ import { byId, setText } from './dom.ts';
 import { HoloPages } from './holo/holo-pages.ts';
 import { getLocale, t } from './i18n.ts';
 import type { ModalController } from './modal-controller.ts';
+import { saveFile } from './save-file.ts';
 import { PilotPortrait } from './pilot-portrait.ts';
 import { PilotApi } from '../accounts/pilot-api.ts';
 import type { VisualStyleId } from '../../../shared/visual-styles.ts';
@@ -201,13 +202,7 @@ export class ProfileDialog {
   }
 
   async #export(): Promise<void> {
-    const text = await this.#o.api.exportData();
-    const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'star-eater-account.json';
-    link.click();
-    URL.revokeObjectURL(url);
+    saveFile('star-eater-account.json', await this.#o.api.exportData(), 'application/json');
   }
 
   async #deleteAccount(): Promise<void> {

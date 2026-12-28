@@ -111,6 +111,7 @@ const ACCOUNT_ROUTES: readonly AccountRoute[] = [
   accountRoute('GET', '/me/surveys', tester.getSurvey),
   accountRoute('POST', '/me/surveys/([a-z-]{1,40})', tester.postSurvey),
   accountRoute('GET', '/admin/reports', tester.getReports),
+  accountRoute('GET', '/admin/testers', tester.getTeam),
   accountRoute('POST', `/admin/reports/(${UUID})`, tester.markReport),
   accountRoute('GET', '/admin/surveys/([a-z-]{1,40})', tester.getResults),
   accountRoute('GET', '/admin/game-setups', gameSetup.listSetups),

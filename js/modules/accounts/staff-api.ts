@@ -22,7 +22,7 @@ import {
 } from '../../../shared/accounts-contract.ts';
 import type { Role } from '../../../shared/roles.ts';
 import { betaDetailSchema, betaListSchema, type BetaDecision, type BetaDetail, type BetaList, type BetaListing } from '../../../shared/beta-contract.ts';
-import { okSchema, reportListSchema, surveyResultsSchema, type ReportListing, type ReportStatus, type SurveyResults } from '../../../shared/tester-contract.ts';
+import { okSchema, reportListSchema, surveyResultsSchema, testerTeamSchema, type ReportListing, type ReportStatus, type SurveyResults, type TesterTeam } from '../../../shared/tester-contract.ts';
 import type { AccountToken } from '../../../shared/account-tokens.ts';
 import type { ApiTransport } from './api-transport.ts';
 import type { PasswordProver } from './password-proof-client.ts';
@@ -146,6 +146,10 @@ export class StaffApi {
 
   async markReport(id: string, status: ReportStatus): Promise<void> {
     await this.#t.request(`/admin/reports/${encodeURIComponent(id)}`, okSchema, { status });
+  }
+
+  testers(): Promise<TesterTeam> {
+    return this.#t.request('/admin/testers', testerTeamSchema);
   }
 
   surveyResults(survey: string): Promise<SurveyResults> {

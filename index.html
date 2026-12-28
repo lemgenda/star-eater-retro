@@ -1128,6 +1128,7 @@
               <select id="staff-feedback-list" name="feedback" autocomplete="off">
                 <option value="open" data-i18n="feedback.open">Open reports</option>
                 <option value="done" data-i18n="feedback.done">Finished reports</option>
+                <option value="team" data-i18n="team.heading">Beta team</option>
                 <option value="first-flight" data-i18n="feedback.survey.first-flight">Survey after 1 hour</option>
                 <option value="weapons" data-i18n="feedback.survey.weapons">Survey after 6 hours</option>
                 <option value="bosses" data-i18n="feedback.survey.bosses">Survey after 12 hours</option>
@@ -1139,6 +1140,16 @@
             <p class="form-error" id="staff-feedback-error" role="alert"></p>
             <ul class="holo-list" id="staff-feedback-rows"></ul>
             <div id="staff-feedback-results"></div>
+          </div>
+        </div>
+        <div class="holo-page" id="staff-tester-page" role="group" aria-labelledby="staff-tester-name" data-of="staff-tab-feedback" data-title="staff.tab.feedback" hidden>
+          <div class="holo-body">
+            <h3 id="staff-tester-name">Player</h3>
+            <p class="holo-note" id="staff-tester-since"></p>
+            <dl class="holo-facts" id="staff-tester-facts"></dl>
+          </div>
+          <div class="holo-foot">
+            <button type="button" class="holo-button" data-back="staff-feedback-page" data-i18n="holo.back">Back</button>
           </div>
         </div>
         <div class="holo-page" id="staff-report-page" role="group" aria-labelledby="staff-report-name" data-of="staff-tab-feedback" data-title="staff.tab.feedback" hidden>

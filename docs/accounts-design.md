@@ -463,6 +463,7 @@ best streak is kept. The day boundary is a single time zone (Decision 8).
 | `POST /me/surveys/:id`          | tester     | Answer a survey, once       |
 | `GET /admin/reports?status=`    | admin      | Problem reports, newest 100 |
 | `POST /admin/reports/:id`       | admin      | Finish or reopen a report   |
+| `GET /admin/testers`            | admin      | The beta team               |
 | `GET /admin/surveys/:id`        | admin      | Counts of a survey          |
 | `GET /admin/beta?list=`         | admin      | Applications, oldest first  |
 | `GET /admin/beta/:id`           | admin      | One application             |
@@ -931,5 +932,9 @@ entry, like the Survival evolution.
   without an answer (`server/leaderboard/src/accounts/survey-reminders.ts`).
 - Admins read both in Staff tools, page Feedback, after the second factor. The
   results of a survey carry no names.
+- The beta team is on the same page: play time as a tester, accuracy, best level,
+  surveys, reports, and the skill from 1 to 5 beside the one in the application.
+  The skill is the `form` of the latest saved run of Survival in five steps, once
+  three levels of Survival are cleared (`skillOf`).
 - Reports, answers and reminders are part of "Download my data" and leave with
   the account. Taking the names off when the test ends is still to be built.

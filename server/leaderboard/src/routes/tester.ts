@@ -21,6 +21,7 @@ import {
   reportsSince,
   setReportStatus,
 } from '../accounts/tester-feedback.ts';
+import { testerTeam } from '../accounts/tester-team.ts';
 import type { UserRow } from '../accounts/users.ts';
 import { HttpError, json } from '../services/http.ts';
 import { parse, requireRight, type AuthContext } from './account-context.ts';
@@ -82,6 +83,12 @@ export async function markReport(ctx: AuthContext): Promise<Response> {
   const { status } = await parse(ctx.request, reportStatusSchema);
   if (!(await setReportStatus(ctx.deps.db, ctx.params[0] ?? '', status))) throw new HttpError(404, 'notFound', 'No such report');
   return json({ ok: true });
+}
+
+/** GET /admin/testers */
+export async function getTeam(ctx: AuthContext): Promise<Response> {
+  await requireStaff(ctx, 'manageUsers');
+  return json(await testerTeam(ctx.deps.db));
 }
 
 /** GET /admin/surveys/:id */

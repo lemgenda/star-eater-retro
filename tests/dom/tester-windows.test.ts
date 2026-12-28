@@ -177,10 +177,28 @@ describe('Feedback in Staff tools', () => {
     });
     expect(backend.sent('POST', '/admin/reports/r1')[0]?.body).toEqual({ status: 'done' });
     const picker = byId('staff-feedback-list', HTMLSelectElement);
+    backend.on('GET', '/admin/testers', { testers: [{ nickname: 'Tess', since: 0, playedS: 7200, shots: 200, hits: 50, bestLevel: 80, surveys: 1, reports: 2, skill: 4, claimed: 5 }] });
+    picker.value = 'team';
+    picker.dispatchEvent(new Event('change'));
+    await vi.waitFor(() => {
+      expect(rows.children).toHaveLength(1);
+    });
+    rows.querySelector('button')?.click();
+    expect(text('staff-tester-facts')).toContain('4 of 5');
+    expect(text('staff-tester-facts')).toContain('25%');
     picker.value = 'first-flight';
     picker.dispatchEvent(new Event('change'));
     await vi.waitFor(() => {
       expect(text('staff-feedback-results')).toContain('No sound');
     });
+    const files: Blob[] = [];
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockReturnValue(undefined);
+    URL.createObjectURL = (file) => {
+      if (file instanceof Blob) files.push(file);
+      return 'blob:x';
+    };
+    URL.revokeObjectURL = vi.fn();
+    byId('staff-feedback-results', HTMLElement).querySelector('button')?.click();
+    expect(files[0]?.type).toBe('text/csv');
   });
 });

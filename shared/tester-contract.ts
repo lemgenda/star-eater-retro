@@ -5,6 +5,8 @@
  */
 import * as z from 'zod';
 import bossesJson from '../data/bosses.json' with { type: 'json' };
+import progressionJson from '../data/progression.json' with { type: 'json' };
+import { BETA_SKILL_MAX } from './beta-contract.ts';
 import { gameModeSchema } from './leaderboard-contract.ts';
 import { VISUAL_STYLE_IDS } from './visual-styles.ts';
 
@@ -195,3 +197,36 @@ export function tally(survey: Survey, all: readonly SurveyAnswers[]): SurveyResu
     })),
   };
 }
+
+/** Levels of Survival a tester clears before the game knows how well they play. */
+const SKILL_LEVELS = 3;
+
+/**
+ * The skill from 1 to 5, on the scale of the application: the form of the
+ * player (docs/game-design-spec.md, section 13.3) in five equal steps. Null
+ * until enough levels of Survival are cleared.
+ */
+export function skillOf(form: number | null, level: number | null): number | null {
+  if (form === null || level === null || level < progressionJson.endless.startLevel + SKILL_LEVELS) return null;
+  return Math.max(1, Math.ceil(form * BETA_SKILL_MAX));
+}
+
+/** GET /admin/testers: the team, most play time first. */
+export const testerTeamSchema = z.object({
+  testers: z.array(
+    z.object({
+      nickname: z.string().nullable(),
+      since: z.int(),
+      playedS: z.int(),
+      shots: z.int(),
+      hits: z.int(),
+      bestLevel: z.int(),
+      surveys: z.int(),
+      reports: z.int(),
+      skill: z.int().min(1).max(BETA_SKILL_MAX).nullable(),
+      /** What the tester said in the application. */
+      claimed: z.int().min(1).max(BETA_SKILL_MAX).nullable(),
+    }),
+  ),
+});
+export type TesterTeam = z.infer<typeof testerTeamSchema>;
