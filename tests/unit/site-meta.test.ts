@@ -66,7 +66,9 @@ describe('sitemap and pages', () => {
 
   it('pairs every English page with a Croatian one', () => {
     const files: string[] = Object.values(PAGES);
-    for (const page of files.filter((f) => f !== 'index.html' && !f.endsWith('-hr.html'))) {
+    // These two hold both languages.
+    const both = ['index.html', 'offline.html'];
+    for (const page of files.filter((f) => !both.includes(f) && !f.endsWith('-hr.html'))) {
       expect(files).toContain(page.replace(/\.html$/, '-hr.html'));
     }
   });

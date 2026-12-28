@@ -1143,8 +1143,8 @@ before each step.
 - [ ] **D2. Trader or not** (owner). Every account declares it by
       1 February 2027. The store shows the address and phone number of a trader
       to everyone, from 1 March 2027.
-- [ ] **D3. No connection.** A service worker shows a page of the game's own
-      without a connection. The app would close with an error otherwise.
+- [x] **D3. No connection** (v0.114.0). A service worker shows a page of the
+      game's own without a connection. The app would close with an error otherwise.
 - [ ] **D4. Proof that the site belongs to the app:** the file
       `.well-known/assetlinks.json` in the build, with the key the store signs
       with. It needs the game at the root of its address.

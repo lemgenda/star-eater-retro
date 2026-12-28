@@ -37,6 +37,7 @@ import { sandboxSite } from './sandbox-site.ts';
 import { serveGameSetup } from './serve-game-setup.ts';
 import { eachPage, misplaced, tooWide } from './holo-windows.ts';
 import { deviceNotice } from './device-notice.ts';
+import { offlinePage } from './offline-page.ts';
 import { landscape } from './landscape.ts';
 import { cutScenes, SCENE_STYLES } from './cut-scenes.ts';
 import { firstLanguage, NEUTRAL_ZONE } from './first-language.ts';
@@ -51,7 +52,7 @@ const AXE = join(root, 'node_modules', 'axe-core', 'axe.min.js');
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 /** The scenes have a check of their own (`scripts/cut-scenes.ts`); everywhere else they would only take time. */
 const NO_SCENES = '?cutscenes=off';
-const DOCS = ['manual.html', 'manual-hr.html', 'legal.html', 'legal-hr.html', 'beta.html', 'beta-hr.html', 'src/docs/game-spec.html', 'src/docs/game-spec-hr.html'];
+const DOCS = ['manual.html', 'manual-hr.html', 'legal.html', 'legal-hr.html', 'beta.html', 'beta-hr.html', 'offline.html', 'src/docs/game-spec.html', 'src/docs/game-spec-hr.html'];
 const INTRO_DIALOGS = [
   ['#intro-rules', '#dlg-rules'],
   ['#intro-scores', '#dlg-scores'],
@@ -2026,6 +2027,7 @@ async function scenesOf(browser: Browser, origin: string, locale: string, label:
   };
   await openingFilm(browser, openingTools);
   await deviceNotice(browser, openingTools);
+  await offlinePage(browser, openingTools);
   const context = await browser.newContext({ locale, timezoneId: NEUTRAL_ZONE, viewport: { width: 1280, height: 800 }, bypassCSP: true, reducedMotion: 'no-preference' });
   try {
     await mockAceAccount(context, locale);

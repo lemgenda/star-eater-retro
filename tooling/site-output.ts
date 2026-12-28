@@ -10,7 +10,8 @@ const assetDir = (name: string): string => {
 };
 
 export const siteOutput = {
-  entryFileNames: 'js/[name]-[hash].js',
+  // The service worker keeps one name and lies at the root: a browser looks for its new version there.
+  entryFileNames: ({ name }: { readonly name: string }): string => (name === 'serviceWorker' ? 'service-worker.js' : 'js/[name]-[hash].js'),
   chunkFileNames: 'js/modules/[name]-[hash].js',
   assetFileNames: ({ names }: { readonly names: readonly string[] }): string => `${assetDir(names[0] ?? '')}/[name]-[hash][extname]`,
   // As their own files these stay in the browser's cache when a new version of

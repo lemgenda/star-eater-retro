@@ -12,7 +12,12 @@ export const PAGES = {
   legalHr: 'legal-hr.html',
   beta: 'beta.html',
   betaHr: 'beta-hr.html',
+  // In both languages at once: without a connection nothing can choose one.
+  offline: 'offline.html',
 } as const;
+
+/** The service worker, an entry of the build beside the pages (tooling/site-output.ts names it). */
+export const SERVICE_WORKER = { serviceWorker: 'js/service-worker.ts' } as const;
 
 /**
  * Tools for staff, built with the site and linked from Staff tools. They are in

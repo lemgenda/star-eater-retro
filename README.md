@@ -40,6 +40,23 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.114.0] - 2026-12-28
+
+#### Features & Architecture (v0.114.0)
+
+- **[FEAT] Build: A Page for No Connection**
+  (`offline.html`, `js/service-worker.ts`,
+  `js/modules/offline/no-connection.ts`, `scripts/offline-page.ts`)
+  - **Mechanism**: a service worker keeps one page with its stylesheet. Without
+    a connection every page of the site turns into it, by a redirect. Pages and
+    files still come from the network, so nobody plays an old version.
+  - **Control Planes**: `service-worker.js` at the root of the site, registered
+    by the boot script of a built game.
+  - **Invariants & Config**: `OFFLINE_CACHE` names the version kept; the page
+    holds both languages and is `noindex`; the browser gate cuts the connection
+    and checks it. The Android app needs it (plan, section 7).
+  - **Status**: `ACTIVE`
+
 ### [v0.113.0] - 2026-12-28
 
 #### Features & Architecture (v0.113.0)
