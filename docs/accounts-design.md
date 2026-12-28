@@ -923,9 +923,10 @@ entry, like the Survival evolution.
   every limit. A tester sends at most 20 reports within a day.
 - "Report a problem" stands in the pause window of a tester. Mode, level, score,
   play time, style, version, window size and browser go with the report.
-- A survey is due after 1, 6 and 12 hours of play since the account became a
-  tester's (`play_sessions.active_s`). It opens on the start screen, never in
-  play or over another window. "Later" brings it back on the next visit.
+- A survey is due after 1, 6, 12, 24, 48 and 100 hours of play since the account
+  became a tester's (`play_sessions.active_s`). It opens on the start screen,
+  never in play or over another window. "Later" brings it back on the next
+  visit.
 - The daily job notes what became due and sends one email after three days
   without an answer (`server/leaderboard/src/accounts/survey-reminders.ts`).
 - Admins read both in Staff tools, page Feedback, after the second factor. The

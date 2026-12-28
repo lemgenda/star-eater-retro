@@ -58,6 +58,7 @@ export const reportStatusSchema = z.object({ status: z.enum(REPORT_STATUSES) });
 
 export interface SurveyQuestion {
   readonly id: string;
+  /** None for a question that is answered in the tester's own words. */
   readonly choices: readonly string[];
   /** The choices after which the tester may also write a line. */
   readonly textAfter: readonly string[];
@@ -72,9 +73,13 @@ export interface Survey {
 
 const ask = (id: string, choices: readonly string[], textAfter: readonly string[] = []): SurveyQuestion => ({ id, choices, textAfter });
 
+const inWords = (id: string): SurveyQuestion => ask(id, []);
+
 const DIFFICULTY = ['far-too-easy', 'easy', 'right', 'hard', 'far-too-hard'];
 // Choices that name a thing of the game are the keys of its name.
 const COLLECTED = ['greenStar', 'blueStar', 'purpleStar', 'redRocket', 'azureBomb'].map((item) => `item.${item}`);
+const MISSIONS = ['killAll', 'hunt', 'survive', 'waves', 'bosses'].map((mission) => `mission.${mission}`);
+const STYLES = VISUAL_STYLE_IDS.map((style) => `settings.style.${style}`);
 const BOSSES = bossesJson.bosses.map(({ id }) => `boss.${id}`);
 
 export const SURVEYS: readonly Survey[] = [
@@ -114,6 +119,35 @@ export const SURVEYS: readonly Survey[] = [
       ask('sounds', ['1', '2', '3', '4', '5']),
     ],
   },
+  {
+    id: 'survival',
+    hours: 24,
+    questions: [
+      ask('hard', [...DIFFICULTY, 'not-played']),
+      ask('fits', ['yes', 'same', 'no', 'unsure']),
+      ask('reinforcements', ['exciting', 'same', 'unfair', 'not-seen']),
+      ask('favourite', [...MISSIONS, 'none']),
+      ask('least', [...MISSIONS, 'none']),
+      ask('ended', ['mistake', 'luck', 'unfair', 'not-played'], ['unfair']),
+    ],
+  },
+  {
+    id: 'staying',
+    hours: 48,
+    questions: [
+      ask('keeps', ['scores', 'upgrades', 'badges', 'levels', 'other'], ['other']),
+      inWords('boring'),
+      ask('style', STYLES, STYLES),
+      ask('unused', ['hangar', 'profile', 'boards', 'saves', 'santa', 'none']),
+      ask('mode', ['homeTeam', 'team', 'lemnet', 'lemnetHomeTeam', 'lemnetTeam', 'none']),
+      ask('recommend', Array.from({ length: 11 }, (_, points) => String(points))),
+    ],
+  },
+  {
+    id: 'last-word',
+    hours: 100,
+    questions: [inWords('change'), inWords('keep'), ask('whole', DIFFICULTY), ask('pace', ['too-slow', 'right', 'too-fast'])],
+  },
 ];
 
 export const SURVEY_TEXT_MAX = 500;
@@ -128,12 +162,14 @@ export const surveyDueSchema = z.object({ due: z.string().nullable() });
 
 export const surveyOf = (id: string): Survey | null => SURVEYS.find((survey) => survey.id === id) ?? null;
 
-/** Every question answered once with one of its choices, and a line only where one may be written. */
+/** Every question answered once: with one of its choices, and a line only where one may be written, or in words. */
 export function fitsSurvey(survey: Survey, answers: SurveyAnswers): boolean {
   if (Object.keys(answers).length !== survey.questions.length) return false;
   return survey.questions.every((question) => {
     const answer = answers[question.id];
-    if (answer === undefined || !question.choices.includes(answer.choice)) return false;
+    if (answer === undefined) return false;
+    if (question.choices.length === 0) return answer.choice === '' && answer.text !== undefined && answer.text !== '';
+    if (!question.choices.includes(answer.choice)) return false;
     return answer.text === undefined || answer.text === '' || question.textAfter.includes(answer.choice);
   });
 }

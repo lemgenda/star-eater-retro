@@ -40,6 +40,20 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.115.0] - 2026-12-28
+
+#### Features & Architecture (v0.115.0)
+
+- **[FEAT] UI: The Surveys After 24, 48 and 100 Hours**
+  (`shared/tester-contract.ts`, `js/modules/ui/survey-window.ts`)
+  - **Mechanism**: three more surveys, on Survival, on what keeps a tester
+    playing, and a last word before version 1.0. A question without choices is
+    answered in the tester's own words and must not stay empty.
+  - **Control Planes**: `#dlg-survey`; the list `#staff-feedback-list`.
+  - **Invariants & Config**: `SURVEYS`, at most six questions each; the server
+    refuses an empty answer in words.
+  - **Status**: `ACTIVE`
+
 ### [v0.114.0] - 2026-12-28
 
 #### Features & Architecture (v0.114.0)

@@ -1091,10 +1091,12 @@ with the first three surveys (v0.112.0).
         nickname. The applicant learns nothing about accounts from the page.
 - [x] 4. **Report a problem.** A button for testers in the pause window that adds
       level, style, device and version, and a list for the staff.
-- [ ] 5. **Surveys.** By active play time since the role was given, shown on the
+- [x] 5. **Surveys.** By active play time since the role was given, shown on the
       start screen and never in play, one at a time. After 3 days without an
-      answer one email. Built: the surveys after 1, 6 and 12 hours. Open: those
-      after 24, 48 and 100 hours, and taking the names off when the test ends.
+      answer one email. All six are built (v0.112.0, v0.115.0). Whether a tester
+      may be named in the credits is asked when the test ends.
+- [ ] 5b. **End of the test.** Taking the names off reports and answers, and
+      ending the role of all testers.
 - [ ] 6. **Beta team.** Tab in the Staff tools: play time, accuracy, best level,
       surveys, reports and skill from 1 to 5 beside what the tester said in the
       application. The skill is the form of section 13.3 of the design

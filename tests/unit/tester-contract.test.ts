@@ -26,6 +26,15 @@ describe('surveys', () => {
     expect(dueSurvey(50_000, new Set(['first-flight']))?.id).toBe('weapons');
   });
 
+  it('take an answer in words where there is nothing to choose', () => {
+    const survey = surveyOf('last-word');
+    if (survey === null) throw new Error('no survey');
+    const answers = { change: { choice: '', text: 'More waves' }, keep: { choice: '', text: 'The ship' }, whole: { choice: 'right' }, pace: { choice: 'right' } };
+    expect(fitsSurvey(survey, answers)).toBe(true);
+    expect(fitsSurvey(survey, { ...answers, change: { choice: '' } })).toBe(false);
+    expect(fitsSurvey(survey, { ...answers, change: { choice: 'x', text: 'More waves' } })).toBe(false);
+  });
+
   it('count choices and keep the lines without names', () => {
     const survey = surveyOf('first-flight');
     if (survey === null) throw new Error('no survey');

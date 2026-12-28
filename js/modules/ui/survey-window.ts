@@ -84,8 +84,10 @@ export class SurveyWindow {
     line.name = `${question.id}-text`;
     line.maxLength = SURVEY_TEXT_MAX;
     line.rows = 2;
-    line.hidden = true;
-    line.setAttribute('aria-label', t('survey.more'));
+    const inWords = question.choices.length === 0;
+    line.hidden = !inWords;
+    line.required = inWords;
+    line.setAttribute('aria-label', inWords ? surveyWords(survey.id, question.id) : t('survey.more'));
     for (const choice of question.choices) {
       const label = make('label', undefined, 'survey-choice');
       const input = make('input');
@@ -99,7 +101,7 @@ export class SurveyWindow {
       label.append(input, make('span', surveyWords(survey.id, question.id, choice)));
       field.append(label);
     }
-    if (question.textAfter.length > 0) field.append(line);
+    if (inWords || question.textAfter.length > 0) field.append(line);
     return field;
   }
 
@@ -112,7 +114,7 @@ export class SurveyWindow {
     return Object.fromEntries(
       survey.questions.map((question) => {
         const choice = read(question.id);
-        const text = question.textAfter.includes(choice) ? read(`${question.id}-text`) : '';
+        const text = question.choices.length === 0 || question.textAfter.includes(choice) ? read(`${question.id}-text`) : '';
         return [question.id, text === '' ? { choice } : { choice, text }];
       }),
     );

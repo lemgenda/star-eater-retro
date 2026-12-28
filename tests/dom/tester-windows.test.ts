@@ -109,6 +109,22 @@ describe('the survey', () => {
     expect(isOpen('dlg-survey')).toBe(false);
   });
 
+  it('asks in words where there is nothing to choose', async () => {
+    const last = surveyOf('last-word');
+    const answer = vi.fn(() => Promise.resolve());
+    byId('dlg-intro', HTMLDialogElement).showModal();
+    await windowWith(answer, vi.fn(() => Promise.resolve(last))).window.offer();
+    const form = byId('survey-form', HTMLFormElement);
+    const lines = [...form.querySelectorAll('textarea')].filter((line) => !line.hidden);
+    expect(lines.map((line) => [line.name, line.required])).toEqual([['change-text', true], ['keep-text', true]]);
+    for (const line of lines) line.value = 'The boss music';
+    for (const name of ['whole', 'pace']) form.querySelector<HTMLInputElement>(`input[name="${name}"][value="right"]`)?.click();
+    form.dispatchEvent(new Event('submit', { cancelable: true }));
+    await vi.waitFor(() => {
+      expect(answer).toHaveBeenCalledWith(last, { change: { choice: '', text: 'The boss music' }, keep: { choice: '', text: 'The boss music' }, whole: { choice: 'right' }, pace: { choice: 'right' } });
+    });
+  });
+
   it('sends one choice for each question, with a line where one belongs', async () => {
     const answer = vi.fn(() => Promise.resolve()).mockRejectedValueOnce(new AccountsError('offline'));
     byId('dlg-intro', HTMLDialogElement).showModal();
