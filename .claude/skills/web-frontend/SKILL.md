@@ -46,10 +46,9 @@ not copied.
   face in `--font-readable`.
 - **Icons.** Font Awesome Free SVGs (an Iconify-catalogued set), stored in
   `assets/images/branding/hud-*.svg`.
-- **Audio ladder.** Every effect ships as Opus, AAC (`.m4a`) and MP3 in
-  `assets/audio/design/`; the ladder lives in `data/sounds.json` and
-  `pickExtension` in `js/modules/audio/sfx/sample-bank.ts` picks the first
-  format the browser plays. Music is synthesised at run time.
+- **Audio.** No sound files: effects are computed from the recipes of
+  `data/sounds.json` by `js/modules/audio/sfx/chip-synth.ts`, and music is
+  synthesised at run time.
 - **Not used here:** video (Section 8.4), galleries, LaTeX on the site
   (Section 10), frameworks. Apply those sections only if they are added.
 - **Logging.** Shipped code never calls `console` except through the

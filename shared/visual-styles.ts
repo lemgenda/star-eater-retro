@@ -30,5 +30,3 @@ export const PIXEL_ART_STYLES: readonly VisualStyleId[] = VISUAL_STYLE_IDS.filte
 /** Drawn frames per second of a pixel-art style: its animation moves in whole steps. */
 export const PIXEL_ANIMATION_FPS = 12;
 
-/** Styles whose sound effects are the synth's chip patches rather than the recordings (Stage 9). */
-export const CHIP_SOUND_STYLES: readonly VisualStyleId[] = ['retro'];

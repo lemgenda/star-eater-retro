@@ -692,11 +692,11 @@ This shows how the files reached the repository, not when or how they were
 generated.
 
 No prompts, generation dates, model versions, generation records or sample
-review are available. ChatGPT generation does not prove copyright ownership,
-and no distribution licence is recorded, so all 75 files keep `license: null`
-and `needs-licence`. OpenAI's terms are not evidence of the origin of any file.
-Preserve the files and `sounds.json`; do not claim a cleared licence or absence
-of third-party samples.
+review are available. ChatGPT generation does not prove copyright ownership, and
+no distribution licence is recorded, so all 75 files keep `license: null` and
+`needs-licence`. OpenAI's terms are not evidence of the origin of any file.
+Preserve the files until the owner approves their deletion; do not claim a
+cleared licence or absence of third-party samples.
 
 ## Attribution and action needed
 

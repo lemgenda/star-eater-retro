@@ -21,6 +21,7 @@ function updateProjectile(world: World, proj: ProjectileState, dt: number): void
   }
   proj.pos = { x: proj.pos.x + proj.vel.x * dt, y: proj.pos.y + proj.vel.y * dt };
   if (proj.kind === 'bigMeteor' && proj.splitCount > 0 && proj.age >= proj.splitAfter) {
+    world.events.enqueue('danger:struck', { kind: 'bigMeteor' });
     proj.dead = true;
     const base = Math.atan2(proj.vel.y, proj.vel.x);
     for (let i = 0; i < proj.splitCount; i++) {
@@ -61,6 +62,7 @@ function updateBeam(world: World, beam: BeamState, dt: number): void {
   const slow = beam.ownerIsBoss && world.bossSlow > 0 ? world.config.rules.powerups.freeze.bossSlow : 1;
   beam.age += dt * slow;
   const activeTime = beam.age - beam.telegraph;
+  if (activeTime >= 0 && beam.prevAge < beam.telegraph) world.events.enqueue('danger:struck', { kind: beam.kind });
   // Boss tracking beams also aim during their telegraph, at the same turn
   // rate: a snap aim would put the ray on the ship the frame it goes live,
   // a hit no player can dodge (spec 15, F3: the ray must be outrun).
@@ -83,6 +85,7 @@ function updateHazard(world: World, hazard: HazardState, dt: number): void {
   hazard.prevAge = hazard.age;
   const slow = world.bossSlow > 0 ? world.config.rules.powerups.freeze.bossSlow : 1;
   hazard.age += dt * slow;
+  if (hazard.age >= hazard.telegraph && hazard.prevAge < hazard.telegraph) world.events.enqueue('danger:struck', { kind: hazard.kind });
   const sh = hazard.shape;
   if (hazard.kind === 'orbital' && sh.type === 'rect' && hazard.age < hazard.track) {
     sh.x = world.player.pos.x - sh.w / 2;

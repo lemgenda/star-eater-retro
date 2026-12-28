@@ -40,6 +40,53 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.102.0] - 2026-12-28
+
+#### Features & Architecture (v0.102.0)
+
+- **[FEAT] Audio: 8-bit Effects in Every Style**
+  (`js/modules/audio/sfx/chip-synth.ts`, `data/sounds.json`)
+  - **Mechanism**: `renderEffect` and `renderLoop` compute a sound from
+    pulse, triangle, noise and metal voices. `SoundLibrary` keeps the
+    result; `prepareSounds` has all of them computed in a worker.
+    `EffectPlayer` plays effects, `LoopPlayer` the sounds that go on.
+  - **Control Planes**: every event of `audio-director.ts`; the volume of the
+    effects in `#dlg-settings`.
+  - **Invariants & Config**: 91 effects and 5 loops; `peak`, `copies`, `gap`
+    and `voices` for each. At most 32 voices at once. `hullAlarm` is 0.3. The
+    game loads no sound file any more.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Audio: Sounds for What Was Silent**
+  (`js/modules/audio/audio-director.ts`, `js/modules/audio/ship-loops.ts`,
+  `js/modules/audio/ui-sounds.ts`)
+  - **Mechanism**: each of 17 boss attacks has a warning, and each of 12 beams
+    and danger zones a strike through the new event `danger:struck`. Shot hits,
+    burns, waves, perks, parts, tokens, new weapons and the last stand of a boss
+    have sounds. `connectUiSounds` answers buttons, tabs, switches, sliders and
+    windows with one set of listeners.
+  - **Control Planes**: the whole page, except `#touch-controls`.
+  - **Invariants & Config**: the engine follows its thrust, the front engine
+    the slowing down; the Shield hums; the hull alarm sounds in Survival only.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Sandbox: Listening Page**
+  (`sandbox/sounds.html`, `sandbox/sounds.ts`, `sandbox/sound-names.ts`)
+  - **Mechanism**: plays every sound with the players of the game, and the old
+    recording beside it. Marked sounds make a list to copy.
+  - **Control Planes**: the link "Sounds of the game" in the sandbox.
+  - **Invariants & Config**: the browser gate presses every button of it.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.102.0)
+
+- **[BOUNDARY] Audio: Old Recordings Stay for Comparison**
+  (`assets/audio/design/`)
+  - **Limitation**: the 75 files are not deleted before the owner has heard
+    every new sound.
+  - **Enforcement**: `tests/unit/asset-manifest.test.ts`, "keeps the old
+    recordings only for the listening page".
+
 ### [v0.101.0] - 2026-12-28
 
 #### Features & Architecture (v0.101.0)

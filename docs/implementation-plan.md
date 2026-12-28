@@ -872,11 +872,13 @@ sliders, and mute exist.
       and Game Over stay. Every change between two pieces is smooth, and several
       bosses in Survival take turns (owner, 2026-12-28). *The owner listened to
       the themes and approved them.*
-- [ ] 3. **Effects.** Every weapon, three sizes of explosion, 16 boss attacks
-      with warning and hit, shield (on, hum, hit, empty), front and rear
-      engine, hull alarm, buttons and hangar. The ship has no brake: the front
-      engine sounds while it slows down. *The owner listens on a page of the
-      sandbox that plays every sound.*
+- [ ] 3. **Effects** (built in v0.102.0, the owner listens). Every weapon, three
+      sizes of explosion, 16 boss attacks with warning and hit, shield (on, hum,
+      hit, empty), front and rear engine, hull alarm, buttons and hangar. The
+      ship has no brake: the front engine sounds while it slows down. All of the
+      list below has a sound. *The owner listens on a page of the sandbox that
+      plays every sound, beside the old recording, and marks those to be
+      changed.*
 - [ ] 4. **Music display, preview.** Pictures in the three styles, for desktop
       and phone, with track, tempo, boss alarm and pause. *Owner approves.*
 - [ ] 5. **Music display, built.** 16 to 24 bars on one canvas, nothing drawn

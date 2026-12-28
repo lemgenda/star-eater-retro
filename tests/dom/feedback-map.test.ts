@@ -8,8 +8,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { connectAudio } from '../../js/modules/audio/audio-director.ts';
-import { PATCHES } from '../../js/modules/audio/sfx/patches.ts';
-import type { SoundId } from '../../js/modules/config/schemas.ts';
+import { SOUND_IDS, STRIKE_IDS, type SoundId } from '../../js/modules/config/schemas.ts';
 import { EventBus } from '../../js/modules/core/event-bus.ts';
 import { EFFECT_CAPS, Effects } from '../../js/modules/render/effects.ts';
 import { FROZEN_REDRAW_MS, FrozenThrottle } from '../../js/modules/render/frozen-throttle.ts';
@@ -42,6 +41,16 @@ const CASES: readonly (readonly [string, (bus: EventBus<GameEvents>) => void])[]
   ['beam locked', (b) => { b.emit('beam:changed', { status: 'locked', overheated: true }); }],
   ['beam ready', (b) => { b.emit('beam:changed', { status: 'ready', overheated: false }); }],
   ['deflected', (b) => { b.emit('shot:deflected', { pos: at }); }],
+  ['shot hit', (b) => { b.emit('shot:hit', { target: 'enemy', pos: at, heading: 0 }); }],
+  ['burning', (b) => { b.emit('player:damaged', { amount: 1, shield: 9, hull: 50, source: 'beam' }); }],
+  ['destroyer killed', (b) => { b.emit('enemy:killed', { id: 1, type: 'destroyer.teal', points: 1, cause: 'starBlaster', pos: at }); }],
+  ['part raised', (b) => { b.emit('component:raised', { id: 'armourPlating', level: 1, value: 1 }); }],
+  ['wave', (b) => { b.emit('wave:started', { wave: 1 }); }],
+  ['wave beaten', (b) => { b.emit('wave:cleared', { wave: 1, goal: 2, seconds: 3 }); }],
+  ['perks', (b) => { b.emit('perk:offered', { choices: [], reason: 'miniBoss' }); }],
+  ['perk', (b) => { b.emit('perk:chosen', { perk: 'magnet', count: 1 }); }],
+  ['last stand', (b) => { b.emit('boss:critical', { boss: 'meteorCommander' }); }],
+  ...STRIKE_IDS.map((kind) => [`strike ${kind}`, (b: EventBus<GameEvents>) => { b.emit('danger:struck', { kind }); }] as const),
   ['enemy killed', (b) => { b.emit('enemy:killed', { id: 1, type: 'shooter.teal', points: 1, cause: 'starBlaster', pos: at }); }],
   [
     'shield on, then off',
@@ -63,7 +72,6 @@ const CASES: readonly (readonly [string, (bus: EventBus<GameEvents>) => void])[]
   ['boss intro', (b) => { b.emit('boss:intro', { boss: 'meteorCommander', mini: false }); }],
   ['boss damaged', (b) => { b.emit('boss:damaged', { boss: 'meteorCommander', hp: 1, max: 2, amount: 1 }); }],
   ['boss attack', (b) => { b.emit('boss:attack', { boss: 'meteorCommander', attack: 'summon' }); }],
-  ['warp', (b) => { b.emit('warp:countdown', { seconds: 3 }); }],
   ['boss phase', (b) => { b.emit('boss:phase', { boss: 'meteorCommander', phase: 2 }); }],
   ['vulnerable', (b) => { b.emit('boss:vulnerable', { boss: 'meteorCommander', duration: 2 }); }],
   ['boss defeated', (b) => { b.emit('boss:defeated', { boss: 'meteorCommander', reward: null, score: 1, pos: at, size: 100, last: true }); }],
@@ -93,16 +101,22 @@ describe('the audio event map', () => {
     for (const id of new Set(soundsOf(emit))) heard.set(id, [...(heard.get(id) ?? []), name]);
   }
 
-  it('answers every listed event with a sound that has a synth patch', () => {
+  it('answers every listed event with a sound', () => {
     for (const [name, emit] of CASES) {
       const sounds = soundsOf(emit);
       expect(sounds.length, name).toBeGreaterThan(0);
-      for (const id of sounds) expect(PATCHES[id].length, id).toBeGreaterThan(0);
     }
   });
 
   it('gives every sound one meaning: only the listed groups share a sound', () => {
     for (const [id, names] of heard) expect(names, id).toEqual(SHARED[id] ?? [names[0]]);
+  });
+
+  it('gives every boss attack a sound of its own', () => {
+    for (const id of SOUND_IDS.filter((sound) => sound.startsWith('attack.'))) {
+      const attack = id.slice('attack.'.length) as GameEvents['boss:attack']['attack'];
+      expect(soundsOf((b) => { b.emit('boss:attack', { boss: 'meteorCommander', attack }); })).toEqual([id]);
+    }
   });
 
   it("never plays an enemy's or a boss's sound for the player's own events", () => {

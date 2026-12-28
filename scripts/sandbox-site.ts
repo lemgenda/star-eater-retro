@@ -2,6 +2,7 @@
 import { join } from 'node:path';
 import type { Page, Request } from 'playwright';
 import { gameSetup } from '../tests/helpers/game-setup.ts';
+import { sandboxSounds } from './sandbox-sounds.ts';
 import { VISUAL_STYLE_IDS } from '../shared/visual-styles.ts';
 import { serveGameSetup } from './serve-game-setup.ts';
 
@@ -73,4 +74,9 @@ export async function sandboxSite(page: Page, origin: string, shots: string, che
   }
   await page.screenshot({ path: join(shots, 'site-showroom.png') });
   check(await page.locator('#show-who option').count() === 21, 'the built showroom should offer every boss and enemy.');
+
+  await loaded();
+  await page.goBack({ waitUntil: 'load' });
+  await page.locator('a[href="./sounds.html"]').evaluate((link) => { (link as HTMLAnchorElement).click(); });
+  await sandboxSounds(page, shots, check);
 }

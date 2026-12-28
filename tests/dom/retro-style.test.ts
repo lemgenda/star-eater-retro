@@ -3,15 +3,11 @@
  *
  * Retro 8-bit (Stage 9): the arena is drawn on one pixel grid
  * and scaled up without smoothing, its animation moves in whole steps,
- * every Retro sprite is made at the size it is drawn on that grid, and the
- * sound effects are the synth's chip patches.
+ * and every Retro sprite is made at the size it is drawn on that grid.
  */
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { SOUND_IDS } from '../../js/modules/config/schemas.ts';
-import { EffectPlayer } from '../../js/modules/audio/sfx/effect-player.ts';
-import type { SampleBank } from '../../js/modules/audio/sfx/sample-bank.ts';
 import { StylePresenter } from '../../js/modules/app/style-presenter.ts';
 import { AssetRegistry } from '../../js/modules/render/asset-registry.ts';
 import { Effects } from '../../js/modules/render/effects.ts';
@@ -20,7 +16,6 @@ import { Renderer } from '../../js/modules/render/renderer.ts';
 import { SpriteCache } from '../../js/modules/render/sprite-cache.ts';
 import { byId } from '../../js/modules/ui/dom.ts';
 import {
-  CHIP_SOUND_STYLES,
   PIXEL_ART_STYLES,
   pixelGridOf,
   type VisualStyleId,
@@ -102,7 +97,6 @@ describe('the Retro pixel grid', () => {
     expect(PIXEL_ART_STYLES).toEqual(['retro']);
     expect(pixelGridOf('retro')).toBe(2);
     expect(pixelGridOf('modern')).toBeNull();
-    expect(CHIP_SOUND_STYLES).toEqual(['retro']);
   });
 
   it('draws the whole arena into a 640 x 360 buffer and scales it up without smoothing', async () => {
@@ -150,63 +144,7 @@ describe('Retro background assets', () => {
   });
 });
 
-interface FakeNode {
-  type?: OscillatorType;
-  buffer?: unknown;
-}
-
-/** A Web Audio context that records the sources it is asked to make. */
-function fakeAudio(): { ctx: BaseAudioContext; made: FakeNode[] } {
-  const made: FakeNode[] = [];
-  const param = { value: 1, setValueAtTime: () => param, linearRampToValueAtTime: () => param, exponentialRampToValueAtTime: () => param, cancelScheduledValues: () => param };
-  const node = (): Record<string, unknown> => ({
-    connect: () => undefined,
-    disconnect: () => undefined,
-    start: () => undefined,
-    stop: () => undefined,
-    addEventListener: () => undefined,
-  });
-  const ctx = {
-    currentTime: 0,
-    sampleRate: 8000,
-    createGain: () => ({ ...node(), gain: param }),
-    createOscillator: () => {
-      const osc: FakeNode = { ...node(), type: 'sine' };
-      Object.assign(osc, { frequency: param });
-      made.push(osc);
-      return osc;
-    },
-    createBufferSource: () => {
-      const src: FakeNode = { ...node() };
-      Object.assign(src, { playbackRate: param });
-      made.push(src);
-      return src;
-    },
-    createBuffer: () => ({ getChannelData: () => new Float32Array(8) }),
-  };
-  return { ctx: ctx as unknown as BaseAudioContext, made };
-}
-
-describe('Retro sound effects', () => {
-  const recording = { duration: 1 };
-  const bank = { sample: () => ({ buffer: recording, gain: 1, maxVoices: 2 }) } as unknown as SampleBank;
-
-  it('plays the recordings in a smooth style', () => {
-    const { ctx, made } = fakeAudio();
-    new EffectPlayer(ctx, {} as AudioNode, bank, 0.08).play('boss-hit');
-    expect(made.map((n) => n.buffer)).toEqual([recording]);
-  });
-
-  it('plays only chip patches, on square, triangle and noise, in Retro', () => {
-    const { ctx, made } = fakeAudio();
-    const player = new EffectPlayer(ctx, {} as AudioNode, bank, 0.08);
-    player.chip = true;
-    for (const id of SOUND_IDS) player.play(id);
-    expect(made.some((n) => n.buffer === recording)).toBe(false);
-    const waves = new Set(made.filter((n) => n.buffer === undefined).map((n) => n.type));
-    expect([...waves].sort()).toEqual(['square', 'triangle']);
-  });
-
+describe('the style shown', () => {
   it('switches with the style shown', async () => {
     const shown: VisualStyleId[] = [];
     const styles = new StylePresenter({

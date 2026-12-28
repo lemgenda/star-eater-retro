@@ -45,7 +45,7 @@
 <li><strong>Zod 4</strong> schemas are the single source of truth for data files, settings, storage and the leaderboard API.</li>
 <li><strong>Fixed 60 Hz timestep</strong> with render interpolation, a seeded mulberry32 random generator and a typed event bus. The simulation never touches the DOM, <code>Math.random</code> or the clock, so a seed replays a run exactly.</li>
 <li><strong>Systems</strong> run in this order every tick: level flow, player, power-ups, director, collectables, enemies, bosses, projectiles, collisions, progression, clean-up.</li>
-<li><strong>Audio:</strong> 25 recorded sound effects (Opus, AAC or MP3, chosen by browser support) with synthesised fallbacks, and a soundtrack synthesised with Web Audio.</li>
+<li><strong>Audio:</strong> 91 8-bit sound effects and 5 sounds that go on (engine, brake, Shield, beam, hull alarm), the same in every style, and a soundtrack. All of it is computed by the game with Web Audio, without sound files.</li>
 <li><strong>Fonts:</strong> self-hosted Press Start 2P (WOFF2 latin and latin-ext, TTF fallback) with a metric-matched local fallback; the Modern and Futuristic styles use self-hosted Exo 2 (WOFF2 latin and latin-ext, weights 400 and 700).</li>
 </ul>
 <div class="table-wrap"><table><caption>Source layout</caption><thead><tr><th scope="col">Folder</th><th scope="col">Responsibility</th></tr></thead><tbody>

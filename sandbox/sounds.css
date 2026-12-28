@@ -1,0 +1,99 @@
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background-color: #070b16;
+  color: #e6edf7;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+.sounds {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.sounds h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.sounds h2 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.sounds button {
+  min-height: 2.75rem;
+  padding: 0 0.8rem;
+  border: 1px solid #5b7aa8;
+  border-radius: 0.3rem;
+  background-color: #14213b;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.sounds button:hover {
+  background-color: #1e335a;
+}
+
+.sounds :is(button, input, textarea):focus-visible {
+  outline: 3px solid #ffd54a;
+  outline-offset: 2px;
+}
+
+.sounds button[aria-pressed="true"] {
+  background-color: #ffd54a;
+  color: #10141f;
+}
+
+.sounds-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.sounds-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 23rem), 1fr));
+  gap: 0.5rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sounds-list li {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.sounds-name {
+  flex: 1;
+  text-align: start;
+}
+
+.sounds-list label {
+  display: flex;
+  gap: 0.3rem;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+.sounds-list input {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.sounds textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  background-color: #0d1526;
+  color: inherit;
+  font: inherit;
+}

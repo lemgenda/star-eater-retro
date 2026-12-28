@@ -320,13 +320,13 @@ class HeadlessStarEaterSim {
 
     // Penalize corner/wall hugging and outward wall-pinning; reward inward escape and star approach
     if (Math.abs(p.x) > 0.85 || Math.abs(p.y) > 0.85) {
-      reward -= 0.15;
+      reward -= 0.08;
       const pushingOut =
         (Math.abs(p.x) > 0.85 && p.x * dx > 0) || (Math.abs(p.y) > 0.85 && p.y * dy > 0);
       if (pushingOut) {
-        reward -= 0.05;
+        reward -= 0.02;
       } else if (dx !== 0 || dy !== 0) {
-        reward += 0.02;
+        reward += 0.015;
       }
     }
     if (this.stars.length > 0) {

@@ -1136,81 +1136,98 @@ Accessibility rules win over every other design rule.
 
 ## 17. Feedback map (audio and visual)
 
-Recordings play from `assets/audio/design/` (Opus, then AAC, then MP3,
-whichever the browser plays first). Every sound also has a synthesised
-patch, used for the sounds marked `*` (no recording) and as a fallback
-while a recording loads or if it fails to load.
+Every sound is computed by the game (owner, 2026-12-27): a sound chip with
+pulse, triangle, noise and metal voices plays the recipes of
+`data/sounds.json` once, and the result is kept. There are no sound files.
+All three styles sound the same.
 
-| Event                 | Sound                | Visual              |
-| --------------------- | -------------------- | ------------------- |
-| Player thrust         | player-thrust (loop) | Flame trail         |
-| Gold Star pickup      | player-collect-star  | Burst, popup        |
-| Combo at 5, 10, 15... | combo-up*            | Combo counter       |
-| Rare pickup appears   | collectable-rare*    | Arena-edge marker   |
-| Clear sweep           | (pickup sound)       | Pickups fly to ship |
-| Survival mission      | -                    | Ring fills to goal  |
-| Green Star pickup     | collectable-freeze   | Ice tint on enemies |
-| Enemies freeze        | enemy-frozen         | Ice tint            |
-| Blue Star pickup      | player-powerup       | Blue glow           |
-| Star Power runs out   | star-power-end*      | Glow ends           |
-| Purple Star pickup    | collectable-purple   | Shockwave           |
-| Red Rocket pickup     | collectable-life     | Life icon pulse     |
-| Azure Bomb pickup     | collectable-bomb     | Bolt to boss        |
-| Collectable expires   | collectable-expire*  | Fade                |
-| Pickup refused (max)  | collectable-refused* | Grey puff, notice   |
-| Scrap pickup          | scrap-pickup*        | Flies to ship       |
-| Player hit            | player-hit           | Red tint, shake     |
-| Shield absorbs a hit  | shield-block*        | Bubble flash        |
-| Player death          | player-die           | Explosion           |
-| Enemy spawn           | enemy-spawn*         | Portal              |
-| Enemy ram charge      | enemy-ram*           | Charge streak       |
-| Enemy shot            | enemy-shoot          | Muzzle flash        |
-| Enemy beam            | enemy-laser          | Beam                |
-| Enemy killed          | enemy-die            | Explosion, popup    |
-| StarBlaster shot      | player-blaster*      | Muzzle spark        |
-| Nose Beam sweep       | player-beam*         | Beam, muzzle spark  |
-| Nose Beam overheats   | beam-locked*         | Beam button locked  |
-| Mastery badge         | mastery-badge*       | Ring, badge popup   |
-| Shield on             | power-up-shield      | Bubble              |
-| Shield off            | shield-down*         | Bubble ends         |
-| Shield or Ion ready   | power-up-ready*      | Button lights       |
-| Ion Pulse             | power-up-ion-pulse   | Expanding ring      |
-| Secondary Ion Pulse   | same, higher, softer | Expanding ring      |
-| Radar ping            | power-up-radar       | Concentric circles  |
-| Reward unlocked       | ui-unlock*           | Banner              |
-| Boss intro            | boss-intro           | Name card           |
-| Boss damaged          | boss-hit             | HP bar shake        |
-| Boss attacks          | see note 1           | Telegraphs          |
-| Reality Warp warning  | boss-warp*           | Countdown           |
-| Boss phase 2 and 3    | boss-phase*          | Shake               |
-| Boss vulnerable       | boss-vulnerable*     | Glow                |
-| Boss defeat           | boss-explode         | Multi-explosion     |
-| Checkpoint            | ui-checkpoint*       | Banner              |
-| Level up              | ui-level-up*         | Banner              |
-| Game over             | ui-game-over         | Modal               |
-| UI click              | ui-click             | -                   |
-| Music                 | see note 2           | -                   |
+| Event                  | Sound                | Visual              |
+| ---------------------- | -------------------- | ------------------- |
+| Rear engine            | `engine` (goes on)   | Flame trail         |
+| Slowing down           | `brake` (goes on)    | Front flames        |
+| Gold Star pickup       | player-collect-star  | Burst, popup        |
+| Combo at 5, 10, 15...  | combo-up             | Combo counter       |
+| Rare pickup appears    | collectable-rare     | Arena-edge marker   |
+| Clear sweep            | (pickup sound)       | Pickups fly to ship |
+| Survival mission       | ui-level-up          | Ring fills to goal  |
+| Green Star pickup      | collectable-freeze   | Ice tint on enemies |
+| Enemies freeze         | enemy-frozen         | Ice tint            |
+| Blue Star pickup       | player-powerup       | Blue glow           |
+| Star Power runs out    | star-power-end       | Glow ends           |
+| Purple Star pickup     | collectable-purple   | Shockwave           |
+| Red Rocket pickup      | collectable-life     | Life icon pulse     |
+| Azure Bomb pickup      | collectable-bomb     | Bolt to boss        |
+| Bullets                | ammo-pickup          | Burst               |
+| Energy                 | energy-pickup        | Burst               |
+| Ship part              | part-pickup          | Burst               |
+| Part raised one level  | part-raised          | Notice              |
+| More room for either   | capacity-up          | Burst               |
+| Token                  | token-pickup         | Burst               |
+| StarBlaster, laser     | weapon-unlocked      | Notice              |
+| Collectable expires    | collectable-expire   | Fade                |
+| Pickup refused (max)   | collectable-refused  | Grey puff, notice   |
+| Scrap pickup           | scrap-pickup         | Flies to ship       |
+| Player hit             | player-hit           | Red tint, shake     |
+| Beam or cloud burns    | player-burn          | Red tint            |
+| Hull below 30 %        | `alarm` (goes on)    | Red gauge           |
+| Shield absorbs a hit   | shield-block         | Bubble flash        |
+| Player death           | player-die           | Explosion           |
+| Enemy spawn            | enemy-spawn          | Portal              |
+| Enemy ram charge       | enemy-ram            | Charge streak       |
+| Enemy shot             | enemy-shoot          | Muzzle flash        |
+| Enemy beam             | enemy-laser          | Beam                |
+| Shot hits an enemy     | shot-hit             | Spark               |
+| Enemy killed           | enemy-die            | Explosion, popup    |
+| Destroyer killed       | enemy-die-big        | Explosion, popup    |
+| StarBlaster shot       | player-blaster       | Muzzle spark        |
+| Nose Beam starts       | player-beam          | Beam, muzzle spark  |
+| Nose Beam fires        | `beam` (goes on)     | Beam                |
+| Nose Beam overheats    | beam-locked          | Beam button locked  |
+| Mastery badge          | mastery-badge        | Ring, badge popup   |
+| Shield on              | power-up-shield      | Bubble              |
+| Shield is on           | `shield` (goes on)   | Bubble              |
+| Shield off             | shield-down          | Bubble ends         |
+| Shield or Ion ready    | power-up-ready       | Button lights       |
+| Ion Pulse              | power-up-ion-pulse   | Expanding ring      |
+| Secondary Ion Pulse    | same, higher, softer | Expanding ring      |
+| Radar ping             | power-up-radar       | Concentric circles  |
+| Reward unlocked        | ui-unlock            | Banner              |
+| Wave starts, is beaten | wave-start, -cleared | Banner              |
+| Perks offered, chosen  | perk-offer, -chosen  | Window              |
+| Boss intro             | boss-intro           | Name card           |
+| Boss damaged           | boss-hit             | HP bar shake        |
+| Boss attack announced  | attack.*             | Telegraphs          |
+| Beam or danger strikes | strike.*             | Beam, blast, cloud  |
+| Boss phase 2 and 3     | boss-phase           | Shake               |
+| Boss last stand        | boss-critical        | Scene               |
+| Boss vulnerable        | boss-vulnerable      | Glow                |
+| Boss defeat            | boss-explode         | Multi-explosion     |
+| Checkpoint             | ui-checkpoint        | Banner              |
+| Level up               | ui-level-up          | Banner              |
+| Game over              | ui-game-over         | Modal               |
+| Button, in the hangar  | ui-click, ui-metal-* | -                   |
+| Page of a window       | ui-tab               | -                   |
+| Switch or list, slider | ui-switch, ui-slide  | -                   |
+| Mouse over a button    | ui-hover             | -                   |
+| Window opens, closes   | ui-open, ui-close    | -                   |
+| Music                  | Section 17.1         | -                   |
 
-Note 1: `boss-meteor` (Meteor Spread, Big Meteor), `boss-laser-charge`
-(Orbital Strike, Rotating Lasers, Cosmic Ray, Void Blast, Black Hole),
-`boss-laser-fire` (Laser Grid, Reaper Sweep, Tentacle Whip),
-`boss-spread-fire` (Skull Barrage, Death Spiral, Missile Barrage),
-`boss-toxic-release` (Toxic Clouds, Acid Rain) and `boss-summon` (Summon).
+Each of the 17 boss attacks has a warning of its own (`attack.<attack>`), and
+each of the 12 kinds of beam, danger zone and big meteor a strike of its own
+(`strike.<kind>`), heard when it can hurt.
 
-Note 2: the synthesised chiptune score, Section 17.1.
+Mixing rules: each sound has a peak level, a number of copies that may
+overlap (`copies`; the oldest fades out) and a shortest time between two
+starts (`gap`) in `data/sounds.json`. At most 32 effect voices play at once.
+The level and pitch of the engine follow its thrust. Sounds that go on end
+when the game is paused or the run is over.
 
-Mixing rules: each recording is level-matched in `data/sounds.json` (gain),
-may be cut short with a fade (`maxSeconds`) and limits how many copies
-overlap (`maxVoices`; the oldest fades out). The same sound cannot restart
-within 30 ms, and at most 32 effect voices play at once. The engine loop's
-level and pitch follow the ship's speed.
-
-One map, `js/modules/audio/audio-director.ts`, turns events into sounds,
-and each sound keeps one meaning in every style: only the shield block,
-the player hit and the ready chime are shared, by events that mean the
-same thing. A style may swap how a sound is made (Retro plays the synth
-patches), never which sound an event plays (Stage 12,
-`tests/dom/feedback-map.test.ts`).
+One map, `js/modules/audio/audio-director.ts`, turns events into sounds, and
+each sound keeps one meaning: only the shield block, the player hit and the
+ready chime are shared, by events that mean the same thing
+(`tests/dom/feedback-map.test.ts`). `js/modules/audio/ship-loops.ts` holds
+the sounds that go on, and `js/modules/audio/ui-sounds.ts` those of buttons
+and windows. Staff hear every sound on the page `sandbox/sounds.html`.
 
 Visual effects are capped: at most 600 particles, 48 rings and 32
 popups, the oldest giving way. Reduce motion keeps every state change

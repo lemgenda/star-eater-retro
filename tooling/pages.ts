@@ -19,5 +19,6 @@ export const PAGES = {
 export const TOOL_PAGES = {
   sandbox: 'sandbox/starship-sandbox.html',
   showroom: 'sandbox/showroom.html',
+  sounds: 'sandbox/sounds.html',
   gameStage: 'sandbox/game-stage.html',
 } as const;

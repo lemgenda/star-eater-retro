@@ -24,7 +24,7 @@ export interface StylePresenterOptions {
   readonly saveProfile: (style: VisualStyleId) => Promise<void>;
   /** Loads what the ship of the player needs in a style, before it is shown. Never rejects for art that is missing. */
   readonly prepare?: (style: VisualStyleId) => Promise<void>;
-  /** Tells the rest of the presentation (the sound set) which style is shown. */
+  /** Tells the rest of the presentation which style is shown. */
   readonly shown?: (style: VisualStyleId) => void;
 }
 

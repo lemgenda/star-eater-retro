@@ -132,7 +132,6 @@ describe('audio director', () => {
     events.emit('boss:damaged', { boss: 'cosmicHorror', hp: 9, max: 10, amount: 1 });
     events.emit('boss:attack', { boss: 'cosmicHorror', attack: 'summon' });
     events.emit('boss:attack', { boss: 'cosmicHorror', attack: 'realityWarp' });
-    events.emit('warp:countdown', { seconds: 3 });
     events.emit('boss:phase', { boss: 'cosmicHorror', phase: 1 });
     events.emit('boss:phase', { boss: 'cosmicHorror', phase: 2 });
     events.emit('boss:vulnerable', { boss: 'cosmicHorror', duration: 2 });
@@ -156,8 +155,8 @@ describe('audio director', () => {
       'power-up-ion-pulse',
       'power-up-radar',
       'boss-hit',
-      'boss-summon',
-      'boss-warp',
+      'attack.summon',
+      'attack.realityWarp',
       'boss-phase',
       'boss-vulnerable',
       'ui-checkpoint',
