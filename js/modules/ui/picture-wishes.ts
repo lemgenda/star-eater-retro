@@ -8,10 +8,11 @@ export function pictureWishes(survey: Survey | null, folder: string | null): rea
   const parts: HTMLElement[] = [];
   if (survey !== null) {
     const list = make('ul');
-    for (const kind of ['picture', 'film']) {
+    for (const kind of ['picture', 'film', 'play']) {
       const key = `survey.${survey.id}.${kind}`;
-      if (!isStringKey(key)) throw new Error(`No words for "${key}"`);
-      list.append(make('li', t(key)));
+      // Only some stages ask for a recording of the controls.
+      if (isStringKey(key)) list.append(make('li', t(key)));
+      else if (kind !== 'play') throw new Error(`No words for "${key}"`);
     }
     parts.push(make('h3', t('pictures.heading')), list, make('p', t('pictures.how'), 'holo-note'));
   }

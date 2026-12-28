@@ -1139,6 +1139,11 @@ with the first three surveys (v0.112.0).
 - [x] 12. **Pictures from testers** (v0.121.0, owner). Applicants agree to send
       screenshots and recordings when asked. Each survey wishes for two, and each
       tester has a folder on Google Drive, shared by the owner by hand.
+- [x] 13. **Play recordings for the AI player** (v0.122.0, owner). The surveys at
+      12 and 48 hours ask for 5 minutes or a few levels of play. A tester saves
+      them as a small file of the controls in the pause window or at the end of
+      a run; `scripts/export-play.ts` turns the files into training data
+      (`docs/training-bridge.md`). Staff can save their own play too.
 - [ ] 11. **Call for testers.** The owner posts it on Reddit and Discord.
 
 Steps 1 to 4 and the first survey come before the call; the rest can follow while

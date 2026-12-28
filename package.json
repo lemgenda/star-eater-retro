@@ -1,6 +1,6 @@
 {
   "name": "star-eater-retro",
-  "version": "0.121.0",
+  "version": "0.122.0",
   "private": true,
   "description": "Retro arcade space survival and star collection game.",
   "license": "UNLICENSED",
@@ -56,6 +56,6 @@
     "typescript-eslint": "8.75.0",
     "vite": "8.4.2",
     "vitest": "4.1.12",
-    "vnu-jar": "26.12.12"
+    "vnu-jar": "26.12.22"
   }
 }

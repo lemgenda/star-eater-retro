@@ -912,6 +912,10 @@ entry, like the Survival evolution.
   a folder on Google Drive that an admin shares by hand and pastes on the page of
   the tester (`POST /admin/testers/:id/uploads`, `users.uploads_url`, migration
   0026). Only the address of a Drive folder is taken (`shared/uploads-url.ts`).
+- **Play recordings** (v0.122.0). `PlayRecorder` keeps the controls of the run of
+  a tester or a member of staff on the device, up to 30 minutes. The player saves
+  them as a file (`#pause-recording`, `#over-recording`). Nothing is sent to the
+  Worker. The surveys "bosses" and "staying" ask for one.
 - An application counts only after the link in the first email (24 hours). The
   answers of the page are the same whether or not an address has an account.
 - Admins read and decide in Staff tools, page Applications, after the second

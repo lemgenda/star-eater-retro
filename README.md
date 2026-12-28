@@ -40,6 +40,34 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.122.0] - 2026-12-28
+
+#### Features & Architecture (v0.122.0)
+
+- **[FEAT] Recording: Runs of Testers as Training Data**
+  (`js/modules/recording/`, `tooling/play-replay.ts`, `scripts/export-play.ts`)
+  - **Mechanism**: `PlayRecorder` writes down the start of a run, the rules of
+    its difficulty, every input with its number of steps, the perks picked, and
+    the place and score of the ship after every 60 steps. `replayPlay` builds the
+    same world (`worldOfPlay`), plays the inputs and gives one
+    `RecordedTransition` for each step; it stops at the first check that differs.
+  - **Control Planes**: `#pause-recording`, `#over-recording`,
+    `node scripts/export-play.ts <recordings> <data> [role]`.
+  - **Invariants & Config**: testers and staff only; 10 seconds to 30 minutes;
+    kept on the device until saved; no name in it; not for Santa Adventure. The
+    surveys `bosses` and `staying` ask for one. `js/modules/recording/**` is in
+    `simulationModules`.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.122.0)
+
+- **[BOUNDARY] Recording: Replays Need the Same Game Version**
+  (`tooling/play-replay.ts`)
+  - **Limitation**: changed rules give another run, and browsers may round a sine
+    differently, so an old or foreign recording may stop early.
+  - **Enforcement**: the script names both versions and writes only the steps up
+    to the last check that fitted.
+
 ### [v0.121.0] - 2026-12-28
 
 #### Features & Architecture (v0.121.0)

@@ -39,6 +39,9 @@ const hangarProfileSchema = z.object({
   ship: z.object({ shieldMax: nonNegative, shieldRegen: nonNegative, hullMax: nonNegative }),
 });
 
+/** The part of the profile a run takes with it (`HangarSnapshot`). */
+export const hangarSnapshotSchema = hangarProfileSchema.omit({ version: true }).extend({ badges: hangarProfileSchema.shape.badges.readonly() });
+
 export type HangarProfile = z.infer<typeof hangarProfileSchema>;
 
 type Migration = (data: Record<string, unknown>) => Record<string, unknown>;

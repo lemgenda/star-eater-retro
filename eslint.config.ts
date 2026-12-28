@@ -19,6 +19,7 @@ const simulationModules = [
   'js/modules/weapons/**',
   'js/modules/mastery/**',
   'js/modules/santa/**',
+  'js/modules/recording/**',
 ];
 
 export default defineConfig(

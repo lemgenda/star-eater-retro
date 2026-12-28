@@ -100,7 +100,10 @@ import { DifficultyTrial, trialLevel } from './modules/app/difficulty-trial.ts';
 import type { InstallSource } from './modules/app/install-source.ts';
 import { InstallOffer } from './modules/ui/install-offer.ts';
 import { TestShip } from './modules/app/test-ship.ts';
+import { GAME_VERSION } from './modules/app/game-version.ts';
 import { TesterDesk } from './modules/app/tester-desk.ts';
+import { PlayRecorder } from './modules/recording/play-recorder.ts';
+import { RecordingButtons } from './modules/ui/recording-buttons.ts';
 import { SantaDoor } from './modules/app/santa-door.ts';
 import type { Opening } from './modules/scenes/opening.ts';
 import { createScenes } from './modules/scenes/scene-setup.ts';
@@ -232,6 +235,8 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
   let adminAvailable = false;
   /** Settings under test count only for an admin, in a practice run with level jumps. */
   const testedDifficulty = (): DifficultyRules | null => (adminAvailable ? difficulty.tested : null);
+  /** Beta testers, and staff who test: their runs can become training data. */
+  const testsGame = (): boolean => adminAvailable || accountBar?.account?.role === 'tester';
   const testShip = new TestShip(() => adminAvailable || accountBar?.account?.testShips === true);
   let cloud: CloudProgressView | null = null;
   let introName: IntroName | null = null;
@@ -353,7 +358,9 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
   await (accountBar === null ? styles.account('tourist', false) : styles.show());
   const perkModal = new PerkModal(config, modals);
 
+  const playRecorder = new PlayRecorder(GAME_VERSION);
   const session = new GameSession(config, leaderboard, storage, {
+    recorder: () => (testsGame() ? playRecorder : null),
     attach(world: World) {
       fireToggle.reset();
       beamToggle.reset();
@@ -393,6 +400,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     },
     difficulty: () => testedDifficulty() ?? difficulty.rules,
     gameOver(world, canContinue) {
+      recordingButtons.sync();
       // The lives of the event come back tomorrow: no scene of a lost war.
       const scene = world.run.santa === null ? scenes.show('game-over') : Promise.resolve(false);
       detach(scene.then(() => runEnd.gameOver(world, canContinue)), 'run.gameOverRejected');
@@ -575,6 +583,14 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     style: () => sprites.style,
     santa: () => santa?.flying === true,
   });
+  const recordingButtons = new RecordingButtons({
+    recorder: playRecorder,
+    allowed: testsGame,
+    now: () => new Date(),
+    say: (message) => {
+      announcer.say(message);
+    },
+  });
   const installOffer = new InstallOffer({ source: installSource, modals, storage, intro, now: () => Date.now() });
   const pauseWindow = new PauseWindow({
     modals,
@@ -587,6 +603,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     },
     opening: () => {
       testerDesk.paused();
+      recordingButtons.sync();
     },
     openSettings,
     say: (message) => {

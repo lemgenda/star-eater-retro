@@ -142,3 +142,28 @@ Numbers and formulas are in section 13.4 of `game-design-spec.md`.
   `data/difficulty.json`. To train on published numbers, put them into the file.
 - Compare models only on runs of the same rules: results from before v0.109.0 say
   nothing about Survival after it.
+
+## Recorded Play of People (v0.122.0)
+
+Beta testers and staff save their runs as small files: the seed, the start of
+the run and every control since (`js/modules/recording/`). The script plays them
+again on the real game and writes what the model would have seen:
+
+```sh
+node scripts/export-play.ts <recordings> <data> [role]
+```
+
+- Every `.json` file in the first folder gives a `.jsonl` file in the second.
+  Each line is one step of 1/60 s: `step`, `obs`, `action`, `reward`, `done`.
+  `obs` is the observation of the bridge before the step, `reward` that of the
+  role (`campaign` without one).
+- `action` is what the model would have to answer. It steers in eight
+  directions, so a stick is rounded to the nearest of them. The keyboard turns
+  the ship and starts the engine: with the engine on, `move_dir` is where the
+  ship points; without it, 0.
+- **Use the version that made the file.** The replay compares the place of the
+  ship and the score once a second and stops where they differ; it writes the
+  steps before that and says so. Other rules differ at once; another browser may
+  round the last digits of a number in its own way and differ later.
+- Santa Adventure is not recorded. A recording ends at 30 minutes, at a jump to
+  another level and where a lost run goes on.

@@ -15,6 +15,8 @@ import type { PerkId, PerkOfferReason } from '../config/endless-schema.ts';
 import { choosePerk } from '../endless/perks.ts';
 import { hangarForRun, hangarForLentShip, keepRunProgress, saveEndlessRun } from '../endless/endless-run.ts';
 import { captureRun, restoreRun, type RunSnapshot } from '../saves/run-snapshot.ts';
+import type { PlayRecorder } from '../recording/play-recorder.ts';
+import { worldOfPlay, type PlayStart } from '../recording/play-start.ts';
 import { applySantaSeason } from '../santa/santa-ship.ts';
 import type { SantaEntry, SantaSeason } from '../santa/santa-season.ts';
 import { startRun, stepWorld } from '../simulation/simulation.ts';
@@ -57,6 +59,8 @@ export interface SessionHooks {
   difficulty?(): DifficultyRules;
   /** A level was cleared or the run was lost: what it earned is in the hangar profile. */
   progressKept?(): void;
+  /** Writes down the run that begins, for a beta tester; null for everyone else. */
+  recorder?(): PlayRecorder | null;
   /** Santa Adventure: a level begins, any perk chosen; the server keeps the run from here. */
   santaLevel?(snapshot: RunSnapshot): void;
 }
@@ -118,6 +122,8 @@ export class GameSession {
   #season: SantaSeason | null = null;
   /** Santa Adventure: the current level's start has gone to the server. */
   #levelSent = false;
+  /** Writes this run down, or null. */
+  #recorder: PlayRecorder | null = null;
   readonly #config: GameConfig;
   readonly #leaderboard: LeaderboardService;
   readonly #storage: StoragePort;
@@ -154,21 +160,16 @@ export class GameSession {
     const bonusPerk = this.#bonusPerk();
     const tokens = opts.tokens === undefined || started.ticket === null || this.#practice ? {} : { tokens: opts.tokens };
     const config = this.#runConfig();
-    const world =
-      opts.resume === undefined
-        ? startRun(config, {
-            seed: started.seed,
-            mode: opts.mode,
-            assist: opts.assist,
-            options: opts.options,
-            hangar,
-            bonusPerk,
-            ...(opts.startLevel === undefined ? {} : practiceStart(this.#config, opts.startLevel)),
-            ...(opts.testShip === undefined ? {} : { testShip: opts.testShip }),
-            ...tokens,
-          })
-        : restoreRun(config, opts.resume, { seed: started.seed, options: opts.options, hangar, bonusPerk, ...tokens });
-    this.#begin(world);
+    const shared = { seed: started.seed, options: opts.options, hangar, bonusPerk, ...tokens };
+    this.#play(config, opts.resume === undefined
+      ? {
+          ...shared,
+          mode: opts.mode,
+          assist: opts.assist,
+          ...(opts.startLevel === undefined ? {} : practiceStart(this.#config, opts.startLevel)),
+          ...(opts.testShip === undefined ? {} : { testShip: opts.testShip }),
+        }
+      : { ...shared, snapshot: opts.resume });
   }
 
   /** Continue a cloud autosave as a new ranked run (decision 4: it counts as a continue). */
@@ -178,13 +179,21 @@ export class GameSession {
     this.#name = opts.name;
     this.#detach?.();
     this.#practice = false;
-    const world = restoreRun(this.#runConfig(), opts.snapshot, {
+    this.#play(this.#runConfig(), {
+      snapshot: opts.snapshot,
       seed: opts.ticket.seed,
       options: opts.options,
       hangar: hangarForRun(this.#storage),
       bonusPerk: this.#bonusPerk(),
       ...(opts.tokens === undefined ? {} : { tokens: opts.tokens }),
     });
+  }
+
+  /** The world of a run, and its recording from the same values. */
+  #play(config: GameConfig, start: PlayStart): void {
+    const world = worldOfPlay(config, start);
+    this.#recorder = this.#hooks.recorder?.() ?? null;
+    this.#recorder?.begin(start, config.difficulty);
     this.#begin(world);
   }
 
@@ -195,6 +204,8 @@ export class GameSession {
     this.#name = opts.name;
     this.#detach?.();
     this.#practice = false;
+    this.#recorder?.forget();
+    this.#recorder = null;
     const shared = {
       seed: opts.ticket.seed,
       options: opts.options,
@@ -267,12 +278,15 @@ export class GameSession {
   }
 
   step(input: InputSnapshot, dt: number): void {
-    if (this.fsm.state === 'playing' && this.#world !== null) stepWorld(this.#world, input, dt);
+    if (this.fsm.state !== 'playing' || this.#world === null) return;
+    stepWorld(this.#world, input, dt);
+    this.#recorder?.step(input, this.#world);
   }
 
   /** Admin warp in a warp practice run; false when not allowed now. */
   jumpToLevel(level: number): boolean {
     if (this.fsm.state !== 'playing' || this.#world === null || !this.#practice) return false;
+    this.#recorder?.close();
     return jumpToLevel(this.#world, level);
   }
 
@@ -292,6 +306,7 @@ export class GameSession {
     const world = this.#world;
     if (world === null || this.fsm.state !== 'choosing') return;
     if (!choosePerk(world, id)) return;
+    this.#recorder?.perk(id);
     this.fsm.transition('playing');
     if (this.#savePoint === null) this.#markSavePoint(world);
   }
@@ -346,6 +361,7 @@ export class GameSession {
     const world = this.#world;
     // Campaign runs never continue (spec 13.1): only an Endless checkpoint can.
     if (world === null || this.fsm.state !== 'over' || !canContinue(world)) return;
+    this.#recorder?.close();
     continueFromCheckpoint(world);
     this.fsm.transition('playing');
   }
@@ -353,6 +369,7 @@ export class GameSession {
   continueIntoEndless(): void {
     const world = this.#world;
     if (world === null || this.fsm.state !== 'victory') return;
+    this.#recorder?.close();
     enterEndless(world);
     updateMeta(this.#storage, { level: world.run.maxLevel, bosses: world.run.bossesDefeated, endless: true });
     this.fsm.transition('playing');

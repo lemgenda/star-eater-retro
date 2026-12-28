@@ -131,6 +131,10 @@ For each accepted tester, once:
    page of the tester. The tester sees it with the next survey and under "Report
    a problem".
 
+Files named `star-eater-play-….json` are play recordings. Collect them in one
+folder and turn them into training data as in `docs/training-bridge.md`, soon
+after the version they were made with.
+
 When the test ends, delete the folders and empty the bin of Google Drive.
 
 ## 8. Legal texts (decision 9)
