@@ -79,6 +79,23 @@ treated as licensed without a recorded licence, and none is recorded as legally
 cleared. `requires-replacement` is not assigned: provenance uncertainty alone
 is not a decision to replace an asset.
 
+## Statement of the owner
+
+On 2026-12-28 the owner decided on the licence of their own art:
+
+> The pictures and films marked as the owner's were made by the owner with Gemini
+> and Canva from the owner's own prompts. All rights reserved, as far as the terms
+> of those tools and the law allow. Icons from other authors keep their own
+> licences.
+
+It covers the `owner-confirmed` files made with Gemini or Canva. It does not cover
+icons of other authors, or the sounds, which will be replaced. The owner also
+stated that no film contains stock material of Canva and that no picture of
+somebody else was used as a template. The files keep `license: null` and
+`needs-licence`, because no licence is granted to others and the terms of the
+tools were not checked for each file. The statement is a decision of the owner,
+not a legal clearance.
+
 ## Status definitions
 
 Four questions are separate, and an answer to one does not answer another:

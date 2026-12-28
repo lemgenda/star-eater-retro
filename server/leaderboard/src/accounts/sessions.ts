@@ -106,6 +106,13 @@ export function sessionCookie(secret: string, expiresAt: number, now: number): s
 export const clearedSessionCookie = (): string =>
   `${SESSION_COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax`;
 
+/**
+ * The same cookie for a page of another site (GitHub Pages, the local dev
+ * server): browsers drop a `Lax` cookie there. `Partitioned` ties it to that
+ * one site, so no third site can use it.
+ */
+export const crossSiteCookie = (cookie: string): string => cookie.replace('SameSite=Lax', 'SameSite=None; Partitioned');
+
 /** The session secret from a `Cookie` header, if present. */
 export function sessionSecretOf(cookieHeader: string | null): string | null {
   if (cookieHeader === null) return null;

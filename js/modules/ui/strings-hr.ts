@@ -138,6 +138,7 @@ export const stringsHr = {
   'santa.tab.today': 'Danas',
   'pause.thisRun': 'Ova igra',
   'pause.time': 'Vrijeme',
+  'pause.practice': 'Igra za vježbu: ne može se spremiti i ne ulazi u najbolje rezultate.',
   'slots.tokensLeft': 'Preostalo žetona za spremanje: {count}',
   'over.back': 'Natrag u kokpit',
   'over.enemies': 'Neprijatelji',

@@ -27,6 +27,9 @@
   width: 100%;
   height: 100%;
   min-height: 0;
+
+  /* The next film lies on the last picture until it runs. */
+  grid-area: 1 / 1;
   object-fit: contain;
 }
 

@@ -269,7 +269,7 @@ describe('How to play', () => {
 describe('PauseWindow', () => {
   const setup = (over: Partial<PauseWindowOptions> = {}) => {
     const world = newWorld();
-    const session = { state: 'playing' as 'playing' | 'title', world, savePoint: {}, pause: vi.fn(), resume: vi.fn(), quitToTitle: vi.fn() };
+    const session = { state: 'playing' as 'playing' | 'title', world, savePoint: {}, practice: false, pause: vi.fn(), resume: vi.fn(), quitToTitle: vi.fn() };
     const options = {
       modals: new ModalController(), session, audio: { setPaused: vi.fn() }, slots: () => null, muted: () => true, mute: vi.fn(), openSettings: vi.fn(), say: vi.fn(),
       backToTitle: vi.fn(() => Promise.resolve()), ...over,
@@ -293,6 +293,13 @@ describe('PauseWindow', () => {
     await settle();
     expect(session.resume).toHaveBeenCalledOnce();
     expect(options.audio.setPaused).toHaveBeenLastCalledWith(false);
+  });
+
+  it('says why a practice run has no Save button', () => {
+    const { session, view } = setup();
+    session.practice = true;
+    view.open();
+    expect(byId('pause-saved', HTMLElement).textContent).toBe('Practice run: it cannot be saved and sets no high score.');
   });
 
   it('counts the hull in Survival', () => {

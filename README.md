@@ -15,7 +15,7 @@ Requires Node 22.18 or later, and Java 11 or later for the W3C gate.
 
 ```sh
 npm install
-npm run dev             # local server on http://localhost:5173
+npm run dev             # local server on http://localhost:5173, with the real accounts
 npm run check           # typecheck, eslint, knip, stylelint, html-validate, tests
 npm run test:coverage   # tests with the 80 % line coverage gate
 npm run lint:md         # markdownlint
@@ -23,8 +23,11 @@ npm run build           # static site in dist/
 npm run validate:w3c    # W3C Nu checker on the built pages and CSS
 ```
 
-Set `VITE_LEADERBOARD_URL` to the Worker origin to enable the shared
-leaderboard; without it the game plays offline with local high scores.
+`VITE_LEADERBOARD_URL` is the address of the Worker: accounts, cloud saves and
+the shared high scores. `.env.development` sets it to the real server for
+`npm run dev`, so scores sent from there are real. The Worker answers only on
+port 5173. Without the address, as in a plain `npm run build`, the game plays
+offline with local high scores.
 Set `VITE_SITE_URL` to the public URL of the site folder to make the
 canonical, `hreflang` and Open Graph URLs absolute and to write
 `sitemap.xml`.
@@ -36,6 +39,76 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 `<dialog>` and CSS cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
+
+### [v0.99.0] - 2026-12-28
+
+#### Features & Architecture (v0.99.0)
+
+- **[FEAT] Worker: Accounts on GitHub Pages and the Local Dev Server**
+  (`server/leaderboard/src/router.ts`,
+  `server/leaderboard/src/services/cors.ts`,
+  `server/leaderboard/src/accounts/sessions.ts`, `.env.development`)
+  - **Mechanism**: `isCrossSite` compares the host of the page with that of the
+    API. For another site `crossSiteCookie` turns `SameSite=Lax` into
+    `SameSite=None; Partitioned`, which ties the session to that one site. The
+    dev server gets the address of the Worker from `.env.development`.
+  - **Control Planes**: `npm run dev`; every route that sets the session.
+  - **Invariants & Config**: `ALLOWED_ORIGINS` stays as it was and still refuses
+    every other site; on lemgenda.hr the cookie is unchanged. Sign-in, a reload,
+    a Survival run, a save, its load, a score and sign-out were tried in
+    Chromium 153 and Firefox 155 from both addresses, with the code of the
+    Worker and an empty database.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Worker: Tokens for the Admin's Own Account**
+  (`server/leaderboard/src/routes/staff.ts`, `js/modules/ui/staff-panel.ts`)
+  - **Mechanism**: `giftToken` leaves out `assertOutranks` for the account of
+    the admin who asks. Limits and the entry in the staff log stay.
+  - **Control Planes**: `POST /admin/users/:id/gift`, `#staff-gift-open`.
+  - **Invariants & Config**: every other staff action on one's own account, and
+    gifts to other admins, still answer 403.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] UI: The Pause Says When a Run Cannot Be Saved**
+  (`js/modules/ui/pause-window.ts`)
+  - **Mechanism**: a practice run, such as one started at a chosen level, has no
+    Save button; the window now gives the reason.
+  - **Control Planes**: `#pause-saved`.
+  - **Invariants & Config**: `pause.practice`.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Docs: Licence Statement for the Owner's Art**
+  (`docs/assets/asset-licensing.md`)
+  - **Mechanism**: the owner decided on all rights reserved for their own
+    pictures and films, and stated that they contain no stock material of Canva
+    and no pictures of other people.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `license: null` and `needs-licence` stay.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.99.0)
+
+- **[PATHOLOGY-NEW] The Game Showed Between Two Films**
+  (`js/modules/scenes/scene-player.ts`, `js/modules/scenes/scene-director.ts`)
+  - **Symptom / Recognition**: the owner saw the field blink between the
+    arrivals of five bosses on level 300.
+  - **Root Cause**: the player uncovered the page at the end of each scene and
+    covered it again when the next one had its first picture. With five
+    arrivals in Chromium the field showed on 9 frames in Futuristic and on 3 in
+    Modern and in Retro.
+  - **Remediation**: `play` is told whether another scene waits. The last
+    picture then stays, and the next film lies on it until it runs. The same
+    count gives 0 frames in every style.
+  - **Verification**: `tests/dom/scene-player.test.ts`, "holds the last picture
+    until the next film runs, so the game never shows between them".
+
+#### Boundaries & Negative Constraints (v0.99.0)
+
+- **[BOUNDARY] Worker: No Sign-In Away From lemgenda.hr in WebKit**
+  (`server/leaderboard/src/accounts/sessions.ts`)
+  - **Limitation**: WebKit 26.6 kept no cookie of another site when tried from
+    localhost. In Safari accounts work on lemgenda.hr only.
+  - **Enforcement**: the browser drops the cookie; `GET /me` answers 401.
 
 ### [v0.98.0] - 2026-12-28
 

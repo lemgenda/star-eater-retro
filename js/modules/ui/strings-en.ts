@@ -136,6 +136,7 @@ export const stringsEn = {
   'santa.tab.today': 'Today',
   'pause.thisRun': 'This run',
   'pause.time': 'Time',
+  'pause.practice': 'Practice run: it cannot be saved and sets no high score.',
   'slots.tokensLeft': 'Save Tokens left: {count}',
   'over.back': 'Back to the cockpit',
   'over.enemies': 'Enemies',

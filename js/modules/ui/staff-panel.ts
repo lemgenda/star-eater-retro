@@ -41,6 +41,8 @@ export class StaffPanel {
   readonly #security = byId('staff-tab-security', HTMLButtonElement);
   #current: StaffUserDetail | null = null;
   #isAdmin = false;
+  /** The nickname of the staff account itself; nobody else can have it. */
+  #own: string | null = null;
 
   constructor(api: StaffApi, modals: ModalController, pictures: Pick<ItemPictures, 'draw'>) {
     this.#api = api;
@@ -117,6 +119,7 @@ export class StaffPanel {
   /** Open for a staff account; admin-only parts follow its role. */
   async open(me: Me): Promise<void> {
     this.#isAdmin = me.role === 'admin';
+    this.#own = me.nickname;
     for (const node of this.dialog.querySelectorAll<HTMLElement>('[data-admin]')) node.hidden = !this.#isAdmin;
     this.#forget();
     this.#offer(false);
@@ -209,7 +212,9 @@ export class StaffPanel {
     byId('staff-ban', HTMLButtonElement).hidden = detail.status !== 'active';
     byId('staff-unban', HTMLButtonElement).hidden = detail.status !== 'banned';
     byId('staff-rank-open', HTMLButtonElement).hidden = detail.status !== 'active';
-    this.#gifts.show(name, this.#isAdmin && detail.status === 'active' && detail.role !== 'admin' ? detail.tokens : null);
+    // An admin gives to players, moderators and their own account, not to other admins.
+    const takesGifts = detail.status === 'active' && (detail.role !== 'admin' || detail.nickname === this.#own);
+    this.#gifts.show(name, this.#isAdmin && takesGifts ? detail.tokens : null);
     byId('staff-rank', HTMLSelectElement).value = detail.givenRank ?? '';
     byId('staff-role', HTMLSelectElement).value = detail.role;
     byId('staff-reset-mfa', HTMLButtonElement).hidden = detail.role === 'player';

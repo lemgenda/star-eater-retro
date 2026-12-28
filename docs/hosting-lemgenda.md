@@ -13,6 +13,10 @@ The site redirects `lemgenda.hr` to `www.lemgenda.hr`, so the game runs
 on `https://www.lemgenda.hr/merry-fucking-xmas/`. Both hosts are allowed
 in `ALLOWED_ORIGINS`; both are one site, so the session cookie works.
 
+Since v0.99.0 accounts, saves and scores also work from the copy on GitHub Pages
+and from `npm run dev`, with a cookie for each of those sites
+(`accounts-setup.md`, Section 1). Links in emails always open lemgenda.hr.
+
 ## 1. What changes for the rest of lemgenda.hr
 
 - Only the DNS moves to Cloudflare. The website, the mailboxes and cPanel

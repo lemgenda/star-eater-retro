@@ -10,9 +10,12 @@ import { newWorld, run } from '../helpers/world.ts';
 function setup(enabled = true, filmed = true) {
   const played: SceneId[] = [];
   const ends: ((shown: boolean) => void)[] = [];
+  /** What each scene is told about the next one. */
+  const following: (() => boolean)[] = [];
   const player = {
-    play: vi.fn((id: SceneId) => {
+    play: vi.fn((id: SceneId, _text: unknown, follows: () => boolean) => {
       played.push(id);
+      following.push(follows);
       return new Promise<boolean>((resolve) => ends.push(resolve));
     }),
     press: vi.fn(),
@@ -20,7 +23,7 @@ function setup(enabled = true, filmed = true) {
   };
   const films = { prepare: vi.fn() };
   const director = new SceneDirector({ player, films, enabled: () => enabled, filmed: () => filmed });
-  return { director, player, films, played, end: (shown = true) => ends.at(-1)?.(shown) };
+  return { director, player, films, played, following, end: (shown = true) => ends.at(-1)?.(shown) };
 }
 const settled = (): Promise<void> => new Promise((resolve) => setTimeout(resolve));
 
@@ -32,14 +35,16 @@ describe('scene director', () => {
   });
 
   it('plays scenes that fall together one after the other and is busy until the last ends', async () => {
-    const { director, played, end } = setup();
+    const { director, played, following, end } = setup();
     const both = [director.show('main-intro'), director.show('game-over')];
     expect(director.busy).toBe(true);
     await settled();
     expect(played).toEqual(['main-intro']);
+    expect(following[0]?.()).toBe(true);
     end();
     await settled();
     expect(played).toEqual(['main-intro', 'game-over']);
+    expect(following[1]?.()).toBe(false);
     expect(director.busy).toBe(true);
     end(false);
     expect(await Promise.all(both)).toEqual([true, false]);

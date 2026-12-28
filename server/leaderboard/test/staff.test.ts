@@ -195,9 +195,14 @@ describe('tokens as gifts', () => {
     );
   });
 
-  it('come from admins with their second factor only, and never go to an admin', async () => {
+  it('come from admins with their second factor only, and to no other admin', async () => {
     expect((await gift('Player', 'gold')).status).toBe(400);
-    expect((await gift('Boss', 'save')).status).toBe(403);
+    // Their own account takes a gift, and nothing else of the staff tools.
+    expect((await gift('Boss', 'save')).status).toBe(200);
+    expect((await h.call('PUT', `/admin/users/${idOf('Boss')}/rank`, { rank: 'pilot' })).status).toBe(403);
+    sql(`UPDATE users SET role = 'admin' WHERE nickname = 'Player'`);
+    expect((await gift('Player', 'save')).status).toBe(403);
+    sql(`UPDATE users SET role = 'player' WHERE nickname = 'Player'`);
     expect((await gift('Moddy', 'save')).status).toBe(200);
     sql(`UPDATE users SET status = 'banned' WHERE nickname = 'Player'`);
     expect((await gift('Player', 'save')).status).toBe(409);

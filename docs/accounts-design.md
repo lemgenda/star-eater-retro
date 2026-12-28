@@ -55,6 +55,10 @@ Two constraints shape everything below:
   15 minutes and are consumed on first use.
 - **Sessions:** `HttpOnly; Secure; SameSite=Lax` cookie, 30-day sliding
   expiry, rotated on login and privilege change, revocable per device.
+- **Other sites (v0.99.0; owner, 2026-12-28):** pages on GitHub Pages and the
+  local dev server get the same cookie as `SameSite=None; Partitioned`: valid
+  for that one site only. This changes point 2 of Section 2 for these two
+  addresses. Each address has a session of its own. Safari keeps no such cookie.
 - **CSRF:** `SameSite=Lax` plus an `Origin` check on every state-changing
   request (the Worker already has an origin allowlist).
 - **Rate limits** per IP hash and per email hash on every email-sending
@@ -638,6 +642,8 @@ entry, like the Survival evolution.
   (`shared/account-tokens.ts`); beyond it the answer is 409 `conflict` and
   nothing changes. Each gift is audited as `token-gift`. Only admins see how
   many tokens a player holds. A Save or Load Token works from the rank of Ace.
+  Since v0.99.0 (owner, 2026-12-28) an admin may also give tokens to their own
+  account, the only staff action allowed there; other admins get none.
 - Admins invite by email (a setup link; the invitee gives the sign-up
   consents in the setup form), send reset links, delete non-admin
   accounts, reset a lost second factor and read the audit log. Every

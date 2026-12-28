@@ -36,6 +36,18 @@ export function corsHeaders(request: Request, allowed: readonly string[]): Recor
   };
 }
 
+/**
+ * Whether the page that asks belongs to another site than the API. The game's
+ * own host and its subdomains (`www`) are the same site.
+ */
+export function isCrossSite(request: Request): boolean {
+  const origin = request.headers.get('origin');
+  if (origin === null || !URL.canParse(origin)) return false;
+  const page = new URL(origin).hostname;
+  const api = new URL(request.url).hostname;
+  return page !== api && !page.endsWith(`.${api}`);
+}
+
 export function withHeaders(response: Response, headers: Record<string, string>): Response {
   const next = new Response(response.body, response);
   for (const [k, v] of Object.entries(headers)) next.headers.set(k, v);
