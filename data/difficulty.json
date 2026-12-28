@@ -1,5 +1,5 @@
 {
-  "active": false,
+  "active": true,
   "pilot": {
     "start": 0.5,
     "smoothing": 0.4,

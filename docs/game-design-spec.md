@@ -922,9 +922,9 @@ Mini-bosses every 15 levels (90, 105, 120, ...):
   multiplier above and attack cooldowns (divided by 1.5 at level 90)
   shrink by the cooldown multiplier, both relative to level 90. Rounded up
   to whole bomb hits.
-- Up to two mini-bosses at once from level 120, three from 165, four from 210
-  and five from 255 (`bossCounts` in `data/progression.json`). The number is
-  random and no two are of the same kind. Each gives its score when it falls;
+- One mini-boss up to level 150; up to three at once from level 165, four from
+  210 and five from 255 (`bossCounts` in `data/progression.json`). Section 13.4
+  chooses them, and no two are of the same kind. Each gives its score when it falls;
   the level ends after the last (v0.62.0).
 - Mini-bosses grant score and a perk choice (below); no rewards.
 - **Perks.** The intro of level 76 (the bonus perk: only once the
@@ -1010,10 +1010,10 @@ The numbers are `data/difficulty.json`.
 
 ### 13.4 Levels that follow the player
 
-Built in v0.107.0 and **switched off** (`active` in `data/difficulty.json`)
-until the owner says so. Admins publish other numbers from the Sandbox
-(v0.108.0); a run takes them from its next level. The owner approved the numbers
-on 2026-12-28. While it is off, section 13.2 holds as it stands.
+Built in v0.107.0 and switched on in v0.109.0 (`active` in
+`data/difficulty.json`). The owner approved the numbers on 2026-12-28. Admins
+publish other numbers from the Sandbox (v0.108.0); a run takes them from its next
+level. Santa Adventure and the campaign do not use this section.
 
 - **Enemies.** A level keeps its mission, goal and number of ships. Its budget
   is 4 + 34 n / (n + 12) + 30 x score, between 8 and 60, where n is 1 on level
