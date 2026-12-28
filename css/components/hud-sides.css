@@ -138,6 +138,31 @@ html:not([data-play="touch"]) body[data-style]:has(> .topbar) {
       gap: calc(var(--hud-bar) * 0.3);
     }
 
+    /* The name tag never reaches the field; a name of very wide letters is cut. */
+    #hud-pilot-item {
+      max-width: calc(var(--side-room) + var(--edge));
+    }
+
+    #hud-pilot {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Twelve common letters fit with the sign of the role as well. */
+    #hud-pilot-item:has(> [data-role]) {
+      padding-inline-end: 0.25rem;
+      font-size: max(12px, var(--hud-bar) * 0.36);
+
+      > #hud-pilot {
+        font-size: inherit;
+      }
+    }
+
+    #hud-pilot-role {
+      margin-inline-end: calc(var(--hud-bar) * 0.08);
+    }
+
     /* The next mini-boss: its words on lines of their own. */
     #hud-miniboss-item {
       flex-wrap: wrap;
@@ -178,6 +203,11 @@ html:not([data-play="touch"]) body[data-style]:has(> .topbar) {
     [data-hud="lives"],
     [data-hud="stars"] {
       --pitch: calc(var(--hud-bar) * 0.44);
+    }
+
+    #hud-pilot-item:has(> [data-role]) {
+      padding-inline-end: 0;
+      font-size: max(8px, var(--hud-bar) * 0.24);
     }
 
     #hud-miniboss-item {

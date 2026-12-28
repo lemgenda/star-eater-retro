@@ -207,6 +207,106 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
   - **Verification**: `tests/dom/staff-beta.test.ts`, "offers moderators only
     the pages they may use".
 
+- **[PATHOLOGY-NEW] The Name Tag Covered the Play Field**
+  (`css/components/hud-sides.css`)
+  - **Symptom / Recognition**: at 2000 x 970 in Retro, `hud-pilot-item` lay over
+    the edge of the field.
+  - **Root Cause**: the sign of the role widened the tag, whose column beside the
+    field is only 156 px wide there, and nothing limited it.
+  - **Remediation**: the tag ends before the field in every style. Its text is
+    smaller beside a sign of a role, so common names of 12 letters fit; a name
+    of very wide letters is cut with dots.
+  - **Verification**: `scripts/validate-browser.ts`, `gaugesFit`, for a
+    signed-in player at four window sizes.
+
+- **[PATHOLOGY-NEW] The Camera of an iPhone Covered Controls**
+  (`css/components/holo.css`, `css/components/hangar-bay.css`)
+  - **Symptom / Recognition**: on an iPhone 17 Pro held sideways the camera lay
+    over the fields of the sign-in window and over the left buttons of the hangar.
+  - **Root Cause**: the page reaches under the camera (`viewport-fit=cover`), and
+    these two as wide as the screen did not use `env(safe-area-inset-*)`.
+  - **Remediation**: both keep their content beside the camera.
+  - **Verification**: `scripts/camera-cutout.ts` in the browser gate, with 62 px
+    taken at each side: 33 faults before, none after.
+
+- **[PATHOLOGY-NEW] Safari Made Some Words Far Too Large**
+  (`css/above-the-fold.css`, `css/docs.css`)
+  - **Symptom / Recognition**: labels and messages stood in about twice the size
+    of the words beside them, on a real iPhone only.
+  - **Root Cause**: Safari enlarges the text of wide blocks on a phone held
+    sideways unless `text-size-adjust` says otherwise.
+  - **Remediation**: `text-size-adjust: 100%`; the build adds the spelling of
+    Safari.
+  - **Verification**: the built style sheet; only a real iPhone shows the effect.
+
+- **[PATHOLOGY-NEW] The Sign-In Window Stayed as Large as the Screen**
+  (`js/modules/ui/holo/holo-place.ts`)
+  - **Symptom / Recognition**: after typing on an iPhone the window filled the
+    screen and did not return to the cockpit.
+  - **Root Cause**: it was placed while the keyboard was still closing, and an
+    iPhone reports the end of that only through `visualViewport`.
+  - **Remediation**: the windows are placed again at each such report.
+  - **Verification**: `tests/dom/holo.test.ts`, "is back in the holoscreen when
+    the keyboard of an iPhone has gone, which tells only the visible part".
+
+### [v0.109.0] - 2026-12-28
+
+#### Features & Architecture (v0.109.0)
+
+- **[FEAT] Endless: Survival Levels Follow the Player**
+  (`data/difficulty.json`, `js/modules/endless/adaptive-level.ts`)
+  - **Mechanism**: `active` is now true, so `planFor` fits enemies, bosses and
+    escorts to the score of the player, `reinforcementSystem` sends extra ships
+    and `threatPoints` pays for kills. The game asks `GET /difficulty`.
+  - **Control Planes**: the button `#intro-endless`; the staff panel
+    `sandbox/difficulty.html`.
+  - **Invariants & Config**: `active` in `data/difficulty.json`. The campaign and
+    Santa Adventure do not change.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Docs: Texts for the New Survival Rules**
+  (`manual.html`, `manual-hr.html`, `src/docs/game-spec.html`,
+  `src/docs/game-spec-hr.html`, `legal.html`, `legal-hr.html`,
+  `docs/training-bridge.md`)
+  - **Mechanism**: the manual explains the rules without numbers an admin may
+    change; the specification names those of the file. The privacy text names
+    the mark for flying that a run keeps.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: the training reads `data/difficulty.json` and never
+    the published numbers.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.109.0)
+
+- **[PATHOLOGY-NEW] Wing Beam Test Depended on Chance**
+  (`tests/unit/nose-beam.test.ts`)
+  - **Symptom / Recognition**: with the new levels on, the test measured 0 energy
+    spent instead of 2.4.
+  - **Root Cause**: the beams destroyed their targets, and a destroyed enemy may
+    give energy back by chance. The new levels draw other random numbers.
+  - **Remediation**: the targets have 1000 health and survive the beams.
+  - **Verification**: `tests/unit/nose-beam.test.ts`, "applies each dual wing
+    beam DPS independently and charges energy per emitter".
+
+### [v0.108.3] - 2026-12-28
+
+#### Features & Architecture (v0.108.3)
+
+- **[FEAT] Build: The Game Moves to `stareater.lemgenda.hr`**
+  (`server/leaderboard/wrangler.toml`, `deploy/cpanel.yml`,
+  `tooling/site-meta.ts`)
+  - **Mechanism**: cPanel copies the build into the folder of the subdomain, and
+    the Worker answers at `/api/` of the same host. The old address of the API
+    stays open, so pages still open there keep working. A site at the root of
+    its host now gets `robots.txt` with the address of its sitemap.
+  - **Control Planes**: the repository variables `LEADERBOARD_URL`,
+    `SITE_API_URL` and `SITE_URL`; the steps are in `docs/hosting-lemgenda.md`,
+    section 7.
+  - **Invariants & Config**: `APP_URL`, `ALLOWED_ORIGINS` and `routes` in
+    `wrangler.toml`, `VITE_LEADERBOARD_URL` in `.env.development` and
+    `DEPLOYPATH`; `tests/unit/hosting.test.ts` checks that they agree.
+  - **Status**: `ACTIVE`
+
 ### [v0.108.2] - 2026-12-28
 
 #### Pathologies & Remediations (v0.108.2)

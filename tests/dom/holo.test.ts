@@ -205,6 +205,21 @@ describe('the place of a window', () => {
     expect([settings.dataset['view'], settings.getAttribute('style')]).toEqual(['sheet', null]);
   });
 
+  it('is back in the holoscreen when the keyboard of an iPhone has gone, which tells only the visible part', () => {
+    const visible = new EventTarget();
+    vi.stubGlobal('visualViewport', visible);
+    vi.spyOn(window, 'innerWidth', 'get').mockReturnValue(874);
+    vi.stubGlobal('innerHeight', 150);
+    const cockpit = byId('dlg-intro', HTMLDialogElement);
+    cockpit.showModal();
+    new HoloPlacer(cockpit);
+    const account = byId('dlg-account', HTMLDialogElement);
+    expect(account.dataset['view']).toBe('sheet');
+    vi.stubGlobal('innerHeight', 338);
+    visible.dispatchEvent(new Event('resize'));
+    expect(account.dataset['view']).toBe('screen');
+  });
+
   it('belongs to one window: the one below is covered until the other closes', async () => {
     const modals = new ModalController();
     const below = byId('dlg-pause', HTMLDialogElement);
