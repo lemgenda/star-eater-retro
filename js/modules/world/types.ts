@@ -127,6 +127,8 @@ export interface EnemyState extends Body {
   cooldownScale: number;
   pointsScale: number;
   summoned: boolean;
+  /** Whether a new one takes its place on levels where enemies return. */
+  returns: boolean;
   lastPulse: number;
   brain: EnemyBrain;
   attack: EnemyAttackState;
@@ -369,6 +371,8 @@ export type FlowPhase =
 interface SpawnRequest {
   readonly type: EnemyTypeId;
   delay: number;
+  /** An extra ship, which does not return once destroyed. */
+  readonly extra?: boolean;
 }
 
 export interface LevelPopulation {
@@ -472,6 +476,8 @@ interface RunState {
   purpleDue: number;
   /** Endless Mode: active seconds spent in the current sector. */
   sectorTime: number;
+  /** Reinforcements this level has already sent (Survival). */
+  reinforcements: number;
   /** Endless Mode: seconds left of the pause between two waves; 0 outside it. */
   recharge: number;
   /** Endless Mode: run perks taken so far, by how many times each was picked. */

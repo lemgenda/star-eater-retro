@@ -9,6 +9,8 @@ import { playerSystem } from '../player/player-system.ts';
 import { powerupSystem } from '../powerups/powerup-system.ts';
 import { starBlasterSystem } from '../weapons/star-blaster.ts';
 import { survivalSystem } from '../endless/survival.ts';
+import { planFirstLevel } from '../endless/adaptive-level.ts';
+import { reinforcementSystem } from '../endless/reinforcement-system.ts';
 import { waveSystem } from '../endless/wave-system.ts';
 import { noseBeamSystem } from '../weapons/nose-beam.ts';
 import { starPowerAuraSystem } from '../powerups/star-power-aura.ts';
@@ -44,6 +46,7 @@ const SYSTEMS: readonly System[] = [
   powerupSystem,
   collisionSystem,
   waveSystem,
+  reinforcementSystem,
   progressionSystem,
   cleanupSystem,
 ];
@@ -74,6 +77,7 @@ export function stepWorld(world: World, input: InputSnapshot, dt: number): void 
 export function startRun(config: GameConfig, options: NewRunOptions): World {
   const world = createWorld(config, options);
   if (options.santa !== undefined) enterSanta(world, options.santa);
+  planFirstLevel(world);
   startLevel(world);
   return world;
 }

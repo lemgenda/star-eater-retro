@@ -440,7 +440,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
         const pos = { x: 140 + (index % 4) * 330, y: 80 + Math.floor(index / 4) * 130 };
         return {
           id: nextId(), def, pos, prev: { ...pos }, vel: { x: 0, y: 0 }, hp: 100, heading: 0,
-          frozen: 0, spawning: 0, speedScale: 1, cooldownScale: 1, pointsScale: 1, summoned: false,
+          frozen: 0, spawning: 0, speedScale: 1, cooldownScale: 1, pointsScale: 1, summoned: false, returns: false,
           lastPulse: 0,
           brain: { timer: 0, heading: 0, toggle: false, slot: null, phase: 0, side: 1 as const },
           attack: { phase: 'idle' as const, timer: 0, cooldown: 1, hasToken: false, tokenWait: 0, aim: 0, chosen: 'burst' as const, travelled: 0, beamId: null },

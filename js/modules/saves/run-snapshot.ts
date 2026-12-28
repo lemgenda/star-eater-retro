@@ -7,6 +7,7 @@
  * run) and puts that state back.
  */
 import * as z from 'zod';
+import { planFirstLevel } from '../endless/adaptive-level.ts';
 import { MASTERY_COUNTERS, type MasteryCounter, type TokenPurse } from '../../../shared/progress-contract.ts';
 import { COMPONENT_IDS, FIELD_MISSION_IDS, PERK_IDS } from '../config/endless-schema.ts';
 import { componentsFromValues, noComponents, type ComponentLevels } from '../endless/components.ts';
@@ -238,6 +239,7 @@ export function restoreRun(config: GameConfig, snap: RunSnapshot, opts: RestoreO
   world.powers.ionPulse = newPower(run.unlocks.has('ionPulse'));
   if (opts.santa !== undefined) enterSanta(world, opts.santa);
   if (snap.mission !== undefined) run.plan = planLevel(config, snap.level, world.rng, { keep: snap.mission });
+  planFirstLevel(world);
   startLevel(world);
   return world;
 }

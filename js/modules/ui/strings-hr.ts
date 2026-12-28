@@ -644,6 +644,8 @@ export const stringsHr = {
   'mission.waveCleared': 'Val {wave} od {goal} pobijeđen',
   'mission.recharge': 'Sljedeći val za {seconds} s. Pokupi zalihe.',
   'mission.wave': 'Val {wave}',
+  'mission.reinforcements': 'Neprijateljsko pojačanje',
+  'mission.reinforcements.text': 'Pobjeđuješ prebrzo. Još brodova: {count}.',
   'enemy.name': '{colour} {family}',
   'enemy.colour.teal': 'Tirkizni',
   'enemy.colour.silver': 'Srebrni',

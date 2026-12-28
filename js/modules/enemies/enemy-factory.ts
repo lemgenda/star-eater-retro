@@ -25,6 +25,7 @@ export function createEnemy(
     cooldownScale: scaling.cooldown,
     pointsScale: scaling.points,
     summoned,
+    returns: !summoned,
     lastPulse: -1,
     brain: {
       timer: world.rng.range(1.5, 3),

@@ -57,11 +57,13 @@ function assignSlot(world: World, enemy: EnemyState): void {
   }
 }
 
-export function spawnEnemyOfType(world: World, type: EnemyTypeId, summoned: boolean): EnemyState {
+export function spawnEnemyOfType(world: World, type: EnemyTypeId, summoned: boolean, extra = false): EnemyState {
   const rules = world.config.rules;
   const keepouts = [{ pos: world.player.pos, radius: rules.spawnSafety.enemy }];
   const pos = safePoint(rules, world.rng, keepouts);
-  return createEnemy(world, enemyDef(world.config, type), pos, world.run.plan.scaling, summoned);
+  const enemy = createEnemy(world, enemyDef(world.config, type), pos, world.run.plan.scaling, summoned);
+  if (extra) enemy.returns = false;
+  return enemy;
 }
 
 /** Queue the level population with the intro stagger. */
@@ -76,6 +78,12 @@ export function queuePopulation(world: World): void {
   }
 }
 
+/** Queue extra ships, which do not return once destroyed. */
+export function queueReinforcements(world: World, types: readonly EnemyTypeId[]): void {
+  const stagger = world.config.rules.levelFlow.spawnStagger;
+  types.forEach((type, i) => world.director.queue.push({ type, delay: i * stagger, extra: true }));
+}
+
 export const directorSystem: System = {
   id: 'director',
   update(world, dt) {
@@ -88,18 +96,18 @@ export const directorSystem: System = {
       d.tokensInUse = Math.max(0, d.tokensInUse - due);
     }
     const phase = world.flow.phase;
-    if (phase !== 'intro' && phase !== 'active') return;
+    if (phase !== 'intro' && phase !== 'active' && phase !== 'bossFight') return;
     if (d.respawnPause > 0) {
       d.respawnPause = Math.max(0, d.respawnPause - dt);
     } else {
       for (const req of d.queue) req.delay -= dt;
       const ready = d.queue.filter((r) => r.delay <= 0);
       if (ready.length > 0) {
-        // A large wave fills up as its enemies are destroyed.
+        // A large wave and reinforcements fill up as enemies are destroyed.
         const room = Math.max(0, world.config.progression.endless.populationCap - world.enemies.filter((e) => !e.dead).length);
-        const entering = world.run.plan.mission?.id === 'waves' ? ready.slice(0, room) : ready;
+        const entering = world.run.mode === 'endless' ? ready.slice(0, room) : ready;
         d.queue = d.queue.filter((r) => !entering.includes(r));
-        for (const req of entering) spawnEnemyOfType(world, req.type, false);
+        for (const req of entering) spawnEnemyOfType(world, req.type, false, req.extra);
       }
     }
     for (const enemy of world.enemies) {

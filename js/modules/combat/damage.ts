@@ -1,6 +1,7 @@
 /** Damage resolution with the fixed priority of spec Section 8.7. */
 import { fromAngle, normalize, sub, add, scale, type Vec2 } from '../core/vec2.ts';
 import { takeDamage } from '../endless/endless-damage.ts';
+import { enemyPoints } from '../endless/kill-points.ts';
 import { onEndlessKill } from '../endless/endless-kills.ts';
 import { enemiesReturn } from '../endless/mission-flow.ts';
 import { addScore, breakCombo, paid } from '../progression/scoring.ts';
@@ -53,13 +54,13 @@ export function killEnemy(world: World, enemy: EnemyState, cause: KillCause): vo
   if (enemy.dead) return;
   enemy.dead = true;
   const s = world.config.rules.scoring;
-  const base = Math.round(enemy.def.points * enemy.pointsScale);
+  const base = Math.round(enemyPoints(world, enemy.def) * enemy.pointsScale);
   const points = paid(world, base + (cause === 'starPower' ? s.starPowerKillBonus : 0));
   addScore(world, points);
   world.run.levelKillPoints += points;
   world.events.enqueue('enemy:killed', { id: enemy.id, type: enemy.def.id, points, cause, pos: { ...enemy.pos } });
   if (world.run.mode === 'endless') onEndlessKill(world, enemy);
-  if (!enemy.summoned && enemiesReturn(world)) {
+  if (enemy.returns && enemiesReturn(world)) {
     world.director.queue.push({ type: enemy.def.id, delay: world.config.rules.levelFlow.respawnDelay });
   }
 }

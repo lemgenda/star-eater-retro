@@ -974,10 +974,14 @@ table before anything changes for players.
       a target. A Survival run has one life, so kills count against hull lost,
       not against ships lost. The report of step 3 needs better scripted pilots:
       the present ones score too close together.
-- [ ] 3. **Levels.** Planner, escorts, reinforcements, and a report that plays
-      many levels as a weak, an average and a strong player. *Owner approves
-      the numbers from the report.* Until then a switch keeps the levels of
-      today.
+- [x] 3. **Levels** (v0.107.0, switched off). Planner, bosses, escorts,
+      reinforcements and points by threat. *The owner approved the numbers on
+      2026-12-28*: test pilots cleared 0 levels from 76 with one ship today
+      (median) and 2 (weak), 3 to 4 (average) and 6 to 7 (strong) with the new
+      levels. An average player meets the difficulty of today only from about
+      level 95, because the start of today is too hard. No pilot got beyond
+      level 93, so later levels are calculated and not played. The ships of the
+      reinforcements pay like any other; there is no further bonus.
 - [ ] 4. **Server.** Migration for `difficulty_presets`, public reading, saving
       and bringing back by admins, every number checked. The limits against
       false scores must hold for every allowed setting. The game keeps the last

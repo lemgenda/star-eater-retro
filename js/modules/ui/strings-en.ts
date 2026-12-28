@@ -642,6 +642,8 @@ export const stringsEn = {
   'mission.waveCleared': 'Wave {wave} of {goal} beaten',
   'mission.recharge': 'Next wave in {seconds} seconds. Collect the supplies.',
   'mission.wave': 'Wave {wave}',
+  'mission.reinforcements': 'Enemy reinforcements',
+  'mission.reinforcements.text': 'You are winning too fast. More ships: {count}.',
   'enemy.name': '{colour} {family}',
   'enemy.colour.teal': 'Teal',
   'enemy.colour.silver': 'Silver',

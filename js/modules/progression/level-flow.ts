@@ -7,6 +7,7 @@ import { freeEnemyResources, queuePopulation } from '../enemies/director.ts';
 import { REWARD_IDS, type CollectableKind } from '../config/schemas.ts';
 import { canRepairHull, isDestroyed } from '../combat/health-pool.ts';
 import { grantReward } from '../powerups/powerup-system.ts';
+import { planFor } from '../endless/adaptive-level.ts';
 import { missionChoice } from '../endless/missions.ts';
 import { missionCleared } from '../endless/mission-flow.ts';
 import { awaitsOpeningPerk, offerPerks } from '../endless/perks.ts';
@@ -19,7 +20,7 @@ import { equipBlaster, restoreStoredMagazine } from '../weapons/magazine.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import { clearArena, newPower, newSpawnTable } from '../world/world.ts';
 import type { BossState, CollectableState, FlowPhase, System, World } from '../world/types.ts';
-import { campaignEnd, isMiniBossLevel, planLevel } from './level-planner.ts';
+import { campaignEnd, isMiniBossLevel } from './level-planner.ts';
 import { addScore, levelClearBonus, paid, updateCombo } from './scoring.ts';
 
 const PLAY_PHASES: ReadonlySet<FlowPhase> = new Set(['intro', 'active', 'clear', 'bossIntro', 'bossFight', 'bossDefeat']);
@@ -40,6 +41,7 @@ export function startLevel(world: World): void {
   resetSpawners(world);
   run.progress = 0;
   run.sectorTime = 0;
+  run.reinforcements = 0;
   run.recharge = 0;
   run.hitThisLevel = false;
   run.purpleThisLevel = 0;
@@ -49,6 +51,7 @@ export function startLevel(world: World): void {
     const ids = run.plan.bosses;
     ids.forEach((id, i) => createBoss(world, bossDef(world.config, id), run.plan.kind === 'endlessBoss', i, ids.length));
     for (const b of world.bosses) world.events.enqueue('boss:intro', { boss: b.def.id, mini: b.mini });
+    queuePopulation(world);
     setPhase(world, 'bossIntro', lf.bossIntro);
   } else {
     queuePopulation(world);
@@ -79,7 +82,7 @@ export function advanceLevel(world: World): void {
   const wasMiniBoss = run.mode === 'endless' && isMiniBossLevel(world.config, run.level);
   run.level += 1;
   run.maxLevel = Math.max(run.maxLevel, run.level);
-  run.plan = planLevel(world.config, run.level, world.rng, { avoid: run.plan.mission?.id });
+  run.plan = planFor(world, run.level, { avoid: run.plan.mission?.id });
   if (wasMiniBoss) {
     setCheckpoint(world);
     // A beaten mini-boss earns a run perk; the session holds play until one is chosen.
@@ -104,7 +107,7 @@ export function jumpToLevel(world: World, level: number): boolean {
   const run = world.run;
   run.level = level;
   run.maxLevel = Math.max(run.maxLevel, level);
-  run.plan = planLevel(world.config, level, world.rng, { avoid: run.plan.mission?.id });
+  run.plan = planFor(world, level, { avoid: run.plan.mission?.id });
   startLevel(world);
   return true;
 }
@@ -124,7 +127,7 @@ export function enterEndless(world: World): void {
   world.run.bonusPerk = true;
   world.run.level = campaignEnd(world.config) + 1;
   world.run.maxLevel = Math.max(world.run.maxLevel, world.run.level);
-  world.run.plan = planLevel(world.config, world.run.level, world.rng);
+  world.run.plan = planFor(world, world.run.level);
   setCheckpoint(world);
   startLevel(world);
 }
@@ -140,8 +143,10 @@ export function continueFromCheckpoint(world: World): void {
   run.score = cp.score;
   run.combo = 0;
   run.comboTimer = 0;
+  // The lost level counts for the form, so that the next try is planned with it.
+  recordLevel(world);
   run.level = cp.level;
-  run.plan = planLevel(world.config, cp.level, world.rng, { avoid: run.plan.mission?.id });
+  run.plan = planFor(world, cp.level, { avoid: run.plan.mission?.id });
   fitHull(world);
   restoreStoredEnergy(world);
   world.events.enqueue('score:changed', { score: run.score, delta: 0 });
@@ -171,7 +176,7 @@ function retryLevel(world: World): void {
   pool.hull = pool.hullMax;
   pool.shield = pool.shieldMax;
   run.arsenal.energy = run.arsenal.energyCapacity;
-  run.plan = planLevel(world.config, run.level, world.rng, { keep: missionChoice(run.plan.mission) });
+  run.plan = planFor(world, run.level, { keep: missionChoice(run.plan.mission) });
   restartLevel(world);
 }
 

@@ -48,7 +48,8 @@ export function endlessScaling(config: GameConfig, level: number): LevelScaling 
   };
 }
 
-function tally(types: readonly EnemyTypeId[]): LevelPopulation[] {
+/** Enemies counted by type, in the order of first appearance. */
+export function tally(types: readonly EnemyTypeId[]): LevelPopulation[] {
   const counts = new Map<EnemyTypeId, number>();
   for (const t of types) counts.set(t, (counts.get(t) ?? 0) + 1);
   return [...counts].map(([type, count]) => ({ type, count }));
@@ -120,6 +121,13 @@ function endlessBosses(config: GameConfig, level: number, rng: Rng): BossId[] {
   return picked;
 }
 
+/** How many enemies a Survival level has on the field. */
+export function enemyCount(config: GameConfig, level: number): number {
+  const e = config.progression.endless;
+  const n = level - campaignEnd(config);
+  return Math.min(e.populationCap, e.populationBase + Math.floor((n - 1) / e.populationStep));
+}
+
 /** Endless enemies: all types, weighted by tier. */
 export const endlessPopulation = (config: GameConfig, rng: Rng, count: number): LevelPopulation[] =>
   weightedTypes(config, rng, count, (k) => k, 1, config.enemies.size);
@@ -156,7 +164,7 @@ export function planLevel(config: GameConfig, level: number, rng: Rng, request: 
       };
     }
     const n = level - campaignEnd(config);
-    const population = Math.min(e.populationCap, e.populationBase + Math.floor((n - 1) / e.populationStep));
+    const population = enemyCount(config, level);
     const mission = drawMission(config, n, rng, request, () => {
       const [drawn] = endlessPopulation(config, rng, 1);
       return drawn?.type ?? enemyByIndex(config, 1).id;
