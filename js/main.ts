@@ -816,9 +816,8 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
   const accountStart = accountBar?.start() ?? Promise.resolve();
   // One question at a time: the survey first.
   const askPlayer = async (): Promise<void> => {
-    await accountStart;
-    await testerDesk.offerSurvey();
-    installOffer.offer();
+    await Promise.all([accountStart, opening.over]);
+    if (!(await testerDesk.offerSurvey())) await installOffer.offer();
   };
   const askOnStart = (): void => {
     detach(askPlayer(), 'intro.askRejected');

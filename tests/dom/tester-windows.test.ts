@@ -77,21 +77,36 @@ describe('the survey', () => {
     dueSurvey,
   });
 
-  it('waits for a free start screen, and "Later" ends it for this visit', async () => {
-    const { window: asked, dueSurvey } = windowWith(() => Promise.resolve());
-    await asked.offer();
-    expect(isOpen('dlg-survey')).toBe(false);
+  it('waits its turn behind another window, and "Later" ends it for this visit', async () => {
+    const { window: asked } = windowWith(() => Promise.resolve());
+    expect(await asked.offer()).toBe(false);
     byId('dlg-intro', HTMLDialogElement).showModal();
-    byId('dlg-santa', HTMLDialogElement).showModal();
-    await asked.offer();
+    const santa = byId('dlg-santa', HTMLDialogElement);
+    santa.showModal();
+    const [first, second] = [asked.offer(), asked.offer()];
+    await Promise.resolve();
     expect(isOpen('dlg-survey')).toBe(false);
-    byId('dlg-santa', HTMLDialogElement).close();
-    await asked.offer();
+    santa.close();
+    expect(await first).toBe(true);
     expect(isOpen('dlg-survey')).toBe(true);
     click('survey-later');
     expect(isOpen('dlg-survey')).toBe(false);
-    await asked.offer();
-    expect(dueSurvey).toHaveBeenCalledTimes(3);
+    expect(await second).toBe(false);
+    expect(await asked.offer()).toBe(false);
+  });
+
+  it('does not follow the player into a run', async () => {
+    const intro = byId('dlg-intro', HTMLDialogElement);
+    const santa = byId('dlg-santa', HTMLDialogElement);
+    intro.showModal();
+    santa.showModal();
+    const offered = windowWith(() => Promise.resolve()).window.offer();
+    await Promise.resolve();
+    await Promise.resolve();
+    intro.close();
+    santa.close();
+    expect(await offered).toBe(false);
+    expect(isOpen('dlg-survey')).toBe(false);
   });
 
   it('sends one choice for each question, with a line where one belongs', async () => {

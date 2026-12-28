@@ -11,6 +11,7 @@ import { STORAGE_KEYS } from '../persistence/storage-keys.ts';
 import type { StoragePort } from '../persistence/storage-port.ts';
 import { byId } from './dom.ts';
 import type { ModalController } from './modal-controller.ts';
+import { startFree } from './start-free.ts';
 
 export const INSTALL_REST_MS = 30 * 24 * 60 * 60 * 1000;
 
@@ -47,15 +48,18 @@ export class InstallOffer {
     this.#played = true;
   }
 
-  /** The start screen is on show. */
-  offer(): void {
-    const { source, storage, intro, now } = this.#o;
-    if (!this.#played || source.way === null || !intro.open) return;
+  /** The start screen is on show: once no other window is open, this one asks. */
+  async offer(): Promise<void> {
+    if (!this.#due() || !(await startFree(this.#o.intro))) return;
+    // The player may have answered during the wait.
+    if (this.#due()) this.#open();
+  }
+
+  #due(): boolean {
+    const { source, storage, now } = this.#o;
+    if (!this.#played || source.way === null) return false;
     const declined = storage.read(STORAGE_KEYS.installDeclined, z.number());
-    if (declined !== null && now() - declined < INSTALL_REST_MS) return;
-    // Never over another window, such as a survey.
-    if ([...document.querySelectorAll<HTMLDialogElement>('dialog[open]')].some((dialog) => dialog !== intro)) return;
-    this.#open();
+    return declined === null || now() - declined >= INSTALL_REST_MS;
   }
 
   #sync(): void {

@@ -41,25 +41,30 @@ beforeEach(() => {
 });
 
 describe('the offer to install the game', () => {
-  it('comes after a finished run, not on the first look', () => {
+  it('comes after a finished run, not on the first look', async () => {
     const { offer, browserOffers } = setUp(ANDROID);
     expect(browserOffers('accepted').defaultPrevented).toBe(true);
-    offer.offer();
+    await offer.offer();
     expect(dialog().open).toBe(false);
     offer.runEnded();
-    offer.offer();
+    await offer.offer();
     expect(dialog().open).toBe(true);
     expect(byId('install-go', HTMLButtonElement).hidden).toBe(false);
     expect(byId('install-steps', HTMLElement).hidden).toBe(true);
   });
 
-  it('waits while another window is open', () => {
+  it('waits until the other window is closed', async () => {
     const { offer, browserOffers } = setUp(ANDROID);
     browserOffers('accepted');
     offer.runEnded();
-    byId('dlg-survey', HTMLDialogElement).showModal();
-    offer.offer();
+    const santa = byId('dlg-santa', HTMLDialogElement);
+    santa.showModal();
+    const offered = offer.offer();
+    await Promise.resolve();
     expect(dialog().open).toBe(false);
+    santa.close();
+    await offered;
+    expect(dialog().open).toBe(true);
   });
 
   it('opens the window of the browser, and is gone once the game is installed', async () => {
@@ -77,17 +82,17 @@ describe('the offer to install the game', () => {
   it('rests for 30 days after "Not now"', async () => {
     const { offer } = setUp(IPHONE);
     offer.runEnded();
-    offer.offer();
+    await offer.offer();
     expect(byId('install-steps', HTMLElement).hidden).toBe(false);
     expect(byId('install-go', HTMLButtonElement).hidden).toBe(true);
     dialog().close('later');
     await Promise.resolve();
     await Promise.resolve();
     now += INSTALL_REST_MS - 1;
-    offer.offer();
+    await offer.offer();
     expect(dialog().open).toBe(false);
     now += 1;
-    offer.offer();
+    await offer.offer();
     expect(dialog().open).toBe(true);
   });
 
@@ -95,11 +100,11 @@ describe('the offer to install the game', () => {
     ['a computer', { touch: false, browser: { vendor: 'Google Inc.' } }],
     ['a phone whose browser cannot install it', ANDROID],
     ['the installed game on an iPhone', { ...IPHONE, browser: { ...IPHONE.browser, standalone: true } }],
-  ])('never comes on %s', (_name, device) => {
+  ])('never comes on %s', async (_name, device) => {
     const { offer, browserOffers, source } = setUp(device);
     if (!device.touch) browserOffers('accepted');
     offer.runEnded();
-    offer.offer();
+    await offer.offer();
     expect([source.way, dialog().open, byId('set-install', HTMLElement).hidden]).toEqual([null, false, true]);
   });
 });

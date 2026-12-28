@@ -7,6 +7,7 @@ import { errorContext, logger } from '../core/logger.ts';
 import { byId, make, setText } from './dom.ts';
 import { isStringKey, t } from './i18n.ts';
 import type { ModalController } from './modal-controller.ts';
+import { startFree } from './start-free.ts';
 
 export interface SurveyWindowOptions {
   readonly modals: Pick<ModalController, 'open' | 'close'>;
@@ -47,23 +48,25 @@ export class SurveyWindow {
     });
   }
 
-  /** The start screen is on show: ask what is due, unless another window is open. */
-  async offer(): Promise<void> {
+  /** The start screen is on show: ask what is due, once no other window is open. Whether a survey opened. */
+  async offer(): Promise<boolean> {
     const api = this.#o.api();
-    if (this.#asked || api === null) return;
+    if (this.#asked || api === null) return false;
     try {
       const survey = await api.dueSurvey();
-      if (survey === null || !this.#free()) return;
+      if (survey === null || !(await startFree(this.#o.intro)) || this.#wasAsked()) return false;
       this.#open(survey);
+      return true;
     } catch (error) {
       if (!(error instanceof AccountsError)) throw error;
       logger.warning('surveys.dueFailed', errorContext(error));
+      return false;
     }
   }
 
-  #free(): boolean {
-    const { intro } = this.#o;
-    return intro.open && [...document.querySelectorAll<HTMLDialogElement>('dialog[open]')].every((dialog) => dialog === intro);
+  /** Another visit to the start screen may have asked during the wait. */
+  #wasAsked(): boolean {
+    return this.#asked;
   }
 
   #open(survey: Survey): void {
