@@ -580,7 +580,7 @@ entry, like the Survival evolution.
 - Client: sign-up, sign-in, forgot, setup and new-password as pages of one
   window (`#dlg-account`, v0.85.0), a message window, the account line on the
   title screen, EN and HR strings, and
-  draft `legal.html` and `legal-hr.html` awaiting the owner's approval.
+  `legal.html` and `legal-hr.html` (drafts until v0.108.1).
 
 ### 15.3 Phase C: profile
 
