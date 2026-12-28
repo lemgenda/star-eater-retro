@@ -2,6 +2,7 @@
   "active": true,
   "pilot": {
     "start": 0.5,
+    "newcomerStart": 0.25,
     "smoothing": 0.4,
     "weights": { "ship": 1.0, "levels": 0.8, "kills": 0.4, "accuracy": 0.6, "hull": 0.8 },
     "levelsForHalf": 20,

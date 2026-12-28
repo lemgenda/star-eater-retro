@@ -1004,6 +1004,8 @@ The numbers are `data/difficulty.json`.
   levels cleared, and the form. Each cleared level moves the form by 0.4 toward
   its own mark, made of kills against hull lost, accuracy and hull kept. The
   accuracy of a beam is the share of its time on a target.
+- A run starts with a form of 0.5. Before the player has finished the campaign
+  it starts at 0.25, so the first levels are easier (`pilot.newcomerStart`).
 - The form is saved with the run; an older save starts at 0.5. Campaign and
   Santa Adventure do not move it. A lost level counts too, once the player
   continues.
@@ -1065,7 +1067,8 @@ check scores with the game's own rules. The game talks to it only through
 | ----------- | ------------------------------------------ | ----------- |
 | Campaign    | Best runs, ranked by score                 | Top 100     |
 | Survival    | Survival runs, ranked by score             | Top 100     |
-| Weekly      | Campaign and Survival, Monday 00:00 UTC on | Top 10 each |
+| New pilots  | Survival before the campaign is finished   | Top 100     |
+| Weekly      | The three above, Monday 00:00 UTC on       | Top 10 each |
 | Assist      | Assist-mode runs, Campaign and Survival    | Top 100     |
 | This device | Local top 10, any mode                     | Top 10      |
 
@@ -1085,8 +1088,8 @@ the Assist boards and never compete with unassisted runs.
    launch while their ticket is valid (24 h).
 4. The top bar shows the global best score and, on the tag of their rank, its
    holder; the device best is the fallback when offline.
-5. The High scores window has a page each for: Campaign, Survival, Weekly,
-   Assist, This device.
+5. The High scores window has a page each for: Campaign, Survival, New
+   pilots, Weekly, Assist, This device.
 
 #### Fair play rules (server side)
 

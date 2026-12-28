@@ -208,6 +208,8 @@ export const stringsHr = {
   'scores.heading': 'Najbolji rezultati',
   'scores.campaign': 'Kampanja',
   'scores.endless': 'Preživljavanje',
+  'scores.newcomer': 'Novi piloti',
+  'scores.newcomerNote': 'Preživljavanje igrača koji još nisu završili kampanju.',
   'scores.weekly': 'Tjedno',
   'scores.assist': 'Pomoć',
   'scores.device': 'Ovaj uređaj',

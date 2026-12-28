@@ -201,7 +201,7 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
       ),
       components,
       streak: 0,
-      pilot: { form: config.difficulty.pilot.start, log: newFlightLog() },
+      pilot: { form: endless && opts.bonusPerk === false ? config.difficulty.pilot.newcomerStart : config.difficulty.pilot.start, log: newFlightLog() },
       purpleDue: 0,
       sectorTime: 0,
       reinforcements: 0,

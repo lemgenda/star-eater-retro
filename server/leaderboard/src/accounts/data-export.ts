@@ -20,7 +20,7 @@ const QUERIES = {
   achievements: 'SELECT achievement, earned_at, showcased FROM user_achievements WHERE user_id = ? ORDER BY earned_at',
   bans: 'SELECT reason, created_at, expires_at, lifted_at FROM bans WHERE user_id = ? ORDER BY created_at',
   scores:
-    'SELECT name, score, level, mode, bosses, duration_s, assist, continues, created_at, hidden FROM scores WHERE user_id = ? ORDER BY created_at',
+    'SELECT name, score, level, mode, bosses, duration_s, assist, continues, created_at, hidden, newcomer FROM scores WHERE user_id = ? ORDER BY created_at',
   santaRuns:
     'SELECT season, presents, presents_at, lives, lives_day, level, game_ver, data_json, updated_at FROM santa_runs WHERE user_id = ? ORDER BY season',
   pilot: 'SELECT words, day, made FROM pilots WHERE user_id = ?',

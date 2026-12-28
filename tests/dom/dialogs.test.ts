@@ -226,11 +226,18 @@ describe('HighScoreModal', () => {
   it('loads both weekly boards and marks assist rows', async () => {
     const { modal, port } = setup();
     await modal.select(byId('tab-weekly', HTMLButtonElement));
-    expect(port.asked).toEqual(['weekly-campaign', 'weekly-endless']);
+    expect(port.asked).toEqual(['weekly-campaign', 'weekly-endless', 'weekly-newcomer']);
     await modal.select(byId('tab-device', HTMLButtonElement));
     expect([...document.querySelectorAll('#scores-tables .assist-mark')].map((mark) => mark.textContent)).toEqual(['assist', 'continues: 2']);
     expect(byId('tab-device', HTMLButtonElement).getAttribute('aria-selected')).toBe('true');
     expect(byId('scores-panel', HTMLElement).getAttribute('aria-labelledby')).toBe('tab-device');
+  });
+
+  it('says whose runs the board for new pilots lists', async () => {
+    const { modal, port } = setup();
+    await modal.select(byId('tab-newcomer', HTMLButtonElement));
+    expect(port.asked).toEqual(['newcomer-endless']);
+    expect(byId('scores-status', HTMLElement).textContent).toContain('have not finished the campaign');
   });
 
   it('moves between tabs with the arrow keys', async () => {

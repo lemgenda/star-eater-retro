@@ -1051,6 +1051,11 @@ it. Then Survival. Version 1.0 follows after both. The open points of the owner
 - [x] Tried by the owner (2026-12-28): the music display, Santa Adventure with
       an ordinary account, and saves, loading and high scores on GitHub Pages.
 
+- [x] **Easier start for players who skipped the campaign** (owner, 2026-12-28;
+      v0.119.0). Survival starts at level 76 for everybody, but their form
+      starts lower. Their scores have a board of their own, "New pilots", also
+      in the week.
+
 ## 6. Beta Test
 
 Asked for by the owner on 2026-12-28, before version 1.0. The owner found the

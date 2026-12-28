@@ -206,6 +206,8 @@ export const stringsEn = {
   'scores.heading': 'High scores',
   'scores.campaign': 'Campaign',
   'scores.endless': 'Survival',
+  'scores.newcomer': 'New pilots',
+  'scores.newcomerNote': 'Survival by players who have not finished the campaign.',
   'scores.weekly': 'Weekly',
   'scores.assist': 'Assist',
   'scores.device': 'This device',

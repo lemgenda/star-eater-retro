@@ -40,6 +40,36 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.119.0] - 2026-12-28
+
+#### Features & Architecture (v0.119.0)
+
+- **[FEAT] Endless: Easier Start Without the Campaign**
+  (`data/difficulty.json`, `js/modules/world/world.ts`)
+  - **Mechanism**: a new run of Survival by a player who has not finished the
+    campaign starts with the form `pilot.newcomerStart` in place of
+    `pilot.start`, so its first levels hold weaker enemies. From there the score
+    of the player follows the flying as for everybody.
+  - **Control Planes**: the button `#intro-endless`.
+  - **Invariants & Config**: `pilot.newcomerStart` is 0.25. The start level stays
+    76. A campaign that goes on into Survival, Santa Adventure and the training
+    keep `pilot.start`.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Shared: Boards for New Pilots**
+  (`shared/leaderboard-contract.ts`,
+  `server/leaderboard/src/routes/submit-score.ts`,
+  `js/modules/ui/high-score-modal.ts`)
+  - **Mechanism**: the Worker marks a Survival score when its player has not
+    finished the campaign, and lists it only on the boards `newcomer-endless`
+    and `weekly-newcomer`. Assist runs stay on the Assist board.
+  - **Control Planes**: `#tab-newcomer`, `GET /boards/newcomer-endless`,
+    `GET /boards/weekly-newcomer`.
+  - **Invariants & Config**: migration `0024_newcomer_scores.sql`; scores from
+    before stay on the Survival board. The answer to a score keeps `board` as
+    `endless` with `newcomer` beside it, so older versions of the game read it.
+  - **Status**: `ACTIVE`
+
 ### [v0.118.0] - 2026-12-28
 
 #### Features & Architecture (v0.118.0)
