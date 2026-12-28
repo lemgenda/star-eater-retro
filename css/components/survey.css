@@ -10,9 +10,9 @@
   resize: vertical;
 }
 
-.survey-question {
+.holo .survey-question {
   padding: 0;
-  margin-block-start: 14px;
+  margin-block-start: 16px;
   border: 0;
 }
 
@@ -30,9 +30,24 @@
   cursor: pointer;
 }
 
-.survey-choice > input {
+/* One look in the three styles, as for the switches */
+.holo input[type="radio"] {
   flex: none;
   width: 20px;
   height: 20px;
-  accent-color: var(--holo-line);
+  margin: 0;
+  border: 2px solid var(--holo-line);
+  border-radius: 50%;
+  appearance: none;
+  background: #032312;
+  cursor: pointer;
+}
+
+.holo input[type="radio"]:checked {
+  background: radial-gradient(circle, var(--holo-line) 45%, #032312 50%);
+}
+
+/* What was written, under the counts of a survey */
+#staff-feedback-results > h3 {
+  margin-block-start: 14px;
 }
