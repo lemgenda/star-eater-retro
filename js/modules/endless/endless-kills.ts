@@ -14,6 +14,7 @@ export function onEndlessKill(world: World, enemy: EnemyState): void {
   const run = world.run;
   const rules = world.config.endless;
   countMissionKill(world, enemy);
+  run.pilot.log.kills += 1;
   run.streak += 1;
   if (run.streak % rules.purpleStreak === 0) run.purpleDue += 1;
   // Salvager raises both scrap chances (design Section 8).

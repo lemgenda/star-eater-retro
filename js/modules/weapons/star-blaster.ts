@@ -55,6 +55,7 @@ function fire(world: World): void {
   if (world.run.santa === null) a.bullets -= 1;
   a.cooldown = stats.fireInterval;
   a.shotsFired += 1;
+  world.run.pilot.log.shots += origins.length;
   recordUse(world, 'blasterShots', 1);
   const eventOrigin = origins[0] ?? p.pos;
   world.events.enqueue('weapon:fired', { weapon: 'starBlaster', pos: { ...eventOrigin }, angle: p.facing });
@@ -82,6 +83,7 @@ function outside(world: World, shot: PlayerShot): boolean {
 }
 
 function reportHit(world: World, shot: PlayerShot, target: GameEvents['shot:hit']['target']): void {
+  world.run.pilot.log.hits += 1;
   world.events.enqueue('shot:hit', { target, pos: { ...shot.pos }, heading: Math.atan2(shot.vel.y, shot.vel.x) });
 }
 

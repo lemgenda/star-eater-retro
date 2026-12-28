@@ -990,6 +990,24 @@ Its goal grows with the level and has no upper limit
 - The mission is named on a notice when the level starts and announced to
   screen readers. A saved run keeps its mission and target.
 
+### 13.3 Threat and score of the player
+
+Both are counted since v0.105.0 and change nothing in play yet; the levels
+that will use them are section 5.2 of `docs/implementation-plan.md`. The
+numbers are `data/difficulty.json`.
+
+- **Threat** of an enemy or a boss is five shares from 0 to 1 (hull, damage,
+  pace, cunning, powers), each times its weight, times a factor for the kind.
+  A share compares a ship with the strongest of its class. The damage of an
+  enemy is what its attack deals each second if everything hits. Bosses change
+  with each phase, so all their shares except the hull are set by hand.
+- **Score of the player** runs from 0 to 1: how far the ship is upgraded, the
+  levels cleared, and the form. Each cleared level moves the form by 0.4 toward
+  its own mark, made of kills against hull lost, accuracy and hull kept. The
+  accuracy of a beam is the share of its time on a target.
+- The form is saved with the run; an older save starts at 0.5. Campaign and
+  Santa Adventure do not move it.
+
 ## 14. Meta progression and persistence
 
 | Data          | Scope   | Contents                                       |

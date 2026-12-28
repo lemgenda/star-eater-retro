@@ -1,6 +1,7 @@
 import type * as z from 'zod';
 import arsenalJson from '../../../data/arsenal.json' with { type: 'json' };
 import bossesJson from '../../../data/bosses.json' with { type: 'json' };
+import difficultyJson from '../../../data/difficulty.json' with { type: 'json' };
 import endlessJson from '../../../data/endless.json' with { type: 'json' };
 import enemiesJson from '../../../data/enemies.json' with { type: 'json' };
 import gameJson from '../../../data/game.json' with { type: 'json' };
@@ -20,6 +21,7 @@ import {
   type TierDef,
 } from './schemas.ts';
 import { arsenalFileSchema, type ArsenalRules } from './arsenal-schema.ts';
+import { difficultyFileSchema, type DifficultyRules } from './difficulty-schema.ts';
 import { endlessFileSchema, type EndlessRules } from './endless-schema.ts';
 import { buildSpawnTables, type SpawnTables } from './spawn-tables.ts';
 
@@ -44,6 +46,8 @@ export interface GameConfig {
   readonly arsenal: ArsenalRules;
   /** Endless Mode survival rules (data/endless.json). */
   readonly endless: EndlessRules;
+  /** Threat of enemies and bosses (data/difficulty.json). */
+  readonly difficulty: DifficultyRules;
   /** Campaign and Endless spawn tables, derived from the two files above. */
   readonly spawnTables: SpawnTables;
 }
@@ -55,6 +59,7 @@ export interface RawConfig {
   progression: unknown;
   arsenal: unknown;
   endless: unknown;
+  difficulty: unknown;
 }
 
 export const bundledRawConfig = (): RawConfig => ({
@@ -64,6 +69,7 @@ export const bundledRawConfig = (): RawConfig => ({
   progression: progressionJson,
   arsenal: arsenalJson,
   endless: endlessJson,
+  difficulty: difficultyJson,
 });
 
 function parse<T>(file: string, schema: z.ZodType<T>, value: unknown): T {
@@ -120,6 +126,7 @@ export function buildConfig(raw: RawConfig): GameConfig {
   const progression = parse('progression.json', progressionFileSchema, raw.progression);
   const arsenal = parse('arsenal.json', arsenalFileSchema, raw.arsenal);
   const endless = parse('endless.json', endlessFileSchema, raw.endless);
+  const difficulty = parse('difficulty.json', difficultyFileSchema, raw.difficulty);
 
   const issues: string[] = [];
   const enemies = new Map(enemyList.map((e) => [e.id, e] as const));
@@ -180,6 +187,7 @@ export function buildConfig(raw: RawConfig): GameConfig {
     progression: { ...progression, tiers },
     arsenal,
     endless,
+    difficulty,
     spawnTables: buildSpawnTables(rules, endless),
   };
 }

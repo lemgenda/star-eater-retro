@@ -53,6 +53,8 @@ export const runSnapshotSchema = z.object({
   /** Format 2: ship component levels. Absent in format 1. */
   components: z.partialRecord(z.enum(COMPONENT_IDS), z.int().min(0)).optional(),
   streak: z.int().min(0),
+  /** How the last Survival levels went. Absent in runs saved before the score of the player. */
+  form: z.number().min(0).max(1).optional(),
   purpleDue: z.int().min(0),
   sectorTime: count,
   /** The Endless mission of the level, so loading a save does not draw another. Absent before v0.62.0. */
@@ -107,6 +109,7 @@ export function captureRun(world: World): RunSnapshot {
     perks: { ...run.perks },
     components: { ...run.components },
     streak: run.streak,
+    form: run.pilot.form,
     purpleDue: run.purpleDue,
     sectorTime: run.sectorTime,
     mission: missionChoice(run.plan.mission),
@@ -202,6 +205,7 @@ export function restoreRun(config: GameConfig, snap: RunSnapshot, opts: RestoreO
   run.perks = { ...snap.perks };
   run.components = snap.components === undefined ? migrateComponents(config, snap) : { ...run.components, ...clampLevels(config, snap.components) };
   run.streak = snap.streak;
+  run.pilot.form = snap.form ?? config.difficulty.pilot.start;
   run.purpleDue = snap.purpleDue;
   run.sectorTime = snap.sectorTime;
   run.checkpoint = snap.checkpoint === null ? null : { ...snap.checkpoint };

@@ -65,6 +65,7 @@ export function takeDamage(world: World, source: HitSource, amount: number, scal
   }
   const outcome = resolveDamage(pool, amount, damageGuard(world, scale));
   world.run.hitThisLevel = true;
+  world.run.pilot.log.hullLost += outcome.hullLost / pool.hullMax;
   world.run.streak = 0;
   world.events.enqueue('player:damaged', { amount, shield: pool.shield, hull: pool.hull, source });
   if (outcome.hullLost === 0) world.events.enqueue('player:absorbed', { source });
