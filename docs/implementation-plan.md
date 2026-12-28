@@ -1029,6 +1029,8 @@ it. Then Survival. Version 1.0 follows after both. The open points of the owner
 - [x] The mode named after a film is now LemNet (v0.98.0).
 - [x] Not tested on iPhone, iPad and Safari: the manual says so, and the game
       asks there before it starts (v0.98.0).
+- [x] iPad: windows could not be tapped, because Safari lays the full screen
+      over them; the game no longer asks for it there (v0.110.1).
 - [x] The opening film also plays after a refresh on a computer (v0.98.0).
 - [x] Sign-in, saves and high scores also from GitHub Pages and the local dev
       server (owner, 2026-12-28; v0.99.0). Not in Safari.
