@@ -110,6 +110,36 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
   - **Verification**: `scripts/validate-browser.ts`, `gaugesFit`, for a
     signed-in player at four window sizes.
 
+- **[PATHOLOGY-NEW] The Camera of an iPhone Covered Controls**
+  (`css/components/holo.css`, `css/components/hangar-bay.css`)
+  - **Symptom / Recognition**: on an iPhone 17 Pro held sideways the camera lay
+    over the fields of the sign-in window and over the left buttons of the hangar.
+  - **Root Cause**: the page reaches under the camera (`viewport-fit=cover`), and
+    these two as wide as the screen did not use `env(safe-area-inset-*)`.
+  - **Remediation**: both keep their content beside the camera.
+  - **Verification**: `scripts/camera-cutout.ts` in the browser gate, with 62 px
+    taken at each side: 33 faults before, none after.
+
+- **[PATHOLOGY-NEW] Safari Made Some Words Far Too Large**
+  (`css/above-the-fold.css`, `css/docs.css`)
+  - **Symptom / Recognition**: labels and messages stood in about twice the size
+    of the words beside them, on a real iPhone only.
+  - **Root Cause**: Safari enlarges the text of wide blocks on a phone held
+    sideways unless `text-size-adjust` says otherwise.
+  - **Remediation**: `text-size-adjust: 100%`; the build adds the spelling of
+    Safari.
+  - **Verification**: the built style sheet; only a real iPhone shows the effect.
+
+- **[PATHOLOGY-NEW] The Sign-In Window Stayed as Large as the Screen**
+  (`js/modules/ui/holo/holo-place.ts`)
+  - **Symptom / Recognition**: after typing on an iPhone the window filled the
+    screen and did not return to the cockpit.
+  - **Root Cause**: it was placed while the keyboard was still closing, and an
+    iPhone reports the end of that only through `visualViewport`.
+  - **Remediation**: the windows are placed again at each such report.
+  - **Verification**: `tests/dom/holo.test.ts`, "is back in the holoscreen when
+    the keyboard of an iPhone has gone, which tells only the visible part".
+
 ### [v0.108.3] - 2026-12-28
 
 #### Features & Architecture (v0.108.3)

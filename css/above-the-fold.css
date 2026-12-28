@@ -44,6 +44,12 @@
 }
 
 @layer reset {
+  html {
+    /* An iPhone held sideways makes the text of wide blocks larger unless told not to.
+       The build adds the spelling of Safari. */
+    text-size-adjust: 100%;
+  }
+
   *,
   *::before,
   *::after {

@@ -741,6 +741,10 @@
     --square: 52px;
     --panel: calc(3 * var(--square) + 24px);
 
+    /* What the camera of the phone takes at each side. */
+    --cut-left: env(safe-area-inset-left, 0px);
+    --cut-right: env(safe-area-inset-right, 0px);
+
     width: 100vw;
     height: 100dvh;
     margin: 0;
@@ -753,7 +757,7 @@
     box-sizing: border-box;
     width: 100%;
     height: 100%;
-    padding: 2px 6px 5px;
+    padding: 2px max(6px, var(--cut-right)) 5px max(6px, var(--cut-left));
     border: 3px solid var(--bay-line);
     border-radius: 0.75rem;
     background: var(--bay-plate);
@@ -782,7 +786,7 @@
 
   .hangar-bay .bay-close {
     top: 0;
-    right: 2px;
+    right: max(2px, var(--cut-right));
     left: auto;
     width: 44px;
     height: 48px;
@@ -854,7 +858,7 @@
   }
 
   .bay-message:not(.visually-hidden) {
-    inset: 48px 9px auto auto;
+    inset: 48px calc(max(6px, var(--cut-right)) + 3px) auto auto;
     box-sizing: border-box;
     width: var(--panel);
   }
@@ -862,7 +866,7 @@
   .bay-name {
     position: absolute;
     top: 3px;
-    right: 56px;
+    right: calc(max(2px, var(--cut-right)) + 54px);
     gap: 6px;
     height: 44px;
     padding: 0;
