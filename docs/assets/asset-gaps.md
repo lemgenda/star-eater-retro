@@ -1,21 +1,21 @@
 # Asset Gaps
 
-Genuine gaps, duplicates and owner decisions, checked on 2026-12-27 against 600
+Genuine gaps, duplicates and owner decisions, checked on 2026-12-28 against 609
 files under `assets/`. The manifest is the file-level source of truth.
 
 ## Broken or Missing Today
 
-- The manifest matches all 600 files exactly once, with exact sizes.
+- The manifest matches all 609 files exactly once, with exact sizes.
   `tests/unit/asset-manifest.test.ts` checks file presence, size, duplicate
   paths and ids, and references from game data. No referenced file is missing.
-- The 32 achievement badge icons are present and loaded by the statistics panel.
+- The 33 achievement badge icons are present and loaded by the statistics panel.
   The owner confirmed the Game-icons.net Space group as their origin; no licence
   is recorded. This is a clearance blocker, not a missing file.
 - The six player and Xmas chassis sheets are loaded from
   `assets/images/styles/futuristic/ships/{player,xmas}/` by production and
   sandbox.
-- The Futuristic folder holds 269 files, 14.30 MiB:
-  - 264 have the manifest status `active`; `asset-usage-map.md` lists them by
+- The Futuristic folder holds 273 files, 14.32 MiB:
+  - 268 have the manifest status `active`; `asset-usage-map.md` lists them by
     kind.
   - 5 have the status `unused`: icons of later game modes.
 - Modern keeps two older line icons of the present and the nickname token; Santa
@@ -82,12 +82,12 @@ made for Modern; its contract forbids it.
 
 ## Blockers and Owner Decisions
 
-- **Licences:** 428 files are marked `needs-licence`: 257 Futuristic files, 112
-  Modern files, 18 Retro space objects, 25 films, the five app and tab icons
-  made from the logo of the owner, the base pictures of the present, the
-  nickname token and the pilot change token, and the eight pictures of tokens in
-  the manuals. This is an unresolved clearance status, not a finding of
-  infringement. See `asset-licensing.md`.
+- **Licences:** 437 files are marked `needs-licence`: 261 Futuristic files, 116
+  Modern files, the flask of the beta testers, 18 Retro space objects, 25 films,
+  the five app and tab icons made from the logo of the owner, the base pictures
+  of the present, the nickname token and the pilot change token, and the eight
+  pictures of tokens in the manuals. This is an unresolved clearance status, not
+  a finding of infringement. See `asset-licensing.md`.
 - **Origin:** every file has a recorded origin since 2026-12-28, when Iconify
   icons the owner chose replaced the 14 game mode icons of Modern.
 - **Reference material:** `Futuristic3D.jpg` is no longer needed (owner,

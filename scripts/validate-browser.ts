@@ -51,7 +51,7 @@ const AXE = join(root, 'node_modules', 'axe-core', 'axe.min.js');
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 /** The scenes have a check of their own (`scripts/cut-scenes.ts`); everywhere else they would only take time. */
 const NO_SCENES = '?cutscenes=off';
-const DOCS = ['manual.html', 'manual-hr.html', 'legal.html', 'legal-hr.html', 'src/docs/game-spec.html', 'src/docs/game-spec-hr.html'];
+const DOCS = ['manual.html', 'manual-hr.html', 'legal.html', 'legal-hr.html', 'beta.html', 'beta-hr.html', 'src/docs/game-spec.html', 'src/docs/game-spec-hr.html'];
 const INTRO_DIALOGS = [
   ['#intro-rules', '#dlg-rules'],
   ['#intro-scores', '#dlg-scores'],

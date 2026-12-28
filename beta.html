@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' __CONNECT_SRC__; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Star Eater Retro: become a beta tester</title>
+    <meta name="description" content="Apply to test Star Eater Retro, a space arcade game for the browser: what testers do, the application form and what happens next.">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#05060f">
+    <link rel="icon" href="assets/images/branding/favicon-48.webp" type="image/webp" sizes="48x48">
+    <link rel="icon" href="assets/images/branding/favicon-192.webp" type="image/webp" sizes="192x192">
+    <link rel="alternate" hreflang="en" href="beta.html">
+    <link rel="alternate" hreflang="hr" href="beta-hr.html">
+    <link rel="alternate" hreflang="x-default" href="beta.html">
+    <link rel="stylesheet" href="css/docs.css">
+    <link rel="stylesheet" href="css/beta.css">
+    <script type="module" src="js/beta.ts"></script>
+  </head>
+  <body class="beta-page">
+    <a class="skip-link" href="#content">Skip to the content</a>
+    <header class="doc-header">
+      <img src="assets/images/branding/logo.svg" alt="" width="40" height="40">
+      <div>
+        <h1>Become a beta tester</h1>
+        <p>Star Eater Retro, a space arcade game for the browser. <a href="index.html">Play the game</a> | <a href="beta-hr.html" hreflang="hr" lang="hr">Hrvatski</a></p>
+      </div>
+    </header>
+    <div class="doc-shell">
+      <nav class="toc-sidebar" aria-labelledby="toc-title">
+        <h2 id="toc-title">Contents</h2>
+        <ol><li><a href="#apply">1. Apply</a></li><li><a href="#next">2. What happens next</a></li></ol>
+      </nav>
+      <main id="content" class="doc-main" tabindex="-1">
+<section id="apply" aria-labelledby="apply-h"><h2 id="apply-h">1. Apply</h2>
+        <form id="beta-form" class="beta-form" data-pick="Choose at least one.">
+          <div class="beta-track" id="beta-track">
+          <section class="beta-card" aria-labelledby="beta-card-1"><h3 id="beta-card-1">What testers do</h3>
+            <ul><li>Play the game for a few weeks, on the devices you already have.</li><li>Tell us what is broken, unfair, boring or great.</li><li>Get the rank of <strong>Ace</strong>, the role of <strong>Beta Tester</strong> and an achievement you keep.</li></ul><p>Testing is voluntary and unpaid, and you can stop at any time. The form takes about three minutes.</p>
+          </section>
+          <section class="beta-card" aria-labelledby="beta-card-2"><h3 id="beta-card-2">Who are you?</h3>
+            <p class="beta-field"><label for="beta-email">Email</label><input id="beta-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="beta-email-hint"><small id="beta-email-hint">We send you one link to confirm it.</small></p>
+            <p class="beta-field"><label for="beta-nickname">Nickname in the game</label><input id="beta-nickname" name="nickname" type="text" autocomplete="nickname" minlength="3" maxlength="12" required aria-describedby="beta-nickname-hint"><small id="beta-nickname-hint">3 to 12 letters, digits, spaces, - or _. You already have an account? Use its email, and its nickname stays.</small></p>
+          </section>
+          <section class="beta-card" aria-labelledby="beta-card-3"><h3 id="beta-card-3">A little more</h3>
+            <p class="beta-field"><label for="beta-ageGroup">Age group</label><select id="beta-ageGroup" name="ageGroup" required aria-describedby="beta-ageGroup-hint"><option value="">Choose</option><option value="18-24">18 to 24</option><option value="25-34">25 to 34</option><option value="35-44">35 to 44</option><option value="45-54">45 to 54</option><option value="55+">55 or older</option></select><small id="beta-ageGroup-hint">Testers have to be at least 18.</small></p>
+            <p class="beta-field"><label for="beta-country">Country</label><select id="beta-country" name="country" required><option value="">Choose</option></select></p>
+            <p class="beta-field"><label for="beta-gender">Gender <span class="beta-optional">(optional)</span></label><select id="beta-gender" name="gender" aria-describedby="beta-gender-hint"><option value="">Choose</option><option value="woman">Woman</option><option value="man">Man</option><option value="non-binary">Non-binary</option><option value="unsaid">I would rather not say</option></select><small id="beta-gender-hint">We see age group and gender only after the decision.</small></p>
+          </section>
+          <section class="beta-card" aria-labelledby="beta-card-4"><h3 id="beta-card-4">Your devices</h3>
+            <fieldset class="beta-ticks" data-some><legend>What can you test on?</legend>
+              <label class="beta-tick"><input type="checkbox" name="devices[]" value="windows"> Windows</label>
+              <label class="beta-tick"><input type="checkbox" name="devices[]" value="mac"> Mac</label>
+              <label class="beta-tick"><input type="checkbox" name="devices[]" value="linux"> Linux</label>
+              <label class="beta-tick"><input type="checkbox" name="devices[]" value="android"> Android phone</label>
+              <label class="beta-tick"><input type="checkbox" name="devices[]" value="iphone"> iPhone</label>
+              <label class="beta-tick"><input type="checkbox" name="devices[]" value="tablet"> iPad or tablet</label>
+            </fieldset>
+            <fieldset class="beta-ticks" data-some><legend>How do you play?</legend>
+              <label class="beta-tick"><input type="checkbox" name="controls[]" value="keyboard"> Keyboard</label>
+              <label class="beta-tick"><input type="checkbox" name="controls[]" value="touch"> Touch</label>
+              <label class="beta-tick"><input type="checkbox" name="controls[]" value="gamepad"> Gamepad</label>
+            </fieldset>
+          </section>
+          <section class="beta-card" aria-labelledby="beta-card-5"><h3 id="beta-card-5">Your browsers</h3>
+            <fieldset class="beta-ticks" data-some><legend>Which browsers do you use?</legend>
+              <label class="beta-tick"><input type="checkbox" name="browsers[]" value="chrome"> Chrome</label>
+              <label class="beta-tick"><input type="checkbox" name="browsers[]" value="edge"> Edge</label>
+              <label class="beta-tick"><input type="checkbox" name="browsers[]" value="firefox"> Firefox</label>
+              <label class="beta-tick"><input type="checkbox" name="browsers[]" value="safari"> Safari</label>
+              <label class="beta-tick"><input type="checkbox" name="browsers[]" value="other"> Other</label>
+            </fieldset>
+            <p class="beta-field"><label for="beta-locale">Language of our emails</label><select id="beta-locale" name="locale" required><option value="en">English</option><option value="hr">Croatian</option></select></p>
+          </section>
+          <section class="beta-card" aria-labelledby="beta-card-6"><h3 id="beta-card-6">You as a player</h3>
+            <p class="beta-field"><label for="beta-plays">How often do you play games?</label><select id="beta-plays" name="plays" required><option value="">Choose</option><option value="daily">Every day</option><option value="weekly">A few times a week</option><option value="monthly">A few times a month</option><option value="rarely">Rarely</option></select></p>
+            <p class="beta-field"><label for="beta-hours">Time for testing each week</label><select id="beta-hours" name="hours" required><option value="">Choose</option><option value="1">Up to 1 hour</option><option value="1-3">1 to 3 hours</option><option value="3-6">3 to 6 hours</option><option value="6+">More than 6 hours</option></select></p>
+            <p class="beta-field"><label for="beta-skill">How good are you at arcade games?</label><select id="beta-skill" name="skill" required aria-describedby="beta-skill-hint"><option value="">Choose</option><option value="1">1: I am new to them</option><option value="2">2: I finish the easy ones</option><option value="3">3: Average</option><option value="4">4: Good</option><option value="5">5: Very hard ones are fun</option></select><small id="beta-skill-hint">Be honest: we need all five.</small></p>
+            <p class="beta-field"><label for="beta-tested">Have you tested a game before?</label><select id="beta-tested" name="tested" required><option value="">Choose</option><option value="no">No</option><option value="some">Yes, once or twice</option><option value="often">Yes, often</option></select></p>
+          </section>
+          <section class="beta-card" aria-labelledby="beta-card-7"><h3 id="beta-card-7">In your words</h3>
+            <p class="beta-field"><label for="beta-games">Arcade or space games you like <span class="beta-optional">(optional)</span></label><input id="beta-games" name="games" type="text" maxlength="200"></p>
+            <p class="beta-field"><label for="beta-reason">Why would you like to test this one? <span class="beta-optional">(optional)</span></label><textarea id="beta-reason" name="reason" rows="5" maxlength="500" aria-describedby="beta-reason-hint"></textarea><small id="beta-reason-hint">Up to 500 characters.</small></p>
+          </section>
+          <section class="beta-card" aria-labelledby="beta-card-8"><h3 id="beta-card-8">Your agreement</h3>
+            <label class="beta-tick"><input type="checkbox" name="age18" required> <span>I am at least 18 years old.</span></label>
+            <label class="beta-tick"><input type="checkbox" name="consent" required> <span>You may store this application and email me about the beta test. I can withdraw this at any time.</span></label>
+            <label class="beta-tick"><input type="checkbox" name="privacy" required> <span>I have read the <a href="legal.html" target="_blank" rel="noopener">privacy notice</a>.</span></label>
+          </section>
+          </div>
+          <div class="beta-steps">
+            <button type="button" class="beta-button" id="beta-back">Back</button>
+            <span id="beta-count" class="beta-count" data-text="Card {n} of {all}"></span>
+            <button type="button" class="beta-button is-main" id="beta-next" data-start="Start" data-next="Next">Start</button>
+            <button type="submit" class="beta-button is-main" id="beta-send">Send</button>
+          </div>
+        </form>
+        <div class="beta-state" data-state="checkEmail" tabindex="-1" hidden><h3>Check your email</h3><p>We sent you a link. Open it within 24 hours: only then do we receive your application.</p></div>
+        <div class="beta-state" data-state="received" tabindex="-1" hidden><h3>Thank you!</h3><p>We have your application and will answer by email.</p></div>
+        <div class="beta-state" data-state="withdrawn" tabindex="-1" hidden><h3>Deleted</h3><p>Your application is gone. Thank you for your interest in the game.</p></div>
+        <div class="beta-state" data-state="linkInvalid" tabindex="-1" hidden><h3>This link does not work any more</h3><p>It has expired or was used already. You can apply again.</p><button type="button" class="beta-button" id="beta-again">To the form</button></div>
+        <form id="beta-rename" class="beta-state" data-state="nicknameTaken" hidden><h3>That nickname is taken</h3><p>Your email is confirmed. Choose another nickname to finish your application.</p>
+          <p class="beta-field"><label for="beta-other">Nickname in the game</label><input id="beta-other" type="text" autocomplete="nickname" minlength="3" maxlength="12" required></p>
+          <button type="submit" class="beta-button is-main">Finish</button>
+        </form>
+        <form id="beta-withdraw" class="beta-state" data-state="withdraw" hidden><h3>Delete your application?</h3><p>We delete everything you told us. If you are a beta tester, that ends too; your account stays.</p>
+          <button type="submit" class="beta-button is-main">Delete it</button>
+        </form>
+        <p id="beta-message" class="beta-message" role="alert">
+          <span data-message="offline" hidden>The server does not answer. Try again in a moment.</span>
+          <span data-message="rateLimited" hidden>Too many attempts. Try again in an hour.</span>
+          <span data-message="nicknameRejected" hidden>Please choose another nickname.</span>
+          <span data-message="badRequest" hidden>Something in the form does not fit. Please check your answers.</span>
+          <span data-message="other" hidden>That did not work. Try again later.</span>
+        </p>
+</section>
+<section id="next" aria-labelledby="next-h"><h2 id="next-h">2. What happens next</h2>
+<ol><li>Open the link in our email within 24 hours. Only then do we receive your application.</li><li>We read every application and answer by email.</li><li>If you are in, the email has a link to choose your password. If you have an account already, it becomes a tester account.</li></ol><p>If we cannot offer you a place, we delete your application 30 days after our answer. While we have not decided, we keep it for up to six months. The email with our answer has a link to delete it at once.</p>
+</section>
+
+      </main>
+    </div>
+    <footer class="doc-footer">
+      <p>Star Eater Retro. Font: Press Start 2P (SIL Open Font License).</p>
+    </footer>
+  </body>
+</html>

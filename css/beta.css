@@ -1,0 +1,218 @@
+/* The application for the beta test, on top of docs.css. One long page; on a phone, cards that slide. */
+@layer components {
+  .beta-card {
+    border: 1px solid #343c70;
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 1.25rem;
+    margin-block-end: 1.25rem;
+    max-inline-size: var(--measure);
+  }
+
+  .beta-card > h3,
+  .beta-state > h3 {
+    color: var(--accent);
+    margin-block: 0 1rem;
+  }
+
+  .beta-field {
+    display: grid;
+    gap: 0.35rem;
+    margin-block-end: 1rem;
+  }
+
+  .beta-field :is(input, select, textarea) {
+    font: inherit;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid #7f88c4;
+    border-radius: var(--radius);
+    padding: 0.55rem 0.7rem;
+    min-block-size: 44px;
+    inline-size: 100%;
+  }
+
+  .beta-page small,
+  .beta-optional {
+    color: var(--muted);
+  }
+
+  .beta-ticks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.25rem;
+    border: 0;
+    padding: 0;
+    margin: 0 0 0.75rem;
+  }
+
+  .beta-ticks legend {
+    padding: 0;
+    font-weight: 600;
+  }
+
+  .beta-tick {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    padding-block: 0.6rem;
+    min-block-size: 44px;
+  }
+
+  .beta-tick input {
+    flex: none;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    margin: 0.15rem 0 0;
+    accent-color: var(--accent);
+  }
+
+  .beta-button {
+    font-family: var(--font-pixel);
+    font-size: 0.75rem;
+    min-block-size: 48px;
+    padding: 0.5rem 1rem;
+    border: 1px solid #7f88c4;
+    border-radius: var(--radius);
+    background: none;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .beta-button.is-main {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #05060f;
+  }
+
+  .beta-button:disabled {
+    opacity: 0.6;
+    cursor: progress;
+  }
+
+  .beta-page [hidden] {
+    display: none;
+  }
+
+  .beta-message {
+    color: #ffb4b4;
+    margin-block: 1rem 0;
+  }
+
+  /* The steps are for the cards of a phone. */
+  #beta-back,
+  #beta-next,
+  .beta-count {
+    display: none;
+  }
+}
+
+@media (width < 600px) {
+  @layer components {
+    .beta-page .toc-sidebar,
+    .beta-page .doc-header p,
+    .beta-page #apply-h {
+      display: none;
+    }
+
+    .beta-page .doc-header {
+      padding: 0.6rem 1rem;
+    }
+
+    .beta-page h1 {
+      font-size: 0.8rem;
+    }
+
+    .beta-page .doc-shell,
+    .beta-page .doc-main {
+      display: block;
+      padding: 0;
+      margin: 0;
+    }
+
+    .beta-page .doc-main > section {
+      padding: 0;
+      margin: 0;
+      border: 0;
+    }
+
+    .beta-page #next {
+      padding: 1rem;
+    }
+
+    .beta-form {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) auto;
+      block-size: calc(100dvh - 4rem);
+    }
+
+    .beta-track {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .beta-card {
+      flex: 0 0 calc(100% - 2rem);
+      margin: 0.75rem 1rem;
+      padding: 1rem;
+      overflow-y: auto;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+    }
+
+    .beta-card .beta-field {
+      gap: 0.2rem;
+      margin-block-end: 0.6rem;
+      line-height: 1.35;
+    }
+
+    .beta-steps {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 0.75rem;
+      align-items: center;
+      padding: 0.6rem 1rem;
+      border-block-start: 1px solid #343c70;
+      background: var(--surface);
+    }
+
+    #beta-back,
+    #beta-next,
+    .beta-count {
+      display: block;
+    }
+
+    .beta-count {
+      text-align: center;
+      white-space: nowrap;
+      font-size: 0.875rem;
+    }
+
+    .beta-form[data-end] #beta-next,
+    .beta-form:not([data-end]) #beta-send {
+      display: none;
+    }
+
+    .beta-form[data-first] #beta-back {
+      visibility: hidden;
+    }
+
+    .beta-state,
+    .beta-message {
+      padding: 1rem;
+    }
+
+    .beta-message {
+      position: fixed;
+      inset: auto 0 4.5rem;
+      margin: 0;
+      background: var(--surface-2);
+    }
+
+    .beta-message:not(:has([data-message]:not([hidden]))) {
+      display: none;
+    }
+  }
+}

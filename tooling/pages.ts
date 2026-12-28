@@ -10,6 +10,8 @@ export const PAGES = {
   specHr: 'src/docs/game-spec-hr.html',
   legal: 'legal.html',
   legalHr: 'legal-hr.html',
+  beta: 'beta.html',
+  betaHr: 'beta-hr.html',
 } as const;
 
 /**

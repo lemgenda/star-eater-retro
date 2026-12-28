@@ -2,10 +2,10 @@
 import * as z from 'zod';
 import {
   CONSENT_VERSION,
-  ROLES,
   ACCOUNT_STATUSES,
   type ConsentKind,
 } from '../../../../shared/accounts-contract.ts';
+import { ROLES, type Role } from '../../../../shared/roles.ts';
 import { GIVEN_RANKS } from '../../../../shared/pilot-rank.ts';
 import { PASSWORD_SALT_BYTES } from '../../../../shared/password-proof.ts';
 import type { SqlDatabase } from '../env.ts';
@@ -18,18 +18,29 @@ const userRowSchema = z.object({
   nickname: z.string().nullable(),
   password_hash: z.string().nullable(),
   role: z.enum(ROLES),
+  tester_since: z.number().int().nullable(),
+  tester_notice: z.number().int(),
+  email_hash: z.string(),
   status: z.enum(ACCOUNT_STATUSES),
   endless_unlocked: z.number().int(),
   given_rank: z.enum(GIVEN_RANKS).nullable(),
   locale: z.enum(['en', 'hr']).nullable(),
 });
 
+/** The table keeps the role of a beta tester in a column of its own (migration 0021). */
+export const roleOf = (row: { readonly role: Role; readonly tester_since: number | null }): Role =>
+  row.role === 'player' && row.tester_since !== null ? 'tester' : row.role;
+
 export type UserRow = z.infer<typeof userRowSchema>;
 
 const SELECT_USER =
-  'SELECT u.id, u.email, u.nickname, u.password_hash, u.role, u.status, u.endless_unlocked, u.given_rank, p.locale FROM users u LEFT JOIN profiles p ON p.user_id = u.id';
+  'SELECT u.id, u.email, u.email_hash, u.nickname, u.password_hash, u.role, u.tester_since, u.tester_notice, u.status, u.endless_unlocked, u.given_rank, p.locale FROM users u LEFT JOIN profiles p ON p.user_id = u.id';
 
-const parseUser = (row: Record<string, unknown> | null): UserRow | null => (row === null ? null : userRowSchema.parse(row));
+const parseUser = (row: Record<string, unknown> | null): UserRow | null => {
+  if (row === null) return null;
+  const user = userRowSchema.parse(row);
+  return { ...user, role: roleOf(user) };
+};
 
 export async function findUserByEmailHash(db: SqlDatabase, emailHash: string): Promise<UserRow | null> {
   return parseUser(await db.prepare(`${SELECT_USER} WHERE u.email_hash = ?`).bind(emailHash).first());
@@ -83,8 +94,17 @@ export async function addConsents(
   );
 }
 
-/** Free when no other account uses it and no other account holds it reserved. */
-export async function nicknameAvailable(db: SqlDatabase, nickname: string, userId: string, now: number): Promise<boolean> {
+export interface NicknameWish {
+  readonly nickname: string;
+  /** The account that wants it; null for an applicant without one. */
+  readonly userId: string | null;
+  readonly emailHash: string;
+}
+
+/** Free when no other account uses it or holds it reserved, and no other beta application waits with it. */
+export async function nicknameAvailable(db: SqlDatabase, wish: NicknameWish, now: number): Promise<boolean> {
+  const { nickname, emailHash } = wish;
+  const userId = wish.userId ?? '';
   const taken = countOf(
     await db.prepare('SELECT COUNT(*) AS n FROM users WHERE nickname = ? AND id != ?').bind(nickname, userId).first(),
   );
@@ -94,7 +114,13 @@ export async function nicknameAvailable(db: SqlDatabase, nickname: string, userI
       .bind(nickname, userId, now)
       .first(),
   );
-  return taken === 0 && reserved === 0;
+  const wanted = countOf(
+    await db
+      .prepare("SELECT COUNT(*) AS n FROM beta_applications WHERE nickname = ? AND email_hash != ? AND status IN ('new', 'waiting', 'accepted')")
+      .bind(nickname, emailHash)
+      .first(),
+  );
+  return taken === 0 && reserved === 0 && wanted === 0;
 }
 
 export interface SetupDetails {

@@ -3,11 +3,12 @@
  * every staff route also needs a session that passed the second factor.
  */
 import { can, type Right } from '../../../../shared/accounts-contract.ts';
+import { isStaffRole } from '../../../../shared/roles.ts';
 import { mfaState, sessionMfaAt } from '../accounts/mfa.ts';
 import { HttpError } from '../services/http.ts';
 import { requireUser, tierOfUser, type AuthContext, type SignedIn } from './account-context.ts';
 
-export const isStaff = (signedIn: SignedIn): boolean => signedIn.user.role !== 'player';
+export const isStaff = (signedIn: SignedIn): boolean => isStaffRole(signedIn.user.role);
 
 /** The MFA key, or 503 while staff tools are not configured. */
 export function mfaKeyOf(ctx: AuthContext): string {

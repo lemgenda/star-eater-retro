@@ -4,6 +4,7 @@
  */
 import * as z from 'zod';
 import { PILOT_RANKS } from './pilot-rank.ts';
+import { ROLES } from './roles.ts';
 
 // Keep schema validation compatible with the site's strict CSP. This disables
 // Zod's dynamic-code JIT optimization; parsing and validation remain enabled.
@@ -84,6 +85,8 @@ const boardEntrySchema = z.object({
   createdAt: z.int().nonnegative(),
   /** The player's rank; only on the first entry, and never from a Worker before v0.63.0. */
   pilotRank: z.enum(PILOT_RANKS).optional(),
+  /** Their role; as `pilotRank`, and never from a Worker before v0.110.0. */
+  pilotRole: z.enum(ROLES).optional(),
 });
 
 export const boardResponseSchema = z.object({

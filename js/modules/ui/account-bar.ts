@@ -14,6 +14,7 @@ import { AuthDialogs } from './auth-dialogs.ts';
 import { byId, setText } from './dom.ts';
 import { ProfileDialog } from './profile-dialog.ts';
 import { getLocale, t } from './i18n.ts';
+import { standingName } from './standing-name.ts';
 import type { ModalController } from './modal-controller.ts';
 import type { ItemPictures } from './item-pictures.ts';
 import type { StaffPanel } from './staff-panel.ts';
@@ -177,13 +178,27 @@ export class AccountBar {
     }
     this.render();
     if (link !== null) await this.#dialogs.handleLink(link);
+    detach(this.#welcomeTester(), 'accounts.testerNoticeRejected');
+  }
+
+  /** Tell a player once that the account became a beta tester. */
+  async #welcomeTester(): Promise<void> {
+    if (this.#me?.testerNotice !== true) return;
+    await this.#dialogs.showMessage(t('beta.promoted'));
+    try {
+      await this.#api.sawTesterNotice();
+    } catch (error) {
+      if (!(error instanceof AccountsError)) throw error;
+      // They read it again next time.
+      logger.warning('accounts.testerNoticeFailed', errorContext(error));
+    }
   }
 
   /** Redraw the line; also called after a language change. */
   render(): void {
     const me = this.#me;
     this.#label.hidden = me === null;
-    setText(this.#label, me === null ? '' : t('auth.signedInAs', { name: me.nickname, tier: t(`auth.tier.${me.tier}`) }));
+    setText(this.#label, me === null ? '' : t('auth.signedInAs', { name: me.nickname, tier: standingName(me) }));
     this.#register.hidden = me !== null;
     this.#signIn.hidden = me !== null;
     this.#signOut.hidden = me === null;

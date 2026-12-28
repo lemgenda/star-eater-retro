@@ -72,6 +72,7 @@ export const me = (over: Partial<Me> = {}): Me => ({
   rights: ['playCampaign', 'cloudProgress', 'shipBaseColour', 'shipDecalColour', 'campaignAutosave', 'profile'], 
   locale: 'en',
   givenRank: null,
+  testerNotice: false,
   ...over,
 });
 

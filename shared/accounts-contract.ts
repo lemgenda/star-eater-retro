@@ -13,6 +13,7 @@ import { publicStatsSchema } from './stats-contract.ts';
 import { COUNTRY_CODES } from './countries.ts';
 import { NAME_PATTERN } from './leaderboard-contract.ts';
 import { campaignRewards, GIVEN_RANKS, type GivenRank } from './pilot-rank.ts';
+import { isStaffRole, ROLES, type Role } from './roles.ts';
 import { passwordProofSchema, passwordSaltSchema } from './password-proof.ts';
 import { DEFAULT_VISUAL_STYLE, VISUAL_STYLE_IDS, type VisualStyleId } from './visual-styles.ts';
 import { CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS, FUTURISTIC_SHIP_DESIGN_IDS, MODERN_SHIP_DESIGN_IDS } from './ship-designs.ts';
@@ -53,9 +54,7 @@ export const nicknameSchema = z
  */
 export const passwordSchema = z.string().min(PASSWORD_MIN).max(PASSWORD_MAX);
 
-export const ROLES = ['player', 'moderator', 'admin'] as const;
 const roleSchema = z.enum(ROLES);
-export type Role = (typeof ROLES)[number];
 
 export const ACCOUNT_STATUSES = ['pending', 'active', 'banned', 'deleted'] as const;
 
@@ -79,7 +78,8 @@ export interface AccountFacts {
 
 export function tierOf(account: AccountFacts | null): Tier {
   if (account === null) return 'tourist';
-  if (account.role !== 'player') return account.role;
+  if (isStaffRole(account.role)) return account.role;
+  if (account.role === 'tester') return 'ace';
   return campaignRewards(account.givenRank, account.endlessUnlocked) ? 'ace' : 'pilot';
 }
 
@@ -195,6 +195,8 @@ export const nextStepSchema = z.object({
   next: z.enum(['checkEmail', 'setup', 'login', 'signedIn', 'signedOut']),
   /** With `setup`: the account was invited and must still give the sign-up consents. */
   needsConsent: z.boolean().optional(),
+  /** With `setup`: the nickname held for an accepted beta tester. */
+  nickname: z.string().optional(),
 });
 
 /** GET /me and the body of a successful sign-in. */
@@ -205,6 +207,8 @@ export const meSchema = z.object({
   rights: z.array(z.enum(RIGHTS)),
   locale: localeSchema,
   givenRank: givenRankSchema.default(null),
+  /** The player became a beta tester and has not seen it in the game yet. */
+  testerNotice: z.boolean().default(false),
 });
 
 export type Me = z.infer<typeof meSchema>;

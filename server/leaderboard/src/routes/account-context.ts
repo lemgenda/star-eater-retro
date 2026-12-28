@@ -55,6 +55,7 @@ export function meOf(user: UserRow): Me {
     rights: RIGHTS.filter((r) => can(tier, r)),
     locale: user.locale ?? 'en',
     givenRank: user.given_rank,
+    testerNotice: user.tester_notice === 1,
   };
 }
 

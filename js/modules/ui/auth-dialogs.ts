@@ -6,7 +6,7 @@
  */
 import type { Me } from '../../../shared/accounts-contract.ts';
 import type { Locale } from '../../../shared/locales.ts';
-import { AccountsApi } from '../accounts/accounts-api.ts';
+import { AccountsApi, type SetupStep } from '../accounts/accounts-api.ts';
 import { AccountsError, type AccountsErrorCode } from '../accounts/api-transport.ts';
 import type { AuthLink } from '../accounts/auth-link.ts';
 import { errorContext, logger } from '../core/logger.ts';
@@ -152,7 +152,7 @@ export class AuthDialogs {
         return;
       }
       const result = await this.#o.api.useLink(link.purpose, link.token);
-      if ('needsConsent' in result) this.#openSetup(result.needsConsent);
+      if ('needsConsent' in result) this.#openSetup(result);
       else this.#o.onAccount(result);
     } catch (error) {
       await this.showMessage(authErrorText(error));
@@ -169,7 +169,8 @@ export class AuthDialogs {
   }
 
   /** Invited accounts confirm the sign-up consents in the setup form. */
-  #openSetup(needsConsent: boolean): void {
+  #openSetup({ needsConsent, nickname }: SetupStep): void {
+    if (nickname !== '') byId('setup-nickname', HTMLInputElement).value = nickname;
     byId('setup-consents', HTMLElement).hidden = !needsConsent;
     for (const id of ['setup-consent', 'setup-age']) byId(id, HTMLInputElement).required = needsConsent;
     this.#open(this.#setup);

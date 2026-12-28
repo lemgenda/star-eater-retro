@@ -8,18 +8,20 @@ import { award, earnedOf, setShowcase, type AchievementFacts } from '../accounts
 import { addActiveTime, addStats, checkDeltas, longestSessionOf, statsOf } from '../accounts/stats.ts';
 import { streakOf, touchStreak } from '../accounts/streak.ts';
 import { tokensOf } from '../accounts/tokens.ts';
+import { getUser } from '../accounts/users.ts';
 import type { SqlDatabase } from '../env.ts';
 import { json } from '../services/http.ts';
 import { parse, requireRight, type AuthContext } from './account-context.ts';
 
 async function factsOf(db: SqlDatabase, userId: string, now: number): Promise<AchievementFacts> {
-  const [stats, streak, longestSessionS, tokens] = await Promise.all([
+  const [stats, streak, longestSessionS, tokens, user] = await Promise.all([
     statsOf(db, userId),
     streakOf(db, userId, now),
     longestSessionOf(db, userId),
     tokensOf(db, userId),
+    getUser(db, userId),
   ]);
-  return { stats, streak, longestSessionS, tokens };
+  return { stats, streak, longestSessionS, tokens, tester: user?.role === 'tester' };
 }
 
 /** Award what the account's current numbers meet; used after any change to them. */

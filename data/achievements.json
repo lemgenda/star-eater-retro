@@ -138,6 +138,14 @@
         "save": 5,
         "load": 5
       }
+    },
+    {
+      "id": "testPilot",
+      "icon": "achievement-test-flask",
+      "hidden": true,
+      "condition": {
+        "type": "tester"
+      }
     }
   ]
 }

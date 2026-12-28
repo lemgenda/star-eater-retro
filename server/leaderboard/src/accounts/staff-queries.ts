@@ -1,10 +1,12 @@
 /** Read and write queries behind the staff panel (design Section 13). */
 import * as z from 'zod';
-import { ACCOUNT_STATUSES, ROLES, type Role } from '../../../../shared/accounts-contract.ts';
+import { ACCOUNT_STATUSES } from '../../../../shared/accounts-contract.ts';
+import { ROLES, type Role } from '../../../../shared/roles.ts';
 import { GIVEN_RANKS, type GivenRank } from '../../../../shared/pilot-rank.ts';
 import type { SqlDatabase } from '../env.ts';
 import { countOf } from '../services/rows.ts';
 import { HIDDEN_BY_MODERATOR } from './bans.ts';
+import { roleOf } from './users.ts';
 
 const STAFF_LIST_MAX = 50;
 const AUDIT_LIST_MAX = 100;
@@ -13,6 +15,7 @@ const listRowSchema = z.object({
   id: z.string(),
   nickname: z.string().nullable(),
   role: z.enum(ROLES),
+  tester_since: z.number().int().nullable(),
   status: z.enum(ACCOUNT_STATUSES),
   endless_unlocked: z.number().int(),
   given_rank: z.enum(GIVEN_RANKS).nullable(),
@@ -21,7 +24,12 @@ const listRowSchema = z.object({
 
 export type StaffListRow = z.infer<typeof listRowSchema>;
 
-const LIST_COLUMNS = 'id, nickname, role, status, endless_unlocked, given_rank, created_at';
+function parseListRow(raw: Record<string, unknown>): StaffListRow {
+  const row = listRowSchema.parse(raw);
+  return { ...row, role: roleOf(row) };
+}
+
+const LIST_COLUMNS = 'id, nickname, role, tester_since, status, endless_unlocked, given_rank, created_at';
 
 /** By nickname prefix, or by exact email hash when one is given; newest first. */
 export async function searchUsers(db: SqlDatabase, query: { prefix: string } | { emailHash: string }): Promise<StaffListRow[]> {
@@ -33,12 +41,12 @@ export async function searchUsers(db: SqlDatabase, query: { prefix: string } | {
             `SELECT ${LIST_COLUMNS} FROM users WHERE status != 'deleted' AND (? = '' OR nickname LIKE ? ESCAPE '\\') ORDER BY created_at DESC LIMIT ?`,
           )
           .bind(query.prefix, `${query.prefix.replace(/[\\%_]/g, (c) => `\\${c}`)}%`, STAFF_LIST_MAX);
-  return (await statement.all()).results.map((r) => listRowSchema.parse(r));
+  return (await statement.all()).results.map(parseListRow);
 }
 
 export async function getListRow(db: SqlDatabase, id: string): Promise<StaffListRow | null> {
   const row = await db.prepare(`SELECT ${LIST_COLUMNS} FROM users WHERE id = ?`).bind(id).first();
-  return row === null ? null : listRowSchema.parse(row);
+  return row === null ? null : parseListRow(row);
 }
 
 const banHistorySchema = z.object({
@@ -92,7 +100,9 @@ export async function adminCount(db: SqlDatabase): Promise<number> {
 
 export async function setRole(db: SqlDatabase, userId: string, role: Role, now: number): Promise<void> {
   await db.batch([
-    db.prepare('UPDATE users SET role = ?, updated_at = ? WHERE id = ?').bind(role, now, userId),
+    db
+      .prepare('UPDATE users SET role = ?, tester_since = ?, tester_notice = 0, updated_at = ? WHERE id = ?')
+      .bind(role === 'tester' ? 'player' : role, role === 'tester' ? now : null, now, userId),
     // A privilege change ends every session, so the new rights start from a fresh sign-in.
     db.prepare('DELETE FROM sessions WHERE user_id = ?').bind(userId),
   ]);

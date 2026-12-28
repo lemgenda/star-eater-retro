@@ -1,0 +1,75 @@
+/*
+ * The role of an account, beside the sign of its rank (ui/pilot-tag.ts). Modern
+ * cuts it out of a solid colour, Futuristic has a picture of each, and Retro
+ * paints it in pixels (render/retro-role-signs.ts). Guests have none.
+ */
+.role-icon {
+  flex: none;
+  width: 1.5rem;
+  height: 1.5rem;
+
+  &:not([data-role]) {
+    display: none;
+  }
+
+  &[data-role="player"] {
+    --role-tone: #9aa6c8;
+    --role-shape: url("../../assets/images/styles/modern/hud/role-icons/player.svg");
+    --role-image: url("../../assets/images/styles/futuristic/hud/role-icons/player.webp");
+  }
+
+  &[data-role="tester"] {
+    --role-tone: #5df2a0;
+    --role-shape: url("../../assets/images/styles/modern/hud/role-icons/tester.svg");
+    --role-image: url("../../assets/images/styles/futuristic/hud/role-icons/tester.webp");
+  }
+
+  &[data-role="moderator"] {
+    --role-tone: #35d6ff;
+    --role-shape: url("../../assets/images/styles/modern/hud/role-icons/moderator.svg");
+    --role-image: url("../../assets/images/styles/futuristic/hud/role-icons/moderator.webp");
+  }
+
+  &[data-role="admin"] {
+    --role-tone: #ffd700;
+    --role-shape: url("../../assets/images/styles/modern/hud/role-icons/admin.svg");
+    --role-image: url("../../assets/images/styles/futuristic/hud/role-icons/admin.webp");
+  }
+}
+
+.role-sign {
+  display: none;
+}
+
+/* In the row of the instruments it follows their height. */
+.hud-item > .role-icon {
+  width: calc(var(--hud-bar) * 0.55);
+  height: calc(var(--hud-bar) * 0.55);
+  margin-inline-end: calc(var(--hud-bar) * 0.15);
+}
+
+body[data-style="modern"] .role-icon {
+  background: var(--role-tone);
+  mask-image: var(--role-shape);
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}
+
+body[data-style="futuristic"] .role-icon {
+  background: var(--role-image) center / contain no-repeat;
+}
+
+body[data-style="futuristic"] .rank-icon + .role-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+/* Two pixels of the screen for each of the sign. */
+body[data-style="retro"] .role-sign {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.125rem;
+  image-rendering: pixelated;
+}

@@ -122,7 +122,8 @@ as requested, so the first real session starts from a password login.
 Tourist is "not signed in". Pilot and Ace are the same role (`player`);
 the tier follows from progress (`endless_unlocked`) or from the rank that
 staff gave by hand (`given_rank`). Moderator is a suggested addition
-(Section 13).
+(Section 13). A beta tester (role `tester`, since v0.110.0) has the rights and
+at least the rank of an Ace; staff and banned players cannot be testers.
 
 | Right                             | Tourist | Pilot | Ace | Mod | Admin |
 | --------------------------------- | ------- | ----- | --- | --- | ----- |
@@ -451,6 +452,14 @@ best streak is kept. The day boundary is a single time zone (Decision 8).
 | `DELETE /admin/users/:id`       | admin      | Delete a user               |
 | `DELETE /admin/users/:id/mfa`   | admin      | Reset a lost second factor  |
 | `GET /admin/audit`              | admin      | Latest 100 audit entries    |
+| `POST /beta/applications`       | anyone     | Apply for the beta test     |
+| `POST .../confirm`              | anyone     | Confirm with the email link |
+| `POST .../withdraw`             | anyone     | Delete the application      |
+| `POST /me/tester-notice`        | signed in  | The welcome was read        |
+| `GET /admin/beta?list=`         | admin      | Applications, oldest first  |
+| `GET /admin/beta/:id`           | admin      | One application             |
+| `POST /admin/beta/:id/decision` | admin      | Accept, wait or reject      |
+| `POST /admin/beta/:id/mail`     | admin      | Send the answer again       |
 | `GET /game-setup`               | anyone     | Saved ship setup, or none   |
 | `GET /admin/game-setups`        | admin      | Latest 20 saved versions    |
 | `POST /admin/game-setups`       | admin      | Save a setup for the game   |
@@ -875,3 +884,27 @@ entry, like the Survival evolution.
 - The length rule and the Pwned Passwords check run in the browser; the
   page connects to `api.pwnedpasswords.com` with a 5-character prefix
   of the password's SHA-1.
+
+### 15.11 Beta test (v0.110.0)
+
+- `beta.html` and `beta-hr.html` hold the application; its choices and limits
+  are `shared/beta-contract.ts`. On a phone the form is eight cards. Testers are
+  at least 18 years old.
+- An application counts only after the link in the first email (24 hours). The
+  answers of the page are the same whether or not an address has an account.
+- Admins read and decide in Staff tools, page Applications, after the second
+  factor, and every decision is audited. Age group and gender stay hidden until
+  the decision. Two admins cannot both decide.
+- An accepted applicant without an account gets a link to choose a password
+  (7 days), and the nickname is held for that address until then. A player with
+  an account keeps it and its nickname, and reads the news in an email and once
+  in the game (`users.tester_notice`).
+- The role is `users.tester_since` beside the role `player`, so the table of
+  accounts was not rebuilt (migration `0021_beta_test.sql`). A rank that is
+  higher than Ace, earned or given, stays.
+- Deleted by the daily cleanup: unconfirmed applications after 24 hours,
+  rejected ones after 30 days, those on the waiting list after 182 days.
+  Withdrawing deletes at once and ends the role.
+- Every account has a sign for its role beside the rank
+  (`js/modules/ui/pilot-tag.ts`). The record holder shows it only with a public
+  profile. The achievement `testPilot` stays when the test ends.

@@ -1046,3 +1046,75 @@ it. Then Survival. Version 1.0 follows after both. The open points of the owner
       `docs/training-bridge.md`; the present file still loads.
 - [ ] When the rules of Survival are final: a list of them for the owner, who
       then starts the final training.
+
+## 6. Beta Test
+
+Asked for by the owner on 2026-12-28, before version 1.0. The owner found the
+first preview good, asked for more the same day and then gave the start; both are
+below. Steps 1 to 3 are built (v0.110.0).
+
+### 6.1 Points for the owner
+
+- [x] **C1. Privacy notice.** Finished in v0.108.1 with the name and address the
+      owner gave; the part about applications came with v0.110.0. No lawyer has
+      read it.
+- [x] **C2. Age.** Testers are at least 18. Stored is an age group, no date of
+      birth, and the country, no place.
+- [x] **C3. Review.** Age group and gender stay hidden from the staff until the
+      decision. Only admins decide, after the second sign-in step.
+- [x] **C4. Role** (owner). `tester` is a role beside player, moderator and
+      admin. It has the rights of an Ace, the surveys and problem reports.
+- [x] **C5. Keeping.** Applications nobody confirmed: 24 hours. Rejected: 30
+      days. Waiting list: 6 months. Accepted, answers and reports: until the
+      test ends, then without a name.
+- [x] **C6. Pictures.** Role icons and the achievement "Test Pilot" as in the
+      second preview, all drawn for this game.
+- [x] **C7. Surveys.** After 1, 6, 12, 24, 48 and 100 hours of play, each with at
+      most six questions on what a tester has seen by then.
+
+### 6.2 Steps
+
+- [x] 1. **Applications.** Page in English and Croatian: one long page on a
+      computer, on a phone cards that each fit the screen, turned by sliding or
+      by Back and Next. A link confirms the address. A table of its own, limits
+      as for the sign-up, privacy text.
+- [x] 2. **Role and icons.** Role `tester`, an icon for each role beside the rank
+      icon in the three styles, achievement "Test Pilot".
+- [x] 3. **Review.** Tab "Applications" in the Staff tools with accept, wait and
+      reject, each with a question first and an entry in the staff log. The page
+      "Invite" moves into it. Emails in both languages.
+      - A new tester gets a link of 7 days to choose a password, and the nickname
+        is held until then.
+      - Somebody with an account gets the role and a notice of it by email and in
+        the game, no link (owner). A higher rank stays, and so does the
+        nickname. The applicant learns nothing about accounts from the page.
+- [ ] 4. **Report a problem.** A button for testers in the pause window that adds
+      level, style, device and version, and a list for the staff.
+- [ ] 5. **Surveys.** By active play time since the role was given, shown on the
+      start screen and never in play, one at a time. After 3 days without an
+      answer one email.
+- [ ] 6. **Beta team.** Tab in the Staff tools: play time, accuracy, best level,
+      surveys, reports and skill from 1 to 5 beside what the tester said in the
+      application. The skill is the form of section 13.3 of the design
+      specification, which only Survival moves; until three levels of Survival
+      are cleared it reads "not known yet". Results of each survey as counts and
+      as a file.
+- [ ] 7. **Profile.** Age group and gender, both optional and hidden from other
+      players unless the player shows them; part of "Download my data".
+- [ ] 8. **Pilot portraits.** With the player's consent the lot takes `sex` and
+      `age` from the profile in place of drawing them. The privacy notice
+      changes with it, because it promises words drawn by lot only.
+- [ ] 9. **Ship level for testers** (owner). In the hangar a tester sets the ship
+      to a level from 1 to 10, and every part and weapon takes it, by the rule
+      of the Santa ship (`santa-ship.ts`). "Own ship" switches it off. Such a
+      run of Survival is a test: no high score, no saved game, no badges, no
+      mark for the skill, and the tester's own run stays as it is. Its play time
+      counts for the surveys, and a problem report names the level.
+- [ ] 10. **Profiles in Staff tools** (owner, 2026-12-28). On the page of a player
+      "View profile" shows what other players see. "View full profile", for
+      admins only, shows everything whatever the player chose; each look is in
+      the staff log and the privacy notice says so.
+- [ ] 11. **Call for testers.** The owner posts it on Reddit and Discord.
+
+Steps 1 to 4 and the first survey come before the call; the rest can follow while
+the test runs, each survey before a tester can reach its hour.

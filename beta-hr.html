@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="hr">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' __CONNECT_SRC__; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Star Eater Retro: postani beta tester</title>
+    <meta name="description" content="Prijavi se za testiranje igre Star Eater Retro, svemirske arkade za preglednik: što rade testeri, obrazac za prijavu i što slijedi.">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#05060f">
+    <link rel="icon" href="assets/images/branding/favicon-48.webp" type="image/webp" sizes="48x48">
+    <link rel="icon" href="assets/images/branding/favicon-192.webp" type="image/webp" sizes="192x192">
+    <link rel="alternate" hreflang="en" href="beta.html">
+    <link rel="alternate" hreflang="hr" href="beta-hr.html">
+    <link rel="alternate" hreflang="x-default" href="beta.html">
+    <link rel="stylesheet" href="css/docs.css">
+    <link rel="stylesheet" href="css/beta.css">
+    <script type="module" src="js/beta.ts"></script>
+  </head>
+  <body class="beta-page">
+    <a class="skip-link" href="#content">Preskoči na sadržaj</a>
+    <header class="doc-header">
+      <img src="assets/images/branding/logo.svg" alt="" width="40" height="40">
+      <div>
+        <h1>Postani beta tester</h1>
+        <p>Star Eater Retro, svemirska arkada za preglednik. <a href="index.html">Igraj</a> | <a href="beta.html" hreflang="en" lang="en">English</a></p>
+      </div>
+    </header>
+    <div class="doc-shell">
+      <nav class="toc-sidebar" aria-labelledby="toc-title">
+        <h2 id="toc-title">Sadržaj</h2>
+        <ol><li><a href="#apply">1. Prijava</a></li><li><a href="#next">2. Što slijedi</a></li></ol>
+      </nav>
+      <main id="content" class="doc-main" tabindex="-1">
+<section id="apply" aria-labelledby="apply-h"><h2 id="apply-h">1. Prijava</h2>
+        <form id="beta-form" class="beta-form" data-pick="Odaberi barem jedno.">
+          <div class="beta-track" id="beta-track">
+          <section class="beta-card" aria-labelledby="beta-card-1"><h3 id="beta-card-1">Što rade testeri</h3>
+            <ul><li>Nekoliko tjedana igraj igru na uređajima koje već imaš.</li><li>Reci nam što je pokvareno, nepošteno, dosadno ili odlično.</li><li>Dobivaš čin <strong>asa</strong>, ulogu <strong>beta testera</strong> i postignuće koje ti ostaje.</li></ul><p>Testiranje je dobrovoljno i neplaćeno i možeš prestati kad želiš. Obrazac traje oko tri minute.</p>
+          </section>
+          <section class="beta-card" aria-labelledby="beta-card-2"><h3 id="beta-card-2">Tko si?</h3>
+            <p class="beta-field"><label for="beta-email">Email</label><input id="beta-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="beta-email-hint"><small id="beta-email-hint">Šaljemo ti jednu poveznicu za potvrdu.</small></p>
+            <p class="beta-field"><label for="beta-nickname">Nadimak u igri</label><input id="beta-nickname" name="nickname" type="text" autocomplete="nickname" minlength="3" maxlength="12" required aria-describedby="beta-nickname-hint"><small id="beta-nickname-hint">3 do 12 slova, brojki, razmaka, - ili _. Već imaš račun? Upiši njegov email i njegov nadimak ostaje.</small></p>
+          </section>
+          <section class="beta-card" aria-labelledby="beta-card-3"><h3 id="beta-card-3">Još malo o tebi</h3>
+            <p class="beta-field"><label for="beta-ageGroup">Dobna skupina</label><select id="beta-ageGroup" name="ageGroup" required aria-describedby="beta-ageGroup-hint"><option value="">Odaberi</option><option value="18-24">18 do 24</option><option value="25-34">25 do 34</option><option value="35-44">35 do 44</option><option value="45-54">45 do 54</option><option value="55+">55 ili više</option></select><small id="beta-ageGroup-hint">Testeri moraju imati barem 18 godina.</small></p>
+            <p class="beta-field"><label for="beta-country">Država</label><select id="beta-country" name="country" required><option value="">Odaberi</option></select></p>
+            <p class="beta-field"><label for="beta-gender">Rod <span class="beta-optional">(nije obavezno)</span></label><select id="beta-gender" name="gender" aria-describedby="beta-gender-hint"><option value="">Odaberi</option><option value="woman">Žena</option><option value="man">Muškarac</option><option value="non-binary">Nebinarna osoba</option><option value="unsaid">Radije ne bih</option></select><small id="beta-gender-hint">Dobnu skupinu i rod vidimo tek nakon odluke.</small></p>
+          </section>
+          <section class="beta-card" aria-labelledby="beta-card-4"><h3 id="beta-card-4">Tvoji uređaji</h3>
+            <fieldset class="beta-ticks" data-some><legend>Na čemu možeš testirati?</legend>
+              <label class="beta-tick"><input type="checkbox" name="devices[]" value="windows"> Windows</label>
+              <label class="beta-tick"><input type="checkbox" name="devices[]" value="mac"> Mac</label>
+              <label class="beta-tick"><input type="checkbox" name="devices[]" value="linux"> Linux</label>
+              <label class="beta-tick"><input type="checkbox" name="devices[]" value="android"> Android mobitel</label>
+              <label class="beta-tick"><input type="checkbox" name="devices[]" value="iphone"> iPhone</label>
+              <label class="beta-tick"><input type="checkbox" name="devices[]" value="tablet"> iPad ili tablet</label>
+            </fieldset>
+            <fieldset class="beta-ticks" data-some><legend>Kako igraš?</legend>
+              <label class="beta-tick"><input type="checkbox" name="controls[]" value="keyboard"> Tipkovnica</label>
+              <label class="beta-tick"><input type="checkbox" name="controls[]" value="touch"> Dodir</label>
+              <label class="beta-tick"><input type="checkbox" name="controls[]" value="gamepad"> Gamepad</label>
+            </fieldset>
+          </section>
+          <section class="beta-card" aria-labelledby="beta-card-5"><h3 id="beta-card-5">Tvoji preglednici</h3>
+            <fieldset class="beta-ticks" data-some><legend>Koje preglednike koristiš?</legend>
+              <label class="beta-tick"><input type="checkbox" name="browsers[]" value="chrome"> Chrome</label>
+              <label class="beta-tick"><input type="checkbox" name="browsers[]" value="edge"> Edge</label>
+              <label class="beta-tick"><input type="checkbox" name="browsers[]" value="firefox"> Firefox</label>
+              <label class="beta-tick"><input type="checkbox" name="browsers[]" value="safari"> Safari</label>
+              <label class="beta-tick"><input type="checkbox" name="browsers[]" value="other"> Drugi</label>
+            </fieldset>
+            <p class="beta-field"><label for="beta-locale">Jezik naših emailova</label><select id="beta-locale" name="locale" required><option value="en">Engleski</option><option value="hr" selected>Hrvatski</option></select></p>
+          </section>
+          <section class="beta-card" aria-labelledby="beta-card-6"><h3 id="beta-card-6">Kako igraš</h3>
+            <p class="beta-field"><label for="beta-plays">Koliko često igraš igre?</label><select id="beta-plays" name="plays" required><option value="">Odaberi</option><option value="daily">Svaki dan</option><option value="weekly">Nekoliko puta tjedno</option><option value="monthly">Nekoliko puta mjesečno</option><option value="rarely">Rijetko</option></select></p>
+            <p class="beta-field"><label for="beta-hours">Vrijeme za testiranje tjedno</label><select id="beta-hours" name="hours" required><option value="">Odaberi</option><option value="1">Do 1 sata</option><option value="1-3">1 do 3 sata</option><option value="3-6">3 do 6 sati</option><option value="6+">Više od 6 sati</option></select></p>
+            <p class="beta-field"><label for="beta-skill">Koliko su ti dobro poznate arkadne igre?</label><select id="beta-skill" name="skill" required aria-describedby="beta-skill-hint"><option value="">Odaberi</option><option value="1">1: Nove su mi</option><option value="2">2: Lakše završim</option><option value="3">3: Prosječno</option><option value="4">4: Dobro</option><option value="5">5: Volim vrlo teške</option></select><small id="beta-skill-hint">Iskreno: trebamo svih pet.</small></p>
+            <p class="beta-field"><label for="beta-tested">Jesi li već testirao ili testirala igre?</label><select id="beta-tested" name="tested" required><option value="">Odaberi</option><option value="no">Ne</option><option value="some">Da, jednom ili dvaput</option><option value="often">Da, često</option></select></p>
+          </section>
+          <section class="beta-card" aria-labelledby="beta-card-7"><h3 id="beta-card-7">Tvojim riječima</h3>
+            <p class="beta-field"><label for="beta-games">Arkadne ili svemirske igre koje voliš <span class="beta-optional">(nije obavezno)</span></label><input id="beta-games" name="games" type="text" maxlength="200"></p>
+            <p class="beta-field"><label for="beta-reason">Zašto želiš testirati ovu igru? <span class="beta-optional">(nije obavezno)</span></label><textarea id="beta-reason" name="reason" rows="5" maxlength="500" aria-describedby="beta-reason-hint"></textarea><small id="beta-reason-hint">Najviše 500 znakova.</small></p>
+          </section>
+          <section class="beta-card" aria-labelledby="beta-card-8"><h3 id="beta-card-8">Tvoj pristanak</h3>
+            <label class="beta-tick"><input type="checkbox" name="age18" required> <span>Imam barem 18 godina.</span></label>
+            <label class="beta-tick"><input type="checkbox" name="consent" required> <span>Smijete spremiti ovu prijavu i slati mi emailove o beta testu. Pristanak mogu povući u svakom trenutku.</span></label>
+            <label class="beta-tick"><input type="checkbox" name="privacy" required> <span>Pročitao ili pročitala sam <a href="legal-hr.html" target="_blank" rel="noopener">obavijest o privatnosti</a>.</span></label>
+          </section>
+          </div>
+          <div class="beta-steps">
+            <button type="button" class="beta-button" id="beta-back">Natrag</button>
+            <span id="beta-count" class="beta-count" data-text="Kartica {n} od {all}"></span>
+            <button type="button" class="beta-button is-main" id="beta-next" data-start="Počni" data-next="Dalje">Počni</button>
+            <button type="submit" class="beta-button is-main" id="beta-send">Pošalji</button>
+          </div>
+        </form>
+        <div class="beta-state" data-state="checkEmail" tabindex="-1" hidden><h3>Provjeri email</h3><p>Poslali smo ti poveznicu. Otvori je u roku od 24 sata: tek tada primamo prijavu.</p></div>
+        <div class="beta-state" data-state="received" tabindex="-1" hidden><h3>Hvala!</h3><p>Primili smo tvoju prijavu i odgovorit ćemo emailom.</p></div>
+        <div class="beta-state" data-state="withdrawn" tabindex="-1" hidden><h3>Obrisano</h3><p>Tvoja je prijava obrisana. Hvala na zanimanju za igru.</p></div>
+        <div class="beta-state" data-state="linkInvalid" tabindex="-1" hidden><h3>Ova poveznica više ne radi</h3><p>Istekla je ili je već iskorištena. Možeš se ponovno prijaviti.</p><button type="button" class="beta-button" id="beta-again">Na obrazac</button></div>
+        <form id="beta-rename" class="beta-state" data-state="nicknameTaken" hidden><h3>Taj je nadimak zauzet</h3><p>Email je potvrđen. Odaberi drugi nadimak i dovrši prijavu.</p>
+          <p class="beta-field"><label for="beta-other">Nadimak u igri</label><input id="beta-other" type="text" autocomplete="nickname" minlength="3" maxlength="12" required></p>
+          <button type="submit" class="beta-button is-main">Dovrši</button>
+        </form>
+        <form id="beta-withdraw" class="beta-state" data-state="withdraw" hidden><h3>Obrisati prijavu?</h3><p>Brišemo sve što si nam napisao ili napisala. Ako testiraš igru, i to prestaje, a račun ostaje.</p>
+          <button type="submit" class="beta-button is-main">Obriši</button>
+        </form>
+        <p id="beta-message" class="beta-message" role="alert">
+          <span data-message="offline" hidden>Poslužitelj ne odgovara. Pokušaj ponovno za trenutak.</span>
+          <span data-message="rateLimited" hidden>Previše pokušaja. Pokušaj ponovno za sat vremena.</span>
+          <span data-message="nicknameRejected" hidden>Odaberi drugi nadimak.</span>
+          <span data-message="badRequest" hidden>Nešto u obrascu ne odgovara. Provjeri svoje odgovore.</span>
+          <span data-message="other" hidden>Nije uspjelo. Pokušaj ponovno kasnije.</span>
+        </p>
+</section>
+<section id="next" aria-labelledby="next-h"><h2 id="next-h">2. Što slijedi</h2>
+<ol><li>Otvori poveznicu iz našeg emaila u roku od 24 sata. Tek tada primamo prijavu.</li><li>Čitamo svaku prijavu i odgovaramo emailom.</li><li>Ako te primimo, u emailu je poveznica za odabir lozinke. Ako već imaš račun, on postaje račun testera.</li></ol><p>Ako ti ne možemo ponuditi mjesto, prijavu brišemo 30 dana nakon odgovora. Dok ne odlučimo, čuvamo je najviše šest mjeseci. U emailu s odgovorom je poveznica kojom je brišeš odmah.</p>
+</section>
+
+      </main>
+    </div>
+    <footer class="doc-footer">
+      <p>Star Eater Retro. Font: Press Start 2P (SIL Open Font License).</p>
+    </footer>
+  </body>
+</html>

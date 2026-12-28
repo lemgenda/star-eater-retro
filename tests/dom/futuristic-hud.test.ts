@@ -88,9 +88,17 @@ describe('power gauges', () => {
 
 describe('plates', () => {
   it('show the name on the plate of the rank', () => {
-    showPilotTag('NOVA', 'elite');
+    showPilotTag('NOVA', { rank: 'elite', role: null });
     expect(byId('hud-pilot-item', HTMLElement).dataset['rank']).toBe('elite');
     expect(byId('hud-pilot', HTMLElement).textContent).toBe('NOVA');
+    expect(byId('hud-pilot-role', HTMLElement).dataset['role']).toBeUndefined();
+  });
+
+  it('show the role beside the rank, and none after signing out', () => {
+    showPilotTag('NOVA', { rank: 'ace', role: 'tester' });
+    expect(byId('hud-pilot-role', HTMLElement).dataset['role']).toBe('tester');
+    showPilotTag('NOVA', { rank: 'rookie', role: null });
+    expect(byId('hud-pilot-role', HTMLElement).dataset['role']).toBeUndefined();
   });
 
   it('tell the mode icon which game mode is played', () => {

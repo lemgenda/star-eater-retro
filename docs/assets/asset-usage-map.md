@@ -152,11 +152,12 @@ in place pending owner confirmation.
 
 ## Achievement badge icons
 
-- The 32-file set under `assets/images/badge-icons/` is loaded by
+- The 33-file set under `assets/images/badge-icons/` is loaded by
   the eager Vite glob in `js/modules/ui/stats-panel.ts`. The stats panel
   maps an achievement icon ID to its SVG URL and displays it as an image.
-- They are icons by Delapouite from Game-icons.net (CC BY 3.0), compared with
-  the originals on 2026-12-26 and credited in the game.
+- All but the flask of the beta testers, drawn here, are icons by Delapouite
+  from Game-icons.net (CC BY 3.0), compared with the originals on 2026-12-26 and
+  credited in the game.
 
 ## Futuristic player ship sheets
 
@@ -191,6 +192,9 @@ in place pending owner confirmation.
   elements on the panels, counters, meters, dials and buttons of the Futuristic
   style; `js/modules/ui/modern-hud-icons.ts` swaps the
   HUD icons per style.
+- `futuristic/hud/role-icons/` and `modern/hud/role-icons/` hold the signs of
+  the roles, shown beside the rank by `css/components/role-icon.css`; Retro
+  paints them from `js/modules/render/retro-role-signs.ts`.
 - The icons of the console are mapped by `css/components/icons-modern.css` in
   Modern and `css/components/cockpit-futuristic-buttons.css` in Futuristic.
 - The logo of the start screen comes from

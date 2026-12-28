@@ -40,6 +40,64 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.110.0] - 2026-12-28
+
+#### Features & Architecture (v0.110.0)
+
+- **[FEAT] Docs: Application for the Beta Test**
+  (`beta.html`, `beta-hr.html`, `js/modules/beta/application-page.ts`,
+  `js/modules/beta/card-steps.ts`, `shared/beta-contract.ts`)
+  - **Mechanism**: one long form on a computer; on a phone eight cards that
+    slide or turn with Back and Next. The link in the first email confirms the
+    address, and a second link withdraws and deletes.
+  - **Control Planes**: `POST /beta/applications`,
+    `POST /beta/applications/confirm`, `POST /beta/applications/withdraw`.
+  - **Invariants & Config**: testers are at least 18; `BETA_CONFIRM_MS`,
+    `BETA_REJECTED_KEEP_MS`, `BETA_WAITING_KEEP_MS`; migration
+    `0021_beta_test.sql`; the sign-up limits for emails. The answers never tell
+    whether an address has an account.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] UI: Applications in Staff Tools**
+  (`js/modules/ui/staff-beta-view.ts`,
+  `server/leaderboard/src/routes/beta.ts`)
+  - **Mechanism**: four lists with counts, one application, and accept, wait or
+    reject with a question first. Age group and gender appear after the decision.
+    A decision counts once, also with two admins at work. "Invite" moved here.
+  - **Control Planes**: `#staff-tab-beta`; `GET /admin/beta`,
+    `GET /admin/beta/:id`, `POST /admin/beta/:id/decision`,
+    `POST /admin/beta/:id/mail`.
+  - **Invariants & Config**: `manageUsers` right and second factor; audit
+    actions `beta-accepted`, `beta-waiting` and `beta-rejected`;
+    `BETA_SETUP_MS` for the password link of a new account. A player with an
+    account gets a notice by email and once in the game.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Shared: Role Beta Tester and a Sign for Every Role**
+  (`shared/roles.ts`, `js/modules/ui/pilot-tag.ts`,
+  `js/modules/render/retro-role-signs.ts`, `css/components/role-icon.css`)
+  - **Mechanism**: `roleOf` reads the role from `users.tester_since`, so the
+    table of accounts was not rebuilt. The sign stands beside the rank in the
+    HUD, in the tag of the record holder and in the profile.
+  - **Control Planes**: `#hud-pilot-role`, `#best-holder-role`,
+    `#profile-role`; `pilotRole` in the entries of the boards.
+  - **Invariants & Config**: a tester has the rights and at least the rank of an
+    Ace; staff and banned players cannot be testers. The record holder shows the
+    role only with a public profile. Achievement `testPilot`.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.110.0)
+
+- **[PATHOLOGY-NEW] Moderators Saw a Tab They Could Not Use**
+  (`index.html`)
+  - **Symptom / Recognition**: Staff tools offered "Audit log" to moderators,
+    and loading it was refused.
+  - **Root Cause**: the tab lacked `data-admin`, though the Worker gives the log
+    to admins only.
+  - **Remediation**: the tab carries `data-admin` like the other admin pages.
+  - **Verification**: `tests/dom/staff-beta.test.ts`, "offers moderators only
+    the pages they may use".
+
 ### [v0.108.0] - 2026-12-28
 
 #### Features & Architecture (v0.108.0)
