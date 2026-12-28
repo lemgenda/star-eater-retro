@@ -129,7 +129,7 @@ describe('asset manifest', () => {
     expect(Object.fromEntries(provenance.statusValues.map((status) => [
       status,
       provenance.records.filter((record) => record.verificationStatus === status).length,
-    ]))).toEqual({ 'verified': 32, 'owner-confirmed': 422, 'partially-verified': 91, 'unverified': 14, 'requires-replacement': 0 });
+    ]))).toEqual({ 'verified': 32, 'owner-confirmed': 415, 'partially-verified': 112, 'unverified': 0, 'requires-replacement': 0 });
     expect(Object.keys(provenance.statusDefinitions).sort()).toEqual([...provenance.statusValues].sort());
     expect(Object.fromEntries(['audio', 'badges', 'futuristic', 'modern', 'retro', 'video'].map((category) => [
       category,
@@ -171,10 +171,14 @@ describe('asset manifest', () => {
     }
   });
 
-  it('records author, source and licence of the mission icons of Futuristic and Modern, made from Game Icons', () => {
+  it('records author, source and licence of the mission and game mode icons of Futuristic and Modern, made from Game Icons', () => {
     const made = provenance.records.filter((record) => record.license === 'CC-BY-3.0' && record.category !== 'badges');
     const files = (extension: string): string[] => ['bosses', 'hunt', 'kill-all', 'survive', 'waves'].map((name) => `mission-${name}.${extension}`);
-    expect(made.map((record) => record.path.split('/').at(-1))).toEqual([...files('webp'), ...files('svg')]);
+    const modes = ['campaign', 'survival', 'lemnet', 'lemnet-home-team', 'lemnet-team'];
+    const buttons = ['campaign.webp', 'campaign-hover.webp', 'survival.webp', 'survival-hover.webp', ...modes.slice(2).map((name) => `${name}-later.webp`)];
+    expect(made.map((record) => record.path.split('/').at(-1) ?? '').sort()).toEqual(
+      [...files('webp'), ...files('svg'), ...buttons, ...modes.flatMap((name) => [`${name}.svg`, `${name}-hud.svg`])].sort(),
+    );
     for (const record of made) {
       expect(record.verificationStatus, record.path).toBe('partially-verified');
       expect(record.sourceUrl, record.path).toMatch(/^https:\/\/game-icons\.net\/1x1\/(?:lorc|delapouite)\//u);
@@ -200,13 +204,12 @@ describe('asset manifest', () => {
     }
   });
 
-  it('claims no origin or licence for art that has no owner statement', () => {
-    const unstated = provenance.records.filter((record) => record.verificationStatus === 'unverified');
-    expect(unstated).toHaveLength(14);
-    for (const record of unstated) {
-      expect(record.ownerProvenanceStatement, record.path).toBeNull();
-      expect(record.license, record.path).toBeNull();
-      expect(byPath.get(record.path)?.replacementStatus, record.path).toBe('needs-licence');
+  it('records a source icon for all 30 pictures of the game modes', () => {
+    const modes = provenance.records.filter((record) => /\/(?:campaign|survival|hotseat-coop|network-coop|lemnet[a-z-]*?)(?:-hud|-hover|-later)?\.(?:svg|webp)$/u.test(record.path));
+    expect(modes).toHaveLength(30);
+    for (const record of modes) {
+      expect(record.verificationStatus, record.path).toBe('partially-verified');
+      expect(record.sourceUrl, record.path).toMatch(/^https:\/\/(?:game-icons\.net|github\.com\/Templarian)\//u);
     }
   });
 

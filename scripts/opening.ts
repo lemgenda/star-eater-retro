@@ -58,13 +58,21 @@ async function onComputer(browser: Browser, tools: OpeningTools): Promise<void> 
     await page.goto(tools.origin, { waitUntil: 'load' });
     await look(page, where, tools);
     await tools.audit(page, where);
+    // Without a press the browser is silent; whether it is depends on the browser, so only the button is checked.
+    if (await page.locator('#opening-sound').isVisible()) {
+      await page.click('#opening-sound');
+      tools.check(await page.locator(OPEN).count() === 1, `${where}: the sound button ends the film`);
+      tools.check(await page.locator('#opening-sound').isHidden(), `${where}: the sound button stays`);
+    }
     tools.check(await ended(page, WHOLE_FILM_MS), `${where}: the film did not end by itself`);
     tools.check(await page.isVisible('#dlg-intro'), `${where}: no start screen after the film`);
     // The account was known during the film; the invitation comes after it.
     await declineSanta(page);
 
     await page.reload({ waitUntil: 'load' });
-    tools.check(await page.locator(OPEN).count() === 0, `${where}: the film plays again before the game is closed`);
+    await look(page, `${where} refreshed`, tools);
+    await page.keyboard.press('Enter');
+    tools.check(await ended(page, 1000), `${where}: a key does not end the film after a refresh`);
 
     // A new tab is a new opening of the game.
     const calm = await context.newPage();
@@ -121,6 +129,8 @@ async function onPhone(browser: Browser, tools: OpeningTools): Promise<void> {
     await page.setViewportSize({ width: 390, height: 844 });
     const asked = await page.waitForSelector('#dlg-turn[open]', { timeout: 8000 }).then(() => true, () => false);
     tools.check(asked, `${where}: no request to turn after the film`);
+    await page.reload({ waitUntil: 'load' });
+    tools.check(await page.locator(OPEN).count() === 0, `${where}: the film plays again before the game is closed`);
   } finally {
     await context.close();
   }

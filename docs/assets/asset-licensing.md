@@ -50,16 +50,15 @@ objects, renamed 49 files without changing their bytes and added 162 images.
   - Status and finding: 45 images owner-confirmed as an Iconify source group,
     except Santa (Gemini); 13 HUD SVGs partially verified through embedded Font
     Awesome Free notices; 18 space objects owner-confirmed on 2026-12-26
-    (Gemini); 14 game mode icons unverified: each names an Iconify icon but is
-    a different drawing; 5 button icons from Material Design Icons, and the gift
-    of the Santa ship and the Present from Ant Design Icons, partially
-    verified. 30 icons of projectiles and collectables from Phosphor, Material
-    Design Icons, Font
-    Awesome 6, Fluent UI, Game Icons and Emoji One, partially verified. Five
-    mission icons from Game Icons (CC BY 3.0), partially verified. The Retro
-    bitmaps in `js/modules/render/retro-collectables.ts` and
-    `retro-projectiles.ts` show the same subjects and share their open
-    questions.
+    (Gemini); 14 files of seven game mode icons, partially verified: ten from
+    Game Icons (CC BY 3.0) and four from Material Design Icons; 5 button icons
+    from Material Design Icons, and the gift of the Santa ship and the Present
+    from Ant Design Icons, partially verified. 30 icons of projectiles and
+    collectables from Phosphor, Material Design Icons, Font Awesome 6, Fluent
+    UI, Game Icons and Emoji One, partially verified. Five mission icons from
+    Game Icons (CC BY 3.0), partially verified. The Retro bitmaps in
+    `js/modules/render/retro-collectables.ts` and `retro-projectiles.ts` show
+    the same subjects and share their open questions.
 - Group: Retro space objects
   - Files: 18
   - File types: 18 WebP
@@ -68,13 +67,12 @@ objects, renamed 49 files without changing their bytes and added 162 images.
 - Group: **Total**
   - Files: **559**
 
-Register statuses: **422 owner-confirmed** (75 audio, 242 Futuristic, 63
-Modern, 18 Retro, 24 films), **91 partially-verified** (63 Modern, among them 13
-HUD SVGs with an embedded Font Awesome Free 7.1.0 notice, 27 Futuristic, and the
-opening film),
-**14 unverified** (game mode icons of Modern) and **32 verified** (the badge
-icons). In the asset manifest, 504 of these files keep `license: null` and
-`needs-licence`; the 13 Font Awesome files record `CC-BY-4.0`, and 42 icons from
+Register statuses: **415 owner-confirmed** (75 audio, 235 Futuristic, 63
+Modern, 18 Retro, 24 films), **112 partially-verified** (77 Modern, among them
+13 HUD SVGs with an embedded Font Awesome Free 7.1.0 notice, 34 Futuristic, and
+the opening film) and **32 verified** (the badge icons). None is unverified. In
+the asset manifest, 487 of these files keep `license: null` and
+`needs-licence`; the 13 Font Awesome files record `CC-BY-4.0`, and 59 files from
 Game Icons record `CC-BY-3.0`. No Iconify set or other Game-icons icon is
 marked verified because source-asset comparison was unavailable. No file is
 treated as licensed without a recorded licence, and none is recorded as legally
@@ -301,54 +299,54 @@ match was established in this audit, not proof that no source exists.
   - Match result: no-match
   - Licence: CC-BY-4.0
 - Path: `assets/images/styles/modern/hud/hud-icons/campaign-hud.svg`
-  - SHA-256: `596f0f298fb255d0a116661ca5331fd86594c24dca30c02b4c6dc2b547d4444f`
-  - viewBox: 0 0 24 24
+  - SHA-256: `1bcc3dbe9edcf75b94b2255ca009103dab4c7288fe089e5eabc7f3eca10505d1`
+  - viewBox: 0 0 512 512
   - Extracted geometry and metadata: 1 path(s); 0 group(s); 0 clipPath(s); 0
     transform(s); fill/stroke: currentColor
-  - Match result: no-match
-  - Licence: unresolved
+  - Match result: exact-geometry (`game-icons:flag-objective`)
+  - Licence: CC-BY-3.0
 - Path: `assets/images/styles/modern/hud/hud-icons/hotseat-coop-hud.svg`
-  - SHA-256: `652776ad6719427aea93013c9166e1eecca24fdab575d59c5da71fa1c9996f17`
+  - SHA-256: `74ab8008ceb6a42ca654e7563e310de7ac0dec3fef245af045d1c82d8adbde32`
   - viewBox: 0 0 24 24
   - Extracted geometry and metadata: 1 path(s); 0 group(s); 0 clipPath(s); 0
     transform(s); fill/stroke: currentColor
-  - Match result: no-match
+  - Match result: exact-geometry (`mdi:sofa`)
   - Licence: unresolved
 - Path: `assets/images/styles/modern/hud/hud-icons/network-coop-hud.svg`
-  - SHA-256: `0162bcc7730029b733702a116ff555c69edd4cca8782b9eaa6e3048403326c0f`
+  - SHA-256: `349b5da1aff967757743faa793ea571ac4fc10ff3818485dc6723d1012e4c1bb`
   - viewBox: 0 0 24 24
   - Extracted geometry and metadata: 1 path(s); 0 group(s); 0 clipPath(s); 0
     transform(s); fill/stroke: currentColor
-  - Match result: no-match
+  - Match result: exact-geometry (`mdi:account-group`)
   - Licence: unresolved
-- Path: `assets/images/styles/modern/hud/hud-icons/skynet-home-team-hud.svg`
-  - SHA-256: `023aa9a2f2fb1ca97d6399fd6d1380ee8fa09698bd4a227c1fecbf004c569719`
-  - viewBox: 0 0 24 24
+- Path: `assets/images/styles/modern/hud/hud-icons/lemnet-home-team-hud.svg`
+  - SHA-256: `1105d4c38a978b1a791ec02e4db89901efffd6250291d48f89e23bbf4ff568e5`
+  - viewBox: 0 0 512 512
   - Extracted geometry and metadata: 1 path(s); 0 group(s); 0 clipPath(s); 0
     transform(s); fill/stroke: currentColor
-  - Match result: no-match
-  - Licence: unresolved
-- Path: `assets/images/styles/modern/hud/hud-icons/skynet-hud.svg`
-  - SHA-256: `fcef948f8f44f0af966cc0bf47a1ef4a5161f448ac27a1a6746c177ae312d9c3`
-  - viewBox: 0 0 24 24
+  - Match result: exact-geometry (`game-icons:vintage-robot`)
+  - Licence: CC-BY-3.0
+- Path: `assets/images/styles/modern/hud/hud-icons/lemnet-hud.svg`
+  - SHA-256: `71496a2ef000e1b18b521e4112bf646a7a47571900dbe63d8700319f7d9757f7`
+  - viewBox: 0 0 512 512
   - Extracted geometry and metadata: 1 path(s); 0 group(s); 0 clipPath(s); 0
     transform(s); fill/stroke: currentColor
-  - Match result: no-match
-  - Licence: unresolved
-- Path: `assets/images/styles/modern/hud/hud-icons/skynet-team-hud.svg`
-  - SHA-256: `650044571a958a4f4354b84f0870ecb5cab2875d1fabb451ce9152116c80046a`
-  - viewBox: 0 0 24 24
+  - Match result: exact-geometry (`game-icons:mecha-head`)
+  - Licence: CC-BY-3.0
+- Path: `assets/images/styles/modern/hud/hud-icons/lemnet-team-hud.svg`
+  - SHA-256: `67b3934e5df1398a83ee74f4ae6b8ef63f3ff4656e3df94c0086ac0cae046c2c`
+  - viewBox: 0 0 512 512
   - Extracted geometry and metadata: 1 path(s); 0 group(s); 0 clipPath(s); 0
     transform(s); fill/stroke: currentColor
-  - Match result: no-match
-  - Licence: unresolved
+  - Match result: exact-geometry (`game-icons:artificial-hive`)
+  - Licence: CC-BY-3.0
 - Path: `assets/images/styles/modern/hud/hud-icons/survival-hud.svg`
-  - SHA-256: `d2c5ea56602b256f5af04ff82734b3fcf73786f437876425c9e7ea95402b9523`
-  - viewBox: 0 0 24 24
+  - SHA-256: `60d2a8de773ebd243d92be435c05ed32b3636b9d45ed4fb9417c81765f163821`
+  - viewBox: 0 0 512 512
   - Extracted geometry and metadata: 1 path(s); 0 group(s); 0 clipPath(s); 0
     transform(s); fill/stroke: currentColor
-  - Match result: no-match
-  - Licence: unresolved
+  - Match result: exact-geometry (`game-icons:skull-shield`)
+  - Licence: CC-BY-3.0
 - Path: `assets/images/styles/modern/hud/hud-player-ammo.svg`
   - SHA-256: `51f8ec9a6b84ad9a22547a0037e88d7eeb881b2408515d41a98cb1935079b031`
   - viewBox: 0 0 640 640
@@ -448,12 +446,12 @@ match was established in this audit, not proof that no source exists.
   - Match result: no-match
   - Licence: unresolved
 - Path: `assets/images/styles/modern/hud/icon-buttons/campaign.svg`
-  - SHA-256: `596f0f298fb255d0a116661ca5331fd86594c24dca30c02b4c6dc2b547d4444f`
-  - viewBox: 0 0 24 24
+  - SHA-256: `1bcc3dbe9edcf75b94b2255ca009103dab4c7288fe089e5eabc7f3eca10505d1`
+  - viewBox: 0 0 512 512
   - Extracted geometry and metadata: 1 path(s); 0 group(s); 0 clipPath(s); 0
     transform(s); fill/stroke: currentColor
-  - Match result: no-match
-  - Licence: unresolved
+  - Match result: exact-geometry (`game-icons:flag-objective`)
+  - Licence: CC-BY-3.0
 - Path: `assets/images/styles/modern/hud/icon-buttons/close.svg`
   - SHA-256: `9c8677592fef9cbad0c022854dfe1808d01662dc10e5566553a8562b42254565`
   - viewBox: 0 0 24 24
@@ -497,11 +495,11 @@ match was established in this audit, not proof that no source exists.
   - Match result: no-match
   - Licence: unresolved
 - Path: `assets/images/styles/modern/hud/icon-buttons/hotseat-coop.svg`
-  - SHA-256: `652776ad6719427aea93013c9166e1eecca24fdab575d59c5da71fa1c9996f17`
+  - SHA-256: `74ab8008ceb6a42ca654e7563e310de7ac0dec3fef245af045d1c82d8adbde32`
   - viewBox: 0 0 24 24
   - Extracted geometry and metadata: 1 path(s); 0 group(s); 0 clipPath(s); 0
     transform(s); fill/stroke: currentColor
-  - Match result: no-match
+  - Match result: exact-geometry (`mdi:sofa`)
   - Licence: unresolved
 - Path: `assets/images/styles/modern/hud/icon-buttons/log-in.svg`
   - SHA-256: `1855b94bbc880d68030d99854971ec7a5bae584f82709f0c9bb1bbfb19cbd98a`
@@ -518,11 +516,11 @@ match was established in this audit, not proof that no source exists.
   - Match result: no-match
   - Licence: unresolved
 - Path: `assets/images/styles/modern/hud/icon-buttons/network-coop.svg`
-  - SHA-256: `0162bcc7730029b733702a116ff555c69edd4cca8782b9eaa6e3048403326c0f`
+  - SHA-256: `349b5da1aff967757743faa793ea571ac4fc10ff3818485dc6723d1012e4c1bb`
   - viewBox: 0 0 24 24
   - Extracted geometry and metadata: 1 path(s); 0 group(s); 0 clipPath(s); 0
     transform(s); fill/stroke: currentColor
-  - Match result: no-match
+  - Match result: exact-geometry (`mdi:account-group`)
   - Licence: unresolved
 - Path: `assets/images/styles/modern/hud/icon-buttons/profile.svg`
   - SHA-256: `d81f6c61a4c3ca648aa17fad1f2d4b92cc9f4a746ddbd58d4bdd11d9d95d9bf4`
@@ -538,34 +536,34 @@ match was established in this audit, not proof that no source exists.
     transform(s); fill/stroke: currentColor
   - Match result: no-match
   - Licence: unresolved
-- Path: `assets/images/styles/modern/hud/icon-buttons/skynet-home-team.svg`
-  - SHA-256: `023aa9a2f2fb1ca97d6399fd6d1380ee8fa09698bd4a227c1fecbf004c569719`
-  - viewBox: 0 0 24 24
+- Path: `assets/images/styles/modern/hud/icon-buttons/lemnet-home-team.svg`
+  - SHA-256: `1105d4c38a978b1a791ec02e4db89901efffd6250291d48f89e23bbf4ff568e5`
+  - viewBox: 0 0 512 512
   - Extracted geometry and metadata: 1 path(s); 0 group(s); 0 clipPath(s); 0
     transform(s); fill/stroke: currentColor
-  - Match result: no-match
-  - Licence: unresolved
-- Path: `assets/images/styles/modern/hud/icon-buttons/skynet-team.svg`
-  - SHA-256: `650044571a958a4f4354b84f0870ecb5cab2875d1fabb451ce9152116c80046a`
-  - viewBox: 0 0 24 24
+  - Match result: exact-geometry (`game-icons:vintage-robot`)
+  - Licence: CC-BY-3.0
+- Path: `assets/images/styles/modern/hud/icon-buttons/lemnet-team.svg`
+  - SHA-256: `67b3934e5df1398a83ee74f4ae6b8ef63f3ff4656e3df94c0086ac0cae046c2c`
+  - viewBox: 0 0 512 512
   - Extracted geometry and metadata: 1 path(s); 0 group(s); 0 clipPath(s); 0
     transform(s); fill/stroke: currentColor
-  - Match result: no-match
-  - Licence: unresolved
-- Path: `assets/images/styles/modern/hud/icon-buttons/skynet.svg`
-  - SHA-256: `fcef948f8f44f0af966cc0bf47a1ef4a5161f448ac27a1a6746c177ae312d9c3`
-  - viewBox: 0 0 24 24
+  - Match result: exact-geometry (`game-icons:artificial-hive`)
+  - Licence: CC-BY-3.0
+- Path: `assets/images/styles/modern/hud/icon-buttons/lemnet.svg`
+  - SHA-256: `71496a2ef000e1b18b521e4112bf646a7a47571900dbe63d8700319f7d9757f7`
+  - viewBox: 0 0 512 512
   - Extracted geometry and metadata: 1 path(s); 0 group(s); 0 clipPath(s); 0
     transform(s); fill/stroke: currentColor
-  - Match result: no-match
-  - Licence: unresolved
+  - Match result: exact-geometry (`game-icons:mecha-head`)
+  - Licence: CC-BY-3.0
 - Path: `assets/images/styles/modern/hud/icon-buttons/survival.svg`
-  - SHA-256: `d2c5ea56602b256f5af04ff82734b3fcf73786f437876425c9e7ea95402b9523`
-  - viewBox: 0 0 24 24
+  - SHA-256: `60d2a8de773ebd243d92be435c05ed32b3636b9d45ed4fb9417c81765f163821`
+  - viewBox: 0 0 512 512
   - Extracted geometry and metadata: 1 path(s); 0 group(s); 0 clipPath(s); 0
     transform(s); fill/stroke: currentColor
-  - Match result: no-match
-  - Licence: unresolved
+  - Match result: exact-geometry (`game-icons:skull-shield`)
+  - Licence: CC-BY-3.0
 - Path: `assets/images/styles/modern/ships/santa.svg`
   - SHA-256: `d397dc9f20b964c00abb047726b797c09cfef15d3d3e88198f25b591a7a51a93`
   - viewBox: 0 0 300 300
@@ -583,9 +581,25 @@ source geometry comparison, or licence established. The 18 space objects have
 no origin statement and are `unverified`. Rasterisation does not show whether
 an asset is a direct icon, an adaptation, or a generated composition.
 
-The 14 SVGs added on 2026-12-23 carry a `data-iconify` attribute that names an
-icon, such as `mdi:earth`. The attribute is a label inside the file. The path
-data was not compared with the named icon, so no source or licence is recorded.
+## Game mode icons of 2026-12-28
+
+The 14 icons of 2026-12-23 named an Iconify icon but were other drawings of
+unknown origin. The owner chose these in their place, for all three styles:
+
+- Campaign: `game-icons:flag-objective`, by Delapouite
+- Survival: `game-icons:skull-shield`, by Lorc
+- Home Team: `mdi:sofa`
+- Team: `mdi:account-group`
+- LemNet: `game-icons:mecha-head`, by Delapouite
+- LemNet Home Team: `game-icons:vintage-robot`, by Lorc
+- LemNet Team: `game-icons:artificial-hive`, by Lorc
+
+Modern uses the outlines unchanged. The buttons of the Futuristic start screen
+were drawn in this project around them. The Futuristic HUD icons are metal
+renderings above the wings of the earlier pictures, which came from Gemini, so no
+licence is recorded for those seven. The Retro bitmaps are redrawn by hand after
+the same icons. Game Icons is CC BY 3.0; Material Design Icons states Apache
+2.0. Both are credited in the game and in the legal pages.
 
 ## Button icons of 2026-12-24
 

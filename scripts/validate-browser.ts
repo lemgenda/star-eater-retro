@@ -35,10 +35,11 @@ import { reloadSandbox } from './sandbox-reload.ts';
 import { sandboxSite } from './sandbox-site.ts';
 import { serveGameSetup } from './serve-game-setup.ts';
 import { eachPage, misplaced, tooWide } from './holo-windows.ts';
+import { deviceNotice } from './device-notice.ts';
 import { landscape } from './landscape.ts';
 import { cutScenes, SCENE_STYLES } from './cut-scenes.ts';
 import { firstLanguage, NEUTRAL_ZONE } from './first-language.ts';
-import { openingFilm } from './opening.ts';
+import { openingFilm, type OpeningTools } from './opening.ts';
 import type { VisualStyleId } from '../shared/visual-styles.ts';
 import { pilotPortrait, servePilot } from './pilot-portrait.ts';
 import { declineSanta, lookAtSanta, serveSanta } from './santa-invitation.ts';
@@ -2003,7 +2004,7 @@ async function scenesOf(browser: Browser, origin: string, locale: string, label:
   await firstLanguage(browser, origin, label, (context) => mockAceAccount(context, locale), (condition, message) => {
     if (!condition) problems.push(message);
   });
-  await openingFilm(browser, {
+  const openingTools: OpeningTools = {
     origin,
     locale,
     label,
@@ -2016,7 +2017,9 @@ async function scenesOf(browser: Browser, origin: string, locale: string, label:
     check: (condition, message) => {
       if (!condition) problems.push(message);
     },
-  });
+  };
+  await openingFilm(browser, openingTools);
+  await deviceNotice(browser, openingTools);
   const context = await browser.newContext({ locale, timezoneId: NEUTRAL_ZONE, viewport: { width: 1280, height: 800 }, bypassCSP: true, reducedMotion: 'no-preference' });
   try {
     await mockAceAccount(context, locale);

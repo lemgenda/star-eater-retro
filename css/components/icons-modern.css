@@ -81,16 +81,16 @@ body[data-style="modern"] {
     mask-image: url("../../assets/images/styles/modern/hud/icon-buttons/register.svg");
   }
 
-  [data-icon="skynet"]::before {
-    mask-image: url("../../assets/images/styles/modern/hud/icon-buttons/skynet.svg");
+  [data-icon="lemnet"]::before {
+    mask-image: url("../../assets/images/styles/modern/hud/icon-buttons/lemnet.svg");
   }
 
-  [data-icon="skynet-home-team"]::before {
-    mask-image: url("../../assets/images/styles/modern/hud/icon-buttons/skynet-home-team.svg");
+  [data-icon="lemnet-home-team"]::before {
+    mask-image: url("../../assets/images/styles/modern/hud/icon-buttons/lemnet-home-team.svg");
   }
 
-  [data-icon="skynet-team"]::before {
-    mask-image: url("../../assets/images/styles/modern/hud/icon-buttons/skynet-team.svg");
+  [data-icon="lemnet-team"]::before {
+    mask-image: url("../../assets/images/styles/modern/hud/icon-buttons/lemnet-team.svg");
   }
 
   [data-icon="survival"]::before {

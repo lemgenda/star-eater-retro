@@ -301,6 +301,8 @@ Licences and origin:
       (2026-12-26). No licence text is recorded.
 - [x] The 14 game mode icons of Modern stay (owner, 2026-12-26). Their origin is
       still unknown: each names an Iconify icon but is a different drawing.
+      Replaced on 2026-12-28 by Iconify icons the owner chose, redrawn for
+      Futuristic and Retro (v0.98.0).
 - [x] Shots and beams of the teal and silver enemies in Futuristic stay as they
       are, although both are light blue (owner, 2026-12-26).
 - [x] Unused files deleted at the request of the owner: 96 of 745. The five
@@ -410,8 +412,8 @@ Asked for by the owner on 2026-12-26; the owner approved the preview that day:
   left one blue for tab 2. The title greets with rank and nickname, "Ready,
   Rookie Pero?", once a player is signed in or has typed a nickname; without one
   it stays "Ready, pilot?".
-- **Game modes** (middle, top): Campaign and Survival. Home Team, Team, SkyNet,
-  SkyNet Home Team and SkyNet Team are shown but switched off; they come after
+- **Game modes** (middle, top): Campaign and Survival. Home Team, Team, LemNet,
+  LemNet Home Team and LemNet Team are shown but switched off; they come after
   version 1.0. Above each is a switch for show, on for the first two.
 - **Pilot** (middle, bottom): Profile, Hangar, High scores, starting on the left
   below Campaign. Switches and lamps for show fill the rest of the row until new
@@ -786,7 +788,7 @@ Steps:
 
 ## 4. Not planned
 
-- The five game modes for later (two teams, SkyNet and its two teams) before
+- The five game modes for later (two teams, LemNet and its two teams) before
   version 1.0. The new start screen shows them switched off.
 - More raster art for Modern. The contract forbids it, and the briefs M-1 to M-5
   are withdrawn.
@@ -992,5 +994,15 @@ a published setting reaches a second device without a new version of the game.
 ### 5.3 Order
 
 Sound first: every player hears it, and the warning of the reinforcements needs
-it. Then Survival. Version 1.0 follows after both, with the open points: files
-without a recorded licence, the name "SkyNet", and a real iPhone.
+it. Then Survival. Version 1.0 follows after both. The open points of the owner
+(2026-12-27):
+
+- [x] Game mode icons of unknown origin: replaced (v0.98.0).
+- [x] The mode named after a film is now LemNet (v0.98.0).
+- [x] Not tested on iPhone, iPad and Safari: the manual says so, and the game
+      asks there before it starts (v0.98.0).
+- [x] The opening film also plays after a refresh on a computer (v0.98.0).
+- [ ] A licence statement for the owner's own pictures, films and sounds.
+- [ ] When the rules of Survival are final: a list of them for the owner, then
+      `scripts/headless_bridge.mjs` rebuilt so that the AI model trains on the
+      real game, not on a copy of its rules (owner, 2026-12-28).

@@ -12,6 +12,7 @@ import { connectHaptics, deviceVibrate } from './modules/app/haptics.ts';
 import { presentSettings } from './modules/app/settings-presenter.ts';
 import { connectAudio } from './modules/audio/audio-director.ts';
 import { engineLevel } from './modules/audio/engine-level.ts';
+import { soundAllowed } from './modules/audio/autoplay.ts';
 import { MENU_THEME, playWhile, unlockOnFirstGesture, WINNER_THEME } from './modules/audio/menu-music.ts';
 import { SynthAudio } from './modules/audio/synth-audio.ts';
 import { spawnProjectile } from './modules/combat/spawn.ts';
@@ -55,6 +56,7 @@ import { showFatal } from './modules/ui/fatal-error.ts';
 import { SurvivalGate } from './modules/ui/survival-gate.ts';
 import { ChoicePopup } from './modules/ui/choice-popup.ts';
 import { ModeLauncher } from './modules/ui/mode-launcher.ts';
+import { listenToMuted, showMuted } from './modules/ui/mute-choice.ts';
 import { showLamps } from './modules/ui/cockpit/console-lamps.ts';
 import type { StartWindow } from './modules/ui/cockpit/start-window.ts';
 import { hangarLevels, hangarView, loadEndlessRun } from './modules/endless/endless-run.ts';
@@ -120,7 +122,7 @@ function devAutopilot(): Autopilot {
   });
 }
 
-export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, opening: Pick<Opening, 'playing' | 'over' | 'skip' | 'begin'>): Promise<void> {
+export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, opening: Pick<Opening, 'playing' | 'over' | 'skip' | 'begin' | 'offerSound'>): Promise<void> {
   const config = readConfig();
   if (config === null) {
     if (intro.open) intro.close();
@@ -303,6 +305,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     settings = next;
     saveSettings(storage, settings);
     applySettings();
+    showMuted(settings.muted);
     syncScreen();
     detach(accountBar?.syncEmailLocale(next.locale), 'accounts.emailLocaleRejected');
   };
@@ -589,6 +592,11 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
       santa?.sync();
     },
   });
+  // The theme plays with the film where the browser allows sound before the first press.
+  detach(soundAllowed().then(async (allowed) => {
+    if (allowed) await audio.unlock();
+    else if (!settings.muted && !settings.musicMuted && settings.musicVolume > 0) opening.offerSound();
+  }), 'audio.openingRejected');
   detach(opening.over.then(() => {
     turnPrompt.sync();
   }), 'play.turnPromptRejected');
@@ -852,6 +860,9 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
   };
 
   applySettings();
+  listenToMuted((muted) => {
+    changeSettings({ ...settings, muted });
+  });
   detach(best.update(), 'best.updateRejected');
   detach(accountBar?.start().then(() => {
     accountKnown = true;

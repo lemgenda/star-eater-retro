@@ -24,16 +24,16 @@ body[data-style="futuristic"] {
     background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/network-coop-later.webp");
   }
 
-  .console-button[data-icon="skynet"]::before {
-    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/skynet-later.webp");
+  .console-button[data-icon="lemnet"]::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/lemnet-later.webp");
   }
 
-  .console-button[data-icon="skynet-home-team"]::before {
-    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/skynet-home-team-later.webp");
+  .console-button[data-icon="lemnet-home-team"]::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/lemnet-home-team-later.webp");
   }
 
-  .console-button[data-icon="skynet-team"]::before {
-    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/skynet-team-later.webp");
+  .console-button[data-icon="lemnet-team"]::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/lemnet-team-later.webp");
   }
 
   .console-button[data-icon="register"]::before {
