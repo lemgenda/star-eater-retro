@@ -6,16 +6,19 @@ compatibility_date = "2026-12-01"
 # first-party (decision 1). Needs lemgenda.hr active on Cloudflare first.
 routes = [
   { pattern = "stareater.lemgenda.hr/api/*", zone_name = "lemgenda.hr" },
+  # The address until v0.108.3: pages still open there keep working.
+  { pattern = "lemgenda.hr/merry-fucking-xmas/api/*", zone_name = "lemgenda.hr" },
 ]
 
 [vars]
-# Comma-separated list of origins allowed by CORS: the game on stareater.lemgenda.hr,
-# the GitHub Pages copy and the local dev server.
-ALLOWED_ORIGINS = "https://lemgenda.hr,https://github.io,http://localhost:5173"
+# Comma-separated list of origins allowed by CORS: the game, its address until
+# v0.108.3 (that site redirects to www, so both), the GitHub Pages copy and the
+# local dev server.
+ALLOWED_ORIGINS = "https://stareater.lemgenda.hr,https://www.lemgenda.hr,https://lemgenda.hr,https://lemgenda.github.io,http://localhost:5173"
 # Accounts (docs/hosting-lemgenda.md): the game URL for email links and the
 # sender. Account routes stay off (503) until the SMTP_PASSWORD secret
 # (or a Resend EMAIL_API_KEY) exists.
-APP_URL = "https://lemgenda.hr"
+APP_URL = "https://stareater.lemgenda.hr/"
 EMAIL_FROM = "Star Eater Retro <star.eater@lemgenda.hr>"
 # The cPanel mailbox that sends the mail, over implicit TLS.
 SMTP_HOST = "mail.lemgenda.hr"
