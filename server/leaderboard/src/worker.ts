@@ -7,6 +7,7 @@ import { PBKDF2_ITERATIONS } from './accounts/passwords.ts';
 import type { AccountDeps, Deps, PilotStudio } from './env.ts';
 import { handle } from './router.ts';
 import { cleanup } from './services/cleanup.ts';
+import { remindOfSurveys } from './accounts/survey-reminders.ts';
 import { allowedOrigins } from './services/cors.ts';
 import { log } from './services/log.ts';
 import { pilotStudio } from './services/pilot-studio.ts';
@@ -73,5 +74,8 @@ export default {
   async scheduled(_controller: ScheduledController, env: Env): Promise<void> {
     const result = await cleanup(asSqlDatabase(env.DB), Date.now());
     log('info', 'cleanup.done', { ...result });
+    const mail = accounts(env);
+    if (mail === null) return;
+    log('info', 'surveys.reminded', { sent: await remindOfSurveys(asSqlDatabase(env.DB), mail.email, mail.appUrl, Date.now()) });
   },
 } satisfies ExportedHandler<Env>;

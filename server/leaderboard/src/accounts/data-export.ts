@@ -26,6 +26,9 @@ const QUERIES = {
   pilot: 'SELECT words, day, made FROM pilots WHERE user_id = ?',
   betaApplication:
     'SELECT email, nickname, age_group, gender, answers_json, status, consent_version, created_at, confirmed_at, decided_at FROM beta_applications WHERE email_hash = (SELECT email_hash FROM users WHERE id = ?)',
+  testerReports: 'SELECT kind, text, place_json, status, created_at FROM tester_reports WHERE user_id = ? ORDER BY created_at',
+  surveyAnswers: 'SELECT survey, answers_json, answered_at FROM survey_answers WHERE user_id = ? ORDER BY answered_at',
+  surveyReminders: 'SELECT survey, due_at, mailed_at FROM survey_reminders WHERE user_id = ? ORDER BY due_at',
   nicknameReservations: 'SELECT nickname, until FROM nickname_reservations WHERE user_id = ?',
 } as const;
 

@@ -1,0 +1,38 @@
+/* What beta testers write: a problem report and a survey (ui/report-window.ts, ui/survey-window.ts). */
+.holo textarea {
+  flex: 1 0 100%;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid rgb(89 255 155 / 53%);
+  background: #032312;
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+
+.survey-question {
+  padding: 0;
+  margin-block-start: 14px;
+  border: 0;
+}
+
+.survey-question > legend {
+  padding: 0 0 4px;
+  color: var(--holo-title);
+  font-weight: 700;
+}
+
+.survey-choice {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 34px;
+  cursor: pointer;
+}
+
+.survey-choice > input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--holo-line);
+}

@@ -17,6 +17,8 @@ export interface PauseWindowOptions {
   readonly slots: () => Pick<SaveSlotsView, 'renderSaveButton' | 'save'> | null;
   readonly muted: () => boolean;
   readonly mute: (muted: boolean) => void;
+  /** The window is about to open. */
+  readonly opening: () => void;
   readonly openSettings: () => void;
   readonly say: (message: string) => void;
   readonly backToTitle: () => Promise<void>;
@@ -56,6 +58,7 @@ export class PauseWindow {
   open(): void {
     const { session, audio, modals } = this.#o;
     if (session.state !== 'playing') return;
+    this.#o.opening();
     this.#renderSave();
     // Without this line the missing Save button looks like a fault.
     setText(this.#saved, session.practice ? t('pause.practice') : '');

@@ -26,6 +26,9 @@ const PERSONAL_TABLES = [
   'nickname_reservations',
   'staff_mfa',
   'mfa_recovery',
+  'tester_reports',
+  'survey_answers',
+  'survey_reminders',
 ] as const;
 
 export async function anonymiseAccount({ db, studio }: Pick<Deps, 'db' | 'studio'>, userId: string, now: number): Promise<void> {

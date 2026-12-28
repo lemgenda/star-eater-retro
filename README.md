@@ -40,6 +40,52 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.112.0] - 2026-12-28
+
+#### Features & Architecture (v0.112.0)
+
+- **[FEAT] UI: Report a Problem**
+  (`js/modules/ui/report-window.ts`, `js/modules/app/tester-desk.ts`,
+  `server/leaderboard/src/routes/tester.ts`)
+  - **Mechanism**: a beta tester picks a kind and writes what happened; the game
+    adds mode, level, score, play time, style, version, window size and browser.
+    The words stay in the field when sending fails.
+  - **Control Planes**: `#pause-report`, `#dlg-report`, `POST /me/reports`.
+  - **Invariants & Config**: `REPORTS_PER_DAY` 20, `REPORT_TEXT_MIN` 10,
+    `REPORT_TEXT_MAX` 1000 in `shared/tester-contract.ts`; migration
+    `0022_tester_feedback.sql`; testers only.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] UI: Surveys for Beta Testers**
+  (`js/modules/ui/survey-window.ts`,
+  `server/leaderboard/src/accounts/survey-reminders.ts`)
+  - **Mechanism**: three surveys of six questions each, due after 1, 6 and 12
+    hours of play as a tester. One opens on the start screen when no other
+    window is open. The daily job sends one email after three days without an
+    answer, and tries again the next day when the mail fails.
+  - **Control Planes**: `#dlg-survey`, `GET /me/surveys`,
+    `POST /me/surveys/:id`.
+  - **Invariants & Config**: `SURVEYS` is the one list of questions; the server
+    refuses answers that do not fit it, early answers and second answers.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] UI: Feedback in Staff Tools**
+  (`js/modules/ui/staff-feedback-view.ts`)
+  - **Mechanism**: open and finished reports, one report with its place, and the
+    counts of each survey with the written lines and no names.
+  - **Control Planes**: `#staff-tab-feedback`, `GET /admin/reports`,
+    `POST /admin/reports/:id`, `GET /admin/surveys/:id`.
+  - **Invariants & Config**: needs the right `manageUsers` and the second factor.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Agent: No Idle Time**
+  (`CLAUDE.md`)
+  - **Mechanism**: while checks run, the agent takes the next task, or looks for
+    one in the plan, in another worktree than the one under test.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: heavy work waits for the running checks.
+  - **Status**: `ACTIVE`
+
 ### [v0.111.0] - 2026-12-28
 
 #### Features & Architecture (v0.111.0)

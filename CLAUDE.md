@@ -69,6 +69,15 @@ errors and zero warnings. See `.claude/rules/validation.md` and the
 - **No active waiting:** never loop, sleep or poll for input; yield when
   user feedback is needed.
 
+## No Idle Time
+
+While checks, builds or training run, take the next task instead of
+stopping. With no light task at hand, look for one: open items in
+`docs/implementation-plan.md`, the next pull request, missing tests,
+documents behind the code. Work in another worktree than the one under
+test, keep heavy work (test suites, builds, browser runs) until the
+running checks end, never poll them, and invent nothing outside the plan.
+
 ## Error and Warning Policy
 
 Zero tolerance for suppression: no `eslint-disable`, `@ts-ignore`,

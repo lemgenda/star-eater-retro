@@ -458,6 +458,12 @@ best streak is kept. The day boundary is a single time zone (Decision 8).
 | `POST .../confirm`              | anyone     | Confirm with the email link |
 | `POST .../withdraw`             | anyone     | Delete the application      |
 | `POST /me/tester-notice`        | signed in  | The welcome was read        |
+| `POST /me/reports`              | tester     | Report a problem            |
+| `GET /me/surveys`               | tester     | The survey to ask now       |
+| `POST /me/surveys/:id`          | tester     | Answer a survey, once       |
+| `GET /admin/reports?status=`    | admin      | Problem reports, newest 100 |
+| `POST /admin/reports/:id`       | admin      | Finish or reopen a report   |
+| `GET /admin/surveys/:id`        | admin      | Counts of a survey          |
 | `GET /admin/beta?list=`         | admin      | Applications, oldest first  |
 | `GET /admin/beta/:id`           | admin      | One application             |
 | `POST /admin/beta/:id/decision` | admin      | Accept, wait or reject      |
@@ -910,3 +916,19 @@ entry, like the Survival evolution.
 - Every account has a sign for its role beside the rank
   (`js/modules/ui/pilot-tag.ts`). The record holder shows it only with a public
   profile. The achievement `testPilot` stays when the test ends.
+
+### 15.12 Problem reports and surveys (v0.112.0)
+
+- `shared/tester-contract.ts` holds the kinds of a report, the questions and
+  every limit. A tester sends at most 20 reports within a day.
+- "Report a problem" stands in the pause window of a tester. Mode, level, score,
+  play time, style, version, window size and browser go with the report.
+- A survey is due after 1, 6 and 12 hours of play since the account became a
+  tester's (`play_sessions.active_s`). It opens on the start screen, never in
+  play or over another window. "Later" brings it back on the next visit.
+- The daily job notes what became due and sends one email after three days
+  without an answer (`server/leaderboard/src/accounts/survey-reminders.ts`).
+- Admins read both in Staff tools, page Feedback, after the second factor. The
+  results of a survey carry no names.
+- Reports, answers and reminders are part of "Download my data" and leave with
+  the account. Taking the names off when the test ends is still to be built.

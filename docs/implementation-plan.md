@@ -1051,7 +1051,8 @@ it. Then Survival. Version 1.0 follows after both. The open points of the owner
 
 Asked for by the owner on 2026-12-28, before version 1.0. The owner found the
 first preview good, asked for more the same day and then gave the start; both are
-below. Steps 1 to 3 are built (v0.110.0).
+below. Steps 1 to 3 are built (v0.110.0), step 10 too (v0.111.0), and step 4
+with the first three surveys (v0.112.0).
 
 ### 6.1 Points for the owner
 
@@ -1088,11 +1089,12 @@ below. Steps 1 to 3 are built (v0.110.0).
       - Somebody with an account gets the role and a notice of it by email and in
         the game, no link (owner). A higher rank stays, and so does the
         nickname. The applicant learns nothing about accounts from the page.
-- [ ] 4. **Report a problem.** A button for testers in the pause window that adds
+- [x] 4. **Report a problem.** A button for testers in the pause window that adds
       level, style, device and version, and a list for the staff.
 - [ ] 5. **Surveys.** By active play time since the role was given, shown on the
       start screen and never in play, one at a time. After 3 days without an
-      answer one email.
+      answer one email. Built: the surveys after 1, 6 and 12 hours. Open: those
+      after 24, 48 and 100 hours, and taking the names off when the test ends.
 - [ ] 6. **Beta team.** Tab in the Staff tools: play time, accuracy, best level,
       surveys, reports and skill from 1 to 5 beside what the tester said in the
       application. The skill is the form of section 13.3 of the design
