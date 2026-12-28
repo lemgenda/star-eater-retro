@@ -63,8 +63,48 @@ in use. Columns 0 to 3 are the place relative to the ship and the velocity.
 
 Beams and zones are shown at their point nearest to the ship. Seconds stop at 2.
 
-`status` is new: 21 values from 0 to 1 (`describe` names them). The model file
-in use does not take them.
+`status` is new: 21 values from 0 to 1 (`describe` names them). A model of
+version 1, like the file in use, does not take them.
+
+## Model Files the Game Can Fly
+
+`StarEaterOnnxBot` in `js/ai-agent-bridge.ts` gives a model the inputs it names
+and refuses one that names an unknown input. Agreed with the trainer on
+2026-12-28:
+
+| Input | Type and shape | Version |
+| --- | --- | --- |
+| `ego` | float32, 1 x 16 | 1, 2 |
+| `entities` | float32, 1 x 32 x 8; rows of zeros are empty | 1, 2 |
+| `h_in` | float32, 1 x 1 x 256 | 1, 2 |
+| `status` | float32, 1 x 21, in the order of `describe` | 2 |
+| `role_id` | int64, 1; the place in `SHOOTER_ROLES`, from 0 | 2 |
+
+| Output | Shape | Version |
+| --- | --- | --- |
+| `move_logits` | 1 x 9; drawn by lot with temperature 0.5 | 1, 2 |
+| `aim_xy` | 1 x 2 | 1, 2 |
+| `fire_logit`, `dash_logit` | 1 x 1; on above 0 | 1, 2 |
+| `ion_logit`, `beam_logit` | 1 x 1; on above 0 | 2 |
+| `value` | 1 x 1 | 1, 2 |
+| `h_out` | 1 x 1 x 256 | 1, 2 |
+
+The autopilot (F9 on the development server) flies the campaign as `campaign`
+and the other modes as `autopilot`.
+
+## Speed
+
+Measured on 2026-12-28 on a quiet computer with 12 threads, one request at a
+time for each process:
+
+| Processes | First simulator | This bridge | Start of this bridge |
+| ---: | ---: | ---: | ---: |
+| 1 | 5,147 steps/s | 3,350 steps/s | 0.7 s |
+| 4 | 12,919 steps/s | 8,431 steps/s | 1.1 s |
+| 12 | 11,147 steps/s | 6,654 steps/s | 2.8 s |
+
+With tests running at the same time, one process made 380 steps/s and four made
+401, and a start took 5 s.
 
 ## Rewards
 

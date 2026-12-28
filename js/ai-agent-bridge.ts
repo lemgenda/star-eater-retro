@@ -2,15 +2,19 @@
  * Browser-side Behavioral Cloning (BC) trajectory recorder and live
  * onnxruntime-web recurrent bot runner for StarEaterRetro.
  *
- * Matches the stateless ONNX signature exported by ShooterAgentOnnxWrapper:
- *   Inputs:  ego [1, 16], entities [1, 32, 8], h_in [1, 1, 256]
+ * Matches the stateless ONNX signature exported by ShooterAgentOnnxWrapper,
+ * and gives a model just the inputs it names, so both versions load:
+ *   Inputs:  ego [1, 16], entities [1, 32, 8], h_in [1, 1, 256];
+ *            version 2 also status [1, 21], role_id int64 [1]
  *   Outputs: move_logits [1, 9], aim_xy [1, 2], fire_logit [1, 1],
- *            dash_logit [1, 1], value [1, 1], h_out [1, 1, 256]
+ *            dash_logit [1, 1], value [1, 1], h_out [1, 1, 256];
+ *            version 2 also ion_logit [1, 1], beam_logit [1, 1]
  */
 
 import type { AgentObservation } from './modules/ai/world-view.ts';
 import type { InputSnapshot } from './modules/world/types.ts';
 
+/** The place of a role in this list is its number in a model of version 2 (`role_id`). */
 export const SHOOTER_ROLES = ['campaign', 'autopilot', 'shepherd', 'ant', 'hunter', 'assassin', 'admiral'] as const;
 export type ShooterRole = (typeof SHOOTER_ROLES)[number];
 
@@ -21,7 +25,7 @@ export interface AgentAction {
   fire: number;
   /** The Shield. */
   dash: number;
-  /** The Ion Pulse and the Nose Beam; the present model does not use them. */
+  /** The Ion Pulse and the Nose Beam; a model of version 1 does not use them. */
   ion?: number;
   beam?: number;
 }
@@ -84,21 +88,27 @@ export class StarEaterBcRecorder {
   }
 }
 
-interface OrtTensor {
-  data: Float32Array;
+interface OrtTensor<Data = Float32Array | BigInt64Array> {
+  data: Data;
   dims: readonly number[];
 }
 
 interface OrtSession {
-  run(feeds: Record<string, OrtTensor>): Promise<Record<string, OrtTensor>>;
+  readonly inputNames: readonly string[];
+  run(feeds: Record<string, OrtTensor>): Promise<Record<string, OrtTensor<Float32Array>>>;
 }
 
 interface OrtModule {
-  Tensor: new (type: 'float32', data: Float32Array, dims: readonly number[]) => OrtTensor;
+  Tensor: new (type: 'float32' | 'int64', data: Float32Array | BigInt64Array, dims: readonly number[]) => OrtTensor;
   InferenceSession: {
     create(modelUrl: string): Promise<OrtSession>;
   };
 }
+
+const INPUTS = ['ego', 'entities', 'status', 'role_id', 'h_in'] as const;
+type InputName = (typeof INPUTS)[number];
+/** Values in a row of `entities`. */
+const COLUMNS = 8;
 
 /** Below 1 the likelier moves are picked more often than the model says. */
 const MOVE_TEMPERATURE = 0.5;
@@ -114,6 +124,7 @@ function pickMove(logits: Float32Array, random: () => number): number {
 
 export class StarEaterOnnxBot {
   private session: OrtSession | null = null;
+  private inputs: readonly InputName[] = [];
   private ort: OrtModule | null = null;
   private readonly hiddenDim: number;
   private readonly random: () => number;
@@ -136,7 +147,13 @@ export class StarEaterOnnxBot {
 
   async load(modelUrl: string, ortModule: OrtModule): Promise<void> {
     this.ort = ortModule;
-    this.session = await ortModule.InferenceSession.create(modelUrl);
+    const session = await ortModule.InferenceSession.create(modelUrl);
+    this.inputs = session.inputNames.map((name) => {
+      const known = INPUTS.find((input) => input === name);
+      if (known === undefined) throw new Error(`The model asks for "${name}", which the game does not know.`);
+      return known;
+    });
+    this.session = session;
     this.resetEpisode();
   }
 
@@ -149,33 +166,19 @@ export class StarEaterOnnxBot {
   }
 
   async act(obs: AgentObservation): Promise<AgentAction & { value: number }> {
-    if (!this.session || !this.ort) {
+    const { ort } = this;
+    if (!this.session || !ort) {
       throw new Error('StarEaterOnnxBot.load() must be called before act().');
     }
 
-    const egoData = Float32Array.from(obs.ego);
-    const entFlat = new Float32Array(obs.entities.length * 8);
-    for (let i = 0; i < obs.entities.length; i += 1) {
-      const row = obs.entities[i];
-      if (row === undefined) continue;
-      for (let j = 0; j < 8; j += 1) {
-        entFlat[i * 8 + j] = row[j] ?? 0;
-      }
-    }
-    const feeds: Record<string, OrtTensor> = {
-      ego: new this.ort.Tensor('float32', egoData, [1, egoData.length]),
-      entities: new this.ort.Tensor('float32', entFlat, [1, obs.entities.length, 8]),
-      h_in: new this.ort.Tensor('float32', this.hiddenState, [1, 1, this.hiddenDim]),
-    };
-
+    const feeds = Object.fromEntries(this.inputs.map((name) => [name, this.input(name, obs, ort)]));
     const outputs = await this.session.run(feeds);
     const moveLogits = outputs['move_logits']?.data;
     // Without an answer the ship stands still.
     const bestMove = moveLogits === undefined ? 0 : pickMove(moveLogits, this.random);
 
     const aimXy = outputs['aim_xy']?.data ?? new Float32Array([1, 0]);
-    const fire = (outputs['fire_logit']?.data[0] ?? 0) > 0 ? 1 : 0;
-    const dash = (outputs['dash_logit']?.data[0] ?? 0) > 0 ? 1 : 0;
+    const on = (name: string): number => ((outputs[name]?.data[0] ?? 0) > 0 ? 1 : 0);
     const value = outputs['value']?.data[0] ?? 0;
 
     const hOut = outputs['h_out'];
@@ -187,10 +190,29 @@ export class StarEaterOnnxBot {
       move_dir: bestMove,
       aim_x: aimXy[0] ?? 1,
       aim_y: aimXy[1] ?? 0,
-      fire,
-      dash,
+      fire: on('fire_logit'),
+      dash: on('dash_logit'),
+      ion: on('ion_logit'),
+      beam: on('beam_logit'),
       value,
     };
+  }
+
+  private input(name: InputName, obs: AgentObservation, { Tensor }: OrtModule): OrtTensor {
+    switch (name) {
+      case 'ego':
+        return new Tensor('float32', Float32Array.from(obs.ego), [1, obs.ego.length]);
+      case 'entities': {
+        const cells = obs.entities.flatMap((row) => Array.from({ length: COLUMNS }, (_, column) => row[column] ?? 0));
+        return new Tensor('float32', Float32Array.from(cells), [1, obs.entities.length, COLUMNS]);
+      }
+      case 'status':
+        return new Tensor('float32', Float32Array.from(obs.status), [1, obs.status.length]);
+      case 'role_id':
+        return new Tensor('int64', BigInt64Array.of(BigInt(SHOOTER_ROLES.indexOf(this.role))), [1]);
+      case 'h_in':
+        return new Tensor('float32', this.hiddenState, [1, 1, this.hiddenDim]);
+    }
   }
 }
 
@@ -220,7 +242,9 @@ export function snapshotToAgentAction(snap: InputSnapshot, facing: number): Agen
     aim_x: Math.cos(facing),
     aim_y: Math.sin(facing),
     fire: snap.fireHeld ? 1 : 0,
-    dash: snap.shieldPressed || snap.ionPressed ? 1 : 0,
+    dash: snap.shieldPressed ? 1 : 0,
+    ion: snap.ionPressed ? 1 : 0,
+    beam: snap.beamHeld ? 1 : 0,
   };
 }
 
