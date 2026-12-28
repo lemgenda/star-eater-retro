@@ -39,8 +39,8 @@ export class TesterDesk {
     this.#reports.sync();
   }
 
-  /** The start screen is on show. */
-  offerSurvey(): Promise<void> {
+  /** The start screen is on show. Whether a survey opened. */
+  offerSurvey(): Promise<boolean> {
     return this.#surveys.offer();
   }
 }

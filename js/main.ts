@@ -811,7 +811,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
   santa = santaDoor;
   const accountStart = accountBar?.start() ?? Promise.resolve();
   const offerSurvey = (): void => {
-    detach(accountStart.then(() => testerDesk.offerSurvey()), 'surveys.offerRejected');
+    detach(Promise.all([accountStart, opening.over]).then(() => testerDesk.offerSurvey()), 'surveys.offerRejected');
   };
   const trial = new DifficultyTrial({
     level: testLevel,

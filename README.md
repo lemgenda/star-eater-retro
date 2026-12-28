@@ -60,7 +60,7 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
   (`js/modules/ui/survey-window.ts`,
   `server/leaderboard/src/accounts/survey-reminders.ts`)
   - **Mechanism**: three surveys of six questions each, due after 1, 6 and 12
-    hours of play as a tester. One opens on the start screen when no other
+    hours of play as a tester. One opens on the start screen once no other
     window is open. The daily job sends one email after three days without an
     answer, and tries again the next day when the mail fails.
   - **Control Planes**: `#dlg-survey`, `GET /me/surveys`,
