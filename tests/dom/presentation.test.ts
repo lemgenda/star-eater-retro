@@ -60,17 +60,20 @@ describe('audio director', () => {
     expect(audio.music).toEqual(['gameOver', 'victory']);
   });
 
-  it('picks the music variant for levels, Endless, bosses and boss phases', () => {
+  it('picks the music variant for levels, Endless and the first of several bosses', () => {
     const audio = new RecordingAudio();
     const events = new EventBus<GameEvents>();
     connectAudio(events, audio, { endlessStartLevel: 76, rareCue: [] });
     events.emit('flow:phase', { phase: 'intro', level: 5 });
     events.emit('flow:phase', { phase: 'intro', level: 80 });
     events.emit('boss:intro', { boss: 'theMachine', mini: false });
-    events.emit('boss:phase', { boss: 'theMachine', phase: 2 });
-    events.emit('boss:phase', { boss: 'theMachine', phase: 3 });
+    events.emit('boss:intro', { boss: 'cosmicHorror', mini: false });
+    events.emit('flow:phase', { phase: 'bossIntro', level: 80 });
     expect(audio.music).toEqual(['level', 'endless', 'boss.theMachine']);
-    expect(audio.intensity).toEqual([0, 1, 2]);
+    // The same level again, after a continue.
+    events.emit('boss:intro', { boss: 'theMachine', mini: false });
+    expect(audio.music.at(-1)).toBe('boss.theMachine');
+    expect(audio.music).toHaveLength(4);
     events.emit('boss:defeated', { boss: 'theMachine', reward: null, score: 1, pos: { x: 640, y: 360 }, size: 120, last: true });
     expect(audio.music.at(-1)).toBe('endless');
   });
@@ -180,7 +183,7 @@ describe('menu music', () => {
     expect(audio.currentMusic).toBe('victory');
     close();
     await done;
-    expect(audio.music).toEqual(['level', 'victory', 'level']);
+    expect(audio.music).toEqual(['main', 'victory', 'main']);
   });
 
   it('leaves newer music alone and survives a failed dialog', async () => {

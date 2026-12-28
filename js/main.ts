@@ -11,6 +11,7 @@ import { GameSession } from './modules/app/game-session.ts';
 import { connectHaptics, deviceVibrate } from './modules/app/haptics.ts';
 import { presentSettings } from './modules/app/settings-presenter.ts';
 import { connectAudio } from './modules/audio/audio-director.ts';
+import { LevelMusic } from './modules/audio/level-music.ts';
 import { engineLevel } from './modules/audio/engine-level.ts';
 import { soundAllowed } from './modules/audio/autoplay.ts';
 import { MENU_THEME, playWhile, unlockOnFirstGesture, WINNER_THEME } from './modules/audio/menu-music.ts';
@@ -906,6 +907,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
 
   let last = performance.now();
   const redraw = new FrozenThrottle();
+  const levelMusic = new LevelMusic(audio);
   startLoop({
     step(dt) {
       pad.poll(connectedPads(navigator));
@@ -945,6 +947,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
       if (world !== null) {
         hud.update(world);
         missionPanel.update(world);
+        levelMusic.follow(world);
       }
       if (redraw.due(now, frozen, renderer.dirty)) renderer.render(world, frozen ? 1 : alpha, frozen ? 0 : frameDt);
       audio.setThrust(frozen || world === null ? 0 : engineLevel(world));

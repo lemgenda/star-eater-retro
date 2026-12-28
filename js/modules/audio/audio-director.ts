@@ -73,6 +73,8 @@ const GAME_OVER_THEME: MusicId = 'gameOver';
 
 export function connectAudio(events: EventBus<GameEvents>, audio: AudioPort, music: AudioCues): () => void {
   let level = 1;
+  /** Several bosses arrive together: the first one named opens. */
+  let bossMusic = false;
   const power = new Map<PowerUpId, PowerStatus | 'passive'>();
   const theme = (): void => {
     audio.playMusic(level >= music.endlessStartLevel ? 'endless' : 'level');
@@ -158,8 +160,9 @@ export function connectAudio(events: EventBus<GameEvents>, audio: AudioPort, mus
     }),
     events.on('boss:intro', (e) => {
       audio.play('boss-intro');
+      if (bossMusic) return;
+      bossMusic = true;
       audio.playMusic(`boss.${e.boss}`);
-      audio.setMusicIntensity(0);
     }),
     events.on('boss:damaged', () => {
       audio.play('boss-hit');
@@ -173,7 +176,6 @@ export function connectAudio(events: EventBus<GameEvents>, audio: AudioPort, mus
     }),
     events.on('boss:phase', (e) => {
       if (e.phase > 1) audio.play('boss-phase');
-      audio.setMusicIntensity(e.phase - 1);
     }),
     events.on('boss:vulnerable', () => {
       audio.play('boss-vulnerable');
@@ -199,6 +201,8 @@ export function connectAudio(events: EventBus<GameEvents>, audio: AudioPort, mus
     }),
     events.on('flow:phase', (e) => {
       level = e.level;
+      // Follows the arrivals of a level, so the next ones open again.
+      bossMusic = false;
       if (e.phase === 'intro') theme();
     }),
   ];

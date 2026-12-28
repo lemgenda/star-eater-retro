@@ -96,8 +96,11 @@ export class RecordingAudio implements AudioPort {
   play(id: SoundId): void {
     this.sounds.push(id);
   }
-  playMusic(id: MusicId | null): void {
+  /** Pieces that were asked to wait for the next bar. */
+  readonly smooth: (MusicId | null)[] = [];
+  playMusic(id: MusicId | null, at: 'beat' | 'bar' = 'beat'): void {
     this.music.push(id);
+    if (at === 'bar') this.smooth.push(id);
   }
   get currentMusic(): MusicId | null {
     return this.music.at(-1) ?? null;

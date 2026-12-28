@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GameSession } from '../../js/modules/app/game-session.ts';
+import { MusicPlayer } from '../../js/modules/audio/music/music-player.ts';
 import { SynthAudio } from '../../js/modules/audio/synth-audio.ts';
 import { gameSounds } from '../../js/modules/audio/sfx/sample-bank.ts';
 import { SOUND_IDS } from '../../js/modules/config/schemas.ts';
@@ -179,6 +180,30 @@ describe('SynthAudio', () => {
     audio.playMusic(null);
     vi.advanceTimersByTime(2000);
     expect(calls.length).toBe(played);
+  });
+
+  it('plays the slow theme during a pause and the piece from before after it', async () => {
+    vi.useFakeTimers();
+    vi.stubGlobal('AudioContext', fakeAudioContext([]));
+    const played = vi.spyOn(MusicPlayer.prototype, 'play');
+    const intensity = vi.spyOn(MusicPlayer.prototype, 'setIntensity');
+    const audio = new SynthAudio();
+    await audio.unlock();
+    audio.playMusic('level');
+    await vi.advanceTimersByTimeAsync(0);
+    audio.setMusicIntensity(2);
+    audio.setPaused(true);
+    expect(played).toHaveBeenLastCalledWith('slow', { resume: false });
+    expect(audio.currentMusic).toBe('level');
+    audio.setPaused(false);
+    expect(played).toHaveBeenLastCalledWith('level', { resume: true });
+    expect(intensity).toHaveBeenLastCalledWith(2);
+    // Another piece starts calm.
+    audio.playMusic('main');
+    expect(intensity).toHaveBeenLastCalledWith(0);
+    audio.playMusic(null);
+    played.mockRestore();
+    intensity.mockRestore();
   });
 
   it('plays recordings once loaded, loops the engine and stops everything while the page is hidden', async () => {

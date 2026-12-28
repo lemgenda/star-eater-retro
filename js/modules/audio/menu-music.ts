@@ -7,8 +7,10 @@ import { errorContext, logger } from '../core/logger.ts';
 import type { AudioPort } from './audio-port.ts';
 import type { MusicId } from '../config/schemas.ts';
 
-export const MENU_THEME: MusicId = 'level';
+export const MENU_THEME: MusicId = 'main';
 export const WINNER_THEME: MusicId = 'victory';
+/** Plays while the game is paused, whatever played before. */
+export const PAUSE_THEME: MusicId = 'slow';
 
 const GESTURES = ['pointerdown', 'keydown'] as const;
 

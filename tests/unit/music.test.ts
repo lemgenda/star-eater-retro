@@ -5,7 +5,7 @@ import { MusicPlayer } from '../../js/modules/audio/music/music-player.ts';
 import { expandBar, expandPart, midiToHz, NotationError, parseNote } from '../../js/modules/audio/music/notation.ts';
 import { compileScore, eventsAt, gameScore, type CompiledVariant } from '../../js/modules/audio/music/score.ts';
 import { ConfigError } from '../../js/modules/config/game-config.ts';
-import { BOSS_IDS, MUSIC_IDS, type MusicId } from '../../js/modules/config/schemas.ts';
+import { BOSS_IDS, MUSIC_IDS, type InstrumentDef, type MusicId } from '../../js/modules/config/schemas.ts';
 
 afterEach(() => {
   vi.useRealTimers();
@@ -36,10 +36,10 @@ describe('notation', () => {
 });
 
 describe('game score', () => {
-  it('compiles every variant to a sixteen-bar, 256-step loop', () => {
+  it('compiles every variant to a 32-bar, 512-step loop', () => {
     expect(Object.keys(score).sort()).toEqual([...MUSIC_IDS].sort());
     for (const id of MUSIC_IDS) {
-      expect(score[id].loopSteps).toBe(256);
+      expect(score[id].loopSteps).toBe(512);
       for (let layer = 0; layer < score[id].layerCount; layer++) {
         expect(score[id].steps.flat().some((e) => e.layer === layer), `${id} layer ${String(layer)}`).toBe(true);
       }
@@ -63,24 +63,20 @@ describe('game score', () => {
     }
   });
 
-  it('keeps the theme in every variant and varies it for Endless', () => {
-    for (const id of MUSIC_IDS) {
-      const parts = partsOf(score[id]);
-      expect(parts.has('vox') || parts.has('voxEndless'), id).toBe(true);
-    }
-    const endless = score.endless;
-    expect(endless.bpm).not.toBe(score.level.bpm);
-    expect(partsOf(endless).has('voxEndless')).toBe(true);
-    expect(partsOf(endless).has('bleep')).toBe(true);
-    expect(partsOf(endless).has('bassEndless')).toBe(true);
-    // Transposed up a fourth: the opening A4 of the theme becomes D5.
-    const first = eventsAt(endless, 0, 0).find((e) => e.part === 'voxEndless');
-    expect(first?.hz).toBeCloseTo(midiToHz(parseNote('D5')));
-    expect(first?.steps).toBe(2);
-    // The second half of the melody differs from the level theme.
-    const melody = (v: CompiledVariant, part: string): string =>
-      v.steps.slice(128).map((events) => events.filter((e) => e.part === part).map((e) => e.steps).join()).join('|');
-    expect(melody(endless, 'voxEndless')).not.toBe(melody(score.level, 'vox'));
+  it('plays the new melody in every theme with one, and the old one only after a run', () => {
+    const melodies = ['theme', 'themeFull', 'themeSlow', 'themeDrive'];
+    const withMelody = MUSIC_IDS.filter((id) => melodies.some((part) => partsOf(score[id]).has(part)));
+    expect(MUSIC_IDS.filter((id) => !withMelody.includes(id))).toEqual(['victory', 'gameOver', 'boss.cosmicHorror']);
+    expect(MUSIC_IDS.filter((id) => partsOf(score[id]).has('vox') || partsOf(score[id]).has('calmVox'))).toEqual(['victory', 'gameOver']);
+  });
+
+  it('plays Survival faster than the levels, and the pause slowest of the techno', () => {
+    expect(score.endless.bpm).toBeGreaterThan(score.level.bpm);
+    expect(score.level.bpm).toBeGreaterThan(score.main.bpm);
+    expect(score.main.bpm).toBeGreaterThan(score.slow.bpm);
+    // Transposed up a minor third: the opening E5 of the melody becomes G5.
+    const first = eventsAt(score.endless, 0, 1).find((e) => e.part === 'themeFull');
+    expect(first?.hz).toBeCloseTo(midiToHz(parseNote('G5')));
   });
 
   it('adds layers only as intensity rises', () => {
@@ -94,8 +90,8 @@ describe('game score', () => {
 
   it('plays drums unpitched and notes at their transposed pitch', () => {
     const kick = eventsAt(score.level, 0, 0).find((e) => e.part === 'kick');
-    expect(kick?.hz).toBe(55);
-    const hat = eventsAt(score.level, 2, 0).find((e) => e.part === 'hat');
+    expect(kick?.hz).toBe(48);
+    const hat = eventsAt(score.level, 2, 0).find((e) => e.part === 'openHat');
     expect(hat?.hz).toBeNull();
     expect(hat?.velocity).toBe(0.7);
   });
@@ -127,7 +123,7 @@ describe('score validation', () => {
   it('reports unknown parts, unknown instruments and unused overrides', () => {
     const bad = clone();
     bad.variants.level.layers[0]?.push('nope');
-    bad.parts.vox.instrument = 'missing';
+    bad.parts.theme.instrument = 'missing';
     (bad.variants.victory.instruments as Record<string, string>)['bleep'] = 'vox';
     const found = issues(bad).join('\n');
     expect(found).toContain('unknown part nope');
@@ -138,8 +134,8 @@ describe('score validation', () => {
   it('reports notes on drums, hits on pitched parts and bad bar lengths', () => {
     const bad = clone();
     bad.parts.kick.bars = ['A4 . . .'];
-    bad.parts.seqBass.bars = ['x . x .'];
-    bad.parts.snare.bars = ['x . .'];
+    bad.parts.bass.bars = ['x . x .'];
+    bad.parts.roll.bars = ['x . .'];
     const found = issues(bad).join('\n');
     expect(found).toContain('notes on an unpitched');
     expect(found).toContain('hits on a pitched');
@@ -157,10 +153,10 @@ describe('pulse waves', () => {
 });
 
 class RecordingSink implements NoteSink {
-  readonly notes: { at: number; hz: number | null; gate: number }[] = [];
+  readonly notes: { inst: InstrumentDef; at: number; hz: number | null; gate: number }[] = [];
   cuts = 0;
-  play(_inst: unknown, hz: number | null, at: number, gate: number): VoiceHandle {
-    this.notes.push({ at, hz, gate });
+  play(inst: InstrumentDef, hz: number | null, at: number, gate: number): VoiceHandle {
+    this.notes.push({ inst, at, hz, gate });
     return {
       cut: () => {
         this.cuts += 1;
@@ -189,10 +185,20 @@ describe('music player', () => {
     player.play('level');
     const loop = score.level.loopSteps * score.level.stepSeconds;
     advance(loop * 3.5);
-    const kicks = sink.notes.filter((n) => n.hz === 55).map((n) => n.at);
-    const beat = score.level.stepSeconds * 4;
-    expect(kicks.length).toBeGreaterThan(Math.floor((loop * 3.4) / beat));
-    for (let i = 1; i < kicks.length; i++) expect((kicks[i] ?? 0) - (kicks[i - 1] ?? 0)).toBeCloseTo(beat, 6);
+    // Every round starts all its notes at the same moments as the first one.
+    const round = (n: number): number[] => {
+      const from = 0.05 + n * loop - 1e-6;
+      return sink.notes.filter((note) => note.at >= from && note.at < from + loop).map((note) => note.at - n * loop);
+    };
+    const first = round(0);
+    expect(first.length).toBeGreaterThan(300);
+    for (const n of [1, 2]) {
+      const again = round(n);
+      expect(again).toHaveLength(first.length);
+      again.forEach((at, i) => {
+        expect(at).toBeCloseTo(first[i] ?? Infinity, 6);
+      });
+    }
     expect(player.playing).toBe('level');
   });
 
@@ -213,45 +219,107 @@ describe('music player', () => {
   it('switches variants, resets intensity and cuts what was playing', () => {
     const { sink, player, advance } = setup();
     player.play('boss.cosmicHorror');
-    player.play('boss.cosmicHorror');
     player.setIntensity(5);
     expect(player.intensity).toBe(2);
     advance(1);
     player.play('level');
-    expect(player.playing).toBe('level');
     expect(player.intensity).toBe(0);
+    advance(1);
+    expect(player.playing).toBe('level');
     expect(sink.cuts).toBeGreaterThan(0);
+    // One layer only.
+    player.play('main');
     player.setIntensity(2);
     expect(player.intensity).toBe(0);
   });
 
-  it('plays the last piece on under the next one for the length of the crossfade', () => {
-    vi.useFakeTimers();
-    const clock = { currentTime: 10 };
-    const cuts: number[] = [];
-    const starts: number[] = [];
-    const sink = {
-      play: (_i: unknown, _hz: unknown, at: number) => {
-        starts.push(at);
-        return { cut: (when: number) => cuts.push(when) };
-      },
-    };
-    const heard: number[] = [];
-    const crossfade = { seconds: 0.4, change: () => heard.push(starts.length) };
-    const player = new MusicPlayer(clock, sink, score, crossfade);
+  it('lets new layers in at the next bar', () => {
+    const { sink, player, advance } = setup();
+    const bar = score.level.barSteps * score.level.stepSeconds;
+    const notes = score.level.steps.flat();
+    const base = new Set(notes.filter((e) => e.layer === 0).map((e) => e.instrument));
+    const added = new Set(notes.map((e) => e.instrument).filter((inst) => !base.has(inst)));
     player.play('level');
-    // The first piece has nothing to fade from.
-    expect(heard).toEqual([]);
-    player.play('boss.theMachine');
-    const last = starts.slice(0, heard[0]);
-    expect(Math.max(...last)).toBeGreaterThan(10.2);
-    expect(Math.max(...last)).toBeLessThan(10.4);
-    expect(new Set(cuts)).toEqual(new Set([10.4]));
-    expect(starts[last.length]).toBeCloseTo(10.05);
-    const before = starts.length;
-    player.play(null);
-    expect(starts).toHaveLength(before);
-    expect(heard).toHaveLength(2);
+    advance(bar * 1.4);
+    const before = sink.notes.length;
+    player.setIntensity(2);
+    advance(bar * 2);
+    const late = sink.notes.slice(before).filter((n) => added.has(n.inst));
+    expect(late.length).toBeGreaterThan(0);
+    expect(Math.min(...late.map((n) => n.at))).toBeGreaterThanOrEqual(0.05 + bar * 2 - 1e-6);
+  });
+
+  /** A player whose changes are written down: when, and how many notes the piece before had. */
+  function crossfading(): ReturnType<typeof setup> & { changes: { at: number | undefined; notes: number }[] } {
+    const base = setup();
+    const changes: { at: number | undefined; notes: number }[] = [];
+    const player = new MusicPlayer(base.clock, base.sink, score, {
+      seconds: 1.2,
+      change: (at) => changes.push({ at, notes: base.sink.notes.length }),
+    });
+    return { ...base, player, changes };
+  }
+
+  it.each([
+    ['level', 'boss.meteorCommander', 'beat'],
+    ['main', 'level', 'beat'],
+    ['level', 'main', 'beat'],
+    ['boss.skullReaper', 'boss.theMachine', 'bar'],
+  ] as const)('goes from %s to %s at the next %s, the first fading under the second', (from, to, at) => {
+    const { sink, player, advance, changes } = crossfading();
+    const { barSteps, stepSeconds } = score[from];
+    const unit = (at === 'bar' ? barSteps : barSteps / 4) * stepSeconds;
+    player.play(from);
+    advance(unit * 4.3);
+    player.play(to, { at });
+    player.setIntensity(1);
+    expect(player.playing).toBe(from);
+    advance(unit);
+    expect(player.playing).toBe(to);
+    const [change] = changes;
+    if (change?.at === undefined) throw new Error('expected a change');
+    expect(changes).toHaveLength(1);
+    expect((change.at - 0.05) / unit).toBeCloseTo(5);
+    const last = Math.max(...sink.notes.slice(0, change.notes).map((n) => n.at));
+    expect(last).toBeGreaterThan(change.at + 1);
+    expect(last).toBeLessThan(change.at + 1.2);
+    expect(sink.notes[change.notes]?.at).toBeCloseTo(change.at);
+  });
+
+  it('goes on in the bar where the piece was left, when asked to', () => {
+    const { sink, player, advance, changes } = crossfading();
+    const { barSteps, stepSeconds, steps } = score.level;
+    const bar = barSteps * stepSeconds;
+    const openings = (from: number, step: number): void => {
+      const opening = (steps[step] ?? []).filter((e) => e.layer === 0).map((e) => e.instrument);
+      expect(opening.length).toBeGreaterThan(0);
+      expect(sink.notes.slice(from, from + opening.length).map((n) => n.inst)).toEqual(opening);
+    };
+    player.play('level');
+    // Bar 17 opens the part without drums.
+    advance(bar * 17.4);
+    player.play('slow');
+    advance(4);
+    player.play('level', { resume: true });
+    advance(2);
+    expect(changes).toHaveLength(2);
+    openings(changes[1]?.notes ?? 0, 17 * barSteps);
+    player.play('slow');
+    advance(2);
+    player.play('level');
+    advance(2);
+    openings(changes[3]?.notes ?? 0, 0);
+  });
+
+  it('stays when the piece is asked for again before the change', () => {
+    const { player, advance, changes } = crossfading();
+    player.play('level');
+    advance(1);
+    player.play('slow');
+    player.play('level');
+    advance(2);
+    expect(player.playing).toBe('level');
+    expect(changes).toHaveLength(0);
   });
 
   it('stops', () => {

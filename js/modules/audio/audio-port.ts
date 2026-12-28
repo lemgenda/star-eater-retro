@@ -7,10 +7,11 @@ export interface AudioPort {
   unlock(): Promise<void>;
   play(id: SoundId, opts?: { rate?: number; volume?: number }): void;
   /** Switch the background music variant; null stops it. */
-  playMusic(id: MusicId | null): void;
+  /** The last piece fades under the new one, from its next beat (or bar) on. */
+  playMusic(id: MusicId | null, at?: 'beat' | 'bar'): void;
   /** The variant last requested with playMusic. */
   readonly currentMusic: MusicId | null;
-  /** Boss phase intensity: 0 for phase 1, up to 2 for phase 3. */
+  /** 0 to 2: the phase of a boss, or how far a level is done. */
   setMusicIntensity(level: number): void;
   /** Engine loop level, 0 (silent) to 1 (full speed). */
   setThrust(level: number): void;

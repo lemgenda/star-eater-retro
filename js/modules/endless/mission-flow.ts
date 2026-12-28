@@ -25,6 +25,15 @@ export function missionCleared(world: World): boolean {
   return mission.id === 'survive' ? surviveLeft(world) <= 0 : world.run.progress >= mission.goal;
 }
 
+/** How much of a level without bosses is done, 0 to 1; null while there are bosses. */
+export function levelProgress(world: World): number | null {
+  const { plan, progress } = world.run;
+  if (plan.kind !== 'normal') return null;
+  if (plan.mission === null) return Math.min(1, progress / world.config.rules.levelFlow.goal);
+  const done = plan.mission.id === 'survive' ? plan.mission.goal - surviveLeft(world) : missionDone(world);
+  return Math.min(1, done / plan.mission.goal);
+}
+
 /** Count a kill when the mission asks for it. */
 export function countMissionKill(world: World, enemy: EnemyState): void {
   const mission = world.run.plan.mission;

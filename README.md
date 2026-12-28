@@ -40,6 +40,64 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.100.0] - 2026-12-28
+
+#### Features & Architecture (v0.100.0)
+
+- **[FEAT] Audio: Techno Soundtrack**
+  (`data/music.json`, `js/modules/audio/menu-music.ts`,
+  `js/modules/audio/synth-audio.ts`)
+  - **Mechanism**: nine new pieces with a new melody replace the synth-pop
+    theme: `main` (126 BPM, start screen), `slow` (84, pause), `level` (140),
+    `endless` (148) and the five bosses (150 to 160). A loop has 32 bars.
+    `SynthAudio` plays `PAUSE_THEME` while paused. `victory` and `gameOver` did
+    not change.
+  - **Control Planes**: `#set-music`, `#btn-pause`.
+  - **Invariants & Config**: `MUSIC_IDS` gains `main` and `slow`. Measured
+    against four of the pieces they replace, they are as loud within 2 dB. At
+    most 75 different notes and 44 seconds of recordings a piece.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Audio: The Music Builds Up During a Level**
+  (`js/modules/audio/level-music.ts`, `js/modules/endless/mission-flow.ts`,
+  `js/modules/audio/music/music-player.ts`)
+  - **Mechanism**: `levelProgress` gives the share of the stars, kills, waves or
+    seconds a level asks for. `createLevelMusic` turns it into intensity 0 to 2
+    and speaks up only on a change. New layers join at the next bar, also those
+    of the boss phases, which came in at once before.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `buildUp` in `data/music.json` (0.3 and 0.65).
+    Boss levels follow the phases of the boss.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Audio: Smooth Changes Between All Pieces**
+  (`js/modules/audio/music/music-player.ts`,
+  `js/modules/audio/music/music-decks.ts`, `js/modules/audio/level-music.ts`)
+  - **Mechanism**: `MusicPlayer.play` lets the present piece reach its next beat,
+    starts the new one there and plays the last one on while `MusicDecks` fades
+    it. After a pause the piece goes on in the bar where it was left. With
+    several bosses `LevelMusic` passes the theme on after `bossTurn` seconds or
+    when its boss falls, at a bar line.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `crossfade` (1.2, was 0.4) and `bossTurn` (30) in
+    `data/music.json`. The phase of a boss changes only its own theme.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.100.0)
+
+- **[PATHOLOGY-NEW] Only the Last of Several Bosses Had Music**
+  (`js/modules/audio/audio-director.ts`)
+  - **Symptom / Recognition**: with several bosses in Survival the theme of the
+    last one named played until all had fallen, and a new phase of any of them
+    changed its intensity.
+  - **Root Cause**: every `boss:intro` of a level started its theme, one after
+    the other in the same tick, and `boss:phase` did not look at the boss.
+  - **Remediation**: the first arrival opens; `LevelMusic` does the rest.
+  - **Verification**: `tests/unit/level-music.test.ts`, "gives several bosses
+    their turns, each at its own phase"; `tests/dom/presentation.test.ts`,
+    "picks the music variant for levels, Endless and the first of several
+    bosses".
+
 ### [v0.99.0] - 2026-12-28
 
 #### Features & Architecture (v0.99.0)
