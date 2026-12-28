@@ -48,6 +48,8 @@ export function adaptPlan(config: GameConfig, plan: LevelPlan, rng: Rng, score: 
 
 /** The plan of `level` for this run. */
 export function planFor(world: World, level: number, request: MissionRequest = {}): LevelPlan {
+  if (world.nextDifficulty !== null) world.config = { ...world.config, difficulty: world.nextDifficulty };
+  world.nextDifficulty = null;
   const plan = planLevel(world.config, level, world.rng, request);
   return followsPlayer(world) ? adaptPlan(world.config, plan, world.rng, pilotScore(world)) : plan;
 }

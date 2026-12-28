@@ -982,14 +982,17 @@ table before anything changes for players.
       level 95, because the start of today is too hard. No pilot got beyond
       level 93, so later levels are calculated and not played. The ships of the
       reinforcements pay like any other; there is no further bonus.
-- [ ] 4. **Server.** Migration for `difficulty_presets`, public reading, saving
-      and bringing back by admins, every number checked. The limits against
-      false scores must hold for every allowed setting. The game keeps the last
-      answer for playing offline.
-- [ ] 5. **Panel for staff, preview,** then built: threat with a live table,
-      score of the player, budget with "Simulate next 5 waves", saved versions.
-      Test here, publish after a question, factory numbers, copy and import. It
-      sits beside the ship setup in the Sandbox. *Owner approves the preview.*
+- [x] 4. **Server** (v0.108.0). Table `difficulty_presets`, public reading, and
+      publishing and bringing back by admins, with every number inside its
+      limits. No setting can make an enemy pay more than the dearest one of the
+      campaign, so the limits against false scores hold. The game keeps the last
+      answer for playing offline. Settings are not saved with a run: a loaded
+      run plans its level anew and takes what is published then.
+- [x] 5. **Panel for staff** (v0.108.0). *The owner approved the preview on
+      2026-12-28.* 29 sliders in five groups, the chart, the next five levels,
+      the enemies by threat, versions, test, factory numbers, copy and import.
+      It stands in the Sandbox beside the sounds. The shares of each boss and
+      each way of moving stay in `data/difficulty.json`.
 - [ ] 6. **Going live.** Specification (Section 13), manuals, published
       specification, privacy text if needed, then the switch of step 3.
 

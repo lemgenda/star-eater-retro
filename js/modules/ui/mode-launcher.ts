@@ -29,6 +29,8 @@ export interface ModeLauncherOptions {
   readonly phone: () => boolean;
   /** False while the pilot's name cannot be used; the start screen says why. */
   readonly ready: () => boolean;
+  /** Difficulty settings are under test: Survival starts at once and leaves the stored run alone. */
+  readonly testing: () => boolean;
 }
 
 export class ModeLauncher {
@@ -57,6 +59,10 @@ export class ModeLauncher {
 
   async choose(mode: GameMode): Promise<void> {
     if (!this.#o.ready()) return;
+    if (mode === 'endless' && this.#o.testing()) {
+      this.#o.modals.close(this.#o.intro, mode);
+      return;
+    }
     if (mode === 'endless' && !(await this.#mayPlaySurvival())) return;
     const choice = await this.#ask(mode);
     if (choice === null) return;

@@ -31,6 +31,7 @@ interface Setup {
   readonly signedIn?: boolean;
   readonly phone?: boolean;
   readonly ready?: boolean;
+  readonly testing?: boolean;
   readonly saves?: SaveState;
 }
 
@@ -50,6 +51,7 @@ function setup(o: Setup = {}) {
     campaignFinished: () => o.finished ?? true,
     phone: () => o.phone ?? false,
     ready: () => o.ready ?? true,
+    testing: () => o.testing ?? false,
   }).wire();
   return { storage, intro, gate, popup, account, register };
 }
@@ -207,5 +209,12 @@ describe('Survival', () => {
     account.signedIn = true;
     await press('intro-endless');
     expect(popup.dialog.open).toBe(true);
+  });
+
+  it('starts a test of difficulty settings at once and keeps the stored run', async () => {
+    const { storage, intro } = setup({ run: true, testing: true });
+    await press('intro-endless');
+    expect(intro.returnValue).toBe('endless');
+    expect(hasEndlessRun(storage)).toBe(true);
   });
 });

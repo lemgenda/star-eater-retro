@@ -2,7 +2,8 @@
  * The ship setup admins saved for every player (shared/game-setup.ts). The
  * last one seen stays on this device, so the game opens with it offline too.
  */
-import { applyGameSetup, currentSetupSchema, setupListSchema, type GameSetup, type SetupVersion } from '../../../shared/game-setup.ts';
+import { applyGameSetup, currentSetupSchema, type GameSetup } from '../../../shared/game-setup.ts';
+import { versionListSchema, type SavedVersion } from '../../../shared/version-list.ts';
 import { AccountsError, type ApiTransport } from '../accounts/api-transport.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import { STORAGE_KEYS } from '../persistence/storage-keys.ts';
@@ -42,16 +43,16 @@ export class SetupApi {
     this.#t = transport;
   }
 
-  async versions(): Promise<SetupVersion[]> {
-    return (await this.#t.request('/admin/game-setups', setupListSchema)).versions;
+  async versions(): Promise<SavedVersion[]> {
+    return (await this.#t.request('/admin/game-setups', versionListSchema)).versions;
   }
 
   /** Null goes back to the game's own files. */
-  async save(setup: GameSetup | null): Promise<SetupVersion[]> {
-    return (await this.#t.request('/admin/game-setups', setupListSchema, { setup })).versions;
+  async save(setup: GameSetup | null): Promise<SavedVersion[]> {
+    return (await this.#t.request('/admin/game-setups', versionListSchema, { setup })).versions;
   }
 
-  async restore(id: number): Promise<SetupVersion[]> {
-    return (await this.#t.request(`/admin/game-setups/${String(id)}/restore`, setupListSchema, {})).versions;
+  async restore(id: number): Promise<SavedVersion[]> {
+    return (await this.#t.request(`/admin/game-setups/${String(id)}/restore`, versionListSchema, {})).versions;
   }
 }

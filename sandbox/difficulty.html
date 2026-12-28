@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' __CONNECT_SRC__; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Survival difficulty</title>
+<link rel="stylesheet" href="./difficulty.css">
+<script type="module" src="./difficulty.ts"></script>
+</head>
+<body class="difficulty">
+<header class="difficulty-head">
+  <h1>Survival difficulty</h1>
+  <p id="difficulty-status" role="status"></p>
+  <div class="difficulty-bar">
+    <button type="button" id="difficulty-test">Test here</button>
+    <button type="button" id="difficulty-discard">Discard changes</button>
+    <button type="button" id="difficulty-publish" class="is-main">Publish</button>
+  </div>
+</header>
+<main class="difficulty-main">
+  <p id="difficulty-off" class="difficulty-card difficulty-wide" hidden>The new levels are not switched on yet: players still have the levels of today, whatever is published here. "Test here" already plays the new ones.</p>
+  <div id="difficulty-fields" class="difficulty-column"></div>
+  <div class="difficulty-column">
+    <section class="difficulty-card" aria-labelledby="chart-title">
+      <h2 id="chart-title">How hard the levels get</h2>
+      <p class="difficulty-hint">Total threat of the enemies, by level and kind of player. The dashed line is the game as it is today.</p>
+      <ul class="difficulty-legend">
+        <li class="is-strong">Strong</li>
+        <li class="is-average">Average</li>
+        <li class="is-weak">Weak</li>
+        <li class="is-today">Today</li>
+      </ul>
+      <div id="difficulty-chart" class="difficulty-scroll" tabindex="0" role="group" aria-label="Chart"></div>
+      <p id="difficulty-read" class="difficulty-hint">Move over or touch the chart to read a level.</p>
+      <details>
+        <summary>Show as a table</summary>
+        <div class="difficulty-scroll" tabindex="0" role="group" aria-label="Threat by level">
+          <table>
+            <thead><tr><th scope="col">Level</th><th scope="col">Strong</th><th scope="col">Average</th><th scope="col">Weak</th><th scope="col">Today</th></tr></thead>
+            <tbody id="difficulty-chart-rows"></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+    <section class="difficulty-card" aria-labelledby="levels-title">
+      <h2 id="levels-title">Simulate the next five levels</h2>
+      <div class="difficulty-pick">
+        <label for="difficulty-player">Player</label>
+        <select id="difficulty-player">
+          <option value="weak">Weak</option>
+          <option value="average" selected>Average</option>
+          <option value="strong">Strong</option>
+        </select>
+        <label for="difficulty-from">From level</label>
+        <input id="difficulty-from" type="number" min="76" max="300" value="87">
+        <button type="button" id="difficulty-again">Draw again</button>
+      </div>
+      <div class="difficulty-scroll" tabindex="0" role="group" aria-label="Next five levels">
+        <table>
+          <thead><tr><th scope="col">Level</th><th scope="col">Mission</th><th scope="col">Enemies on the field</th><th scope="col">Threat</th><th scope="col">Reinforcements</th></tr></thead>
+          <tbody id="difficulty-levels"></tbody>
+        </table>
+      </div>
+      <p class="difficulty-hint">The threat of a boss has its own scale and cannot be compared with that of a normal level.</p>
+    </section>
+    <section class="difficulty-card" aria-labelledby="enemies-title">
+      <h2 id="enemies-title">Enemies by threat</h2>
+      <div class="difficulty-scroll" tabindex="0" role="group" aria-label="Enemies by threat">
+        <table>
+          <thead><tr><th scope="col">Enemy</th><th scope="col">Threat</th><th scope="col">Points today</th><th scope="col">Points new</th></tr></thead>
+          <tbody id="difficulty-enemies"></tbody>
+        </table>
+      </div>
+    </section>
+    <section class="difficulty-card" aria-labelledby="versions-title">
+      <h2 id="versions-title">Published versions</h2>
+      <p class="difficulty-hint">Bringing one back publishes it again; nothing is ever deleted. Without any, players have the factory numbers.</p>
+      <ol id="difficulty-versions" class="difficulty-versions"></ol>
+      <button type="button" id="difficulty-factory">Factory numbers for all</button>
+    </section>
+    <section class="difficulty-card" aria-labelledby="text-title">
+      <h2 id="text-title">Copy and import</h2>
+      <label for="difficulty-text">Numbers as text</label>
+      <textarea id="difficulty-text" rows="4" spellcheck="false"></textarea>
+      <div class="difficulty-bar">
+        <button type="button" id="difficulty-copy">Copy numbers</button>
+        <button type="button" id="difficulty-import">Import numbers</button>
+      </div>
+    </section>
+  </div>
+</main>
+<dialog id="difficulty-ask" aria-labelledby="difficulty-ask-title">
+  <form method="dialog">
+    <h2 id="difficulty-ask-title">Publish for all players?</h2>
+    <p id="difficulty-ask-text"></p>
+    <div class="difficulty-bar">
+      <button type="submit" value="yes" class="is-main">Yes</button>
+      <button type="submit" value="no">Not yet</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

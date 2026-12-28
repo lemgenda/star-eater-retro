@@ -166,6 +166,8 @@ late types dominate.
 - A cleared level moves the form of the player (`recordLevel`, spec 13.3,
   `pilot` in `data/difficulty.json`). The levels of
   spec 13.4 read it; they are switched off (`active`).
+- `nextDifficulty` of the world holds what an admin published during the run;
+  `planFor` takes it for the next level.
 
 ### 2.3 Damage Taken
 

@@ -1011,8 +1011,9 @@ The numbers are `data/difficulty.json`.
 ### 13.4 Levels that follow the player
 
 Built in v0.107.0 and **switched off** (`active` in `data/difficulty.json`)
-until the staff panel is ready. The owner approved the numbers on 2026-12-28.
-While it is off, section 13.2 holds as it stands.
+until the owner says so. Admins publish other numbers from the Sandbox
+(v0.108.0); a run takes them from its next level. The owner approved the numbers
+on 2026-12-28. While it is off, section 13.2 holds as it stands.
 
 - **Enemies.** A level keeps its mission, goal and number of ships. Its budget
   is 4 + 34 n / (n + 12) + 30 x score, between 8 and 60, where n is 1 on level
@@ -1030,7 +1031,8 @@ While it is off, section 13.2 holds as it stands.
   of the threat of a full field, with a warning. They do not return, and they
   wait while 16 enemies are on the field.
 - **Points** for an enemy are its threat times 16.3, rounded to 5: from 20 for a
-  teal rammer to 60 for a pink destroyer. Bosses keep theirs.
+  teal rammer to 60 for a pink destroyer, and never more than the dearest enemy
+  of the campaign (75). Bosses keep theirs.
 
 ## 14. Meta progression and persistence
 

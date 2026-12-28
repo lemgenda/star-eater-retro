@@ -5,6 +5,7 @@ import type { AuthContext } from './routes/account-context.ts';
 import * as auth from './routes/auth.ts';
 import { createRun } from './routes/create-run.ts';
 import { getBoard } from './routes/get-board.ts';
+import * as difficulty from './routes/difficulty.ts';
 import * as gameSetup from './routes/game-setup.ts';
 import * as mfa from './routes/mfa.ts';
 import * as pilot from './routes/pilot.ts';
@@ -96,6 +97,9 @@ const ACCOUNT_ROUTES: readonly AccountRoute[] = [
   accountRoute('GET', '/admin/game-setups', gameSetup.listSetups),
   accountRoute('POST', '/admin/game-setups', gameSetup.postSetup),
   accountRoute('POST', '/admin/game-setups/([0-9]{1,15})/restore', gameSetup.postRestore),
+  accountRoute('GET', '/admin/difficulty', difficulty.listDifficulty),
+  accountRoute('POST', '/admin/difficulty', difficulty.postDifficulty),
+  accountRoute('POST', '/admin/difficulty/([0-9]{1,15})/restore', difficulty.postRestore),
 ];
 
 function matchAccountRoute(method: string, path: string): { route: AccountRoute; params: string[] } | null {
@@ -122,6 +126,7 @@ async function route(request: Request, deps: Deps): Promise<Response> {
     return submitScore(request, deps, await ipHash(deps.salt, clientIp(request)));
   }
   if (request.method === 'GET' && path === `/${API_VERSION}/game-setup`) return gameSetup.getSetup(deps);
+  if (request.method === 'GET' && path === `/${API_VERSION}/difficulty`) return difficulty.getDifficulty(deps);
   const board = BOARD_PATH.exec(path);
   if (request.method === 'GET' && board?.[1] !== undefined) return getBoard(board[1], url, deps);
   throw new HttpError(404, 'notFound', 'No such route');

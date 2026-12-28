@@ -6,7 +6,8 @@
 import { AccountsError } from '../js/modules/accounts/api-transport.ts';
 import type { SetupApi } from '../js/modules/config/saved-setup.ts';
 import { detach } from '../js/modules/core/detach.ts';
-import type { GameSetup, SetupVersion } from '../shared/game-setup.ts';
+import type { GameSetup } from '../shared/game-setup.ts';
+import type { SavedVersion } from '../shared/version-list.ts';
 
 const REFUSED: Partial<Record<AccountsError['code'], string>> = {
   unauthorized: 'Sign in to the game as an admin first, then try again.',
@@ -37,7 +38,7 @@ function button(text: string, act: () => void): HTMLButtonElement {
 
 const when = (ms: number): string => new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(ms));
 
-const nameOf = ({ id, original, restoredFrom }: SetupVersion): string =>
+const nameOf = ({ id, original, restoredFrom }: SavedVersion): string =>
   `Version ${String(id)}${original ? ", the game's own files" : ''}${restoredFrom === null ? '' : `, version ${String(restoredFrom)} again`}`;
 
 export class SetupSaver {
@@ -71,12 +72,12 @@ export class SetupSaver {
     );
   }
 
-  #run(question: string | null, act: () => Promise<SetupVersion[]>, done: string): void {
+  #run(question: string | null, act: () => Promise<SavedVersion[]>, done: string): void {
     if (question !== null && !this.#o.confirm(question)) return;
     detach(this.#guard(act, done), 'sandbox.setupRejected');
   }
 
-  async #guard(act: () => Promise<SetupVersion[]>, done: string): Promise<void> {
+  async #guard(act: () => Promise<SavedVersion[]>, done: string): Promise<void> {
     try {
       this.#status.textContent = 'Working...';
       const versions = await act();
@@ -88,7 +89,7 @@ export class SetupSaver {
     }
   }
 
-  #show(versions: readonly SetupVersion[]): void {
+  #show(versions: readonly SavedVersion[]): void {
     const { api } = this.#o;
     this.#versions.replaceChildren(...versions.map((version, at) => {
       const item = document.createElement('li');
