@@ -44,7 +44,8 @@
 }
 
 .holo input[type="radio"]:checked {
-  background: radial-gradient(circle, var(--holo-line) 45%, #032312 50%);
+  background: var(--holo-line);
+  box-shadow: inset 0 0 0 3px #032312;
 }
 
 /* What was written, under the counts of a survey */
