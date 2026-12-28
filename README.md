@@ -59,10 +59,11 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 - **[FEAT] Docs: Plan for an Android App**
   (`docs/implementation-plan.md`)
-  - **Mechanism**: section 7 compares three ways and lists what comes first.
+  - **Mechanism**: section 7 lists the steps to put the site in the store with
+    version 1.0, and a packed game after it.
   - **Control Planes**: None - Internal.
-  - **Invariants & Config**: work starts after version 1.0, once the owner has
-    chosen.
+  - **Invariants & Config**: the closed test of the store runs beside the beta
+    test, because it takes 14 days with 12 testers.
   - **Status**: `INACTIVE (Unwired)`
 
 ### [v0.112.0] - 2026-12-28

@@ -1121,9 +1121,9 @@ with the first three surveys (v0.112.0).
 Steps 1 to 4 and the first survey come before the call; the rest can follow while
 the test runs, each survey before a tester can reach its hour.
 
-## 7. Android App After Version 1.0
+## 7. Android App
 
-Asked by the owner on 2026-12-28; not decided yet. The proposal is A.
+Decided by the owner on 2026-12-28: way A with version 1.0, way B after it.
 
 | Way                  | For                      | Against                 |
 | -------------------- | ------------------------ | ----------------------- |
@@ -1131,12 +1131,31 @@ Asked by the owner on 2026-12-28; not decided yet. The proposal is A.
 | B. Game packed in    | Offline, phone extras    | A release per update    |
 | C. Rewritten         | Best speed and control   | A second game to keep   |
 
-- [ ] **D1. The owner chooses the way.** A can become B later, with the same
-      name and entry in the store.
-- [ ] **D2. The owner opens the developer account** at the store. Its rules for
-      a new account (fee, a closed test with a number of testers) are checked
-      again on that day; the beta testers can be those testers.
-- [ ] **D3. Proof that the site belongs to the app**, a small file at the root
-      of `stareater.lemgenda.hr`. The old address in a folder could not do it.
-- [ ] **D4. Store page** in English and Croatian: pictures, age rating, data
-      safety form that agrees with the privacy notice.
+The rules of the store below were read on 2026-12-28 and are checked again
+before each step.
+
+### 7.1 With version 1.0: the site in the store
+
+- [ ] **D1. Developer account** (owner). An account of a person made after
+      13 November 2023 needs a closed test with at least 12 testers who stay in
+      it for 14 days in a row before the app can be public. So the account
+      comes before the beta test, and beta testers with Android are asked.
+- [ ] **D2. Trader or not** (owner). Every account declares it by
+      1 February 2027. The store shows the address and phone number of a trader
+      to everyone, from 1 March 2027.
+- [ ] **D3. No connection.** A service worker shows a page of the game's own
+      without a connection. The app would close with an error otherwise.
+- [ ] **D4. Proof that the site belongs to the app:** the file
+      `.well-known/assetlinks.json` in the build, with the key the store signs
+      with. It needs the game at the root of its address.
+- [ ] **D5. The app itself**, made from the web manifest, with its signing key
+      kept by the owner outside the repository. A check on the owner's phone:
+      sideways, full screen, sound, sign-in, saves.
+- [ ] **D6. Store page** in English and Croatian: pictures, age rating, and a
+      data safety form that agrees with the privacy notice.
+- [ ] **D7. The install offer** stays away inside the app.
+
+### 7.2 After version 1.0: the game packed in
+
+- [ ] **D8. Plan** for playing the campaign offline, sign-in and saves from
+      inside the app, updates, and vibration. Same name and store entry.
