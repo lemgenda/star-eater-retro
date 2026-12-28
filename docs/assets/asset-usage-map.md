@@ -211,17 +211,10 @@ in place pending owner confirmation.
 - The readable-font preference switches applicable UI text to the system
   readable face through the `--font-readable` token.
 
-## Old sound recordings
+## Sound files
 
-- **Inventory:** 25 recordings, each in Opus, AAC/M4A and MP3 (75 files). The
-  game plays none of them since v0.102.0; they are deleted after the owner has
-  heard every new sound (plan 5.1, step 6).
-- **Use until then:** `sandbox/sounds.ts` plays the MP3 files beside the new
-  sounds, and `js/modules/audio/autoplay.ts` uses `player-hit.mp3`, muted, to
-  ask the browser whether sound may start by itself.
-- The owner confirmed that ChatGPT generated the recordings. No generation
-  record or licence is recorded; all 75 remain an owner review item. This is not
-  a determination of infringement.
+- `assets/audio/silence.mp3` is the only one. `js/modules/audio/autoplay.ts`
+  plays it to ask the browser whether sound may start by itself.
 
 ## Synthesised music and effects
 

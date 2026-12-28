@@ -872,20 +872,18 @@ sliders, and mute exist.
       and Game Over stay. Every change between two pieces is smooth, and several
       bosses in Survival take turns (owner, 2026-12-28). *The owner listened to
       the themes and approved them.*
-- [ ] 3. **Effects** (built in v0.102.0, the owner listens). Every weapon, three
-      sizes of explosion, 16 boss attacks with warning and hit, shield (on, hum,
-      hit, empty), front and rear engine, hull alarm, buttons and hangar. The
-      ship has no brake: the front engine sounds while it slows down. All of the
-      list below has a sound. *The owner listens on a page of the sandbox that
-      plays every sound, beside the old recording, and marks those to be
-      changed.*
+- [x] 3. **Effects** (v0.102.0). Every weapon, three sizes of explosion, 16 boss
+      attacks with warning and hit, shield (on, hum, hit, empty), front and rear
+      engine, hull alarm, buttons and hangar. The ship has no brake: the front
+      engine sounds while it slows down. All of the list below has a sound. *The
+      owner heard them all and approved them on 2026-12-28.*
 - [x] 4. **Music display, preview.** Pictures in the three styles, for desktop
       and phone, with track, tempo, boss alarm and pause. *The owner approved
       them on 2026-12-28.*
 - [x] 5. **Music display, built** (v0.104.0). 20 bars on one canvas,
       nothing drawn while hidden or muted. Its text is at least 12 px (Retro 8 px).
-- [ ] 6. **Clean-up.** After A1: the files, their entries in the asset
-      documents, the specification (Section 17), and both manuals.
+- [x] 6. **Clean-up** (v0.106.0). The 75 files, their entries in the asset
+      documents and the "Old" buttons of the listening page are gone.
 
 **Without a sound in v0.97.0:**
 
@@ -910,6 +908,10 @@ sliders, and mute exist.
 **Done when** no event of the list is silent, no sound outlives its screen, the
 frame rate in a boss fight is not lower than before, and the owner has heard and
 approved the music and effects.
+
+**Done on 2026-12-28.** In the last phase of the bosses of levels 15 and 75, in
+Futuristic at 1900 x 960, the game ran at 59 to 60 frames a second with the
+music display and at 60 without it, on the computer of the owner.
 
 ### 5.2 Survival levels that follow the player
 
@@ -1025,7 +1027,7 @@ it. Then Survival. Version 1.0 follows after both. The open points of the owner
 - [x] The pause says why a practice run cannot be saved (v0.99.0).
 - [x] A licence statement for the owner's own pictures and films: all rights
       reserved (owner, 2026-12-28; `docs/assets/asset-licensing.md`). The sounds
-      need none, because step 6 of 5.1 deletes them.
+      needed none, because step 6 of 5.1 deleted them.
 - [x] No film contains stock material of Canva, and no picture of somebody else
       was used as a template for Gemini (owner, 2026-12-28).
 - [x] Moved forward (owner, 2026-12-28): the training on the simulation of the

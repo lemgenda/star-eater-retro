@@ -2,7 +2,7 @@
 const assetDir = (name: string): string => {
   if (name.endsWith('.css')) return 'css';
   if (/\.(?:woff2|ttf|otf)$/.test(name)) return 'assets/fonts';
-  if (/\.(?:opus|m4a|mp3)$/.test(name)) return 'assets/audio/design';
+  if (name.endsWith('.mp3')) return 'assets/audio';
   if (/^(?:hud-|icon-|apple-touch)/.test(name)) {
     return 'assets/images/branding';
   }

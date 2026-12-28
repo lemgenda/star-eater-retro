@@ -1,11 +1,11 @@
 # Asset Gaps
 
-Genuine gaps, duplicates and owner decisions, checked on 2026-12-27 against 674
+Genuine gaps, duplicates and owner decisions, checked on 2026-12-27 against 600
 files under `assets/`. The manifest is the file-level source of truth.
 
 ## Broken or Missing Today
 
-- The manifest matches all 674 files exactly once, with exact sizes.
+- The manifest matches all 600 files exactly once, with exact sizes.
   `tests/unit/asset-manifest.test.ts` checks file presence, size, duplicate
   paths and ids, and references from game data. No referenced file is missing.
 - The 32 achievement badge icons are present and loaded by the statistics panel.
@@ -82,13 +82,12 @@ made for Modern; its contract forbids it.
 
 ## Blockers and Owner Decisions
 
-- **Licences:** 503 files are marked `needs-licence`: 75 audio files, 257
-  Futuristic files, 112 Modern files, 18 Retro space objects, 25 films,
-  the five app and tab icons made from the logo of the owner, the base pictures
-  of the present, the nickname token and the pilot change token, and the eight
-  pictures of tokens in the manuals. This is an unresolved
-  clearance status, not a finding of infringement.
-  See `asset-licensing.md`.
+- **Licences:** 428 files are marked `needs-licence`: 257 Futuristic files, 112
+  Modern files, 18 Retro space objects, 25 films, the five app and tab icons
+  made from the logo of the owner, the base pictures of the present, the
+  nickname token and the pilot change token, and the eight pictures of tokens in
+  the manuals. This is an unresolved clearance status, not a finding of
+  infringement. See `asset-licensing.md`.
 - **Origin:** every file has a recorded origin since 2026-12-28, when Iconify
   icons the owner chose replaced the 14 game mode icons of Modern.
 - **Reference material:** `Futuristic3D.jpg` is no longer needed (owner,
