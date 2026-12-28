@@ -15,7 +15,10 @@ import { duration, statRows } from './stats-panel.ts';
 
 type Api = Pick<StaffApi, 'publicProfile' | 'fullProfile' | 'picture'>;
 type Guard = (errorId: string, action: () => Promise<void>) => void;
-type Player = { readonly id: string; readonly nickname: string };
+interface Player {
+  readonly id: string;
+  readonly nickname: string;
+}
 
 const nameOf = (type: 'region' | 'language', code: string): string => new Intl.DisplayNames([getLocale()], { type }).of(code) ?? code;
 const dateOf = (time: number): string => new Intl.DateTimeFormat(getLocale(), { dateStyle: 'medium' }).format(new Date(time));
