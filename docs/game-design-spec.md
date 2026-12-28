@@ -1232,66 +1232,66 @@ the enemy draft. Beams, rings and telegraphs are drawn procedurally.
 
 ### 17.1 Music
 
-All music is one original theme in the style of early-1980s European
-electro synth-pop: mid-tempo, precise and hypnotic, with a sequenced
-bass, a string-machine pad, a robotic vocoder-like lead and electronic
-percussion. It is a 16-bar loop of 16th-note steps in A minor: Am for 4
-bars, F, G, then Dm, Am, F, G, Am. There is no closing cadence, so the
-loop never sounds like an ending. The score lives in `data/music.json`
-(instruments, parts in step notation, variants) and is synthesised at
-runtime by a look-ahead step sequencer (`js/modules/audio/music/`), so
-loops are seamless and need no audio files. Each different note is built once
-and recorded in memory; its repeats play the recording (since v0.89.2).
+The music is original techno (owner, 2026-12-28): a kick on every beat, a
+rolling bass, a riff that hammers on E, and more bass than treble. A piece is
+a 32-bar loop of 16th-note steps in A minor over A, F, G, D and E. There is no
+closing cadence, so the loop never sounds like an ending. The score lives in
+`data/music.json` (instruments, parts in step notation, variants) and is
+synthesised at runtime by a look-ahead step sequencer
+(`js/modules/audio/music/`), so loops are seamless and need no audio files.
+Each different note is built once and recorded in memory; its repeats play the
+recording (since v0.89.2). The music is the same in every style.
 
-| Variant                | Plays on          | BPM | Key      | Layers |
-| ---------------------- | ----------------- | --- | -------- | ------ |
-| `level`                | Levels 1-74       | 120 | A minor  | 1      |
-| `endless`              | Survival levels   | 126 | D minor  | 1      |
-| `victory`              | Victory           | 112 | A minor  | 1      |
-| `gameOver`             | Game Over dialog  | 66  | F# minor | 1      |
-| `boss.meteorCommander` | Boss 1 (level 15) | 128 | A minor  | 3      |
-| `boss.skullReaper`     | Boss 2 (level 30) | 134 | Bb minor | 3      |
-| `boss.theMachine`      | Boss 3 (level 45) | 140 | B minor  | 3      |
-| `boss.biohazardTitan`  | Boss 4 (level 60) | 146 | C minor  | 3      |
-| `boss.cosmicHorror`    | Boss 5 (level 75) | 154 | G minor  | 3      |
+| Variant                | Plays on              | BPM | Key      | Layers |
+| ---------------------- | --------------------- | --- | -------- | ------ |
+| `main`                 | Start screen, windows | 126 | A minor  | 1      |
+| `slow`                 | Pause                 | 84  | A minor  | 1      |
+| `level`                | Levels 1-74           | 140 | A minor  | 3      |
+| `endless`              | Survival levels       | 148 | C minor  | 3      |
+| `victory`              | Victory, High scores  | 112 | A minor  | 1      |
+| `gameOver`             | Game Over dialog      | 66  | F# minor | 1      |
+| `boss.meteorCommander` | Boss 1 (level 15)     | 150 | A minor  | 3      |
+| `boss.skullReaper`     | Boss 2 (level 30)     | 152 | G# minor | 3      |
+| `boss.theMachine`      | Boss 3 (level 45)     | 155 | B minor  | 3      |
+| `boss.biohazardTitan`  | Boss 4 (level 60)     | 157 | C minor  | 3      |
+| `boss.cosmicHorror`    | Boss 5 (level 75)     | 160 | G minor  | 3      |
 
-- **Levels:** four-on-the-floor kick, electronic snare on 2 and 4, quiet
-  offbeat hats, a metallic clank every 2 bars and an electronic tom fill
-  every 8 bars. A filtered-saw sequencer bass bounces between octaves
-  under a three-voice detuned saw pad. Above them, a staccato square
-  pluck arpeggio and the bandpass-filtered saw "vox" lead carry the
-  melody.
-- **Survival:** a fourth higher and faster, with a driving 8th-note octave
-  bass, 16th hats, computer bleeps and a reworked second half of the
-  melody.
-- **Bosses:** each boss is faster than the last (128 to 154 BPM), driven by
-  16th hats, and adds a signature sound: falling meteor sweeps (Meteor
-  Commander), an eerie detuned bell counter-melody (Skull Reaper), laser
-  zaps and a robotic vibrato lead (The Machine), an acid bassline with a
-  resonant swept filter (Biohazard Titan), and a detuned saw drone,
-  breakbeat, noise riser and saw lead (Cosmic Horror).
-- **Game Over:** a gloomy take on the theme at half speed, a minor third
-  lower: the melody on a soft, wavering triangle lead over dark, slowly
-  swelling pads and a low drone on the chord roots, with a slow heartbeat
-  thump in place of drums.
-- **Boss phases raise the intensity:** phase 2 adds layer 2 (pluck
-  arpeggio with toms, the pad, the bass or the riser, by boss); phase 3
-  adds layer 3 (crash cymbal every 4 bars and a snare roll into each
-  4-bar phrase).
+- **Form of the themes:** 8 bars of groove, 8 bars of melody, 4 bars without
+  drums, 4 bars of build-up with a snare roll, 8 bars of everything.
+- **Bosses** have no quiet part. Each is faster than the last and has a sound
+  of its own: war drums and a marching snare (Meteor Commander), a line of
+  bells (Skull Reaper), a robot voice with clicking servos (The Machine), a
+  bubbling acid bass (Biohazard Titan), and a hum with half-tone clashes over a
+  broken kick (Cosmic Horror).
+- **Victory and Game Over** keep their pieces from before, with the old melody:
+  a bright square lead, and a gloomy version at half speed with a heartbeat in
+  place of drums.
+- **A level builds up:** layer 2 joins at 30 % of the goal and layer 3 at 65 %
+  (`buildUp`; `js/modules/audio/level-music.ts`). The goal is the stars of a
+  Campaign level, or the kills, waves or seconds of a mission. Every level
+  starts calm.
+- **Boss phases do the same:** phase 2 adds layer 2 and phase 3 adds layer 3.
+- **Changes are smooth** (owner, 2026-12-28): from one piece to another, the
+  new one starts on the next beat while the last one plays on for 1.2 s and
+  fades (`crossfade`). So it is between start screen, level, boss, pause, high
+  scores and Game Over, both ways.
+- **Several bosses take turns** (owner, 2026-12-28): the first one named opens;
+  the next theme follows after 30 s (`bossTurn`), or when the boss of the theme
+  falls, and waits for a new bar. Each theme is as intense as the phase of its
+  own boss.
+- New layers come in at the next bar, so they fall on the beat.
 - The level or Survival theme loops without stopping, across levels and
   deaths, until a boss arrives, and returns after the boss is defeated.
   Game Over switches to `gameOver` while its dialog is open; continuing
   starts the checkpoint level, whose intro brings back its theme (or the
-  boss's), and leaving returns to the menu theme. Music
-  plays on at the pause level and follows the Music volume slider and Mute.
-  One piece plays on for 0.4 s under the next while it fades (`crossfade`).
+  boss's), and leaving returns to the menu theme.
   Mini-bosses in Survival use their boss's variant.
-- **Menus:** the title screen and its dialogs (How to play, Settings) play
-  the level theme, starting at the first click or key press, since
-  browsers block audio until a gesture. High scores plays the `victory`
-  (winner) theme while open, then returns to the theme that was playing.
-  In the pause menu, including Settings opened from it, the music of the
-  level plays on at the pause level.
+- **Menus:** the start screen and its dialogs play `main`, starting at the
+  first click or key press, since browsers block audio until a gesture. High
+  scores plays the `victory` (winner) theme while open, then returns to the
+  theme that was playing.
+- **Pause:** `slow` plays at the pause level, also in Settings opened from it.
+  Afterwards the piece from before goes on in the bar where it was left.
 - **Hidden page:** on any screen, all audio is suspended while the page is
   hidden (another tab in front, window minimised) and resumes when it is
   shown again, so a second open copy of the game never plays under the
@@ -1300,8 +1300,8 @@ and recorded in memory; its repeats play the recording (since v0.89.2).
   a main-thread timer), so throttled timers on a busy or background page
   do not starve the music. If the browser suspends the audio engine while
   the game runs, it is resumed at once or on the next key or tap.
-- Mix: at a music volume of 50 % peaks stay below 0.65 of full scale, and
-  loudness rises from about -24 dB (levels) to -19.5 dB (Cosmic Horror). The
+- Mix: at a music volume of 50 % peaks stay below 0.65 of full scale. The
+  themes lie within 3 dB of each other, as loud as the music before them. The
   20 % of a new player is 8 dB lower.
 
 ## 18. Cut and deferred features

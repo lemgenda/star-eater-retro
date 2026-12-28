@@ -28,6 +28,7 @@ export interface CompiledVariant {
   readonly id: MusicId;
   readonly bpm: number;
   readonly stepSeconds: number;
+  readonly barSteps: number;
   readonly loopSteps: number;
   readonly layerCount: number;
   /** Events starting on each step of the loop. */
@@ -101,6 +102,7 @@ function compileVariant(file: MusicFile, id: MusicId, issues: string[]): Compile
     id,
     bpm: variant.bpm,
     stepSeconds: (60 / variant.bpm) * beatsPerStep,
+    barSteps: file.stepsPerBar,
     loopSteps,
     layerCount: variant.layers.length,
     steps,
@@ -132,6 +134,12 @@ export function gameScore(): Score {
   cached ??= compileScore(musicJson);
   return cached;
 }
+
+/** Intensity of the music after this share (0 to 1) of a level. */
+export const levelIntensity = (progress: number): number => musicJson.buildUp.filter((share) => progress >= share).length;
+
+/** Seconds each of several living bosses has its theme. */
+export const bossTurn = (): number => musicJson.bossTurn;
 
 /** Seconds one piece fades into the next; checked with the score. */
 export const gameCrossfade = (): number => musicJson.crossfade;

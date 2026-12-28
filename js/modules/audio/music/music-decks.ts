@@ -27,9 +27,9 @@ export class MusicDecks {
   }
 
   /** Fade the present piece out and make room for the next; the first piece starts at full level. */
-  change(): GainNode {
+  change(at = this.#ctx.currentTime): GainNode {
     const now = this.#ctx.currentTime;
-    const end = now + this.#seconds;
+    const end = at + this.#seconds;
     this.#fading = this.#fading.filter((old) => {
       if (old.end > now) return true;
       old.deck.disconnect();
@@ -38,11 +38,11 @@ export class MusicDecks {
     const deck = this.#ctx.createGain();
     deck.connect(this.#out);
     if (this.#deck !== null) {
-      this.#deck.gain.cancelScheduledValues(now);
-      this.#deck.gain.setTargetAtTime(0, now, this.#seconds / 3);
+      this.#deck.gain.cancelScheduledValues(at);
+      this.#deck.gain.setTargetAtTime(0, at, this.#seconds / 3);
       this.#fading.push({ deck: this.#deck, end });
       deck.gain.value = 0;
-      deck.gain.setTargetAtTime(1, now, this.#seconds / 3);
+      deck.gain.setTargetAtTime(1, at, this.#seconds / 3);
     }
     this.#deck = deck;
     return deck;

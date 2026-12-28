@@ -673,7 +673,7 @@ export const soundsFileSchema = z.object({
 // ---------------------------------------------------------------- music
 
 /** Music variants: one per context (data/music.json). */
-export const MUSIC_IDS = ['level', 'endless', 'victory', 'gameOver', ...BOSS_IDS.map((b) => `boss.${b}` as const)] as const;
+export const MUSIC_IDS = ['main', 'slow', 'level', 'endless', 'victory', 'gameOver', ...BOSS_IDS.map((b) => `boss.${b}` as const)] as const;
 const musicIdSchema = z.enum(MUSIC_IDS);
 
 const WAVES = ['sine', 'triangle', 'square', 'sawtooth', 'pulse12', 'pulse25', 'noise'] as const;
@@ -719,6 +719,10 @@ export const musicFileSchema = z.object({
   bars: z.int().min(1),
   /** Seconds one piece fades into the next. */
   crossfade: positive,
+  /** Shares of a level at which layers 1 and 2 join. */
+  buildUp: z.tuple([fraction, fraction]),
+  /** Seconds the theme of one boss plays before that of the next, while several live. */
+  bossTurn: positive,
   instruments: z.record(z.string(), instrumentSchema),
   parts: z.record(z.string(), partSchema),
   variants: z.record(musicIdSchema, musicVariantSchema),

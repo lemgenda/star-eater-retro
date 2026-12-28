@@ -38,4 +38,12 @@ describe('music decks', () => {
     expect(made[0]?.disconnect).toHaveBeenCalledOnce();
     expect(made[1]?.disconnect).not.toHaveBeenCalled();
   });
+
+  it('fades at a later moment', () => {
+    const { made, decks } = studio();
+    decks.change();
+    decks.change(2);
+    expect(made[0]?.gain.setTargetAtTime).toHaveBeenCalledWith(0, 2, 0.3 / 3);
+    expect(made[1]?.gain.setTargetAtTime).toHaveBeenCalledWith(1, 2, 0.3 / 3);
+  });
 });

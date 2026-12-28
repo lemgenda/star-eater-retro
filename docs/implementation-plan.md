@@ -865,10 +865,13 @@ sliders, and mute exist.
       change, music changes in 0.4 s. A hidden page stays silent. The list of
       what has no sound stands below. The tap for the display comes with step 5,
       because nothing reads it before.
-- [ ] 2. **Music.** Themes `main`, `slow` and `enemy` from the present motif,
-      and the five bosses at 150 to 160 BPM. Victory and Game Over stay. With
-      several bosses in Survival, the first one named sets the music. *Owner
-      listens before it is merged.*
+- [x] 2. **Music** (v0.100.0). Techno with a new melody (owner, 2026-12-28):
+      `main` for the start screen, `slow` for the pause, `level`, `endless`, and
+      the five bosses at 150 to 160 BPM. More bass and less treble after the
+      first listening. A level builds up at 30 % and 65 % of its goal. Victory
+      and Game Over stay. Every change between two pieces is smooth, and several
+      bosses in Survival take turns (owner, 2026-12-28). *The owner listened to
+      the themes and approved them.*
 - [ ] 3. **Effects.** Every weapon, three sizes of explosion, 16 boss attacks
       with warning and hit, shield (on, hum, hit, empty), front and rear
       engine, hull alarm, buttons and hangar. The ship has no brake: the front
@@ -1018,6 +1021,9 @@ it. Then Survival. Version 1.0 follows after both. The open points of the owner
       need none, because step 6 of 5.1 deletes them.
 - [x] No film contains stock material of Canva, and no picture of somebody else
       was used as a template for Gemini (owner, 2026-12-28).
-- [ ] When the rules of Survival are final: a list of them for the owner, then
-      `scripts/headless_bridge.mjs` rebuilt so that the AI model trains on the
-      real game, not on a copy of its rules (owner, 2026-12-28).
+- [ ] Moved forward (owner, 2026-12-28): `scripts/headless_bridge.mjs` rebuilt
+      on the simulation of the real game, right after the music (5.1, step 2),
+      so later rule changes reach the training by themselves. It is built
+      beside the present file, which stays until the owner changes over.
+- [ ] When the rules of Survival are final: a list of them for the owner, who
+      then starts the final training.

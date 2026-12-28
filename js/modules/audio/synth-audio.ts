@@ -11,9 +11,10 @@ import type { AudioPort, Bus } from './audio-port.ts';
 import type { MusicId, SoundId } from '../config/schemas.ts';
 import { ContextKeeper } from './context-keeper.ts';
 import { ChipVoices } from './music/chip-voices.ts';
+import { PAUSE_THEME } from './menu-music.ts';
 import { MusicDecks } from './music/music-decks.ts';
 import { RecordedVoices } from './music/recorded-voices.ts';
-import { MusicPlayer } from './music/music-player.ts';
+import { MusicPlayer, type MusicChange } from './music/music-player.ts';
 import { gameCrossfade, gameScore } from './music/score.ts';
 import { EffectPlayer } from './sfx/effect-player.ts';
 import { gameSounds, pickExtension, SampleBank } from './sfx/sample-bank.ts';
@@ -134,8 +135,7 @@ export class SynthAudio implements AudioPort {
       const decks = new MusicDecks(ctx, output, gameCrossfade());
       const deck = (): AudioNode => decks.input;
       this.#music = new MusicPlayer(ctx, new RecordedVoices(ctx, deck, new ChipVoices(ctx, deck)), gameScore(), decks);
-      this.#music.play(this.#wanted);
-      this.#music.setIntensity(this.#musicIntensity);
+      this.#sound(this.#music);
     };
     const host = globalThis as typeof globalThis & {
       requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number;
@@ -153,10 +153,17 @@ export class SynthAudio implements AudioPort {
     this.#effects?.play(id, opts);
   }
 
-  playMusic(id: MusicId | null): void {
+  playMusic(id: MusicId | null, at: 'beat' | 'bar' = 'beat'): void {
+    if (this.#wanted !== id) this.#musicIntensity = 0;
     this.#wanted = id;
-    this.#music?.play(id);
+    if (this.#music !== null) this.#sound(this.#music, { at });
     if (id !== null && this.#ctx !== null) this.#scheduleMusic(this.#ctx);
+  }
+
+  /** The wanted piece, or the slow one during a pause; the wanted one goes on where it was. */
+  #sound(music: MusicPlayer, change: MusicChange = {}): void {
+    music.play(this.#paused && this.#wanted !== null ? PAUSE_THEME : this.#wanted, change);
+    music.setIntensity(this.#musicIntensity);
   }
 
   get currentMusic(): MusicId | null {
@@ -165,7 +172,7 @@ export class SynthAudio implements AudioPort {
 
   setMusicIntensity(level: number): void {
     this.#musicIntensity = level;
-    this.#music?.setIntensity(level);
+    if (!this.#paused) this.#music?.setIntensity(level);
   }
 
   setThrust(level: number): void {
@@ -177,6 +184,7 @@ export class SynthAudio implements AudioPort {
   setPaused(paused: boolean): void {
     if (this.#paused === paused) return;
     this.#paused = paused;
+    if (this.#music !== null) this.#sound(this.#music, { resume: !paused });
     for (const bus of ['music', 'sfx'] as const) this.#settle(bus);
   }
 
