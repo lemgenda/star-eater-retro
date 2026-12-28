@@ -53,11 +53,14 @@ async function shown(button: string): Promise<void> {
   });
 }
 
+const revoke = vi.fn();
+
 beforeEach(() => {
   loadIndexHtml();
   installDialogs();
   setLocale('en');
-  vi.stubGlobal('URL', Object.assign(URL, { createObjectURL: vi.fn(() => 'blob:picture'), revokeObjectURL: vi.fn() }));
+  revoke.mockClear();
+  vi.stubGlobal('URL', Object.assign(URL, { createObjectURL: vi.fn(() => 'blob:picture'), revokeObjectURL: revoke }));
 });
 
 afterEach(() => {
@@ -97,7 +100,7 @@ describe('a profile in Staff tools', () => {
       expect(text('staff-profile-note')).toContain('This profile is private');
     });
     expect(byId('staff-profile-portrait', HTMLElement).children).toHaveLength(0);
-    expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:picture');
+    expect(revoke).toHaveBeenCalledWith('blob:picture');
   });
 
   it('offers neither for a deleted account', async () => {
