@@ -8,7 +8,6 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { assetManifestSchema } from '../../tooling/asset-manifest.ts';
-import { soundsFileSchema } from '../../js/modules/config/schemas.ts';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 const manifest = assetManifestSchema.parse(JSON.parse(readFileSync(join(ROOT, 'docs', 'assets', 'asset-manifest.json'), 'utf8')));
@@ -34,7 +33,6 @@ const dataDir = join(ROOT, 'data');
 const data = readdirSync(dataDir)
   .filter((name) => name.endsWith('.json'))
   .map((name): unknown => JSON.parse(readFileSync(join(dataDir, name), 'utf8')));
-const sounds = soundsFileSchema.parse(JSON.parse(readFileSync(join(dataDir, 'sounds.json'), 'utf8')));
 
 function filesUnder(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {
@@ -84,12 +82,10 @@ describe('asset manifest', () => {
     for (const name of named) expect(byPath.get(`assets/images/design/${name}.svg`)?.usageStatus, name).toBe('active');
   });
 
-  it('lists every recorded sound in each format of the audio ladder as active', () => {
-    for (const sample of Object.values(sounds.samples)) {
-      for (const rung of sounds.ladder) {
-        expect(byPath.get(`assets/audio/design/${sample.file}.${rung.ext}`)?.usageStatus, sample.file).toBe('active');
-      }
-    }
+  it('keeps the old recordings only for the listening page', () => {
+    const recordings = [...byPath.values()].filter((asset) => asset.category === 'sound-effects');
+    expect(recordings).toHaveLength(75);
+    for (const { path, usageStatus } of recordings) expect(usageStatus, path).toBe(path.endsWith('.mp3') ? 'active' : 'unused');
   });
 
   it('gives the Futuristic and Modern game-mode icons the same names', () => {

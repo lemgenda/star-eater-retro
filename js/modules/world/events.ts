@@ -5,6 +5,7 @@ import type {
   CollectableKind,
   EnemyTypeId,
   RewardId,
+  StrikeId,
 } from '../config/schemas.ts';
 import type { ComponentId, PerkId, PerkOfferReason } from '../config/endless-schema.ts';
 import type { Vec2 } from '../core/vec2.ts';
@@ -83,6 +84,8 @@ export interface GameEvents {
   /** Once per boss: it is nearly beaten (`bossRules.critical`). */
   'boss:critical': { boss: BossId };
   'boss:attack': { boss: BossId; attack: BossAttackId };
+  /** A beam or danger zone can hurt from now on, or a big meteor bursts (presentation only). */
+  'danger:struck': { kind: StrikeId };
   'boss:vulnerable': { boss: BossId; duration: number };
   /** `last`: no other boss of the level is left. */
   'boss:defeated': { boss: BossId; reward: RewardId | null; score: number; pos: Vec2; size: number; last: boolean };

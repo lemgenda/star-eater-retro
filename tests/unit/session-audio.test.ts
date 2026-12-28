@@ -1,8 +1,9 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GameSession } from '../../js/modules/app/game-session.ts';
 import { MusicPlayer } from '../../js/modules/audio/music/music-player.ts';
+import { NO_LOOPS } from '../../js/modules/audio/ship-loops.ts';
 import { SynthAudio } from '../../js/modules/audio/synth-audio.ts';
-import { gameSounds } from '../../js/modules/audio/sfx/sample-bank.ts';
+import { gameSounds } from '../../js/modules/audio/sfx/sound-library.ts';
 import { SOUND_IDS } from '../../js/modules/config/schemas.ts';
 import { OfflineLeaderboard } from '../../js/modules/leaderboard/http-leaderboard.ts';
 import { LeaderboardService } from '../../js/modules/leaderboard/leaderboard-service.ts';
@@ -11,7 +12,6 @@ import { loadMeta } from '../../js/modules/persistence/meta-progress.ts';
 import { MemoryStore, VersionedStorage } from '../../js/modules/persistence/storage-port.ts';
 import { NO_INPUT, type World } from '../../js/modules/world/types.ts';
 import { config } from '../helpers/world.ts';
-import { logRecords } from '../setup.ts';
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -124,8 +124,7 @@ function fakeAudioContext(calls: string[]): unknown {
     createBufferSource = (): unknown => node('noise');
     createBiquadFilter = (): unknown => node('filter');
     createPeriodicWave = (): unknown => ({});
-    createBuffer = (): unknown => ({ getChannelData: () => new Float32Array(8000) });
-    decodeAudioData = (): Promise<unknown> => Promise.resolve({ duration: 3 });
+    createBuffer = (): unknown => ({ getChannelData: () => new Float32Array(8000), copyToChannel: () => undefined });
     resume = (): Promise<void> => {
       calls.push('resume');
       return Promise.resolve();
@@ -146,8 +145,8 @@ describe('SynthAudio', () => {
     expect(calls).toEqual([]);
     await audio.unlock();
     for (const id of SOUND_IDS) audio.play(id);
-    expect(calls.filter((c) => c === 'noise.start').length).toBeGreaterThan(0);
-    expect(calls.filter((c) => c === 'osc.start').length).toBeGreaterThan(0);
+    // As many as may sound at once.
+    expect(calls.filter((c) => c === 'noise.start')).toHaveLength(32);
     audio.setMuted(true);
     audio.setVolume('music', 0.2);
   });
@@ -206,34 +205,22 @@ describe('SynthAudio', () => {
     intensity.mockRestore();
   });
 
-  it('plays recordings once loaded, loops the engine and stops everything while the page is hidden', async () => {
+  it('keeps the engine going and stops everything while the page is hidden', async () => {
     const calls: string[] = [];
     vi.stubGlobal('AudioContext', fakeAudioContext(calls));
-    vi.stubGlobal('fetch', () => Promise.resolve(new Response(new ArrayBuffer(8))));
-    const audio = new SynthAudio((mime) => mime.includes('opus'));
+    const audio = new SynthAudio();
     await audio.unlock();
-    audio.play('enemy-die');
-    expect(calls.filter((c) => c === 'noise.start')).toHaveLength(1);
-    await vi.waitFor(() => {
-      calls.length = 0;
-      audio.play('ui-click');
-      expect(calls.filter((c) => c === 'osc.start')).toHaveLength(0);
-    });
+    const starts = (): number => calls.filter((c) => c === 'noise.start').length;
+    audio.setLoops({ ...NO_LOOPS, engine: 0.8 });
+    audio.setLoops({ ...NO_LOOPS, engine: 0.2 });
+    expect(starts()).toBe(1);
     calls.length = 0;
-    for (let i = 0; i < 5; i++) audio.play('collectable-bomb');
-    audio.play('player-die');
-    expect(calls.filter((c) => c === 'noise.start')).toHaveLength(2);
-    audio.setThrust(0.8);
-    audio.setThrust(0.2);
-    expect(calls.filter((c) => c === 'noise.start')).toHaveLength(3);
     audio.setHidden(true);
     audio.setHidden(true);
     audio.play('enemy-die');
-    audio.setThrust(1);
+    audio.setLoops({ ...NO_LOOPS, shield: 1 });
     await audio.unlock();
-    expect(calls.filter((c) => c === 'suspend')).toHaveLength(1);
-    expect(calls.filter((c) => c === 'noise.start')).toHaveLength(3);
-    expect(calls).not.toContain('resume');
+    expect(calls).toEqual(['suspend']);
     audio.setHidden(false);
     expect(calls.at(-1)).toBe('resume');
   });
@@ -271,7 +258,7 @@ describe('SynthAudio', () => {
       }
     });
     const { pause, preview } = gameSounds().mix;
-    const audio = new SynthAudio(() => false);
+    const audio = new SynthAudio();
     audio.setVolume('music', 0.2);
     audio.setVolume('sfx', 0.02);
     await audio.unlock();
@@ -287,23 +274,6 @@ describe('SynthAudio', () => {
     expect(targets).toEqual([[0.6, 0], [0.02, 0]]);
   });
 
-  it('keeps the synthesised effects when no recording format is playable or loads', async () => {
-    const calls: string[] = [];
-    vi.stubGlobal('AudioContext', fakeAudioContext(calls));
-    vi.stubGlobal('fetch', () => Promise.resolve(new Response(null, { status: 404 })));
-    const audio = new SynthAudio((mime) => mime === 'audio/mpeg');
-    await audio.unlock();
-    await vi.waitFor(() => {
-      expect(logRecords.some((r) => r.event === 'audio.sampleFailed')).toBe(true);
-    });
-    audio.play('ui-click');
-    expect(calls).toContain('osc.start');
-    const none = new SynthAudio(() => false);
-    await none.unlock();
-    none.play('ui-click');
-    expect(logRecords.some((r) => r.event === 'audio.noSampleFormat')).toBe(true);
-  });
-
   it('degrades to silence where Web Audio is missing', async () => {
     vi.stubGlobal('AudioContext', undefined);
     const audio = new SynthAudio();
@@ -311,7 +281,7 @@ describe('SynthAudio', () => {
     audio.play('ui-click');
     audio.playMusic('level');
     audio.setMusicIntensity(1);
-    audio.setThrust(1);
+    audio.setLoops({ ...NO_LOOPS, engine: 1 });
     audio.setPaused(true);
     audio.setPaused(false);
   });

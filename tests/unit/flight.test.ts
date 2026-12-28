@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import gameJson from '../../data/game.json';
-import { engineLevel } from '../../js/modules/audio/engine-level.ts';
 import { gameFileSchema } from '../../js/modules/config/schemas.ts';
 import { playerSystem } from '../../js/modules/player/player-system.ts';
 import { NO_INPUT, type InputSnapshot, type World } from '../../js/modules/world/types.ts';
@@ -82,14 +81,6 @@ describe('flight model', () => {
     w.player.warped = 5;
     hold(w, { moveX: 1 }, 0.5);
     expect(w.player.vel.x).toBeLessThan(0);
-  });
-
-  it('drives the engine sound from thrust, not speed', () => {
-    const w = flying();
-    w.player.vel = { x: 300, y: 0 };
-    expect(engineLevel(w)).toBe(0);
-    w.player.thrust = 0.6;
-    expect(engineLevel(w)).toBe(0.6);
   });
 
   it('rejects a wall bounce above 1 in the config', () => {

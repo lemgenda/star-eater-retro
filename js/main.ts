@@ -4,7 +4,7 @@
  */
 import '../css/main.css';
 import { playerNameSchema } from '../shared/leaderboard-contract.ts';
-import { CHIP_SOUND_STYLES, type VisualStyleId } from '../shared/visual-styles.ts';
+import type { VisualStyleId } from '../shared/visual-styles.ts';
 import { Autopilot } from './modules/app/autopilot.ts';
 import { readDevOptions } from './modules/app/dev-options.ts';
 import { GameSession } from './modules/app/game-session.ts';
@@ -12,7 +12,9 @@ import { connectHaptics, deviceVibrate } from './modules/app/haptics.ts';
 import { presentSettings } from './modules/app/settings-presenter.ts';
 import { connectAudio } from './modules/audio/audio-director.ts';
 import { LevelMusic } from './modules/audio/level-music.ts';
-import { engineLevel } from './modules/audio/engine-level.ts';
+import { gameSounds } from './modules/audio/sfx/sound-library.ts';
+import { NO_LOOPS, shipLoops } from './modules/audio/ship-loops.ts';
+import { connectUiSounds } from './modules/audio/ui-sounds.ts';
 import { soundAllowed } from './modules/audio/autoplay.ts';
 import { MENU_THEME, playWhile, unlockOnFirstGesture, WINNER_THEME } from './modules/audio/menu-music.ts';
 import { SynthAudio } from './modules/audio/synth-audio.ts';
@@ -138,6 +140,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
   if (dev.invincible) logger.info('dev.invincible', { ranked: false });
   if (dev.startLevel !== null) logger.info('dev.startLevel', { level: dev.startLevel, ranked: false });
   const audio = new SynthAudio();
+  connectUiSounds(audio);
   unlockOnFirstGesture(audio, document);
   const leaderboard = new LeaderboardService(url === '' ? new OfflineLeaderboard() : new HttpLeaderboard(url), storage);
   const sprites = new SpriteCache();
@@ -202,9 +205,8 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     },
     saveProfile: (style) => accountBar?.saveProfile({ visualStyle: style }) ?? Promise.resolve(),
     prepare: (style) => renderer.prepare(style),
-    shown: (style) => {
+    shown: () => {
       renderer.requestWeapons();
-      audio.setChipSounds(CHIP_SOUND_STYLES.includes(style));
       scenes.prepareIntro();
       accountBar?.restyle();
       footlocker.render();
@@ -950,14 +952,14 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
         levelMusic.follow(world);
       }
       if (redraw.due(now, frozen, renderer.dirty)) renderer.render(world, frozen ? 1 : alpha, frozen ? 0 : frameDt);
-      audio.setThrust(frozen || world === null ? 0 : engineLevel(world));
+      audio.setLoops(frozen || world === null ? NO_LOOPS : shipLoops(world, gameSounds().hullAlarm));
       cutscene.sync(scenes.covers(world) ? null : world, frozen);
       notice.sync(frozen ? 0 : frameDt);
       parallax.update(world);
     },
     fault(error) {
       logger.error('loop.fault', errorContext(error));
-      audio.setThrust(0);
+      audio.setLoops(NO_LOOPS);
       audio.playMusic(null);
       showFatal('error.crash');
     },

@@ -3,6 +3,7 @@
   "entry": [
     "js/above-the-fold.ts",
     "js/modules/audio/music/tick-worker.ts",
+    "js/modules/audio/sfx/sound-worker.ts",
     "server/leaderboard/src/worker.ts",
     "scripts/*.ts",
     "sandbox/*.ts",

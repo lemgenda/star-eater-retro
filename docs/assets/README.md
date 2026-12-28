@@ -55,8 +55,8 @@ share).
 
 | Usage status | Files | Note |
 | --- | ---: | --- |
-| active | 627 | |
-| unused | 14 | |
+| active | 577 | |
+| unused | 64 | 50 of them are the Opus and AAC copies of the old sounds |
 | referenced | 32 | |
 | duplicate | 1 | |
 

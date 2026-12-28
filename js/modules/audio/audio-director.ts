@@ -1,33 +1,13 @@
 /**
  * The one audio event map: domain events to sounds and music (design spec
- * Section 17). Each sound keeps one meaning in every style; a style may
- * only swap how it sounds (Retro plays the synth patches, Stage 9).
+ * Section 17). Each sound keeps one meaning, in every style.
  */
-import type { BossAttackId, CollectableKind } from '../config/schemas.ts';
+import type { CollectableKind } from '../config/schemas.ts';
 import type { EventBus } from '../core/event-bus.ts';
 import type { GameEvents, PowerUpId } from '../world/events.ts';
 import type { PowerStatus } from '../world/types.ts';
 import type { AudioPort } from './audio-port.ts';
 import type { MusicId, SoundId } from '../config/schemas.ts';
-
-const BOSS_ATTACK_SOUND: Readonly<Partial<Record<BossAttackId, SoundId>>> = {
-  meteorSpread: 'boss-meteor',
-  bigMeteor: 'boss-meteor',
-  orbitalStrike: 'boss-laser-charge',
-  rotatingLasers: 'boss-laser-charge',
-  cosmicRay: 'boss-laser-charge',
-  voidBlast: 'boss-laser-charge',
-  blackHole: 'boss-laser-charge',
-  laserGrid: 'boss-laser-fire',
-  reaperSweep: 'boss-laser-fire',
-  tentacleWhip: 'boss-laser-fire',
-  skullBarrage: 'boss-spread-fire',
-  deathSpiral: 'boss-spread-fire',
-  missileBarrage: 'boss-spread-fire',
-  toxicClouds: 'boss-toxic-release',
-  acidRain: 'boss-toxic-release',
-  summon: 'boss-summon',
-};
 
 const COLLECT_SOUND: Readonly<Record<CollectableKind, SoundId>> = {
   goldStar: 'player-collect-star',
@@ -36,26 +16,26 @@ const COLLECT_SOUND: Readonly<Record<CollectableKind, SoundId>> = {
   purpleStar: 'collectable-purple',
   redRocket: 'collectable-life',
   azureBomb: 'collectable-bomb',
-  starBlaster: 'player-powerup',
-  bullet: 'player-collect-star',
-  ammoStorage: 'collectable-life',
-  bulletPack: 'player-collect-star',
-  weldingSet: 'collectable-life',
-  hullPlate: 'player-powerup',
-  shieldUpgrade: 'player-powerup',
-  batteryPack: 'player-collect-star',
-  batteryBank: 'collectable-life',
-  saveToken: 'player-powerup',
-  loadToken: 'player-powerup',
-  pilotToken: 'player-powerup',
-  structuralElement: 'player-powerup',
-  armourPlate: 'player-powerup',
-  shieldGenerator: 'player-powerup',
-  engineParts: 'player-powerup',
-  starEnergy: 'collectable-life',
-  alienLaser: 'player-powerup',
+  starBlaster: 'weapon-unlocked',
+  bullet: 'ammo-pickup',
+  ammoStorage: 'capacity-up',
+  bulletPack: 'ammo-pickup',
+  weldingSet: 'part-pickup',
+  hullPlate: 'part-pickup',
+  shieldUpgrade: 'part-pickup',
+  batteryPack: 'energy-pickup',
+  batteryBank: 'capacity-up',
+  saveToken: 'token-pickup',
+  loadToken: 'token-pickup',
+  pilotToken: 'token-pickup',
+  structuralElement: 'part-pickup',
+  armourPlate: 'part-pickup',
+  shieldGenerator: 'part-pickup',
+  engineParts: 'part-pickup',
+  starEnergy: 'energy-pickup',
+  alienLaser: 'weapon-unlocked',
   present: 'player-collect-star',
-  nickToken: 'player-powerup',
+  nickToken: 'token-pickup',
 };
 
 /** A combo chime plays each time the combo reaches a multiple of this. */
@@ -103,10 +83,10 @@ export function connectAudio(events: EventBus<GameEvents>, audio: AudioPort, mus
       audio.play('shield-block');
     }),
     // Endless hits: a block while the shield holds, a hit once the hull takes it.
-    // Beams and hazards burn every tick, so they stay silent here.
+    // Beams and hazards burn every tick: a sizzle that may repeat (`gap`).
     events.on('player:damaged', (e) => {
-      if (e.source === 'beam' || e.source === 'hazard') return;
-      audio.play(e.shield > 0 ? 'shield-block' : 'player-hit', { volume: 0.8 });
+      if (e.source === 'beam' || e.source === 'hazard') audio.play('player-burn');
+      else audio.play(e.shield > 0 ? 'shield-block' : 'player-hit', { volume: 0.8 });
     }),
     events.on('scrap:collected', () => {
       audio.play('scrap-pickup', { volume: 0.5 });
@@ -137,8 +117,27 @@ export function connectAudio(events: EventBus<GameEvents>, audio: AudioPort, mus
     events.on('shot:deflected', () => {
       audio.play('shield-block', { volume: 0.35, rate: 1.8 });
     }),
-    events.on('enemy:killed', () => {
-      audio.play('enemy-die');
+    // A hit on a boss has its own sound (boss:damaged).
+    events.on('shot:hit', (e) => {
+      if (e.target !== 'boss') audio.play('shot-hit');
+    }),
+    events.on('enemy:killed', (e) => {
+      audio.play(e.type.startsWith('destroyer.') ? 'enemy-die-big' : 'enemy-die');
+    }),
+    events.on('component:raised', () => {
+      audio.play('part-raised');
+    }),
+    events.on('wave:started', () => {
+      audio.play('wave-start');
+    }),
+    events.on('wave:cleared', () => {
+      audio.play('wave-cleared');
+    }),
+    events.on('perk:offered', () => {
+      audio.play('perk-offer');
+    }),
+    events.on('perk:chosen', () => {
+      audio.play('perk-chosen');
     }),
     events.on('powerup:changed', (e) => {
       const before = power.get(e.id);
@@ -168,11 +167,13 @@ export function connectAudio(events: EventBus<GameEvents>, audio: AudioPort, mus
       audio.play('boss-hit');
     }),
     events.on('boss:attack', (e) => {
-      const sound = BOSS_ATTACK_SOUND[e.attack];
-      if (sound !== undefined) audio.play(sound);
+      audio.play(`attack.${e.attack}`);
     }),
-    events.on('warp:countdown', () => {
-      audio.play('boss-warp');
+    events.on('danger:struck', (e) => {
+      audio.play(`strike.${e.kind}`);
+    }),
+    events.on('boss:critical', () => {
+      audio.play('boss-critical');
     }),
     events.on('boss:phase', (e) => {
       if (e.phase > 1) audio.play('boss-phase');

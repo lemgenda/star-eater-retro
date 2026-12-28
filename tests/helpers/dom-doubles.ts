@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { vi } from 'vitest';
 import type { AudioPort } from '../../js/modules/audio/audio-port.ts';
+import type { LoopLevels } from '../../js/modules/audio/sfx/loop-player.ts';
 import type { MusicId, SoundId } from '../../js/modules/config/schemas.ts';
 
 /** Load the real index.html body into the jsdom document. */
@@ -118,16 +119,13 @@ export class RecordingAudio implements AudioPort {
   setHidden(hidden: boolean): void {
     this.hidden.push(hidden);
   }
-  readonly thrust: number[] = [];
-  setThrust(level: number): void {
-    this.thrust.push(level);
+  readonly loops: LoopLevels[] = [];
+  setLoops(levels: LoopLevels): void {
+    this.loops.push(levels);
   }
   readonly settings: string[] = [];
   setMuted(muted: boolean): void {
     this.settings.push(`muted:${String(muted)}`);
-  }
-  setChipSounds(chip: boolean): void {
-    this.settings.push(`chip:${String(chip)}`);
   }
   setVolume(bus: string, value: number): void {
     this.settings.push(`${bus}:${String(value)}`);

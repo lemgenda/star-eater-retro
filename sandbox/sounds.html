@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' __CONNECT_SRC__; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,">
+<title>Sounds of the game</title>
+<link rel="stylesheet" href="./sounds.css">
+<script type="module" src="./sounds.ts"></script>
+</head>
+<body>
+<main class="sounds">
+  <h1>Sounds of the game</h1>
+  <p>Press a name to hear the sound as the game plays it. "Old" plays the recording it replaces. Sounds that go on play until you press them again.</p>
+  <div class="sounds-bar">
+    <label for="sounds-volume">Volume of the effects</label>
+    <input id="sounds-volume" type="range" min="0" max="100" value="50">
+    <button type="button" id="sounds-stop">Stop all</button>
+  </div>
+  <div id="sounds-groups"></div>
+  <section aria-labelledby="sounds-wishes-title">
+    <h2 id="sounds-wishes-title">To be changed</h2>
+    <p>Tick "Change" beside a sound and it stands here. Copy the list and add what you would like instead.</p>
+    <label for="sounds-wishes">Marked sounds</label>
+    <textarea id="sounds-wishes" rows="6" readonly></textarea>
+  </section>
+</main>
+</body>
+</html>

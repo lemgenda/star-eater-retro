@@ -591,6 +591,13 @@ export const gameFileSchema = z.object({
 
 // ---------------------------------------------------------------- sound effects
 
+/** What can strike after a warning: the danger zones, the beams and the big meteor that bursts. */
+export const STRIKE_IDS = [
+  'orbital', 'sweep', 'laserLane', 'toxicCloud', 'acidDrop', 'tentacle', 'voidBlast', 'blackHole',
+  'enemy', 'rotLaser', 'cosmicRay', 'bigMeteor',
+] as const;
+export type StrikeId = (typeof STRIKE_IDS)[number];
+
 /** Sound effect ids (design spec Section 17). */
 export const SOUND_IDS = [
   'player-collect-star',
@@ -600,63 +607,123 @@ export const SOUND_IDS = [
   'collectable-life',
   'collectable-bomb',
   'collectable-expire',
-  'combo-up',
   'collectable-rare',
-  'boss-hit',
+  'collectable-refused',
+  'ammo-pickup',
+  'energy-pickup',
+  'part-pickup',
+  'part-raised',
+  'capacity-up',
+  'token-pickup',
+  'scrap-pickup',
+  'weapon-unlocked',
+  'combo-up',
+  'player-blaster',
+  'player-beam',
+  'beam-locked',
+  'shot-hit',
   'player-hit',
+  'player-burn',
   'player-die',
+  'power-up-shield',
   'shield-block',
+  'shield-down',
+  'power-up-ion-pulse',
+  'power-up-radar',
+  'power-up-ready',
+  'star-power-end',
+  'mastery-badge',
   'enemy-spawn',
   'enemy-ram',
   'enemy-shoot',
   'enemy-laser',
   'enemy-die',
+  'enemy-die-big',
   'enemy-frozen',
-  'power-up-shield',
-  'power-up-ion-pulse',
-  'power-up-radar',
-  'power-up-ready',
-  'star-power-end',
-  'player-blaster',
-  'player-beam',
-  'beam-locked',
-  'shield-down',
-  'scrap-pickup',
-  'mastery-badge',
-  'collectable-refused',
   'boss-intro',
-  'boss-laser-charge',
-  'boss-laser-fire',
-  'boss-meteor',
-  'boss-spread-fire',
-  'boss-toxic-release',
-  'boss-summon',
+  'boss-hit',
   'boss-phase',
+  'boss-critical',
   'boss-vulnerable',
   'boss-explode',
+  'wave-start',
+  'wave-cleared',
+  'perk-offer',
+  'perk-chosen',
   'ui-level-up',
   'ui-unlock',
   'ui-checkpoint',
-  'boss-warp',
   'ui-game-over',
   'ui-click',
   'ui-metal-click',
+  'ui-hover',
+  'ui-tab',
+  'ui-switch',
+  'ui-slide',
+  'ui-open',
+  'ui-close',
+  // A boss attack begins; what strikes after its warning.
+  ...BOSS_ATTACK_IDS.map((id) => `attack.${id}` as const),
+  ...STRIKE_IDS.map((id) => `strike.${id}` as const),
 ] as const;
-const soundIdSchema = z.enum(SOUND_IDS);
+export type SoundId = (typeof SOUND_IDS)[number];
 
-const audioFileName = z.string().regex(/^[a-z0-9-]+$/);
+/** Sounds that go on for as long as something does. */
+export const LOOP_IDS = ['engine', 'brake', 'shield', 'beam', 'alarm'] as const;
+export type LoopId = (typeof LOOP_IDS)[number];
 
-const sampleSchema = z.object({
-  file: audioFileName,
-  gain: z.number().positive().max(4),
-  maxSeconds: positive.optional(),
-  maxVoices: z.int().min(1).max(8).optional(),
+const hertz = z.number().min(20).max(20_000);
+
+/** One voice of an old sound chip: a pulse, a stepped triangle or noise. */
+const chipVoiceSchema = z.object({
+  wave: z.enum(['pulse', 'triangle', 'noise', 'metal']),
+  /** Share of the time a pulse is up: 0.5 is hollow, 0.125 thin. */
+  duty: z.number().min(0.05).max(0.5).default(0.5),
+  /** Pitches played one after the other, `step` seconds each; the last one stays. For noise the speed of its steps. */
+  hz: z.array(hertz).min(1),
+  step: positive.default(0.05),
+  /** The pitch slides to this many times itself by the end. */
+  slide: positive.default(1),
+  /** Seconds after the start of the sound. */
+  at: nonNegative.default(0),
+  length: positive,
+  level: z.number().positive().max(2).default(1),
+  attack: positive.default(0.002),
+  /** Share of the length at full level before it fades. */
+  hold: z.number().min(0).max(1).default(0),
+  /** How steeply it fades: 1 is even, more is quicker at first; 0 does not fade. */
+  fade: nonNegative.default(1.5),
+  /** Swings a second, and how far in half tones. */
+  vibrato: z.tuple([positive, positive]).optional(),
+  /** Dulls everything above this pitch; slides to `cutTo`. */
+  cut: hertz.default(6000),
+  cutTo: hertz.optional(),
 });
+export type ChipVoice = z.infer<typeof chipVoiceSchema>;
+
+const effectSchema = z.object({
+  /** Highest swing of the finished sound, 0 to 1. */
+  peak: z.number().positive().max(1),
+  /** How many copies may overlap; the oldest fades out. */
+  copies: z.int().min(1).max(8).default(2),
+  /** Seconds before the same sound may start again. */
+  gap: positive.default(0.03),
+  voices: z.array(chipVoiceSchema).min(1),
+});
+export type EffectDef = z.infer<typeof effectSchema>;
+
+const loopSchema = z.object({
+  peak: z.number().positive().max(1),
+  /** Seconds of one round. */
+  length: positive,
+  voices: z.array(chipVoiceSchema).min(1),
+});
+export type LoopDef = z.infer<typeof loopSchema>;
 
 export const soundsFileSchema = z.object({
-  /** Format ladder, best first: the first one the browser can play is used. */
-  ladder: z.array(z.object({ ext: z.string().regex(/^[a-z0-9]+$/), mime: z.string().min(1) })).min(1),
   fadeOut: positive,
+  /** Below this share of the hull the alarm sounds (Survival). */
+  hullAlarm: z.number().min(0).max(1),
   /** Levels while the game is paused (design spec Section 17). */
   mix: z.object({
     /** The most either bus plays at in the pause. */
@@ -666,8 +733,8 @@ export const soundsFileSchema = z.object({
     /** Seconds a slider moved in the pause is heard at its real level. */
     preview: positive,
   }),
-  samples: z.partialRecord(soundIdSchema, sampleSchema),
-  thrust: z.object({ file: audioFileName, gain: z.number().positive().max(4) }),
+  effects: z.record(z.enum(SOUND_IDS), effectSchema),
+  loops: z.record(z.enum(LOOP_IDS), loopSchema),
 });
 
 // ---------------------------------------------------------------- music
@@ -753,5 +820,4 @@ export type MusicId = z.infer<typeof musicIdSchema>;
 export type Wave = (typeof WAVES)[number];
 export type InstrumentDef = z.infer<typeof instrumentSchema>;
 export type MusicFile = z.infer<typeof musicFileSchema>;
-export type SoundId = z.infer<typeof soundIdSchema>;
 export type SoundsFile = z.infer<typeof soundsFileSchema>;
