@@ -119,10 +119,11 @@ tiles and space objects are WebP, an approved exception to the vector-only rule
 that covers no other Modern artwork. The full SVG/CSS-only world-renderer
 contract is Phase 3 of `docs/implementation-plan.md`.
 
-`assets/images/styles/futuristic/` contains 269 files, including 44 single HUD
-elements, five rank icons, seven game-mode icons, five mission icons, 25 hangar
-images, 18 space objects, backgrounds, boss/enemy art, player/Xmas ship art and
-VFX. The registry maps 21 boss/enemy sprites, 26 collectables, four boss
+`assets/images/styles/futuristic/` contains 273 files, including 44 single HUD
+elements, five rank icons, four role icons, seven game-mode icons, five mission
+icons, 25 hangar images, 18 space objects, backgrounds, boss/enemy art,
+player/Xmas ship art and VFX.
+The registry maps 21 boss/enemy sprites, 26 collectables, four boss
 projectile and four enemy shot sheets, eight enemy beams and two explosion
 strips to logical IDs, and `js/modules/render/boss-attack-sprites.ts` maps the
 13 boss effects; six player/Xmas chassis sheets are loaded by production and
