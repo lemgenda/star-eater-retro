@@ -14,7 +14,8 @@ import * as santa from './routes/santa.ts';
 import * as stats from './routes/stats.ts';
 import * as staff from './routes/staff.ts';
 import { submitScore } from './routes/submit-score.ts';
-import { corsHeaders, withHeaders } from './services/cors.ts';
+import { crossSiteCookie } from './accounts/sessions.ts';
+import { corsHeaders, isCrossSite, withHeaders } from './services/cors.ts';
 import { errorResponse, HttpError } from './services/http.ts';
 import { clientIp, ipHash } from './services/ip-hash.ts';
 import { splitApiPath } from './services/api-path.ts';
@@ -144,5 +145,7 @@ export async function handle(request: Request, deps: Deps, allowed: readonly str
       response = errorResponse(new HttpError(500, 'internal', 'Internal error'));
     }
   }
-  return withHeaders(response, cors);
+  const cookie = response.headers.get('set-cookie');
+  if (cookie === null || !isCrossSite(request)) return withHeaders(response, cors);
+  return withHeaders(response, { ...cors, 'set-cookie': crossSiteCookie(cookie) });
 }

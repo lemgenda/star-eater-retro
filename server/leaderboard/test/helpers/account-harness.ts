@@ -9,7 +9,9 @@ import { SESSION_COOKIE } from '../../src/accounts/sessions.ts';
 import { handle } from '../../src/router.ts';
 import { freshDb, testDeps, type FakeD1, type TestDeps } from './sql-fake.ts';
 
+/** The page and the API; a test may move the page to another site. */
 const ORIGIN = 'https://game.example';
+export const OTHER_SITE = 'https://pilot.github.io';
 /** Password proofs as the browser sends them (43 base64url characters). */
 export const PASSWORD = 'correct-horse-battery-staple-proof---------';
 export const WRONG_PASSWORD = 'not-the-password-proof---------------------';
@@ -37,6 +39,8 @@ export interface Harness {
   readonly deps: TestDeps;
   readonly outbox: Outbox;
   cookie: string;
+  /** Where the page is served from. */
+  origin: string;
   call(method: string, path: string, body?: unknown, ip?: string): Promise<Response>;
   /** Register, set up and sign in; the jar then holds a full session. */
   signUp(email?: string, nickname?: string): Promise<void>;
@@ -58,11 +62,12 @@ export async function harness(): Promise<Harness> {
     deps,
     outbox,
     cookie: '',
+    origin: ORIGIN,
     async call(method, path, body, ip = '203.0.113.7') {
-      const headers = new Headers({ 'content-type': 'application/json', origin: ORIGIN, 'cf-connecting-ip': ip });
+      const headers = new Headers({ 'content-type': 'application/json', origin: h.origin, 'cf-connecting-ip': ip });
       if (h.cookie !== '') headers.set('cookie', h.cookie);
       const init: RequestInit = body === undefined ? { method, headers } : { method, headers, body: JSON.stringify(body) };
-      const res = await handle(new Request(`${ORIGIN}/api/v1${path}`, init), deps, [ORIGIN]);
+      const res = await handle(new Request(`${ORIGIN}/api/v1${path}`, init), deps, [ORIGIN, OTHER_SITE]);
       const set = res.headers.get('set-cookie');
       if (set !== null) {
         const value = /^__Host-session=([^;]*)/.exec(set)?.[1] ?? '';

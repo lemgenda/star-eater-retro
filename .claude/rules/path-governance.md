@@ -9,7 +9,8 @@
   a URL to an asset in TypeScript uses
   `new URL('../relative/path', import.meta.url)` so Vite fingerprints it.
 - **API origin.** The leaderboard and accounts origin comes only from
-  `VITE_LEADERBOARD_URL` at build time; never hard-code a host.
+  `VITE_LEADERBOARD_URL` at build time; never hard-code a host. The dev server
+  reads it from `.env.development`.
 - **Config and scripts.** Resolve from the file's own location
   (`import.meta.dirname` in `vite.config.ts` and `eslint.config.ts`,
   `$(dirname "$0")` in shell). Claude Code hooks run from

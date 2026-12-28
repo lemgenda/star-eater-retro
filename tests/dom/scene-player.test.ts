@@ -140,6 +140,27 @@ describe('scene player', () => {
     expect(await shown).toBe(true);
   });
 
+  it('holds the last picture until the next film runs, so the game never shows between them', async () => {
+    vi.spyOn(HTMLMediaElement.prototype, 'play').mockResolvedValue();
+    const { scenes, root, screen } = player('futuristic');
+    document.querySelector<HTMLElement>('#before')?.focus();
+    const first = scenes.play('theMachine-intro', null, () => true);
+    const one = screen.querySelector('video');
+    one?.dispatchEvent(new Event('playing'));
+    one?.dispatchEvent(new Event('ended'));
+    expect(await first).toBe(true);
+    expect([root.hidden, [...screen.children]]).toEqual([false, [one]]);
+
+    const second = scenes.play('skullReaper-intro', null);
+    const two = screen.lastElementChild;
+    expect([root.hidden, [...screen.children]]).toEqual([false, [one, two]]);
+    two?.dispatchEvent(new Event('playing'));
+    expect([...screen.children]).toEqual([two]);
+    two?.dispatchEvent(new Event('ended'));
+    expect(await second).toBe(true);
+    expect([root.hidden, screen.children.length, document.activeElement?.id]).toEqual([true, 0, 'before']);
+  });
+
   it('gives up a film that does not start, fails or is refused, so the game goes on', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     try {

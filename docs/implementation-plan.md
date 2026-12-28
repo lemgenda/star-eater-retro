@@ -782,7 +782,8 @@ Steps:
       2026-12-27; v0.96.0).
 - [x] Tokens as gifts from Staff tools: admins only, all four kinds, one at a
       time (owner, 2026-12-27; v0.96.0). Each gift goes into the staff log and
-      never exceeds what a player may hold.
+      never exceeds what a player may hold. Since v0.99.0 also to the admin's own
+      account (owner, 2026-12-28); other admins still get none.
 - [x] After a blow that takes a boss from above 5 % to 0, the last stand and the
       fall play one after the other (owner, 2026-12-27; v0.96.0).
 
@@ -848,6 +849,12 @@ sliders, and mute exist.
       to 5 % too. A player with less than 5 % keeps their own volume.
 - [x] **A3. Present players** keep the volume they have. In the pause the 5 %
       count for them as well. The new 20 % and 50 % apply to new players.
+- [x] **A5. Style of the music (2026-12-28).** Fast techno, after the track the
+      owner named ("No Copyright Techno Music, Very Fast", UFM Instrumental,
+      YouTube `dKYiLzbR9xE`): slower or faster and more or less intense with each
+      theme. Only the style: its licence allows the track behind videos and
+      forbids taking it into, or adapting it for, other music. Every note is
+      written for the game.
 - [x] **A4. Place of the music display.** Large in the hangar and beside the
       volume sliders, small in the cockpit during play only where it has room.
       The preview of step 4 shows whether a phone has any.
@@ -1002,7 +1009,15 @@ it. Then Survival. Version 1.0 follows after both. The open points of the owner
 - [x] Not tested on iPhone, iPad and Safari: the manual says so, and the game
       asks there before it starts (v0.98.0).
 - [x] The opening film also plays after a refresh on a computer (v0.98.0).
-- [ ] A licence statement for the owner's own pictures, films and sounds.
+- [x] Sign-in, saves and high scores also from GitHub Pages and the local dev
+      server (owner, 2026-12-28; v0.99.0). Not in Safari.
+- [x] No glimpse of the game between the films of several bosses (v0.99.0).
+- [x] The pause says why a practice run cannot be saved (v0.99.0).
+- [x] A licence statement for the owner's own pictures and films: all rights
+      reserved (owner, 2026-12-28; `docs/assets/asset-licensing.md`). The sounds
+      need none, because step 6 of 5.1 deletes them.
+- [x] No film contains stock material of Canva, and no picture of somebody else
+      was used as a template for Gemini (owner, 2026-12-28).
 - [ ] When the rules of Survival are final: a list of them for the owner, then
       `scripts/headless_bridge.mjs` rebuilt so that the AI model trains on the
       real game, not on a copy of its rules (owner, 2026-12-28).

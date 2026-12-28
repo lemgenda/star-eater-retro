@@ -152,7 +152,8 @@ export async function changeRank(ctx: AuthContext): Promise<Response> {
 export async function giftToken(ctx: AuthContext): Promise<Response> {
   const actor = await requireStaff(ctx, 'manageUsers');
   const row = await target(ctx);
-  assertOutranks(actor, row);
+  // An admin may give tokens to their own account; every other action there stays refused.
+  if (row.id !== actor.user.id) assertOutranks(actor, row);
   const { token } = await parse(ctx.request, tokenGiftSchema);
   if (row.status !== 'active') throw new HttpError(409, 'conflict', 'Only active accounts get tokens');
   const now = ctx.deps.now();

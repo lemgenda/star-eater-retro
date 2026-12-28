@@ -42,6 +42,8 @@ export class ScenePlayer {
   #stop: ((shown: Shown) => void) | null = null;
   /** When the picture of this scene came up; Infinity until then. */
   #began = Infinity;
+  /** Had the focus before the first of the scenes that follow each other. */
+  #focused: Element | null = null;
 
   constructor(options: ScenePlayerOptions) {
     this.#o = options;
@@ -66,9 +68,13 @@ export class ScenePlayer {
     this.#stop?.(true);
   }
 
-  async play(id: SceneId, caption: SceneCaption | null): Promise<Shown> {
+  /**
+   * `follows` is asked at the end: with another scene waiting, the last picture
+   * stays until that one has its own, so the game never shows between them.
+   */
+  async play(id: SceneId, caption: SceneCaption | null, follows: () => boolean = () => false): Promise<Shown> {
     const { root, screen, kicker, title, sub } = this.#o;
-    const focused = document.activeElement;
+    if (root.hidden) this.#focused = document.activeElement;
     setText(kicker, caption?.kicker ?? '');
     setText(title, caption?.title ?? '');
     setText(sub, caption?.sub ?? '');
@@ -81,14 +87,18 @@ export class ScenePlayer {
       return false;
     } finally {
       this.#stop = null;
-      root.hidden = true;
-      screen.replaceChildren();
-      if (focused instanceof HTMLElement) focused.focus({ preventScroll: true });
+      if (!follows()) {
+        root.hidden = true;
+        screen.replaceChildren();
+        if (this.#focused instanceof HTMLElement) this.#focused.focus({ preventScroll: true });
+        this.#focused = null;
+      }
     }
   }
 
-  /** The picture is there: only now the scene covers the page. */
-  #reveal(): void {
+  /** The picture is there: only now the scene covers the page, or the scene before it goes. */
+  #reveal(picture: HTMLElement): void {
+    for (const other of [...this.#o.screen.children]) if (other !== picture) other.remove();
     this.#o.root.hidden = false;
     this.#o.skip.focus({ preventScroll: true });
     this.#began = performance.now();
@@ -96,7 +106,8 @@ export class ScenePlayer {
 
   #film(id: SceneId): Promise<Shown> {
     const video = this.#o.films.take(id);
-    this.#o.screen.replaceChildren(video);
+    // Over the last picture, and unseen until it has one of its own.
+    this.#o.screen.append(video);
     return new Promise((resolve, reject) => {
       let limit = setTimeout(() => {
         this.#stop?.(false);
@@ -108,7 +119,7 @@ export class ScenePlayer {
       };
       video.addEventListener('playing', () => {
         clearTimeout(limit);
-        this.#reveal();
+        this.#reveal(video);
         limit = setTimeout(() => {
           this.skip();
         }, SCENE_SECONDS * 1000 + STALL_MS);
@@ -146,7 +157,7 @@ export class ScenePlayer {
         if (over) return;
         clearTimeout(limit);
         const picture = new DrawnScreen(this.#o.style() === 'retro');
-        this.#o.screen.replaceChildren(picture.canvas);
+        this.#o.screen.append(picture.canvas);
         const began = performance.now();
         const frame = (now: number): void => {
           if (over) return;
@@ -164,7 +175,7 @@ export class ScenePlayer {
           requestAnimationFrame(frame);
         };
         frame(began);
-        this.#reveal();
+        this.#reveal(picture.canvas);
       }).catch(fail);
     });
   }

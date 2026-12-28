@@ -9,7 +9,10 @@ three before sign-up can go live. The chosen setup on `lemgenda.hr`
 
 ## 1. One site for the game and the API (decision 1)
 
-Session cookies only work when the game page and the API share a site.
+Session cookies only work when the game page and the API share a site. The two
+exceptions since v0.99.0 are the other entries of `ALLOWED_ORIGINS`, GitHub Pages
+and `http://localhost:5173`: there the cookie is `Partitioned`, which Chrome, Edge
+and Firefox accept and Safari does not.
 
 1. Register or choose a domain and add it to Cloudflare (free plan is
    enough for DNS).

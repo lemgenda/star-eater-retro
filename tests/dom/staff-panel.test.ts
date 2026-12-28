@@ -293,7 +293,14 @@ describe('StaffPanel', () => {
     expect(counts()[3]).toBe('1 of 1');
   });
 
-  it('offers no gift to moderators, for admins, for banned players or with an older server', async () => {
+  it('offers an admin gifts for their own account', async () => {
+    const backend = new FakeBackend().on('GET', USER, detail({ nickname: 'Root', role: 'admin', tier: 'admin' }));
+    await unlocked(backend, ADMIN);
+    await pickFirstResult(backend);
+    expect(hidden('staff-gift-open')).toBe(false);
+  });
+
+  it('offers no gift to moderators, for other admins, for banned players or with an older server', async () => {
     for (const [who, over] of [
       [MODERATOR, { tokens: null }],
       [ADMIN, { role: 'admin', tier: 'admin' }],

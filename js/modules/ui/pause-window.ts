@@ -11,7 +11,7 @@ import { duration } from './stats-panel.ts';
 
 export interface PauseWindowOptions {
   readonly modals: ModalController;
-  readonly session: Pick<GameSession, 'state' | 'world' | 'savePoint' | 'pause' | 'resume' | 'quitToTitle'>;
+  readonly session: Pick<GameSession, 'state' | 'world' | 'savePoint' | 'practice' | 'pause' | 'resume' | 'quitToTitle'>;
   readonly audio: Pick<AudioPort, 'setPaused'>;
   /** The saves of the account; null without an accounts server. */
   readonly slots: () => Pick<SaveSlotsView, 'renderSaveButton' | 'save'> | null;
@@ -57,7 +57,8 @@ export class PauseWindow {
     const { session, audio, modals } = this.#o;
     if (session.state !== 'playing') return;
     this.#renderSave();
-    setText(this.#saved, '');
+    // Without this line the missing Save button looks like a fault.
+    setText(this.#saved, session.practice ? t('pause.practice') : '');
     this.#muted.checked = this.#o.muted();
     const world = session.world;
     if (world !== null) this.#facts.replaceChildren(...runFacts(world).flatMap(([name, value]) => [make('dt', name), make('dd', value)]));

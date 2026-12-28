@@ -82,7 +82,7 @@ export class SceneDirector {
     this.#waiting += 1;
     const shown = this.#line.then(async () => {
       try {
-        return this.#skipped || await this.#o.player.play(id, text);
+        return this.#skipped || await this.#o.player.play(id, text, () => this.#waiting > 1 && !this.#skipped);
       } finally {
         this.#waiting -= 1;
         if (this.#waiting === 0) this.#skipped = false;
