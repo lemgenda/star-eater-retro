@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { GameSession } from '../../js/modules/app/game-session.ts';
+import { METER_BANDS } from '../../js/modules/audio/music/music-meter.ts';
 import { MusicPlayer } from '../../js/modules/audio/music/music-player.ts';
 import { NO_LOOPS } from '../../js/modules/audio/ship-loops.ts';
 import { SynthAudio } from '../../js/modules/audio/synth-audio.ts';
@@ -120,6 +121,7 @@ function fakeAudioContext(calls: string[]): unknown {
     sampleRate = 8000;
     destination = node('destination');
     createGain = (): unknown => node('gain');
+    createAnalyser = (): unknown => ({ frequencyBinCount: 1024, getByteFrequencyData: (bins: Uint8Array) => bins.fill(128) });
     createOscillator = (): unknown => node('osc');
     createBufferSource = (): unknown => node('noise');
     createBiquadFilter = (): unknown => node('filter');
@@ -203,6 +205,27 @@ describe('SynthAudio', () => {
     audio.playMusic(null);
     played.mockRestore();
     intensity.mockRestore();
+  });
+
+  it('tells the music display what sounds, how loud, and when nothing can be heard', async () => {
+    vi.stubGlobal('AudioContext', fakeAudioContext([]));
+    const audio = new SynthAudio();
+    const bands: number[] = [];
+    audio.readBands(bands);
+    expect(bands).toEqual(Array.from({ length: METER_BANDS }, () => 0));
+    expect(audio.status).toEqual({ piece: null, paused: false, silent: true });
+    await audio.unlock();
+    audio.setVolume('music', 0.05);
+    audio.playMusic('level');
+    audio.readBands(bands);
+    expect(bands).toHaveLength(METER_BANDS);
+    expect(Math.min(...bands)).toBeGreaterThan(0.4);
+    expect(audio.status).toEqual({ piece: 'level', paused: false, silent: false });
+    audio.setPaused(true);
+    expect(audio.status).toEqual({ piece: 'slow', paused: true, silent: false });
+    audio.setMuted(true);
+    expect(audio.status.silent).toBe(true);
+    audio.playMusic(null);
   });
 
   it('keeps the engine going and stops everything while the page is hidden', async () => {

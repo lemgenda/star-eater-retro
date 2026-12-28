@@ -61,7 +61,8 @@ html:not([data-play="touch"]) body[data-style]:has(> .topbar) {
       --hud-target: calc(var(--hud-bar) * 2);
       --hud-text: max(12px, var(--hud-bar) * 0.42);
       --record: calc(var(--side-room) * 0.33);
-      --above-gauges: calc(44px + var(--hud-bar) + var(--record) + 5 * var(--edge));
+      --music: 0px;
+      --above-gauges: calc(44px + var(--music) + var(--hud-bar) + var(--record) + 5 * var(--edge));
     }
 
     .game:has(> .boss-bar:not([hidden])) {

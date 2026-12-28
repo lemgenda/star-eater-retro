@@ -48,6 +48,10 @@
           <span id="global-best-number" class="best-number" aria-hidden="true">0</span>
         </p>
       </div>
+      <div class="music-display" data-size="strip">
+        <p class="music-label"><span class="music-name"></span><span class="music-tempo"></span></p>
+        <canvas class="music-bars" aria-hidden="true"></canvas>
+      </div>
       <nav class="topbar-actions" aria-label="Game controls">
         <button type="button" id="btn-pause" class="icon-button" aria-label="Pause" data-i18n-label="hud.pause">
           <img src="assets/images/branding/hud-controls-pause.svg" data-hud-icon="hud-controls-pause.svg" alt="" width="24" height="24">
@@ -575,6 +579,10 @@
           <button type="button" class="bay-arrow bay-arrow-left" id="bay-previous" aria-label="Previous ship" data-i18n-label="bay.previousShip"></button>
           <button type="button" class="bay-arrow bay-arrow-right" id="bay-next" aria-label="Next ship" data-i18n-label="bay.nextShip"></button>
           <span class="bay-mark" id="bay-mark" hidden></span>
+          <div class="music-display" data-size="film">
+            <p class="music-label"><span class="music-name"></span><span class="music-tempo"></span></p>
+            <canvas class="music-bars" aria-hidden="true"></canvas>
+          </div>
         </div>
         <div class="bay-bubble" id="bay-bubble" hidden>
           <div class="bay-card-head">
@@ -610,6 +618,10 @@
             <label class="bay-colour bay-colour-more"><input id="bay-colour-ion" type="color" value="#dcc300" autocomplete="off"><span class="bay-colour-name" data-i18n="bay.part.ionShort">Ion Core</span></label>
           </div>
           <p class="bay-note" id="bay-note" role="status"></p>
+          <div class="music-display" data-size="panel">
+            <p class="music-label"><span class="music-name"></span><span class="music-tempo"></span></p>
+            <canvas class="music-bars" aria-hidden="true"></canvas>
+          </div>
           <button type="button" class="bay-select" id="bay-select" data-i18n="bay.select">Select this configuration</button>
           <p class="bay-message" id="bay-message" role="status"></p>
         </div>
@@ -1369,6 +1381,10 @@
             <label for="set-muted" data-i18n="settings.muted">Mute all sound</label>
             <input id="set-muted" name="muted" type="checkbox">
           </p>
+          <div class="music-display" data-size="wide">
+            <p class="music-label"><span class="music-name"></span><span class="music-tempo"></span></p>
+            <canvas class="music-bars" aria-hidden="true"></canvas>
+          </div>
           </div>
         </div>
         <div class="holo-page" id="settings-game" role="tabpanel" aria-labelledby="settings-tab-game" hidden>

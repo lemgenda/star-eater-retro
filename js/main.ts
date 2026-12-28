@@ -12,6 +12,7 @@ import { connectHaptics, deviceVibrate } from './modules/app/haptics.ts';
 import { presentSettings } from './modules/app/settings-presenter.ts';
 import { connectAudio } from './modules/audio/audio-director.ts';
 import { LevelMusic } from './modules/audio/level-music.ts';
+import { gameScore } from './modules/audio/music/score.ts';
 import { gameSounds } from './modules/audio/sfx/sound-library.ts';
 import { NO_LOOPS, shipLoops } from './modules/audio/ship-loops.ts';
 import { connectUiSounds } from './modules/audio/ui-sounds.ts';
@@ -59,6 +60,7 @@ import { showFatal } from './modules/ui/fatal-error.ts';
 import { SurvivalGate } from './modules/ui/survival-gate.ts';
 import { ChoicePopup } from './modules/ui/choice-popup.ts';
 import { ModeLauncher } from './modules/ui/mode-launcher.ts';
+import { connectMusicDisplays } from './modules/ui/music-display/music-display.ts';
 import { listenToMuted, showMuted } from './modules/ui/mute-choice.ts';
 import { showLamps } from './modules/ui/cockpit/console-lamps.ts';
 import type { StartWindow } from './modules/ui/cockpit/start-window.ts';
@@ -910,6 +912,13 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
   let last = performance.now();
   const redraw = new FrozenThrottle();
   const levelMusic = new LevelMusic(audio);
+  const showMusic = connectMusicDisplays({
+    music: audio,
+    bpm: (piece) => gameScore()[piece].bpm,
+    style: () => styles.current,
+    still: () => settings.reducedMotion,
+    running: () => session.state !== 'title' && !scenes.busy,
+  });
   startLoop({
     step(dt) {
       pad.poll(connectedPads(navigator));
@@ -952,6 +961,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
         levelMusic.follow(world);
       }
       if (redraw.due(now, frozen, renderer.dirty)) renderer.render(world, frozen ? 1 : alpha, frozen ? 0 : frameDt);
+      showMusic(now);
       audio.setLoops(frozen || world === null ? NO_LOOPS : shipLoops(world, gameSounds().hullAlarm));
       cutscene.sync(scenes.covers(world) ? null : world, frozen);
       notice.sync(frozen ? 0 : frameDt);
