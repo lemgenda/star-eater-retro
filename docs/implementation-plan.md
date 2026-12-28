@@ -1053,8 +1053,9 @@ it. Then Survival. Version 1.0 follows after both. The open points of the owner
 
 - [x] **Easier start for players who skipped the campaign** (owner, 2026-12-28;
       v0.119.0). Survival starts at level 76 for everybody, but their form
-      starts lower. Their scores have a board of their own, "New pilots", also
-      in the week.
+      starts lower: at 0.25 in place of 0.5 (chosen by the owner after 72 test
+      flights). Their scores have a board of their own, "New pilots", also in
+      the week.
 
 ## 6. Beta Test
 
