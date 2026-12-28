@@ -1,7 +1,7 @@
 /**
  * Where the API sits in the URL (accounts decision 1): at the root of its
- * own host (workers.dev), or under an `api` segment of the game's site,
- * for example `/merry-fucking-xmas/api/v1/...`.
+ * own host (workers.dev), or under an `api` segment of the game's site, at its
+ * root (`/api/v1/...`) or in a folder (`/merry-fucking-xmas/api/v1/...`).
  */
 const API_BASE = /^(.*?\/api)(?=\/)/;
 

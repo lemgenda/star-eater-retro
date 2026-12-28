@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { PAGES } from '../../tooling/pages.ts';
-import { absolutise, siteUrl, sitemapXml, tidy } from '../../tooling/site-meta.ts';
+import { absolutise, robotsTxt, siteUrl, sitemapXml, tidy } from '../../tooling/site-meta.ts';
 
 describe('siteUrl', () => {
   it('is null when unset and always ends in a slash', () => {
@@ -58,6 +58,11 @@ describe('sitemap and pages', () => {
     expect(sitemapXml(['https://e.org/b.html', 'https://e.org/a.html'])).toContain(
       '  <url><loc>https://e.org/a.html</loc></url>\n  <url><loc>https://e.org/b.html</loc></url>',
     );
+  });
+
+  it('writes robots.txt only for a site at the root of its host', () => {
+    expect(robotsTxt(new URL('https://game.example.org/'))).toBe('User-agent: *\nAllow: /\nSitemap: https://game.example.org/sitemap.xml\n');
+    expect(robotsTxt(new URL('https://example.org/game/'))).toBeNull();
   });
 
   it('removes the space Vite leaves where vite-ignore was', () => {
