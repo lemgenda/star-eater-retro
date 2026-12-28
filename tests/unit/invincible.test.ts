@@ -84,7 +84,7 @@ describe('invincible player', () => {
     expect(loadProfile(storage).counters.blasterShots).toBe(0);
   });
 
-  it('keeps badges from a ranked run, while its mastery uses belong to that run (D-03)', async () => {
+  it('keeps badges and mastery uses of a ranked run that is left (D-15)', async () => {
     const storage = new VersionedStorage(new MemoryStore());
     const session = new GameSession(config(), new LeaderboardService(new OfflineLeaderboard(), storage), storage, {
       attach: () => () => undefined,
@@ -99,10 +99,10 @@ describe('invincible player', () => {
     const badges = [...world.run.mastery.badges];
     expect(badges.length).toBeGreaterThan(0);
     session.quitToTitle();
-    expect(loadProfile(storage).counters.blasterShots).toBe(0);
+    expect(loadProfile(storage).counters.blasterShots).toBe(100_000);
     expect(loadProfile(storage).badges).toEqual(badges);
     await session.start({ mode: 'campaign', assist: false, name: 'Tester', options: { disableInversion: false } });
-    expect(session.world?.run.mastery.counters.blasterShots).toBe(0);
+    expect(session.world?.run.mastery.counters.blasterShots).toBe(100_000);
     expect([...(session.world?.run.mastery.badges ?? [])]).toEqual(badges);
   });
 
