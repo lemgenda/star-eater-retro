@@ -32,7 +32,7 @@ Every image in the repository is an SVG or a WebP
 
 ## Totals
 
-674 files, 34.96 MiB (files under `assets/`, which the game and the sandbox
+674 files, 34.95 MiB (files under `assets/`, which the game and the sandbox
 share).
 
 | Category | Files | Notes |
@@ -62,11 +62,11 @@ share).
 
 | Licence | Files | Note |
 | --- | ---: | --- |
-| Not recorded | 520 | |
+| Not recorded | 503 | |
 | OFL-1.1 | 9 | |
 | project-owned | 46 | |
 | CC-BY-4.0 | 40 | |
-| CC-BY-3.0 | 59 | |
+| CC-BY-3.0 | 76 | |
 
 The usage status is a manifest label. It answers only one of four separate
 questions about a file:
@@ -91,15 +91,15 @@ including the pause icon, have an embedded Font Awesome Free 7.1.0 notice and
 are recorded as CC-BY-4.0 with attribution. The five mission icons come from
 Game Icons, as SVG for Modern and rendered for Futuristic; all ten files are
 recorded as CC-BY-3.0 with their authors. The 32 badge
-icons are CC-BY-3.0 as well, by Delapouite. The other 504 records retain `license:
+icons are CC-BY-3.0 as well, by Delapouite, and so are 17 files of five game
+mode icons, by Lorc and Delapouite. The other 487 records retain `license:
 null` and `needs-licence`, which says that no licence is recorded, not where a
 file came from.
 
 | Provenance status | Files | Groups |
 | --- | ---: | --- |
-| owner-confirmed | 422 | 75 audio, 24 films, rest style pictures |
-| partially-verified | 91 | icons, start screen pictures, logo, opening film |
-| unverified | 14 | game mode icons of Modern |
+| owner-confirmed | 415 | 75 audio, 24 films, rest style pictures |
+| partially-verified | 112 | icons, start screen pictures, logo, opening film |
 | verified | 32 | badge icons |
 
 A provenance status describes origin only. It does not establish copyright

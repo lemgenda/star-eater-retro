@@ -30,11 +30,101 @@ canonical, `hreflang` and Open Graph URLs absolute and to write
 `sitemap.xml`.
 
 Supported browsers: the current and previous major versions of Chrome,
-Edge, Firefox and Safari (desktop, iOS and Android). The build targets
-ES2024; play needs Canvas 2D, the Web Audio API, `<dialog>` and CSS
-cascade layers. A gamepad is optional (Gamepad API).
+Edge and Firefox (desktop and Android). Safari and every browser on an
+iPhone or iPad are not tested: the game says so there and asks whether to
+continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
+`<dialog>` and CSS cascade layers. A gamepad is optional (Gamepad API).
 
 ## Changelog
+
+### [v0.98.0] - 2026-12-28
+
+#### Features & Architecture (v0.98.0)
+
+- **[FEAT] UI: Notice on an Untested Device**
+  (`js/modules/ui/device-notice.ts`, `js/modules/scenes/opening.ts`)
+  - **Mechanism**: `askOnUntestedDevice` opens `#dlg-device` where
+    `navigator.vendor` starts with `Apple`: Safari, and every browser on an
+    iPhone or iPad. The opening film and every invitation wait for the answer,
+    and for the turn of an upright phone as well.
+  - **Control Planes**: `#device-go`, `#device-manual`.
+  - **Invariants & Config**: the answer is kept under
+    `STORAGE_KEYS.untestedDevice`; the link to the manual keeps nothing.
+    Events: `device.storageUnavailable`, `opening.answerRejected`.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] UI: New Icons of the Seven Game Modes**
+  (`assets/images/styles/`, `js/modules/ui/retro-icons.ts`,
+  `js/modules/render/retro-hud-icons.ts`)
+  - **Mechanism**: Iconify icons the owner chose replace 14 Modern icons of
+    unknown origin. The Futuristic buttons and metal HUD icons are rendered from
+    the same outlines, and the Retro bitmaps are redrawn after them.
+  - **Control Planes**: the game modes of the start screen, `data-hud="mode"`.
+  - **Invariants & Config**: five icons from Game Icons (CC BY 3.0, Lorc and
+    Delapouite), two from Material Design Icons. No asset is `unverified` any
+    more; 503 files are marked `needs-licence`, 17 fewer than before.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] UI: The Mode "LemNet"**
+  (`js/modules/ui/strings-en.ts`, `js/modules/ui/strings-hr.ts`)
+  - **Mechanism**: the later mode SkyNet and its two teams carry a new name in
+    texts, ids and file names.
+  - **Control Planes**: `#console-lemnet`, `#console-lemnet-home-team`,
+    `#console-lemnet-team`.
+  - **Invariants & Config**: `mode.lemnet`, `mode.lemnetHomeTeam`,
+    `mode.lemnetTeam`; the modes are still switched off.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Audio: The Main Theme During the Opening Film**
+  (`js/modules/audio/autoplay.ts`, `js/modules/scenes/opening.ts`)
+  - **Mechanism**: `soundAllowed` asks with a media element whether the page may
+    be heard. Where it may, the theme starts with the film. Elsewhere
+    `offerSound` shows a button on the film: it starts the theme and the film
+    runs on, while any other press still ends it.
+  - **Control Planes**: `#opening-sound`.
+  - **Invariants & Config**: no button with the music muted or at 0. No
+    `AudioContext` is made before it may run, so Chrome logs no warning.
+    Events: `audio.autoplayUnknown`, `audio.openingRejected`.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] UI: "Keep the Game Muted" Before the Start**
+  (`js/modules/ui/mute-choice.ts`)
+  - **Mechanism**: a box on the request to turn a phone and on the notice of an
+    untested device. `showMuted` fills it from the saved settings before the
+    game has loaded; `listenToMuted` takes over a change made until then.
+  - **Control Planes**: `#turn-muted`, `#device-muted`.
+  - **Invariants & Config**: it is the setting `muted`, the same as in the
+    settings, the pause and the start screen.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.98.0)
+
+- **[PATHOLOGY-NEW] No Opening Film After a Refresh on a Computer**
+  (`js/above-the-fold.ts`, `js/modules/persistence/saved-settings.ts`)
+  - **Symptom / Recognition**: the owner refreshed the page on a desktop and saw
+    the start screen at once.
+  - **Root Cause**: since v0.92.1 `OPENING_SEEN_KEY` stopped the film for every
+    later page of the tab, also for one the player had asked for.
+  - **Remediation**: a navigation of the type `reload` counts as an opening of
+    the game where the pointer is fine. Phones, which load a tab again by
+    themselves, still show the film once.
+  - **Verification**: `tests/unit/saved-settings.test.ts`, "opens the game again
+    with each refresh the player asks for"; `scripts/opening.ts` in the browser
+    gate, on a computer and on a phone.
+
+#### Boundaries & Negative Constraints (v0.98.0)
+
+- **[BOUNDARY] Audio: Browsers Are Silent Until the First Press**
+  (`js/modules/audio/autoplay.ts`)
+  - **Limitation**: no page can play sound by itself on a first visit; the
+    browser decides when it may.
+  - **Enforcement**: `NotAllowedError` from `play()`.
+
+- **[BOUNDARY] Docs: iPhone, iPad and Safari Are Not Tested**
+  (`manual.html`, `manual-hr.html`)
+  - **Limitation**: no such device was used. The manuals and the list of
+    supported browsers say so.
+  - **Enforcement**: `#dlg-device` asks before the game starts there.
 
 ### [v0.97.0] - 2026-12-28
 

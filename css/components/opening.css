@@ -46,6 +46,14 @@
   cursor: pointer;
 }
 
+.opening-sound {
+  inset-inline: max(1rem, env(safe-area-inset-left)) auto;
+}
+
+.opening-sound[hidden] {
+  display: none;
+}
+
 .opening-skip:hover,
 .opening-skip:focus-visible {
   border-color: #fff;

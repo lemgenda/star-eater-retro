@@ -14,7 +14,7 @@ files under `assets/`. The manifest is the file-level source of truth.
 - The six player and Xmas chassis sheets are loaded from
   `assets/images/styles/futuristic/ships/{player,xmas}/` by production and
   sandbox.
-- The Futuristic folder holds 269 files, 14.32 MiB:
+- The Futuristic folder holds 269 files, 14.30 MiB:
   - 264 have the manifest status `active`; `asset-usage-map.md` lists them by
     kind.
   - 5 have the status `unused`: icons of later game modes.
@@ -23,7 +23,7 @@ files under `assets/`. The manifest is the file-level source of truth.
 - 96 files that nothing loaded, 5.71 MiB, were deleted on 2026-12-26 at the
   request of the owner. The 26 images of icon buttons of v0.89.0 (0.45 MiB) and
   38 more pictures of v0.89.1 (0.68 MiB) followed on the same day.
-- The active Futuristic files without the cockpit total 14.01 MiB of the 15 MiB
+- The active Futuristic files without the cockpit total 14.02 MiB of the 15 MiB
   that the owner set on 2026-12-24.
 - The pictures of the cockpit have a budget of their own of 2 MiB (owner,
   2026-12-26). They take 0.21 MiB, both styles together.
@@ -82,16 +82,15 @@ made for Modern; its contract forbids it.
 
 ## Blockers and Owner Decisions
 
-- **Licences:** 520 files are marked `needs-licence`: 75 audio files, 264
-  Futuristic files, 122 Modern files, 18 Retro space objects, 25 films,
+- **Licences:** 503 files are marked `needs-licence`: 75 audio files, 257
+  Futuristic files, 112 Modern files, 18 Retro space objects, 25 films,
   the five app and tab icons made from the logo of the owner, the base pictures
   of the present, the nickname token and the pilot change token, and the eight
   pictures of tokens in the manuals. This is an unresolved
   clearance status, not a finding of infringement.
   See `asset-licensing.md`.
-- **Origin:** the 14 game mode icons of Modern name an Iconify icon but are
-  different drawings; who drew them is not recorded. The owner keeps them as they
-  are (2026-12-26).
+- **Origin:** every file has a recorded origin since 2026-12-28, when Iconify
+  icons the owner chose replaced the 14 game mode icons of Modern.
 - **Reference material:** `Futuristic3D.jpg` is no longer needed (owner,
   2026-12-26). Existing
   owner reference sheets in `references/` guide visual direction but have no

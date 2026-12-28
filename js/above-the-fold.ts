@@ -9,8 +9,10 @@ import { installCrashReporter } from './modules/core/crash-reporter.ts';
 import { errorContext, logger } from './modules/core/logger.ts';
 import { firstOpening, NOTHING_SAVED, readEarlySettings, type EarlySettings } from './modules/persistence/saved-settings.ts';
 import { Opening } from './modules/scenes/opening.ts';
+import { askOnUntestedDevice } from './modules/ui/device-notice.ts';
 import { applyStaticText, byId } from './modules/ui/dom.ts';
 import { showFatal } from './modules/ui/fatal-error.ts';
+import { showMuted } from './modules/ui/mute-choice.ts';
 import { retryImages } from './modules/ui/image-retry.ts';
 import { wireModalClose } from './modules/ui/modal-close.ts';
 import { CockpitView } from './modules/ui/cockpit/cockpit-view.ts';
@@ -33,9 +35,18 @@ function savedSettings(): EarlySettings {
   }
 }
 
+/**
+ * A refresh on a computer. The game never loads its page again by itself; a phone
+ * does, when it had put the tab away, and shows the film only once.
+ */
+function refreshed(): boolean {
+  const reload = performance.getEntriesByType('navigation').some((e) => e instanceof PerformanceNavigationTiming && e.type === 'reload');
+  return reload && !window.matchMedia('(pointer: coarse)').matches;
+}
+
 function firstPage(): boolean {
   try {
-    return firstOpening(sessionStorage);
+    return firstOpening(sessionStorage, refreshed());
   } catch (error) {
     if (!(error instanceof DOMException)) throw error;
     logger.warning('boot.sessionUnavailable', errorContext(error));
@@ -51,6 +62,7 @@ document.documentElement.lang = locale;
 applyStaticText();
 retryImages(document);
 wireModalClose();
+showMuted(saved.muted);
 
 const intro = byId('dlg-intro', HTMLDialogElement);
 intro.addEventListener('cancel', (event) => {
@@ -71,9 +83,10 @@ const asks = (query: string): boolean => window.matchMedia(query).matches;
 const films = saved.films ?? !asks('(prefers-reduced-motion: reduce)');
 // Over the start screen, which is ready behind it. A link from an email leads straight to its window.
 // An upright phone is asked to turn first, and the film waits for the answer. The question shows at
-// once; its buttons work as soon as the game has loaded (ui/turn-prompt.ts).
+// once; its buttons work as soon as the game has loaded (ui/turn-prompt.ts). On a device the game was
+// not tested on, the film waits for that answer too.
 const upright = saved.landscape && asks('(pointer: coarse)') && asks('(orientation: portrait)');
-const opening = new Opening(cutScenes && films && location.hash === '' && firstPage(), upright);
+const opening = new Opening(cutScenes && films && location.hash === '' && firstPage(), upright, () => askOnUntestedDevice(navigator, () => localStorage));
 const question = byId('dlg-turn', HTMLDialogElement);
 if (upright) question.showModal();
 
@@ -85,6 +98,7 @@ import('./main.ts')
     logger.error('boot.failed', errorContext(error));
     opening.skip();
     question.close();
+    byId('dlg-device', HTMLDialogElement).close();
     if (intro.open) intro.close();
     showFatal('error.config');
   });

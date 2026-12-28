@@ -1,11 +1,12 @@
 /**
  * The film before the start screen: one battle that turns from Futuristic into
  * Modern and Retro, with the logo of the game. It belongs to the boot script and
- * plays once until the game is closed, whatever the style: a page that loads
- * again in between shows none. On an upright phone the page asks for the turn at
+ * plays whenever the game is opened, whatever the style; on a computer also after
+ * a refresh of the page, on a phone once until the game is closed. On an upright phone the page asks for the turn at
  * once, and the film waits, unseen, until the device is sideways (`begin`). Any key, click or tap ends it, and a film that
  * cannot start in time never holds the page.
  */
+import { detach } from '../core/detach.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import { byId } from '../ui/dom.ts';
 
@@ -18,16 +19,32 @@ const MODIFIERS: ReadonlySet<string> = new Set(['Shift', 'Control', 'Alt', 'AltG
 
 export class Opening {
   readonly #dialog = byId('dlg-opening', HTMLDialogElement);
+  readonly #sound = byId('opening-sound', HTMLButtonElement);
   /** Settles when the start screen is free, at once when no film is wanted. */
   readonly over: Promise<void>;
 
   #start: (() => void) | null = null;
   #running = false;
+  #held: boolean;
+  #answered: boolean;
 
-  /** `held`: the screen stays black until `begin`. */
-  constructor(wanted: boolean, held = false) {
-    this.over = wanted ? this.#open() : Promise.resolve();
-    if (!held) this.begin();
+  /**
+   * `held`: the screen stays black until `begin`. `ask` may open a question over
+   * it; neither the film nor the start screen goes on before the answer.
+   */
+  constructor(wanted: boolean, held = false, ask: () => Promise<void> | null = () => null) {
+    this.#held = held;
+    const film = wanted ? this.#open() : Promise.resolve();
+    const answer = ask();
+    this.#answered = answer === null;
+    this.over = answer === null ? film : Promise.all([film, answer]).then(() => undefined);
+    if (answer !== null) {
+      detach(answer.then(() => {
+        this.#answered = true;
+        this.#play();
+      }), 'opening.answerRejected');
+    }
+    this.#play();
   }
 
   /** The film itself runs; not while it waits. */
@@ -37,8 +54,24 @@ export class Opening {
 
   /** The device is as the player wants it: the film may start. */
   begin(): void {
+    this.#held = false;
+    this.#play();
+  }
+
+  #play(): void {
+    if (this.#held || !this.#answered) return;
     this.#start?.();
     this.#start = null;
+  }
+
+  /** The browser is silent until the first press: offer one that does not end the film. */
+  offerSound(): void {
+    if (!this.#dialog.open) return;
+    this.#sound.hidden = false;
+    // Any other press, such as the one that turns a phone, brings the sound as well.
+    document.addEventListener('click', () => {
+      this.#sound.hidden = true;
+    }, { once: true });
   }
 
   skip(): void {
@@ -69,15 +102,20 @@ export class Opening {
     });
     const onKey = (event: KeyboardEvent): void => {
       if (MODIFIERS.has(event.key) || event.ctrlKey || event.metaKey || event.altKey) return;
+      // The keyboard has to reach the sound button and press it.
+      if (!this.#sound.hidden && (event.key === 'Tab' || (event.target === this.#sound && (event.key === 'Enter' || event.key === ' ')))) return;
       event.preventDefault();
       event.stopImmediatePropagation();
       skip();
     };
-    dialog.addEventListener('click', skip);
+    dialog.addEventListener('click', (event) => {
+      if (event.target !== this.#sound) skip();
+    });
     const over = new Promise<void>((resolve) => {
       dialog.addEventListener('close', () => {
         this.#start = null;
         this.#running = false;
+        this.#sound.hidden = true;
         clearTimeout(limit);
         window.removeEventListener('keydown', onKey, { capture: true });
         video.pause();

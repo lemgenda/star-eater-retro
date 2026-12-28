@@ -8777,30 +8777,30 @@
       "path": "assets/images/styles/futuristic/hud/hud-icons/campaign-hud.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 13910,
-      "sha256": "5c8ff9d747a756d853216dd7cec349cef2d6f1c056dfb17b4b03835e2fdfde6f",
-      "verificationStatus": "owner-confirmed",
-      "sourceProvider": "Gemini (Nano Banana 3) (owner-confirmed)",
-      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"all images i provided were generated with Nano Banana 3 via Gemini from my prompts\"",
+      "fileSize": 12864,
+      "sha256": "994e5d512882e3fb4a313c3db284b6c0640472b79068f3f89c1018f3c2704e41",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the game mode on 2026-12-28.",
       "evidence": [
-        "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "Owner statement of 2026-12-26",
-        "File metadata recorded below"
+        "Icon game-icons:flag-objective downloaded from the Iconify API on 2026-12-27",
+        "The page of the icon at Game-icons.net and its file in the repository game-icons/icons exist under the name of its author, checked on 2026-12-28; its license.txt names CC BY 3.0",
+        "The symbol was rendered as metal in this project on 2026-12-28; the wings below it come from the earlier picture, generated with Gemini from the prompts of the owner"
       ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
+      "sourceUrl": "https://game-icons.net/1x1/delapouite/flag-objective.html",
+      "originalAssetName": "flag-objective",
+      "originalCreator": "Delapouite",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
       "license": null,
-      "licenseUrl": null,
-      "requiredAttribution": null,
-      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon flag-objective by Delapouite, game-icons.net, CC BY 3.0; rendered as metal",
+      "sourceComparison": "Made from the source outline; the finished image was not compared with it again.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
       "uncertainty": [
-        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
-        "Licence, ownership and required attribution are unknown; the terms of Gemini that applied are not recorded."
+        "The licence was read from the source site; it was not checked by a lawyer.",
+        "No licence is recorded for the wings, which come from an image generated with Gemini."
       ],
       "rasterMetadata": {
         "format": "WEBP",
@@ -8809,8 +8809,8 @@
         "mode": "RGBA",
         "frames": 1
       },
-      "verificationDate": "2026-12-26",
-      "creationClassification": "owner-stated Gemini generation from own prompts"
+      "verificationDate": "2026-12-28",
+      "creationClassification": "project rendering of a third-party icon"
     },
     {
       "path": "assets/images/styles/futuristic/hud/hud-icons/elite-icon.webp",
@@ -8856,30 +8856,30 @@
       "path": "assets/images/styles/futuristic/hud/hud-icons/network-coop-hud.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 20056,
-      "sha256": "6230716fe47de9256f8bbec6579613e25763fb8322a57b6fe86133cd8e68d74c",
-      "verificationStatus": "owner-confirmed",
-      "sourceProvider": "Gemini (Nano Banana 3) (owner-confirmed)",
-      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"all images i provided were generated with Nano Banana 3 via Gemini from my prompts\"",
+      "fileSize": 15738,
+      "sha256": "777b54b0ab1f1dd3e5b9702f6def5bf77214cc2dceef7598e70edd22587bfd38",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Material Design Icons (Pictogrammers)",
+      "ownerProvenanceStatement": "The owner chose this icon for the game mode on 2026-12-28.",
       "evidence": [
-        "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "Owner statement of 2026-12-26",
-        "File metadata recorded below"
+        "Icon mdi:account-group downloaded from the Iconify API on 2026-12-27",
+        "The licence file of the source repository, read on 2026-12-24, states Apache 2.0 for the icons; the file of the icon was found there on 2026-12-28",
+        "The symbol was rendered as metal in this project on 2026-12-28; the wings below it come from the earlier picture, generated with Gemini from the prompts of the owner"
       ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
+      "sourceUrl": "https://github.com/Templarian/MaterialDesign",
+      "originalAssetName": "mdi:account-group",
+      "originalCreator": "Pictogrammers contributors",
+      "iconSet": "Material Design Icons",
+      "collectionPrefix": "mdi",
       "license": null,
       "licenseUrl": null,
       "requiredAttribution": null,
-      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
+      "sourceComparison": "Made from the source outline; the finished image was not compared with it again.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
       "uncertainty": [
-        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
-        "Licence, ownership and required attribution are unknown; the terms of Gemini that applied are not recorded."
+        "The licence file of the collection says that some icons are redistributed under their own licences; whether this icon is one of them was not checked, so no licence is recorded.",
+        "No licence is recorded for the wings, which come from an image generated with Gemini."
       ],
       "rasterMetadata": {
         "format": "WEBP",
@@ -8888,37 +8888,37 @@
         "mode": "RGBA",
         "frames": 1
       },
-      "verificationDate": "2026-12-26",
-      "creationClassification": "owner-stated Gemini generation from own prompts"
+      "verificationDate": "2026-12-28",
+      "creationClassification": "project rendering of a third-party icon"
     },
     {
       "path": "assets/images/styles/futuristic/hud/hud-icons/hotseat-coop-hud.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 22000,
-      "sha256": "a6be656c20a2e099079afaa516abadbf6122f9e2e0796c515d9ba0c512d576c3",
-      "verificationStatus": "owner-confirmed",
-      "sourceProvider": "Gemini (Nano Banana 3) (owner-confirmed)",
-      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"all images i provided were generated with Nano Banana 3 via Gemini from my prompts\"",
+      "fileSize": 15246,
+      "sha256": "01c9fcb8304addb58b573e22ed83e6af87714be09a875855046b0f49b228d482",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Material Design Icons (Pictogrammers)",
+      "ownerProvenanceStatement": "The owner chose this icon for the game mode on 2026-12-28.",
       "evidence": [
-        "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "Owner statement of 2026-12-26",
-        "File metadata recorded below"
+        "Icon mdi:sofa downloaded from the Iconify API on 2026-12-27",
+        "The licence file of the source repository, read on 2026-12-24, states Apache 2.0 for the icons; the file of the icon was found there on 2026-12-28",
+        "The symbol was rendered as metal in this project on 2026-12-28; the wings below it come from the earlier picture, generated with Gemini from the prompts of the owner"
       ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
+      "sourceUrl": "https://github.com/Templarian/MaterialDesign",
+      "originalAssetName": "mdi:sofa",
+      "originalCreator": "Pictogrammers contributors",
+      "iconSet": "Material Design Icons",
+      "collectionPrefix": "mdi",
       "license": null,
       "licenseUrl": null,
       "requiredAttribution": null,
-      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
+      "sourceComparison": "Made from the source outline; the finished image was not compared with it again.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
       "uncertainty": [
-        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
-        "Licence, ownership and required attribution are unknown; the terms of Gemini that applied are not recorded."
+        "The licence file of the collection says that some icons are redistributed under their own licences; whether this icon is one of them was not checked, so no licence is recorded.",
+        "No licence is recorded for the wings, which come from an image generated with Gemini."
       ],
       "rasterMetadata": {
         "format": "WEBP",
@@ -8927,8 +8927,8 @@
         "mode": "RGBA",
         "frames": 1
       },
-      "verificationDate": "2026-12-26",
-      "creationClassification": "owner-stated Gemini generation from own prompts"
+      "verificationDate": "2026-12-28",
+      "creationClassification": "project rendering of a third-party icon"
     },
     {
       "path": "assets/images/styles/futuristic/hud/hud-icons/mission-bosses.webp",
@@ -9196,33 +9196,33 @@
       "creationClassification": "owner-stated Gemini generation from own prompts"
     },
     {
-      "path": "assets/images/styles/futuristic/hud/hud-icons/skynet-home-team-hud.webp",
+      "path": "assets/images/styles/futuristic/hud/hud-icons/lemnet-home-team-hud.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 21932,
-      "sha256": "bca005657ee4f0dae29571a4cf42a99f08be8e26296220952c1ee96c1ccf8d13",
-      "verificationStatus": "owner-confirmed",
-      "sourceProvider": "Gemini (Nano Banana 3) (owner-confirmed)",
-      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"all images i provided were generated with Nano Banana 3 via Gemini from my prompts\"",
+      "fileSize": 15880,
+      "sha256": "85aee474215009efbc1b04ded4a90e3e433f527782f70b5bea28f10d04b0d9f9",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the game mode on 2026-12-28.",
       "evidence": [
-        "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "Owner statement of 2026-12-26",
-        "File metadata recorded below"
+        "Icon game-icons:vintage-robot downloaded from the Iconify API on 2026-12-27",
+        "The page of the icon at Game-icons.net and its file in the repository game-icons/icons exist under the name of its author, checked on 2026-12-28; its license.txt names CC BY 3.0",
+        "The symbol was rendered as metal in this project on 2026-12-28; the wings below it come from the earlier picture, generated with Gemini from the prompts of the owner"
       ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
+      "sourceUrl": "https://game-icons.net/1x1/lorc/vintage-robot.html",
+      "originalAssetName": "vintage-robot",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
       "license": null,
-      "licenseUrl": null,
-      "requiredAttribution": null,
-      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon vintage-robot by Lorc, game-icons.net, CC BY 3.0; rendered as metal",
+      "sourceComparison": "Made from the source outline; the finished image was not compared with it again.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
       "uncertainty": [
-        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
-        "Licence, ownership and required attribution are unknown; the terms of Gemini that applied are not recorded."
+        "The licence was read from the source site; it was not checked by a lawyer.",
+        "No licence is recorded for the wings, which come from an image generated with Gemini."
       ],
       "rasterMetadata": {
         "format": "WEBP",
@@ -9231,37 +9231,37 @@
         "mode": "RGBA",
         "frames": 1
       },
-      "verificationDate": "2026-12-26",
-      "creationClassification": "owner-stated Gemini generation from own prompts"
+      "verificationDate": "2026-12-28",
+      "creationClassification": "project rendering of a third-party icon"
     },
     {
-      "path": "assets/images/styles/futuristic/hud/hud-icons/skynet-hud.webp",
+      "path": "assets/images/styles/futuristic/hud/hud-icons/lemnet-hud.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 18858,
-      "sha256": "521391c56d7e6085f84f67bb24d40183b1d0c70cb1d6aaaabe05e727b927ce01",
-      "verificationStatus": "owner-confirmed",
-      "sourceProvider": "Gemini (Nano Banana 3) (owner-confirmed)",
-      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"all images i provided were generated with Nano Banana 3 via Gemini from my prompts\"",
+      "fileSize": 18976,
+      "sha256": "d5b64d4e7d5a0fc8fcf9e1a84de33fc7c85308a4cdbfea39c9c733b3bb993e62",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the game mode on 2026-12-28.",
       "evidence": [
-        "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "Owner statement of 2026-12-26",
-        "File metadata recorded below"
+        "Icon game-icons:mecha-head downloaded from the Iconify API on 2026-12-27",
+        "The page of the icon at Game-icons.net and its file in the repository game-icons/icons exist under the name of its author, checked on 2026-12-28; its license.txt names CC BY 3.0",
+        "The symbol was rendered as metal in this project on 2026-12-28; the wings below it come from the earlier picture, generated with Gemini from the prompts of the owner"
       ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
+      "sourceUrl": "https://game-icons.net/1x1/delapouite/mecha-head.html",
+      "originalAssetName": "mecha-head",
+      "originalCreator": "Delapouite",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
       "license": null,
-      "licenseUrl": null,
-      "requiredAttribution": null,
-      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon mecha-head by Delapouite, game-icons.net, CC BY 3.0; rendered as metal",
+      "sourceComparison": "Made from the source outline; the finished image was not compared with it again.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
       "uncertainty": [
-        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
-        "Licence, ownership and required attribution are unknown; the terms of Gemini that applied are not recorded."
+        "The licence was read from the source site; it was not checked by a lawyer.",
+        "No licence is recorded for the wings, which come from an image generated with Gemini."
       ],
       "rasterMetadata": {
         "format": "WEBP",
@@ -9270,37 +9270,37 @@
         "mode": "RGBA",
         "frames": 1
       },
-      "verificationDate": "2026-12-26",
-      "creationClassification": "owner-stated Gemini generation from own prompts"
+      "verificationDate": "2026-12-28",
+      "creationClassification": "project rendering of a third-party icon"
     },
     {
-      "path": "assets/images/styles/futuristic/hud/hud-icons/skynet-team-hud.webp",
+      "path": "assets/images/styles/futuristic/hud/hud-icons/lemnet-team-hud.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 21712,
-      "sha256": "e055a96742806fdfcaa6ddd31bf78143e7438c841c523c1cb3ddf2ac08997518",
-      "verificationStatus": "owner-confirmed",
-      "sourceProvider": "Gemini (Nano Banana 3) (owner-confirmed)",
-      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"all images i provided were generated with Nano Banana 3 via Gemini from my prompts\"",
+      "fileSize": 18788,
+      "sha256": "344a85ca27bc57f467d9d2364ce1a38b7ed888f311839441f2dacfdb60f9aa60",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the game mode on 2026-12-28.",
       "evidence": [
-        "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "Owner statement of 2026-12-26",
-        "File metadata recorded below"
+        "Icon game-icons:artificial-hive downloaded from the Iconify API on 2026-12-27",
+        "The page of the icon at Game-icons.net and its file in the repository game-icons/icons exist under the name of its author, checked on 2026-12-28; its license.txt names CC BY 3.0",
+        "The symbol was rendered as metal in this project on 2026-12-28; the wings below it come from the earlier picture, generated with Gemini from the prompts of the owner"
       ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
+      "sourceUrl": "https://game-icons.net/1x1/lorc/artificial-hive.html",
+      "originalAssetName": "artificial-hive",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
       "license": null,
-      "licenseUrl": null,
-      "requiredAttribution": null,
-      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon artificial-hive by Lorc, game-icons.net, CC BY 3.0; rendered as metal",
+      "sourceComparison": "Made from the source outline; the finished image was not compared with it again.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
       "uncertainty": [
-        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
-        "Licence, ownership and required attribution are unknown; the terms of Gemini that applied are not recorded."
+        "The licence was read from the source site; it was not checked by a lawyer.",
+        "No licence is recorded for the wings, which come from an image generated with Gemini."
       ],
       "rasterMetadata": {
         "format": "WEBP",
@@ -9309,37 +9309,37 @@
         "mode": "RGBA",
         "frames": 1
       },
-      "verificationDate": "2026-12-26",
-      "creationClassification": "owner-stated Gemini generation from own prompts"
+      "verificationDate": "2026-12-28",
+      "creationClassification": "project rendering of a third-party icon"
     },
     {
       "path": "assets/images/styles/futuristic/hud/hud-icons/survival-hud.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 19130,
-      "sha256": "7685c724ba2aa370979363a82948696689448373a28bbc6288aea2904dbf4c0b",
-      "verificationStatus": "owner-confirmed",
-      "sourceProvider": "Gemini (Nano Banana 3) (owner-confirmed)",
-      "ownerProvenanceStatement": "Owner statement, 2026-12-26: \"all images i provided were generated with Nano Banana 3 via Gemini from my prompts\"",
+      "fileSize": 21704,
+      "sha256": "0385ea43adc25570c73bdceabdadb03382a0127ac6c77545237ce5d8dd9441e2",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the game mode on 2026-12-28.",
       "evidence": [
-        "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "Owner statement of 2026-12-26",
-        "File metadata recorded below"
+        "Icon game-icons:skull-shield downloaded from the Iconify API on 2026-12-27",
+        "The page of the icon at Game-icons.net and its file in the repository game-icons/icons exist under the name of its author, checked on 2026-12-28; its license.txt names CC BY 3.0",
+        "The symbol was rendered as metal in this project on 2026-12-28; the wings below it come from the earlier picture, generated with Gemini from the prompts of the owner"
       ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
+      "sourceUrl": "https://game-icons.net/1x1/lorc/skull-shield.html",
+      "originalAssetName": "skull-shield",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
       "license": null,
-      "licenseUrl": null,
-      "requiredAttribution": null,
-      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon skull-shield by Lorc, game-icons.net, CC BY 3.0; rendered as metal",
+      "sourceComparison": "Made from the source outline; the finished image was not compared with it again.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
       "uncertainty": [
-        "No prompts, project files or account terms are recorded, so the statement was not independently checked.",
-        "Licence, ownership and required attribution are unknown; the terms of Gemini that applied are not recorded."
+        "The licence was read from the source site; it was not checked by a lawyer.",
+        "No licence is recorded for the wings, which come from an image generated with Gemini."
       ],
       "rasterMetadata": {
         "format": "WEBP",
@@ -9348,8 +9348,8 @@
         "mode": "RGBA",
         "frames": 1
       },
-      "verificationDate": "2026-12-26",
-      "creationClassification": "owner-stated Gemini generation from own prompts"
+      "verificationDate": "2026-12-28",
+      "creationClassification": "project rendering of a third-party icon"
     },
     {
       "path": "assets/images/styles/futuristic/hud/hud-icons/veteran-icon.webp",
@@ -11888,27 +11888,29 @@
       "path": "assets/images/styles/futuristic/cockpit/buttons/campaign-hover.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 3960,
-      "sha256": "594a33df51bb2d8ef291960aca97ad867e74dfcd7189472a5c854cf734fdf268",
+      "fileSize": 4202,
+      "sha256": "d6549afbc1c33e3f5d0c3fd32c3769ef7819a739ad77b4c54ff8ecfa9dec017e",
       "verificationStatus": "partially-verified",
-      "sourceProvider": "Star Eater Retro project",
-      "ownerProvenanceStatement": null,
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the game mode on 2026-12-28.",
       "evidence": [
-        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+        "Icon game-icons:flag-objective downloaded from the Iconify API on 2026-12-27",
+        "The page of the icon at Game-icons.net and its file in the repository game-icons/icons exist under the name of its author, checked on 2026-12-28; its license.txt names CC BY 3.0",
+        "The button was drawn in this project on 2026-12-28 around the outline of the icon"
       ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
-      "license": null,
-      "licenseUrl": null,
-      "requiredAttribution": null,
-      "sourceComparison": "Original drawing; nothing to compare.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
+      "sourceUrl": "https://game-icons.net/1x1/delapouite/flag-objective.html",
+      "originalAssetName": "flag-objective",
+      "originalCreator": "Delapouite",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon flag-objective by Delapouite, game-icons.net, CC BY 3.0; drawn as the lit symbol of a button",
+      "sourceComparison": "Made from the source outline; the finished image was not compared with it again.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
       "uncertainty": [
-        "No licence is recorded for the original work of this project."
+        "The licence was read from the source site; it was not checked by a lawyer."
       ],
       "rasterMetadata": {
         "format": "WEBP",
@@ -11917,34 +11919,36 @@
         "mode": "RGBA",
         "frames": 1
       },
-      "verificationDate": "2026-12-26",
-      "creationClassification": "drawn in this project"
+      "verificationDate": "2026-12-28",
+      "creationClassification": "project rendering of a third-party icon"
     },
     {
       "path": "assets/images/styles/futuristic/cockpit/buttons/campaign.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 3062,
-      "sha256": "e26edb3ff0d42fb439dbd8408a58749192440088d16fad3bbbe6530100970362",
+      "fileSize": 3380,
+      "sha256": "01b1651507fbdc41cd6bf34877ae1f89f7739a4ffe6088e05c8197d704c46463",
       "verificationStatus": "partially-verified",
-      "sourceProvider": "Star Eater Retro project",
-      "ownerProvenanceStatement": null,
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the game mode on 2026-12-28.",
       "evidence": [
-        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+        "Icon game-icons:flag-objective downloaded from the Iconify API on 2026-12-27",
+        "The page of the icon at Game-icons.net and its file in the repository game-icons/icons exist under the name of its author, checked on 2026-12-28; its license.txt names CC BY 3.0",
+        "The button was drawn in this project on 2026-12-28 around the outline of the icon"
       ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
-      "license": null,
-      "licenseUrl": null,
-      "requiredAttribution": null,
-      "sourceComparison": "Original drawing; nothing to compare.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
+      "sourceUrl": "https://game-icons.net/1x1/delapouite/flag-objective.html",
+      "originalAssetName": "flag-objective",
+      "originalCreator": "Delapouite",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon flag-objective by Delapouite, game-icons.net, CC BY 3.0; drawn as the lit symbol of a button",
+      "sourceComparison": "Made from the source outline; the finished image was not compared with it again.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
       "uncertainty": [
-        "No licence is recorded for the original work of this project."
+        "The licence was read from the source site; it was not checked by a lawyer."
       ],
       "rasterMetadata": {
         "format": "WEBP",
@@ -11953,8 +11957,8 @@
         "mode": "RGBA",
         "frames": 1
       },
-      "verificationDate": "2026-12-26",
-      "creationClassification": "drawn in this project"
+      "verificationDate": "2026-12-28",
+      "creationClassification": "project rendering of a third-party icon"
     },
     {
       "path": "assets/images/styles/futuristic/cockpit/buttons/game-manual-hover.webp",
@@ -12450,27 +12454,29 @@
       "path": "assets/images/styles/futuristic/cockpit/buttons/hotseat-coop-later.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 2604,
-      "sha256": "64fd95fcaed2b736a148f5a53e8b4c9ef1ffcbaf1f1912f96efe5f1cd2f12e71",
+      "fileSize": 2230,
+      "sha256": "f68d5476253cdded0920c27c7bca209cc95e68ece820685b1c5148c5ba54c94f",
       "verificationStatus": "partially-verified",
-      "sourceProvider": "Star Eater Retro project",
-      "ownerProvenanceStatement": null,
+      "sourceProvider": "Iconify: Material Design Icons (Pictogrammers)",
+      "ownerProvenanceStatement": "The owner chose this icon for the game mode on 2026-12-28.",
       "evidence": [
-        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+        "Icon mdi:sofa downloaded from the Iconify API on 2026-12-27",
+        "The licence file of the source repository, read on 2026-12-24, states Apache 2.0 for the icons; the file of the icon was found there on 2026-12-28",
+        "The button was drawn in this project on 2026-12-28 around the outline of the icon"
       ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
+      "sourceUrl": "https://github.com/Templarian/MaterialDesign",
+      "originalAssetName": "mdi:sofa",
+      "originalCreator": "Pictogrammers contributors",
+      "iconSet": "Material Design Icons",
+      "collectionPrefix": "mdi",
       "license": null,
       "licenseUrl": null,
       "requiredAttribution": null,
-      "sourceComparison": "Original drawing; nothing to compare.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
+      "sourceComparison": "Made from the source outline; the finished image was not compared with it again.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
       "uncertainty": [
-        "No licence is recorded for the original work of this project."
+        "The licence file of the collection says that some icons are redistributed under their own licences; whether this icon is one of them was not checked, so no licence is recorded."
       ],
       "rasterMetadata": {
         "format": "WEBP",
@@ -12479,8 +12485,8 @@
         "mode": "RGBA",
         "frames": 1
       },
-      "verificationDate": "2026-12-26",
-      "creationClassification": "drawn in this project"
+      "verificationDate": "2026-12-28",
+      "creationClassification": "project rendering of a third-party icon"
     },
     {
       "path": "assets/images/styles/futuristic/cockpit/buttons/log-in-hover.webp",
@@ -12866,27 +12872,29 @@
       "path": "assets/images/styles/futuristic/cockpit/buttons/network-coop-later.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 2690,
-      "sha256": "a2118cd3ddc8357816eac0ba1d7570a9fcf415e9073d91de1cbdcfcf868acae8",
+      "fileSize": 2422,
+      "sha256": "6c5f90645553a4dcc769e205607c69fca808492da843eab6bb846b6daad1df70",
       "verificationStatus": "partially-verified",
-      "sourceProvider": "Star Eater Retro project",
-      "ownerProvenanceStatement": null,
+      "sourceProvider": "Iconify: Material Design Icons (Pictogrammers)",
+      "ownerProvenanceStatement": "The owner chose this icon for the game mode on 2026-12-28.",
       "evidence": [
-        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+        "Icon mdi:account-group downloaded from the Iconify API on 2026-12-27",
+        "The licence file of the source repository, read on 2026-12-24, states Apache 2.0 for the icons; the file of the icon was found there on 2026-12-28",
+        "The button was drawn in this project on 2026-12-28 around the outline of the icon"
       ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
+      "sourceUrl": "https://github.com/Templarian/MaterialDesign",
+      "originalAssetName": "mdi:account-group",
+      "originalCreator": "Pictogrammers contributors",
+      "iconSet": "Material Design Icons",
+      "collectionPrefix": "mdi",
       "license": null,
       "licenseUrl": null,
       "requiredAttribution": null,
-      "sourceComparison": "Original drawing; nothing to compare.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
+      "sourceComparison": "Made from the source outline; the finished image was not compared with it again.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
       "uncertainty": [
-        "No licence is recorded for the original work of this project."
+        "The licence file of the collection says that some icons are redistributed under their own licences; whether this icon is one of them was not checked, so no licence is recorded."
       ],
       "rasterMetadata": {
         "format": "WEBP",
@@ -12895,8 +12903,8 @@
         "mode": "RGBA",
         "frames": 1
       },
-      "verificationDate": "2026-12-26",
-      "creationClassification": "drawn in this project"
+      "verificationDate": "2026-12-28",
+      "creationClassification": "project rendering of a third-party icon"
     },
     {
       "path": "assets/images/styles/futuristic/cockpit/buttons/profile-hover.webp",
@@ -13063,30 +13071,32 @@
       "creationClassification": "owner-claimed Gemini-generated composition based on Iconify; copy/adaptation/transformation status unverified"
     },
     {
-      "path": "assets/images/styles/futuristic/cockpit/buttons/skynet-home-team-later.webp",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/lemnet-home-team-later.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 2870,
-      "sha256": "190382ae5fd520aec800193561546c726245d20fcecaffe033f26f029a98e311",
+      "fileSize": 2500,
+      "sha256": "3b1b1d5a52c6a24e8e246513a311040b7a6625f6f65927779321e7feb8f973e0",
       "verificationStatus": "partially-verified",
-      "sourceProvider": "Star Eater Retro project",
-      "ownerProvenanceStatement": null,
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the game mode on 2026-12-28.",
       "evidence": [
-        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+        "Icon game-icons:vintage-robot downloaded from the Iconify API on 2026-12-27",
+        "The page of the icon at Game-icons.net and its file in the repository game-icons/icons exist under the name of its author, checked on 2026-12-28; its license.txt names CC BY 3.0",
+        "The button was drawn in this project on 2026-12-28 around the outline of the icon"
       ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
-      "license": null,
-      "licenseUrl": null,
-      "requiredAttribution": null,
-      "sourceComparison": "Original drawing; nothing to compare.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
+      "sourceUrl": "https://game-icons.net/1x1/lorc/vintage-robot.html",
+      "originalAssetName": "vintage-robot",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon vintage-robot by Lorc, game-icons.net, CC BY 3.0; drawn as the lit symbol of a button",
+      "sourceComparison": "Made from the source outline; the finished image was not compared with it again.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
       "uncertainty": [
-        "No licence is recorded for the original work of this project."
+        "The licence was read from the source site; it was not checked by a lawyer."
       ],
       "rasterMetadata": {
         "format": "WEBP",
@@ -13095,34 +13105,36 @@
         "mode": "RGBA",
         "frames": 1
       },
-      "verificationDate": "2026-12-26",
-      "creationClassification": "drawn in this project"
+      "verificationDate": "2026-12-28",
+      "creationClassification": "project rendering of a third-party icon"
     },
     {
-      "path": "assets/images/styles/futuristic/cockpit/buttons/skynet-later.webp",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/lemnet-later.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 2474,
-      "sha256": "1f1472525f98704cad1c75f18221c56d9e523848eee22f168b03ebf4954810a8",
+      "fileSize": 2824,
+      "sha256": "6244ed72a6dc96a3633375393029caa895a8b2744cc8d5d9bfa33d6dc87187b3",
       "verificationStatus": "partially-verified",
-      "sourceProvider": "Star Eater Retro project",
-      "ownerProvenanceStatement": null,
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the game mode on 2026-12-28.",
       "evidence": [
-        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+        "Icon game-icons:mecha-head downloaded from the Iconify API on 2026-12-27",
+        "The page of the icon at Game-icons.net and its file in the repository game-icons/icons exist under the name of its author, checked on 2026-12-28; its license.txt names CC BY 3.0",
+        "The button was drawn in this project on 2026-12-28 around the outline of the icon"
       ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
-      "license": null,
-      "licenseUrl": null,
-      "requiredAttribution": null,
-      "sourceComparison": "Original drawing; nothing to compare.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
+      "sourceUrl": "https://game-icons.net/1x1/delapouite/mecha-head.html",
+      "originalAssetName": "mecha-head",
+      "originalCreator": "Delapouite",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon mecha-head by Delapouite, game-icons.net, CC BY 3.0; drawn as the lit symbol of a button",
+      "sourceComparison": "Made from the source outline; the finished image was not compared with it again.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
       "uncertainty": [
-        "No licence is recorded for the original work of this project."
+        "The licence was read from the source site; it was not checked by a lawyer."
       ],
       "rasterMetadata": {
         "format": "WEBP",
@@ -13131,34 +13143,36 @@
         "mode": "RGBA",
         "frames": 1
       },
-      "verificationDate": "2026-12-26",
-      "creationClassification": "drawn in this project"
+      "verificationDate": "2026-12-28",
+      "creationClassification": "project rendering of a third-party icon"
     },
     {
-      "path": "assets/images/styles/futuristic/cockpit/buttons/skynet-team-later.webp",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/lemnet-team-later.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 2970,
-      "sha256": "6edc92b3b490b3553bfc4f1bb38107a77651f63e582e5f510fe16976be097c68",
+      "fileSize": 2730,
+      "sha256": "2606ae62cd7f635f93e54286473dfd92f981aea7552ec74a74a233152e55f04d",
       "verificationStatus": "partially-verified",
-      "sourceProvider": "Star Eater Retro project",
-      "ownerProvenanceStatement": null,
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the game mode on 2026-12-28.",
       "evidence": [
-        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+        "Icon game-icons:artificial-hive downloaded from the Iconify API on 2026-12-27",
+        "The page of the icon at Game-icons.net and its file in the repository game-icons/icons exist under the name of its author, checked on 2026-12-28; its license.txt names CC BY 3.0",
+        "The button was drawn in this project on 2026-12-28 around the outline of the icon"
       ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
-      "license": null,
-      "licenseUrl": null,
-      "requiredAttribution": null,
-      "sourceComparison": "Original drawing; nothing to compare.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
+      "sourceUrl": "https://game-icons.net/1x1/lorc/artificial-hive.html",
+      "originalAssetName": "artificial-hive",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon artificial-hive by Lorc, game-icons.net, CC BY 3.0; drawn as the lit symbol of a button",
+      "sourceComparison": "Made from the source outline; the finished image was not compared with it again.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
       "uncertainty": [
-        "No licence is recorded for the original work of this project."
+        "The licence was read from the source site; it was not checked by a lawyer."
       ],
       "rasterMetadata": {
         "format": "WEBP",
@@ -13167,34 +13181,36 @@
         "mode": "RGBA",
         "frames": 1
       },
-      "verificationDate": "2026-12-26",
-      "creationClassification": "drawn in this project"
+      "verificationDate": "2026-12-28",
+      "creationClassification": "project rendering of a third-party icon"
     },
     {
       "path": "assets/images/styles/futuristic/cockpit/buttons/survival-hover.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 5168,
-      "sha256": "43f5c76057ae7b1a64fa4330e2e00489d5289400f3d5c6371afb3977ecde1454",
+      "fileSize": 5694,
+      "sha256": "93481e181e9d58f572779b6d4ddd3c1920d8c639203129c347fbe24aed44fc92",
       "verificationStatus": "partially-verified",
-      "sourceProvider": "Star Eater Retro project",
-      "ownerProvenanceStatement": null,
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the game mode on 2026-12-28.",
       "evidence": [
-        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+        "Icon game-icons:skull-shield downloaded from the Iconify API on 2026-12-27",
+        "The page of the icon at Game-icons.net and its file in the repository game-icons/icons exist under the name of its author, checked on 2026-12-28; its license.txt names CC BY 3.0",
+        "The button was drawn in this project on 2026-12-28 around the outline of the icon"
       ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
-      "license": null,
-      "licenseUrl": null,
-      "requiredAttribution": null,
-      "sourceComparison": "Original drawing; nothing to compare.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
+      "sourceUrl": "https://game-icons.net/1x1/lorc/skull-shield.html",
+      "originalAssetName": "skull-shield",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon skull-shield by Lorc, game-icons.net, CC BY 3.0; drawn as the lit symbol of a button",
+      "sourceComparison": "Made from the source outline; the finished image was not compared with it again.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
       "uncertainty": [
-        "No licence is recorded for the original work of this project."
+        "The licence was read from the source site; it was not checked by a lawyer."
       ],
       "rasterMetadata": {
         "format": "WEBP",
@@ -13203,34 +13219,36 @@
         "mode": "RGBA",
         "frames": 1
       },
-      "verificationDate": "2026-12-26",
-      "creationClassification": "drawn in this project"
+      "verificationDate": "2026-12-28",
+      "creationClassification": "project rendering of a third-party icon"
     },
     {
       "path": "assets/images/styles/futuristic/cockpit/buttons/survival.webp",
       "category": "futuristic",
       "fileType": "webp",
-      "fileSize": 4576,
-      "sha256": "bb79df4d3a48548c3fadd0adb23319f9b03d5791d97aed5c2e3ea8735aff5c77",
+      "fileSize": 5152,
+      "sha256": "02db779d8e7e8834c9f78d25c0e1e420bfd9a051a58aa6fbda50b3c5a5d56018",
       "verificationStatus": "partially-verified",
-      "sourceProvider": "Star Eater Retro project",
-      "ownerProvenanceStatement": null,
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the game mode on 2026-12-28.",
       "evidence": [
-        "Drawn in this project on 2026-12-26 for the start screen; no outside source was used"
+        "Icon game-icons:skull-shield downloaded from the Iconify API on 2026-12-27",
+        "The page of the icon at Game-icons.net and its file in the repository game-icons/icons exist under the name of its author, checked on 2026-12-28; its license.txt names CC BY 3.0",
+        "The button was drawn in this project on 2026-12-28 around the outline of the icon"
       ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
-      "license": null,
-      "licenseUrl": null,
-      "requiredAttribution": null,
-      "sourceComparison": "Original drawing; nothing to compare.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
+      "sourceUrl": "https://game-icons.net/1x1/lorc/skull-shield.html",
+      "originalAssetName": "skull-shield",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon skull-shield by Lorc, game-icons.net, CC BY 3.0; drawn as the lit symbol of a button",
+      "sourceComparison": "Made from the source outline; the finished image was not compared with it again.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
       "uncertainty": [
-        "No licence is recorded for the original work of this project."
+        "The licence was read from the source site; it was not checked by a lawyer."
       ],
       "rasterMetadata": {
         "format": "WEBP",
@@ -13239,8 +13257,8 @@
         "mode": "RGBA",
         "frames": 1
       },
-      "verificationDate": "2026-12-26",
-      "creationClassification": "drawn in this project"
+      "verificationDate": "2026-12-28",
+      "creationClassification": "project rendering of a third-party icon"
     },
     {
       "path": "assets/images/styles/futuristic/cockpit/cockpit.webp",
@@ -15503,36 +15521,33 @@
       "path": "assets/images/styles/modern/hud/hud-icons/campaign-hud.svg",
       "category": "modern",
       "fileType": "svg",
-      "fileSize": 281,
-      "sha256": "596f0f298fb255d0a116661ca5331fd86594c24dca30c02b4c6dc2b547d4444f",
-      "verificationStatus": "unverified",
-      "sourceProvider": null,
-      "ownerProvenanceStatement": null,
+      "fileSize": 788,
+      "sha256": "1bcc3dbe9edcf75b94b2255ca009103dab4c7288fe089e5eabc7f3eca10505d1",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the game mode on 2026-12-28.",
       "evidence": [
-        "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below",
-        "The SVG root carries data-iconify=\"game-icons:flag-objective\". The attribute is a label inside the file; the path data was not compared with that icon",
-        "On 2026-12-26 the drawing was compared with the Iconify icon its data-iconify attribute names: a different drawing."
+        "Icon game-icons:flag-objective downloaded from the Iconify API on 2026-12-27",
+        "The page of the icon at Game-icons.net and its file in the repository game-icons/icons exist under the name of its author, checked on 2026-12-28; its license.txt names CC BY 3.0"
       ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
-      "license": null,
-      "licenseUrl": null,
-      "requiredAttribution": null,
-      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
+      "sourceUrl": "https://game-icons.net/1x1/delapouite/flag-objective.html",
+      "originalAssetName": "flag-objective",
+      "originalCreator": "Delapouite",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon flag-objective by Delapouite, game-icons.net, CC BY 3.0",
+      "sourceComparison": "The path data is the downloaded file, unchanged.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
       "uncertainty": [
-        "The file names an Iconify icon but does not draw it; who drew it is not recorded.",
-        "Origin, author, licence and required attribution are unknown."
+        "The licence was read from the source site; it was not checked by a lawyer."
       ],
       "svgMetadata": {
         "xmlWellFormed": true,
         "rootElement": "svg",
-        "viewBox": "0 0 24 24",
+        "viewBox": "0 0 512 512",
         "width": "24",
         "height": "24",
         "elementCounts": {
@@ -15540,7 +15555,7 @@
           "svg": 1
         },
         "pathCount": 1,
-        "pathDataCharacterCount": 114,
+        "pathDataCharacterCount": 619,
         "fillStrokeValues": [
           "currentColor"
         ],
@@ -15552,38 +15567,35 @@
         "generatorMetadata": [],
         "embeddedNotices": []
       },
-      "verificationDate": "2026-12-23",
-      "creationClassification": "origin not stated"
+      "verificationDate": "2026-12-28",
+      "creationClassification": "third-party icon, unchanged"
     },
     {
       "path": "assets/images/styles/modern/hud/hud-icons/hotseat-coop-hud.svg",
       "category": "modern",
       "fileType": "svg",
-      "fileSize": 501,
-      "sha256": "652776ad6719427aea93013c9166e1eecca24fdab575d59c5da71fa1c9996f17",
-      "verificationStatus": "unverified",
-      "sourceProvider": null,
-      "ownerProvenanceStatement": null,
+      "fileSize": 446,
+      "sha256": "74ab8008ceb6a42ca654e7563e310de7ac0dec3fef245af045d1c82d8adbde32",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Material Design Icons (Pictogrammers)",
+      "ownerProvenanceStatement": "The owner chose this icon for the game mode on 2026-12-28.",
       "evidence": [
-        "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below",
-        "The SVG root carries data-iconify=\"mdi:keyboard-variant\". The attribute is a label inside the file; the path data was not compared with that icon",
-        "On 2026-12-26 the drawing was compared with the Iconify icon its data-iconify attribute names: a different drawing."
+        "Icon mdi:sofa downloaded from the Iconify API on 2026-12-27",
+        "The licence file of the source repository, read on 2026-12-24, states Apache 2.0 for the icons; the file of the icon was found there on 2026-12-28"
       ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
+      "sourceUrl": "https://github.com/Templarian/MaterialDesign",
+      "originalAssetName": "mdi:sofa",
+      "originalCreator": "Pictogrammers contributors",
+      "iconSet": "Material Design Icons",
+      "collectionPrefix": "mdi",
       "license": null,
       "licenseUrl": null,
       "requiredAttribution": null,
-      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
+      "sourceComparison": "The path data is the downloaded file, unchanged.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
       "uncertainty": [
-        "The file names an Iconify icon but does not draw it; who drew it is not recorded.",
-        "Origin, author, licence and required attribution are unknown."
+        "The licence file of the collection says that some icons are redistributed under their own licences; whether this icon is one of them was not checked, so no licence is recorded."
       ],
       "svgMetadata": {
         "xmlWellFormed": true,
@@ -15596,7 +15608,7 @@
           "svg": 1
         },
         "pathCount": 1,
-        "pathDataCharacterCount": 339,
+        "pathDataCharacterCount": 296,
         "fillStrokeValues": [
           "currentColor"
         ],
@@ -15608,8 +15620,8 @@
         "generatorMetadata": [],
         "embeddedNotices": []
       },
-      "verificationDate": "2026-12-23",
-      "creationClassification": "origin not stated"
+      "verificationDate": "2026-12-28",
+      "creationClassification": "third-party icon, unchanged"
     },
     {
       "path": "assets/images/styles/modern/hud/hud-icons/mission-bosses.svg",
@@ -15880,31 +15892,28 @@
       "path": "assets/images/styles/modern/hud/hud-icons/network-coop-hud.svg",
       "category": "modern",
       "fileType": "svg",
-      "fileSize": 447,
-      "sha256": "0162bcc7730029b733702a116ff555c69edd4cca8782b9eaa6e3048403326c0f",
-      "verificationStatus": "unverified",
-      "sourceProvider": null,
-      "ownerProvenanceStatement": null,
+      "fileSize": 663,
+      "sha256": "349b5da1aff967757743faa793ea571ac4fc10ff3818485dc6723d1012e4c1bb",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Material Design Icons (Pictogrammers)",
+      "ownerProvenanceStatement": "The owner chose this icon for the game mode on 2026-12-28.",
       "evidence": [
-        "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below",
-        "The SVG root carries data-iconify=\"mdi:earth\". The attribute is a label inside the file; the path data was not compared with that icon",
-        "On 2026-12-26 the drawing was compared with the Iconify icon its data-iconify attribute names: a different drawing."
+        "Icon mdi:account-group downloaded from the Iconify API on 2026-12-27",
+        "The licence file of the source repository, read on 2026-12-24, states Apache 2.0 for the icons; the file of the icon was found there on 2026-12-28"
       ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
+      "sourceUrl": "https://github.com/Templarian/MaterialDesign",
+      "originalAssetName": "mdi:account-group",
+      "originalCreator": "Pictogrammers contributors",
+      "iconSet": "Material Design Icons",
+      "collectionPrefix": "mdi",
       "license": null,
       "licenseUrl": null,
       "requiredAttribution": null,
-      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
+      "sourceComparison": "The path data is the downloaded file, unchanged.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
       "uncertainty": [
-        "The file names an Iconify icon but does not draw it; who drew it is not recorded.",
-        "Origin, author, licence and required attribution are unknown."
+        "The licence file of the collection says that some icons are redistributed under their own licences; whether this icon is one of them was not checked, so no licence is recorded."
       ],
       "svgMetadata": {
         "xmlWellFormed": true,
@@ -15917,7 +15926,7 @@
           "svg": 1
         },
         "pathCount": 1,
-        "pathDataCharacterCount": 296,
+        "pathDataCharacterCount": 504,
         "fillStrokeValues": [
           "currentColor"
         ],
@@ -15929,43 +15938,40 @@
         "generatorMetadata": [],
         "embeddedNotices": []
       },
-      "verificationDate": "2026-12-23",
-      "creationClassification": "origin not stated"
+      "verificationDate": "2026-12-28",
+      "creationClassification": "third-party icon, unchanged"
     },
     {
-      "path": "assets/images/styles/modern/hud/hud-icons/skynet-home-team-hud.svg",
+      "path": "assets/images/styles/modern/hud/hud-icons/lemnet-home-team-hud.svg",
       "category": "modern",
       "fileType": "svg",
-      "fileSize": 591,
-      "sha256": "023aa9a2f2fb1ca97d6399fd6d1380ee8fa09698bd4a227c1fecbf004c569719",
-      "verificationStatus": "unverified",
-      "sourceProvider": null,
-      "ownerProvenanceStatement": null,
+      "fileSize": 1682,
+      "sha256": "1105d4c38a978b1a791ec02e4db89901efffd6250291d48f89e23bbf4ff568e5",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the game mode on 2026-12-28.",
       "evidence": [
-        "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below",
-        "The SVG root carries data-iconify=\"mdi:account-supervisor\". The attribute is a label inside the file; the path data was not compared with that icon",
-        "On 2026-12-26 the drawing was compared with the Iconify icon its data-iconify attribute names: a different drawing."
+        "Icon game-icons:vintage-robot downloaded from the Iconify API on 2026-12-27",
+        "The page of the icon at Game-icons.net and its file in the repository game-icons/icons exist under the name of its author, checked on 2026-12-28; its license.txt names CC BY 3.0"
       ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
-      "license": null,
-      "licenseUrl": null,
-      "requiredAttribution": null,
-      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
+      "sourceUrl": "https://game-icons.net/1x1/lorc/vintage-robot.html",
+      "originalAssetName": "vintage-robot",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon vintage-robot by Lorc, game-icons.net, CC BY 3.0",
+      "sourceComparison": "The path data is the downloaded file, unchanged.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
       "uncertainty": [
-        "The file names an Iconify icon but does not draw it; who drew it is not recorded.",
-        "Origin, author, licence and required attribution are unknown."
+        "The licence was read from the source site; it was not checked by a lawyer."
       ],
       "svgMetadata": {
         "xmlWellFormed": true,
         "rootElement": "svg",
-        "viewBox": "0 0 24 24",
+        "viewBox": "0 0 512 512",
         "width": "24",
         "height": "24",
         "elementCounts": {
@@ -15973,7 +15979,7 @@
           "svg": 1
         },
         "pathCount": 1,
-        "pathDataCharacterCount": 427,
+        "pathDataCharacterCount": 1514,
         "fillStrokeValues": [
           "currentColor"
         ],
@@ -15985,43 +15991,40 @@
         "generatorMetadata": [],
         "embeddedNotices": []
       },
-      "verificationDate": "2026-12-23",
-      "creationClassification": "origin not stated"
+      "verificationDate": "2026-12-28",
+      "creationClassification": "third-party icon, unchanged"
     },
     {
-      "path": "assets/images/styles/modern/hud/hud-icons/skynet-hud.svg",
+      "path": "assets/images/styles/modern/hud/hud-icons/lemnet-hud.svg",
       "category": "modern",
       "fileType": "svg",
-      "fileSize": 385,
-      "sha256": "fcef948f8f44f0af966cc0bf47a1ef4a5161f448ac27a1a6746c177ae312d9c3",
-      "verificationStatus": "unverified",
-      "sourceProvider": null,
-      "ownerProvenanceStatement": null,
+      "fileSize": 983,
+      "sha256": "71496a2ef000e1b18b521e4112bf646a7a47571900dbe63d8700319f7d9757f7",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the game mode on 2026-12-28.",
       "evidence": [
-        "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below",
-        "The SVG root carries data-iconify=\"game-icons:robot-golem\". The attribute is a label inside the file; the path data was not compared with that icon",
-        "On 2026-12-26 the drawing was compared with the Iconify icon its data-iconify attribute names: a different drawing."
+        "Icon game-icons:mecha-head downloaded from the Iconify API on 2026-12-27",
+        "The page of the icon at Game-icons.net and its file in the repository game-icons/icons exist under the name of its author, checked on 2026-12-28; its license.txt names CC BY 3.0"
       ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
-      "license": null,
-      "licenseUrl": null,
-      "requiredAttribution": null,
-      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
+      "sourceUrl": "https://game-icons.net/1x1/delapouite/mecha-head.html",
+      "originalAssetName": "mecha-head",
+      "originalCreator": "Delapouite",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon mecha-head by Delapouite, game-icons.net, CC BY 3.0",
+      "sourceComparison": "The path data is the downloaded file, unchanged.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
       "uncertainty": [
-        "The file names an Iconify icon but does not draw it; who drew it is not recorded.",
-        "Origin, author, licence and required attribution are unknown."
+        "The licence was read from the source site; it was not checked by a lawyer."
       ],
       "svgMetadata": {
         "xmlWellFormed": true,
         "rootElement": "svg",
-        "viewBox": "0 0 24 24",
+        "viewBox": "0 0 512 512",
         "width": "24",
         "height": "24",
         "elementCounts": {
@@ -16029,7 +16032,7 @@
           "svg": 1
         },
         "pathCount": 1,
-        "pathDataCharacterCount": 221,
+        "pathDataCharacterCount": 818,
         "fillStrokeValues": [
           "currentColor"
         ],
@@ -16041,43 +16044,40 @@
         "generatorMetadata": [],
         "embeddedNotices": []
       },
-      "verificationDate": "2026-12-23",
-      "creationClassification": "origin not stated"
+      "verificationDate": "2026-12-28",
+      "creationClassification": "third-party icon, unchanged"
     },
     {
-      "path": "assets/images/styles/modern/hud/hud-icons/skynet-team-hud.svg",
+      "path": "assets/images/styles/modern/hud/hud-icons/lemnet-team-hud.svg",
       "category": "modern",
       "fileType": "svg",
-      "fileSize": 547,
-      "sha256": "650044571a958a4f4354b84f0870ecb5cab2875d1fabb451ce9152116c80046a",
-      "verificationStatus": "unverified",
-      "sourceProvider": null,
-      "ownerProvenanceStatement": null,
+      "fileSize": 743,
+      "sha256": "67b3934e5df1398a83ee74f4ae6b8ef63f3ff4656e3df94c0086ac0cae046c2c",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the game mode on 2026-12-28.",
       "evidence": [
-        "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below",
-        "The SVG root carries data-iconify=\"mdi:lan-connect\". The attribute is a label inside the file; the path data was not compared with that icon",
-        "On 2026-12-26 the drawing was compared with the Iconify icon its data-iconify attribute names: a different drawing."
+        "Icon game-icons:artificial-hive downloaded from the Iconify API on 2026-12-27",
+        "The page of the icon at Game-icons.net and its file in the repository game-icons/icons exist under the name of its author, checked on 2026-12-28; its license.txt names CC BY 3.0"
       ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
-      "license": null,
-      "licenseUrl": null,
-      "requiredAttribution": null,
-      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
+      "sourceUrl": "https://game-icons.net/1x1/lorc/artificial-hive.html",
+      "originalAssetName": "artificial-hive",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon artificial-hive by Lorc, game-icons.net, CC BY 3.0",
+      "sourceComparison": "The path data is the downloaded file, unchanged.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
       "uncertainty": [
-        "The file names an Iconify icon but does not draw it; who drew it is not recorded.",
-        "Origin, author, licence and required attribution are unknown."
+        "The licence was read from the source site; it was not checked by a lawyer."
       ],
       "svgMetadata": {
         "xmlWellFormed": true,
         "rootElement": "svg",
-        "viewBox": "0 0 24 24",
+        "viewBox": "0 0 512 512",
         "width": "24",
         "height": "24",
         "elementCounts": {
@@ -16085,7 +16085,7 @@
           "svg": 1
         },
         "pathCount": 1,
-        "pathDataCharacterCount": 390,
+        "pathDataCharacterCount": 573,
         "fillStrokeValues": [
           "currentColor"
         ],
@@ -16097,43 +16097,40 @@
         "generatorMetadata": [],
         "embeddedNotices": []
       },
-      "verificationDate": "2026-12-23",
-      "creationClassification": "origin not stated"
+      "verificationDate": "2026-12-28",
+      "creationClassification": "third-party icon, unchanged"
     },
     {
       "path": "assets/images/styles/modern/hud/hud-icons/survival-hud.svg",
       "category": "modern",
       "fileType": "svg",
-      "fileSize": 447,
-      "sha256": "d2c5ea56602b256f5af04ff82734b3fcf73786f437876425c9e7ea95402b9523",
-      "verificationStatus": "unverified",
-      "sourceProvider": null,
-      "ownerProvenanceStatement": null,
+      "fileSize": 1711,
+      "sha256": "60d2a8de773ebd243d92be435c05ed32b3636b9d45ed4fb9417c81765f163821",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the game mode on 2026-12-28.",
       "evidence": [
-        "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below",
-        "The SVG root carries data-iconify=\"game-icons:skull-shield\". The attribute is a label inside the file; the path data was not compared with that icon",
-        "On 2026-12-26 the drawing was compared with the Iconify icon its data-iconify attribute names: a different drawing."
+        "Icon game-icons:skull-shield downloaded from the Iconify API on 2026-12-27",
+        "The page of the icon at Game-icons.net and its file in the repository game-icons/icons exist under the name of its author, checked on 2026-12-28; its license.txt names CC BY 3.0"
       ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
-      "license": null,
-      "licenseUrl": null,
-      "requiredAttribution": null,
-      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
+      "sourceUrl": "https://game-icons.net/1x1/lorc/skull-shield.html",
+      "originalAssetName": "skull-shield",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon skull-shield by Lorc, game-icons.net, CC BY 3.0",
+      "sourceComparison": "The path data is the downloaded file, unchanged.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
       "uncertainty": [
-        "The file names an Iconify icon but does not draw it; who drew it is not recorded.",
-        "Origin, author, licence and required attribution are unknown."
+        "The licence was read from the source site; it was not checked by a lawyer."
       ],
       "svgMetadata": {
         "xmlWellFormed": true,
         "rootElement": "svg",
-        "viewBox": "0 0 24 24",
+        "viewBox": "0 0 512 512",
         "width": "24",
         "height": "24",
         "elementCounts": {
@@ -16141,7 +16138,7 @@
           "svg": 1
         },
         "pathCount": 1,
-        "pathDataCharacterCount": 282,
+        "pathDataCharacterCount": 1544,
         "fillStrokeValues": [
           "currentColor"
         ],
@@ -16153,8 +16150,8 @@
         "generatorMetadata": [],
         "embeddedNotices": []
       },
-      "verificationDate": "2026-12-23",
-      "creationClassification": "origin not stated"
+      "verificationDate": "2026-12-28",
+      "creationClassification": "third-party icon, unchanged"
     },
     {
       "path": "assets/images/styles/modern/hud/hud-player-ammo.svg",
@@ -16974,36 +16971,33 @@
       "path": "assets/images/styles/modern/hud/icon-buttons/campaign.svg",
       "category": "modern",
       "fileType": "svg",
-      "fileSize": 281,
-      "sha256": "596f0f298fb255d0a116661ca5331fd86594c24dca30c02b4c6dc2b547d4444f",
-      "verificationStatus": "unverified",
-      "sourceProvider": null,
-      "ownerProvenanceStatement": null,
+      "fileSize": 788,
+      "sha256": "1bcc3dbe9edcf75b94b2255ca009103dab4c7288fe089e5eabc7f3eca10505d1",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the game mode on 2026-12-28.",
       "evidence": [
-        "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below",
-        "The SVG root carries data-iconify=\"game-icons:flag-objective\". The attribute is a label inside the file; the path data was not compared with that icon",
-        "On 2026-12-26 the drawing was compared with the Iconify icon its data-iconify attribute names: a different drawing."
+        "Icon game-icons:flag-objective downloaded from the Iconify API on 2026-12-27",
+        "The page of the icon at Game-icons.net and its file in the repository game-icons/icons exist under the name of its author, checked on 2026-12-28; its license.txt names CC BY 3.0"
       ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
-      "license": null,
-      "licenseUrl": null,
-      "requiredAttribution": null,
-      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
+      "sourceUrl": "https://game-icons.net/1x1/delapouite/flag-objective.html",
+      "originalAssetName": "flag-objective",
+      "originalCreator": "Delapouite",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon flag-objective by Delapouite, game-icons.net, CC BY 3.0",
+      "sourceComparison": "The path data is the downloaded file, unchanged.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
       "uncertainty": [
-        "The file names an Iconify icon but does not draw it; who drew it is not recorded.",
-        "Origin, author, licence and required attribution are unknown."
+        "The licence was read from the source site; it was not checked by a lawyer."
       ],
       "svgMetadata": {
         "xmlWellFormed": true,
         "rootElement": "svg",
-        "viewBox": "0 0 24 24",
+        "viewBox": "0 0 512 512",
         "width": "24",
         "height": "24",
         "elementCounts": {
@@ -17011,7 +17005,7 @@
           "svg": 1
         },
         "pathCount": 1,
-        "pathDataCharacterCount": 114,
+        "pathDataCharacterCount": 619,
         "fillStrokeValues": [
           "currentColor"
         ],
@@ -17023,8 +17017,8 @@
         "generatorMetadata": [],
         "embeddedNotices": []
       },
-      "verificationDate": "2026-12-23",
-      "creationClassification": "origin not stated"
+      "verificationDate": "2026-12-28",
+      "creationClassification": "third-party icon, unchanged"
     },
     {
       "path": "assets/images/styles/modern/hud/icon-buttons/close.svg",
@@ -17419,31 +17413,28 @@
       "path": "assets/images/styles/modern/hud/icon-buttons/hotseat-coop.svg",
       "category": "modern",
       "fileType": "svg",
-      "fileSize": 501,
-      "sha256": "652776ad6719427aea93013c9166e1eecca24fdab575d59c5da71fa1c9996f17",
-      "verificationStatus": "unverified",
-      "sourceProvider": null,
-      "ownerProvenanceStatement": null,
+      "fileSize": 446,
+      "sha256": "74ab8008ceb6a42ca654e7563e310de7ac0dec3fef245af045d1c82d8adbde32",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Material Design Icons (Pictogrammers)",
+      "ownerProvenanceStatement": "The owner chose this icon for the game mode on 2026-12-28.",
       "evidence": [
-        "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below",
-        "The SVG root carries data-iconify=\"mdi:keyboard-variant\". The attribute is a label inside the file; the path data was not compared with that icon",
-        "On 2026-12-26 the drawing was compared with the Iconify icon its data-iconify attribute names: a different drawing."
+        "Icon mdi:sofa downloaded from the Iconify API on 2026-12-27",
+        "The licence file of the source repository, read on 2026-12-24, states Apache 2.0 for the icons; the file of the icon was found there on 2026-12-28"
       ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
+      "sourceUrl": "https://github.com/Templarian/MaterialDesign",
+      "originalAssetName": "mdi:sofa",
+      "originalCreator": "Pictogrammers contributors",
+      "iconSet": "Material Design Icons",
+      "collectionPrefix": "mdi",
       "license": null,
       "licenseUrl": null,
       "requiredAttribution": null,
-      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
+      "sourceComparison": "The path data is the downloaded file, unchanged.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
       "uncertainty": [
-        "The file names an Iconify icon but does not draw it; who drew it is not recorded.",
-        "Origin, author, licence and required attribution are unknown."
+        "The licence file of the collection says that some icons are redistributed under their own licences; whether this icon is one of them was not checked, so no licence is recorded."
       ],
       "svgMetadata": {
         "xmlWellFormed": true,
@@ -17456,7 +17447,7 @@
           "svg": 1
         },
         "pathCount": 1,
-        "pathDataCharacterCount": 339,
+        "pathDataCharacterCount": 296,
         "fillStrokeValues": [
           "currentColor"
         ],
@@ -17468,8 +17459,8 @@
         "generatorMetadata": [],
         "embeddedNotices": []
       },
-      "verificationDate": "2026-12-23",
-      "creationClassification": "origin not stated"
+      "verificationDate": "2026-12-28",
+      "creationClassification": "third-party icon, unchanged"
     },
     {
       "path": "assets/images/styles/modern/hud/icon-buttons/log-in.svg",
@@ -17587,31 +17578,28 @@
       "path": "assets/images/styles/modern/hud/icon-buttons/network-coop.svg",
       "category": "modern",
       "fileType": "svg",
-      "fileSize": 447,
-      "sha256": "0162bcc7730029b733702a116ff555c69edd4cca8782b9eaa6e3048403326c0f",
-      "verificationStatus": "unverified",
-      "sourceProvider": null,
-      "ownerProvenanceStatement": null,
+      "fileSize": 663,
+      "sha256": "349b5da1aff967757743faa793ea571ac4fc10ff3818485dc6723d1012e4c1bb",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Iconify: Material Design Icons (Pictogrammers)",
+      "ownerProvenanceStatement": "The owner chose this icon for the game mode on 2026-12-28.",
       "evidence": [
-        "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below",
-        "The SVG root carries data-iconify=\"mdi:earth\". The attribute is a label inside the file; the path data was not compared with that icon",
-        "On 2026-12-26 the drawing was compared with the Iconify icon its data-iconify attribute names: a different drawing."
+        "Icon mdi:account-group downloaded from the Iconify API on 2026-12-27",
+        "The licence file of the source repository, read on 2026-12-24, states Apache 2.0 for the icons; the file of the icon was found there on 2026-12-28"
       ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
+      "sourceUrl": "https://github.com/Templarian/MaterialDesign",
+      "originalAssetName": "mdi:account-group",
+      "originalCreator": "Pictogrammers contributors",
+      "iconSet": "Material Design Icons",
+      "collectionPrefix": "mdi",
       "license": null,
       "licenseUrl": null,
       "requiredAttribution": null,
-      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
+      "sourceComparison": "The path data is the downloaded file, unchanged.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
       "uncertainty": [
-        "The file names an Iconify icon but does not draw it; who drew it is not recorded.",
-        "Origin, author, licence and required attribution are unknown."
+        "The licence file of the collection says that some icons are redistributed under their own licences; whether this icon is one of them was not checked, so no licence is recorded."
       ],
       "svgMetadata": {
         "xmlWellFormed": true,
@@ -17624,7 +17612,7 @@
           "svg": 1
         },
         "pathCount": 1,
-        "pathDataCharacterCount": 296,
+        "pathDataCharacterCount": 504,
         "fillStrokeValues": [
           "currentColor"
         ],
@@ -17636,8 +17624,8 @@
         "generatorMetadata": [],
         "embeddedNotices": []
       },
-      "verificationDate": "2026-12-23",
-      "creationClassification": "origin not stated"
+      "verificationDate": "2026-12-28",
+      "creationClassification": "third-party icon, unchanged"
     },
     {
       "path": "assets/images/styles/modern/hud/icon-buttons/profile.svg",
@@ -17752,39 +17740,36 @@
       "creationClassification": "owner-claimed Iconify-derived asset; individual source identity and modification status unverified"
     },
     {
-      "path": "assets/images/styles/modern/hud/icon-buttons/skynet-home-team.svg",
+      "path": "assets/images/styles/modern/hud/icon-buttons/lemnet-home-team.svg",
       "category": "modern",
       "fileType": "svg",
-      "fileSize": 591,
-      "sha256": "023aa9a2f2fb1ca97d6399fd6d1380ee8fa09698bd4a227c1fecbf004c569719",
-      "verificationStatus": "unverified",
-      "sourceProvider": null,
-      "ownerProvenanceStatement": null,
+      "fileSize": 1682,
+      "sha256": "1105d4c38a978b1a791ec02e4db89901efffd6250291d48f89e23bbf4ff568e5",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the game mode on 2026-12-28.",
       "evidence": [
-        "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below",
-        "The SVG root carries data-iconify=\"mdi:account-supervisor\". The attribute is a label inside the file; the path data was not compared with that icon",
-        "On 2026-12-26 the drawing was compared with the Iconify icon its data-iconify attribute names: a different drawing."
+        "Icon game-icons:vintage-robot downloaded from the Iconify API on 2026-12-27",
+        "The page of the icon at Game-icons.net and its file in the repository game-icons/icons exist under the name of its author, checked on 2026-12-28; its license.txt names CC BY 3.0"
       ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
-      "license": null,
-      "licenseUrl": null,
-      "requiredAttribution": null,
-      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
+      "sourceUrl": "https://game-icons.net/1x1/lorc/vintage-robot.html",
+      "originalAssetName": "vintage-robot",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon vintage-robot by Lorc, game-icons.net, CC BY 3.0",
+      "sourceComparison": "The path data is the downloaded file, unchanged.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
       "uncertainty": [
-        "The file names an Iconify icon but does not draw it; who drew it is not recorded.",
-        "Origin, author, licence and required attribution are unknown."
+        "The licence was read from the source site; it was not checked by a lawyer."
       ],
       "svgMetadata": {
         "xmlWellFormed": true,
         "rootElement": "svg",
-        "viewBox": "0 0 24 24",
+        "viewBox": "0 0 512 512",
         "width": "24",
         "height": "24",
         "elementCounts": {
@@ -17792,7 +17777,7 @@
           "svg": 1
         },
         "pathCount": 1,
-        "pathDataCharacterCount": 427,
+        "pathDataCharacterCount": 1514,
         "fillStrokeValues": [
           "currentColor"
         ],
@@ -17804,43 +17789,40 @@
         "generatorMetadata": [],
         "embeddedNotices": []
       },
-      "verificationDate": "2026-12-23",
-      "creationClassification": "origin not stated"
+      "verificationDate": "2026-12-28",
+      "creationClassification": "third-party icon, unchanged"
     },
     {
-      "path": "assets/images/styles/modern/hud/icon-buttons/skynet-team.svg",
+      "path": "assets/images/styles/modern/hud/icon-buttons/lemnet-team.svg",
       "category": "modern",
       "fileType": "svg",
-      "fileSize": 547,
-      "sha256": "650044571a958a4f4354b84f0870ecb5cab2875d1fabb451ce9152116c80046a",
-      "verificationStatus": "unverified",
-      "sourceProvider": null,
-      "ownerProvenanceStatement": null,
+      "fileSize": 743,
+      "sha256": "67b3934e5df1398a83ee74f4ae6b8ef63f3ff4656e3df94c0086ac0cae046c2c",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the game mode on 2026-12-28.",
       "evidence": [
-        "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below",
-        "The SVG root carries data-iconify=\"mdi:lan-connect\". The attribute is a label inside the file; the path data was not compared with that icon",
-        "On 2026-12-26 the drawing was compared with the Iconify icon its data-iconify attribute names: a different drawing."
+        "Icon game-icons:artificial-hive downloaded from the Iconify API on 2026-12-27",
+        "The page of the icon at Game-icons.net and its file in the repository game-icons/icons exist under the name of its author, checked on 2026-12-28; its license.txt names CC BY 3.0"
       ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
-      "license": null,
-      "licenseUrl": null,
-      "requiredAttribution": null,
-      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
+      "sourceUrl": "https://game-icons.net/1x1/lorc/artificial-hive.html",
+      "originalAssetName": "artificial-hive",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon artificial-hive by Lorc, game-icons.net, CC BY 3.0",
+      "sourceComparison": "The path data is the downloaded file, unchanged.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
       "uncertainty": [
-        "The file names an Iconify icon but does not draw it; who drew it is not recorded.",
-        "Origin, author, licence and required attribution are unknown."
+        "The licence was read from the source site; it was not checked by a lawyer."
       ],
       "svgMetadata": {
         "xmlWellFormed": true,
         "rootElement": "svg",
-        "viewBox": "0 0 24 24",
+        "viewBox": "0 0 512 512",
         "width": "24",
         "height": "24",
         "elementCounts": {
@@ -17848,7 +17830,7 @@
           "svg": 1
         },
         "pathCount": 1,
-        "pathDataCharacterCount": 390,
+        "pathDataCharacterCount": 573,
         "fillStrokeValues": [
           "currentColor"
         ],
@@ -17860,43 +17842,40 @@
         "generatorMetadata": [],
         "embeddedNotices": []
       },
-      "verificationDate": "2026-12-23",
-      "creationClassification": "origin not stated"
+      "verificationDate": "2026-12-28",
+      "creationClassification": "third-party icon, unchanged"
     },
     {
-      "path": "assets/images/styles/modern/hud/icon-buttons/skynet.svg",
+      "path": "assets/images/styles/modern/hud/icon-buttons/lemnet.svg",
       "category": "modern",
       "fileType": "svg",
-      "fileSize": 385,
-      "sha256": "fcef948f8f44f0af966cc0bf47a1ef4a5161f448ac27a1a6746c177ae312d9c3",
-      "verificationStatus": "unverified",
-      "sourceProvider": null,
-      "ownerProvenanceStatement": null,
+      "fileSize": 983,
+      "sha256": "71496a2ef000e1b18b521e4112bf646a7a47571900dbe63d8700319f7d9757f7",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the game mode on 2026-12-28.",
       "evidence": [
-        "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below",
-        "The SVG root carries data-iconify=\"game-icons:robot-golem\". The attribute is a label inside the file; the path data was not compared with that icon",
-        "On 2026-12-26 the drawing was compared with the Iconify icon its data-iconify attribute names: a different drawing."
+        "Icon game-icons:mecha-head downloaded from the Iconify API on 2026-12-27",
+        "The page of the icon at Game-icons.net and its file in the repository game-icons/icons exist under the name of its author, checked on 2026-12-28; its license.txt names CC BY 3.0"
       ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
-      "license": null,
-      "licenseUrl": null,
-      "requiredAttribution": null,
-      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
+      "sourceUrl": "https://game-icons.net/1x1/delapouite/mecha-head.html",
+      "originalAssetName": "mecha-head",
+      "originalCreator": "Delapouite",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon mecha-head by Delapouite, game-icons.net, CC BY 3.0",
+      "sourceComparison": "The path data is the downloaded file, unchanged.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
       "uncertainty": [
-        "The file names an Iconify icon but does not draw it; who drew it is not recorded.",
-        "Origin, author, licence and required attribution are unknown."
+        "The licence was read from the source site; it was not checked by a lawyer."
       ],
       "svgMetadata": {
         "xmlWellFormed": true,
         "rootElement": "svg",
-        "viewBox": "0 0 24 24",
+        "viewBox": "0 0 512 512",
         "width": "24",
         "height": "24",
         "elementCounts": {
@@ -17904,7 +17883,7 @@
           "svg": 1
         },
         "pathCount": 1,
-        "pathDataCharacterCount": 221,
+        "pathDataCharacterCount": 818,
         "fillStrokeValues": [
           "currentColor"
         ],
@@ -17916,43 +17895,40 @@
         "generatorMetadata": [],
         "embeddedNotices": []
       },
-      "verificationDate": "2026-12-23",
-      "creationClassification": "origin not stated"
+      "verificationDate": "2026-12-28",
+      "creationClassification": "third-party icon, unchanged"
     },
     {
       "path": "assets/images/styles/modern/hud/icon-buttons/survival.svg",
       "category": "modern",
       "fileType": "svg",
-      "fileSize": 447,
-      "sha256": "d2c5ea56602b256f5af04ff82734b3fcf73786f437876425c9e7ea95402b9523",
-      "verificationStatus": "unverified",
-      "sourceProvider": null,
-      "ownerProvenanceStatement": null,
+      "fileSize": 1711,
+      "sha256": "60d2a8de773ebd243d92be435c05ed32b3636b9d45ed4fb9417c81765f163821",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the game mode on 2026-12-28.",
       "evidence": [
-        "File supplied by the project owner in the working folder; inventoried on 2026-12-23",
-        "File metadata recorded below",
-        "The SVG root carries data-iconify=\"game-icons:skull-shield\". The attribute is a label inside the file; the path data was not compared with that icon",
-        "On 2026-12-26 the drawing was compared with the Iconify icon its data-iconify attribute names: a different drawing."
+        "Icon game-icons:skull-shield downloaded from the Iconify API on 2026-12-27",
+        "The page of the icon at Game-icons.net and its file in the repository game-icons/icons exist under the name of its author, checked on 2026-12-28; its license.txt names CC BY 3.0"
       ],
-      "sourceUrl": null,
-      "originalAssetName": null,
-      "originalCreator": null,
-      "iconSet": null,
-      "collectionPrefix": null,
-      "license": null,
-      "licenseUrl": null,
-      "requiredAttribution": null,
-      "sourceComparison": "Format and metadata inspected; no source comparison was made.",
-      "matchClassification": "no-match",
-      "modifiedFromSource": null,
+      "sourceUrl": "https://game-icons.net/1x1/lorc/skull-shield.html",
+      "originalAssetName": "skull-shield",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon skull-shield by Lorc, game-icons.net, CC BY 3.0",
+      "sourceComparison": "The path data is the downloaded file, unchanged.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
       "uncertainty": [
-        "The file names an Iconify icon but does not draw it; who drew it is not recorded.",
-        "Origin, author, licence and required attribution are unknown."
+        "The licence was read from the source site; it was not checked by a lawyer."
       ],
       "svgMetadata": {
         "xmlWellFormed": true,
         "rootElement": "svg",
-        "viewBox": "0 0 24 24",
+        "viewBox": "0 0 512 512",
         "width": "24",
         "height": "24",
         "elementCounts": {
@@ -17960,7 +17936,7 @@
           "svg": 1
         },
         "pathCount": 1,
-        "pathDataCharacterCount": 282,
+        "pathDataCharacterCount": 1544,
         "fillStrokeValues": [
           "currentColor"
         ],
@@ -17972,8 +17948,8 @@
         "generatorMetadata": [],
         "embeddedNotices": []
       },
-      "verificationDate": "2026-12-23",
-      "creationClassification": "origin not stated"
+      "verificationDate": "2026-12-28",
+      "creationClassification": "third-party icon, unchanged"
     },
     {
       "path": "assets/images/styles/modern/logo/logo-plate.svg",

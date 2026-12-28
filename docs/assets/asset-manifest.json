@@ -1,7 +1,7 @@
 {
   "$schema": "tooling/asset-manifest.ts",
   "version": 1,
-  "generated": "2026-12-25",
+  "generated": "2026-12-28",
   "assets": [
     {
       "id": "audio.boss-die.m4a",
@@ -19979,12 +19979,12 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 13910,
+      "fileSize": 12864,
       "transparency": true,
       "colourSpace": null,
-      "source": "Owner-confirmed on 2026-12-26: generated with Gemini (Nano Banana 3) from the prompts of the owner. No licence is recorded. See asset-provenance.json.",
+      "source": "Iconify icon game-icons:flag-objective (Game Icons, by Delapouite), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
       "license": null,
-      "attribution": null,
+      "attribution": "Icon flag-objective by Delapouite, game-icons.net, CC BY 3.0; rendered as metal",
       "usageStatus": "active",
       "usageReferences": [
         "css/components/hud-futuristic.css"
@@ -20001,7 +20001,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "The statement of the owner was not checked independently; no licence is recorded."
+      "notes": "The owner chose the icon on 2026-12-28. The symbol was rendered as metal in this project on 2026-12-28; the wings below it come from the earlier picture, generated with Gemini from the prompts of the owner. No licence is recorded for the wings. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.hud-icons.elite-icon",
@@ -20063,10 +20063,10 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 20056,
+      "fileSize": 15738,
       "transparency": true,
       "colourSpace": null,
-      "source": "Owner-confirmed on 2026-12-26: generated with Gemini (Nano Banana 3) from the prompts of the owner. No licence is recorded. See asset-provenance.json.",
+      "source": "Iconify icon mdi:account-group (Material Design Icons by Pictogrammers), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
       "license": null,
       "attribution": null,
       "usageStatus": "unused",
@@ -20083,7 +20083,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Not needed yet: the icon of a game mode that is not in the game. The statement of the owner was not checked independently; no licence is recorded."
+      "notes": "Not needed yet: the icon of a game mode that is not in the game. The owner chose the icon on 2026-12-28. The symbol was rendered as metal in this project on 2026-12-28; the wings below it come from the earlier picture, generated with Gemini from the prompts of the owner. The collection states Apache-2.0. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.hud-icons.hotseat-coop-hud",
@@ -20103,10 +20103,10 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 22000,
+      "fileSize": 15246,
       "transparency": true,
       "colourSpace": null,
-      "source": "Owner-confirmed on 2026-12-26: generated with Gemini (Nano Banana 3) from the prompts of the owner. No licence is recorded. See asset-provenance.json.",
+      "source": "Iconify icon mdi:sofa (Material Design Icons by Pictogrammers), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
       "license": null,
       "attribution": null,
       "usageStatus": "unused",
@@ -20123,7 +20123,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Not needed yet: the icon of a game mode that is not in the game. The statement of the owner was not checked independently; no licence is recorded."
+      "notes": "Not needed yet: the icon of a game mode that is not in the game. The owner chose the icon on 2026-12-28. The symbol was rendered as metal in this project on 2026-12-28; the wings below it come from the earlier picture, generated with Gemini from the prompts of the owner. The collection states Apache-2.0. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.hud-icons.mission-bosses",
@@ -20415,14 +20415,14 @@
       "notes": "The statement of the owner was not checked independently; no licence is recorded. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
     },
     {
-      "id": "images.styles.futuristic.hud.hud-icons.skynet-home-team-hud",
-      "name": "skynet home team hud",
-      "path": "assets/images/styles/futuristic/hud/hud-icons/skynet-home-team-hud.webp",
+      "id": "images.styles.futuristic.hud.hud-icons.lemnet-home-team-hud",
+      "name": "lemnet home team hud",
+      "path": "assets/images/styles/futuristic/hud/hud-icons/lemnet-home-team-hud.webp",
       "fileType": "webp",
       "mediaType": "image/webp",
       "category": "hud-and-gameplay-ui",
       "subcategory": "hud-icons",
-      "description": "Futuristic style HUD asset: skynet home team hud",
+      "description": "Futuristic style HUD asset: lemnet home team hud",
       "dimensions": {
         "width": 256,
         "height": 256,
@@ -20432,12 +20432,12 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 21932,
+      "fileSize": 15880,
       "transparency": true,
       "colourSpace": null,
-      "source": "Owner-confirmed on 2026-12-26: generated with Gemini (Nano Banana 3) from the prompts of the owner. No licence is recorded. See asset-provenance.json.",
+      "source": "Iconify icon game-icons:vintage-robot (Game Icons, by Lorc), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
       "license": null,
-      "attribution": null,
+      "attribution": "Icon vintage-robot by Lorc, game-icons.net, CC BY 3.0; rendered as metal",
       "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
@@ -20452,17 +20452,17 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Not needed yet: the icon of a game mode that is not in the game. The statement of the owner was not checked independently; no licence is recorded."
+      "notes": "Not needed yet: the icon of a game mode that is not in the game. The owner chose the icon on 2026-12-28. The symbol was rendered as metal in this project on 2026-12-28; the wings below it come from the earlier picture, generated with Gemini from the prompts of the owner. No licence is recorded for the wings. See asset-provenance.json."
     },
     {
-      "id": "images.styles.futuristic.hud.hud-icons.skynet-hud",
-      "name": "skynet hud",
-      "path": "assets/images/styles/futuristic/hud/hud-icons/skynet-hud.webp",
+      "id": "images.styles.futuristic.hud.hud-icons.lemnet-hud",
+      "name": "lemnet hud",
+      "path": "assets/images/styles/futuristic/hud/hud-icons/lemnet-hud.webp",
       "fileType": "webp",
       "mediaType": "image/webp",
       "category": "hud-and-gameplay-ui",
       "subcategory": "hud-icons",
-      "description": "Futuristic style HUD asset: skynet hud",
+      "description": "Futuristic style HUD asset: lemnet hud",
       "dimensions": {
         "width": 256,
         "height": 256,
@@ -20472,12 +20472,12 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 18858,
+      "fileSize": 18976,
       "transparency": true,
       "colourSpace": null,
-      "source": "Owner-confirmed on 2026-12-26: generated with Gemini (Nano Banana 3) from the prompts of the owner. No licence is recorded. See asset-provenance.json.",
+      "source": "Iconify icon game-icons:mecha-head (Game Icons, by Delapouite), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
       "license": null,
-      "attribution": null,
+      "attribution": "Icon mecha-head by Delapouite, game-icons.net, CC BY 3.0; rendered as metal",
       "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
@@ -20492,17 +20492,17 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Not needed yet: the icon of a game mode that is not in the game. The statement of the owner was not checked independently; no licence is recorded."
+      "notes": "Not needed yet: the icon of a game mode that is not in the game. The owner chose the icon on 2026-12-28. The symbol was rendered as metal in this project on 2026-12-28; the wings below it come from the earlier picture, generated with Gemini from the prompts of the owner. No licence is recorded for the wings. See asset-provenance.json."
     },
     {
-      "id": "images.styles.futuristic.hud.hud-icons.skynet-team-hud",
-      "name": "skynet team hud",
-      "path": "assets/images/styles/futuristic/hud/hud-icons/skynet-team-hud.webp",
+      "id": "images.styles.futuristic.hud.hud-icons.lemnet-team-hud",
+      "name": "lemnet team hud",
+      "path": "assets/images/styles/futuristic/hud/hud-icons/lemnet-team-hud.webp",
       "fileType": "webp",
       "mediaType": "image/webp",
       "category": "hud-and-gameplay-ui",
       "subcategory": "hud-icons",
-      "description": "Futuristic style HUD asset: skynet team hud",
+      "description": "Futuristic style HUD asset: lemnet team hud",
       "dimensions": {
         "width": 256,
         "height": 256,
@@ -20512,12 +20512,12 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 21712,
+      "fileSize": 18788,
       "transparency": true,
       "colourSpace": null,
-      "source": "Owner-confirmed on 2026-12-26: generated with Gemini (Nano Banana 3) from the prompts of the owner. No licence is recorded. See asset-provenance.json.",
+      "source": "Iconify icon game-icons:artificial-hive (Game Icons, by Lorc), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
       "license": null,
-      "attribution": null,
+      "attribution": "Icon artificial-hive by Lorc, game-icons.net, CC BY 3.0; rendered as metal",
       "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
@@ -20532,7 +20532,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Not needed yet: the icon of a game mode that is not in the game. The statement of the owner was not checked independently; no licence is recorded."
+      "notes": "Not needed yet: the icon of a game mode that is not in the game. The owner chose the icon on 2026-12-28. The symbol was rendered as metal in this project on 2026-12-28; the wings below it come from the earlier picture, generated with Gemini from the prompts of the owner. No licence is recorded for the wings. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.hud-icons.survival-hud",
@@ -20552,12 +20552,12 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 19130,
+      "fileSize": 21704,
       "transparency": true,
       "colourSpace": null,
-      "source": "Owner-confirmed on 2026-12-26: generated with Gemini (Nano Banana 3) from the prompts of the owner. No licence is recorded. See asset-provenance.json.",
+      "source": "Iconify icon game-icons:skull-shield (Game Icons, by Lorc), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
       "license": null,
-      "attribution": null,
+      "attribution": "Icon skull-shield by Lorc, game-icons.net, CC BY 3.0; rendered as metal",
       "usageStatus": "active",
       "usageReferences": [
         "css/components/hud-futuristic.css",
@@ -20575,7 +20575,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "The statement of the owner was not checked independently; no licence is recorded."
+      "notes": "The owner chose the icon on 2026-12-28. The symbol was rendered as metal in this project on 2026-12-28; the wings below it come from the earlier picture, generated with Gemini from the prompts of the owner. No licence is recorded for the wings. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.hud.hud-icons.veteran-icon",
@@ -21403,20 +21403,20 @@
       "subcategory": "hud-icons",
       "description": "Modern style HUD asset: campaign hud",
       "dimensions": {
-        "width": 24,
-        "height": 24,
+        "width": 512,
+        "height": 512,
         "unit": "viewBox"
       },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 281,
+      "fileSize": 788,
       "transparency": true,
       "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. The file names the Iconify icon game-icons:flag-objective; not verified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
+      "source": "Iconify icon game-icons:flag-objective (Game Icons, by Delapouite), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon flag-objective by Delapouite, game-icons.net, CC BY 3.0",
       "usageStatus": "active",
       "usageReferences": [
         "css/components/hud-modern.css"
@@ -21432,8 +21432,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-28. Geometry unchanged. See asset-provenance.json."
     },
     {
       "id": "images.styles.modern.hud.hud-icons.hotseat-coop-hud",
@@ -21453,10 +21453,10 @@
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 501,
+      "fileSize": 446,
       "transparency": true,
       "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. The file names the Iconify icon mdi:keyboard-variant; not verified. See asset-provenance.json.",
+      "source": "Iconify icon mdi:sofa (Material Design Icons by Pictogrammers), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
       "license": null,
       "attribution": null,
       "usageStatus": "unused",
@@ -21473,7 +21473,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Kept for the new start screen, which shows the later game modes."
+      "notes": "Not needed yet: the icon of a game mode that is not in the game. The owner chose the icon on 2026-12-28. Geometry unchanged. The collection states Apache-2.0. See asset-provenance.json."
     },
     {
       "id": "images.styles.modern.hud.hud-icons.mission-bosses",
@@ -21698,10 +21698,10 @@
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 447,
+      "fileSize": 663,
       "transparency": true,
       "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. The file names the Iconify icon mdi:earth; not verified. See asset-provenance.json.",
+      "source": "Iconify icon mdi:account-group (Material Design Icons by Pictogrammers), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
       "license": null,
       "attribution": null,
       "usageStatus": "unused",
@@ -21718,32 +21718,32 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Kept for the new start screen, which shows the later game modes."
+      "notes": "Not needed yet: the icon of a game mode that is not in the game. The owner chose the icon on 2026-12-28. Geometry unchanged. The collection states Apache-2.0. See asset-provenance.json."
     },
     {
-      "id": "images.styles.modern.hud.hud-icons.skynet-home-team-hud",
-      "name": "skynet home team hud",
-      "path": "assets/images/styles/modern/hud/hud-icons/skynet-home-team-hud.svg",
+      "id": "images.styles.modern.hud.hud-icons.lemnet-home-team-hud",
+      "name": "lemnet home team hud",
+      "path": "assets/images/styles/modern/hud/hud-icons/lemnet-home-team-hud.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "hud-and-gameplay-ui",
       "subcategory": "hud-icons",
-      "description": "Modern style HUD asset: skynet home team hud",
+      "description": "Modern style HUD asset: lemnet home team hud",
       "dimensions": {
-        "width": 24,
-        "height": 24,
+        "width": 512,
+        "height": 512,
         "unit": "viewBox"
       },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 591,
+      "fileSize": 1682,
       "transparency": true,
       "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. The file names the Iconify icon mdi:account-supervisor; not verified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
+      "source": "Iconify icon game-icons:vintage-robot (Game Icons, by Lorc), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon vintage-robot by Lorc, game-icons.net, CC BY 3.0",
       "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
@@ -21757,33 +21757,33 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Kept for the new start screen, which shows the later game modes."
+      "replacementStatus": "keep",
+      "notes": "Not needed yet: the icon of a game mode that is not in the game. The owner chose the icon on 2026-12-28. Geometry unchanged. See asset-provenance.json."
     },
     {
-      "id": "images.styles.modern.hud.hud-icons.skynet-hud",
-      "name": "skynet hud",
-      "path": "assets/images/styles/modern/hud/hud-icons/skynet-hud.svg",
+      "id": "images.styles.modern.hud.hud-icons.lemnet-hud",
+      "name": "lemnet hud",
+      "path": "assets/images/styles/modern/hud/hud-icons/lemnet-hud.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "hud-and-gameplay-ui",
       "subcategory": "hud-icons",
-      "description": "Modern style HUD asset: skynet hud",
+      "description": "Modern style HUD asset: lemnet hud",
       "dimensions": {
-        "width": 24,
-        "height": 24,
+        "width": 512,
+        "height": 512,
         "unit": "viewBox"
       },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 385,
+      "fileSize": 983,
       "transparency": true,
       "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. The file names the Iconify icon game-icons:robot-golem; not verified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
+      "source": "Iconify icon game-icons:mecha-head (Game Icons, by Delapouite), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon mecha-head by Delapouite, game-icons.net, CC BY 3.0",
       "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
@@ -21797,33 +21797,33 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Kept for the new start screen, which shows the later game modes."
+      "replacementStatus": "keep",
+      "notes": "Not needed yet: the icon of a game mode that is not in the game. The owner chose the icon on 2026-12-28. Geometry unchanged. See asset-provenance.json."
     },
     {
-      "id": "images.styles.modern.hud.hud-icons.skynet-team-hud",
-      "name": "skynet team hud",
-      "path": "assets/images/styles/modern/hud/hud-icons/skynet-team-hud.svg",
+      "id": "images.styles.modern.hud.hud-icons.lemnet-team-hud",
+      "name": "lemnet team hud",
+      "path": "assets/images/styles/modern/hud/hud-icons/lemnet-team-hud.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "hud-and-gameplay-ui",
       "subcategory": "hud-icons",
-      "description": "Modern style HUD asset: skynet team hud",
+      "description": "Modern style HUD asset: lemnet team hud",
       "dimensions": {
-        "width": 24,
-        "height": 24,
+        "width": 512,
+        "height": 512,
         "unit": "viewBox"
       },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 547,
+      "fileSize": 743,
       "transparency": true,
       "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. The file names the Iconify icon mdi:lan-connect; not verified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
+      "source": "Iconify icon game-icons:artificial-hive (Game Icons, by Lorc), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon artificial-hive by Lorc, game-icons.net, CC BY 3.0",
       "usageStatus": "unused",
       "usageReferences": [],
       "gameModes": [
@@ -21837,8 +21837,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json. Kept for the new start screen, which shows the later game modes."
+      "replacementStatus": "keep",
+      "notes": "Not needed yet: the icon of a game mode that is not in the game. The owner chose the icon on 2026-12-28. Geometry unchanged. See asset-provenance.json."
     },
     {
       "id": "images.styles.modern.hud.hud-icons.survival-hud",
@@ -21850,20 +21850,20 @@
       "subcategory": "hud-icons",
       "description": "Modern style HUD asset: survival hud",
       "dimensions": {
-        "width": 24,
-        "height": 24,
+        "width": 512,
+        "height": 512,
         "unit": "viewBox"
       },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 447,
+      "fileSize": 1711,
       "transparency": true,
       "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. The file names the Iconify icon game-icons:skull-shield; not verified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
+      "source": "Iconify icon game-icons:skull-shield (Game Icons, by Lorc), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon skull-shield by Lorc, game-icons.net, CC BY 3.0",
       "usageStatus": "active",
       "usageReferences": [
         "css/components/hud-modern.css"
@@ -21879,8 +21879,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-28. Geometry unchanged. See asset-provenance.json."
     },
     {
       "id": "images.styles.modern.hud.icon-buttons.admin-settings",
@@ -21935,20 +21935,20 @@
       "subcategory": "icon-buttons",
       "description": "Modern style HUD asset: campaign",
       "dimensions": {
-        "width": 24,
-        "height": 24,
+        "width": 512,
+        "height": 512,
         "unit": "viewBox"
       },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 281,
+      "fileSize": 788,
       "transparency": true,
       "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. The file names the Iconify icon game-icons:flag-objective; not verified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
+      "source": "Iconify icon game-icons:flag-objective (Game Icons, by Delapouite), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon flag-objective by Delapouite, game-icons.net, CC BY 3.0",
       "usageStatus": "active",
       "usageReferences": [
         "css/components/icons-modern.css",
@@ -21965,8 +21965,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-28. Geometry unchanged. See asset-provenance.json."
     },
     {
       "id": "images.styles.modern.hud.icon-buttons.close",
@@ -22289,10 +22289,10 @@
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 501,
+      "fileSize": 446,
       "transparency": true,
       "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. The file names the Iconify icon mdi:keyboard-variant; not verified. See asset-provenance.json.",
+      "source": "Iconify icon mdi:sofa (Material Design Icons by Pictogrammers), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
       "license": null,
       "attribution": null,
       "usageStatus": "active",
@@ -22312,7 +22312,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "The owner chose the icon on 2026-12-28. Geometry unchanged. The collection states Apache-2.0. See asset-provenance.json."
     },
     {
       "id": "images.styles.modern.hud.icon-buttons.log-in",
@@ -22418,10 +22418,10 @@
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 447,
+      "fileSize": 663,
       "transparency": true,
       "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. The file names the Iconify icon mdi:earth; not verified. See asset-provenance.json.",
+      "source": "Iconify icon mdi:account-group (Material Design Icons by Pictogrammers), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
       "license": null,
       "attribution": null,
       "usageStatus": "active",
@@ -22441,7 +22441,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "notes": "The owner chose the icon on 2026-12-28. Geometry unchanged. The collection states Apache-2.0. See asset-provenance.json."
     },
     {
       "id": "images.styles.modern.hud.icon-buttons.profile",
@@ -22530,29 +22530,29 @@
       "notes": "Owner-confirmed group-level provenance only. Exact Iconify source and collection licence are unverified; see asset-provenance.json."
     },
     {
-      "id": "images.styles.modern.hud.icon-buttons.skynet-home-team",
-      "name": "skynet home team",
-      "path": "assets/images/styles/modern/hud/icon-buttons/skynet-home-team.svg",
+      "id": "images.styles.modern.hud.icon-buttons.lemnet-home-team",
+      "name": "lemnet home team",
+      "path": "assets/images/styles/modern/hud/icon-buttons/lemnet-home-team.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "hud-and-gameplay-ui",
       "subcategory": "icon-buttons",
-      "description": "Modern style HUD asset: skynet home team",
+      "description": "Modern style HUD asset: lemnet home team",
       "dimensions": {
-        "width": 24,
-        "height": 24,
+        "width": 512,
+        "height": 512,
         "unit": "viewBox"
       },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 591,
+      "fileSize": 1682,
       "transparency": true,
       "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. The file names the Iconify icon mdi:account-supervisor; not verified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
+      "source": "Iconify icon game-icons:vintage-robot (Game Icons, by Lorc), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon vintage-robot by Lorc, game-icons.net, CC BY 3.0",
       "usageStatus": "active",
       "usageReferences": [
         "css/components/icons-modern.css",
@@ -22569,33 +22569,33 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-28. Geometry unchanged. See asset-provenance.json."
     },
     {
-      "id": "images.styles.modern.hud.icon-buttons.skynet-team",
-      "name": "skynet team",
-      "path": "assets/images/styles/modern/hud/icon-buttons/skynet-team.svg",
+      "id": "images.styles.modern.hud.icon-buttons.lemnet-team",
+      "name": "lemnet team",
+      "path": "assets/images/styles/modern/hud/icon-buttons/lemnet-team.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "hud-and-gameplay-ui",
       "subcategory": "icon-buttons",
-      "description": "Modern style HUD asset: skynet team",
+      "description": "Modern style HUD asset: lemnet team",
       "dimensions": {
-        "width": 24,
-        "height": 24,
+        "width": 512,
+        "height": 512,
         "unit": "viewBox"
       },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 547,
+      "fileSize": 743,
       "transparency": true,
       "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. The file names the Iconify icon mdi:lan-connect; not verified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
+      "source": "Iconify icon game-icons:artificial-hive (Game Icons, by Lorc), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon artificial-hive by Lorc, game-icons.net, CC BY 3.0",
       "usageStatus": "active",
       "usageReferences": [
         "css/components/icons-modern.css",
@@ -22612,33 +22612,33 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-28. Geometry unchanged. See asset-provenance.json."
     },
     {
-      "id": "images.styles.modern.hud.icon-buttons.skynet",
-      "name": "skynet",
-      "path": "assets/images/styles/modern/hud/icon-buttons/skynet.svg",
+      "id": "images.styles.modern.hud.icon-buttons.lemnet",
+      "name": "lemnet",
+      "path": "assets/images/styles/modern/hud/icon-buttons/lemnet.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "hud-and-gameplay-ui",
       "subcategory": "icon-buttons",
-      "description": "Modern style HUD asset: skynet",
+      "description": "Modern style HUD asset: lemnet",
       "dimensions": {
-        "width": 24,
-        "height": 24,
+        "width": 512,
+        "height": 512,
         "unit": "viewBox"
       },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 385,
+      "fileSize": 983,
       "transparency": true,
       "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. The file names the Iconify icon game-icons:robot-golem; not verified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
+      "source": "Iconify icon game-icons:mecha-head (Game Icons, by Delapouite), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon mecha-head by Delapouite, game-icons.net, CC BY 3.0",
       "usageStatus": "active",
       "usageReferences": [
         "css/components/icons-modern.css",
@@ -22655,8 +22655,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-28. Geometry unchanged. See asset-provenance.json."
     },
     {
       "id": "images.styles.modern.hud.icon-buttons.survival",
@@ -22668,20 +22668,20 @@
       "subcategory": "icon-buttons",
       "description": "Modern style HUD asset: survival",
       "dimensions": {
-        "width": 24,
-        "height": 24,
+        "width": 512,
+        "height": 512,
         "unit": "viewBox"
       },
       "frameCount": null,
       "frameRate": null,
       "duration": null,
       "format": "svg",
-      "fileSize": 447,
+      "fileSize": 1711,
       "transparency": true,
       "colourSpace": null,
-      "source": "Supplied by the project owner on 2026-12-23; origin not stated. The file names the Iconify icon game-icons:skull-shield; not verified. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
+      "source": "Iconify icon game-icons:skull-shield (Game Icons, by Lorc), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon skull-shield by Lorc, game-icons.net, CC BY 3.0",
       "usageStatus": "active",
       "usageReferences": [
         "css/components/icons-modern.css",
@@ -22698,8 +22698,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "No owner statement about the origin of this file is recorded yet, and no licence is recorded. See asset-provenance.json."
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-28. Geometry unchanged. See asset-provenance.json."
     },
     {
       "id": "images.styles.retro.background.spawnable-objects.alien-ocean-planet",
@@ -25174,12 +25174,12 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 3960,
+      "fileSize": 4202,
       "transparency": true,
       "colourSpace": null,
-      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
+      "source": "Iconify icon game-icons:flag-objective (Game Icons, by Delapouite), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon flag-objective by Delapouite, game-icons.net, CC BY 3.0; drawn as the lit symbol of a button",
       "usageStatus": "active",
       "usageReferences": [
         "css/components/cockpit-futuristic-buttons.css",
@@ -25196,8 +25196,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Original work of this project; the owner has not recorded a licence for it."
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-28. The button was drawn in this project on 2026-12-28 around the outline of the icon. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.cockpit.buttons.campaign",
@@ -25217,12 +25217,12 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 3062,
+      "fileSize": 3380,
       "transparency": true,
       "colourSpace": null,
-      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
+      "source": "Iconify icon game-icons:flag-objective (Game Icons, by Delapouite), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon flag-objective by Delapouite, game-icons.net, CC BY 3.0; drawn as the lit symbol of a button",
       "usageStatus": "active",
       "usageReferences": [
         "css/components/cockpit-futuristic-buttons.css",
@@ -25239,8 +25239,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Original work of this project; the owner has not recorded a licence for it."
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-28. The button was drawn in this project on 2026-12-28 around the outline of the icon. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.cockpit.buttons.game-manual-hover",
@@ -25776,10 +25776,10 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 2604,
+      "fileSize": 2230,
       "transparency": true,
       "colourSpace": null,
-      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
+      "source": "Iconify icon mdi:sofa (Material Design Icons by Pictogrammers), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
       "license": null,
       "attribution": null,
       "usageStatus": "active",
@@ -25799,7 +25799,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original work of this project; the owner has not recorded a licence for it."
+      "notes": "The owner chose the icon on 2026-12-28. The button was drawn in this project on 2026-12-28 around the outline of the icon. The collection states Apache-2.0. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.cockpit.buttons.log-in-hover",
@@ -26249,10 +26249,10 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 2690,
+      "fileSize": 2422,
       "transparency": true,
       "colourSpace": null,
-      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
+      "source": "Iconify icon mdi:account-group (Material Design Icons by Pictogrammers), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
       "license": null,
       "attribution": null,
       "usageStatus": "active",
@@ -26272,7 +26272,7 @@
       "customizationDependency": null,
       "animationState": null,
       "replacementStatus": "needs-licence",
-      "notes": "Original work of this project; the owner has not recorded a licence for it."
+      "notes": "The owner chose the icon on 2026-12-28. The button was drawn in this project on 2026-12-28 around the outline of the icon. The collection states Apache-2.0. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.cockpit.buttons.profile-hover",
@@ -26447,14 +26447,14 @@
       "notes": "The origin and licence of the icon are those of that file; see asset-provenance.json."
     },
     {
-      "id": "images.styles.futuristic.cockpit.buttons.skynet-home-team-later",
-      "name": "skynet-home-team-later",
-      "path": "assets/images/styles/futuristic/cockpit/buttons/skynet-home-team-later.webp",
+      "id": "images.styles.futuristic.cockpit.buttons.lemnet-home-team-later",
+      "name": "lemnet-home-team-later",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/lemnet-home-team-later.webp",
       "fileType": "webp",
       "mediaType": "image/webp",
       "category": "menus-and-modals",
       "subcategory": "cockpit",
-      "description": "Futuristic style: button of the start screen, skynet-home-team-later",
+      "description": "Futuristic style: button of the start screen, lemnet-home-team-later",
       "dimensions": {
         "width": 192,
         "height": 192,
@@ -26464,12 +26464,12 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 2870,
+      "fileSize": 2500,
       "transparency": true,
       "colourSpace": null,
-      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
+      "source": "Iconify icon game-icons:vintage-robot (Game Icons, by Lorc), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon vintage-robot by Lorc, game-icons.net, CC BY 3.0; drawn as the lit symbol of a button",
       "usageStatus": "active",
       "usageReferences": [
         "css/components/cockpit-futuristic-buttons.css",
@@ -26486,18 +26486,18 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Original work of this project; the owner has not recorded a licence for it."
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-28. The button was drawn in this project on 2026-12-28 around the outline of the icon. See asset-provenance.json."
     },
     {
-      "id": "images.styles.futuristic.cockpit.buttons.skynet-later",
-      "name": "skynet-later",
-      "path": "assets/images/styles/futuristic/cockpit/buttons/skynet-later.webp",
+      "id": "images.styles.futuristic.cockpit.buttons.lemnet-later",
+      "name": "lemnet-later",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/lemnet-later.webp",
       "fileType": "webp",
       "mediaType": "image/webp",
       "category": "menus-and-modals",
       "subcategory": "cockpit",
-      "description": "Futuristic style: button of the start screen, skynet-later",
+      "description": "Futuristic style: button of the start screen, lemnet-later",
       "dimensions": {
         "width": 192,
         "height": 192,
@@ -26507,12 +26507,12 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 2474,
+      "fileSize": 2824,
       "transparency": true,
       "colourSpace": null,
-      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
+      "source": "Iconify icon game-icons:mecha-head (Game Icons, by Delapouite), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon mecha-head by Delapouite, game-icons.net, CC BY 3.0; drawn as the lit symbol of a button",
       "usageStatus": "active",
       "usageReferences": [
         "css/components/cockpit-futuristic-buttons.css",
@@ -26529,18 +26529,18 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Original work of this project; the owner has not recorded a licence for it."
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-28. The button was drawn in this project on 2026-12-28 around the outline of the icon. See asset-provenance.json."
     },
     {
-      "id": "images.styles.futuristic.cockpit.buttons.skynet-team-later",
-      "name": "skynet-team-later",
-      "path": "assets/images/styles/futuristic/cockpit/buttons/skynet-team-later.webp",
+      "id": "images.styles.futuristic.cockpit.buttons.lemnet-team-later",
+      "name": "lemnet-team-later",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/lemnet-team-later.webp",
       "fileType": "webp",
       "mediaType": "image/webp",
       "category": "menus-and-modals",
       "subcategory": "cockpit",
-      "description": "Futuristic style: button of the start screen, skynet-team-later",
+      "description": "Futuristic style: button of the start screen, lemnet-team-later",
       "dimensions": {
         "width": 192,
         "height": 192,
@@ -26550,12 +26550,12 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 2970,
+      "fileSize": 2730,
       "transparency": true,
       "colourSpace": null,
-      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
+      "source": "Iconify icon game-icons:artificial-hive (Game Icons, by Lorc), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon artificial-hive by Lorc, game-icons.net, CC BY 3.0; drawn as the lit symbol of a button",
       "usageStatus": "active",
       "usageReferences": [
         "css/components/cockpit-futuristic-buttons.css",
@@ -26572,8 +26572,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Original work of this project; the owner has not recorded a licence for it."
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-28. The button was drawn in this project on 2026-12-28 around the outline of the icon. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.cockpit.buttons.survival-hover",
@@ -26593,12 +26593,12 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 5168,
+      "fileSize": 5694,
       "transparency": true,
       "colourSpace": null,
-      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
+      "source": "Iconify icon game-icons:skull-shield (Game Icons, by Lorc), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon skull-shield by Lorc, game-icons.net, CC BY 3.0; drawn as the lit symbol of a button",
       "usageStatus": "active",
       "usageReferences": [
         "css/components/cockpit-futuristic-buttons.css",
@@ -26615,8 +26615,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Original work of this project; the owner has not recorded a licence for it."
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-28. The button was drawn in this project on 2026-12-28 around the outline of the icon. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.cockpit.buttons.survival",
@@ -26636,12 +26636,12 @@
       "frameRate": null,
       "duration": null,
       "format": "webp",
-      "fileSize": 4576,
+      "fileSize": 5152,
       "transparency": true,
       "colourSpace": null,
-      "source": "Drawn in this project on 2026-12-26. See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
+      "source": "Iconify icon game-icons:skull-shield (Game Icons, by Lorc), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon skull-shield by Lorc, game-icons.net, CC BY 3.0; drawn as the lit symbol of a button",
       "usageStatus": "active",
       "usageReferences": [
         "css/components/cockpit-futuristic-buttons.css",
@@ -26658,8 +26658,8 @@
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": null,
-      "replacementStatus": "needs-licence",
-      "notes": "Original work of this project; the owner has not recorded a licence for it."
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-28. The button was drawn in this project on 2026-12-28 around the outline of the icon. See asset-provenance.json."
     },
     {
       "id": "images.styles.futuristic.cockpit.cockpit",

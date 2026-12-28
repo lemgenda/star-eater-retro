@@ -269,9 +269,9 @@
         <button type="button" class="console-button" id="intro-endless" data-icon="survival" data-tone="gold"><span class="button-label" data-i18n="mode.survival">Survival</span><span class="button-lamp" aria-hidden="true"></span></button>
         <button type="button" class="console-button" id="console-home-team" aria-disabled="true" data-icon="hotseat-coop" data-tone="gold"><span class="button-label" data-i18n="mode.homeTeam">Home Team, coming later</span></button>
         <button type="button" class="console-button" id="console-team" aria-disabled="true" data-icon="network-coop" data-tone="gold"><span class="button-label" data-i18n="mode.team">Team, coming later</span></button>
-        <button type="button" class="console-button" id="console-skynet" aria-disabled="true" data-icon="skynet" data-tone="gold"><span class="button-label" data-i18n="mode.skynet">SkyNet, coming later</span></button>
-        <button type="button" class="console-button" id="console-skynet-home-team" aria-disabled="true" data-icon="skynet-home-team" data-tone="gold"><span class="button-label" data-i18n="mode.skynetHomeTeam">SkyNet Home Team, coming later</span></button>
-        <button type="button" class="console-button" id="console-skynet-team" aria-disabled="true" data-icon="skynet-team" data-tone="gold"><span class="button-label" data-i18n="mode.skynetTeam">SkyNet Team, coming later</span></button>
+        <button type="button" class="console-button" id="console-lemnet" aria-disabled="true" data-icon="lemnet" data-tone="gold"><span class="button-label" data-i18n="mode.lemnet">LemNet, coming later</span></button>
+        <button type="button" class="console-button" id="console-lemnet-home-team" aria-disabled="true" data-icon="lemnet-home-team" data-tone="gold"><span class="button-label" data-i18n="mode.lemnetHomeTeam">LemNet Home Team, coming later</span></button>
+        <button type="button" class="console-button" id="console-lemnet-team" aria-disabled="true" data-icon="lemnet-team" data-tone="gold"><span class="button-label" data-i18n="mode.lemnetTeam">LemNet Team, coming later</span></button>
       </div>
       <div class="console-group" role="group" data-console="player" aria-label="Player" data-i18n-label="console.player">
         <button type="button" class="console-button" id="intro-profile" hidden data-icon="profile"><span class="button-label" data-i18n="auth.profile">Profile</span></button>
@@ -1451,6 +1451,7 @@
 
     <dialog id="dlg-opening" class="opening" aria-label="Opening film" data-i18n-label="opening.label">
       <button class="opening-skip" type="button" data-i18n="scene.skip">Skip</button>
+      <button class="opening-skip opening-sound" id="opening-sound" type="button" hidden data-i18n="opening.sound">Sound on</button>
     </dialog>
 
     <dialog id="dlg-turn" class="turn-prompt" aria-labelledby="turn-title" aria-describedby="turn-text turn-warning">
@@ -1460,6 +1461,19 @@
       <button type="button" class="button turn-main" id="turn-play" hidden disabled data-i18n="turn.play">Play sideways</button>
       <button type="button" class="button" id="turn-stay" disabled aria-describedby="turn-warning" data-i18n="turn.stay">Stay upright</button>
       <p class="turn-warning" id="turn-warning" data-i18n="turn.warning">Upright, the game is not pleasant to play. We advise against it.</p>
+      <label class="turn-muted"><input type="checkbox" id="turn-muted" name="turn-muted"> <span data-i18n="turn.muted">Keep the game muted</span></label>
+    </dialog>
+
+    <dialog id="dlg-device" class="turn-prompt" aria-labelledby="device-title" aria-describedby="device-text device-ask">
+      <svg class="turn-picture" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 14L92 86H8z" stroke-linejoin="round"/><path d="M50 40v22m0 9v3" stroke-linecap="round"/></svg>
+      <h2 id="device-title" data-i18n="device.title">Not tested on your device</h2>
+      <p id="device-text" data-i18n="device.text">Star Eater Retro has not been tested on iPhone, iPad or in Safari. Pictures, sound or controls may not work as they should.</p>
+      <p id="device-ask" data-i18n="device.ask">Do you still want to continue?</p>
+      <div class="device-answers">
+        <button type="button" class="button turn-main" id="device-go" data-i18n="device.go">Continue</button>
+        <a class="button" id="device-manual" href="manual.html" target="_blank" rel="noopener" data-i18n="device.manual" data-i18n-href="link.manual">Not now, open the manual</a>
+      </div>
+      <label class="turn-muted"><input type="checkbox" id="device-muted" name="device-muted"> <span data-i18n="turn.muted">Keep the game muted</span></label>
     </dialog>
 
     <dialog id="dlg-error" class="holo" aria-labelledby="error-title" data-small>

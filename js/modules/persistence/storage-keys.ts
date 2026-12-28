@@ -18,6 +18,8 @@ export const STORAGE_KEYS = {
   endlessRun: 'star-eater:v1:endless-run',
   /** The ship setup admins saved for every player, as last seen (shared/game-setup.ts). */
   gameSetup: 'star-eater:v1:game-setup',
+  /** The player goes on although the game was not tested on this device (ui/device-notice.ts). */
+  untestedDevice: 'star-eater:v1:untested-device',
 } as const;
 
 /** Kept only until the game is closed (`sessionStorage`). */

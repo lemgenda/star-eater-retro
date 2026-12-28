@@ -55,7 +55,7 @@ describe('ready pilot navigation', () => {
   it('opens the manual in a safe new tab', () => {
     load('index.html');
     const links = [...document.querySelectorAll('a[href="manual.html"]')];
-    expect(links).toHaveLength(1);
+    expect(links.map((link) => link.id)).toEqual(['intro-manual', 'device-manual']);
     for (const link of links) {
       expect(link.getAttribute('target')).toBe('_blank');
       expect(link.getAttribute('rel')?.split(/\s+/)).toContain('noopener');
@@ -85,7 +85,7 @@ describe('ready pilot navigation', () => {
     load('index.html');
     const idsIn = (group: string): string[] => [...document.querySelectorAll(`#dlg-intro [data-console="${group}"] > .console-button`)].map((node) => node.id);
     expect(idsIn('modes')).toEqual([
-      'intro-start', 'intro-endless', 'console-home-team', 'console-team', 'console-skynet', 'console-skynet-home-team', 'console-skynet-team',
+      'intro-start', 'intro-endless', 'console-home-team', 'console-team', 'console-lemnet', 'console-lemnet-home-team', 'console-lemnet-team',
     ]);
     expect(idsIn('player')).toEqual(['intro-profile', 'intro-hangar', 'intro-scores']);
     expect(idsIn('account')).toEqual(['intro-register', 'intro-signin', 'intro-signout']);

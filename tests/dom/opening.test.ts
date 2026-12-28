@@ -3,6 +3,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Opening } from '../../js/modules/scenes/opening.ts';
+import { byId } from '../../js/modules/ui/dom.ts';
 import { installDialogs, loadIndexHtml } from '../helpers/dom-doubles.ts';
 import { logRecords } from '../setup.ts';
 
@@ -96,6 +97,64 @@ describe('the film before the start screen', () => {
     left.begin();
     expect(left.playing).toBe(false);
     expect(play).toHaveBeenCalledOnce();
+  });
+
+  it('waits for the answer to a question, which opens over it, and for the turn as well', async () => {
+    let answer = (): void => undefined;
+    const ask = vi.fn(() => {
+      expect(dialog()?.open).toBe(true);
+      return new Promise<void>((resolve) => {
+        answer = resolve;
+      });
+    });
+    const opening = new Opening(true, true, ask);
+    opening.begin();
+    expect(opening.playing).toBe(false);
+    answer();
+    await vi.waitFor(() => { expect(opening.playing).toBe(true); });
+    opening.skip();
+    await opening.over;
+
+    const upright = new Opening(true, true, ask);
+    answer();
+    await vi.advanceTimersByTimeAsync(10);
+    expect(upright.playing).toBe(false);
+    upright.begin();
+    expect(upright.playing).toBe(true);
+    upright.skip();
+  });
+
+  it('keeps the start screen waiting for the answer when no film plays', async () => {
+    let answer = (): void => undefined;
+    const over = vi.fn();
+    const opening = new Opening(false, false, () => new Promise<void>((resolve) => {
+      answer = resolve;
+    }));
+    const waited = opening.over.then(over);
+    await vi.advanceTimersByTimeAsync(10);
+    expect(over).not.toHaveBeenCalled();
+    answer();
+    await waited;
+    expect(over).toHaveBeenCalledOnce();
+  });
+
+  it('offers sound with a press that does not end the film, by mouse and by keyboard', async () => {
+    const button = (): HTMLButtonElement => byId('opening-sound', HTMLButtonElement);
+    const opening = new Opening(true);
+    expect(button().hidden).toBe(true);
+    opening.offerSound();
+    expect(button().hidden).toBe(false);
+    expect(press('Tab').defaultPrevented).toBe(false);
+    const enter = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true });
+    button().dispatchEvent(enter);
+    expect(enter.defaultPrevented).toBe(false);
+    button().click();
+    expect(button().hidden).toBe(true);
+    expect(opening.playing).toBe(true);
+    dialog()?.click();
+    await opening.over;
+    opening.offerSound();
+    expect(button().hidden).toBe(true);
   });
 
   it('gives up a film that does not start in time, and one that stalls', async () => {
