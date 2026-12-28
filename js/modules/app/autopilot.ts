@@ -8,7 +8,7 @@ import { extractWorldObservation } from '../ai/world-view.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import type { InputSnapshot, World } from '../world/types.ts';
 
-type Bot = Pick<StarEaterOnnxBot, 'act' | 'isLoaded' | 'resetEpisode'>;
+type Bot = Pick<StarEaterOnnxBot, 'act' | 'isLoaded' | 'resetEpisode' | 'setRole'>;
 
 export class Autopilot {
   readonly #bot: Bot;
@@ -42,6 +42,7 @@ export class Autopilot {
     if (!this.#enabled || !this.#bot.isLoaded()) return player;
     if (!this.#thinking) {
       this.#thinking = true;
+      this.#bot.setRole(world.run.mode === 'campaign' ? 'campaign' : 'autopilot');
       this.#bot.act(extractWorldObservation(world)).then(
         (action) => {
           this.#thinking = false;

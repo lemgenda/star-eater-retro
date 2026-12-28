@@ -40,6 +40,33 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.103.0] - 2026-12-28
+
+#### Features & Architecture (v0.103.0)
+
+- **[FEAT] AI: The Autopilot Flies Models of Version 2**
+  (`js/ai-agent-bridge.ts`, `js/modules/app/autopilot.ts`)
+  - **Mechanism**: `StarEaterOnnxBot` builds just the inputs a model names, so
+    version 1 files still load. Version 2 also gets `status` and `role_id` and
+    answers with `ion_logit` and `beam_logit`. The autopilot sets the role
+    `campaign` in the campaign and `autopilot` in the other modes.
+  - **Control Planes**: F9 on the development server.
+  - **Invariants & Config**: `docs/training-bridge.md`, "Model Files the Game
+    Can Fly". The number of a role is its place in `SHOOTER_ROLES`. The
+    recorder writes the Shield, the Ion Pulse and the Nose Beam as three
+    actions instead of one.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.103.0)
+
+- **[BOUNDARY] AI: Unknown Model Inputs Are Refused**
+  (`js/ai-agent-bridge.ts`)
+  - **Limitation**: a model that names an input the game does not know is not
+    loaded; a wrong picture of the game would fly badly without a word.
+  - **Enforcement**: `load` rejects with the name of the input, logged as
+    `ai.autopilot.loadFailed`; `tests/unit/ai-agent-bridge.test.ts`, "refuses a
+    model that asks for something unknown".
+
 ### [v0.102.0] - 2026-12-28
 
 #### Features & Architecture (v0.102.0)

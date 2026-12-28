@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
+  SHOOTER_ROLES,
   StarEaterBcRecorder,
   StarEaterOnnxBot,
   agentActionToSnapshot,
@@ -13,20 +14,26 @@ import { NO_INPUT } from '../../js/modules/world/types.ts';
 import { newWorld } from '../helpers/world.ts';
 
 const HIDDEN = 256;
-const IDLE = { move_dir: 0, aim_x: 1, aim_y: 0, fire: 0, dash: 0 };
+const IDLE = { move_dir: 0, aim_x: 1, aim_y: 0, fire: 0, dash: 0, ion: 0, beam: 0 };
+const VERSION_1 = ['ego', 'entities', 'h_in'];
+const VERSION_2 = ['ego', 'entities', 'status', 'role_id', 'h_in'];
+
+type Values = Float32Array | BigInt64Array;
 
 class Tensor {
-  readonly data: Float32Array;
+  readonly type: string;
+  readonly data: Values;
   readonly dims: readonly number[];
-  constructor(_type: 'float32', data: Float32Array, dims: readonly number[]) {
+  constructor(type: 'float32' | 'int64', data: Values, dims: readonly number[]) {
+    this.type = type;
     this.data = data;
     this.dims = dims;
   }
 }
 
 /** An ONNX runtime double: records the inputs and answers `outputs`. */
-function runtime(outputs: Record<string, number[]>) {
-  const feeds: Record<string, { data: Float32Array; dims: readonly number[] }>[] = [];
+function runtime(outputs: Record<string, number[]>, inputNames = VERSION_1) {
+  const feeds: Record<string, { data: Values; dims: readonly number[] }>[] = [];
   return {
     feeds,
     module: {
@@ -34,11 +41,12 @@ function runtime(outputs: Record<string, number[]>) {
       InferenceSession: {
         create: () =>
           Promise.resolve({
-            run: (input: Record<string, { data: Float32Array; dims: readonly number[] }>) => {
+            inputNames,
+            run: (input: Record<string, { data: Values; dims: readonly number[] }>) => {
               // The bot reuses its state array, so keep the values as they were sent.
               feeds.push(Object.fromEntries(Object.entries(input).map(([k, t]) => [k, { data: t.data.slice(), dims: t.dims }])));
               return Promise.resolve(
-                Object.fromEntries(Object.entries(outputs).map(([k, v]) => [k, new Tensor('float32', Float32Array.from(v), [1, v.length])])),
+                Object.fromEntries(Object.entries(outputs).map(([k, v]) => [k, { data: Float32Array.from(v), dims: [1, v.length] }])),
               );
             },
           }),
@@ -112,8 +120,9 @@ describe('actions', () => {
     expect(agentActionToSnapshot({ ...IDLE, move_dir: -1 })).toEqual(NO_INPUT);
   });
 
-  it('records either power as the dash action, with the aim along the ship', () => {
-    expect(snapshotToAgentAction({ ...NO_INPUT, ionPressed: true, fireHeld: true }, 0)).toEqual({ ...IDLE, fire: 1, dash: 1 });
+  it('records each power as its own action, with the aim along the ship', () => {
+    expect(snapshotToAgentAction({ ...NO_INPUT, ionPressed: true, fireHeld: true }, 0)).toEqual({ ...IDLE, fire: 1, ion: 1 });
+    expect(snapshotToAgentAction({ ...NO_INPUT, shieldPressed: true, beamHeld: true }, 0)).toEqual({ ...IDLE, dash: 1, beam: 1 });
     expect(snapshotToAgentAction({ ...NO_INPUT, moveX: 0.1 }, 0)).toEqual(IDLE);
   });
 });
@@ -153,10 +162,32 @@ describe('model runner', () => {
     });
     const bot = new StarEaterOnnxBot(HIDDEN, () => 0.5);
     await bot.load('model.onnx', module);
-    expect(await bot.act(observation())).toEqual({ move_dir: 2, aim_x: 0.5, aim_y: -0.5, fire: 1, dash: 0, value: 2 });
+    expect(await bot.act(observation())).toEqual({ move_dir: 2, aim_x: 0.5, aim_y: -0.5, fire: 1, dash: 0, ion: 0, beam: 0, value: 2 });
+    expect(Object.keys(feeds[0] ?? {})).toEqual(VERSION_1);
     expect(feeds[0]?.['ego']?.dims).toEqual([1, 16]);
     expect(feeds[0]?.['entities']?.dims).toEqual([1, 32, 8]);
     expect(feeds[0]?.['h_in']?.dims).toEqual([1, 1, HIDDEN]);
+  });
+
+  it('gives a model of version 2 the state of the run and its role, and lets it use both weapons', async () => {
+    const { module, feeds } = runtime({ ion_logit: [0.2], beam_logit: [3], dash_logit: [-1] }, VERSION_2);
+    const bot = new StarEaterOnnxBot(HIDDEN);
+    await bot.load('model.onnx', module);
+    bot.setRole('hunter');
+    const obs = observation();
+    expect(await bot.act(obs)).toMatchObject({ fire: 0, dash: 0, ion: 1, beam: 1 });
+    expect(feeds[0]?.['status']).toEqual({ data: Float32Array.from(obs.status), dims: [1, 21] });
+    expect(feeds[0]?.['role_id']).toEqual({ data: BigInt64Array.of(4n), dims: [1] });
+  });
+
+  it('numbers the roles as the training does', () => {
+    expect(SHOOTER_ROLES).toEqual(['campaign', 'autopilot', 'shepherd', 'ant', 'hunter', 'assassin', 'admiral']);
+  });
+
+  it('refuses a model that asks for something unknown', async () => {
+    const bot = new StarEaterOnnxBot(HIDDEN);
+    await expect(bot.load('model.onnx', runtime({}, ['ego', 'pixels']).module)).rejects.toThrow('"pixels"');
+    expect(bot.isLoaded()).toBe(false);
   });
 
   it('carries its memory to the next step and forgets it at a new episode', async () => {

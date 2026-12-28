@@ -8,7 +8,7 @@ const RIGHT: AgentAction = { move_dir: 3, aim_x: 1, aim_y: 0, fire: 1, dash: 0 }
 
 function setup(act: () => Promise<AgentAction & { value: number }> = () => Promise.resolve({ ...RIGHT, value: 0 })) {
   let loaded = false;
-  const bot = { act: vi.fn(act), isLoaded: () => loaded, resetEpisode: vi.fn() };
+  const bot = { act: vi.fn(act), isLoaded: () => loaded, resetEpisode: vi.fn(), setRole: vi.fn() };
   const load = vi.fn(() => {
     loaded = true;
     return Promise.resolve();
@@ -32,6 +32,17 @@ describe('autopilot', () => {
     await vi.waitFor(() => { expect(pilot.drive(world, NO_INPUT)).toMatchObject({ moveX: 1, moveY: 0, fireHeld: true }); });
     pilot.toggle();
     expect(pilot.drive(world, NO_INPUT)).toBe(NO_INPUT);
+  });
+
+  it('tells the model which mode it flies', () => {
+    const { bot, pilot } = setup();
+    pilot.set(true);
+    pilot.drive(newWorld(), NO_INPUT);
+    expect(bot.setRole).toHaveBeenLastCalledWith('campaign');
+    const survival = setup();
+    survival.pilot.set(true);
+    survival.pilot.drive(newWorld({ mode: 'endless' }), NO_INPUT);
+    expect(survival.bot.setRole).toHaveBeenLastCalledWith('autopilot');
   });
 
   it('asks the model one question at a time', () => {

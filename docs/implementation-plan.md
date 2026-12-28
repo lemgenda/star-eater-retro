@@ -1027,7 +1027,8 @@ it. Then Survival. Version 1.0 follows after both. The open points of the owner
       real game, so later rule changes reach it by themselves (v0.101.0,
       `docs/training-bridge.md`). `scripts/headless_bridge.mjs` stays until the
       owner changes over.
-- [ ] Autopilot: feed `status`, `ion` and `beam` to a model that takes them,
-      once the owner's trainer has fixed their names and shapes.
+- [x] Autopilot: feed `status`, `ion` and `beam` to a model that takes them
+      (v0.103.0). Names and shapes as agreed with the owner's trainer, in
+      `docs/training-bridge.md`; the present file still loads.
 - [ ] When the rules of Survival are final: a list of them for the owner, who
       then starts the final training.
