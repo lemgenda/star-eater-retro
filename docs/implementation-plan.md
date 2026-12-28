@@ -1120,3 +1120,23 @@ with the first three surveys (v0.112.0).
 
 Steps 1 to 4 and the first survey come before the call; the rest can follow while
 the test runs, each survey before a tester can reach its hour.
+
+## 7. Android App After Version 1.0
+
+Asked by the owner on 2026-12-28; not decided yet. The proposal is A.
+
+| Way                  | For                      | Against                 |
+| -------------------- | ------------------------ | ----------------------- |
+| A. Site in the store | One game, updates itself | Needs a browser, online |
+| B. Game packed in    | Offline, phone extras    | A release per update    |
+| C. Rewritten         | Best speed and control   | A second game to keep   |
+
+- [ ] **D1. The owner chooses the way.** A can become B later, with the same
+      name and entry in the store.
+- [ ] **D2. The owner opens the developer account** at the store. Its rules for
+      a new account (fee, a closed test with a number of testers) are checked
+      again on that day; the beta testers can be those testers.
+- [ ] **D3. Proof that the site belongs to the app**, a small file at the root
+      of `stareater.lemgenda.hr`. The old address in a folder could not do it.
+- [ ] **D4. Store page** in English and Croatian: pictures, age rating, data
+      safety form that agrees with the privacy notice.

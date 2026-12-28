@@ -40,6 +40,31 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.113.0] - 2026-12-28
+
+#### Features & Architecture (v0.113.0)
+
+- **[FEAT] UI: Offer to Install the Game**
+  (`js/modules/ui/install-offer.ts`, `js/modules/app/install-source.ts`)
+  - **Mechanism**: after a finished run the start screen of a phone or tablet
+    offers to keep the game on the home screen. The boot script keeps the
+    `beforeinstallprompt` event, and "Install" opens the browser's own window.
+    An iPhone or iPad shows the steps in the browser menu.
+  - **Control Planes**: `#dlg-install`; `#set-install-open` in Settings, page
+    Game.
+  - **Invariants & Config**: `INSTALL_REST_MS` (30 days) after "Not now", kept
+    under `star-eater:v1:install-declined`; never on the first look, in play,
+    over another window, on a computer or in the installed game.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Docs: Plan for an Android App**
+  (`docs/implementation-plan.md`)
+  - **Mechanism**: section 7 compares three ways and lists what comes first.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: work starts after version 1.0, once the owner has
+    chosen.
+  - **Status**: `INACTIVE (Unwired)`
+
 ### [v0.112.0] - 2026-12-28
 
 #### Features & Architecture (v0.112.0)

@@ -4,6 +4,7 @@
  * and its stylesheet.
  */
 import './modules/config/zod-setup.ts';
+import { InstallSource } from './modules/app/install-source.ts';
 import { readDevOptions } from './modules/app/dev-options.ts';
 import { installCrashReporter } from './modules/core/crash-reporter.ts';
 import { errorContext, logger } from './modules/core/logger.ts';
@@ -23,6 +24,8 @@ import { browserHints, pickLocale, setLocale } from './modules/ui/i18n.ts';
 import { isLocale, type Locale } from '../shared/locales.ts';
 
 installCrashReporter(window);
+// The browser offers its install window once, perhaps before the game has loaded.
+const install = new InstallSource(window, { touch: window.matchMedia('(pointer: coarse)').matches, browser: navigator });
 
 function savedSettings(): EarlySettings {
   // localStorage itself throws where storage is blocked (a DOMException).
@@ -92,7 +95,7 @@ if (upright) question.showModal();
 
 import('./main.ts')
   .then(async (mod) => {
-    await mod.boot(intro, startWindow, opening);
+    await mod.boot(intro, startWindow, opening, install);
   })
   .catch((error: unknown) => {
     logger.error('boot.failed', errorContext(error));

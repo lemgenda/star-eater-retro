@@ -459,6 +459,24 @@
         </div>
       </form>
     </dialog>
+    <dialog id="dlg-install" class="holo" aria-labelledby="install-title" aria-describedby="install-text" data-small>
+      <div class="holo-head">
+        <h2 id="install-title" data-i18n="install.heading">Install the game</h2>
+        <button type="button" class="holo-close" aria-label="Close" data-i18n-label="settings.close"></button>
+      </div>
+      <form method="dialog" class="holo-main is-solo">
+        <div class="holo-page">
+          <div class="holo-body">
+            <p id="install-text" data-i18n="install.text">Keep Star Eater Retro on your home screen. It then opens like an app, on the full screen and without the bars of the browser.</p>
+            <p id="install-steps" hidden data-i18n="install.steps">In the menu of your browser choose Share, then Add to Home Screen.</p>
+          </div>
+          <div class="holo-foot">
+            <button type="submit" class="holo-button" value="later" data-i18n="install.later">Not now</button>
+            <button type="submit" class="holo-button is-main" value="install" id="install-go" hidden data-i18n="install.go">Install</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
     <dialog id="dlg-survey" class="holo" aria-labelledby="survey-title">
       <div class="holo-head">
         <h2 id="survey-title" data-i18n="survey.heading">Two minutes for the game?</h2>
@@ -1568,6 +1586,9 @@
           <p class="holo-row">
             <label for="set-single" data-i18n="settings.singleKey">Single-key shortcuts</label>
             <input id="set-single" name="single" type="checkbox">
+          </p>
+          <p id="set-install" hidden>
+            <button type="button" class="holo-button" id="set-install-open" data-i18n="install.heading">Install the game</button>
           </p>
           </div>
         </div>
