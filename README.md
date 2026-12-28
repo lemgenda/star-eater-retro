@@ -40,6 +40,45 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.104.0] - 2026-12-28
+
+#### Features & Architecture (v0.104.0)
+
+- **[FEAT] Audio: Music Display in the Cockpit**
+  (`js/modules/ui/music-display/`, `js/modules/audio/music/music-meter.ts`,
+  `css/components/music-display.css`)
+  - **Mechanism**: `MusicMeter` hears the music before the volume through an
+    `AnalyserNode` and sums it into 20 bands of equal steps of pitch.
+    `MusicDisplay` moves the bars, writes the name of the piece and its tempo
+    and draws the bars in the skin of the style (`BAR_SKINS`). A boss turns it
+    red, the pause grey.
+  - **Control Planes**: `#dlg-settings` (Sound), `#dlg-bay`, and the bar above
+    a run beside `#btn-pause`.
+  - **Invariants & Config**: `METER_BANDS`; strings `music.*` in English and
+    Croatian. A display without a size on the screen draws nothing, a muted one
+    draws one picture, the small one draws at most every 30 ms. "Reduce motion"
+    keeps the bars and the red frame still.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.104.0)
+
+- **[PATHOLOGY-NEW] Specification Pages Still Named Recorded Effects**
+  (`src/docs/game-spec.html`, `src/docs/game-spec-hr.html`)
+  - **Symptom / Recognition**: section 10 told of 25 recordings, while section
+    2 told of computed 8-bit effects.
+  - **Root Cause**: v0.102.0 changed only section 2.
+  - **Remediation**: the sentence is gone; section 2 is the one place for it.
+  - **Verification**: read in both pages; no test covers the wording.
+
+#### Boundaries & Negative Constraints (v0.104.0)
+
+- **[BOUNDARY] UI: No Music Display Where It Has No Room**
+  (`css/components/music-display.css`)
+  - **Limitation**: phones and tablets show it in the settings only, and
+    windows lower than 384 px not at all.
+  - **Enforcement**: `display: none` below those sizes; the display then has no
+    size and `MusicDisplay.update` returns at once.
+
 ### [v0.103.0] - 2026-12-28
 
 #### Features & Architecture (v0.103.0)

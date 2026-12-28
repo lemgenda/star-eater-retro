@@ -1320,6 +1320,14 @@ recording (since v0.89.2). The music is the same in every style.
 - Mix: at a music volume of 50 % peaks stay below 0.65 of full scale. The
   themes lie within 3 dB of each other, as loud as the music before them. The
   20 % of a new player is 8 dB lower.
+- Music display (owner, 2026-12-28): 20 bars from bass to treble, the name of
+  the piece and its tempo (`js/modules/ui/music-display/`). It hears the music
+  before the volume, so a soft setting still moves the bars. Large in the sound
+  settings and the hangar, small in the bar above a run; phones have it in the
+  settings only. A boss turns it red with a slow pulse of one second each way,
+  the pause turns it grey. Out of sight it draws nothing, muted just once, and
+  "Reduce motion" keeps it still. Retro shows blocks of lamps, Modern flat
+  bars, Futuristic glowing bars in a metal rim.
 
 ## 18. Cut and deferred features
 

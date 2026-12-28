@@ -879,10 +879,11 @@ sliders, and mute exist.
       list below has a sound. *The owner listens on a page of the sandbox that
       plays every sound, beside the old recording, and marks those to be
       changed.*
-- [ ] 4. **Music display, preview.** Pictures in the three styles, for desktop
-      and phone, with track, tempo, boss alarm and pause. *Owner approves.*
-- [ ] 5. **Music display, built.** 16 to 24 bars on one canvas, nothing drawn
-      while hidden or muted. Its text is at least 12 px (Retro 8 px).
+- [x] 4. **Music display, preview.** Pictures in the three styles, for desktop
+      and phone, with track, tempo, boss alarm and pause. *The owner approved
+      them on 2026-12-28.*
+- [x] 5. **Music display, built** (v0.104.0). 20 bars on one canvas,
+      nothing drawn while hidden or muted. Its text is at least 12 px (Retro 8 px).
 - [ ] 6. **Clean-up.** After A1: the files, their entries in the asset
       documents, the specification (Section 17), and both manuals.
 

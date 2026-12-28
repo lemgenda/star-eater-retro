@@ -4,6 +4,21 @@ import type { LoopLevels } from './sfx/loop-player.ts';
 
 export type Bus = 'music' | 'sfx';
 
+/** What the music display shows. */
+export interface MusicStatus {
+  /** The piece that sounds, the slow one in the pause; null while there is none. */
+  readonly piece: MusicId | null;
+  readonly paused: boolean;
+  /** Muted, or the music volume is at 0. */
+  readonly silent: boolean;
+}
+
+export interface MusicSource {
+  readonly status: MusicStatus;
+  /** Loudness per band of the music, 0 to 1, from bass to treble. */
+  readBands(bands: number[]): void;
+}
+
 export interface AudioPort {
   unlock(): Promise<void>;
   play(id: SoundId, opts?: { rate?: number; volume?: number }): void;

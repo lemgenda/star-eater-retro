@@ -1,0 +1,229 @@
+/*
+ * The music display (ui/music-display/): a frame, the name of the piece and a
+ * canvas with the bars. `wide` stands in the settings, `panel` and `film` in
+ * the hangar, `strip` in the bar above a run. A boss turns it red.
+ */
+.music-display {
+  --line: #2ff3e0;
+  --ink: #ffd54a;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-sizing: border-box;
+  height: 100px;
+  padding: 8px 10px 10px;
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.music-display[data-tone="alarm"] {
+  --line: #ff2a5a;
+  --ink: #ff8fa8;
+}
+
+.music-display[data-tone="quiet"] {
+  --line: #5f7196;
+  --ink: #b5c3e0;
+}
+
+.music-label {
+  display: flex;
+  gap: 0.5em;
+  margin: 0;
+  color: inherit;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.music-bars {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.holo-body > .music-display {
+  margin-block-start: 10px;
+}
+
+/* Retro: a double line with notched corners */
+body[data-style="retro"] .music-display {
+  border: 2px solid var(--line);
+  background: #05070f;
+  box-shadow: inset 0 0 0 2px #05070f, inset 0 0 0 3px #20294a;
+  clip-path: polygon(2px 0, calc(100% - 2px) 0, calc(100% - 2px) 2px, 100% 2px, 100% calc(100% - 2px), calc(100% - 2px) calc(100% - 2px), calc(100% - 2px) 100%, 2px 100%, 2px calc(100% - 2px), 0 calc(100% - 2px), 0 2px, 2px 2px);
+  font-family: var(--font-pixel);
+  font-size: 10px;
+}
+
+body[data-style="retro"] .music-label {
+  font-weight: 400;
+}
+
+/* Modern: flat, two corners cut off */
+body[data-style="modern"] .music-display {
+  --cut: 12px;
+  --shape: polygon(var(--cut) 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%, 0 var(--cut));
+
+  background: var(--line);
+  clip-path: var(--shape);
+}
+
+body[data-style="modern"] .music-display::before {
+  position: absolute;
+  inset: 2px;
+  background: #0b1430;
+  clip-path: var(--shape);
+  content: "";
+}
+
+body[data-style="modern"] .music-display > * {
+  position: relative;
+}
+
+/* Futuristic: dark glass in a metal rim */
+body[data-style="futuristic"] .music-display {
+  border: 4px solid transparent;
+  border-radius: 10px;
+  background:
+    repeating-linear-gradient(rgb(180 235 255 / 5%) 0 1px, transparent 1px 3px) padding-box,
+    linear-gradient(#0a1c28, #04090f) padding-box,
+    linear-gradient(#8a93a0, #3b434e 12% 88%, #66707c) border-box;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+body[data-style="modern"] .music-display:not([data-tone]),
+body[data-style="modern"] .music-display[data-tone="calm"] {
+  --line: #00e5ff;
+  --ink: #e8f7ff;
+}
+
+body[data-style="futuristic"] .music-display:not([data-tone]),
+body[data-style="futuristic"] .music-display[data-tone="calm"] {
+  --line: #2b91ac;
+  --ink: #d8f6ff;
+}
+
+/* A boss: the frame glows once a second. */
+.music-display::after {
+  position: absolute;
+  inset: 0;
+  background: #ff2a5a;
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+}
+
+.music-display[data-tone="alarm"]::after {
+  opacity: 0.12;
+}
+
+body:not(.reduced-motion) .music-display[data-tone="alarm"]::after {
+  animation: music-alarm 1s ease-in-out infinite alternate;
+}
+
+@keyframes music-alarm {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 0.22;
+  }
+}
+
+/* The hangar: in the panel of the drawn styles, over the film of Futuristic */
+.music-display[data-size="panel"] {
+  flex: 0 1 128px;
+  min-height: 0;
+}
+
+.music-display[data-size="film"] {
+  position: absolute;
+  z-index: 3;
+  bottom: calc(8 * var(--u));
+  left: calc(26 * var(--u));
+  width: calc(300 * var(--u));
+  height: max(78px, calc(82 * var(--u)));
+  pointer-events: none;
+}
+
+body[data-style="futuristic"] .music-display[data-size="panel"],
+body:not([data-style="futuristic"]) .music-display[data-size="film"] {
+  display: none;
+}
+
+/* The bar above a run */
+.music-display[data-size="strip"] {
+  flex-flow: row-reverse nowrap;
+  gap: 10px;
+  align-items: center;
+  width: 216px;
+  height: 42px;
+  margin-inline-start: auto;
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+.music-display[data-size="strip"] > .music-bars {
+  align-self: stretch;
+}
+
+.music-display[data-size="strip"] .music-tempo {
+  display: none;
+}
+
+body[data-style="retro"] .music-display[data-size="strip"] {
+  font-size: 8px;
+}
+
+body[data-style="modern"] .music-display[data-size="strip"] {
+  --cut: 7px;
+}
+
+body[data-style="futuristic"] .music-display[data-size="strip"] {
+  border-width: 3px;
+  border-radius: 7px;
+}
+
+/* No room for it: phones and tablets in a run, narrow windows, low windows. */
+html[data-play="touch"] .music-display[data-size="strip"] {
+  display: none;
+}
+
+@media (width < 62.5rem) or (height < 40rem) {
+  .music-display:is([data-size="strip"], [data-size="panel"], [data-size="film"]) {
+    display: none;
+  }
+}
+
+/* Beside a wide field (hud-sides.css) it stands under the buttons, as wide as the gauges. */
+@media (aspect-ratio >= 5/3) and (width >= 64rem) and (height >= 40rem) {
+  html:not([data-play="touch"]) body[data-style]:has(> .topbar) .game {
+    --music: 70px;
+  }
+
+  .topbar > .music-display[data-size="strip"] {
+    flex-flow: column nowrap;
+    gap: 5px;
+    align-items: stretch;
+    width: 100%;
+    height: 60px;
+    margin: 0;
+  }
+
+  .topbar > .topbar-record {
+    order: 1;
+  }
+}
+
+@media (height < 24rem) and (orientation: landscape) {
+  .holo-body > .music-display {
+    display: none;
+  }
+}

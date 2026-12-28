@@ -6,12 +6,13 @@
  * resumes exactly where it was.
  */
 import { errorContext, logger } from '../core/logger.ts';
-import type { AudioPort, Bus } from './audio-port.ts';
+import type { AudioPort, Bus, MusicSource, MusicStatus } from './audio-port.ts';
 import type { MusicId, SoundId } from '../config/schemas.ts';
 import { ContextKeeper } from './context-keeper.ts';
 import { ChipVoices } from './music/chip-voices.ts';
 import { PAUSE_THEME } from './menu-music.ts';
 import { MusicDecks } from './music/music-decks.ts';
+import { MusicMeter } from './music/music-meter.ts';
 import { RecordedVoices } from './music/recorded-voices.ts';
 import { MusicPlayer, type MusicChange } from './music/music-player.ts';
 import { gameCrossfade, gameScore } from './music/score.ts';
@@ -24,7 +25,8 @@ import { detach } from '../core/detach.ts';
 /** Headroom for the music mix before the music volume bus. */
 const MUSIC_LEVEL = 0.6;
 
-export class SynthAudio implements AudioPort {
+export class SynthAudio implements AudioPort, MusicSource {
+  readonly #meter = new MusicMeter();
   #ctx: AudioContext | null = null;
   #master: GainNode | null = null;
   #buses: Partial<Record<Bus, GainNode>> = {};
@@ -77,6 +79,7 @@ export class SynthAudio implements AudioPort {
     const musicIn = ctx.createGain();
     musicIn.gain.value = MUSIC_LEVEL;
     musicIn.connect(this.#buses.music ?? this.#master);
+    this.#meter.attach(ctx, musicIn);
     this.#musicOut = musicIn;
   }
 
@@ -133,9 +136,22 @@ export class SynthAudio implements AudioPort {
     if (id !== null && this.#ctx !== null) this.#scheduleMusic(this.#ctx);
   }
 
-  /** The wanted piece, or the slow one during a pause; the wanted one goes on where it was. */
+  /** The wanted piece, or the slow one during a pause. */
+  get #piece(): MusicId | null {
+    return this.#paused && this.#wanted !== null ? PAUSE_THEME : this.#wanted;
+  }
+
+  get status(): MusicStatus {
+    return { piece: this.#piece, paused: this.#paused, silent: this.#muted || this.#volumes.music === 0 };
+  }
+
+  readBands(bands: number[]): void {
+    this.#meter.read(bands);
+  }
+
+  /** After a pause the wanted piece goes on where it was. */
   #sound(music: MusicPlayer, change: MusicChange = {}): void {
-    music.play(this.#paused && this.#wanted !== null ? PAUSE_THEME : this.#wanted, change);
+    music.play(this.#piece, change);
     music.setIntensity(this.#musicIntensity);
   }
 
