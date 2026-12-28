@@ -165,7 +165,7 @@ late types dominate.
 - No Gold Stars and no combo.
 - A cleared level moves the form of the player (`recordLevel`, spec 13.3,
   `pilot` in `data/difficulty.json`). The levels of
-  spec 13.4 read it; they are switched off (`active`).
+  spec 13.4 read it (`active`, on since v0.109.0).
 - `nextDifficulty` of the world holds what an admin published during the run;
   `planFor` takes it for the next level.
 

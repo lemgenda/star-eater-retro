@@ -993,8 +993,10 @@ table before anything changes for players.
       the enemies by threat, versions, test, factory numbers, copy and import.
       It stands in the Sandbox beside the sounds. The shares of each boss and
       each way of moving stay in `data/difficulty.json`.
-- [ ] 6. **Going live.** Specification (Section 13), manuals, published
-      specification, privacy text if needed, then the switch of step 3.
+- [x] 6. **Going live** (v0.109.0). Specification, manuals, published
+      specification and privacy text in both languages, and the switch of
+      step 3. The rules for the training are in `docs/training-bridge.md`. The
+      owner played levels 90, 165 and 200 and found them right (2026-12-28).
 
 **Points where the prompt gives way to a rule of the game:**
 
@@ -1044,5 +1046,7 @@ it. Then Survival. Version 1.0 follows after both. The open points of the owner
 - [x] Autopilot: feed `status`, `ion` and `beam` to a model that takes them
       (v0.103.0). Names and shapes as agreed with the owner's trainer, in
       `docs/training-bridge.md`; the present file still loads.
-- [ ] When the rules of Survival are final: a list of them for the owner, who
-      then starts the final training.
+- [x] When the rules of Survival are final: a list of them for the owner, who
+      then starts the final training (v0.109.0, `docs/training-bridge.md`).
+- [x] Tried by the owner (2026-12-28): the music display, Santa Adventure with
+      an ordinary account, and saves, loading and high scores on GitHub Pages.
