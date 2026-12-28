@@ -1052,8 +1052,9 @@ it. Then Survival. Version 1.0 follows after both. The open points of the owner
 
 ## 6. Beta Test
 
-Asked for by the owner on 2026-12-28, before version 1.0. **Proposal**: nothing
-is built until the owner has approved the preview and the points below.
+Asked for by the owner on 2026-12-28, before version 1.0. The owner found the
+first preview good and asked for more the same day; both are below. Nothing is
+built yet.
 
 ### 6.1 Points for the owner
 
@@ -1064,27 +1065,54 @@ is built until the owner has approved the preview and the points below.
       birth, and the country, no place.
 - [ ] **C3. Review.** Age group and gender stay hidden from the staff until the
       decision. Only admins decide, after the second sign-in step.
-- [ ] **C4. Badge instead of a role.** An accepted tester is a player with the
-      given rank of Ace and a Beta Tester badge. A role would need rights of its
-      own, and testers need none beyond those of an Ace.
+- [x] **C4. Role** (owner). `tester` is a role beside player, moderator and
+      admin. It has the rights of an Ace, the surveys and problem reports.
 - [ ] **C5. Keeping.** Applications nobody confirmed: 24 hours. Rejected: 30
-      days. Waiting list: 6 months. Accepted: until the test ends.
+      days. Waiting list: 6 months. Accepted, answers and reports: until the
+      test ends, then without a name.
+- [ ] **C6. Pictures.** Role icons and the achievement "Test Pilot" as in the
+      second preview, all drawn for this game.
+- [ ] **C7. Surveys.** After 1, 6, 12, 24, 48 and 100 hours of play, each with at
+      most six questions on what a tester has seen by then.
 
 ### 6.2 Steps
 
-- [ ] 1. **Applications.** Page in English and Croatian, a link to confirm the
-      address, a table of its own, limits as for the sign-up, privacy text.
-- [ ] 2. **Review.** Tab "Applications" in the Staff tools with accept, wait and
-      reject, each with a question first and an entry in the staff log. Emails
-      in both languages. An accepted tester chooses a password by a link of 7
-      days; the nickname is held until then.
-- [ ] 3. **Report a problem.** A button for testers in the pause window that adds
+- [ ] 1. **Applications.** Page in English and Croatian: one long page on a
+      computer, on a phone cards that each fit the screen, turned by sliding or
+      by Back and Next. A link confirms the address. A table of its own, limits
+      as for the sign-up, privacy text.
+- [ ] 2. **Role and icons.** Role `tester`, an icon for each role beside the rank
+      icon in the three styles, achievement "Test Pilot".
+- [ ] 3. **Review.** Tab "Applications" in the Staff tools with accept, wait and
+      reject, each with a question first and an entry in the staff log. The page
+      "Invite" moves into it. Emails in both languages.
+      - A new tester gets a link of 7 days to choose a password, and the nickname
+        is held until then.
+      - Somebody with an account gets the role and a notice of it by email and in
+        the game, no link (owner). A higher rank stays, and so does the
+        nickname. The applicant learns nothing about accounts from the page.
+- [ ] 4. **Report a problem.** A button for testers in the pause window that adds
       level, style, device and version, and a list for the staff.
-- [ ] 4. **Profile.** Age group and gender, both optional and hidden from other
+- [ ] 5. **Surveys.** By active play time, shown on the start screen and never in
+      play, one at a time. After 3 days without an answer one email.
+- [ ] 6. **Beta team.** Tab in the Staff tools: play time, accuracy, best level,
+      surveys, reports and skill from 1 to 5 beside what the tester said in the
+      application. The skill is the form of section 13.3 of the design
+      specification, which only Survival moves; until three levels of Survival
+      are cleared it reads "not known yet". Results of each survey as counts and
+      as a file.
+- [ ] 7. **Profile.** Age group and gender, both optional and hidden from other
       players unless the player shows them; part of "Download my data".
-- [ ] 5. **Pilot portraits.** With the player's consent the lot takes `sex` and
+- [ ] 8. **Pilot portraits.** With the player's consent the lot takes `sex` and
       `age` from the profile in place of drawing them. The privacy notice
       changes with it, because it promises words drawn by lot only.
-- [ ] 6. **Call for testers.** The owner posts it on Reddit and Discord.
+- [ ] 9. **Ship level for testers** (owner). In the hangar a tester sets the ship
+      to a level from 1 to 10, and every part and weapon takes it, by the rule
+      of the Santa ship (`santa-ship.ts`). "Own ship" switches it off. Such a
+      run of Survival is a test: no high score, no saved game, no badges, no
+      mark for the skill, and the tester's own run stays as it is. Its play time
+      counts for the surveys, and a problem report names the level.
+- [ ] 10. **Call for testers.** The owner posts it on Reddit and Discord.
 
-Steps 1 to 3 come before the call; 4 and 5 can follow while the test runs.
+Steps 1 to 4 and the first survey come before the call; the rest can follow while
+the test runs, each survey before a tester can reach its hour.

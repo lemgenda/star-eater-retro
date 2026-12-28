@@ -70,7 +70,7 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 - **[FEAT] Docs: Plan of a Beta Test**
   (`docs/implementation-plan.md`)
   - **Mechanism**: section 6 proposes applications, review, problem reports,
-    profile fields and portraits, with five points for the owner.
+    profile fields and portraits, with points for the owner.
   - **Control Planes**: None - Internal.
   - **Invariants & Config**: nothing is built before the owner approves it.
   - **Status**: `INACTIVE (Unwired)`
