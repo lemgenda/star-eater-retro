@@ -119,3 +119,26 @@ penalties of the owner's newer copy. Where the real game differs:
 - `shieldUse` is paid when the Shield really goes up.
 - A new power or component pays what a ship upgrade paid.
 - `hunter` and `assassin` do not start at a later wave; use `level`.
+
+## Survival Rules Since v0.109.0
+
+The bridge runs the real game, so all of this reaches the training by itself.
+Numbers and formulas are in section 13.4 of `game-design-spec.md`.
+
+- **Levels follow the pilot.** A pilot that flies well meets more dangerous
+  kinds of enemies, one that loses hull meets weaker ones. The number of ships
+  does not change. An episode starts with the form at 0.5.
+- **Bosses** come alone and in campaign order at 90, 105, 120, 135 and 150. From
+  165 the score of the pilot decides which and how many.
+- **Escorts** fly with the bosses from level 165 and do not return. The level
+  ends with its last boss, whatever is left of them.
+- **Reinforcements** come twice at most in "Kill 'em all" and "Keep 'em coming",
+  to a pilot that is fast and has more than 65 % of its hull.
+- **Points** for a kill follow the threat of the enemy: 20 to 60 before the
+  factor of the level.
+- **Unchanged:** missions and goals, at most 16 enemies, damage, pickups, ship
+  parts, the campaign and Santa Adventure; observation, action and model files.
+- **Numbers published by an admin do not reach the training.** It reads
+  `data/difficulty.json`. To train on published numbers, put them into the file.
+- Compare models only on runs of the same rules: results from before v0.109.0 say
+  nothing about Survival after it.
