@@ -186,6 +186,15 @@ describe('Feedback in Staff tools', () => {
     rows.querySelector('button')?.click();
     expect(text('staff-tester-facts')).toContain('4 of 5');
     expect(text('staff-tester-facts')).toContain('25%');
+    byId('staff-feedback-results', HTMLElement).querySelector('button')?.click();
+    expect(byId('staff-end-page', HTMLElement).hidden).toBe(false);
+    backend.on('POST', '/admin/testers/end', { ok: true }).on('GET', '/admin/testers', { testers: [] });
+    byId('staff-end-confirm', HTMLInputElement).checked = true;
+    byId('staff-end-form', HTMLFormElement).requestSubmit();
+    await vi.waitFor(() => {
+      expect(text('staff-feedback-error')).toBe('The test has ended.');
+    });
+    expect(rows.children).toHaveLength(0);
     picker.value = 'first-flight';
     picker.dispatchEvent(new Event('change'));
     await vi.waitFor(() => {

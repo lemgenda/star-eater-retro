@@ -21,7 +21,8 @@ import {
   reportsSince,
   setReportStatus,
 } from '../accounts/tester-feedback.ts';
-import { testerTeam } from '../accounts/tester-team.ts';
+import { audit } from '../accounts/audit.ts';
+import { endTest, testerTeam } from '../accounts/tester-team.ts';
 import type { UserRow } from '../accounts/users.ts';
 import { HttpError, json } from '../services/http.ts';
 import { parse, requireRight, type AuthContext } from './account-context.ts';
@@ -89,6 +90,15 @@ export async function markReport(ctx: AuthContext): Promise<Response> {
 export async function getTeam(ctx: AuthContext): Promise<Response> {
   await requireStaff(ctx, 'manageUsers');
   return json(await testerTeam(ctx.deps.db));
+}
+
+/** POST /admin/testers/end: the test is over. Nothing brings the names back. */
+export async function endBeta(ctx: AuthContext): Promise<Response> {
+  const actor = await requireStaff(ctx, 'manageUsers');
+  const now = ctx.deps.now();
+  const testers = await endTest(ctx.deps.db, now);
+  await audit(ctx.deps.db, actor.user.id, 'beta-ended', null, now, { testers });
+  return json({ ok: true });
 }
 
 /** GET /admin/surveys/:id */

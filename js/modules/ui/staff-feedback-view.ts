@@ -11,7 +11,7 @@ import { duration } from './stats-panel.ts';
 import { surveyWords } from './survey-window.ts';
 
 type Report = ReportListing['reports'][number];
-type Api = Pick<StaffApi, 'reports' | 'markReport' | 'surveyResults' | 'testers'>;
+type Api = Pick<StaffApi, 'reports' | 'markReport' | 'surveyResults' | 'testers' | 'endTest'>;
 type Guard = (errorId: string, action: () => Promise<void>) => void;
 
 const write = (id: string, text: string): void => {
@@ -61,6 +61,16 @@ export class StaffFeedbackView {
         this.#pages.leave('staff-report-page', 'staff-feedback-page');
       });
     });
+    byId('staff-end-form', HTMLFormElement).addEventListener('submit', (event) => {
+      event.preventDefault();
+      guard('staff-end-error', async () => {
+        await api.endTest();
+        byId('staff-end-confirm', HTMLInputElement).checked = false;
+        await this.#load();
+        this.#pages.leave('staff-end-page', 'staff-feedback-page');
+        this.#say(t('team.ended'));
+      });
+    });
   }
 
   load(): void {
@@ -78,7 +88,7 @@ export class StaffFeedbackView {
     if (picked === 'team') {
       const { testers } = await this.#api.testers();
       if (this.#picker.value !== picked) return;
-      this.#results.replaceChildren();
+      this.#results.replaceChildren(...(testers.length === 0 ? [] : [this.#ender()]));
       this.#rows.replaceChildren(...testers.map((tester) => teamRow(tester, this.#pages)));
       this.#empty(testers.length === 0);
       return;
@@ -93,9 +103,23 @@ export class StaffFeedbackView {
   }
 
   #empty(empty: boolean): void {
-    if (!empty) return;
+    if (empty) this.#say(t('feedback.none'));
+  }
+
+  #say(words: string): void {
     byId('staff-feedback-error', HTMLElement).dataset['ok'] = 'true';
-    write('staff-feedback-error', t('feedback.none'));
+    write('staff-feedback-error', words);
+  }
+
+  /** Below the team: the way to the question that ends the test. */
+  #ender(): HTMLButtonElement {
+    const button = make('button', t('team.end'), 'holo-button is-danger');
+    button.type = 'button';
+    button.addEventListener('click', () => {
+      write('staff-end-error', '');
+      this.#pages.enter('staff-end-page', button);
+    });
+    return button;
   }
 
   #row(report: Report): HTMLLIElement {

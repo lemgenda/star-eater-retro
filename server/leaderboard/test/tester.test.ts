@@ -167,3 +167,25 @@ describe('the reminder', () => {
     expect(await run(4)).toBe(1);
   });
 });
+
+describe('the end of the test', () => {
+  const end = (cookie: string): Promise<Response> => as(cookie, 'POST', '/admin/testers/end', {});
+
+  it('takes the names off, gives the badge and makes testers players', async () => {
+    played(3600, 0, 'after');
+    await as(tester, 'POST', '/me/reports', REPORT);
+    await as(tester, 'POST', '/me/surveys/first-flight', { answers: ANSWERS });
+    expect((await end(admin)).status).toBe(200);
+    expect((await reports('open')).reports).toMatchObject([{ nickname: null, text: REPORT.text }]);
+    expect(one('SELECT COUNT(*) FROM survey_answers WHERE user_id IS NULL')).toBe(1);
+    expect(one('SELECT COUNT(*) FROM users WHERE tester_since IS NOT NULL')).toBe(0);
+    expect(one("SELECT u.nickname FROM user_achievements a JOIN users u ON u.id = a.user_id WHERE a.achievement = 'testPilot'")).toBe('Tess');
+    expect(one("SELECT detail_json FROM audit_log WHERE action = 'beta-ended'")).toBe('{"testers":1}');
+    expect((await as(tester, 'POST', '/me/reports', REPORT)).status).toBe(403);
+  });
+
+  it('is for admins only', async () => {
+    expect((await end(tester)).status).toBe(403);
+    expect(one('SELECT COUNT(*) FROM users WHERE tester_since IS NOT NULL')).toBe(1);
+  });
+});

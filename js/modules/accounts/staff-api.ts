@@ -152,6 +152,10 @@ export class StaffApi {
     return this.#t.request('/admin/testers', testerTeamSchema);
   }
 
+  async endTest(): Promise<void> {
+    await this.#t.request('/admin/testers/end', okSchema, {});
+  }
+
   surveyResults(survey: string): Promise<SurveyResults> {
     return this.#t.request(`/admin/surveys/${encodeURIComponent(survey)}`, surveyResultsSchema);
   }

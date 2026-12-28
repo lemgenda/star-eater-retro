@@ -937,4 +937,8 @@ entry, like the Survival evolution.
   The skill is the `form` of the latest saved run of Survival in five steps, once
   three levels of Survival are cleared (`skillOf`).
 - Reports, answers and reminders are part of "Download my data" and leave with
-  the account. Taking the names off when the test ends is still to be built.
+  the account.
+- "End the test" (`POST /admin/testers/end`, admins, after the second factor)
+  sets `user_id` of reports and answers to null, deletes reminders and accepted
+  applications, gives `testPilot` to testers who have not got it yet, and ends
+  the role. The rank stays. The staff log keeps the number of testers.

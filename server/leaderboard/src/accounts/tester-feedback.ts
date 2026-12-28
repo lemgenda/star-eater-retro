@@ -37,7 +37,7 @@ export async function reportsSince(db: SqlDatabase, userId: string, since: numbe
 export async function listReports(db: SqlDatabase, status: ReportStatus): Promise<ReportListing> {
   const { results } = await db
     .prepare(
-      'SELECT r.id, u.nickname, r.kind, r.text, r.place_json, r.status, r.created_at FROM tester_reports r JOIN users u ON u.id = r.user_id WHERE r.status = ? ORDER BY r.created_at DESC, r.id LIMIT ?',
+      'SELECT r.id, u.nickname, r.kind, r.text, r.place_json, r.status, r.created_at FROM tester_reports r LEFT JOIN users u ON u.id = r.user_id WHERE r.status = ? ORDER BY r.created_at DESC, r.id LIMIT ?',
     )
     .bind(status, REPORT_LIST_MAX)
     .all();

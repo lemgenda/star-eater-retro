@@ -40,6 +40,21 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.117.0] - 2026-12-28
+
+#### Features & Architecture (v0.117.0)
+
+- **[FEAT] UI: End of the Beta Test**
+  (`js/modules/ui/staff-feedback-view.ts`,
+  `server/leaderboard/src/accounts/tester-team.ts`)
+  - **Mechanism**: `endTest` takes the names off problem reports and survey
+    answers, deletes reminders and accepted applications, gives the badge
+    `testPilot` to testers without it, and makes them players with their rank.
+  - **Control Planes**: `#staff-end-form`, `POST /admin/testers/end`.
+  - **Invariants & Config**: `manageUsers` right and second factor; audit action
+    `beta-ended` with the number of testers. Nothing brings the names back.
+  - **Status**: `ACTIVE`
+
 ### [v0.116.0] - 2026-12-28
 
 #### Features & Architecture (v0.116.0)

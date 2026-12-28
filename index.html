@@ -1142,6 +1142,23 @@
             <div id="staff-feedback-results"></div>
           </div>
         </div>
+        <div class="holo-page" id="staff-end-page" role="group" aria-labelledby="staff-end-ask" data-of="staff-tab-feedback" data-title="staff.tab.feedback" hidden>
+          <form class="holo-form" id="staff-end-form">
+          <div class="holo-body">
+            <h3 id="staff-end-ask" data-i18n="team.endAsk">End the beta test?</h3>
+            <p data-i18n="team.endWhat">All testers become players again. They keep their rank and the badge Test Pilot. Reports and answers stay without names, and accepted applications are deleted. Download what you need first.</p>
+            <p class="holo-row">
+              <label for="staff-end-confirm" data-i18n="team.endConfirm">End the test; this cannot be undone.</label>
+              <input id="staff-end-confirm" name="confirm" type="checkbox" required>
+            </p>
+            <p class="form-error" id="staff-end-error" role="alert"></p>
+          </div>
+          <div class="holo-foot">
+            <button type="button" class="holo-button" data-back="staff-feedback-page" data-i18n="holo.back">Back</button>
+            <button type="submit" class="holo-button is-danger" data-i18n="team.end">End the test</button>
+          </div>
+          </form>
+        </div>
         <div class="holo-page" id="staff-tester-page" role="group" aria-labelledby="staff-tester-name" data-of="staff-tab-feedback" data-title="staff.tab.feedback" hidden>
           <div class="holo-body">
             <h3 id="staff-tester-name">Player</h3>

@@ -1099,8 +1099,9 @@ with the first three surveys (v0.112.0).
       start screen and never in play, one at a time. After 3 days without an
       answer one email. All six are built (v0.112.0, v0.115.0). Whether a tester
       may be named in the credits is asked when the test ends.
-- [ ] 5b. **End of the test.** Taking the names off reports and answers, and
-      ending the role of all testers.
+- [x] 5b. **End of the test** (v0.117.0). "End the test" below the Beta team, for
+      admins, with a question first: names off reports and answers, the role
+      ends, and every tester gets the badge.
 - [x] 6. **Beta team** (v0.116.0). On the page Feedback of the Staff tools: play
       time, accuracy, best level, surveys, reports and skill from 1 to 5 beside
       what the tester said in the application. The skill is the form of section
