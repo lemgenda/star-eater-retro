@@ -36,8 +36,9 @@ export async function sandboxDifficulty(page: Page, origin: string, shots: strin
   const sent = difficultySettingsSchema.safeParse(settings);
   check(sent.success && sent.data.numbers['budget.perScore'] === 45, 'the difficulty panel should publish the number of its slider.');
   check(await page.locator('#difficulty-publish').isDisabled(), 'nothing should be left to publish.');
+  await page.locator('#difficulty-start').fill('165');
   const [game] = await Promise.all([page.waitForEvent('popup'), page.locator('#difficulty-test').click()]);
-  check(game.url().endsWith('index.html#difficulty-test'), `the test should open the game, not ${game.url()}.`);
+  check(game.url().endsWith('index.html#difficulty-test=165'), `the test should open the game at its level, not ${game.url()}.`);
   await game.close();
   await page.setViewportSize({ width: 390, height: 844 });
   const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
