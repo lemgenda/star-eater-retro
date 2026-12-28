@@ -28,9 +28,10 @@
     <link rel="icon" href="./assets/images/design/favicon-192-CQu2RnM6.webp" type="image/webp" sizes="192x192">
     <link rel="apple-touch-icon" href="./assets/images/branding/apple-touch-icon-BvpNrpV1.webp">
     <link rel="preload" href="./assets/fonts/press-start-2p-400-latin-_wFEWmAB.woff2" as="font" type="font/woff2" crossorigin>
-    <script type="module" crossorigin src="./js/main-BsC7iJpx.js"></script>
+    <script type="module" crossorigin src="./js/main-BjvbWLri.js"></script>
     <link rel="modulepreload" crossorigin href="./js/modules/zod-DJdZfjhT.js">
-    <link rel="stylesheet" crossorigin href="./css/main-COdv0FEC.css">
+    <link rel="modulepreload" crossorigin href="./js/modules/locales-Ds7yLpdG.js">
+    <link rel="stylesheet" crossorigin href="./css/main-B0Zu2lzJ.css">
   </head>
   <body>
     <a class="skip-link" href="#game" data-i18n="nav.skip">Skip to the game</a>
@@ -42,6 +43,7 @@
       <div class="topbar-record">
         <p class="rank-tag" id="best-holder" data-rank="rookie" hidden>
           <canvas class="rank-sign" id="best-holder-sign" aria-hidden="true"></canvas>
+          <span class="role-icon" id="best-holder-role" aria-hidden="true"><canvas class="role-sign"></canvas></span>
           <span id="best-holder-name" aria-hidden="true"></span>
         </p>
         <p class="topbar-best">
@@ -72,6 +74,7 @@
         <li class="hud-item" data-hud="mode" aria-hidden="true"></li>
         <li class="hud-item" id="hud-pilot-item" data-hud="pilot" data-rank="rookie">
           <span class="hud-label" data-i18n="hud.pilot">Pilot</span>
+          <span class="role-icon" id="hud-pilot-role" aria-hidden="true"></span>
           <span id="hud-pilot" class="hud-value"></span>
         </li>
         <li class="hud-item" data-hud="score">
@@ -777,7 +780,7 @@
           <div class="holo-person">
             <button type="button" class="profile-avatar" id="profile-avatar" data-step="portrait-page" aria-label="Enlarge the picture" data-i18n-label="pilot.enlarge"></button>
             <div>
-              <h3><span class="rank-icon" id="profile-rank" data-rank="rookie" aria-hidden="true"><canvas class="rank-sign" id="profile-rank-sign"></canvas></span> <span id="profile-name">Profile</span></h3>
+              <h3><span class="rank-icon" id="profile-rank" data-rank="rookie" aria-hidden="true"><canvas class="rank-sign" id="profile-rank-sign"></canvas></span><span class="role-icon" id="profile-role" aria-hidden="true"><canvas class="role-sign"></canvas></span> <span id="profile-name">Profile</span></h3>
               <p id="profile-meta"></p>
               <button type="button" class="holo-button" id="profile-reroll" data-i18n="profile.reroll">New avatar</button>
               <p class="pilot-status" id="profile-pilot-status" role="status"></p>
@@ -972,8 +975,8 @@
           <div class="holo-tabs" role="tablist" aria-orientation="vertical" aria-labelledby="staff-title">
             <button type="button" role="tab" id="staff-tab-players" aria-controls="staff-search-page" aria-selected="true" autofocus data-i18n="staff.users">Players</button>
             <button type="button" role="tab" id="staff-tab-scores" aria-controls="staff-scores-page" aria-selected="false" tabindex="-1" data-i18n="staff.tab.scores">Scores</button>
-            <button type="button" role="tab" id="staff-tab-invite" aria-controls="staff-invite-page" aria-selected="false" tabindex="-1" data-i18n="staff.tab.invite">Invite</button>
-            <button type="button" role="tab" id="staff-tab-audit" aria-controls="staff-audit-page" aria-selected="false" tabindex="-1" data-i18n="staff.audit">Audit log</button>
+            <button type="button" role="tab" id="staff-tab-beta" aria-controls="staff-beta-page" aria-selected="false" tabindex="-1" data-admin data-i18n="staff.tab.beta">Applications</button>
+            <button type="button" role="tab" id="staff-tab-audit" aria-controls="staff-audit-page" aria-selected="false" tabindex="-1" data-admin data-i18n="staff.audit">Audit log</button>
             <button type="button" role="tab" id="staff-tab-tools" aria-controls="staff-tools" aria-selected="false" tabindex="-1" data-i18n="staff.tab.tools">Test tools</button>
             <button type="button" role="tab" id="staff-tab-security" aria-controls="staff-security" aria-selected="false" tabindex="-1" data-i18n="staff.tab.security">Security</button>
           </div>
@@ -1014,7 +1017,30 @@
             </div>
           </div>
         </div>
-        <div class="holo-page" id="staff-invite-page" role="tabpanel" aria-labelledby="staff-tab-invite" data-title="staff.invite" hidden>
+        <div class="holo-page" id="staff-beta-page" role="tabpanel" aria-labelledby="staff-tab-beta" hidden>
+          <div class="holo-body">
+          <p class="holo-row">
+            <label for="staff-beta-list" data-i18n="beta.show">Show</label>
+            <select id="staff-beta-list" autocomplete="off">
+              <option value="new" data-i18n="beta.list.new">New</option>
+              <option value="waiting" data-i18n="beta.list.waiting">Waiting list</option>
+              <option value="accepted" data-i18n="beta.list.accepted">Accepted</option>
+              <option value="rejected" data-i18n="beta.list.rejected">Rejected</option>
+            </select>
+          </p>
+          <ul class="holo-list" id="staff-beta-rows"></ul>
+          <p class="form-error" id="staff-beta-error" role="alert"></p>
+          </div>
+          <div class="holo-foot">
+            <button type="button" class="holo-button" id="staff-invite-open" data-step="staff-invite-page" data-i18n="staff.invite">Invite a player</button>
+            <div class="holo-pager" data-list="staff-beta-rows" data-entries="li">
+              <button type="button" class="holo-button holo-turn" data-turn="previous" aria-label="Previous page" data-i18n-label="holo.previous"></button>
+              <span class="holo-count" role="status"></span>
+              <button type="button" class="holo-button holo-turn" data-turn="next" aria-label="Next page" data-i18n-label="holo.next"></button>
+            </div>
+          </div>
+        </div>
+        <div class="holo-page" id="staff-invite-page" role="group" aria-labelledby="staff-title" data-of="staff-tab-beta" data-title="staff.invite" hidden>
           <form class="holo-form" id="staff-invite-form">
           <div class="holo-body">
           <p class="holo-row">
@@ -1024,6 +1050,7 @@
           <p class="form-error" id="staff-invite-error" role="alert"></p>
           </div>
           <div class="holo-foot">
+            <button type="button" class="holo-button" data-back="staff-beta-page" data-i18n="holo.back">Back</button>
             <button type="submit" class="holo-button is-main" data-i18n="staff.sendInvite">Send invitation</button>
           </div>
           </form>
@@ -1121,6 +1148,38 @@
             <button type="button" class="holo-button" data-back="staff-search-page" data-i18n="holo.back">Back</button>
           </div>
         </div>
+        <div class="holo-page" id="staff-beta-detail" role="group" aria-labelledby="staff-beta-name" data-of="staff-tab-beta" data-title="staff.tab.beta" hidden>
+          <div class="holo-body">
+            <h3 id="staff-beta-name">Player</h3>
+            <p class="holo-note" id="staff-beta-from"></p>
+            <p id="staff-beta-gear"></p>
+            <p id="staff-beta-habits"></p>
+            <p id="staff-beta-games"></p>
+            <p id="staff-beta-reason"></p>
+            <p class="holo-note" id="staff-beta-state"></p>
+            <p class="form-error" id="staff-beta-detail-error" role="alert"></p>
+          </div>
+          <div class="holo-foot">
+            <button type="button" class="holo-button" data-back="staff-beta-page" data-i18n="holo.back">Back</button>
+            <button type="button" class="holo-button is-danger" id="staff-beta-reject" data-i18n="beta.reject">Reject</button>
+            <button type="button" class="holo-button" id="staff-beta-wait" data-i18n="beta.wait">Wait</button>
+            <button type="button" class="holo-button is-main" id="staff-beta-accept" data-i18n="beta.accept">Accept</button>
+            <button type="button" class="holo-button" id="staff-beta-mail" data-i18n="beta.mail">Send the email again</button>
+          </div>
+        </div>
+        <div class="holo-page" id="staff-beta-confirm" role="group" aria-labelledby="staff-beta-ask" data-of="staff-tab-beta" data-title="staff.tab.beta" hidden>
+          <form class="holo-form" id="staff-beta-form">
+          <div class="holo-body">
+            <h3 id="staff-beta-ask">Accept?</h3>
+            <p id="staff-beta-what"></p>
+            <p class="form-error" id="staff-beta-confirm-error" role="alert"></p>
+          </div>
+          <div class="holo-foot">
+            <button type="button" class="holo-button" data-back="staff-beta-detail" data-i18n="holo.back">Back</button>
+            <button type="submit" class="holo-button is-main" id="staff-beta-send">Accept and send</button>
+          </div>
+          </form>
+        </div>
         <div class="holo-page" id="staff-rank-page" role="group" aria-labelledby="staff-title" data-of="staff-tab-players" data-title="staff.rank" hidden>
           <form class="holo-form" id="staff-rank-form">
           <div class="holo-body">
@@ -1186,6 +1245,7 @@
               <label for="staff-role" data-i18n="staff.role">Role</label>
               <select id="staff-role" name="role" autocomplete="off">
                 <option value="player" data-i18n="staff.rolePlayer">Player</option>
+                <option value="tester" data-i18n="auth.role.tester">Beta Tester</option>
                 <option value="moderator" data-i18n="auth.tier.moderator">Moderator</option>
                 <option value="admin" data-i18n="auth.tier.admin">Admin</option>
               </select>
