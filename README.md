@@ -98,6 +98,18 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
   - **Verification**: `tests/dom/staff-beta.test.ts`, "offers moderators only
     the pages they may use".
 
+- **[PATHOLOGY-NEW] The Name Tag Covered the Play Field**
+  (`css/components/hud-sides.css`)
+  - **Symptom / Recognition**: at 2000 x 970 in Retro, `hud-pilot-item` lay over
+    the edge of the field.
+  - **Root Cause**: the sign of the role widened the tag, whose column beside the
+    field is only 156 px wide there, and nothing limited it.
+  - **Remediation**: the tag ends before the field in every style. Its text is
+    smaller beside a sign of a role, so common names of 12 letters fit; a name
+    of very wide letters is cut with dots.
+  - **Verification**: `scripts/validate-browser.ts`, `gaugesFit`, for a
+    signed-in player at four window sizes.
+
 ### [v0.108.3] - 2026-12-28
 
 #### Features & Architecture (v0.108.3)
