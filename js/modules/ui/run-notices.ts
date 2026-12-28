@@ -48,7 +48,8 @@ export function keyName(code: string): string {
   return code.replace(/^(?:Key|Digit|Numpad)/, '').replace(/^Arrow/, '');
 }
 
-const keyOf = (pair: KeyPair): string => keyName(pair[0] === '' ? pair[1] : pair[0]);
+/** The first key of a binding as a player reads it. */
+export const keyOf = (pair: KeyPair): string => keyName(pair[0] === '' ? pair[1] : pair[0]);
 
 const REWARD_TEXT: Readonly<Record<RewardId, StringKey>> = {
   radar: 'notice.reward.radar',

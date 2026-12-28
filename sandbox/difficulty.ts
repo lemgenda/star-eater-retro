@@ -31,6 +31,7 @@ const publish = byId('difficulty-publish', HTMLButtonElement);
 const discard = byId('difficulty-discard', HTMLButtonElement);
 const test = byId('difficulty-test', HTMLButtonElement);
 const player = byId('difficulty-player', HTMLSelectElement);
+const start = byId('difficulty-start', HTMLInputElement);
 const from = byId('difficulty-from', HTMLInputElement);
 const text = byId('difficulty-text', HTMLTextAreaElement);
 const ask = byId('difficulty-ask', HTMLDialogElement);
@@ -41,10 +42,16 @@ const say = (message: string): void => {
 };
 const checked = (): ReturnType<typeof difficultySettingsSchema.safeParse> => difficultySettingsSchema.safeParse({ version: 1, numbers });
 
+/** The number in `field`, kept within its limits. */
+function levelIn(field: HTMLInputElement): number {
+  const level = Math.min(Number(field.max), Math.max(Number(field.min), Math.round(Number(field.value))));
+  field.value = String(level);
+  return level;
+}
+
 function showLevels(): void {
   const kind = PLAYERS.find((p) => p === player.value) ?? 'average';
-  const first = Math.min(Number(from.max), Math.max(Number(from.min), Math.round(Number(from.value))));
-  from.value = String(first);
+  const first = levelIn(from);
   byId('difficulty-levels', HTMLTableSectionElement).replaceChildren(
     ...nextLevels(config, withNumbers(config.difficulty, numbers), kind, first, SHOWN_LEVELS, draw).map((l) =>
       tableRow(String(l.level), l.mission, l.enemies, l.threat, l.reinforcements ? 'Possible' : 'No')),
@@ -140,7 +147,7 @@ onPress('difficulty-discard', () => {
 });
 onPress('difficulty-test', () => {
   storage.write(STORAGE_KEYS.difficultyTest, checked().data);
-  window.open(`../index.html${DIFFICULTY_TEST_HASH}`, '_blank', 'noopener');
+  window.open(`../index.html${DIFFICULTY_TEST_HASH}=${String(levelIn(start))}`, '_blank', 'noopener');
 });
 onPress('difficulty-again', () => {
   draw += 1;

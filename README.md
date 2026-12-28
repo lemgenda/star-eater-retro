@@ -67,14 +67,6 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
     the published numbers.
   - **Status**: `ACTIVE`
 
-- **[FEAT] Docs: Plan of a Beta Test**
-  (`docs/implementation-plan.md`)
-  - **Mechanism**: section 6 proposes applications, review, problem reports,
-    profile fields and portraits, with points for the owner.
-  - **Control Planes**: None - Internal.
-  - **Invariants & Config**: nothing is built before the owner approves it.
-  - **Status**: `INACTIVE (Unwired)`
-
 #### Pathologies & Remediations (v0.109.0)
 
 - **[PATHOLOGY-NEW] Wing Beam Test Depended on Chance**
@@ -86,6 +78,61 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
   - **Remediation**: the targets have 1000 health and survive the beams.
   - **Verification**: `tests/unit/nose-beam.test.ts`, "applies each dual wing
     beam DPS independently and charges energy per emitter".
+
+### [v0.108.3] - 2026-12-28
+
+#### Features & Architecture (v0.108.3)
+
+- **[FEAT] Build: The Game Moves to `stareater.lemgenda.hr`**
+  (`server/leaderboard/wrangler.toml`, `deploy/cpanel.yml`,
+  `tooling/site-meta.ts`)
+  - **Mechanism**: cPanel copies the build into the folder of the subdomain, and
+    the Worker answers at `/api/` of the same host. The old address of the API
+    stays open, so pages still open there keep working. A site at the root of
+    its host now gets `robots.txt` with the address of its sitemap.
+  - **Control Planes**: the repository variables `LEADERBOARD_URL`,
+    `SITE_API_URL` and `SITE_URL`; the steps are in `docs/hosting-lemgenda.md`,
+    section 7.
+  - **Invariants & Config**: `APP_URL`, `ALLOWED_ORIGINS` and `routes` in
+    `wrangler.toml`, `VITE_LEADERBOARD_URL` in `.env.development` and
+    `DEPLOYPATH`; `tests/unit/hosting.test.ts` checks that they agree.
+  - **Status**: `ACTIVE`
+
+### [v0.108.2] - 2026-12-28
+
+#### Pathologies & Remediations (v0.108.2)
+
+- **[PATHOLOGY-NEW] "Test here" Stopped at the Start Screen**
+  (`js/modules/app/difficulty-trial.ts`, `js/main.ts`, `sandbox/difficulty.ts`)
+  - **Symptom / Recognition**: the button of the difficulty panel opened the
+    start screen with the invitation to Santa Adventure over it. Nothing said
+    that Survival had to be started and which key jumps to a level.
+  - **Root Cause**: the address only chose the numbers under test; starting the
+    run and going to a level was left to the admin, without a word about it.
+  - **Remediation**: the panel has the field "Start at level", and the address
+    carries it (`#difficulty-test=165`). The tab waits for the account, starts
+    the practice run, goes to the level and says on screen that it is a test. No
+    invitation opens there, and without an admin the start screen says why
+    nothing starts.
+  - **Verification**: `tests/unit/difficulty-trial.test.ts`, "starts once, when
+    it is known who plays", and the check of the address in
+    `scripts/sandbox-difficulty.ts`.
+
+### [v0.108.1] - 2026-12-28
+
+#### Pathologies & Remediations (v0.108.1)
+
+- **[PATHOLOGY-NEW] Privacy Notice Still Called Itself a Draft**
+  (`legal.html`, `legal-hr.html`)
+  - **Symptom / Recognition**: the page said that accounts are switched off on
+    the public site and that the name of the owner will follow.
+  - **Root Cause**: the text of 2026-12-11 was not changed when accounts went
+    live. It also left out the country in the profile, suspensions, security
+    notices by email, the web hosts and the right to restrict or object.
+  - **Remediation**: section 1 names the owner and the contact address, and the
+    missing facts are in sections 3, 4, 6 and 7, in both languages.
+  - **Verification**: `npm run validate:html`, the W3C gate and the document
+    checks of `scripts/validate-browser.ts`.
 
 ### [v0.108.0] - 2026-12-28
 

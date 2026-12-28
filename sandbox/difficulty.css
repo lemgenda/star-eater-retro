@@ -88,6 +88,12 @@
   gap: 0.5rem;
 }
 
+.difficulty-start {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
 .difficulty-main {
   display: grid;
   grid-template-columns: minmax(19rem, 25rem) minmax(0, 1fr);
