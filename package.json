@@ -56,6 +56,6 @@
     "typescript-eslint": "8.75.0",
     "vite": "8.4.2",
     "vitest": "4.1.12",
-    "vnu-jar": "26.12.12"
+    "vnu-jar": "26.12.22"
   }
 }
