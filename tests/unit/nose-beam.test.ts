@@ -306,6 +306,8 @@ describe('Nose Beam (design Section 4.2)', () => {
         y: beam.from.y + direction.y * 120,
       };
       enemy.prev = { ...enemy.pos };
+      // It has to survive: a destroyed enemy may give energy back by chance.
+      enemy.hp = 1000;
       return enemy;
     });
     const hpBefore = targets.map((enemy) => enemy.hp);

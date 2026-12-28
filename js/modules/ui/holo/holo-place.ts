@@ -39,6 +39,8 @@ export class HoloPlacer {
       this.place();
     };
     window.addEventListener('resize', again);
+    // The keyboard of a phone goes in steps, and an iPhone tells only the visible part of the window.
+    window.visualViewport?.addEventListener('resize', again);
     const watch = new MutationObserver(again);
     watch.observe(document.body, { attributes: true, attributeFilter: ['data-style'] });
     watch.observe(cockpit, { attributes: true, attributeFilter: ['open'] });
