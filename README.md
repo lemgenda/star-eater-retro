@@ -60,6 +60,15 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
     the prompt to turn the device, as an iPhone does.
   - **Verification**: `tests/dom/landscape-play.test.ts`, "the full screen of
     the browser".
+- **[PATHOLOGY-NEW] Critical Advisory for the W3C Checker**
+  (`package.json`)
+  - **Symptom / Recognition**: `npm audit` failed with GHSA-h42g-x9f9-rgvr
+    (critical) in `vnu-jar` below 26.12.22, which stopped every pull request.
+  - **Root Cause**: the checker, run as a service, could be made to run foreign
+    code by a schema in a request. The project runs it from the command line on
+    its own pages only, and it is not part of the site.
+  - **Remediation**: `vnu-jar` 26.12.12 to 26.12.22.
+  - **Verification**: `npm audit` and `npm run validate:w3c`.
 
 ### [v0.110.0] - 2026-12-28
 
