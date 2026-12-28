@@ -5,11 +5,11 @@
  * on the device; the other answer is a link to the game manual.
  */
 import { errorContext, logger } from '../core/logger.ts';
+import { onSafariEngine } from '../core/safari-engine.ts';
 import { acceptUntested, untestedAccepted } from '../persistence/saved-settings.ts';
 import { byId } from './dom.ts';
 
-/** Every browser on an iPhone or iPad runs on the engine of Safari and names the same vendor. */
-export const isUntested = (browser: Pick<Navigator, 'vendor'>): boolean => browser.vendor.startsWith('Apple');
+export const isUntested = (browser: Pick<Navigator, 'vendor'>): boolean => onSafariEngine(browser);
 
 /** Runs `use` with the local storage; `blocked` where the browser refuses it or it is full. */
 function withStorage<T>(storage: () => Storage, use: (store: Storage) => T, blocked: T): T {
