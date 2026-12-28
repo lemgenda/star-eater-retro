@@ -15,7 +15,10 @@ import { duration, statRows } from './stats-panel.ts';
 
 type Api = Pick<StaffApi, 'publicProfile' | 'fullProfile' | 'picture'>;
 type Guard = (errorId: string, action: () => Promise<void>) => void;
-type Player = { readonly id: string; readonly nickname: string };
+interface Player {
+  readonly id: string;
+  readonly nickname: string;
+}
 
 const nameOf = (type: 'region' | 'language', code: string): string => new Intl.DisplayNames([getLocale()], { type }).of(code) ?? code;
 const dateOf = (time: number): string => new Intl.DateTimeFormat(getLocale(), { dateStyle: 'medium' }).format(new Date(time));
@@ -99,9 +102,11 @@ export class StaffProfileView {
     }
   }
 
-  #about({ country, joinedAt, stats }: PublicProfile): (readonly [string, string])[] {
+  #about({ country, joinedAt, stats, ageGroup, gender }: PublicProfile): (readonly [string, string])[] {
     return [
       ...(country === null ? [] : [[t('profile.country'), nameOf('region', country)] as const]),
+      ...(ageGroup === null ? [] : [[t('profile.age'), ageGroup] as const]),
+      ...(gender === null ? [] : [[t('profile.gender'), t(`profile.gender.${gender}`)] as const]),
       ...(joinedAt === null ? [] : [[t('staff.joinedOn'), dateOf(joinedAt)] as const]),
       ...(stats === null ? [] : [[t('staff.streak'), t('staff.streakDays', { current: stats.streak.current, best: stats.streak.best })] as const]),
     ];

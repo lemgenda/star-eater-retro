@@ -7,6 +7,7 @@ import * as z from 'zod';
 import { emailSchema, nicknameSchema } from './accounts-contract.ts';
 import { COUNTRY_CODES } from './countries.ts';
 import { LOCALES } from './locales.ts';
+import { AGE_GROUPS, GENDERS } from './player-about.ts';
 
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
@@ -21,8 +22,6 @@ export const BETA_WAITING_KEEP_MS = 182 * DAY_MS;
 /** Version of the privacy notice an applicant agreed to. */
 export const BETA_CONSENT_VERSION = '2026-12-28';
 
-export const AGE_GROUPS = ['18-24', '25-34', '35-44', '45-54', '55+'] as const;
-export const GENDERS = ['woman', 'man', 'non-binary', 'unsaid'] as const;
 export const BETA_DEVICES = ['windows', 'mac', 'linux', 'android', 'iphone', 'tablet'] as const;
 export const BETA_BROWSERS = ['chrome', 'edge', 'firefox', 'safari', 'other'] as const;
 export const BETA_CONTROLS = ['keyboard', 'touch', 'gamepad'] as const;

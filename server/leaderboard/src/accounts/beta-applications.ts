@@ -1,7 +1,6 @@
 /** Rows of the beta applications: apply, confirm, withdraw, list, decide and forget. */
 import * as z from 'zod';
 import {
-  AGE_GROUPS,
   BETA_CONFIRM_MS,
   BETA_CONSENT_VERSION,
   BETA_LIST_MAX,
@@ -10,10 +9,10 @@ import {
   BETA_STATUSES,
   BETA_WAITING_KEEP_MS,
   betaApplySchema,
-  GENDERS,
   type BetaApplication,
   type BetaList,
 } from '../../../../shared/beta-contract.ts';
+import { AGE_GROUPS, GENDERS } from '../../../../shared/player-about.ts';
 import type { SqlDatabase } from '../env.ts';
 import { countOf } from '../services/rows.ts';
 import { newSecret, sha256Hex } from './secrets.ts';

@@ -1108,8 +1108,9 @@ with the first three surveys (v0.112.0).
       13.3 of the design specification, which only Survival moves; until three
       levels of Survival are cleared it reads "not known yet". Results of each
       survey as counts and as a file.
-- [ ] 7. **Profile.** Age group and gender, both optional and hidden from other
-      players unless the player shows them; part of "Download my data".
+- [x] 7. **Profile** (v0.118.0). Age group and gender, both optional and hidden
+      from other players unless the player shows them; part of "Download my
+      data".
 - [ ] 8. **Pilot portraits.** With the player's consent the lot takes `sex` and
       `age` from the profile in place of drawing them. The privacy notice
       changes with it, because it promises words drawn by lot only.

@@ -165,6 +165,8 @@ describe('public profiles', () => {
       avatarSeed: null,
       country: null,
       joinedAt: null,
+      ageGroup: null,
+      gender: null,
       stats: null,
     });
     await h.call('PATCH', '/me/profile', { public: true, country: 'HR' });
@@ -172,6 +174,19 @@ describe('public profiles', () => {
     const shown = publicProfileSchema.parse(await (await h.call('GET', '/profiles/StarAce')).json());
     expect(shown).toMatchObject({ public: true, tier: 'pilot', country: 'HR' });
     expect((await h.call('GET', '/profiles/Nobody')).status).toBe(404);
+  });
+
+  it('shows age group and gender only to whom the player lets see them', async () => {
+    const seen = async (): Promise<unknown> => publicProfileSchema.parse(await (await h.call('GET', '/profiles/StarAce')).json());
+    const about = { ageGroup: '25-34', gender: 'woman' };
+    const saved = await h.call('PATCH', '/me/profile', { ...about, public: true });
+    expect(profileSchema.parse(await saved.json())).toMatchObject({ ...about, showAbout: false });
+    expect(await seen()).toMatchObject({ public: true, ageGroup: null, gender: null });
+    await h.call('PATCH', '/me/profile', { showAbout: true });
+    expect(await seen()).toMatchObject(about);
+    await h.call('PATCH', '/me/profile', { public: false });
+    expect(await seen()).toMatchObject({ ageGroup: null, gender: null });
+    expect((await h.call('PATCH', '/me/profile', { gender: 'unsaid' })).status).toBe(400);
   });
 });
 

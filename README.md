@@ -40,6 +40,23 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.118.0] - 2026-12-28
+
+#### Features & Architecture (v0.118.0)
+
+- **[FEAT] UI: Age Group and Gender on the Profile**
+  (`shared/player-about.ts`, `js/modules/ui/profile-dialog.ts`,
+  `server/leaderboard/src/routes/profile.ts`)
+  - **Mechanism**: two optional choices, and one box that shows them to others.
+    The Worker leaves them out of a public profile unless both the profile and
+    these two are shown. They are part of the data export and leave with the
+    account.
+  - **Control Planes**: `#profile-age`, `#profile-gender`,
+    `#profile-show-about`; `PATCH /me/profile`.
+  - **Invariants & Config**: migration `0023_profile_about.sql`; the choices are
+    those of the application for the beta test, from 18 years up.
+  - **Status**: `ACTIVE`
+
 ### [v0.117.0] - 2026-12-28
 
 #### Features & Architecture (v0.117.0)

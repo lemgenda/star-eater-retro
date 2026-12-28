@@ -873,6 +873,19 @@
             <label for="profile-public" data-i18n="setup.public">Show my profile to other players</label>
             <input id="profile-public" name="public" type="checkbox">
           </p>
+          <p class="holo-row">
+            <label for="profile-age" data-i18n="profile.age">Age group</label>
+            <select id="profile-age" name="ageGroup" autocomplete="off" aria-describedby="profile-about-hint"></select>
+          </p>
+          <p class="holo-row">
+            <label for="profile-gender" data-i18n="profile.gender">Gender</label>
+            <select id="profile-gender" name="gender" autocomplete="off" aria-describedby="profile-about-hint"></select>
+            <small id="profile-about-hint" data-i18n="profile.aboutHint">Both are optional, for players of at least 18.</small>
+          </p>
+          <p class="holo-row">
+            <label for="profile-show-about" data-i18n="profile.showAbout">Show age group and gender on my public profile</label>
+            <input id="profile-show-about" name="showAbout" type="checkbox">
+          </p>
           </div>
           <div class="holo-foot">
             <p class="form-error" id="profile-error" role="alert"></p>

@@ -5,6 +5,7 @@
  */
 import type { Profile, SessionInfo } from '../../../shared/accounts-contract.ts';
 import { COUNTRY_CODES } from '../../../shared/countries.ts';
+import { AGE_GROUPS, GENDERS } from '../../../shared/player-about.ts';
 import { type AccountsApi } from '../accounts/accounts-api.ts';
 import { AccountsError } from '../accounts/api-transport.ts';
 import { deviceName } from '../accounts/device-name.ts';
@@ -45,16 +46,21 @@ const formatDate = (ms: number): string =>
 const formatDateTime = (ms: number): string =>
   new Intl.DateTimeFormat(getLocale(), { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(ms));
 
+/** Without "I would rather not say", which the empty choice already is. */
+const OFFERED_GENDERS = GENDERS.filter((gender) => gender !== 'unsaid');
+
 const input = (id: string): HTMLInputElement => byId(id, HTMLInputElement);
 
 export class ProfileDialog {
   readonly #o: ProfileDialogOptions;
   readonly dialog = byId('dlg-profile', HTMLDialogElement);
   readonly #country = byId('profile-country', HTMLSelectElement);
+  readonly #age = byId('profile-age', HTMLSelectElement);
+  readonly #gender = byId('profile-gender', HTMLSelectElement);
   readonly #portrait: PilotPortrait;
   readonly #sessions = byId('profile-sessions', HTMLUListElement);
   #profile: Profile | null = null;
-  #countryOptionsLocale: string | null = null;
+  #optionsLocale: string | null = null;
 
   constructor(options: ProfileDialogOptions) {
     this.#o = options;
@@ -78,7 +84,7 @@ export class ProfileDialog {
 
   /** Load the profile and devices, then open the dialog. */
   async open(): Promise<void> {
-    this.#fillCountries();
+    this.#fillChoices();
     for (const id of ['profile-error', 'password-error', 'email-error', 'devices-error', 'data-error', 'delete-error']) {
       setText(byId(id, HTMLElement), '');
     }
@@ -123,18 +129,23 @@ export class ProfileDialog {
     );
     this.#country.value = profile.country ?? '';
     input('profile-public').checked = profile.public;
+    this.#age.value = profile.ageGroup ?? '';
+    this.#gender.value = profile.gender ?? '';
+    input('profile-show-about').checked = profile.showAbout;
   }
 
-  #fillCountries(): void {
+  #fillChoices(): void {
     const locale = getLocale();
-    if (this.#countryOptionsLocale === locale) return;
-    this.#countryOptionsLocale = locale;
+    if (this.#optionsLocale === locale) return;
+    this.#optionsLocale = locale;
     const names = new Intl.DisplayNames([locale], { type: 'region' });
     const options = COUNTRY_CODES.map((code) => ({ code, name: names.of(code) ?? code })).toSorted((a, b) =>
       a.name.localeCompare(b.name, locale),
     );
     const none = new Option(t('profile.noCountry'), '');
     this.#country.replaceChildren(none, ...options.map(({ code, name }) => new Option(name, code)));
+    this.#age.replaceChildren(new Option(t('profile.notGiven'), ''), ...AGE_GROUPS.map((age) => new Option(age, age)));
+    this.#gender.replaceChildren(new Option(t('profile.notGiven'), ''), ...OFFERED_GENDERS.map((gender) => new Option(t(`profile.gender.${gender}`), gender)));
   }
 
   async #loadSessions(): Promise<void> {
@@ -181,6 +192,9 @@ export class ProfileDialog {
       // Emails come in the language of the game.
       locale: getLocale(),
       public: input('profile-public').checked,
+      ageGroup: AGE_GROUPS.find((age) => age === this.#age.value) ?? null,
+      gender: OFFERED_GENDERS.find((gender) => gender === this.#gender.value) ?? null,
+      showAbout: input('profile-show-about').checked,
     });
     this.#show(updated);
     if (updated.nickname !== old.nickname) this.#o.onRenamed(updated.nickname);

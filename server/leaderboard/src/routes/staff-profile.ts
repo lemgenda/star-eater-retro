@@ -42,6 +42,8 @@ export async function fullProfile(ctx: AuthContext): Promise<Response> {
     avatarSeed: row.avatar_seed,
     country: row.country,
     joinedAt: row.created_at,
+    ageGroup: row.age_group,
+    gender: row.gender,
     stats: shown,
     locale: row.locale ?? 'en',
     visualStyle: VISUAL_STYLE_IDS.find((id) => id === row.visual_style) ?? null,

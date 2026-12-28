@@ -774,6 +774,9 @@ entry, like the Survival evolution.
   achievement (hidden ones masked until earned) and saves up to 3 shown badges;
   pressing an earned badge shows or hides it. A public profile adds kills, play
   time, bosses, the streak and the shown badges.
+- Age group and gender (v0.118.0, `shared/player-about.ts`) are optional and for
+  players of at least 18. Others see them only while the profile is public and
+  `profiles.show_about` is 1; "View full profile" of the Staff tools shows them.
 
 ### 15.8 Phase H: ship colours
 
