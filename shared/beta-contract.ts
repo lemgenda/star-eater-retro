@@ -79,7 +79,6 @@ export const betaStepSchema = z.object({ next: z.enum(['checkEmail', 'received',
 export type BetaStep = z.infer<typeof betaStepSchema>['next'];
 
 export const BETA_STATUSES = ['unconfirmed', 'new', 'waiting', 'accepted', 'rejected'] as const;
-export type BetaStatus = (typeof BETA_STATUSES)[number];
 /** The lists in the Staff tools; an unconfirmed application is in none. */
 export const BETA_LISTS = ['new', 'waiting', 'accepted', 'rejected'] as const;
 export type BetaList = (typeof BETA_LISTS)[number];
@@ -110,7 +109,7 @@ export const betaDetailSchema = betaRowSchema.extend(answersSchema.shape).extend
 });
 
 /** POST /admin/beta/:id/decision */
-export const BETA_DECISIONS = ['accept', 'wait', 'reject'] as const;
+const BETA_DECISIONS = ['accept', 'wait', 'reject'] as const;
 export const betaDecisionSchema = z.object({ decision: z.enum(BETA_DECISIONS) });
 
 export type BetaDecision = (typeof BETA_DECISIONS)[number];
