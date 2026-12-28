@@ -9,7 +9,7 @@ import { accountTokensSchema } from './account-tokens.ts';
 import { LOCALES } from './locales.ts';
 import { customColourSchema, shipBaseSchema, shipDecalSchema } from './ship-colours.ts';
 import { weaponColoursSchema, weaponEffectsSchema } from './weapon-loadout.ts';
-import { publicStatsSchema } from './stats-contract.ts';
+import { myStatsSchema, publicStatsSchema } from './stats-contract.ts';
 import { COUNTRY_CODES } from './countries.ts';
 import { NAME_PATTERN } from './leaderboard-contract.ts';
 import { campaignRewards, GIVEN_RANKS, type GivenRank } from './pilot-rank.ts';
@@ -324,10 +324,22 @@ export const publicProfileSchema = z.object({
   stats: publicStatsSchema.nullable(),
 });
 
+/** GET /admin/users/:id/profile: everything on a profile, whatever its player shows; admins only, and each look is logged. */
+export const staffProfileSchema = publicProfileSchema.extend({
+  /** What the player chose; the rest is filled in either way. */
+  public: z.boolean(),
+  locale: localeSchema,
+  visualStyle: z.enum(VISUAL_STYLE_IDS).nullable(),
+  mine: myStatsSchema,
+  /** The player's portraits by style, as ids of pictures. */
+  pictures: z.partialRecord(z.enum(VISUAL_STYLE_IDS), z.string()),
+});
+
 export type Profile = z.infer<typeof profileSchema>;
 export type ProfileUpdate = z.infer<typeof profileUpdateSchema>;
 export type SessionInfo = z.infer<typeof sessionListSchema>['sessions'][number];
 export type PublicProfile = z.infer<typeof publicProfileSchema>;
+export type StaffProfile = z.infer<typeof staffProfileSchema>;
 
 /** Ban reasons are shown to the player, so they stay short and plain. */
 const BAN_REASON_MAX = 200;

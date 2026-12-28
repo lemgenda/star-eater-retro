@@ -64,7 +64,6 @@ describe('AccountsApi routes', () => {
     ['DELETE', '/me/sessions/a%2Fb', () => api.endSession('a/b')],
     ['GET', '/me/export', () => api.exportData()],
     ['DELETE', '/me', () => api.deleteAccount(PASSWORD)],
-    ['GET', '/profiles/Star%20Eater', () => api.publicProfile('Star Eater')],
   ];
 
   it.each(cases)('%s %s', async (method, path, call) => {
@@ -118,6 +117,9 @@ describe('StaffApi routes', () => {
     ['POST', '/me/mfa/verify', () => api.verify({ recoveryCode: 'abcd-efgh' })],
     ['GET', '/admin/users?q=a%26b', () => api.users('a&b')],
     ['GET', '/admin/users/u%2F1', () => api.user('u/1')],
+    ['GET', '/profiles/Star%20Eater', () => api.publicProfile('Star Eater')],
+    ['GET', '/admin/users/u1/profile', () => api.fullProfile('u1')],
+    ['GET', '/admin/users/u1/pictures/p1', () => api.picture('u1', 'p1')],
     ['POST', '/admin/users/u1/ban', () => api.ban('u1', 'spam', 7)],
     ['POST', '/admin/users/u1/unban', () => api.unban('u1')],
     ['POST', '/admin/scores/42/hide', () => api.hideScore(42, true)],

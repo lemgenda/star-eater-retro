@@ -11,6 +11,7 @@ export type AuditAction =
   | 'rank-change'
   | 'token-gift'
   | 'status-change'
+  | 'profile-view'
   | 'user-delete'
   | 'reset-sent'
   | 'score-hidden'

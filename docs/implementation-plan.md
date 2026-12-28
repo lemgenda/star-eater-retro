@@ -1110,7 +1110,7 @@ below. Steps 1 to 3 are built (v0.110.0).
       run of Survival is a test: no high score, no saved game, no badges, no
       mark for the skill, and the tester's own run stays as it is. Its play time
       counts for the surveys, and a problem report names the level.
-- [ ] 10. **Profiles in Staff tools** (owner, 2026-12-28). On the page of a player
+- [x] 10. **Profiles in Staff tools** (owner, 2026-12-28). On the page of a player
       "View profile" shows what other players see. "View full profile", for
       admins only, shows everything whatever the player chose; each look is in
       the staff log and the privacy notice says so.

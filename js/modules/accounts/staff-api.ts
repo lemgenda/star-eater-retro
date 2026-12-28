@@ -8,11 +8,15 @@ import {
   auditListSchema,
   mfaEnrolSchema,
   mfaStatusSchema,
+  publicProfileSchema,
   recoveryCodesSchema,
+  staffProfileSchema,
   staffUserDetailSchema,
   staffUserListSchema,
   type AuditEntry,
   type MfaStatus,
+  type PublicProfile,
+  type StaffProfile,
   type StaffUser,
   type StaffUserDetail,
 } from '../../../shared/accounts-contract.ts';
@@ -60,6 +64,20 @@ export class StaffApi {
 
   user(id: string): Promise<StaffUserDetail> {
     return this.#t.request(user(id), staffUserDetailSchema);
+  }
+
+  /** The profile as other players see it. */
+  publicProfile(nickname: string): Promise<PublicProfile> {
+    return this.#t.request(`/profiles/${encodeURIComponent(nickname)}`, publicProfileSchema);
+  }
+
+  /** Everything on the profile; the Worker logs the look. */
+  fullProfile(id: string): Promise<StaffProfile> {
+    return this.#t.request(`${user(id)}/profile`, staffProfileSchema);
+  }
+
+  picture(id: string, picture: string): Promise<Blob> {
+    return this.#t.file(`${user(id)}/pictures/${encodeURIComponent(picture)}`);
   }
 
   ban(id: string, reason: string, days: number | null): Promise<StaffUserDetail> {

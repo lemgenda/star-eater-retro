@@ -218,6 +218,18 @@ body[data-style="retro"] .holo :is(b, dd, h3, button) {
   image-rendering: pixelated;
 }
 
+.staff-portraits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-block: 8px;
+}
+
+.staff-portraits > * {
+  width: 98px;
+  height: 98px;
+}
+
 .is-smooth > .avatar {
   image-rendering: auto;
 }

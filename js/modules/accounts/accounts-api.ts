@@ -9,13 +9,11 @@ import {
   meSchema,
   nextStepSchema,
   profileSchema,
-  publicProfileSchema,
   sessionListSchema,
   type Me,
   type NextStep,
   type Profile,
   type ProfileUpdate,
-  type PublicProfile,
   type SessionInfo,
 } from '../../../shared/accounts-contract.ts';
 import type { Locale } from '../../../shared/locales.ts';
@@ -154,7 +152,4 @@ export class AccountsApi {
     return this.#step('/me', { password: await this.#prover.proof(password, {}) }, 'DELETE');
   }
 
-  publicProfile(nickname: string): Promise<PublicProfile> {
-    return this.#request(`/profiles/${encodeURIComponent(nickname)}`, publicProfileSchema);
-  }
 }

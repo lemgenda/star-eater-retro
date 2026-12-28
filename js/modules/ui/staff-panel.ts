@@ -21,6 +21,7 @@ import type { ModalController } from './modal-controller.ts';
 import { standingName } from './standing-name.ts';
 import { StaffBetaView } from './staff-beta-view.ts';
 import { StaffGiftView, tokenName } from './staff-gift-view.ts';
+import { StaffProfileView } from './staff-profile-view.ts';
 import { StaffMfaView } from './staff-mfa-view.ts';
 import { detach } from '../core/detach.ts';
 
@@ -62,6 +63,9 @@ export class StaffPanel {
     this.#beta = new StaffBetaView(api, this.#pages, (errorId, action) => {
       detach(this.#guard(errorId, action), 'staff.actionRejected');
     });
+    new StaffProfileView(api, this.#pages, (errorId, action) => {
+      detach(this.#guard(errorId, action), 'staff.actionRejected');
+    }, () => ({ id: this.#id(), nickname: this.#current?.nickname ?? '' }));
     this.#form('staff-search-form', 'staff-search-error', async () => {
       const users = await this.#api.users(byId('staff-query', HTMLInputElement).value);
       byId('staff-results', HTMLUListElement).replaceChildren(...users.map((u) => this.#resultItem(u)));
@@ -218,6 +222,8 @@ export class StaffPanel {
           ? t('staff.bannedForever', { reason: ban.reason })
           : t('staff.bannedUntil', { reason: ban.reason, date: formatDateTime(ban.expiresAt) }),
     );
+    byId('staff-profile-open', HTMLButtonElement).hidden = detail.nickname === null || detail.status === 'deleted';
+    byId('staff-profile-full', HTMLButtonElement).hidden = !this.#isAdmin || detail.status === 'deleted';
     byId('staff-ban', HTMLButtonElement).hidden = detail.status !== 'active';
     byId('staff-unban', HTMLButtonElement).hidden = detail.status !== 'banned';
     byId('staff-rank-open', HTMLButtonElement).hidden = detail.status !== 'active';

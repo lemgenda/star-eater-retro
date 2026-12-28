@@ -40,6 +40,26 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.111.0] - 2026-12-28
+
+#### Features & Architecture (v0.111.0)
+
+- **[FEAT] UI: A Player's Profile in Staff Tools**
+  (`js/modules/ui/staff-profile-view.ts`,
+  `server/leaderboard/src/routes/staff-profile.ts`)
+  - **Mechanism**: "View profile" shows a player as others see them, through
+    `GET /profiles/:nickname`. "View full profile" shows an admin everything on
+    the profile, with the statistics, badges and portraits, whatever the player
+    chose. The page says which of the two it is and whether the profile is
+    public.
+  - **Control Planes**: `#staff-profile-open`, `#staff-profile-full`,
+    `GET /admin/users/:id/profile`, `GET /admin/users/:id/pictures/:picture`.
+  - **Invariants & Config**: the whole profile needs the right `manageUsers` and
+    the second factor; each look is audited as `profile-view`, is never cached,
+    and the privacy notice names it. Portraits come only from the player whose
+    page is open.
+  - **Status**: `ACTIVE`
+
 ### [v0.110.0] - 2026-12-28
 
 #### Features & Architecture (v0.110.0)

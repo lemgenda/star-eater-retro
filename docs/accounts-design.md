@@ -445,6 +445,8 @@ best streak is kept. The day boundary is a single time zone (Decision 8).
 | `POST /admin/users/:id/unban`   | mod, admin | Lift a ban                  |
 | `PUT /admin/users/:id/rank`     | mod, admin | Give a rank, or none        |
 | `POST /admin/scores/:id/hide`   | mod, admin | Hide or show one score      |
+| `GET /admin/users/:id/profile`  | admin      | The whole profile           |
+| `GET /admin/users/:id/pictures/:p`| admin      | A portrait of the player    |
 | `POST /admin/users/:id/gift`    | admin      | Give one token              |
 | `POST /admin/users`             | admin      | Invite by email             |
 | `POST /admin/users/:id/reset`   | admin      | Send a reset email          |
