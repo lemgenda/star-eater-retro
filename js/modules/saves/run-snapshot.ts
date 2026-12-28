@@ -163,7 +163,7 @@ function migrateComponents(config: GameConfig, snap: RunSnapshot): World['run'][
 }
 
 /** The component levels a snapshot holds, for a look at the run without restoring it. */
-export const snapshotLevels = (config: GameConfig, snap: RunSnapshot): ComponentLevels =>
+const snapshotLevels = (config: GameConfig, snap: RunSnapshot): ComponentLevels =>
   snap.components === undefined ? migrateComponents(config, snap) : { ...noComponents(), ...clampLevels(config, snap.components) };
 
 /** The upgrades a snapshot holds, in the shape of the hangar profile. */

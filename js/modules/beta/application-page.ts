@@ -27,7 +27,7 @@ function answersOf(form: HTMLFormElement): Record<string, unknown> {
   return {
     ...Object.fromEntries(['email', 'nickname', 'ageGroup', 'country', 'locale', 'plays', 'hours', 'tested', 'games', 'reason'].map((name) => [name, text(name)])),
     ...Object.fromEntries(['devices', 'browsers', 'controls'].map((name) => [name, data.getAll(`${name}[]`)])),
-    ...Object.fromEntries(['age18', 'consent', 'privacy'].map((name) => [name, data.has(name)])),
+    ...Object.fromEntries(['age18', 'consent', 'recordings', 'privacy'].map((name) => [name, data.has(name)])),
     gender: text('gender') === '' ? null : text('gender'),
     skill: Number(text('skill')),
   };

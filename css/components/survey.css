@@ -52,3 +52,8 @@
 #staff-feedback-results > h3 {
   margin-block-start: 14px;
 }
+
+/* The folder of a tester: room between the hint and its button. */
+#staff-folder-form button {
+  margin-block-start: 8px;
+}

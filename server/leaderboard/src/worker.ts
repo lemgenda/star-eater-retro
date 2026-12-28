@@ -7,6 +7,7 @@ import { PBKDF2_ITERATIONS } from './accounts/passwords.ts';
 import type { AccountDeps, Deps, PilotStudio } from './env.ts';
 import { handle } from './router.ts';
 import { cleanup } from './services/cleanup.ts';
+import { unlockTestShips } from './accounts/test-ship-unlock.ts';
 import { remindOfSurveys } from './accounts/survey-reminders.ts';
 import { allowedOrigins } from './services/cors.ts';
 import { log } from './services/log.ts';
@@ -77,5 +78,6 @@ export default {
     const mail = accounts(env);
     if (mail === null) return;
     log('info', 'surveys.reminded', { sent: await remindOfSurveys(asSqlDatabase(env.DB), mail.email, mail.appUrl, Date.now()) });
+    log('info', 'testShips.unlocked', { sent: await unlockTestShips(asSqlDatabase(env.DB), mail) });
   },
 } satisfies ExportedHandler<Env>;

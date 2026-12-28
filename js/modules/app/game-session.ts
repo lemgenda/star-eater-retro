@@ -13,7 +13,7 @@ import type { StoragePort } from '../persistence/storage-port.ts';
 import { canContinue, continueFromCheckpoint, enterEndless, jumpToLevel } from '../progression/level-flow.ts';
 import type { PerkId, PerkOfferReason } from '../config/endless-schema.ts';
 import { choosePerk } from '../endless/perks.ts';
-import { hangarForRun, hangarForSanta, keepRunProgress, saveEndlessRun } from '../endless/endless-run.ts';
+import { hangarForRun, hangarForLentShip, keepRunProgress, saveEndlessRun } from '../endless/endless-run.ts';
 import { captureRun, restoreRun, type RunSnapshot } from '../saves/run-snapshot.ts';
 import { applySantaSeason } from '../santa/santa-ship.ts';
 import type { SantaEntry, SantaSeason } from '../santa/santa-season.ts';
@@ -21,10 +21,10 @@ import { startRun, stepWorld } from '../simulation/simulation.ts';
 import type { GameMode, InputSnapshot, SimulationOptions, World } from '../world/types.ts';
 import { practiceStart } from '../world/world.ts';
 
-/** Any admin or dev testing aid makes a practice run: never ranked, saved or fed to the hangar. */
 /** The moments that send the hangar profile to the account; leaving a run does it from the start screen. */
 const ENDS_LEVEL: ReadonlySet<string> = new Set(['level:cleared', 'game:over', 'game:victory']);
 
+/** Any testing aid makes a practice run: never ranked, saved or fed to the hangar. */
 const isPracticeRun = (options: SimulationOptions): boolean =>
   options.invincible === true || options.warp === true || options.killerRam === true;
 
@@ -84,6 +84,8 @@ export interface StartOptions {
   readonly options: SimulationOptions;
   /** Dev-only start level; makes the run a practice run. */
   readonly startLevel?: number;
+  /** A beta tester's Survival with every part of the ship at this level; makes the run a practice run. */
+  readonly testShip?: number;
   /** The account's tokens; token pickups drop only in ranked online runs, and only the kinds given here. */
   readonly tokens?: Partial<TokenPurse>;
   /** The stored Endless run to resume (spec 20.2): a new ranked run that carries its state on. */
@@ -147,8 +149,8 @@ export class GameSession {
     this.#ticket = started.ticket;
     this.#name = opts.name;
     this.#detach?.();
-    this.#practice = isPracticeRun(opts.options) || opts.startLevel !== undefined;
-    const hangar = hangarForRun(this.#storage);
+    this.#practice = isPracticeRun(opts.options) || opts.startLevel !== undefined || opts.testShip !== undefined;
+    const hangar = opts.testShip === undefined ? hangarForRun(this.#storage) : hangarForLentShip(this.#storage);
     const bonusPerk = this.#bonusPerk();
     const tokens = opts.tokens === undefined || started.ticket === null || this.#practice ? {} : { tokens: opts.tokens };
     const config = this.#runConfig();
@@ -162,6 +164,7 @@ export class GameSession {
             hangar,
             bonusPerk,
             ...(opts.startLevel === undefined ? {} : practiceStart(this.#config, opts.startLevel)),
+            ...(opts.testShip === undefined ? {} : { testShip: opts.testShip }),
             ...tokens,
           })
         : restoreRun(config, opts.resume, { seed: started.seed, options: opts.options, hangar, bonusPerk, ...tokens });
@@ -195,7 +198,7 @@ export class GameSession {
     const shared = {
       seed: opts.ticket.seed,
       options: opts.options,
-      hangar: hangarForSanta(this.#storage),
+      hangar: hangarForLentShip(this.#storage),
       bonusPerk: this.#bonusPerk(),
       santa: opts.entry,
       ...(opts.tokens === undefined ? {} : { tokens: opts.tokens }),

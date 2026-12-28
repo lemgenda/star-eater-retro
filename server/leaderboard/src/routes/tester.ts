@@ -6,9 +6,11 @@ import {
   REPORTS_PER_DAY,
   reportSchema,
   reportStatusSchema,
+  stageOf,
   surveyAnswersSchema,
   surveyOf,
   tally,
+  testerUploadsSchema,
   type ReportStatus,
 } from '../../../../shared/tester-contract.ts';
 import {
@@ -22,7 +24,7 @@ import {
   setReportStatus,
 } from '../accounts/tester-feedback.ts';
 import { audit } from '../accounts/audit.ts';
-import { endTest, testerTeam } from '../accounts/tester-team.ts';
+import { endTest, setUploads, testerTeam } from '../accounts/tester-team.ts';
 import type { UserRow } from '../accounts/users.ts';
 import { HttpError, json } from '../services/http.ts';
 import { parse, requireRight, type AuthContext } from './account-context.ts';
@@ -51,8 +53,9 @@ export async function postReport(ctx: AuthContext): Promise<Response> {
 export async function getSurvey(ctx: AuthContext): Promise<Response> {
   const user = await requireTester(ctx);
   const { db } = ctx.deps;
-  const survey = dueSurvey(await playedAsTester(db, user.id), await answeredSurveys(db, user.id));
-  return json({ due: survey?.id ?? null });
+  const played = await playedAsTester(db, user.id);
+  const survey = dueSurvey(played, await answeredSurveys(db, user.id));
+  return json({ due: survey?.id ?? null, stage: stageOf(played)?.id ?? null });
 }
 
 /** POST /me/surveys/:id */
@@ -90,6 +93,17 @@ export async function markReport(ctx: AuthContext): Promise<Response> {
 export async function getTeam(ctx: AuthContext): Promise<Response> {
   await requireStaff(ctx, 'manageUsers');
   return json(await testerTeam(ctx.deps.db));
+}
+
+/** POST /admin/testers/:id/uploads: where the tester puts screenshots and recordings. */
+export async function postUploads(ctx: AuthContext): Promise<Response> {
+  const actor = await requireStaff(ctx, 'manageUsers');
+  const { url } = await parse(ctx.request, testerUploadsSchema);
+  const id = ctx.params[0] ?? '';
+  const now = ctx.deps.now();
+  if (!(await setUploads(ctx.deps.db, id, url, now))) throw new HttpError(404, 'notFound', 'No such tester');
+  await audit(ctx.deps.db, actor.user.id, 'tester-uploads', id, now, { set: url !== null });
+  return json({ ok: true });
 }
 
 /** POST /admin/testers/end: the test is over. Nothing brings the names back. */

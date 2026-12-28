@@ -25,6 +25,7 @@ const answersSchema = betaApplySchema.omit({
   gender: true,
   age18: true,
   consent: true,
+  recordings: true,
   privacy: true,
 });
 
@@ -88,7 +89,7 @@ export async function removeApplication(db: SqlDatabase, row: BetaApplicationRow
   await db.batch([
     db.prepare('DELETE FROM beta_applications WHERE id = ?').bind(row.id),
     db
-      .prepare('UPDATE users SET tester_since = NULL, tester_notice = 0, updated_at = ? WHERE email_hash = ? AND tester_since IS NOT NULL')
+      .prepare('UPDATE users SET tester_since = NULL, tester_notice = 0, uploads_url = NULL, updated_at = ? WHERE email_hash = ? AND tester_since IS NOT NULL')
       .bind(now, row.email_hash),
   ]);
 }
@@ -133,7 +134,7 @@ export async function markMailed(db: SqlDatabase, id: string, now: number): Prom
 export async function makeTester(db: SqlDatabase, userId: string, notice: boolean, now: number): Promise<void> {
   await db
     .prepare(
-      'UPDATE users SET tester_since = ?, tester_notice = ?, updated_at = ?, ' +
+      'UPDATE users SET tester_since = ?, tester_notice = ?, test_ships = 0, uploads_url = NULL, updated_at = ?, ' +
         "given_rank = CASE WHEN given_rank = 'pilot' OR (given_rank IS NULL AND endless_unlocked = 0) THEN 'ace' ELSE given_rank END WHERE id = ?",
     )
     .bind(now, notice ? 1 : 0, now, userId)

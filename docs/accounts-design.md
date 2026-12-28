@@ -904,7 +904,14 @@ entry, like the Survival evolution.
 
 - `beta.html` and `beta-hr.html` hold the application; its choices and limits
   are `shared/beta-contract.ts`. On a phone the form is eight cards. Testers are
-  at least 18 years old.
+  at least 18 years old and agree to send screenshots or screen recordings of the
+  game when asked (v0.121.0).
+- **Pictures** (v0.121.0). Each survey wishes for a picture and a recording that
+  fit its stage (`js/modules/ui/picture-wishes.ts`); "Report a problem" shows the
+  wishes of the latest survey reached (`stage` in `GET /me/surveys`). They go to
+  a folder on Google Drive that an admin shares by hand and pastes on the page of
+  the tester (`POST /admin/testers/:id/uploads`, `users.uploads_url`, migration
+  0026). Only the address of a Drive folder is taken (`shared/uploads-url.ts`).
 - An application counts only after the link in the first email (24 hours). The
   answers of the page are the same whether or not an address has an account.
 - Admins read and decide in Staff tools, page Applications, after the second
@@ -942,6 +949,17 @@ entry, like the Survival evolution.
   surveys, reports, and the skill from 1 to 5 beside the one in the application.
   The skill is the `form` of the latest saved run of Survival in five steps, once
   three levels of Survival are cleared (`skillOf`).
+- **Test ships** (v0.121.0). In the hangar a tester sets every part and weapon
+  to a level from 1 to 10 (`#test-ship`, `js/modules/app/test-ship.ts`); admins
+  may too. They open after 6 hours of play as a tester (`TEST_SHIP_HOURS`):
+  `unlockTestShips` runs with each `POST /me/stats` and in the daily job, sets
+  `users.test_ships` (migration 0025) and sends one email on how to use them.
+  `testShips` in `GET /me` tells the game. The choice lasts while the page is
+  open. Survival then starts a practice run (`fitLentShip`) beside the tester's
+  own run. Of its statistics only the play time counts for the player.
+- `stats` keys `testShip.<level>.<count>` (`shared/test-ships.ts`) hold runs, play
+  time, levels, bosses and lost ships by level; 0 is the own ship. "Test ships"
+  on the page Feedback sums them and saves a table. `endTest` deletes them.
 - Reports, answers and reminders are part of "Download my data" and leave with
   the account.
 - "End the test" (`POST /admin/testers/end`, admins, after the second factor)

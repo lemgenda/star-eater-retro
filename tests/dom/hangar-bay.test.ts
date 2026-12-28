@@ -3,6 +3,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Profile, ProfileUpdate } from '../../shared/accounts-contract.ts';
+import { TestShip } from '../../js/modules/app/test-ship.ts';
 import { AccountsError } from '../../js/modules/accounts/api-transport.ts';
 import { noComponents } from '../../js/modules/endless/components.ts';
 import { defaultProfile } from '../../js/modules/profile/hangar-profile.ts';
@@ -85,7 +86,7 @@ function open(over: Partial<Profile> = {}, options: Partial<HangarBayOptions> = 
   });
   const sound = vi.fn();
   const bay = new HangarBay({
-    config: config(), progress: defaultProfile, levels: noComponents, profile: () => current, save, click: sound, calm: () => false, ...options,
+    config: config(), progress: defaultProfile, levels: noComponents, testShip: new TestShip(() => false), profile: () => current, save, click: sound, calm: () => false, ...options,
   });
   bay.dialog.showModal();
   bay.show('futuristic', FuturisticOutfit);
@@ -244,6 +245,28 @@ describe('the Futuristic hangar', () => {
     await vi.waitFor(() => { expect(save).toHaveBeenCalledWith({ futuristicDesign: 'santa' }); });
   });
 
+  it('lets a tester set the level of the ship, and the open card follows', () => {
+    const testShip = new TestShip(() => true);
+    open({}, { testShip });
+    const press = (id: string): void => { byId(id, HTMLButtonElement).click(); };
+    expect(shown('test-ship')).toBe(true);
+    press('bay-part-hull');
+    vi.advanceTimersByTime(5000);
+    press('test-ship-less');
+    expect(byId('test-ship-level', HTMLElement).textContent).toBe('Off');
+    for (let i = 0; i < 5; i++) press('test-ship-more');
+    expect([testShip.level, byId('test-ship-level', HTMLElement).textContent]).toEqual([5, 'Level 5']);
+    expect(byId('bay-card-rows', HTMLElement).textContent).toContain('5 / 10');
+    press('test-ship-own');
+    expect(byId('test-ship-own', HTMLElement).getAttribute('aria-pressed')).toBe('true');
+    expect(byId('bay-card-rows', HTMLElement).textContent).toContain('0 / 10');
+  });
+
+  it('hides the test ship from everybody else', () => {
+    open();
+    expect(shown('test-ship')).toBe(false);
+  });
+
   it('puts the standard ship back when the season is over', () => {
     open({ futuristicDesign: 'santa' });
     expect(text('bay-ship-name')).toBe('Hunter');
@@ -306,7 +329,7 @@ describe('the place of the bubble', () => {
 describe('the hangar button', () => {
   const door = (signedIn: boolean) => {
     return new HangarDoor({
-      config: config(), modals: new ModalController(), progress: defaultProfile, levels: noComponents, profile: () => (signedIn ? profile({}) : null),
+      config: config(), modals: new ModalController(), progress: defaultProfile, levels: noComponents, testShip: new TestShip(() => false), profile: () => (signedIn ? profile({}) : null),
       save: () => Promise.resolve(), click: vi.fn(), calm: () => false,
     });
   };

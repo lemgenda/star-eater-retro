@@ -99,6 +99,7 @@ import { isSantaChoice } from './modules/ui/santa-invitation.ts';
 import { DifficultyTrial, trialLevel } from './modules/app/difficulty-trial.ts';
 import type { InstallSource } from './modules/app/install-source.ts';
 import { InstallOffer } from './modules/ui/install-offer.ts';
+import { TestShip } from './modules/app/test-ship.ts';
 import { TesterDesk } from './modules/app/tester-desk.ts';
 import { SantaDoor } from './modules/app/santa-door.ts';
 import type { Opening } from './modules/scenes/opening.ts';
@@ -231,6 +232,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
   let adminAvailable = false;
   /** Settings under test count only for an admin, in a practice run with level jumps. */
   const testedDifficulty = (): DifficultyRules | null => (adminAvailable ? difficulty.tested : null);
+  const testShip = new TestShip(() => adminAvailable || accountBar?.account?.testShips === true);
   let cloud: CloudProgressView | null = null;
   let introName: IntroName | null = null;
   let santa: SantaDoor | null = null;
@@ -286,7 +288,13 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
   const statsApi = accountBar === null ? null : new StatsApi(accountBar.transport);
   const stats = new StatTracker({
     enabled: () => statsApi !== null && accountBar?.account?.rights.includes('profile') === true,
-    send: (report, keepalive) => statsApi?.report(report, keepalive) ?? Promise.resolve([]),
+    tester: () => accountBar?.account?.role === 'tester',
+    send: async (report, keepalive) => {
+      if (statsApi === null) return [];
+      const { earned, testShips } = await statsApi.report(report, keepalive);
+      if (testShips && accountBar?.openTestShips() === true) announcer.say(t('testShip.open'));
+      return earned;
+    },
     earned: (ids) => {
       for (const id of ids) announcer.say(t('stats.earned', { name: achievementName(id) }));
     },
@@ -776,7 +784,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     campaignFinished: hasCampaignRewards,
     phone: () => intro.dataset['view'] !== 'desk',
     ready: usableName,
-    testing: () => testedDifficulty() !== null,
+    testing: () => testedDifficulty() !== null || testShip.level !== null,
   }).wire();
   const openNested = (dialog: HTMLDialogElement): void => {
     detach(modals.open(dialog, { dismissable: true }), 'modal.openRejected');
@@ -793,6 +801,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     config,
     modals,
     progress: () => hangarForRun(storage),
+    testShip,
     levels: () => componentsFromHangar(config.endless, hangarForRun(storage)),
     profile: () => accountBar?.profile ?? null,
     save: (update) => accountBar?.saveProfile(update) ?? Promise.resolve(),
@@ -915,14 +924,16 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
       await title;
       return;
     }
-    const stored = choice === 'endless' && !testing ? loadEndlessRun(storage) : null;
-    const introduced = stored === null && !testing && await scenes.show('main-intro');
+    const shipLevel = choice === 'endless' ? testShip.level : null;
+    const stored = choice === 'endless' && !testing && shipLevel === null ? loadEndlessRun(storage) : null;
+    const introduced = stored === null && !testing && shipLevel === null && await scenes.show('main-intro');
     await session.start({
       mode: choice === 'endless' ? 'endless' : 'campaign',
       assist: assistInput.checked,
       name,
       options: { disableInversion: settings.disableInversion, invincible, warp: warpAllowed, killerRam: admin.killerRam },
       ...(startLevel === null || choice === 'endless' ? {} : { startLevel }),
+      ...(shipLevel === null ? {} : { testShip: shipLevel }),
       ...(tokens === undefined ? {} : { tokens }),
       ...(stored === null ? {} : { resume: stored }),
     });

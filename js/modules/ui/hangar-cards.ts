@@ -51,10 +51,12 @@ const COMPONENT_TEXT: Readonly<Record<ComponentId, (value: number) => string>> =
 
 const badgeState = (earned: boolean): string => t(earned ? 'hangar.earned' : 'hangar.locked');
 
-function trackCard(config: GameConfig, profile: HangarSnapshot, ref: MasteryTrackRef): HangarCard {
+const usesOf = (config: GameConfig, profile: HangarSnapshot, ref: MasteryTrackRef | MilestoneRef, lent: number | null): number =>
+  lent === null ? profile.counters[ref.counter] : (ref.track.milestone * lent) / config.arsenal.masteryRanks;
+
+function trackCard(config: GameConfig, profile: HangarSnapshot, ref: MasteryTrackRef, uses: number): HangarCard {
   const { track, stat } = ref;
   const { masteryExponent, masteryRanks } = config.arsenal;
-  const uses = profile.counters[ref.counter];
   const earned = track.badge !== undefined && profile.badges.includes(track.badge);
   return {
     title: dataLabel(`hangar.stat.${stat}`),
@@ -70,10 +72,9 @@ function trackCard(config: GameConfig, profile: HangarSnapshot, ref: MasteryTrac
   };
 }
 
-function milestoneCard(config: GameConfig, profile: HangarSnapshot, ref: MilestoneRef): HangarCard {
+function milestoneCard(config: GameConfig, profile: HangarSnapshot, ref: MilestoneRef, uses: number): HangarCard {
   const { milestone, track } = ref;
   const ranks = config.arsenal.masteryRanks;
-  const uses = profile.counters[ref.counter];
   const goal = (track.milestone * milestone.rank) / ranks;
   const { badge } = milestone;
   const earned = masteryRank(track, uses, ranks) >= milestone.rank || (badge !== undefined && profile.badges.includes(badge));
@@ -104,11 +105,12 @@ function componentCard(config: GameConfig, levels: ComponentLevels, id: Componen
   };
 }
 
-export function hangarCards(config: GameConfig, profile: HangarSnapshot, levels: ComponentLevels, part: HangarPart): HangarCard[] {
+/** `lent`: the level of a test ship, whose tracks stand at that rank whatever the player used. */
+export function hangarCards(config: GameConfig, profile: HangarSnapshot, levels: ComponentLevels, part: HangarPart, lent: number | null = null): HangarCard[] {
   const { counters, components } = SOURCES[part];
   const mastery = counters.flatMap((counter) => [
-    ...tracksFor(config, counter).map((ref) => trackCard(config, profile, ref)),
-    ...milestonesFor(config, counter).map((ref) => milestoneCard(config, profile, ref)),
+    ...tracksFor(config, counter).map((ref) => trackCard(config, profile, ref, usesOf(config, profile, ref, lent))),
+    ...milestonesFor(config, counter).map((ref) => milestoneCard(config, profile, ref, usesOf(config, profile, ref, lent))),
   ]);
   return [...mastery, ...components.map((id) => componentCard(config, levels, id))];
 }

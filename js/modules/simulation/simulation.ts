@@ -18,6 +18,7 @@ import { levelFlowSystem, progressionSystem } from '../progression/level-flow.ts
 import type { GameConfig } from '../config/game-config.ts';
 import { startLevel } from '../progression/level-flow.ts';
 import { createWorld, sweepDead, type NewRunOptions } from '../world/world.ts';
+import { flyTestShip } from '../endless/lent-ship.ts';
 import { enterSanta } from '../santa/santa-ship.ts';
 import type { InputSnapshot, System, World } from '../world/types.ts';
 
@@ -77,6 +78,7 @@ export function stepWorld(world: World, input: InputSnapshot, dt: number): void 
 export function startRun(config: GameConfig, options: NewRunOptions): World {
   const world = createWorld(config, options);
   if (options.santa !== undefined) enterSanta(world, options.santa);
+  if (options.testShip !== undefined) flyTestShip(world, options.testShip);
   planFirstLevel(world);
   startLevel(world);
   return world;

@@ -190,7 +190,7 @@ describe('statistics and progress clients', () => {
     const { transport, calls } = recording({ 'POST /me/stats': { earned: ['first-blood'] }, 'GET /me/stats': mine, 'PUT /me/achievements/showcase': { ok: true } });
     const api = new StatsApi(transport);
     const report = { sessionId: '11111111-1111-4111-8111-111111111111', activeS: 1, deltas: {} };
-    expect(await api.report(report)).toEqual(['first-blood']);
+    expect(await api.report(report)).toEqual({ earned: ['first-blood'], testShips: false });
     await api.report(report, true);
     expect(calls.map((c) => c.init.keepalive)).toEqual([undefined, true]);
     expect(await api.mine()).toMatchObject({ longestSessionS: 0 });

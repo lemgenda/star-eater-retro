@@ -49,6 +49,8 @@ export interface NewRunOptions {
   readonly tokens?: Partial<TokenPurse>;
   /** A Santa Adventure run: the values of the season and what the player has so far. */
   readonly santa?: SantaEntry;
+  /** A beta tester's Survival run with every part and weapon at this level. */
+  readonly testShip?: number;
 }
 
 /** How a run starts at a later level: with what the bosses and the unlock window before it would have given. */
@@ -217,6 +219,7 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
       checkpoint,
       tokens: opts.tokens === undefined ? null : { ...opts.tokens },
       santa: null,
+      testShip: null,
       continues: 0,
       playTime: 0,
       levelKillPoints: 0,

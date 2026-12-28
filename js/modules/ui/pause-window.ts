@@ -60,10 +60,11 @@ export class PauseWindow {
     if (session.state !== 'playing') return;
     this.#o.opening();
     this.#renderSave();
-    // Without this line the missing Save button looks like a fault.
-    setText(this.#saved, session.practice ? t('pause.practice') : '');
     this.#muted.checked = this.#o.muted();
     const world = session.world;
+    const testShip = world?.run.testShip ?? null;
+    // Without this line the missing Save button looks like a fault.
+    setText(this.#saved, testShip !== null ? t('pause.testShip', { level: testShip }) : session.practice ? t('pause.practice') : '');
     if (world !== null) this.#facts.replaceChildren(...runFacts(world).flatMap(([name, value]) => [make('dt', name), make('dd', value)]));
     session.pause();
     audio.setPaused(true);

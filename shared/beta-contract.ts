@@ -62,6 +62,8 @@ export const betaApplySchema = answersSchema.extend({
   gender: z.enum(GENDERS).nullable(),
   age18: z.literal(true),
   consent: z.literal(true),
+  /** Screenshots and screen recordings of the game when the staff asks. */
+  recordings: z.literal(true),
   privacy: z.literal(true),
 });
 export type BetaApplication = z.infer<typeof betaApplySchema>;

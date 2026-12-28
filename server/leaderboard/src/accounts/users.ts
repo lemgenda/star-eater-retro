@@ -20,6 +20,8 @@ const userRowSchema = z.object({
   role: z.enum(ROLES),
   tester_since: z.number().int().nullable(),
   tester_notice: z.number().int(),
+  test_ships: z.number().int(),
+  uploads_url: z.string().nullable(),
   email_hash: z.string(),
   status: z.enum(ACCOUNT_STATUSES),
   endless_unlocked: z.number().int(),
@@ -34,7 +36,7 @@ export const roleOf = (row: { readonly role: Role; readonly tester_since: number
 export type UserRow = z.infer<typeof userRowSchema>;
 
 const SELECT_USER =
-  'SELECT u.id, u.email, u.email_hash, u.nickname, u.password_hash, u.role, u.tester_since, u.tester_notice, u.status, u.endless_unlocked, u.given_rank, p.locale FROM users u LEFT JOIN profiles p ON p.user_id = u.id';
+  'SELECT u.id, u.email, u.email_hash, u.nickname, u.password_hash, u.role, u.tester_since, u.tester_notice, u.test_ships, u.uploads_url, u.status, u.endless_unlocked, u.given_rank, p.locale FROM users u LEFT JOIN profiles p ON p.user_id = u.id';
 
 const parseUser = (row: Record<string, unknown> | null): UserRow | null => {
   if (row === null) return null;

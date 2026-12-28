@@ -7,6 +7,7 @@
  * Worker measures play sessions by.
  */
 import { modeStatKey, type StatsReport } from '../../../shared/stats-contract.ts';
+import { OWN_SHIP, testShipKey, type TestShipCount } from '../../../shared/test-ships.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import type { World } from '../world/types.ts';
 import { detach } from '../core/detach.ts';
@@ -17,6 +18,8 @@ const REPORT_MAX_S = 3600;
 export interface StatSink {
   /** Whether the signed-in account keeps statistics; reports are dropped otherwise. */
   enabled(): boolean;
+  /** Whether the player is a beta tester, whose Survival is also counted by the level of the ship. */
+  tester?(): boolean;
   /** Send a report; answers the achievements it earned. */
   send(report: StatsReport, keepalive: boolean): Promise<string[]>;
   /** Achievements a report earned, for the announcer. */
@@ -28,6 +31,10 @@ export class StatTracker {
   readonly #sink: StatSink;
   #deltas = new Map<string, number>();
   #world: World | null = null;
+  /** The ship the run is counted for: a test level, `OWN_SHIP`, or null when nobody asks. */
+  #ship: number | null = null;
+  /** A test ship says nothing about its pilot: of such a run only the time counts for the player. */
+  #lent = false;
   #lastPlay = 0;
   #lastBeam = 0;
   #lastStarPower = 0;
@@ -44,6 +51,9 @@ export class StatTracker {
     this.#lastPlay = world.run.playTime;
     this.#lastBeam = world.run.mastery.counters.beamEnergy;
     this.#lastStarPower = world.run.mastery.counters.starPowerSeconds;
+    this.#lent = world.run.testShip !== null;
+    this.#ship = world.run.testShip ?? (this.#sink.tester?.() === true && world.run.mode === 'endless' ? OWN_SHIP : null);
+    this.#addForShip('runs');
     this.#open();
     const e = world.events;
     const offs = [
@@ -85,6 +95,7 @@ export class StatTracker {
       }),
       e.on('level:cleared', (ev) => {
         this.add('levels.cleared');
+        this.#addForShip('levels');
         if (world.run.mode === 'endless') {
           this.add('sectors.cleared');
           if (ev.noHit) this.add('sectors.flawless');
@@ -93,12 +104,14 @@ export class StatTracker {
       }),
       e.on('boss:defeated', (ev) => {
         this.add(`bosses.${ev.boss}`);
+        this.#addForShip('bosses');
         this.flushSoon();
       }),
       e.on('mastery:badge', () => {
         this.flushSoon();
       }),
       e.on('game:over', () => {
+        this.#addForShip('losses');
         this.flushSoon();
       }),
       e.on('game:victory', () => {
@@ -113,6 +126,14 @@ export class StatTracker {
   }
 
   add(key: string, amount = 1): void {
+    if (!this.#lent) this.#put(key, amount);
+  }
+
+  #addForShip(count: TestShipCount, amount = 1): void {
+    if (this.#ship !== null) this.#put(testShipKey(this.#ship, count), amount);
+  }
+
+  #put(key: string, amount: number): void {
     this.#deltas.set(key, (this.#deltas.get(key) ?? 0) + amount);
   }
 
@@ -123,6 +144,7 @@ export class StatTracker {
     if (world !== null) {
       activeS = Math.min(REPORT_MAX_S, Math.floor(world.run.playTime - this.#lastPlay));
       this.#lastPlay += activeS;
+      if (activeS > 0) this.#addForShip('playedS', activeS);
       const beam = Math.floor(world.run.mastery.counters.beamEnergy - this.#lastBeam);
       this.#lastBeam += beam;
       if (beam > 0) this.add('energy.noseBeam', beam);

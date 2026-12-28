@@ -505,6 +505,8 @@ interface RunState {
   tokens: Partial<TokenPurse> | null;
   /** Santa Adventure: what the season gives the run; null in every other run. */
   santa: SantaSeason | null;
+  /** A beta tester's run: the level of every part and weapon; null with the own ship. */
+  testShip: number | null;
   continues: number;
   playTime: number;
   levelKillPoints: number;

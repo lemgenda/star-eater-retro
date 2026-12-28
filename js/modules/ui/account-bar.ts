@@ -139,6 +139,13 @@ export class AccountBar {
     return this.#me;
   }
 
+  /** The Worker opened the test ships during play; false when they were open before. */
+  openTestShips(): boolean {
+    if (this.#me === null || this.#me.testShips) return false;
+    this.#me = { ...this.#me, testShips: true };
+    return true;
+  }
+
   /** The profile last loaded or saved; null when signed out. */
   get profile(): Profile | null {
     return this.#loaded;

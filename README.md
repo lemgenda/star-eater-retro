@@ -40,6 +40,65 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.121.0] - 2026-12-28
+
+#### Features & Architecture (v0.121.0)
+
+- **[FEAT] Hangar: Ship Level for Beta Testers**
+  (`js/modules/app/test-ship.ts`, `js/modules/endless/lent-ship.ts`)
+  - **Mechanism**: `TestShip` holds the level; `flyTestShip` fits every component
+    and `withLent` lends the same rank of every mastery track, as in Santa
+    Adventure, which now shares `fitLentShip`. The cards of the hangar show the
+    values of that level. Survival starts at once, beside the stored run.
+  - **Control Planes**: `#test-ship-own`, `#test-ship-less`, `#test-ship-more`.
+  - **Invariants & Config**: open after 6 hours of play as a tester
+    (`TEST_SHIP_HOURS`); levels 1 to `masteryRanks` (`data/arsenal.json`);
+    testers and admins only; a practice run: no score, save, badge or upgrade.
+    The level is forgotten when the page closes. Reports name it
+    (`place.testShip`).
+  - **Status**: `ACTIVE`
+- **[FEAT] Worker: Test Ships Open After Six Hours**
+  (`server/leaderboard/src/accounts/test-ship-unlock.ts`)
+  - **Mechanism**: `unlockTestShips` compares the play time since `tester_since`
+    with `TEST_SHIP_HOURS`, opens the test ships and sends one email in the
+    language of the player on how to use them. The daily job sends again what
+    failed. The game says so at once, from the answer to the report.
+  - **Control Planes**: `POST /me/stats`, `GET /me` (`testShips`), daily job.
+  - **Invariants & Config**: migration `0025_test_ships.sql`
+    (`users.test_ships`); a new start as a tester closes them again.
+  - **Status**: `ACTIVE`
+- **[FEAT] Beta Test: Applicants Agree to Send Screenshots and Recordings**
+  (`beta.html`, `beta-hr.html`, `shared/beta-contract.ts`)
+  - **Mechanism**: a fourth required tick on the application; the Worker refuses
+    an application without it. The privacy notice says what the pictures are for
+    and that they go when the test ends.
+  - **Control Planes**: `[name="recordings"]`, `POST /beta/applications`.
+  - **Invariants & Config**: `betaApplySchema.recordings` is `true`; like the
+    other ticks it is not stored, because no application exists without it.
+  - **Status**: `ACTIVE`
+- **[FEAT] Beta Test: Wished Pictures and a Folder for Each Tester**
+  (`js/modules/ui/picture-wishes.ts`, `js/modules/ui/staff-folder-form.ts`)
+  - **Mechanism**: each of the six surveys asks for one screenshot and one
+    recording that fit its stage. The pause window shows the latest wishes again
+    under "Report a problem", with the link to the tester's folder.
+  - **Control Planes**: `#staff-folder-form`, `#survey-pictures`,
+    `#report-pictures`, `POST /admin/testers/:id/uploads`, `GET /me` (`uploads`),
+    `GET /me/surveys` (`stage`).
+  - **Invariants & Config**: migration `0026_tester_uploads.sql`; only folders on
+    `drive.google.com` (`shared/uploads-url.ts`); the link goes with the role.
+  - **Status**: `ACTIVE`
+- **[FEAT] Worker: Statistics by Ship Level**
+  (`shared/test-ships.ts`, `server/leaderboard/src/accounts/tester-team.ts`)
+  - **Mechanism**: `StatTracker` counts runs, play time, cleared levels, bosses
+    and lost ships of a tester's Survival under `testShip.<level>.<count>`, with
+    0 for the own ship. Of a run with a test ship only the play time counts for
+    the player. `GET /admin/testers` answers them for each tester; Staff tools sum
+    them and save a table.
+  - **Control Planes**: `#staff-feedback-list` ("Test ships"), `POST /me/stats`,
+    `GET /admin/testers`.
+  - **Invariants & Config**: `endTest` deletes the keys.
+  - **Status**: `ACTIVE`
+
 ### [v0.120.0] - 2026-12-28
 
 #### Features & Architecture (v0.120.0)

@@ -38,7 +38,7 @@ describe('overStatus', () => {
       [{ status: 'pending', localRank: null }, 'Saved, will upload when online.'],
       [{ status: 'offline', localRank: 1 }, 'Offline run: saved on this device only. Device rank: 1'],
       [{ status: 'rejected', reason: 'bounds', localRank: null }, 'The leaderboard did not accept this run.'],
-      [{ status: 'practice', localRank: null }, 'Test run (invincible): score not recorded.'],
+      [{ status: 'practice', localRank: null }, 'Test run: score not recorded.'],
     ];
     for (const [outcome, expected] of cases) expect(overStatus(outcome)).toBe(expected);
   });

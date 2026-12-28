@@ -4,6 +4,8 @@ import type { ApiTransport } from './api-transport.ts';
 
 export class TesterApi {
   readonly #transport: Pick<ApiTransport, 'request'>;
+  /** The latest survey reached, known once the start screen asked for a due one. */
+  stage: Survey | null = null;
 
   constructor(transport: Pick<ApiTransport, 'request'>) {
     this.#transport = transport;
@@ -15,7 +17,8 @@ export class TesterApi {
 
   /** The survey to ask now; null for none, or for one this version of the game does not know. */
   async dueSurvey(): Promise<Survey | null> {
-    const { due } = await this.#transport.request('/me/surveys', surveyDueSchema);
+    const { due, stage } = await this.#transport.request('/me/surveys', surveyDueSchema);
+    this.stage = stage === null ? null : surveyOf(stage);
     return due === null ? null : surveyOf(due);
   }
 

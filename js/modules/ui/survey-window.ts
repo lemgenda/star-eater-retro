@@ -6,6 +6,7 @@ import { detach } from '../core/detach.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import { byId, make, setText } from './dom.ts';
 import { isStringKey, t } from './i18n.ts';
+import { pictureWishes } from './picture-wishes.ts';
 import type { ModalController } from './modal-controller.ts';
 import { startFree } from './start-free.ts';
 
@@ -13,6 +14,8 @@ export interface SurveyWindowOptions {
   readonly modals: Pick<ModalController, 'open' | 'close'>;
   /** The start screen; a survey never opens elsewhere. */
   readonly intro: HTMLDialogElement;
+  /** The tester's folder for screenshots and recordings. */
+  readonly folder: () => string | null;
   /** Null for everyone but beta testers. */
   readonly api: () => Pick<TesterApi, 'dueSurvey' | 'answer'> | null;
 }
@@ -73,6 +76,7 @@ export class SurveyWindow {
     this.#asked = true;
     this.#survey = survey;
     this.#questions.replaceChildren(...survey.questions.map((question) => this.#field(survey, question)));
+    byId('survey-pictures', HTMLElement).replaceChildren(...pictureWishes(survey, this.#o.folder()));
     setText(this.#status, '');
     detach(this.#o.modals.open(this.#dialog, { dismissable: true }), 'surveys.dialogRejected');
   }

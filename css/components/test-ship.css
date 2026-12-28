@@ -1,0 +1,91 @@
+/* The ship level of a beta tester, over the ship in the hangar. */
+.test-ship {
+  position: absolute;
+  z-index: 4;
+  top: 10px;
+  left: 50%;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 6px 4px 10px;
+  border: 2px solid var(--bay-line);
+  border-radius: 8px;
+  background: rgb(12 22 32 / 90%);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.test-ship[hidden] {
+  display: none;
+}
+
+.test-ship > output {
+  min-width: 60px;
+  color: var(--bay-blue);
+  text-align: center;
+}
+
+.hangar-bay .test-ship-key {
+  min-width: 32px;
+  height: 30px;
+  padding: 0 6px;
+  border: 1px solid var(--bay-line);
+  border-radius: 6px;
+  background: var(--bay-ink, #13283a);
+  color: inherit;
+  font: inherit;
+}
+
+.hangar-bay .test-ship-key:hover {
+  border-color: var(--bay-gold);
+}
+
+.hangar-bay .test-ship-key[aria-pressed="true"] {
+  border-color: var(--bay-gold);
+  color: var(--bay-gold);
+}
+
+.hangar-bay .test-ship-key[aria-disabled="true"] {
+  border-style: dashed;
+  color: var(--bay-dim, #a9bccb);
+  cursor: default;
+}
+
+body[data-style="modern"] .test-ship {
+  background: var(--bay-plate);
+}
+
+body[data-style="retro"] .test-ship {
+  border-radius: 0;
+  background: var(--bay-plate);
+}
+
+body[data-style="retro"] .hangar-bay .test-ship-key {
+  border-radius: 0;
+}
+
+/* Phones: keys for a thumb, and the label in two lines. */
+@media (width < 62.5rem) {
+  .test-ship {
+    top: 6px;
+    gap: 4px;
+    padding: 2px 2px 2px 8px;
+  }
+
+  .test-ship-name {
+    width: min-content;
+    white-space: normal;
+  }
+
+  .test-ship > output {
+    min-width: 52px;
+  }
+
+  .hangar-bay .test-ship-key {
+    min-width: 44px;
+    height: 44px;
+  }
+}

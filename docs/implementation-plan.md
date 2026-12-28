@@ -1124,16 +1124,21 @@ with the first three surveys (v0.112.0).
 - [ ] 8. **Pilot portraits.** With the player's consent the lot takes `sex` and
       `age` from the profile in place of drawing them. The privacy notice
       changes with it, because it promises words drawn by lot only.
-- [ ] 9. **Ship level for testers** (owner). In the hangar a tester sets the ship
-      to a level from 1 to 10, and every part and weapon takes it, by the rule
-      of the Santa ship (`santa-ship.ts`). "Own ship" switches it off. Such a
-      run of Survival is a test: no high score, no saved game, no badges, no
-      mark for the skill, and the tester's own run stays as it is. Its play time
-      counts for the surveys, and a problem report names the level.
+- [x] 9. **Ship level for testers** (v0.121.0, owner). After 6 hours of play as
+      a tester, told by one email, a tester sets the ship in the hangar to a
+      level from 1 to 10, and every part and weapon takes it, by the rule of
+      the Santa ship (`santa-ship.ts`). "Own ship" switches it off. Such a run
+      of Survival is a test: no high score, no saved game, no badges, no mark
+      for the skill, and the tester's own run stays as it is. Its play time
+      counts for the surveys, and a problem report names the level. Staff tools
+      show how far each level comes, beside the testers' own ships.
 - [x] 10. **Profiles in Staff tools** (owner, 2026-12-28). On the page of a player
       "View profile" shows what other players see. "View full profile", for
       admins only, shows everything whatever the player chose; each look is in
       the staff log and the privacy notice says so.
+- [x] 12. **Pictures from testers** (v0.121.0, owner). Applicants agree to send
+      screenshots and recordings when asked. Each survey wishes for two, and each
+      tester has a folder on Google Drive, shared by the owner by hand.
 - [ ] 11. **Call for testers.** The owner posts it on Reddit and Discord.
 
 Steps 1 to 4 and the first survey come before the call; the rest can follow while

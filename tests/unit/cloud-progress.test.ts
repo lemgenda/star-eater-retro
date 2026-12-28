@@ -105,7 +105,7 @@ describe('autosave moments', () => {
   });
 });
 
-const ME: Me = { nickname: 'Pilot', role: 'player', tier: 'pilot', rights: ['playCampaign', 'cloudProgress', 'campaignAutosave'], locale: 'en', givenRank: null, testerNotice: false };
+const ME: Me = { nickname: 'Pilot', role: 'player', tier: 'pilot', rights: ['playCampaign', 'cloudProgress', 'campaignAutosave'], locale: 'en', givenRank: null, testerNotice: false, testShips: false, uploads: null };
 
 function fakeApi(cloud: { value: Progress }): ProgressApi {
   return {

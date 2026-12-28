@@ -3,15 +3,16 @@
  * Reports are checked against the play time they claim; achievements are
  * awarded from what the Worker accepted.
  */
-import { showcaseSchema, statsReportSchema, type MyStats, type PublicStats } from '../../../../shared/stats-contract.ts';
+import { showcaseSchema, statsReportSchema, type MyStats, type PublicStats, type StatsReportResult } from '../../../../shared/stats-contract.ts';
 import { award, earnedOf, setShowcase, type AchievementFacts } from '../accounts/achievements.ts';
 import { addActiveTime, addStats, checkDeltas, longestSessionOf, statsOf } from '../accounts/stats.ts';
 import { streakOf, touchStreak } from '../accounts/streak.ts';
+import { unlockTestShips } from '../accounts/test-ship-unlock.ts';
 import { tokensOf } from '../accounts/tokens.ts';
 import { getUser } from '../accounts/users.ts';
 import type { SqlDatabase } from '../env.ts';
 import { json } from '../services/http.ts';
-import { parse, requireRight, type AuthContext } from './account-context.ts';
+import { hasTestShips, parse, requireRight, type AuthContext } from './account-context.ts';
 
 async function factsOf(db: SqlDatabase, userId: string, now: number): Promise<AchievementFacts> {
   const [stats, streak, longestSessionS, tokens, user] = await Promise.all([
@@ -29,7 +30,7 @@ export async function awardAchievements(db: SqlDatabase, userId: string, now: nu
   return award(db, userId, await factsOf(db, userId, now), now);
 }
 
-/** POST /me/stats: add one page session's deltas; answers new achievements. */
+/** POST /me/stats: add one page session's deltas; answers new achievements and opens the test ships. */
 export async function postStats(ctx: AuthContext): Promise<Response> {
   const { user } = await requireRight(ctx, 'profile');
   const report = await parse(ctx.request, statsReportSchema);
@@ -38,7 +39,11 @@ export async function postStats(ctx: AuthContext): Promise<Response> {
   await addActiveTime(ctx.deps.db, user.id, report, now);
   await addStats(ctx.deps.db, user.id, report);
   await touchStreak(ctx.deps.db, user.id, now);
-  return json({ earned: await awardAchievements(ctx.deps.db, user.id, now) });
+  const earned = await awardAchievements(ctx.deps.db, user.id, now);
+  if (user.role === 'tester') await unlockTestShips(ctx.deps.db, ctx.accounts, user.id);
+  const after = await getUser(ctx.deps.db, user.id);
+  const answer: StatsReportResult = { earned, testShips: after !== null && hasTestShips(after) };
+  return json(answer);
 }
 
 /** GET /me/stats: the account's statistics page; signing in counts the day. */

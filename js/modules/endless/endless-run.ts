@@ -57,8 +57,8 @@ export function adoptRunUpgrades(storage: StoragePort, config: GameConfig): void
 /** What every run of the campaign and Endless starts with. */
 export const hangarForRun = (storage: StoragePort): HangarSnapshot => toSnapshot(loadProfile(storage));
 
-/** Santa Adventure lends its own upgrades by the day: a visit brings only badges. */
-export const hangarForSanta = (storage: StoragePort): HangarSnapshot => ({ ...EMPTY_HANGAR, badges: loadProfile(storage).badges });
+/** Santa Adventure and a test ship lend their own upgrades: the player brings only badges. */
+export const hangarForLentShip = (storage: StoragePort): HangarSnapshot => ({ ...EMPTY_HANGAR, badges: loadProfile(storage).badges });
 
 /** Keep what a run earned. */
 export function keepRunProgress(storage: StoragePort, world: World): void {

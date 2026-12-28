@@ -7,7 +7,7 @@ import { GameSession, type SessionHooks } from '../../js/modules/app/game-sessio
 import {
   adoptRunUpgrades,
   hangarForRun,
-  hangarForSanta,
+  hangarForLentShip,
   hasEndlessRun,
   keepRunProgress,
   loadEndlessRun,
@@ -128,7 +128,7 @@ describe('what a run starts with', () => {
 
   it('brings only badges to Santa Adventure and takes only badges home', () => {
     const s = legacyDevice();
-    expect(hangarForSanta(s)).toEqual({ ...EMPTY_HANGAR, badges: ['Sharpshooter'] });
+    expect(hangarForLentShip(s)).toEqual({ ...EMPTY_HANGAR, badges: ['Sharpshooter'] });
     const world = newWorld({ mode: 'endless' });
     world.run.santa = { skill: 10 } as World['run']['santa'];
     recordUse(world, 'blasterShots', 50_000);

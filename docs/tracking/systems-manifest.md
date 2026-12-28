@@ -265,7 +265,8 @@ kill causes, `shots.starBlaster`, `hits.starBlaster`, `energy.noseBeam`,
 Per mode (`campaign` or `endless`): `<mode>.spawns.<kind>`,
 `<mode>.pickups.<kind>`, `<mode>.expired.<kind>` and
 `<mode>.removed.<kind>` (taken off the field uncollected by a clear or a
-boss defeat), plus `endless.perks.<perk>` per pick. Each has a
+boss defeat), plus `endless.perks.<perk>` per pick. Survival of beta
+testers adds `testShip.<level>.<count>` (`shared/test-ships.ts`). Each has a
 per-second rate limit checked by the Worker; a report holds at most 160
 keys.
 

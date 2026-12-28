@@ -1,9 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { mfaEnrolSchema } from '../../../shared/accounts-contract.ts';
+import { meSchema, mfaEnrolSchema } from '../../../shared/accounts-contract.ts';
+import { statsReportResultSchema, type StatsReportResult } from '../../../shared/stats-contract.ts';
+import { TEST_SHIP_HOURS } from '../../../shared/test-ships.ts';
 import { REPORTS_PER_DAY, reportListSchema, surveyDueSchema, testerTeamSchema, type ReportListing, type TesterTeam } from '../../../shared/tester-contract.ts';
 import { fromBase32, stepAt, totpCode } from '../src/accounts/totp.ts';
 import { EmailSendError, type EmailSender } from '../src/accounts/email.ts';
 import { remindOfSurveys, SURVEY_REMIND_MS } from '../src/accounts/survey-reminders.ts';
+import { unlockTestShips } from '../src/accounts/test-ship-unlock.ts';
 import { harness, PASSWORD, type Harness } from './helpers/account-harness.ts';
 import { quietly } from './helpers/quietly.ts';
 
@@ -127,6 +130,18 @@ describe('the beta team', () => {
     expect((await as(tester, 'GET', '/admin/testers')).status).toBe(403);
   });
 
+  it('tells the ships flown in Survival, and forgets them when the test ends', async () => {
+    const send = (deltas: Record<string, number>): Promise<Response> => as(tester, 'POST', '/me/stats', { sessionId: crypto.randomUUID(), activeS: 10, deltas });
+    expect((await send({ 'testShip.5.runs': 1, 'testShip.5.playedS': 10, 'testShip.0.levels': 1 })).status).toBe(200);
+    expect((await send({ 'testShip.11.runs': 1 })).status).toBe(400);
+    expect((await team())?.ships).toEqual([
+      { level: 0, runs: 0, playedS: 0, levels: 1, bosses: 0, losses: 0 },
+      { level: 5, runs: 1, playedS: 10, levels: 0, bosses: 0, losses: 0 },
+    ]);
+    await as(admin, 'POST', '/admin/testers/end', {});
+    expect(one("SELECT COUNT(*) FROM stats WHERE key LIKE 'testShip%'")).toBe(0);
+  });
+
   it('knows the skill once three levels of Survival are cleared', async () => {
     save(78, 0.7);
     expect((await team())?.skill).toBeNull();
@@ -134,6 +149,74 @@ describe('the beta team', () => {
     expect((await team())?.skill).toBe(4);
     save(79, 0);
     expect((await team())?.skill).toBe(1);
+  });
+});
+
+describe('the folder for pictures', () => {
+  const url = 'https://drive.google.com/drive/folders/1AbCdEfGhIjKlMnOp?usp=sharing';
+  const mine = async (): Promise<string | null> => meSchema.parse(await (await as(tester, 'GET', '/me')).json()).uploads;
+  const set = async (value: string | null): Promise<number> => (await as(admin, 'POST', `/admin/testers/${String(one("SELECT id FROM users WHERE nickname = 'Tess'"))}/uploads`, { url: value })).status;
+
+  it('is set by an admin and seen by the tester until the test ends', async () => {
+    expect(await set(url)).toBe(200);
+    expect(await mine()).toBe(url);
+    expect(one("SELECT detail_json FROM audit_log WHERE action = 'tester-uploads'")).toBe('{"set":true}');
+    await as(admin, 'POST', '/admin/testers/end', {});
+    expect(await mine()).toBeNull();
+    expect(one('SELECT COUNT(*) FROM users WHERE uploads_url IS NOT NULL')).toBe(0);
+    expect(await set(url)).toBe(404);
+  });
+
+  it('takes nothing but a folder of Google Drive, from admins only', async () => {
+    for (const bad of ['https://drive.google.com.example.com/drive/folders/1AbCdEfGhIjKlMnOp', 'http://drive.google.com/drive/folders/1AbCdEfGhIjKlMnOp', 'javascript:alert(1)']) expect(await set(bad)).toBe(400);
+    expect(await set(null)).toBe(200);
+    expect((await as(tester, 'POST', '/admin/testers/11111111-1111-4111-8111-111111111111/uploads', { url })).status).toBe(403);
+  });
+
+  it('comes with the wishes of the latest survey reached, answered or not', async () => {
+    played(3600, 0, 'after');
+    await as(tester, 'POST', '/me/surveys/first-flight', { answers: ANSWERS });
+    expect(surveyDueSchema.parse(await (await as(tester, 'GET', '/me/surveys')).json())).toEqual({ due: null, stage: 'first-flight' });
+  });
+});
+
+describe('the test ships', () => {
+  const report = async (): Promise<StatsReportResult> =>
+    statsReportResultSchema.parse(await (await as(tester, 'POST', '/me/stats', { sessionId: crypto.randomUUID(), activeS: 10, deltas: {} })).json());
+  const open = async (): Promise<boolean> => meSchema.parse(await (await as(tester, 'GET', '/me')).json()).testShips;
+  const mails = (): string[] => h.outbox.sent.filter((m) => m.subject.includes('test ships')).map((m) => m.text);
+  const sixHours = TEST_SHIP_HOURS * 3600;
+
+  it('open after six hours as a tester, with one email', async () => {
+    played(sixHours, -1, 'before');
+    played(sixHours - 60, 0, 'after');
+    expect([(await report()).testShips, await open(), mails()]).toEqual([false, false, []]);
+    played(60, 1, 'more');
+    expect([(await report()).testShips, await open()]).toEqual([true, true]);
+    await report();
+    expect(mails()).toHaveLength(1);
+    expect(mails()[0]).toContain('Hello Tess');
+    expect(mails()[0]).toContain('6 hours');
+  });
+
+  it('open even when the email fails, which the daily job sends again', async () => {
+    played(sixHours, 0, 'after');
+    const send = vi.fn<EmailSender['send']>().mockRejectedValueOnce(new EmailSendError('down')).mockResolvedValue();
+    const mail = { email: { send }, appUrl: 'https://game.test/' };
+    await quietly('warn', async () => {
+      expect(await unlockTestShips(h.deps.db, mail)).toBe(0);
+    });
+    expect(await open()).toBe(true);
+    expect([await unlockTestShips(h.deps.db, mail), await unlockTestShips(h.deps.db, mail)]).toEqual([1, 0]);
+  });
+
+  it('stay closed for players, and close with the role', async () => {
+    played(sixHours, 0, 'after');
+    await report();
+    h.db.raw.run('UPDATE users SET tester_since = NULL');
+    expect(await open()).toBe(false);
+    h.db.raw.run('UPDATE users SET test_ships = 0');
+    expect((await report()).testShips).toBe(false);
   });
 });
 

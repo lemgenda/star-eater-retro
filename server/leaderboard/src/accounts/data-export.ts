@@ -9,7 +9,7 @@ import { publicSessionId } from './sessions.ts';
 
 const QUERIES = {
   account:
-    'SELECT id, email, nickname, role, tester_since, status, endless_unlocked, given_rank, nickname_changed_at, nick_token, created_at, updated_at FROM users WHERE id = ?',
+    'SELECT id, email, nickname, role, tester_since, uploads_url, status, endless_unlocked, given_rank, nickname_changed_at, nick_token, created_at, updated_at FROM users WHERE id = ?',
   profile:
     'SELECT avatar_seed, country, locale, public, age_group, gender, show_about, ship_base, ship_decal, visual_style, futuristic_design, modern_design, weapon_colours, weapon_effects, hangar_json, meta_json, save_tokens, load_tokens, pilot_tokens, revision, updated_at FROM profiles WHERE user_id = ?',
   consents: 'SELECT kind, version, granted_at FROM consents WHERE user_id = ? ORDER BY granted_at',

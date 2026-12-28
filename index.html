@@ -451,6 +451,7 @@
               <textarea id="report-text" name="text" rows="4" required aria-describedby="report-where"></textarea>
             </p>
             <p class="holo-note" id="report-where"></p>
+            <div id="report-pictures"></div>
             <p id="report-status" role="status"></p>
           </div>
           <div class="holo-foot">
@@ -487,6 +488,7 @@
           <div class="holo-body">
             <p data-i18n="survey.intro">You have played for a while as a beta tester. Your answers help us most now.</p>
             <div id="survey-questions"></div>
+            <div id="survey-pictures"></div>
             <p class="form-error" id="survey-status" role="alert"></p>
           </div>
           <div class="holo-foot">
@@ -651,6 +653,13 @@
           <button type="button" class="bay-arrow bay-arrow-left" id="bay-previous" aria-label="Previous ship" data-i18n-label="bay.previousShip"></button>
           <button type="button" class="bay-arrow bay-arrow-right" id="bay-next" aria-label="Next ship" data-i18n-label="bay.nextShip"></button>
           <span class="bay-mark" id="bay-mark" hidden></span>
+          <div class="test-ship" id="test-ship" role="group" aria-labelledby="test-ship-name" hidden>
+            <span class="test-ship-name" id="test-ship-name" data-i18n="testShip.name">Test ship</span>
+            <button type="button" class="test-ship-key" id="test-ship-own" aria-pressed="true" data-i18n="testShip.own">Own</button>
+            <button type="button" class="test-ship-key" id="test-ship-less" aria-label="Lower level" data-i18n-label="testShip.less">&minus;</button>
+            <output id="test-ship-level">Off</output>
+            <button type="button" class="test-ship-key" id="test-ship-more" aria-label="Higher level" data-i18n-label="testShip.more">+</button>
+          </div>
           <div class="music-display" data-size="film">
             <p class="music-label"><span class="music-name"></span><span class="music-tempo"></span></p>
             <canvas class="music-bars" aria-hidden="true"></canvas>
@@ -1144,6 +1153,7 @@
                 <option value="open" data-i18n="feedback.open">Open reports</option>
                 <option value="done" data-i18n="feedback.done">Finished reports</option>
                 <option value="team" data-i18n="team.heading">Beta team</option>
+                <option value="ships" data-i18n="testShip.results">Test ships</option>
                 <option value="first-flight" data-i18n="feedback.survey.first-flight">Survey after 1 hour</option>
                 <option value="weapons" data-i18n="feedback.survey.weapons">Survey after 6 hours</option>
                 <option value="bosses" data-i18n="feedback.survey.bosses">Survey after 12 hours</option>
@@ -1179,6 +1189,16 @@
             <h3 id="staff-tester-name">Player</h3>
             <p class="holo-note" id="staff-tester-since"></p>
             <dl class="holo-facts" id="staff-tester-facts"></dl>
+            <form id="staff-folder-form" novalidate>
+              <p class="holo-row">
+                <label for="staff-folder-url" data-i18n="team.folder">Google Drive folder for pictures</label>
+                <input id="staff-folder-url" name="folder" type="url" maxlength="300" autocomplete="off" spellcheck="false" aria-describedby="staff-folder-hint">
+              </p>
+              <p class="holo-note" id="staff-folder-hint" data-i18n="team.folderHint">Share a folder with this tester in Google Drive, then paste its link here. The tester sees it in the game.</p>
+              <p><button type="submit" class="holo-button" data-i18n="team.folderSave">Save the folder</button> <a id="staff-folder-open" data-i18n="team.folderOpen" hidden>Open the folder</a></p>
+              <p id="staff-folder-status" role="status"></p>
+              <p class="form-error" id="staff-folder-error" role="alert"></p>
+            </form>
           </div>
           <div class="holo-foot">
             <button type="button" class="holo-button" data-back="staff-feedback-page" data-i18n="holo.back">Back</button>
