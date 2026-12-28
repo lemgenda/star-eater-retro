@@ -22,7 +22,7 @@ import { SynthAudio } from './modules/audio/synth-audio.ts';
 import { spawnProjectile } from './modules/combat/spawn.ts';
 import { ApiTransport } from './modules/accounts/api-transport.ts';
 import type { DifficultyRules } from './modules/config/difficulty-schema.ts';
-import { DIFFICULTY_TEST_HASH, PublishedDifficulty } from './modules/config/published-difficulty.ts';
+import { PublishedDifficulty } from './modules/config/published-difficulty.ts';
 import { useSavedSetup } from './modules/config/saved-setup.ts';
 import { ConfigError, loadConfig, type GameConfig } from './modules/config/game-config.ts';
 import { startLoop } from './modules/core/game-loop.ts';
@@ -95,6 +95,7 @@ import { StylePicker } from './modules/ui/style-picker.ts';
 import { chooseRun } from './modules/ui/start-menu.ts';
 import { TurnPrompt } from './modules/ui/turn-prompt.ts';
 import { isSantaChoice } from './modules/ui/santa-invitation.ts';
+import { DifficultyTrial, trialLevel } from './modules/app/difficulty-trial.ts';
 import { SantaDoor } from './modules/app/santa-door.ts';
 import type { Opening } from './modules/scenes/opening.ts';
 import { createScenes } from './modules/scenes/scene-setup.ts';
@@ -140,7 +141,8 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
   const url = import.meta.env.VITE_LEADERBOARD_URL ?? '';
   // Before anything reads the ships.
   if (url !== '') await useSavedSetup(new ApiTransport(url), storage);
-  const difficulty = new PublishedDifficulty({ own: config.difficulty, transport: url === '' ? null : new ApiTransport(url), storage, test: location.hash === DIFFICULTY_TEST_HASH });
+  const testLevel = trialLevel(location.hash, config.progression.endless.startLevel);
+  const difficulty = new PublishedDifficulty({ own: config.difficulty, transport: url === '' ? null : new ApiTransport(url), storage, test: testLevel !== null });
   detach(difficulty.refresh(), 'difficulty.refreshRejected');
   let settings: Settings = loadSettings(storage);
   const dev = readDevOptions(location.search, import.meta.env.DEV || import.meta.env.MODE === 'browser-test');
@@ -785,7 +787,8 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
 
   const santaDoor = new SantaDoor({
     transport: accountBar?.transport ?? null,
-    account: () => accountBar?.account ?? null,
+    // The tab of a test starts by itself: no invitation over it.
+    account: () => (testLevel === null ? accountBar?.account ?? null : null),
     modals,
     intro,
     session: () => session,
@@ -793,7 +796,26 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     leave: () => pauseWindow.leave(),
   });
   santa = santaDoor;
+  const accountStart = accountBar?.start() ?? Promise.resolve();
+  const trial = new DifficultyTrial({
+    level: testLevel,
+    allowed: () => testedDifficulty() !== null,
+    account: accountStart,
+    start: () => {
+      modals.close(intro, 'endless');
+    },
+    refuse: (message) => {
+      startWindow.problem(message);
+    },
+    session,
+    notice,
+    say: (message) => {
+      announcer.say(message);
+    },
+    warpKey: () => settings.bindings.warp,
+  });
   const waitForIntro = (): Promise<string> => {
+    detach(trial.begin(), 'difficulty.trialRejected');
     syncIntroProgress();
     introNameField.sync();
     greet();
@@ -862,7 +884,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
       return;
     }
     const stored = choice === 'endless' && !testing ? loadEndlessRun(storage) : null;
-    const introduced = stored === null && await scenes.show('main-intro');
+    const introduced = stored === null && !testing && await scenes.show('main-intro');
     await session.start({
       mode: choice === 'endless' ? 'endless' : 'campaign',
       assist: assistInput.checked,
@@ -872,6 +894,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
       ...(tokens === undefined ? {} : { tokens }),
       ...(stored === null ? {} : { resume: stored }),
     });
+    if (testing) trial.flying();
     // The player looked away during the scene: the run waits.
     if (introduced && !document.hasFocus()) togglePause();
   };
@@ -881,7 +904,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     changeSettings({ ...settings, muted });
   });
   detach(best.update(), 'best.updateRejected');
-  detach(accountBar?.start().then(() => {
+  detach(accountStart.then(() => {
     accountKnown = true;
     lightLamps();
   }), 'accounts.startRejected');

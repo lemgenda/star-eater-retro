@@ -589,7 +589,7 @@ entry, like the Survival evolution.
 - Client: sign-up, sign-in, forgot, setup and new-password as pages of one
   window (`#dlg-account`, v0.85.0), a message window, the account line on the
   title screen, EN and HR strings, and
-  draft `legal.html` and `legal-hr.html` awaiting the owner's approval.
+  `legal.html` and `legal-hr.html` (drafts until v0.108.1).
 
 ### 15.3 Phase C: profile
 
@@ -674,8 +674,8 @@ entry, like the Survival evolution.
   `0020_difficulty_presets.sql`) are never changed, and publishing needs the
   `devTools` right and the second factor and is audited. The numbers and their
   limits are `shared/difficulty-settings.ts`. A run under way asks after each
-  cleared level. "Test here" opens the game with the settings on show for a
-  practice run with Warp; only an admin gets it.
+  cleared level. "Test here" opens a tab that starts a practice run with the
+  settings on show at the level asked for, with Warp; only an admin gets it.
 - Admin test runs: Indestructible, Warp and Killer Ram in Staff tools
   (since v0.64.0), shown to admins after the second factor and applied
   from the next run. Warp's key opens a level box during

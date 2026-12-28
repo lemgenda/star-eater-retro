@@ -98,6 +98,42 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
   - **Verification**: `tests/dom/staff-beta.test.ts`, "offers moderators only
     the pages they may use".
 
+### [v0.108.2] - 2026-12-28
+
+#### Pathologies & Remediations (v0.108.2)
+
+- **[PATHOLOGY-NEW] "Test here" Stopped at the Start Screen**
+  (`js/modules/app/difficulty-trial.ts`, `js/main.ts`, `sandbox/difficulty.ts`)
+  - **Symptom / Recognition**: the button of the difficulty panel opened the
+    start screen with the invitation to Santa Adventure over it. Nothing said
+    that Survival had to be started and which key jumps to a level.
+  - **Root Cause**: the address only chose the numbers under test; starting the
+    run and going to a level was left to the admin, without a word about it.
+  - **Remediation**: the panel has the field "Start at level", and the address
+    carries it (`#difficulty-test=165`). The tab waits for the account, starts
+    the practice run, goes to the level and says on screen that it is a test. No
+    invitation opens there, and without an admin the start screen says why
+    nothing starts.
+  - **Verification**: `tests/unit/difficulty-trial.test.ts`, "starts once, when
+    it is known who plays", and the check of the address in
+    `scripts/sandbox-difficulty.ts`.
+
+### [v0.108.1] - 2026-12-28
+
+#### Pathologies & Remediations (v0.108.1)
+
+- **[PATHOLOGY-NEW] Privacy Notice Still Called Itself a Draft**
+  (`legal.html`, `legal-hr.html`)
+  - **Symptom / Recognition**: the page said that accounts are switched off on
+    the public site and that the name of the owner will follow.
+  - **Root Cause**: the text of 2026-12-11 was not changed when accounts went
+    live. It also left out the country in the profile, suspensions, security
+    notices by email, the web hosts and the right to restrict or object.
+  - **Remediation**: section 1 names the owner and the contact address, and the
+    missing facts are in sections 3, 4, 6 and 7, in both languages.
+  - **Verification**: `npm run validate:html`, the W3C gate and the document
+    checks of `scripts/validate-browser.ts`.
+
 ### [v0.108.0] - 2026-12-28
 
 #### Features & Architecture (v0.108.0)

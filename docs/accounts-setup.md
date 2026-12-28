@@ -119,7 +119,6 @@ npx wrangler deploy
 
 ## 7. Legal texts (decision 9)
 
-Approve the Terms and the Privacy Notice in English and Croatian before
-phase B goes live. Drafts are in `legal.html` and `legal-hr.html`: add the
-owner's name and contact address, review the text, and remove the draft
-notice in section 1.
+The Terms and the Privacy Notice are `legal.html` and `legal-hr.html`. Since
+v0.108.1 they name the owner and the contact address. Give them a new date with
+every change of what is stored.
