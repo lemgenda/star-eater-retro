@@ -12,6 +12,7 @@ import { botInput } from '../helpers/bot.ts';
 import { config, run, runUntil } from '../helpers/world.ts';
 
 const active: GameConfig = { ...config(), difficulty: { ...config().difficulty, active: true } };
+const off: GameConfig = { ...active, difficulty: { ...active.difficulty, active: false } };
 const start = (level: number, seed = 5, cfg = active, mode: GameMode = 'endless'): World =>
   startRun(cfg, { seed, mode, assist: false, startLevel: level, options: { disableInversion: false, invincible: true, warp: false, killerRam: false } });
 const planned = (w: World): number =>
@@ -29,21 +30,21 @@ function nearlyWon(level: number): World {
 }
 
 describe('Survival that follows the player', () => {
-  it('is switched off for players until the staff panel is ready', () => {
-    expect(config().difficulty.active).toBe(false);
+  it('is switched on for players', () => {
+    expect(config().difficulty.active).toBe(true);
   });
 
   it('fits the first level of a run, and the level of a loaded one', () => {
     const w = start(76);
     expect(planned(w)).toBeLessThan(20);
-    expect(planned(start(76, 5, config()))).toBeGreaterThan(20);
+    expect(planned(start(76, 5, off))).toBeGreaterThan(20);
     const weak = restoreRun(active, { ...captureRun(w), form: 0 }, { seed: 8, options: w.options, hangar: w.run.hangar });
     const strong = restoreRun(active, { ...captureRun(w), form: 1 }, { seed: 8, options: w.options, hangar: w.run.hangar });
     expect(planned(strong)).toBeGreaterThan(planned(weak));
   });
 
   it('leaves the campaign as it is', () => {
-    expect(start(20, 3, active, 'campaign').run.plan).toEqual(start(20, 3, config(), 'campaign').run.plan);
+    expect(start(20, 3, active, 'campaign').run.plan).toEqual(start(20, 3, off, 'campaign').run.plan);
   });
 
   it('counts a lost level at once, so that the next try is planned with it', () => {

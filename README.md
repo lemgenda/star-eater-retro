@@ -40,6 +40,53 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.109.0] - 2026-12-28
+
+#### Features & Architecture (v0.109.0)
+
+- **[FEAT] Endless: Survival Levels Follow the Player**
+  (`data/difficulty.json`, `js/modules/endless/adaptive-level.ts`)
+  - **Mechanism**: `active` is now true, so `planFor` fits enemies, bosses and
+    escorts to the score of the player, `reinforcementSystem` sends extra ships
+    and `threatPoints` pays for kills. The game asks `GET /difficulty`.
+  - **Control Planes**: the button `#intro-endless`; the staff panel
+    `sandbox/difficulty.html`.
+  - **Invariants & Config**: `active` in `data/difficulty.json`. The campaign and
+    Santa Adventure do not change.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Docs: Texts for the New Survival Rules**
+  (`manual.html`, `manual-hr.html`, `src/docs/game-spec.html`,
+  `src/docs/game-spec-hr.html`, `legal.html`, `legal-hr.html`,
+  `docs/training-bridge.md`)
+  - **Mechanism**: the manual explains the rules without numbers an admin may
+    change; the specification names those of the file. The privacy text names
+    the mark for flying that a run keeps.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: the training reads `data/difficulty.json` and never
+    the published numbers.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Docs: Plan of a Beta Test**
+  (`docs/implementation-plan.md`)
+  - **Mechanism**: section 6 proposes applications, review, problem reports,
+    profile fields and portraits, with five points for the owner.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: nothing is built before the owner approves it.
+  - **Status**: `INACTIVE (Unwired)`
+
+#### Pathologies & Remediations (v0.109.0)
+
+- **[PATHOLOGY-NEW] Wing Beam Test Depended on Chance**
+  (`tests/unit/nose-beam.test.ts`)
+  - **Symptom / Recognition**: with the new levels on, the test measured 0 energy
+    spent instead of 2.4.
+  - **Root Cause**: the beams destroyed their targets, and a destroyed enemy may
+    give energy back by chance. The new levels draw other random numbers.
+  - **Remediation**: the targets have 1000 health and survive the beams.
+  - **Verification**: `tests/unit/nose-beam.test.ts`, "applies each dual wing
+    beam DPS independently and charges energy per emitter".
+
 ### [v0.108.0] - 2026-12-28
 
 #### Features & Architecture (v0.108.0)

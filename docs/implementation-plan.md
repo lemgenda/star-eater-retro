@@ -993,8 +993,9 @@ table before anything changes for players.
       the enemies by threat, versions, test, factory numbers, copy and import.
       It stands in the Sandbox beside the sounds. The shares of each boss and
       each way of moving stay in `data/difficulty.json`.
-- [ ] 6. **Going live.** Specification (Section 13), manuals, published
-      specification, privacy text if needed, then the switch of step 3.
+- [x] 6. **Going live** (v0.109.0). Specification, manuals, published
+      specification and privacy text in both languages, and the switch of
+      step 3. The rules for the training are in `docs/training-bridge.md`.
 
 **Points where the prompt gives way to a rule of the game:**
 
@@ -1044,5 +1045,46 @@ it. Then Survival. Version 1.0 follows after both. The open points of the owner
 - [x] Autopilot: feed `status`, `ion` and `beam` to a model that takes them
       (v0.103.0). Names and shapes as agreed with the owner's trainer, in
       `docs/training-bridge.md`; the present file still loads.
-- [ ] When the rules of Survival are final: a list of them for the owner, who
-      then starts the final training.
+- [x] When the rules of Survival are final: a list of them for the owner, who
+      then starts the final training (v0.109.0, `docs/training-bridge.md`).
+- [x] Tried by the owner (2026-12-28): the music display, Santa Adventure with
+      an ordinary account, and saves, loading and high scores on GitHub Pages.
+
+## 6. Beta Test
+
+Asked for by the owner on 2026-12-28, before version 1.0. **Proposal**: nothing
+is built until the owner has approved the preview and the points below.
+
+### 6.1 Points for the owner
+
+- [ ] **C1. Privacy notice.** `legal.html` still calls itself a draft, says that
+      accounts are switched off, and lacks the name and contact address of the
+      owner. It has to be finished before strangers send their data.
+- [ ] **C2. Age.** Testers are at least 18. Stored is an age group, no date of
+      birth, and the country, no place.
+- [ ] **C3. Review.** Age group and gender stay hidden from the staff until the
+      decision. Only admins decide, after the second sign-in step.
+- [ ] **C4. Badge instead of a role.** An accepted tester is a player with the
+      given rank of Ace and a Beta Tester badge. A role would need rights of its
+      own, and testers need none beyond those of an Ace.
+- [ ] **C5. Keeping.** Applications nobody confirmed: 24 hours. Rejected: 30
+      days. Waiting list: 6 months. Accepted: until the test ends.
+
+### 6.2 Steps
+
+- [ ] 1. **Applications.** Page in English and Croatian, a link to confirm the
+      address, a table of its own, limits as for the sign-up, privacy text.
+- [ ] 2. **Review.** Tab "Applications" in the Staff tools with accept, wait and
+      reject, each with a question first and an entry in the staff log. Emails
+      in both languages. An accepted tester chooses a password by a link of 7
+      days; the nickname is held until then.
+- [ ] 3. **Report a problem.** A button for testers in the pause window that adds
+      level, style, device and version, and a list for the staff.
+- [ ] 4. **Profile.** Age group and gender, both optional and hidden from other
+      players unless the player shows them; part of "Download my data".
+- [ ] 5. **Pilot portraits.** With the player's consent the lot takes `sex` and
+      `age` from the profile in place of drawing them. The privacy notice
+      changes with it, because it promises words drawn by lot only.
+- [ ] 6. **Call for testers.** The owner posts it on Reddit and Discord.
+
+Steps 1 to 3 come before the call; 4 and 5 can follow while the test runs.
