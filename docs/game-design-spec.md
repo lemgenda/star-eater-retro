@@ -992,9 +992,8 @@ Its goal grows with the level and has no upper limit
 
 ### 13.3 Threat and score of the player
 
-Both are counted since v0.105.0 and change nothing in play yet; the levels
-that will use them are section 5.2 of `docs/implementation-plan.md`. The
-numbers are `data/difficulty.json`.
+Both are counted since v0.105.0. Only the levels of section 13.4 use them.
+The numbers are `data/difficulty.json`.
 
 - **Threat** of an enemy or a boss is five shares from 0 to 1 (hull, damage,
   pace, cunning, powers), each times its weight, times a factor for the kind.
@@ -1006,7 +1005,32 @@ numbers are `data/difficulty.json`.
   its own mark, made of kills against hull lost, accuracy and hull kept. The
   accuracy of a beam is the share of its time on a target.
 - The form is saved with the run; an older save starts at 0.5. Campaign and
-  Santa Adventure do not move it.
+  Santa Adventure do not move it. A lost level counts too, once the player
+  continues.
+
+### 13.4 Levels that follow the player
+
+Built in v0.107.0 and **switched off** (`active` in `data/difficulty.json`)
+until the staff panel is ready. The owner approved the numbers on 2026-12-28.
+While it is off, section 13.2 holds as it stands.
+
+- **Enemies.** A level keeps its mission, goal and number of ships. Its budget
+  is 4 + 34 n / (n + 12) + 30 x score, between 8 and 60, where n is 1 on level
+  76. Single ships are traded for stronger or weaker kinds until their threat
+  meets it. Rammers with beams cost 8 % more, bursts with beams 5 %. The target
+  of a hunt stays.
+- **Bosses.** Levels 90, 105, 120, 135 and 150 bring the five bosses alone, in
+  the order of the campaign. From 165 on the score decides which bosses come and
+  how many, up to the most of section 13.2 and never two of a kind.
+- **Escorts.** Two ships from level 165, one more every 30 levels, at most six.
+  They do not return, and the level ends with its bosses.
+- **Reinforcements** in "Kill 'em all" and "Keep 'em coming": when 75 % and
+  again when 90 % of the threat is down in under 55 % of the expected time (2 s
+  for each point) and more than 65 % of the hull is left. They bring 25 to 35 %
+  of the threat of a full field, with a warning. They do not return, and they
+  wait while 16 enemies are on the field.
+- **Points** for an enemy are its threat times 16.3, rounded to 5: from 20 for a
+  teal rammer to 60 for a pink destroyer. Bosses keep theirs.
 
 ## 14. Meta progression and persistence
 

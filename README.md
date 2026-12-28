@@ -40,6 +40,46 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.107.0] - 2026-12-28
+
+#### Features & Architecture (v0.107.0)
+
+- **[FEAT] Survival: Levels That Follow the Player**
+  (`js/modules/endless/adaptive-level.ts`, `threat-budget.ts`,
+  `boss-choice.ts`)
+  - **Mechanism**: `planFor` takes the level of the planner and trades its
+    enemies until their threat meets the budget of the player's score. The
+    first five bosses come alone and in order; from level 165 the score chooses
+    the group, and escorts join. A lost level counts for the form when the
+    player continues.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `budget`, `bosses` in `data/difficulty.json`.
+    `active` is false: 16 recorded games of 60 s in Campaign and Survival are
+    the same as in v0.104.0. At most 16 enemies are on the field.
+  - **Status**: `INACTIVE (Unwired)`
+
+- **[FEAT] Survival: Reinforcements and Points by Threat**
+  (`js/modules/endless/reinforcement-system.ts`, `kill-points.ts`)
+  - **Mechanism**: a new system sends extra ships when a player with a whole
+    ship is far ahead of the expected time; they do not return. The event
+    `reinforcements:called` shows a notice and plays `boss-critical`.
+    `enemyPoints` pays for a kill by its threat.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `reinforcements`, `points` in
+    `data/difficulty.json`; strings `mission.reinforcements` in English and
+    Croatian. Only "Kill 'em all" and "Keep 'em coming" call them.
+  - **Status**: `INACTIVE (Unwired)`
+
+#### Boundaries & Negative Constraints (v0.107.0)
+
+- **[BOUNDARY] Survival: New Levels Are Switched Off**
+  (`data/difficulty.json`)
+  - **Limitation**: players keep the levels of today until staff can publish
+    settings. Test pilots got no further than level 93, so groups of bosses and
+    escorts were tested in single fights, not in whole games.
+  - **Enforcement**: `tests/integration/adaptive-survival.test.ts`, "is switched
+    off for players until the staff panel is ready".
+
 ### [v0.106.0] - 2026-12-28
 
 #### Features & Architecture (v0.106.0)

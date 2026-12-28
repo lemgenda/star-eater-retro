@@ -203,6 +203,7 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
       pilot: { form: config.difficulty.pilot.start, log: newFlightLog() },
       purpleDue: 0,
       sectorTime: 0,
+      reinforcements: 0,
       recharge: 0,
       perks: {},
       bonusPerk: opts.bonusPerk ?? true,

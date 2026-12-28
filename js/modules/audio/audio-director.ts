@@ -130,6 +130,9 @@ export function connectAudio(events: EventBus<GameEvents>, audio: AudioPort, mus
     events.on('wave:started', () => {
       audio.play('wave-start');
     }),
+    events.on('reinforcements:called', () => {
+      audio.play('boss-critical');
+    }),
     events.on('wave:cleared', () => {
       audio.play('wave-cleared');
     }),

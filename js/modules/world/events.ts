@@ -21,6 +21,7 @@ export interface GameEvents {
   /** `mission`: Endless Mode only. */
   'level:started': { level: number; isBoss: boolean; mission: Mission | null };
   'wave:started': { wave: number };
+  'reinforcements:called': { count: number };
   /** A wave was beaten and another follows after `seconds`. */
   'wave:cleared': { wave: number; goal: number; seconds: number };
   'level:cleared': { level: number; bonus: number; noHit: boolean };

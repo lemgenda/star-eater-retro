@@ -1,4 +1,5 @@
 {
+  "active": false,
   "pilot": {
     "start": 0.5,
     "smoothing": 0.4,
@@ -7,6 +8,30 @@
     "killsPerHull": 12,
     "goodAccuracy": 0.6,
     "beamShotsPerSecond": 5
+  },
+  "budget": {
+    "start": 4,
+    "levels": 34,
+    "levelsForHalf": 12,
+    "perScore": 30,
+    "limits": [8, 60],
+    "tolerance": 1.5,
+    "pairs": [
+      { "kinds": ["ram", "beam"], "surcharge": 0.08 },
+      { "kinds": ["burst", "beam"], "surcharge": 0.05 }
+    ]
+  },
+  "points": { "perThreat": 16.3, "roundTo": 5 },
+  "bosses": {
+    "choices": 3,
+    "escorts": { "fromLevel": 165, "start": 2, "every": 30, "most": 6 }
+  },
+  "reinforcements": {
+    "threatDown": [0.75, 0.9],
+    "timeShare": 0.55,
+    "hullAbove": 0.65,
+    "extra": [0.25, 0.35],
+    "secondsPerThreat": 2
   },
   "threat": {
     "weights": { "hull": 1.0, "damage": 1.2, "pace": 0.8, "cunning": 0.8, "powers": 1.0 },

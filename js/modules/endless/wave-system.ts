@@ -6,7 +6,7 @@
 import { spawnCollectable } from '../collectables/collectable-effects.ts';
 import { stillHelps } from '../collectables/spawn-rules.ts';
 import { queuePopulation } from '../enemies/director.ts';
-import { endlessPopulation } from '../progression/level-planner.ts';
+import { wavePopulation } from './adaptive-level.ts';
 import { safePoint } from '../world/arena.ts';
 import type { System, World } from '../world/types.ts';
 
@@ -20,7 +20,7 @@ function dropSupplies(world: World): void {
 }
 
 function startWave(world: World, size: number): void {
-  world.run.plan = { ...world.run.plan, population: endlessPopulation(world.config, world.rng, size) };
+  world.run.plan = { ...world.run.plan, population: wavePopulation(world, size) };
   queuePopulation(world);
   world.events.enqueue('wave:started', { wave: world.run.progress + 1 });
 }

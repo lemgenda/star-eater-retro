@@ -156,6 +156,9 @@ export function connectRunNotices(events: EventBus<GameEvents>, world: World, o:
     events.on('wave:started', (e) => {
       o.say(t('mission.wave', { wave: e.wave }));
     }),
+    events.on('reinforcements:called', (e) => {
+      tell({ title: t('mission.reinforcements'), text: t('mission.reinforcements.text', { count: e.count }) });
+    }),
     events.on('powerup:unlocked', (e) => {
       const card = rewardCard(world, e.id, o.keys());
       o.show(card);

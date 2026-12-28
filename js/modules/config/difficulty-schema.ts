@@ -49,5 +49,56 @@ const pilotSchema = z.object({
   beamShotsPerSecond: positive,
 });
 
-export const difficultyFileSchema = z.object({ pilot: pilotSchema, threat: threatSchema });
+const attackKind = z.enum(['ram', 'burst', 'beam', 'dual']);
+
+const budgetSchema = z.object({
+  /**
+   * Threat of a level: `start`, plus a part of `levels` that grows ever more
+   * slowly (one half at `levelsForHalf`), plus `perScore` times the score of
+   * the player, which so still counts on the highest levels.
+   */
+  start: nonNegative,
+  levels: nonNegative,
+  levelsForHalf: positive,
+  perScore: nonNegative,
+  limits: z.tuple([positive, positive]).refine(([low, high]) => high >= low, { error: 'limits run backwards' }),
+  /** How far the enemies of a level may miss the budget. */
+  tolerance: positive,
+  /** Kinds that are stronger together: the share added to a level that has both. */
+  pairs: z.array(z.object({ kinds: z.tuple([attackKind, attackKind]), surcharge: fraction })),
+});
+
+/** Points for a destroyed enemy, by its threat. */
+const pointsSchema = z.object({ perThreat: positive, roundTo: z.int().min(1) });
+
+const bossesSchema = z.object({
+  /** How many of the best fitting groups the draw picks from. */
+  choices: z.int().min(1),
+  /** Smaller ships beside the bosses: `start` from `fromLevel`, one more every `every` levels. */
+  escorts: z.object({ fromLevel: z.int().min(1), start: z.int().min(0), every: z.int().min(1), most: z.int().min(0) }),
+});
+
+const reinforcementsSchema = z.object({
+  /** They come when this share of the threat is down, one share for each time ... */
+  threatDown: z.array(fraction),
+  /** ... in less than this share of the expected time ... */
+  timeShare: fraction,
+  /** ... with more than this share of the hull left. */
+  hullAbove: fraction,
+  /** Their threat as a share of that of a full field, drawn between the two. */
+  extra: z.tuple([fraction, fraction]).refine(([low, high]) => high >= low, { error: 'extra runs backwards' }),
+  /** The expected time of a level, for each point of threat. */
+  secondsPerThreat: positive,
+});
+
+export const difficultyFileSchema = z.object({
+  /** Whether Survival levels follow the player; off, they are those of the planner alone. */
+  active: z.boolean(),
+  pilot: pilotSchema,
+  budget: budgetSchema,
+  points: pointsSchema,
+  bosses: bossesSchema,
+  reinforcements: reinforcementsSchema,
+  threat: threatSchema,
+});
 export type DifficultyRules = z.infer<typeof difficultyFileSchema>;
