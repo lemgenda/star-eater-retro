@@ -111,8 +111,8 @@ background tiles, 26 collectables, 12 projectile sheets, eight enemy beams, four
 player beams, six ion bursts, two explosion strips, 13 boss effects, 48 HUD
 elements, four role icons, two mode icons, five mission icons, 25 hangar images,
 the 40 pictures of the cockpit (the background, 37 button images and two
-switches), the two shapes of the logo and the popup frame: 268 files. The other five are icons of later
-game modes.
+switches), the two shapes of the logo and the popup frame: 268 files. The other
+five are icons of later game modes.
 
 Files that nothing used were deleted on 2026-12-26 at the request of the owner,
 who has a copy. The git history keeps them too.
