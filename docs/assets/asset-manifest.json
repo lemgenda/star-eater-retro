@@ -1660,6 +1660,48 @@
       "notes": "The same as the original; credited in the game. See asset-provenance.json."
     },
     {
+      "id": "images.badge-icons.test-flask",
+      "name": "test flask",
+      "path": "assets/images/badge-icons/test-flask.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "menus-and-modals",
+      "subcategory": "achievement-badges",
+      "description": "Achievement badge icon: laboratory flask of the beta testers",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "unit": "viewBox"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 346,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-28. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "referenced",
+      "usageReferences": [],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "retro",
+        "modern",
+        "futuristic"
+      ],
+      "layer": "badge",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": "static",
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
       "id": "images.badge-icons.ufo",
       "name": "ufo",
       "path": "assets/images/badge-icons/ufo.svg",
@@ -17483,6 +17525,174 @@
       "notes": "The statement of the owner was not checked independently; no licence is recorded. Repaired on 2026-12-24 at the request of the owner: recut from the owner-supplied sheets in hud/uncut."
     },
     {
+      "id": "images.styles.futuristic.hud.role-icons.admin",
+      "name": "admin",
+      "path": "assets/images/styles/futuristic/hud/role-icons/admin.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "role-icons",
+      "description": "Futuristic style: sign of the role Admin, beside the rank",
+      "dimensions": {
+        "width": 128,
+        "height": 128,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 4036,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-28. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/role-icon.css"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.futuristic.hud.role-icons.moderator",
+      "name": "moderator",
+      "path": "assets/images/styles/futuristic/hud/role-icons/moderator.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "role-icons",
+      "description": "Futuristic style: sign of the role Moderator, beside the rank",
+      "dimensions": {
+        "width": 128,
+        "height": 128,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 3898,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-28. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/role-icon.css"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.futuristic.hud.role-icons.player",
+      "name": "player",
+      "path": "assets/images/styles/futuristic/hud/role-icons/player.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "role-icons",
+      "description": "Futuristic style: sign of the role Player, beside the rank",
+      "dimensions": {
+        "width": 128,
+        "height": 128,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 3244,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-28. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/role-icon.css"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.futuristic.hud.role-icons.tester",
+      "name": "tester",
+      "path": "assets/images/styles/futuristic/hud/role-icons/tester.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "role-icons",
+      "description": "Futuristic style: sign of the role Beta Tester, beside the rank",
+      "dimensions": {
+        "width": 128,
+        "height": 128,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 3850,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-28. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/role-icon.css"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
       "id": "images.styles.modern.background.spawnable-objects.alien-ocean-planet",
       "name": "alien ocean planet",
       "path": "assets/images/styles/modern/background/spawnable-objects/alien-ocean-planet.webp",
@@ -24025,6 +24235,174 @@
       "usageReferences": [
         "css/components/icons-modern.css",
         "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.modern.hud.role-icons.admin",
+      "name": "admin",
+      "path": "assets/images/styles/modern/hud/role-icons/admin.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "role-icons",
+      "description": "Modern style: sign of the role Admin, beside the rank",
+      "dimensions": {
+        "width": 24,
+        "height": 24,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 165,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-28. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/role-icon.css"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.modern.hud.role-icons.moderator",
+      "name": "moderator",
+      "path": "assets/images/styles/modern/hud/role-icons/moderator.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "role-icons",
+      "description": "Modern style: sign of the role Moderator, beside the rank",
+      "dimensions": {
+        "width": 24,
+        "height": 24,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 247,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-28. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/role-icon.css"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.modern.hud.role-icons.player",
+      "name": "player",
+      "path": "assets/images/styles/modern/hud/role-icons/player.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "role-icons",
+      "description": "Modern style: sign of the role Player, beside the rank",
+      "dimensions": {
+        "width": 24,
+        "height": 24,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 104,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-28. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/role-icon.css"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.modern.hud.role-icons.tester",
+      "name": "tester",
+      "path": "assets/images/styles/modern/hud/role-icons/tester.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "role-icons",
+      "description": "Modern style: sign of the role Beta Tester, beside the rank",
+      "dimensions": {
+        "width": 24,
+        "height": 24,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 259,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-28. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/role-icon.css"
       ],
       "gameModes": [
         "campaign",

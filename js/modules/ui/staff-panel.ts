@@ -6,7 +6,8 @@
  * second factor is entered, only its page is there.
  */
 import type { AccountToken } from '../../../shared/account-tokens.ts';
-import type { Me, Role, StaffUser, StaffUserDetail } from '../../../shared/accounts-contract.ts';
+import type { Me, StaffUser, StaffUserDetail } from '../../../shared/accounts-contract.ts';
+import { isStaffRole, ROLES, type Role } from '../../../shared/roles.ts';
 import { GIVEN_RANKS, type GivenRank } from '../../../shared/pilot-rank.ts';
 import { AccountsError } from '../accounts/api-transport.ts';
 import type { StaffApi } from '../accounts/staff-api.ts';
@@ -17,6 +18,8 @@ import { HoloPages } from './holo/holo-pages.ts';
 import { getLocale, t } from './i18n.ts';
 import type { ItemPictures } from './item-pictures.ts';
 import type { ModalController } from './modal-controller.ts';
+import { standingName } from './standing-name.ts';
+import { StaffBetaView } from './staff-beta-view.ts';
 import { StaffGiftView, tokenName } from './staff-gift-view.ts';
 import { StaffMfaView } from './staff-mfa-view.ts';
 import { detach } from '../core/detach.ts';
@@ -25,7 +28,7 @@ const formatDate = (ms: number): string => new Intl.DateTimeFormat(getLocale(), 
 const formatDateTime = (ms: number): string =>
   new Intl.DateTimeFormat(getLocale(), { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(ms));
 
-const isRole = (value: string): value is Role => value === 'player' || value === 'moderator' || value === 'admin';
+const isRole = (value: string): value is Role => ROLES.some((role) => role === value);
 
 /** The rank picked in the form; its empty choice is the earned rank. */
 const pickedRank = (value: string): GivenRank | null => GIVEN_RANKS.find((rank) => rank === value) ?? null;
@@ -37,7 +40,10 @@ export class StaffPanel {
   readonly #mfa: StaffMfaView;
   readonly #gifts: StaffGiftView;
   readonly #sandbox = byId('staff-sandbox', HTMLAnchorElement);
-  readonly #pages = new HoloPages(this.dialog);
+  readonly #pages = new HoloPages(this.dialog, (tab) => {
+    if (tab.id === 'staff-tab-beta') this.#beta.load();
+  });
+  readonly #beta: StaffBetaView;
   readonly #security = byId('staff-tab-security', HTMLButtonElement);
   #current: StaffUserDetail | null = null;
   #isAdmin = false;
@@ -52,6 +58,9 @@ export class StaffPanel {
     });
     this.#gifts = new StaffGiftView(pictures, (token) => {
       detach(this.#guard('staff-gift-error', () => this.#give(token)), 'staff.actionRejected');
+    });
+    this.#beta = new StaffBetaView(api, this.#pages, (errorId, action) => {
+      detach(this.#guard(errorId, action), 'staff.actionRejected');
     });
     this.#form('staff-search-form', 'staff-search-error', async () => {
       const users = await this.#api.users(byId('staff-query', HTMLInputElement).value);
@@ -174,7 +183,7 @@ export class StaffPanel {
     pick.className = 'holo-go';
     pick.append(
       make('span', user.nickname ?? t('staff.noNickname')),
-      make('small', `${t(`auth.tier.${user.tier}`)}, ${t(`staff.status.${user.status}`)}`),
+      make('small', `${standingName(user)}, ${t(`staff.status.${user.status}`)}`),
     );
     pick.addEventListener('click', () => {
       detach(this.#guard('staff-search-error', async () => {
@@ -198,7 +207,7 @@ export class StaffPanel {
     const email = detail.email === null ? '' : ` ${detail.email}.`;
     setText(
       byId('staff-detail-meta', HTMLElement),
-      `${t(`auth.tier.${detail.tier}`)}, ${t(`staff.status.${detail.status}`)}. ${t('staff.joined', { date: formatDate(detail.createdAt) })}${email}`,
+      `${standingName(detail)}, ${t(`staff.status.${detail.status}`)}. ${t('staff.joined', { date: formatDate(detail.createdAt) })}${email}`,
     );
     const ban = detail.ban;
     setText(
@@ -217,7 +226,7 @@ export class StaffPanel {
     this.#gifts.show(name, this.#isAdmin && takesGifts ? detail.tokens : null);
     byId('staff-rank', HTMLSelectElement).value = detail.givenRank ?? '';
     byId('staff-role', HTMLSelectElement).value = detail.role;
-    byId('staff-reset-mfa', HTMLButtonElement).hidden = detail.role === 'player';
+    byId('staff-reset-mfa', HTMLButtonElement).hidden = !isStaffRole(detail.role);
     byId('staff-scores', HTMLUListElement).replaceChildren(...detail.scores.map((s) => this.#scoreItem(s)));
   }
 

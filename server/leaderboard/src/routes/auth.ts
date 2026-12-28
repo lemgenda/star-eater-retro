@@ -16,6 +16,7 @@ import {
   setupRequestSchema,
 } from '../../../../shared/accounts-contract.ts';
 import { checkEmailSend, checkLogin, recordAttempt } from '../accounts/auth-limits.ts';
+import { findApplicationByEmail } from '../accounts/beta-applications.ts';
 import { activeBan, liftBan } from '../accounts/bans.ts';
 import { noticeEmail } from '../accounts/email-templates.ts';
 import { consumeEmailToken, peekEmailToken } from '../accounts/email-tokens.ts';
@@ -111,7 +112,11 @@ export async function useLink(ctx: AuthContext): Promise<Response> {
   const kind = body.purpose === 'setup' ? 'setup' : 'full';
   const issued = await createSession(ctx.deps.db, user.id, kind, now, userAgent(ctx.request));
   const cookie = { 'set-cookie': sessionCookie(issued.secret, issued.session.expiresAt, now) };
-  if (kind === 'setup') return json({ next: 'setup', needsConsent: !(await hasConsents(ctx.deps.db, user.id)) }, 200, cookie);
+  if (kind === 'setup') {
+    const nickname = (await findApplicationByEmail(ctx.deps.db, user.email_hash))?.nickname;
+    const held = user.role === 'tester' && nickname !== undefined ? { nickname } : {};
+    return json({ next: 'setup', needsConsent: !(await hasConsents(ctx.deps.db, user.id)), ...held }, 200, cookie);
+  }
   return json(meOf(user), 200, cookie);
 }
 
@@ -126,7 +131,9 @@ export async function setup(ctx: AuthContext): Promise<Response> {
     throw new HttpError(400, 'badRequest', 'Confirm the sign-up consents');
   }
   if (isBlocked(body.nickname)) throw new HttpError(400, 'nicknameRejected', 'Choose another nickname');
-  if (!(await nicknameAvailable(ctx.deps.db, body.nickname, session.userId, now))) {
+  const user = await getUser(ctx.deps.db, session.userId);
+  if (user === null) throw linkInvalid();
+  if (!(await nicknameAvailable(ctx.deps.db, { nickname: body.nickname, userId: user.id, emailHash: user.email_hash }, now))) {
     throw new HttpError(409, 'conflict', 'That nickname is taken');
   }
   const passwordHash = await hashPassword(body.password, ctx.accounts.passwordIterations);
@@ -224,6 +231,13 @@ export async function logout(ctx: AuthContext): Promise<Response> {
 /** GET /me: the signed-in account, its tier and rights. */
 export async function me(ctx: AuthContext): Promise<Response> {
   return json(meOf((await requireUser(ctx)).user));
+}
+
+/** POST /me/tester-notice: the player saw that they became a beta tester. */
+export async function seeTesterNotice(ctx: AuthContext): Promise<Response> {
+  const { user } = await requireUser(ctx);
+  await ctx.deps.db.prepare('UPDATE users SET tester_notice = 0 WHERE id = ?').bind(user.id).run();
+  return json(meOf({ ...user, tester_notice: 0 }));
 }
 
 /** POST /auth/email-change: confirm a new address from its link; the old one is told. */

@@ -3,8 +3,10 @@
  * value, the words for screen readers and the places (css/components/hud-layout.css);
  * this layer reads them and paints.
  */
+import { ROLES } from '../../../shared/roles.ts';
 import type { RetroHudIcon } from './retro-hud-icons.ts';
 import { blocks, gauge, hudFont, HUD_PIXEL, HUD_SLOT, icon, label, plate, rankSign, slots, stripes, type Box } from './retro-hud-parts.ts';
+import { roleSign } from './retro-role-signs.ts';
 
 const HUD_SELECTOR = '.hud-item, .power, .boss-bar';
 const TEXT = '#f5f5f5';
@@ -132,7 +134,9 @@ export class RetroHudLayer {
         const { count, tone } = rankSign(item);
         plate(ctx, box, tone);
         stripes(ctx, box.x + box.h * 0.5, middle, count, tone);
-        label(ctx, shownText(item, '.hud-value') ?? '', inset(box, box.h * 0.9, 4), size, TEXT);
+        const role = ROLES.find((name) => name === item.querySelector<HTMLElement>('.role-icon')?.dataset['role']);
+        if (role !== undefined) roleSign(ctx, role, box.x + box.h * 1.25, middle, unit);
+        label(ctx, shownText(item, '.hud-value') ?? '', inset(box, box.h * (role === undefined ? 0.9 : 1.7), 4), size, TEXT);
         break;
       }
       case 'lives': {

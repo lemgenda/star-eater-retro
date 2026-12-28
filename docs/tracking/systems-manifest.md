@@ -253,6 +253,7 @@ Every field is a running maximum; practice runs never write it.
 | `veteran`             | 30-day play streak                   | no     |
 | `untouchable`         | one flawless Survival sector         | yes    |
 | `hoarder`             | hold 5 save and 5 load tokens        | yes    |
+| `testPilot`           | be a beta tester                     | yes    |
 
 ### 3.2 Statistics Keys
 

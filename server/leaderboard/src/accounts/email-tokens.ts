@@ -1,7 +1,7 @@
 /**
  * Single-use email links (design Section 4): setup, login, reset and email
  * change. The link carries a random secret; the table keeps its hash. A
- * token is consumed atomically on first use and expires after 15 minutes.
+ * token is consumed atomically on first use and expires after 15 minutes, for an accepted beta tester after 7 days.
  */
 import { EMAIL_LINK_TTL_MS, type EmailTokenPurpose } from '../../../../shared/accounts-contract.ts';
 import type { SqlDatabase } from '../env.ts';
@@ -20,13 +20,14 @@ export async function issueEmailToken(
   purpose: EmailTokenPurpose,
   now: number,
   newEmail: string | null = null,
+  ttlMs: number = EMAIL_LINK_TTL_MS,
 ): Promise<string> {
   const secret = newSecret();
   await db.batch([
     db.prepare('DELETE FROM email_tokens WHERE user_id = ? AND purpose = ? AND used_at IS NULL').bind(userId, purpose),
     db
       .prepare('INSERT INTO email_tokens (token_hash, user_id, purpose, new_email, expires_at) VALUES (?, ?, ?, ?, ?)')
-      .bind(await sha256Hex(secret), userId, purpose, newEmail, now + EMAIL_LINK_TTL_MS),
+      .bind(await sha256Hex(secret), userId, purpose, newEmail, now + ttlMs),
   ]);
   return secret;
 }

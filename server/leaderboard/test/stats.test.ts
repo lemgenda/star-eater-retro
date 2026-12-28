@@ -31,6 +31,13 @@ describe('stat reports', () => {
     expect(mine.achievements.map((a) => a.id)).toEqual(['firstBlood']);
   });
 
+  it('awards Test Pilot to a beta tester, who keeps it after the test', async () => {
+    h.db.raw.run('UPDATE users SET tester_since = 1');
+    expect((await myStats()).achievements.map((a) => a.id)).toEqual(['testPilot']);
+    h.db.raw.run('UPDATE users SET tester_since = NULL');
+    expect((await myStats()).achievements.map((a) => a.id)).toEqual(['testPilot']);
+  });
+
   it('keeps the per-mode collectable and perk stats apart', async () => {
     await report(10, { 'pickups.greenStar': 2, 'campaign.pickups.greenStar': 1, 'endless.pickups.greenStar': 1, 'endless.perks.magnet': 1 });
     expect((await myStats()).stats).toMatchObject({

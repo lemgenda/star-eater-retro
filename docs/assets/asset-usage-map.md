@@ -105,14 +105,14 @@ of the game itself.
 
 ## Futuristic images that the game does not show
 
-`assets/images/styles/futuristic/` holds 269 files. The game loads the six
+`assets/images/styles/futuristic/` holds 273 files. The game loads the six
 chassis sheets, the 21 boss and enemy sprites, the 18 space objects, the 25
 background tiles, 26 collectables, 12 projectile sheets, eight enemy beams, four
 player beams, six ion bursts, two explosion strips, 13 boss effects, 48 HUD
-elements, two mode icons, five mission icons, 25 hangar images, the 40 pictures
-of the cockpit (the background, 37 button images and two switches), the two shapes
-of the logo and the popup frame: 264 files. The other five are icons of later
-game modes.
+elements, four role icons, two mode icons, five mission icons, 25 hangar images,
+the 40 pictures of the cockpit (the background, 37 button images and two
+switches), the two shapes of the logo and the popup frame: 268 files. The other
+five are icons of later game modes.
 
 Files that nothing used were deleted on 2026-12-26 at the request of the owner,
 who has a copy. The git history keeps them too.
@@ -152,11 +152,12 @@ in place pending owner confirmation.
 
 ## Achievement badge icons
 
-- The 32-file set under `assets/images/badge-icons/` is loaded by
+- The 33-file set under `assets/images/badge-icons/` is loaded by
   the eager Vite glob in `js/modules/ui/stats-panel.ts`. The stats panel
   maps an achievement icon ID to its SVG URL and displays it as an image.
-- They are icons by Delapouite from Game-icons.net (CC BY 3.0), compared with
-  the originals on 2026-12-26 and credited in the game.
+- All but the flask of the beta testers, drawn here, are icons by Delapouite
+  from Game-icons.net (CC BY 3.0), compared with the originals on 2026-12-26 and
+  credited in the game.
 
 ## Futuristic player ship sheets
 
@@ -191,6 +192,9 @@ in place pending owner confirmation.
   elements on the panels, counters, meters, dials and buttons of the Futuristic
   style; `js/modules/ui/modern-hud-icons.ts` swaps the
   HUD icons per style.
+- `futuristic/hud/role-icons/` and `modern/hud/role-icons/` hold the signs of
+  the roles, shown beside the rank by `css/components/role-icon.css`; Retro
+  paints them from `js/modules/render/retro-role-signs.ts`.
 - The icons of the console are mapped by `css/components/icons-modern.css` in
   Modern and `css/components/cockpit-futuristic-buttons.css` in Futuristic.
 - The logo of the start screen comes from

@@ -165,6 +165,12 @@ describe('AuthDialogs', () => {
     });
   });
 
+  it('offers an accepted beta tester the nickname of the application', async () => {
+    const backend = new FakeBackend().on('POST', '/auth/link', { next: 'setup', needsConsent: true, nickname: 'NovaKid' });
+    await make(backend).dialogs.handleLink({ purpose: 'setup', token: SECRET });
+    expect(byId('setup-nickname', HTMLInputElement).value).toBe('NovaKid');
+  });
+
   it('signs in from a login link, resets a password and confirms an email change', async () => {
     const backend = new FakeBackend()
       .on('POST', '/auth/link', me())
@@ -423,6 +429,21 @@ describe('AccountBar', () => {
     });
     bar.render();
     expect(changes).toEqual([moderator]);
+  });
+
+  it('tells a new beta tester once, after the player read it', async () => {
+    const tester = me({ role: 'tester', tier: 'ace', rights: [], testerNotice: true });
+    const backend = new FakeBackend().on('GET', '/me', tester).on('POST', '/me/tester-notice', { ...tester, testerNotice: false });
+    withFetch(backend);
+    await new AccountBar('https://lb.test', new ModalController(), look).start();
+    expect(text('intro-account')).toContain('Beta Tester');
+    expect(isOpen('dlg-auth-message')).toBe(true);
+    expect(text('auth-message')).toContain('Welcome to the beta test!');
+    expect(backend.sent('POST', '/me/tester-notice')).toHaveLength(0);
+    byId('dlg-auth-message', HTMLDialogElement).close();
+    await vi.waitFor(() => {
+      expect(backend.sent('POST', '/me/tester-notice')).toHaveLength(1);
+    });
   });
 
   it('loads the staff tools at the first click and opens them', async () => {

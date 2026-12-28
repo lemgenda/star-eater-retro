@@ -12,6 +12,7 @@ import { BestScoreBadge, type BestScoreBoard } from '../../js/modules/ui/best-sc
 import { byId } from '../../js/modules/ui/dom.ts';
 import { setLocale } from '../../js/modules/ui/i18n.ts';
 import { ModalController } from '../../js/modules/ui/modal-controller.ts';
+import type { Standing } from '../../js/modules/ui/pilot-tag.ts';
 import { overStatus, RunEndDialogs, type RunEndSession } from '../../js/modules/ui/run-end-dialogs.ts';
 import { WarpPrompt } from '../../js/modules/ui/warp-prompt.ts';
 import { installDialogs, loadIndexHtml } from '../helpers/dom-doubles.ts';
@@ -181,7 +182,7 @@ describe('BestScoreBadge', () => {
   const node = (): HTMLElement => byId('global-best', HTMLElement);
   const number = (): HTMLElement => byId('global-best-number', HTMLElement);
   const holder = (): HTMLElement => byId('best-holder', HTMLElement);
-  const rookie = (): 'rookie' => 'rookie';
+  const rookie = (): Standing => ({ rank: 'rookie', role: null });
 
   it('shows the shared top score when online', async () => {
     const board: BestScoreBoard = { online: true, board: () => Promise.resolve([entry]) };
@@ -198,19 +199,21 @@ describe('BestScoreBadge', () => {
     expect(node().textContent).toBe('No scores yet');
     expect(number().textContent).toBe('0');
     expect(holder().hidden).toBe(true);
-    await new BestScoreBadge(node(), number(), { online: true, board: () => Promise.resolve([]) }, () => local, () => 'ace').update();
+    await new BestScoreBadge(node(), number(), { online: true, board: () => Promise.resolve([]) }, () => local, () => ({ rank: 'ace', role: 'tester' })).update();
     expect(node().textContent).toBe('120 by ME');
     expect(holder().dataset['rank']).toBe('ace');
+    expect(byId('best-holder-role', HTMLElement).dataset['role']).toBe('tester');
     const failing = { online: true, board: () => Promise.reject(new LeaderboardError('offline', 'down')) };
     await new BestScoreBadge(node(), number(), failing, () => local, rookie).update();
     expect(node().textContent).toBe('120 by ME');
     expect(logRecords.map((r) => r.event)).toContain('best.boardUnavailable');
   });
 
-  it('shows the rank the Worker sends, whatever this device thinks', async () => {
-    const board: BestScoreBoard = { online: true, board: () => Promise.resolve([{ ...entry, pilotRank: 'veteran' }]) };
+  it('shows the rank and the role the Worker sends, whatever this device thinks', async () => {
+    const board: BestScoreBoard = { online: true, board: () => Promise.resolve([{ ...entry, pilotRank: 'veteran', pilotRole: 'admin' }]) };
     await new BestScoreBadge(node(), number(), board, () => local, rookie).update();
     expect(holder().dataset['rank']).toBe('veteran');
+    expect(byId('best-holder-role', HTMLElement).dataset['role']).toBe('admin');
   });
 
   it('writes the record in words on the right screen and says whether the server answers', async () => {

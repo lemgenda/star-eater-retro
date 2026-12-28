@@ -33,10 +33,11 @@ export async function anonymiseAccount({ db, studio }: Pick<Deps, 'db' | 'studio
   await studio?.clear(userId, null);
   await db.batch([
     ...PERSONAL_TABLES.map((table) => db.prepare(`DELETE FROM ${table} WHERE user_id = ?`).bind(userId)),
+    db.prepare('DELETE FROM beta_applications WHERE email_hash = (SELECT email_hash FROM users WHERE id = ?)').bind(userId),
     db.prepare('UPDATE scores SET name = ? WHERE user_id = ?').bind(DELETED_NAME, userId),
     db
       .prepare(
-        "UPDATE users SET email = '', email_hash = ?, nickname = NULL, password_hash = NULL, nickname_changed_at = NULL, status = 'deleted', updated_at = ? WHERE id = ?",
+        "UPDATE users SET email = '', email_hash = ?, nickname = NULL, password_hash = NULL, nickname_changed_at = NULL, tester_since = NULL, status = 'deleted', updated_at = ? WHERE id = ?",
       )
       .bind(`deleted:${userId}`, now, userId),
   ]);

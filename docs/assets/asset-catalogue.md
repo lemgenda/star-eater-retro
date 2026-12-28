@@ -4,7 +4,7 @@
 
 Generated from `asset-manifest.json` (snapshot 2026-12-28). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
 
-**600 files · 32339.8 KiB total.**
+**609 files · 32355.5 KiB total.**
 
 ## Animation and Particle Definitions
 
@@ -376,7 +376,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-28). This catalogue is a 
 
 ## HUD and Gameplay UI
 
-126 files · 1251.4 KiB.
+134 files · 1266.9 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
@@ -457,6 +457,10 @@ Generated from `asset-manifest.json` (snapshot 2026-12-28). This catalogue is a 
 | `assets/images/styles/futuristic/hud/hud-icons/rookie-icon.webp` | 256 × 253 | 11.0 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-icons/survival-hud.webp` | 256 × 256 | 21.2 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-icons/veteran-icon.webp` | 256 × 253 | 21.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/role-icons/admin.webp` | 128 × 128 | 3.9 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/role-icons/moderator.webp` | 128 × 128 | 3.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/role-icons/player.webp` | 128 × 128 | 3.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/hud/role-icons/tester.webp` | 128 × 128 | 3.8 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/hud/hud-controls-pause.svg` | not measured | 0.5 KiB | CC-BY-4.0 | active | keep |
 | `assets/images/styles/modern/hud/hud-controls-sound-off.svg` | not measured | 0.5 KiB | CC-BY-4.0 | active | keep |
 | `assets/images/styles/modern/hud/hud-controls-sound-on.svg` | not measured | 1.3 KiB | CC-BY-4.0 | active | keep |
@@ -506,10 +510,14 @@ Generated from `asset-manifest.json` (snapshot 2026-12-28). This catalogue is a 
 | `assets/images/styles/modern/hud/icon-buttons/profile.svg` | 24 × 24 | 0.4 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/register.svg` | 24 × 24 | 0.4 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/hud/icon-buttons/survival.svg` | 512 × 512 | 1.7 KiB | CC-BY-3.0 | active | keep |
+| `assets/images/styles/modern/hud/role-icons/admin.svg` | 24 × 24 | 0.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/hud/role-icons/moderator.svg` | 24 × 24 | 0.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/hud/role-icons/player.svg` | 24 × 24 | 0.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/hud/role-icons/tester.svg` | 24 × 24 | 0.3 KiB | Not recorded | active | needs-licence |
 
 ## Menus and Modals
 
-129 files · 15161.1 KiB.
+130 files · 15161.5 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
@@ -543,6 +551,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-28). This catalogue is a 
 | `assets/images/badge-icons/space-shuttle.svg` | 512 × 512 | 3.2 KiB | CC-BY-3.0 | referenced | keep |
 | `assets/images/badge-icons/spaceship.svg` | 512 × 512 | 1.0 KiB | CC-BY-3.0 | referenced | keep |
 | `assets/images/badge-icons/starfighter.svg` | 512 × 512 | 1.5 KiB | CC-BY-3.0 | referenced | keep |
+| `assets/images/badge-icons/test-flask.svg` | 512 × 512 | 0.3 KiB | Not recorded | referenced | needs-licence |
 | `assets/images/badge-icons/ufo.svg` | 512 × 512 | 3.5 KiB | CC-BY-3.0 | referenced | keep |
 | `assets/images/badge-icons/ursa-major.svg` | 512 × 512 | 1.2 KiB | CC-BY-3.0 | referenced | keep |
 | `assets/images/styles/futuristic/cockpit/buttons/admin-settings-hover.webp` | 192 × 192 | 4.9 KiB | Not recorded | active | needs-licence |

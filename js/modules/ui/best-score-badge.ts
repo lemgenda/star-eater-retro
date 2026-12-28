@@ -5,14 +5,13 @@
  * the number alone (css/components/rank-tag.css). The right screen of the
  * cockpit shows score, rank and name in words.
  */
-import type { PilotRank } from '../../../shared/pilot-rank.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import { LeaderboardError } from '../leaderboard/leaderboard-port.ts';
 import type { LeaderboardService } from '../leaderboard/leaderboard-service.ts';
 import type { LocalScore } from '../persistence/high-scores.ts';
 import { byId, setText } from './dom.ts';
 import { t } from './i18n.ts';
-import { showHolderTag } from './pilot-tag.ts';
+import { showHolderTag, type Standing } from './pilot-tag.ts';
 
 export type BestScoreBoard = Pick<LeaderboardService, 'online' | 'board'>;
 
@@ -21,20 +20,20 @@ export class BestScoreBadge {
   readonly #number: HTMLElement;
   readonly #board: BestScoreBoard;
   readonly #deviceBest: () => LocalScore | null;
-  readonly #rankOf: (name: string) => PilotRank;
+  readonly #standingOf: (name: string) => Standing;
   readonly #answered: (reached: boolean) => void;
-  #shown: { readonly best: Pick<LocalScore, 'score' | 'name'>; readonly rank: PilotRank } | null = null;
+  #shown: { readonly best: Pick<LocalScore, 'score' | 'name'>; readonly standing: Standing } | null = null;
 
   /**
-   * `rankOf` answers for scores that come without a rank: this device's, or an
+   * `standingOf` answers for scores that come without a rank: this device's, or an
    * older Worker's. `answered` hears whether the server could be reached.
    */
-  constructor(node: HTMLElement, number: HTMLElement, board: BestScoreBoard, deviceBest: () => LocalScore | null, rankOf: (name: string) => PilotRank, answered: (reached: boolean) => void = () => undefined) {
+  constructor(node: HTMLElement, number: HTMLElement, board: BestScoreBoard, deviceBest: () => LocalScore | null, standingOf: (name: string) => Standing, answered: (reached: boolean) => void = () => undefined) {
     this.#node = node;
     this.#number = number;
     this.#board = board;
     this.#deviceBest = deviceBest;
-    this.#rankOf = rankOf;
+    this.#standingOf = standingOf;
     this.#answered = answered;
     // The text is dynamic from now on: a language change must not reset it.
     node.removeAttribute('data-i18n');
@@ -49,7 +48,7 @@ export class BestScoreBadge {
       const [top] = await this.#board.board('campaign', 1);
       this.#answered(true);
       if (top === undefined) this.#showDevice();
-      else this.#show(top, top.pilotRank);
+      else this.#show(top, top.pilotRank === undefined ? undefined : { rank: top.pilotRank, role: top.pilotRole ?? null });
     } catch (error) {
       if (!(error instanceof LeaderboardError)) throw error;
       logger.info('best.boardUnavailable', errorContext(error));
@@ -68,12 +67,12 @@ export class BestScoreBadge {
     setText(this.#node, shown === null ? t('hud.bestNone') : t('hud.bestBy', { score: shown.best.score, name: shown.best.name }));
     setText(this.#number, (shown?.best.score ?? 0).toString());
     setText(byId('cockpit-best', HTMLElement), shown === null ? '' : t('console.best', { score: shown.best.score }));
-    setText(byId('cockpit-holder', HTMLElement), shown === null ? '' : t('console.pilotName', { rank: t(`rank.${shown.rank}`), name: shown.best.name }));
-    showHolderTag(shown === null ? null : { name: shown.best.name, rank: shown.rank });
+    setText(byId('cockpit-holder', HTMLElement), shown === null ? '' : t('console.pilotName', { rank: t(`rank.${shown.standing.rank}`), name: shown.best.name }));
+    showHolderTag(shown === null ? null : { name: shown.best.name, standing: shown.standing });
   }
 
-  #show(best: Pick<LocalScore, 'score' | 'name'> | null, rank?: PilotRank): void {
-    this.#shown = best === null ? null : { best, rank: rank ?? this.#rankOf(best.name) };
+  #show(best: Pick<LocalScore, 'score' | 'name'> | null, standing?: Standing): void {
+    this.#shown = best === null ? null : { best, standing: standing ?? this.#standingOf(best.name) };
     this.render();
   }
 }

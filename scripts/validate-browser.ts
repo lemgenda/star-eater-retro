@@ -23,6 +23,7 @@ import { join, relative } from 'node:path';
 import { tmpdir } from 'node:os';
 import type { AxeResults } from 'axe-core';
 import { chromium, type Browser, type BrowserContext, type Page } from 'playwright';
+import { CAMERA_SCREEN, checkCameraCutout } from './camera-cutout.ts';
 import { build, createServer, preview } from 'vite';
 import { stringsEn } from '../js/modules/ui/strings-en.ts';
 import { stringsHr } from '../js/modules/ui/strings-hr.ts';
@@ -51,7 +52,7 @@ const AXE = join(root, 'node_modules', 'axe-core', 'axe.min.js');
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 /** The scenes have a check of their own (`scripts/cut-scenes.ts`); everywhere else they would only take time. */
 const NO_SCENES = '?cutscenes=off';
-const DOCS = ['manual.html', 'manual-hr.html', 'legal.html', 'legal-hr.html', 'src/docs/game-spec.html', 'src/docs/game-spec-hr.html'];
+const DOCS = ['manual.html', 'manual-hr.html', 'legal.html', 'legal-hr.html', 'beta.html', 'beta-hr.html', 'src/docs/game-spec.html', 'src/docs/game-spec-hr.html'];
 const INTRO_DIALOGS = [
   ['#intro-rules', '#dlg-rules'],
   ['#intro-scores', '#dlg-scores'],
@@ -1870,6 +1871,18 @@ async function stage1(browser: Browser, page: Page, origin: string, locale: stri
   record('Detached overlays remain safe during rendering', detached.layers === 0 && detached.dialogs === 0, await shoot(page, 'detached-overlays-safe'), detached);
 
   await stage1Touch(browser, origin, locale, label, shoot, record);
+  await cameraCutout(browser, origin, locale, label);
+}
+
+/** Windows as wide as the screen leave room for the camera of an iPhone. */
+async function cameraCutout(browser: Browser, origin: string, locale: string, label: string): Promise<void> {
+  const context = await browser.newContext({ locale, timezoneId: NEUTRAL_ZONE, viewport: CAMERA_SCREEN, isMobile: true, hasTouch: true });
+  try {
+    await mockAceAccount(context, locale);
+    for (const fault of await checkCameraCutout(context, origin + NO_SCENES)) problems.push(`${label}: ${fault}`);
+  } finally {
+    await context.close();
+  }
 }
 
 /** On the narrowest phone a notice keeps clear of the radar and the pause button beside it. */

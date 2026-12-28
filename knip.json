@@ -2,6 +2,7 @@
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": [
     "js/above-the-fold.ts",
+    "js/beta.ts",
     "js/modules/audio/music/tick-worker.ts",
     "js/modules/audio/sfx/sound-worker.ts",
     "server/leaderboard/src/worker.ts",

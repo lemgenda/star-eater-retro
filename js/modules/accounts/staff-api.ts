@@ -13,10 +13,11 @@ import {
   staffUserListSchema,
   type AuditEntry,
   type MfaStatus,
-  type Role,
   type StaffUser,
   type StaffUserDetail,
 } from '../../../shared/accounts-contract.ts';
+import type { Role } from '../../../shared/roles.ts';
+import { betaDetailSchema, betaListSchema, type BetaDecision, type BetaDetail, type BetaList, type BetaListing } from '../../../shared/beta-contract.ts';
 import type { AccountToken } from '../../../shared/account-tokens.ts';
 import type { ApiTransport } from './api-transport.ts';
 import type { PasswordProver } from './password-proof-client.ts';
@@ -25,6 +26,7 @@ import type { Locale } from '../../../shared/locales.ts';
 
 export type SecondFactor = { readonly code: string } | { readonly recoveryCode: string };
 
+const application = (id: string): string => `/admin/beta/${encodeURIComponent(id)}`;
 const user = (id: string): string => `/admin/users/${encodeURIComponent(id)}`;
 
 export class StaffApi {
@@ -100,6 +102,23 @@ export class StaffApi {
 
   async invite(email: string, locale: Locale): Promise<void> {
     await this.#t.step('/admin/users', { email, locale });
+  }
+
+  applications(list: BetaList): Promise<BetaListing> {
+    return this.#t.request(`/admin/beta?list=${list}`, betaListSchema);
+  }
+
+  application(id: string): Promise<BetaDetail> {
+    return this.#t.request(application(id), betaDetailSchema);
+  }
+
+  decideApplication(id: string, decision: BetaDecision): Promise<BetaDetail> {
+    return this.#t.request(`${application(id)}/decision`, betaDetailSchema, { decision });
+  }
+
+  /** Send the email with the decision again. */
+  mailApplication(id: string): Promise<BetaDetail> {
+    return this.#t.request(`${application(id)}/mail`, betaDetailSchema, {});
   }
 
   async audit(): Promise<AuditEntry[]> {

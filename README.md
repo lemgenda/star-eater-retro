@@ -40,6 +40,136 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.110.1] - 2026-12-28
+
+#### Pathologies & Remediations (v0.110.1)
+
+- **[PATHOLOGY-NEW] Nothing Could Be Tapped on an iPad**
+  (`js/modules/app/landscape-play.ts`, `js/modules/core/safari-engine.ts`)
+  - **Symptom / Recognition**: on an iPad of the 9th generation (iPadOS 26.5,
+    Safari) every tap on the start screen showed the empty play field for a
+    moment, then the start screen again. A window that a button had opened was
+    gone or could not be used.
+  - **Root Cause**: every tap on a touch screen asks for the full screen.
+    Safari on iPad has one, but lays the page over every open `dialog` there.
+    Measured in WebKit: with the window still open,
+    `document.elementFromPoint` on its button gave `BODY`; Chromium gave
+    `BUTTON`. Safari on iPhone has no full screen for a page, so it was safe.
+  - **Remediation**: `browserScreen.canFill` and `canLock` say no on the engine
+    of Safari (`onSafariEngine`), so the game never asks there. An iPad shows
+    the prompt to turn the device, as an iPhone does.
+  - **Verification**: `tests/dom/landscape-play.test.ts`, "the full screen of
+    the browser".
+- **[PATHOLOGY-NEW] Critical Advisory for the W3C Checker**
+  (`package.json`)
+  - **Symptom / Recognition**: `npm audit` failed with GHSA-h42g-x9f9-rgvr
+    (critical) in `vnu-jar` below 26.12.22, which stopped every pull request.
+  - **Root Cause**: the checker, run as a service, could be made to run foreign
+    code by a schema in a request. The project runs it from the command line on
+    its own pages only, and it is not part of the site.
+  - **Remediation**: `vnu-jar` 26.12.12 to 26.12.22.
+  - **Verification**: `npm audit` and `npm run validate:w3c`.
+
+### [v0.110.0] - 2026-12-28
+
+#### Features & Architecture (v0.110.0)
+
+- **[FEAT] Docs: Application for the Beta Test**
+  (`beta.html`, `beta-hr.html`, `js/modules/beta/application-page.ts`,
+  `js/modules/beta/card-steps.ts`, `shared/beta-contract.ts`)
+  - **Mechanism**: one long form on a computer; on a phone eight cards that
+    slide or turn with Back and Next. The link in the first email confirms the
+    address, and a second link withdraws and deletes.
+  - **Control Planes**: `POST /beta/applications`,
+    `POST /beta/applications/confirm`, `POST /beta/applications/withdraw`.
+  - **Invariants & Config**: testers are at least 18; `BETA_CONFIRM_MS`,
+    `BETA_REJECTED_KEEP_MS`, `BETA_WAITING_KEEP_MS`; migration
+    `0021_beta_test.sql`; the sign-up limits for emails. The answers never tell
+    whether an address has an account.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] UI: Applications in Staff Tools**
+  (`js/modules/ui/staff-beta-view.ts`,
+  `server/leaderboard/src/routes/beta.ts`)
+  - **Mechanism**: four lists with counts, one application, and accept, wait or
+    reject with a question first. Age group and gender appear after the decision.
+    A decision counts once, also with two admins at work. "Invite" moved here.
+  - **Control Planes**: `#staff-tab-beta`; `GET /admin/beta`,
+    `GET /admin/beta/:id`, `POST /admin/beta/:id/decision`,
+    `POST /admin/beta/:id/mail`.
+  - **Invariants & Config**: `manageUsers` right and second factor; audit
+    actions `beta-accepted`, `beta-waiting` and `beta-rejected`;
+    `BETA_SETUP_MS` for the password link of a new account. A player with an
+    account gets a notice by email and once in the game.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Shared: Role Beta Tester and a Sign for Every Role**
+  (`shared/roles.ts`, `js/modules/ui/pilot-tag.ts`,
+  `js/modules/render/retro-role-signs.ts`, `css/components/role-icon.css`)
+  - **Mechanism**: `roleOf` reads the role from `users.tester_since`, so the
+    table of accounts was not rebuilt. The sign stands beside the rank in the
+    HUD, in the tag of the record holder and in the profile.
+  - **Control Planes**: `#hud-pilot-role`, `#best-holder-role`,
+    `#profile-role`; `pilotRole` in the entries of the boards.
+  - **Invariants & Config**: a tester has the rights and at least the rank of an
+    Ace; staff and banned players cannot be testers. The record holder shows the
+    role only with a public profile. Achievement `testPilot`.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.110.0)
+
+- **[PATHOLOGY-NEW] Moderators Saw a Tab They Could Not Use**
+  (`index.html`)
+  - **Symptom / Recognition**: Staff tools offered "Audit log" to moderators,
+    and loading it was refused.
+  - **Root Cause**: the tab lacked `data-admin`, though the Worker gives the log
+    to admins only.
+  - **Remediation**: the tab carries `data-admin` like the other admin pages.
+  - **Verification**: `tests/dom/staff-beta.test.ts`, "offers moderators only
+    the pages they may use".
+
+- **[PATHOLOGY-NEW] The Name Tag Covered the Play Field**
+  (`css/components/hud-sides.css`)
+  - **Symptom / Recognition**: at 2000 x 970 in Retro, `hud-pilot-item` lay over
+    the edge of the field.
+  - **Root Cause**: the sign of the role widened the tag, whose column beside the
+    field is only 156 px wide there, and nothing limited it.
+  - **Remediation**: the tag ends before the field in every style. Its text is
+    smaller beside a sign of a role, so common names of 12 letters fit; a name
+    of very wide letters is cut with dots.
+  - **Verification**: `scripts/validate-browser.ts`, `gaugesFit`, for a
+    signed-in player at four window sizes.
+
+- **[PATHOLOGY-NEW] The Camera of an iPhone Covered Controls**
+  (`css/components/holo.css`, `css/components/hangar-bay.css`)
+  - **Symptom / Recognition**: on an iPhone 17 Pro held sideways the camera lay
+    over the fields of the sign-in window and over the left buttons of the hangar.
+  - **Root Cause**: the page reaches under the camera (`viewport-fit=cover`), and
+    these two as wide as the screen did not use `env(safe-area-inset-*)`.
+  - **Remediation**: both keep their content beside the camera.
+  - **Verification**: `scripts/camera-cutout.ts` in the browser gate, with 62 px
+    taken at each side: 33 faults before, none after.
+
+- **[PATHOLOGY-NEW] Safari Made Some Words Far Too Large**
+  (`css/above-the-fold.css`, `css/docs.css`)
+  - **Symptom / Recognition**: labels and messages stood in about twice the size
+    of the words beside them, on a real iPhone only.
+  - **Root Cause**: Safari enlarges the text of wide blocks on a phone held
+    sideways unless `text-size-adjust` says otherwise.
+  - **Remediation**: `text-size-adjust: 100%`; the build adds the spelling of
+    Safari.
+  - **Verification**: the built style sheet; only a real iPhone shows the effect.
+
+- **[PATHOLOGY-NEW] The Sign-In Window Stayed as Large as the Screen**
+  (`js/modules/ui/holo/holo-place.ts`)
+  - **Symptom / Recognition**: after typing on an iPhone the window filled the
+    screen and did not return to the cockpit.
+  - **Root Cause**: it was placed while the keyboard was still closing, and an
+    iPhone reports the end of that only through `visualViewport`.
+  - **Remediation**: the windows are placed again at each such report.
+  - **Verification**: `tests/dom/holo.test.ts`, "is back in the holoscreen when
+    the keyboard of an iPhone has gone, which tells only the visible part".
+
 ### [v0.109.0] - 2026-12-28
 
 #### Features & Architecture (v0.109.0)

@@ -26,6 +26,8 @@ import { PasswordProver, type BreachChecker } from './password-proof-client.ts';
 export interface SetupStep {
   readonly next: 'setup';
   readonly needsConsent: boolean;
+  /** The nickname an accepted beta tester applied with. */
+  readonly nickname: string;
 }
 
 /**
@@ -71,7 +73,12 @@ export class AccountsApi {
   async useLink(purpose: 'setup' | 'login', token: string): Promise<SetupStep | Me> {
     if (purpose === 'login') return this.#request('/auth/link', meSchema, { purpose, token });
     const step = await this.#request('/auth/link', nextStepSchema, { purpose, token });
-    return { next: 'setup', needsConsent: step.needsConsent === true };
+    return { next: 'setup', needsConsent: step.needsConsent === true, nickname: step.nickname ?? '' };
+  }
+
+  /** The player read that the account became a beta tester. */
+  async sawTesterNotice(): Promise<void> {
+    await this.#request('/me/tester-notice', meSchema, {});
   }
 
   /** `consented` is sent only for invited accounts, which give the sign-up consents here. */

@@ -94,6 +94,7 @@ const conditionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('streak'), atLeast: z.int().min(1) }),
   z.object({ type: z.literal('session'), atLeastS: z.int().min(1) }),
   z.object({ type: z.literal('tokens'), save: z.int().min(0), load: z.int().min(0) }),
+  z.object({ type: z.literal('tester') }),
 ]);
 export type AchievementCondition = z.infer<typeof conditionSchema>;
 

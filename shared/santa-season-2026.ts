@@ -3,6 +3,8 @@
  * The rules behind it are in docs/events/santa-season-2026.md.
  * All boundaries use Europe/Zagreb local time (CET, UTC+01:00).
  */
+import { isStaffRole, type Role } from './roles.ts';
+
 const SANTA_EVENT_TIME_ZONE = 'Europe/Zagreb';
 
 const at = (value: string): number => Date.parse(value);
@@ -37,8 +39,8 @@ export const SANTA_SEASON = 'santa-2026';
 const SANTA_ACCESS: 'staff' | 'everyone' = 'everyone';
 
 /** Whether an account of `role` may play and is invited. */
-export const maySantaPlay = (role: 'player' | 'moderator' | 'admin', access: 'staff' | 'everyone' = SANTA_ACCESS): boolean =>
-  access === 'everyone' || role !== 'player';
+export const maySantaPlay = (role: Role, access: 'staff' | 'everyone' = SANTA_ACCESS): boolean =>
+  access === 'everyone' || isStaffRole(role);
 
 /** Skill level of each day from 15 December (owner, 2026-12-26); the two peaks are at level 10 whatever it says. */
 const SKILL_BY_DAY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 9, 9, 8, 8, 7, 7, 6, 6, 5, 5, 4, 4, 3, 3, 2, 2, 1, 1, 1, 1, 1] as const;

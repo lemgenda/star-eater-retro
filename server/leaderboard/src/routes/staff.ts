@@ -15,6 +15,7 @@ import {
   type StaffUser,
   type StaffUserDetail,
 } from '../../../../shared/accounts-contract.ts';
+import { isStaffRole } from '../../../../shared/roles.ts';
 import { tokenGiftSchema } from '../../../../shared/account-tokens.ts';
 import { anonymiseAccount } from '../accounts/account-deletion.ts';
 import { audit } from '../accounts/audit.ts';
@@ -62,7 +63,7 @@ async function target(ctx: AuthContext): Promise<StaffListRow> {
 /** Moderators act on players only; admins also on moderators; nobody on themselves or an admin. */
 function assertOutranks(actor: SignedIn, row: StaffListRow): void {
   if (row.id === actor.user.id) throw new HttpError(403, 'forbidden', 'Not on your own account');
-  const allowed = row.role === 'player' || (row.role === 'moderator' && actor.user.role === 'admin');
+  const allowed = !isStaffRole(row.role) || (row.role === 'moderator' && actor.user.role === 'admin');
   if (!allowed) throw new HttpError(403, 'forbidden', 'Not allowed on this account');
 }
 
@@ -184,7 +185,7 @@ export async function changeRole(ctx: AuthContext): Promise<Response> {
   }
   const now = ctx.deps.now();
   await setRole(ctx.deps.db, row.id, body.role, now);
-  if (body.role === 'player') await clearMfa(ctx.deps.db, row.id);
+  if (!isStaffRole(body.role)) await clearMfa(ctx.deps.db, row.id);
   await audit(ctx.deps.db, actor.user.id, 'role-change', row.id, now, { from: row.role, to: body.role });
   return userDetail(ctx);
 }

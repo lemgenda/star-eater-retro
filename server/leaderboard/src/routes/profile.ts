@@ -115,7 +115,7 @@ export async function patchProfile(ctx: AuthContext): Promise<Response> {
     const wait = row === null ? null : nextNickTokenAt(row, now);
     if (wait !== null) throw new HttpError(409, 'noToken', 'No nickname token left', Math.ceil((wait - now) / 1000));
     if (isBlocked(update.nickname)) throw new HttpError(400, 'nicknameRejected', 'Choose another nickname');
-    if (!(await nicknameAvailable(ctx.deps.db, update.nickname, user.id, now))) {
+    if (!(await nicknameAvailable(ctx.deps.db, { nickname: update.nickname, userId: user.id, emailHash: user.email_hash }, now))) {
       throw new HttpError(409, 'conflict', 'That nickname is taken');
     }
     if (!(await renameForToken(ctx.deps.db, user.id, update.nickname, now))) throw new HttpError(409, 'noToken', 'No nickname token left');

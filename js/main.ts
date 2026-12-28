@@ -45,7 +45,8 @@ import { SpriteCache } from './modules/render/sprite-cache.ts';
 import { wireAdminTestRun } from './modules/ui/admin-test-run.ts';
 import { Announcer } from './modules/ui/announcer.ts';
 import { loadProfile } from './modules/profile/hangar-profile.ts';
-import { showPilotTag, showProfileRank } from './modules/ui/pilot-tag.ts';
+import { showPilotTag, showProfileRank, type Standing } from './modules/ui/pilot-tag.ts';
+import { isStaffRole } from '../shared/roles.ts';
 import { campaignRewards, ELITE_BADGE, pilotRank, type PilotRank } from '../shared/pilot-rank.ts';
 import { BestScoreBadge } from './modules/ui/best-score-badge.ts';
 import { RunEndDialogs } from './modules/ui/run-end-dialogs.ts';
@@ -251,7 +252,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
               if (username instanceof HTMLInputElement) username.value = profile?.email ?? '';
             }
             joinedAt = profile?.joinedAt ?? null;
-            showProfileRank(ownRank());
+            showProfileRank(ownStanding());
             greet();
             detach(accountBar?.syncEmailLocale(settings.locale), 'accounts.emailLocaleRejected');
             if (saveAccountLocale(storage, profile?.locale ?? null)) applySettings();
@@ -679,7 +680,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
       {
         registered: account !== null,
         // Staff tiers do not say whether the campaign is done; this device's synced progress does.
-        campaignCompleted: account?.tier === 'ace' || (account?.role !== 'player' && loadMeta(storage).endlessUnlocked),
+        campaignCompleted: account?.tier === 'ace' || (account !== null && isStaffRole(account.role) && loadMeta(storage).endlessUnlocked),
         fullyUpgraded: loadProfile(storage).badges.includes(ELITE_BADGE),
         joinedAt,
         given: account?.givenRank ?? null,
@@ -687,7 +688,8 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
       Date.now(),
     );
   };
-  const best = new BestScoreBadge(byId('global-best', HTMLElement), byId('global-best-number', HTMLElement), leaderboard, () => deviceBest(storage), (name) => (name === accountBar?.account?.nickname ? ownRank() : 'rookie'), (reached) => {
+  const ownStanding = (): Standing => ({ rank: ownRank(), role: accountBar?.account?.role ?? null });
+  const best = new BestScoreBadge(byId('global-best', HTMLElement), byId('global-best-number', HTMLElement), leaderboard, () => deviceBest(storage), (name) => (name === accountBar?.account?.nickname ? ownStanding() : { rank: 'rookie', role: null }), (reached) => {
     serverAnswers = reached;
     lightLamps();
   });
@@ -856,7 +858,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     // The nickname is not a guest name: keep the saved one for when the player signs out.
     const playerName = introNameField.locked ? settings.playerName : parsed.success ? parsed.data : '';
     changeSettings({ ...settings, playerName, assist: assistInput.checked });
-    showPilotTag(name, ownRank());
+    showPilotTag(name, ownStanding());
     keyboard.reset();
     byId('game', HTMLElement).focus();
     if (isSaveSlot(choice)) {

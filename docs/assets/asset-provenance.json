@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "auditDate": "2026-12-23",
   "baselineCommit": "b92c8076ecf26c24ce4b8b7baa4bbdabc866822c",
-  "scopeCount": 484,
+  "scopeCount": 493,
   "methodology": {
     "hash": "SHA-256 of raw repository file bytes",
     "xml": "Python 3.12 standard-library ElementTree parse with comments retained",
@@ -929,6 +929,61 @@
       ],
       "verificationDate": "2026-12-26",
       "creationClassification": "third-party icon, unchanged"
+    },
+    {
+      "path": "assets/images/badge-icons/test-flask.svg",
+      "category": "badges",
+      "fileType": "svg",
+      "fileSize": 346,
+      "sha256": "1be33a5c3ebbb4c8b37913d40484c91eefd6a8e2174b2100db3594811976159b",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-28 as the sign of a role"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Own geometry; no source to compare with.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "verificationDate": "2026-12-28",
+      "creationClassification": "drawn in this project",
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 512 512",
+        "width": null,
+        "height": null,
+        "elementCounts": {
+          "g": 1,
+          "path": 2,
+          "svg": 1
+        },
+        "pathCount": 2,
+        "pathDataCharacterCount": 175,
+        "fillStrokeValues": [
+          "#fff"
+        ],
+        "transformCount": 1,
+        "transforms": [
+          "translate(40 40) scale(18)"
+        ],
+        "groupCount": 1,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      }
     },
     {
       "path": "assets/images/badge-icons/ufo.svg",
@@ -6690,6 +6745,122 @@
       },
       "verificationDate": "2026-12-26",
       "creationClassification": "owner-stated Gemini generation from own prompts"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/role-icons/admin.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 4036,
+      "sha256": "c47df8df77476daac8b34309684ce26fd9496172f2df81510257831dbb7f3f53",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-28 as the sign of a role"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Own geometry; no source to compare with.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "verificationDate": "2026-12-28",
+      "creationClassification": "drawn in this project"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/role-icons/moderator.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 3898,
+      "sha256": "b707cf044f0d04fc92dc91e1a933d98d63746c2dc9af4c2e7fa93a09485acec3",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-28 as the sign of a role"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Own geometry; no source to compare with.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "verificationDate": "2026-12-28",
+      "creationClassification": "drawn in this project"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/role-icons/player.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 3244,
+      "sha256": "69290dd0917bab1e380bd185e0a644519447a24d8504ade6933f85979640f074",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-28 as the sign of a role"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Own geometry; no source to compare with.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "verificationDate": "2026-12-28",
+      "creationClassification": "drawn in this project"
+    },
+    {
+      "path": "assets/images/styles/futuristic/hud/role-icons/tester.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 3850,
+      "sha256": "f7a052c4a2ab17da7ffdaf31200586a1c198c4f9f8c16ca75ea7626066a1db4e",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-28 as the sign of a role"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Own geometry; no source to compare with.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "verificationDate": "2026-12-28",
+      "creationClassification": "drawn in this project"
     },
     {
       "path": "assets/images/styles/futuristic/logo/logo-plate.webp",
@@ -18326,6 +18497,206 @@
       },
       "verificationDate": "2026-12-26",
       "creationClassification": "drawn in this project"
+    },
+    {
+      "path": "assets/images/styles/modern/hud/role-icons/admin.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 165,
+      "sha256": "e7054455c4e97ee304a5a7a5bbb7982439983ec0abdc962238dfa0dbc03bdbda",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-28 as the sign of a role"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Own geometry; no source to compare with.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "verificationDate": "2026-12-28",
+      "creationClassification": "drawn in this project",
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 24 24",
+        "width": null,
+        "height": null,
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 86,
+        "fillStrokeValues": [],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      }
+    },
+    {
+      "path": "assets/images/styles/modern/hud/role-icons/moderator.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 247,
+      "sha256": "8117571f9bfa000f12f75308fd38cce2a82dc9dee1f52d5a8146dacabda77b89",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-28 as the sign of a role"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Own geometry; no source to compare with.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "verificationDate": "2026-12-28",
+      "creationClassification": "drawn in this project",
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 24 24",
+        "width": null,
+        "height": null,
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 148,
+        "fillStrokeValues": [],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      }
+    },
+    {
+      "path": "assets/images/styles/modern/hud/role-icons/player.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 104,
+      "sha256": "76b4f6a0428b83f5bea528dd767c20b0487056e682068908f7419ba6e00820f7",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-28 as the sign of a role"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Own geometry; no source to compare with.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "verificationDate": "2026-12-28",
+      "creationClassification": "drawn in this project",
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 24 24",
+        "width": null,
+        "height": null,
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 25,
+        "fillStrokeValues": [],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      }
+    },
+    {
+      "path": "assets/images/styles/modern/hud/role-icons/tester.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 259,
+      "sha256": "b2ee497dd09e2d6450980a53ed9ebc892a543dd28a47db8fa361c521ccc7854c",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-28 as the sign of a role"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Own geometry; no source to compare with.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "verificationDate": "2026-12-28",
+      "creationClassification": "drawn in this project",
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 24 24",
+        "width": null,
+        "height": null,
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 160,
+        "fillStrokeValues": [],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      }
     },
     {
       "path": "assets/video/hangar/comet.mp4",

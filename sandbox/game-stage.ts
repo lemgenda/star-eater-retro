@@ -124,7 +124,7 @@ function hudPainter(): (state: StageState, world: World) => void {
   const mission = new MissionPanel(sprites);
   const retro = new RetroHudLayer(byId('game', HTMLElement));
   return (state, next) => {
-    showPilotTag('Sandbox', state.rank);
+    showPilotTag('Sandbox', { rank: state.rank, role: 'player' });
     hud.update(next);
     mission.update(next);
     retro.render(state.style === 'retro' ? { time: state.time, reducedMotion: reducedMotion.matches } : null);

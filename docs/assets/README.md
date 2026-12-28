@@ -1,7 +1,7 @@
 # Asset Inventory
 
 Taken on 2026-12-13 at v0.38.2, and kept current since. The manifest below is
-the current inventory snapshot (updated 2026-12-27).
+the current inventory snapshot (updated 2026-12-28).
 
 ## Files
 
@@ -32,7 +32,7 @@ Every image in the repository is an SVG or a WebP
 
 ## Totals
 
-600 files, 31.58 MiB (files under `assets/`, which the game and the sandbox
+609 files, 31.60 MiB (files under `assets/`, which the game and the sandbox
 share).
 
 | Category | Files | Notes |
@@ -46,8 +46,8 @@ share).
 | Enemy Weapons | 8 | |
 | Explosions and Impacts | 2 | |
 | Fonts | 9 | |
-| HUD and Gameplay UI | 126 | |
-| Menus and Modals | 129 | |
+| HUD and Gameplay UI | 134 | |
+| Menus and Modals | 130 | |
 | Player Ship | 10 | |
 | Player Weapons | 5 | |
 | Projectiles | 24 | |
@@ -55,14 +55,14 @@ share).
 
 | Usage status | Files | Note |
 | --- | ---: | --- |
-| active | 553 | |
+| active | 561 | |
 | unused | 14 | |
-| referenced | 32 | |
+| referenced | 33 | |
 | duplicate | 1 | |
 
 | Licence | Files | Note |
 | --- | ---: | --- |
-| Not recorded | 428 | |
+| Not recorded | 437 | |
 | OFL-1.1 | 9 | |
 | project-owned | 47 | |
 | CC-BY-4.0 | 40 | |
@@ -83,23 +83,23 @@ questions about a file:
   `docs/architecture/style-contract.md`, Section 1, and in
   `docs/tracking/completion-report.md`.
 
-The provenance register contains exactly 484 records: 32 badge SVGs, 269
-Futuristic files, 140 Modern files (98 SVG, 42 WebP), 18 Retro space objects and
-25 films. It records a SHA-256 for each file and the exact evidence limits.
+The provenance register contains exactly 493 records: 33 badge SVGs, 273
+Futuristic files, 144 Modern files (102 SVG, 42 WebP), 18 Retro space objects
+and 25 films. It records a SHA-256 for each file and the exact evidence limits.
 Thirteen Modern HUD SVGs, including the pause icon, have an embedded Font
 Awesome Free 7.1.0 notice and are recorded as CC-BY-4.0 with attribution. The
 five mission icons come from Game Icons, as SVG for Modern and rendered for
 Futuristic; all ten files are recorded as CC-BY-3.0 with their authors. The 32
-badge icons are CC-BY-3.0 as well, by Delapouite, and so are 17 files of five
-game mode icons, by Lorc and Delapouite. The other 412 records retain `license:
-null` and `needs-licence`, which says that no licence is recorded, not where a
-file came from.
+badge icons of Game Icons are CC-BY-3.0 as well, by Delapouite, and so are 17
+files of five game mode icons, by Lorc and Delapouite. The other 421 records
+retain `license: null` and `needs-licence`, which says that no licence is
+recorded, not where a file came from.
 
 | Provenance status | Files | Groups |
 | --- | ---: | --- |
 | owner-confirmed | 340 | 24 films, rest style pictures |
-| partially-verified | 112 | icons, start screen pictures, logo, opening film |
-| verified | 32 | badge icons |
+| partially-verified | 121 | icons, start screen pictures, logo, opening film |
+| verified | 32 | badge icons of Game Icons |
 
 A provenance status describes origin only. It does not establish copyright
 ownership, a licence or legal clearance. The definitions are in
@@ -119,10 +119,11 @@ tiles and space objects are WebP, an approved exception to the vector-only rule
 that covers no other Modern artwork. The full SVG/CSS-only world-renderer
 contract is Phase 3 of `docs/implementation-plan.md`.
 
-`assets/images/styles/futuristic/` contains 269 files, including 44 single HUD
-elements, five rank icons, seven game-mode icons, five mission icons, 25 hangar
-images, 18 space objects, backgrounds, boss/enemy art, player/Xmas ship art and
-VFX. The registry maps 21 boss/enemy sprites, 26 collectables, four boss
+`assets/images/styles/futuristic/` contains 273 files, including 44 single HUD
+elements, five rank icons, four role icons, seven game-mode icons, five mission
+icons, 25 hangar images, 18 space objects, backgrounds, boss/enemy art,
+player/Xmas ship art and VFX.
+The registry maps 21 boss/enemy sprites, 26 collectables, four boss
 projectile and four enemy shot sheets, eight enemy beams and two explosion
 strips to logical IDs, and `js/modules/render/boss-attack-sprites.ts` maps the
 13 boss effects; six player/Xmas chassis sheets are loaded by production and

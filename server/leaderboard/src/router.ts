@@ -3,6 +3,7 @@ import { API_VERSION } from '../../../shared/leaderboard-contract.ts';
 import type { Deps } from './env.ts';
 import type { AuthContext } from './routes/account-context.ts';
 import * as auth from './routes/auth.ts';
+import * as beta from './routes/beta.ts';
 import { createRun } from './routes/create-run.ts';
 import { getBoard } from './routes/get-board.ts';
 import * as difficulty from './routes/difficulty.ts';
@@ -51,6 +52,10 @@ const ACCOUNT_ROUTES: readonly AccountRoute[] = [
   accountRoute('POST', '/auth/logout', auth.logout),
   accountRoute('POST', '/auth/email-change', auth.confirmEmailChange),
   accountRoute('GET', '/me', auth.me),
+  accountRoute('POST', '/me/tester-notice', auth.seeTesterNotice),
+  accountRoute('POST', '/beta/applications', beta.apply),
+  accountRoute('POST', '/beta/applications/confirm', beta.confirm),
+  accountRoute('POST', '/beta/applications/withdraw', beta.withdraw),
   accountRoute('DELETE', '/me', profile.deleteAccount),
   accountRoute('GET', '/me/profile', profile.getProfile),
   accountRoute('PATCH', '/me/profile', profile.patchProfile),
@@ -94,6 +99,10 @@ const ACCOUNT_ROUTES: readonly AccountRoute[] = [
   accountRoute('DELETE', `/admin/users/(${UUID})/mfa`, staff.resetMfa),
   accountRoute('POST', '/admin/scores/([0-9]{1,15})/hide', staff.hideScore),
   accountRoute('GET', '/admin/audit', staff.auditLog),
+  accountRoute('GET', '/admin/beta', beta.listBeta),
+  accountRoute('GET', `/admin/beta/(${UUID})`, beta.betaApplication),
+  accountRoute('POST', `/admin/beta/(${UUID})/decision`, beta.decideBeta),
+  accountRoute('POST', `/admin/beta/(${UUID})/mail`, beta.mailBeta),
   accountRoute('GET', '/admin/game-setups', gameSetup.listSetups),
   accountRoute('POST', '/admin/game-setups', gameSetup.postSetup),
   accountRoute('POST', '/admin/game-setups/([0-9]{1,15})/restore', gameSetup.postRestore),

@@ -110,25 +110,27 @@ describe('asset manifest', () => {
 
   it('records author and licence of the badge icons', () => {
     const badgeIcons = manifest.assets.filter((asset) => asset.path.startsWith('assets/images/badge-icons/'));
-    expect(badgeIcons).toHaveLength(32);
-    for (const asset of badgeIcons) {
+    const own = badgeIcons.filter((asset) => asset.source.startsWith('Drawn in this project'));
+    expect(own.map((asset) => asset.name)).toEqual(['test flask']);
+    expect(badgeIcons).toHaveLength(33);
+    for (const asset of badgeIcons.filter((icon) => !own.includes(icon))) {
       expect(asset.license, asset.path).toBe('CC-BY-3.0');
       expect(asset.attribution, asset.path).toMatch(/^Icon [a-z-]+ by Delapouite, game-icons\.net, CC BY 3\.0$/u);
     }
   });
 
-  it('audits all 484 registered assets with matching paths, sizes, hashes, and licence states', () => {
-    expect(provenance.records).toHaveLength(484);
-    expect(new Set(provenance.records.map((record) => record.path)).size).toBe(484);
+  it('audits all 493 registered assets with matching paths, sizes, hashes, and licence states', () => {
+    expect(provenance.records).toHaveLength(493);
+    expect(new Set(provenance.records.map((record) => record.path)).size).toBe(493);
     expect(Object.fromEntries(provenance.statusValues.map((status) => [
       status,
       provenance.records.filter((record) => record.verificationStatus === status).length,
-    ]))).toEqual({ 'verified': 32, 'owner-confirmed': 340, 'partially-verified': 112, 'unverified': 0, 'requires-replacement': 0 });
+    ]))).toEqual({ 'verified': 32, 'owner-confirmed': 340, 'partially-verified': 121, 'unverified': 0, 'requires-replacement': 0 });
     expect(Object.keys(provenance.statusDefinitions).sort()).toEqual([...provenance.statusValues].sort());
     expect(Object.fromEntries(['badges', 'futuristic', 'modern', 'retro', 'video'].map((category) => [
       category,
       provenance.records.filter((record) => record.category === category).length,
-    ]))).toEqual({ badges: 32, futuristic: 269, modern: 140, retro: 18, video: 25 });
+    ]))).toEqual({ badges: 33, futuristic: 273, modern: 144, retro: 18, video: 25 });
 
     for (const record of provenance.records) {
       const path = join(ROOT, record.path);
@@ -204,12 +206,12 @@ describe('asset manifest', () => {
     for (const sheet of sheets) expect(sheet.dimensions, sheet.path).toMatchObject({ width: 10 * 256, height: 6 * 256 });
   });
 
-  it('accounts for every Modern file type and validates all 98 Modern SVGs', () => {
+  it('accounts for every Modern file type and validates all 102 Modern SVGs', () => {
     const modern = provenance.records.filter((record) => record.category === 'modern');
     expect(Object.fromEntries(['svg', 'webp', 'css', 'scss'].map((fileType) => [
       fileType,
       modern.filter((record) => record.fileType === fileType).length,
-    ]))).toEqual({ svg: 98, webp: 42, css: 0, scss: 0 });
-    expect(modern.filter((record) => record.fileType === 'svg' && record.svgMetadata?.xmlWellFormed)).toHaveLength(98);
+    ]))).toEqual({ svg: 102, webp: 42, css: 0, scss: 0 });
+    expect(modern.filter((record) => record.fileType === 'svg' && record.svgMetadata?.xmlWellFormed)).toHaveLength(102);
   });
 });

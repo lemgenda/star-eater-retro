@@ -15,6 +15,8 @@ export interface AchievementFacts {
   readonly streak: Streak;
   readonly longestSessionS: number;
   readonly tokens: TokenPurse;
+  /** A beta tester right now; the badge stays when the test ends. */
+  readonly tester: boolean;
 }
 
 function meets(condition: AchievementCondition, facts: AchievementFacts): boolean {
@@ -31,6 +33,8 @@ function meets(condition: AchievementCondition, facts: AchievementFacts): boolea
       return facts.longestSessionS >= condition.atLeastS;
     case 'tokens':
       return facts.tokens.save >= condition.save && facts.tokens.load >= condition.load;
+    case 'tester':
+      return facts.tester;
   }
 }
 
