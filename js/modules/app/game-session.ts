@@ -18,6 +18,7 @@ import { applySantaSeason } from '../santa/santa-ship.ts';
 import type { SantaEntry, SantaSeason } from '../santa/santa-season.ts';
 import { startRun, stepWorld } from '../simulation/simulation.ts';
 import type { GameMode, InputSnapshot, SimulationOptions, World } from '../world/types.ts';
+import { practiceStart } from '../world/world.ts';
 
 /** Any admin or dev testing aid makes a practice run: never ranked, saved or fed to the hangar. */
 const isPracticeRun = (options: SimulationOptions): boolean =>
@@ -151,7 +152,7 @@ export class GameSession {
             options: opts.options,
             hangar,
             bonusPerk,
-            ...(opts.startLevel === undefined ? {} : this.#practiceStart(opts.startLevel)),
+            ...(opts.startLevel === undefined ? {} : practiceStart(this.#config, opts.startLevel)),
             ...tokens,
           })
         : restoreRun(this.#config, opts.resume, { seed: started.seed, options: opts.options, hangar, bonusPerk, ...tokens });
@@ -380,10 +381,6 @@ export class GameSession {
    * A dev start at a later level brings the rewards of the bosses it skips,
    * and the StarBlaster once it starts past the gun's unlock window.
    */
-  #practiceStart(level: number): { startLevel: number; practiceRewards: true; armed: boolean } {
-    return { startLevel: level, practiceRewards: true, armed: level > this.#config.arsenal.starBlaster.unlock.toLevel };
-  }
-
   /** Practice runs (invincible, level skip) never feed the hangar. */
   #saveProfile(world: World): void {
     if (!this.#practice) keepRunProgress(this.#storage, world);

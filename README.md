@@ -40,6 +40,48 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.101.0] - 2026-12-28
+
+#### Features & Architecture (v0.101.0)
+
+- **[FEAT] Build: AI Training on the Real Game**
+  (`scripts/training-bridge.ts`, `tooling/training-run.ts`)
+  - **Mechanism**: `TrainingRun` steps the simulation of the game (`stepWorld`)
+    with the action of the model and turns events of the game into rewards.
+    The bridge speaks the line protocol of `scripts/headless_bridge.mjs`, which
+    did not change.
+  - **Control Planes**: `node scripts/training-bridge.ts`; `reset` (new: `mode`,
+    `level`, `max_steps`), `step` (new: `ion`, `beam`), `describe`.
+  - **Invariants & Config**: `docs/training-bridge.md`. Same seed and actions,
+    same episode. Measured with one process: 2,849 to 3,360 steps a second,
+    the first simulator 4,531. `practiceStart` in `js/modules/world/world.ts`
+    is now shared with the practice runs of the game.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] AI: The Model Sees the Whole Field**
+  (`js/modules/ai/world-view.ts`, `js/ai-agent-bridge.ts`)
+  - **Mechanism**: bosses, beams, danger zones, eyes and announced Gold Stars
+    join the rows of the observation. `status` adds 21 values: powers, combo,
+    lives, level progress and mission.
+  - **Control Planes**: F9 on the development server.
+  - **Invariants & Config**: `ego` and `entities` keep their shapes, so the
+    present model file loads; it was not trained on the new rows.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.101.0)
+
+- **[PATHOLOGY-NEW] Fixed Numbers in the Model's View**
+  (`js/ai-agent-bridge.ts`)
+  - **Symptom / Recognition**: the model saw a full magazine and no cooldown at
+    all times, and no boss, beam or danger zone.
+  - **Root Cause**: `extractWorldObservation` held constants for ammunition and
+    cooldowns, read only enemies, shots and collectables, and rated a
+    collectable by words that no kind contains.
+  - **Remediation**: every value comes from the world.
+  - **Verification**: `tests/unit/world-view.test.ts`, "gives the real
+    ammunition, cooldowns and powers" and "shows a boss as an enemy with a
+    health above 1".
+
 ### [v0.100.1] - 2026-12-28
 
 #### Pathologies & Remediations (v0.100.1)

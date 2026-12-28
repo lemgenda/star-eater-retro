@@ -3,10 +3,9 @@ import {
   StarEaterBcRecorder,
   StarEaterOnnxBot,
   agentActionToSnapshot,
-  extractWorldObservation,
   snapshotToAgentAction,
-  type AgentObservation,
 } from '../../js/ai-agent-bridge.ts';
+import { extractWorldObservation, type AgentObservation } from '../../js/modules/ai/world-view.ts';
 import { spawnCollectable } from '../../js/modules/collectables/collectable-effects.ts';
 import { spawnProjectile } from '../../js/modules/combat/spawn.ts';
 import { spawnEnemyOfType } from '../../js/modules/enemies/director.ts';

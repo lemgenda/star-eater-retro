@@ -50,6 +50,13 @@ export interface NewRunOptions {
   readonly santa?: SantaEntry;
 }
 
+/** How a run starts at a later level: with what the bosses and the unlock window before it would have given. */
+export const practiceStart = (config: GameConfig, level: number): Pick<NewRunOptions, 'startLevel' | 'practiceRewards' | 'armed'> => ({
+  startLevel: level,
+  practiceRewards: true,
+  armed: level > config.arsenal.starBlaster.unlock.toLevel,
+});
+
 function passedRewards(config: GameConfig, opts: NewRunOptions): RewardId[] {
   if (opts.practiceRewards !== true || opts.startLevel === undefined) return [];
   const level = opts.startLevel;

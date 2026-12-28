@@ -1021,9 +1021,11 @@ it. Then Survival. Version 1.0 follows after both. The open points of the owner
       need none, because step 6 of 5.1 deletes them.
 - [x] No film contains stock material of Canva, and no picture of somebody else
       was used as a template for Gemini (owner, 2026-12-28).
-- [ ] Moved forward (owner, 2026-12-28): `scripts/headless_bridge.mjs` rebuilt
-      on the simulation of the real game, right after the music (5.1, step 2),
-      so later rule changes reach the training by themselves. It is built
-      beside the present file, which stays until the owner changes over.
+- [x] Moved forward (owner, 2026-12-28): the training on the simulation of the
+      real game, so later rule changes reach it by themselves (v0.101.0,
+      `docs/training-bridge.md`). `scripts/headless_bridge.mjs` stays until the
+      owner changes over.
+- [ ] Autopilot: feed `status`, `ion` and `beam` to a model that takes them,
+      once the owner's trainer has fixed their names and shapes.
 - [ ] When the rules of Survival are final: a list of them for the owner, who
       then starts the final training.

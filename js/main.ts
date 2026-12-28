@@ -93,11 +93,11 @@ import type { Opening } from './modules/scenes/opening.ts';
 import { createScenes } from './modules/scenes/scene-setup.ts';
 import { StylePresenter } from './modules/app/style-presenter.ts';
 import type { InputSnapshot, World } from './modules/world/types.ts';
+import { extractWorldObservation } from './modules/ai/world-view.ts';
 import { detach } from './modules/core/detach.ts';
 import {
   StarEaterBcRecorder,
   StarEaterOnnxBot,
-  extractWorldObservation,
   snapshotToAgentAction,
 } from './ai-agent-bridge.ts';
 
