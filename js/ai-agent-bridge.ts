@@ -3,34 +3,27 @@
  * onnxruntime-web recurrent bot runner for StarEaterRetro.
  *
  * Matches the stateless ONNX signature exported by ShooterAgentOnnxWrapper:
- *   Inputs:  ego [1, 16], entities [1, 32, 8], entity_mask [1, 32], h_in [1, 1, 128]
+ *   Inputs:  ego [1, 16], entities [1, 32, 8], h_in [1, 1, 256]
  *   Outputs: move_logits [1, 9], aim_xy [1, 2], fire_logit [1, 1],
- *            dash_logit [1, 1], value [1, 1], h_out [1, 1, 128]
+ *            dash_logit [1, 1], value [1, 1], h_out [1, 1, 256]
  */
 
-import type { InputSnapshot, World } from './modules/world/types.ts';
+import type { AgentObservation } from './modules/ai/world-view.ts';
+import type { InputSnapshot } from './modules/world/types.ts';
 
-export type ShooterRole =
-  | 'campaign'
-  | 'autopilot'
-  | 'shepherd'
-  | 'ant'
-  | 'hunter'
-  | 'assassin'
-  | 'admiral';
-
-export interface AgentObservation {
-  ego: number[];
-  entities: number[][];
-  entity_mask: number[];
-}
+export const SHOOTER_ROLES = ['campaign', 'autopilot', 'shepherd', 'ant', 'hunter', 'assassin', 'admiral'] as const;
+export type ShooterRole = (typeof SHOOTER_ROLES)[number];
 
 export interface AgentAction {
   move_dir: number;
   aim_x: number;
   aim_y: number;
   fire: number;
+  /** The Shield. */
   dash: number;
+  /** The Ion Pulse and the Nose Beam; the present model does not use them. */
+  ion?: number;
+  beam?: number;
 }
 
 export interface RecordedTransition {
@@ -201,7 +194,6 @@ export class StarEaterOnnxBot {
   }
 }
 
-const MAX_ENTITIES = 32;
 const MOVE_VECTORS: readonly (readonly [number, number])[] = [
   [0, 0],
   [0, -1],
@@ -213,81 +205,6 @@ const MOVE_VECTORS: readonly (readonly [number, number])[] = [
   [-1, 0],
   [-0.7071, -0.7071],
 ];
-
-export function extractWorldObservation(world: World): AgentObservation {
-  const halfW = Math.max(1, world.config.rules.arena.width / 2);
-  const halfH = Math.max(1, world.config.rules.arena.height / 2);
-  const p = world.player;
-  const px = (p.pos.x - halfW) / halfW;
-  const py = (p.pos.y - halfH) / halfH;
-  const pvx = p.vel.x / halfW;
-  const pvy = p.vel.y / halfH;
-  const hp = p.health ? p.health.hull / Math.max(1, p.health.hullMax) : Math.min(1, p.lives / 3);
-  const shield = p.health ? p.health.shield / Math.max(1, p.health.shieldMax) : 0;
-
-  const ego = [
-    px,
-    py,
-    pvx,
-    pvy,
-    Math.cos(p.facing),
-    Math.sin(p.facing),
-    hp,
-    shield,
-    0,
-    0,
-    Math.min(1, p.invulnerable),
-    1,
-    world.run.level / 10,
-    (world.tick % 3600) / 3600,
-    world.enemies.length / 16,
-    world.collectables.length / 8,
-  ];
-
-  const raw: { dist: number; vec: number[] }[] = [];
-  for (const e of world.enemies) {
-    const dx = (e.pos.x - p.pos.x) / halfW;
-    const dy = (e.pos.y - p.pos.y) / halfH;
-    raw.push({
-      dist: Math.hypot(dx, dy),
-      vec: [dx, dy, e.vel.x / halfW, e.vel.y / halfH, 1, 0, Math.min(1, e.hp / 5), 0],
-    });
-  }
-  for (const pr of world.projectiles) {
-    const prRec = pr as unknown as Record<string, unknown>;
-    if (prRec['friendly'] === true || prRec['owner'] === 'player') continue;
-    const dx = (pr.pos.x - p.pos.x) / halfW;
-    const dy = (pr.pos.y - p.pos.y) / halfH;
-    raw.push({
-      dist: Math.hypot(dx, dy),
-      vec: [dx, dy, pr.vel.x / halfW, pr.vel.y / halfH, 0, 1, 1, 0],
-    });
-  }
-  for (const c of world.collectables) {
-    const dx = (c.pos.x - p.pos.x) / halfW;
-    const dy = (c.pos.y - p.pos.y) / halfH;
-    const priority = c.kind.includes('power') ? 2.0 : c.kind.includes('bonus') ? 1.5 : 1.0;
-    raw.push({
-      dist: Math.hypot(dx, dy),
-      vec: [dx, dy, 0, 0, -1, 0, priority, 0.03],
-    });
-  }
-  raw.sort((a, b) => a.dist - b.dist);
-
-  const entities: number[][] = [];
-  const entity_mask: number[] = [];
-  for (let i = 0; i < MAX_ENTITIES; i += 1) {
-    const item = raw[i];
-    if (item !== undefined) {
-      entities.push(item.vec);
-      entity_mask.push(1);
-    } else {
-      entities.push([0, 0, 0, 0, 0, 0, 0, 0]);
-      entity_mask.push(0);
-    }
-  }
-  return { ego, entities, entity_mask };
-}
 
 export function snapshotToAgentAction(snap: InputSnapshot, facing: number): AgentAction {
   const mx = snap.moveX;
@@ -322,9 +239,9 @@ export function agentActionToSnapshot(action: AgentAction): InputSnapshot {
     moveX,
     moveY,
     shieldPressed: action.dash > 0,
-    ionPressed: false,
+    ionPressed: (action.ion ?? 0) > 0,
     fireHeld: action.fire > 0,
-    beamHeld: false,
+    beamHeld: (action.beam ?? 0) > 0,
   };
 }
 

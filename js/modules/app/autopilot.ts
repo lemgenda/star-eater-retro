@@ -3,7 +3,8 @@
  * training and exists only on the development server; `main.ts` leaves it out
  * of the published site, so no score on the boards is flown by it.
  */
-import { type AgentAction, agentActionToSnapshot, extractWorldObservation, type StarEaterOnnxBot } from '../../ai-agent-bridge.ts';
+import { type AgentAction, agentActionToSnapshot, type StarEaterOnnxBot } from '../../ai-agent-bridge.ts';
+import { extractWorldObservation } from '../ai/world-view.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import type { InputSnapshot, World } from '../world/types.ts';
 
