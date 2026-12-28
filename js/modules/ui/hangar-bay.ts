@@ -21,9 +21,9 @@ import { t } from './i18n.ts';
 
 export interface HangarBayOptions {
   readonly config: GameConfig;
-  /** Mastery and badges of the current Survival run. */
+  /** Mastery and badges of the player. */
   readonly progress: () => HangarSnapshot;
-  /** Component levels of the current Survival run. */
+  /** Levels of the ship components the player has. */
   readonly levels: () => ComponentLevels;
   readonly profile: () => Profile | null;
   readonly save: (update: ProfileUpdate) => Promise<void>;

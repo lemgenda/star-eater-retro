@@ -23,7 +23,7 @@ export class LeaderboardError extends Error {
 
 export interface LeaderboardPort {
   readonly online: boolean;
-  createRun(mode: GameModeWire): Promise<RunTicket>;
+  createRun(mode: GameModeWire, playedS?: number): Promise<RunTicket>;
   submit(run: RunSubmission): Promise<SubmitResult>;
   board(board: BoardId, limit: number): Promise<readonly BoardEntry[]>;
 }

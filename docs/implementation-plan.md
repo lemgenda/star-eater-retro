@@ -997,6 +997,10 @@ table before anything changes for players.
       specification and privacy text in both languages, and the switch of
       step 3. The rules for the training are in `docs/training-bridge.md`. The
       owner played levels 90, 165 and 200 and found them right (2026-12-28).
+- [x] 7. **Upgrades last for good** (v0.120.0, owner, 2026-12-28). Mastery,
+      ship components and the Alien Laser of the campaign and Survival count
+      together and are kept in the account after a cleared, lost or left level.
+      Levels are still kept by saves alone.
 
 **Points where the prompt gives way to a rule of the game:**
 

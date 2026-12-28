@@ -6,11 +6,11 @@
 import type { ComponentId } from '../config/endless-schema.ts';
 import type { GameConfig } from '../config/game-config.ts';
 import { valueAt, type ComponentLevels } from '../endless/components.ts';
-import { masteryFraction, masteryRank, masteryValue } from '../mastery/mastery-curve.ts';
+import { masteryRank, masteryValue } from '../mastery/mastery-curve.ts';
 import { milestonesFor, tracksFor, type MasteryTrackRef, type MilestoneRef } from '../mastery/mastery-tracks.ts';
 import type { MasteryCounter } from '../../../shared/progress-contract.ts';
 import type { HangarSnapshot } from '../world/types.ts';
-import { dataLabel, formatNumber, statText } from './hangar-numbers.ts';
+import { dataLabel, formatNumber, percentOf, progressText, statText } from './hangar-numbers.ts';
 import { t } from './i18n.ts';
 
 export const HANGAR_PARTS = ['hull', 'shield', 'engines', 'blasters', 'lasers', 'ion'] as const;
@@ -49,8 +49,6 @@ const COMPONENT_TEXT: Readonly<Record<ComponentId, (value: number) => string>> =
   energyCell: (value) => formatNumber(value),
 };
 
-const progress = (uses: number, goal: number): string => `${formatNumber(Math.min(uses, goal))} / ${formatNumber(goal)}`;
-const percentOf = (uses: number, goal: number): number => Math.floor(Math.min(1, uses / goal) * 100);
 const badgeState = (earned: boolean): string => t(earned ? 'hangar.earned' : 'hangar.locked');
 
 function trackCard(config: GameConfig, profile: HangarSnapshot, ref: MasteryTrackRef): HangarCard {
@@ -60,13 +58,13 @@ function trackCard(config: GameConfig, profile: HangarSnapshot, ref: MasteryTrac
   const earned = track.badge !== undefined && profile.badges.includes(track.badge);
   return {
     title: dataLabel(`hangar.stat.${stat}`),
-    percent: Math.floor(masteryFraction(track, uses, 1) * 100),
+    percent: percentOf(uses, track.milestone),
     rows: [
       ...(ref.inCampaign ? [{ label: t('hangar.campaign'), value: statText(stat, track.start) }] : []),
       { label: t('bay.now'), value: statText(stat, masteryValue(track, uses, masteryExponent)) },
       { label: t('hangar.best'), value: statText(stat, track.best) },
       { label: t('hangar.rank'), value: `${masteryRank(track, uses, masteryRanks).toString()} / ${masteryRanks.toString()}` },
-      { label: t('hangar.progress'), value: progress(uses, track.milestone) },
+      { label: t('hangar.progress'), value: progressText(uses, track.milestone) },
       ...(track.badge === undefined ? [] : [{ label: track.badge, value: badgeState(earned), earned }]),
     ],
   };
@@ -84,7 +82,7 @@ function milestoneCard(config: GameConfig, profile: HangarSnapshot, ref: Milesto
     percent: percentOf(uses, goal),
     rows: [
       { label: t('bay.unlocksAt'), value: `${dataLabel(`hangar.stat.${milestone.track}`)}, ${t('hangar.rank').toLowerCase()} ${milestone.rank.toString()}` },
-      { label: t('hangar.progress'), value: progress(uses, goal) },
+      { label: t('hangar.progress'), value: progressText(uses, goal) },
       { label: badge ?? t('bay.status'), value: badgeState(earned), earned },
     ],
   };

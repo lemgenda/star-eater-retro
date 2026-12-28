@@ -67,7 +67,8 @@ import { connectMusicDisplays } from './modules/ui/music-display/music-display.t
 import { listenToMuted, showMuted } from './modules/ui/mute-choice.ts';
 import { showLamps } from './modules/ui/cockpit/console-lamps.ts';
 import type { StartWindow } from './modules/ui/cockpit/start-window.ts';
-import { hangarLevels, hangarView, loadEndlessRun } from './modules/endless/endless-run.ts';
+import { componentsFromHangar } from './modules/endless/components.ts';
+import { adoptRunUpgrades, hangarForRun, loadEndlessRun } from './modules/endless/endless-run.ts';
 import { HighScoreModal } from './modules/ui/high-score-modal.ts';
 import { Hud } from './modules/ui/hud.ts';
 import { MissionPanel } from './modules/ui/mission-panel.ts';
@@ -141,6 +142,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     return;
   }
   const storage = browserStorage();
+  adoptRunUpgrades(storage, config);
   const url = import.meta.env.VITE_LEADERBOARD_URL ?? '';
   // Before anything reads the ships.
   if (url !== '') await useSavedSetup(new ApiTransport(url), storage);
@@ -398,6 +400,9 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     bonusPerk: hasCampaignRewards,
     autosave(point) {
       detach(cloud?.writer.autosave(point), 'cloud.autosaveRejected');
+    },
+    progressKept() {
+      detach(cloud?.sync.push(), 'cloud.pushRejected');
     },
     santaLevel(snapshot) {
       santa?.level(snapshot);
@@ -787,8 +792,8 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
   const hangarDoor = new HangarDoor({
     config,
     modals,
-    progress: () => hangarView(storage, config.endless),
-    levels: () => hangarLevels(storage, config),
+    progress: () => hangarForRun(storage),
+    levels: () => componentsFromHangar(config.endless, hangarForRun(storage)),
     profile: () => accountBar?.profile ?? null,
     save: (update) => accountBar?.saveProfile(update) ?? Promise.resolve(),
     click: () => {

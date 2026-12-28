@@ -40,6 +40,67 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.120.0] - 2026-12-28
+
+#### Features & Architecture (v0.120.0)
+
+- **[FEAT] Profile: Upgrades Last for Good**
+  (`js/modules/endless/endless-run.ts`, `js/modules/profile/hangar-profile.ts`)
+  - **Mechanism**: `recordRun` merges mastery, component levels, capacities,
+    hull and the Alien Laser of a run into the hangar profile, and every run
+    starts with the profile. Uses of the campaign and Survival count together;
+    the campaign keeps its starting values. The merge runs on a cleared level, a
+    boss, a badge, a pause (also of a hidden page), the end of a run and an
+    exit. `restoreRun` fits a saved level with the upgrades of today.
+    `adoptRunUpgrades` moves those of a run stored by an older version.
+  - **Control Planes**: `#intro-hangar`, `#intro-endless`, `#intro-start`.
+  - **Invariants & Config**: decision D-15 replaces D-03; `run.resetMastery` is
+    gone from `data/endless.json`. `components` and `alienLaser` join
+    `hangarProfileSchema` with defaults, so version 3 stays. Practice runs and
+    Santa Adventure count nothing.
+  - **Status**: `ACTIVE`
+- **[FEAT] Worker: Every Upgrade in the Account**
+  (`shared/progress-contract.ts`, `js/modules/accounts/cloud-sync.ts`)
+  - **Mechanism**: `hangarWireSchema` carries the component levels and the Alien
+    Laser. The session hook `progressKept` sends the profile after a cleared
+    level and at the end of a run, beside the start screen as before. The answer
+    is merged with what play gained meanwhile.
+  - **Control Planes**: `GET /me/progress`, `POST /me/progress`.
+  - **Invariants & Config**: levels are bounded by `steps` in
+    `data/endless.json`; no migration, as `profiles.hangar_json` holds JSON. A
+    save still needs its rights and tokens: the level is not part of this.
+  - **Status**: `ACTIVE`
+- **[FEAT] Accounts: Progress of Two Players on One Device Stays Apart**
+  (`js/modules/accounts/progress-owner.ts`)
+  - **Mechanism**: `claimProgress` puts hangar, campaign progress and Survival
+    run of the account before aside and brings back those of the account that
+    signs in.
+  - **Control Planes**: signing in.
+  - **Invariants & Config**: key `star-eater:v1:progress-owner`; `GET /me`
+    answers the `id` of the account, which a new nickname does not change.
+  - **Status**: `ACTIVE`
+- **[FEAT] UI: The Hangar Shows the First Uses**
+  (`js/modules/ui/hangar-numbers.ts`, `js/modules/ui/hangar-cards.ts`)
+  - **Mechanism**: shares below 1 % are written in tenths: 25 of 10,000 shots
+    read 0.2 %. Every card says that both modes count and practice does not.
+  - **Control Planes**: `#dlg-bay`, `#dlg-hangar`.
+  - **Invariants & Config**: string `hangar.counts`; `percentOf` rounds down and
+    shows at least 0.1 % after the first use.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.120.0)
+
+- **[PATHOLOGY-NEW] Score of a Continued Survival Run Was Refused**
+  (`server/leaderboard/src/services/run-tickets.ts`)
+  - **Symptom / Recognition**: a run resumed from the device reports its whole
+    play time, and `POST /scores` answers 422 `durationExceedsTicket`.
+  - **Root Cause**: resuming asks for a new ticket, whose time starts at zero;
+    only saves loaded from the account carried play time over.
+  - **Remediation**: `POST /runs` takes `playedS`, and `provenPlay` credits as
+    much of it as the player's earlier Survival tickets cover.
+  - **Verification**: `server/leaderboard/test/progress.test.ts`, "counts the
+    time of its earlier tickets, so its score is accepted".
+
 ### [v0.119.0] - 2026-12-28
 
 #### Features & Architecture (v0.119.0)

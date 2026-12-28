@@ -2,13 +2,12 @@
  * One Endless run per player (spec 20.2): the stored run, what a run
  * starts with, what it keeps, and how the session resumes it.
  */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { GameSession, type SessionHooks } from '../../js/modules/app/game-session.ts';
-import type { EndlessRules } from '../../js/modules/config/endless-schema.ts';
 import {
+  adoptRunUpgrades,
   hangarForRun,
-  hangarLevels,
-  hangarView,
+  hangarForSanta,
   hasEndlessRun,
   keepRunProgress,
   loadEndlessRun,
@@ -24,12 +23,16 @@ import { STORAGE_KEYS } from '../../js/modules/persistence/storage-keys.ts';
 import { MemoryStore, VersionedStorage } from '../../js/modules/persistence/storage-port.ts';
 import { fullyUpgraded } from '../../js/modules/profile/elite-ace.ts';
 import { ELITE_BADGE } from '../../shared/pilot-rank.ts';
-import { noComponents } from '../../js/modules/endless/components.ts';
+import { noComponents, raiseComponent } from '../../js/modules/endless/components.ts';
 import { defaultProfile, loadProfile } from '../../js/modules/profile/hangar-profile.ts';
 import { MASTERY_COUNTERS } from '../../shared/progress-contract.ts';
 import { COMPONENT_IDS } from '../../js/modules/config/endless-schema.ts';
-import { captureRun } from '../../js/modules/saves/run-snapshot.ts';
-import { NO_INPUT } from '../../js/modules/world/types.ts';
+import { localProgress } from '../../js/modules/accounts/cloud-sync.ts';
+import { fitShieldMastery } from '../../js/modules/endless/ship-mastery.ts';
+import { blasterStats } from '../../js/modules/weapons/weapon-stats.ts';
+import { stepWorld } from '../../js/modules/simulation/simulation.ts';
+import { captureRun, restoreRun } from '../../js/modules/saves/run-snapshot.ts';
+import { NO_INPUT, type World } from '../../js/modules/world/types.ts';
 import { config, newWorld } from '../helpers/world.ts';
 
 const store = (): VersionedStorage => new VersionedStorage(new MemoryStore());
@@ -40,7 +43,6 @@ const campaignFinished = (): VersionedStorage => {
   updateMeta(storage, { level: 75, bosses: 5, endless: true });
   return storage;
 };
-const rules = (resetMastery: boolean): EndlessRules => ({ ...config().endless, run: { resetMastery } });
 
 /** A device whose hangar holds progress from before one-run Endless. */
 function legacyDevice(): VersionedStorage {
@@ -117,41 +119,49 @@ describe('stored Endless run', () => {
 });
 
 describe('what a run starts with', () => {
-  it('carries older hangar progress into the first Endless run on a device', () => {
-    const s = legacyDevice();
-    const first = hangarForRun(s, rules(true), 'newEndless');
-    expect(first.counters.blasterShots).toBe(900);
-    expect(first.magazineCapacity).toBe(80);
-    expect(first.ship).toEqual({ shieldMax: 40, shieldRegen: 2, hullMax: 60 });
-  });
-
-  it('starts every later new run, the campaign and a resume from nothing but badges', () => {
+  it('keeps the upgrades for every run, also after a confirmed new one', () => {
     const s = legacyDevice();
     resetEndlessRun(s);
-    const empty = { ...EMPTY_HANGAR, badges: ['Sharpshooter'] };
-    expect(hangarForRun(s, rules(true), 'newEndless')).toEqual(empty);
-    expect(hangarForRun(legacyDevice(), rules(true), 'campaign')).toEqual(empty);
-    expect(hangarForRun(legacyDevice(), rules(true), 'resume')).toEqual(empty);
+    expect(hangarForRun(s)).toMatchObject({ badges: ['Sharpshooter'], magazineCapacity: 80, ship: { shieldMax: 40, shieldRegen: 2, hullMax: 60 } });
+    expect(hangarForRun(s).counters.blasterShots).toBe(900);
   });
 
-  it('keeps the hangar for every run when the data switch is off (D-03 reverted)', () => {
+  it('brings only badges to Santa Adventure and takes only badges home', () => {
     const s = legacyDevice();
-    resetEndlessRun(s);
-    expect(hangarForRun(s, rules(false), 'newEndless').counters.blasterShots).toBe(900);
-    expect(hangarForRun(s, rules(false), 'campaign').magazineCapacity).toBe(80);
-  });
-
-  it('keeps only badges from a run while mastery belongs to the run', () => {
-    const s = legacyDevice();
+    expect(hangarForSanta(s)).toEqual({ ...EMPTY_HANGAR, badges: ['Sharpshooter'] });
     const world = newWorld({ mode: 'endless' });
+    world.run.santa = { skill: 10 } as World['run']['santa'];
     recordUse(world, 'blasterShots', 50_000);
     keepRunProgress(s, world);
-    const profile = loadProfile(s);
-    expect(profile.counters.blasterShots).toBe(900);
-    expect(profile.badges.length).toBeGreaterThan(1);
+    expect(loadProfile(s).counters.blasterShots).toBe(900);
+    expect(loadProfile(s).badges.length).toBeGreaterThan(1);
   });
 
-  it('keeps the Elite Ace badge once every upgrade of a run is at its maximum', () => {
+  it('adds up what the campaign and Survival gain, and gives it to the ship of Survival', () => {
+    const s = store();
+    const campaign = newWorld({ mode: 'campaign', hangar: hangarForRun(s) });
+    recordUse(campaign, 'blasterShots', 300);
+    keepRunProgress(s, campaign);
+    const survival = newWorld({ mode: 'endless', hangar: hangarForRun(s) });
+    recordUse(survival, 'blasterShots', 200);
+    for (const id of COMPONENT_IDS) raiseComponent(survival, id);
+    survival.run.arsenal.alienLaser = true;
+    keepRunProgress(s, survival);
+    expect(hangarForRun(s).counters.blasterShots).toBe(500);
+
+    const next = newWorld({ mode: 'endless', hangar: hangarForRun(s) });
+    expect(next.run.components).toEqual(survival.run.components);
+    expect(next.run.arsenal).toMatchObject({ alienLaser: true, capacity: survival.run.arsenal.capacity, energyCapacity: survival.run.arsenal.energyCapacity });
+    expect(next.player.health?.hullMax).toBe(survival.player.health?.hullMax);
+    expect(blasterStats(next).range).toBeGreaterThan(blasterStats(newWorld({ mode: 'endless' })).range);
+    // The campaign counts the uses but flies the ship everybody has.
+    const again = newWorld({ mode: 'campaign', hangar: hangarForRun(s) });
+    expect(again.run.components).toEqual(noComponents());
+    expect(again.run.arsenal.alienLaser).toBe(false);
+    expect(blasterStats(again).range).toBe(blasterStats(newWorld({ mode: 'campaign' })).range);
+  });
+
+  it('keeps the Elite Ace badge once every upgrade is at its maximum', () => {
     const s = store();
     const world = newWorld({ mode: 'endless' });
     for (const id of COMPONENT_IDS) world.run.components[id] = world.config.endless.components[id].steps;
@@ -166,30 +176,44 @@ describe('what a run starts with', () => {
     keepRunProgress(s, world);
     keepRunProgress(s, world);
     expect(loadProfile(s).badges.filter((b) => b === ELITE_BADGE)).toHaveLength(1);
-    resetEndlessRun(s);
-    expect(loadProfile(s).badges).toContain(ELITE_BADGE);
   });
 
-  it('shows the Endless run in the Hangar, or nothing but badges without one', () => {
+  it('moves the upgrades of a run stored by an older version into the hangar, once and for good', () => {
     const s = legacyDevice();
-    expect(hangarView(s, rules(true))).toEqual({ ...EMPTY_HANGAR, badges: ['Sharpshooter'] });
-    const snap = endlessSnapshot();
-    saveEndlessRun(s, { ...snap, mastery: { counters: { ...snap.mastery.counters, ionPulses: 7.6 }, badges: ['Ion'] } });
-    const view = hangarView(s, rules(true));
-    expect(view.counters.ionPulses).toBe(7);
-    expect(view.badges).toEqual(['Sharpshooter', 'Ion']);
-    expect(hangarView(s, rules(false)).counters.blasterShots).toBe(900);
+    const world = newWorld({ mode: 'endless' });
+    recordUse(world, 'ionPulses', 7.6);
+    for (let i = 0; i < 4; i++) raiseComponent(world, 'armourPlating');
+    saveEndlessRun(s, captureRun(world));
+    adoptRunUpgrades(s, config());
+    adoptRunUpgrades(s, config());
+    resetEndlessRun(s);
+    const hangar = hangarForRun(s);
+    expect(hangar.counters).toMatchObject({ blasterShots: 900, ionPulses: 7 });
+    expect(hangar.components.armourPlating).toBe(4);
   });
 
-  it('shows the component levels of the run in the Hangar, also of a save from before components', () => {
+  it('fits a save from before the upgrades with the ship of today', () => {
     const s = store();
-    expect(hangarLevels(s, config())).toEqual(noComponents());
-    const old = endlessSnapshot();
-    delete old.components;
-    saveEndlessRun(s, { ...old, components: { ...noComponents(), armourPlating: 4 } });
-    expect(hangarLevels(s, config()).armourPlating).toBe(4);
-    saveEndlessRun(s, { ...old, arsenal: { ...old.arsenal, capacity: config().endless.components.ammoMagazine.max } });
-    expect(hangarLevels(s, config()).ammoMagazine).toBe(config().endless.components.ammoMagazine.steps);
+    const world = newWorld({ mode: 'endless' });
+    const old = captureRun(world);
+    raiseComponent(world, 'structuralIntegrity');
+    recordUse(world, 'blasterShots', 40);
+    keepRunProgress(s, world);
+    const restored = restoreRun(config(), old, { seed: 3, options: { disableInversion: false }, hangar: hangarForRun(s) });
+    expect(restored.run.components.structuralIntegrity).toBe(1);
+    expect(restored.run.mastery.counters.blasterShots).toBe(40);
+    expect(restored.player.health?.hullMax).toBe(world.player.health?.hullMax);
+  });
+
+  it('stays inside the limits of the account with everything at its maximum', () => {
+    const s = store();
+    const world = newWorld({ mode: 'endless' });
+    for (const counter of MASTERY_COUNTERS) recordUse(world, counter, 1_000_000);
+    for (const id of COMPONENT_IDS) while (raiseComponent(world, id));
+    for (let i = 0; i < 5; i++) stepWorld(world, NO_INPUT, 1 / 60);
+    if (world.player.health !== null) fitShieldMastery(world, world.player.health);
+    keepRunProgress(s, world);
+    expect(() => localProgress(s)).not.toThrow();
   });
 });
 
@@ -209,6 +233,47 @@ describe('session and the Endless run', () => {
     expect(again.world?.run.score).toBe(4321);
     expect(again.world?.run.perks).toEqual(stored.perks);
     expect(again.world?.run.continues).toBe(stored.continues + 1);
+  });
+
+  it('keeps the upgrades of an unfinished level when the run is left, lost or paused', async () => {
+    for (const end of ['left', 'lost', 'paused'] as const) {
+      const s = campaignFinished();
+      const run = session(s);
+      await run.start({ mode: 'endless', assist: false, name: 'Tester', options: { disableInversion: false } });
+      pastOpeningPerk(run);
+      const { world } = run;
+      const start = loadEndlessRun(s);
+      if (world === null || start === null) throw new Error('expected a stored run');
+      recordUse(world, 'blasterShots', 25);
+      for (const id of COMPONENT_IDS) raiseComponent(world, id);
+      if (end === 'left') run.quitToTitle();
+      else if (end === 'paused') run.pause();
+      else {
+        world.events.enqueue('game:over', { score: 0, level: world.run.level, canContinue: false });
+        run.step(NO_INPUT, 1 / 60);
+      }
+      expect(hangarForRun(s).counters.blasterShots, end).toBe(25);
+      expect(Object.values(hangarForRun(s).components), end).toEqual(COMPONENT_IDS.map(() => 1));
+      // The level itself starts over.
+      expect(loadEndlessRun(s), end).toEqual(start);
+    }
+  });
+
+  it('tells the account after a cleared level and a lost run, never after practice', async () => {
+    for (const invincible of [false, true]) {
+      const kept = vi.fn();
+      const s = campaignFinished();
+      const run = new GameSession(config(), new LeaderboardService(new OfflineLeaderboard(), s), s, { ...hooks, progressKept: kept });
+      await run.start({ mode: 'endless', assist: false, name: 'Tester', options: { disableInversion: false, invincible } });
+      pastOpeningPerk(run);
+      const { world } = run;
+      if (world === null) throw new Error('expected a world');
+      recordUse(world, 'blasterShots', 25);
+      world.events.enqueue('game:over', { score: 0, level: world.run.level, canContinue: false });
+      run.step(NO_INPUT, 1 / 60);
+      expect(kept).toHaveBeenCalledTimes(invincible ? 0 : 1);
+      expect(hangarForRun(s).counters.blasterShots).toBe(invincible ? 0 : 25);
+    }
   });
 
   it('never stores a campaign run or a practice run as the Endless run', async () => {

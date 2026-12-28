@@ -10,6 +10,8 @@ export const STORAGE_KEYS = {
   hangar: 'star-eater:v1:hangar',
   /** Per account on this device: sync progress with the cloud, or keep it local. */
   cloudSync: 'star-eater:v1:cloud-sync',
+  /** The account whose progress this device holds, and what other accounts left here (accounts/progress-owner.ts). */
+  progressOwner: 'star-eater:v1:progress-owner',
   /** The signed-in account's ship colours, cached so the ship is drawn without a request. */
   shipLook: 'star-eater:v1:ship-look',
   /** The language of the account last signed in here (accounts/account-locale.ts). */

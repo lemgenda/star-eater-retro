@@ -13,7 +13,7 @@ import type { StoragePort } from '../persistence/storage-port.ts';
 import { canContinue, continueFromCheckpoint, enterEndless, jumpToLevel } from '../progression/level-flow.ts';
 import type { PerkId, PerkOfferReason } from '../config/endless-schema.ts';
 import { choosePerk } from '../endless/perks.ts';
-import { hangarForRun, keepRunProgress, runStartOf, saveEndlessRun } from '../endless/endless-run.ts';
+import { hangarForRun, hangarForSanta, keepRunProgress, saveEndlessRun } from '../endless/endless-run.ts';
 import { captureRun, restoreRun, type RunSnapshot } from '../saves/run-snapshot.ts';
 import { applySantaSeason } from '../santa/santa-ship.ts';
 import type { SantaEntry, SantaSeason } from '../santa/santa-season.ts';
@@ -22,6 +22,9 @@ import type { GameMode, InputSnapshot, SimulationOptions, World } from '../world
 import { practiceStart } from '../world/world.ts';
 
 /** Any admin or dev testing aid makes a practice run: never ranked, saved or fed to the hangar. */
+/** The moments that send the hangar profile to the account; leaving a run does it from the start screen. */
+const ENDS_LEVEL: ReadonlySet<string> = new Set(['level:cleared', 'game:over', 'game:victory']);
+
 const isPracticeRun = (options: SimulationOptions): boolean =>
   options.invincible === true || options.warp === true || options.killerRam === true;
 
@@ -52,6 +55,8 @@ export interface SessionHooks {
   tokenCollected?(kind: TokenKind, world: World, ticket: RunTicket): void;
   /** The difficulty a run starts with; left out, that of the game's own file. */
   difficulty?(): DifficultyRules;
+  /** A level was cleared or the run was lost: what it earned is in the hangar profile. */
+  progressKept?(): void;
   /** Santa Adventure: a level begins, any perk chosen; the server keeps the run from here. */
   santaLevel?(snapshot: RunSnapshot): void;
 }
@@ -138,12 +143,12 @@ export class GameSession {
 
   async start(opts: StartOptions): Promise<void> {
     this.fsm.transition('starting');
-    const started = await this.#leaderboard.startRun(opts.mode);
+    const started = await this.#leaderboard.startRun(opts.mode, opts.resume?.playTime);
     this.#ticket = started.ticket;
     this.#name = opts.name;
     this.#detach?.();
     this.#practice = isPracticeRun(opts.options) || opts.startLevel !== undefined;
-    const hangar = hangarForRun(this.#storage, this.#config.endless, runStartOf(opts.mode, opts.resume !== undefined));
+    const hangar = hangarForRun(this.#storage);
     const bonusPerk = this.#bonusPerk();
     const tokens = opts.tokens === undefined || started.ticket === null || this.#practice ? {} : { tokens: opts.tokens };
     const config = this.#runConfig();
@@ -173,7 +178,7 @@ export class GameSession {
     const world = restoreRun(this.#runConfig(), opts.snapshot, {
       seed: opts.ticket.seed,
       options: opts.options,
-      hangar: hangarForRun(this.#storage, this.#config.endless, 'resume'),
+      hangar: hangarForRun(this.#storage),
       bonusPerk: this.#bonusPerk(),
       ...(opts.tokens === undefined ? {} : { tokens: opts.tokens }),
     });
@@ -190,7 +195,7 @@ export class GameSession {
     const shared = {
       seed: opts.ticket.seed,
       options: opts.options,
-      hangar: hangarForRun(this.#storage, this.#config.endless, 'resume'),
+      hangar: hangarForSanta(this.#storage),
       bonusPerk: this.#bonusPerk(),
       santa: opts.entry,
       ...(opts.tokens === undefined ? {} : { tokens: opts.tokens }),
@@ -234,6 +239,7 @@ export class GameSession {
     for (const moment of ['level:cleared', 'boss:defeated', 'mastery:badge', 'game:over', 'game:victory'] as const) {
       world.events.on(moment, () => {
         this.#saveProfile(world);
+        if (!this.#practice && ENDS_LEVEL.has(moment)) this.#hooks.progressKept?.();
       });
     }
     world.events.on('game:over', (e) => {
@@ -268,7 +274,10 @@ export class GameSession {
   }
 
   pause(): void {
-    if (this.fsm.state === 'playing') this.fsm.transition('paused');
+    if (this.fsm.state !== 'playing') return;
+    this.fsm.transition('paused');
+    // A hidden page pauses, and the player may never come back to it.
+    if (this.#world !== null) this.#saveProfile(this.#world);
   }
 
   resume(): void {

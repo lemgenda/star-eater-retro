@@ -12,12 +12,14 @@ import { STORAGE_KEYS } from '../../js/modules/persistence/storage-keys.ts';
 import { MemoryStore, VersionedStorage } from '../../js/modules/persistence/storage-port.ts';
 import { advanceLevel } from '../../js/modules/progression/level-flow.ts';
 import { campaignEnd, isMiniBossLevel } from '../../js/modules/progression/level-planner.ts';
+import { loadEndlessRun, saveEndlessRun } from '../../js/modules/endless/endless-run.ts';
+import { recordRun } from '../../js/modules/profile/hangar-profile.ts';
 import { captureRun, restoreRun, runSnapshotSchema, type RunSnapshot } from '../../js/modules/saves/run-snapshot.ts';
 import { NO_INPUT, type World } from '../../js/modules/world/types.ts';
 import { config, newWorld } from '../helpers/world.ts';
 
 const cfg = config();
-const NO_HANGAR = { counters: emptyProgress().hangar.counters, badges: [], magazineCapacity: 0, energyCapacity: 0, ship: emptyProgress().hangar.ship };
+const NO_HANGAR = emptyProgress().hangar;
 const TICKET: RunTicket = { runId: '00000000-0000-4000-8000-000000000001', seed: 99, mode: 'campaign', issuedAt: 0, expiresAt: 1 };
 
 const roundTrip = (snap: RunSnapshot): RunSnapshot => runSnapshotSchema.parse(JSON.parse(JSON.stringify(snap)));
@@ -139,6 +141,39 @@ describe('cloud sync', () => {
     await sync.push();
     expect(cloud.value.meta.bestLevel).toBe(0);
     expect(localProgress(storage).meta.bestLevel).toBe(9);
+  });
+
+  it('keeps two players on one device apart and gives each their own back', async () => {
+    const storage = new VersionedStorage(new MemoryStore());
+    const clouds: Record<string, { value: Progress }> = { a: { value: emptyProgress() }, b: { value: emptyProgress() } };
+    const signIn = async (id: string): Promise<void> => {
+      const cloud = clouds[id];
+      if (cloud === undefined) throw new Error('unknown player');
+      await new CloudSync({ api: fakeApi(cloud), storage, askImport: () => Promise.resolve(true), onMerged: () => undefined }).signedIn({ ...ME, id, nickname: `Pilot ${id}` });
+    };
+    const shots = (): number => localProgress(storage).hangar.counters.blasterShots;
+    await signIn('a');
+    const world = newWorld({ mode: 'endless' });
+    world.run.mastery.counters.blasterShots = 70;
+    recordRun(storage, world);
+    saveEndlessRun(storage, captureRun(world));
+    await signIn('b');
+    expect([shots(), clouds['b']?.value.hangar.counters.blasterShots, loadEndlessRun(storage)]).toEqual([0, 0, null]);
+    await signIn('a');
+    expect([shots(), clouds['a']?.value.hangar.counters.blasterShots]).toEqual([70, 70]);
+    expect(loadEndlessRun(storage)?.level).toBe(world.run.level);
+  });
+
+  it('loses nothing that play gains while the account answers', async () => {
+    const storage = new VersionedStorage(new MemoryStore());
+    const world = newWorld({ mode: 'endless' });
+    const api = { merge: (p: Progress) => {
+      world.run.mastery.counters.blasterShots = 12;
+      recordRun(storage, world);
+      return Promise.resolve(p);
+    } } as unknown as ProgressApi;
+    await new CloudSync({ api, storage, askImport: () => Promise.resolve(true), onMerged: () => undefined }).signedIn(ME);
+    expect(localProgress(storage).hangar.counters.blasterShots).toBe(12);
   });
 
   it('syncs a device with no progress without asking', async () => {

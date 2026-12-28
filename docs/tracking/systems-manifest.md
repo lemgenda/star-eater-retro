@@ -314,14 +314,13 @@ Shield power-up is active and regenerates during its cooldown (O-01).
 | Run perks       | as today                                       |
 
 The run lives in the `auto-endless` save slot. A new run is a confirmed
-action; the hangar's counters, ship upgrades and capacities (Section
-2.5) are retired behind one data switch.
+action. Since v0.120.0 components, mastery and the Alien Laser last for good
+in the hangar profile (Section 2.5) and only the rest ends with the run.
 
 Built in v0.42.0: `js/modules/endless/endless-run.ts` owns the run. Each
 Survival level start stores the run snapshot under the local key
 `endlessRun`; "Resume Survival run" restores it, and the confirmed "New
-Survival run" (`#dlg-new-run`) drops it. `run.resetMastery`
-(`data/endless.json`) is the D-03 switch. Built in v0.43.0: run
+Survival run" (`#dlg-new-run`) drops it. Built in v0.43.0: run
 components (`js/modules/endless/components.ts`), kept in the snapshot
 from format 2 on; a format 1 snapshot migrates its capacities to
 levels. Built in v0.45.0: the `alienLaser` unlock

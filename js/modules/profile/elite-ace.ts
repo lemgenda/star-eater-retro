@@ -1,8 +1,7 @@
 /**
- * The Elite Ace badge: every upgrade of one Endless run at its maximum, which
- * is each ship component at its last level and each mastery track at its goal.
- * Upgrades belong to the run (spec 20.2), so the badge keeps the achievement
- * when a new run starts.
+ * The Elite Ace badge: every upgrade at its maximum, which is each ship
+ * component at its last level and each mastery track at its goal. The badge
+ * keeps the rank should an update raise a maximum.
  */
 import { COMPONENT_IDS } from '../config/endless-schema.ts';
 import { isMaxed } from '../endless/components.ts';

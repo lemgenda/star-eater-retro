@@ -17,7 +17,7 @@ import { config, newWorld, run, runUntil } from '../helpers/world.ts';
 const cfg = config();
 const rules = cfg.endless.missions;
 const FIRST = campaignEnd(cfg) + 1;
-const NO_HANGAR = { counters: emptyProgress().hangar.counters, badges: [], magazineCapacity: 0, energyCapacity: 0, ship: emptyProgress().hangar.ship };
+const NO_HANGAR = emptyProgress().hangar;
 
 const planOf = (level: number, id: FieldMissionId) => planLevel(cfg, level, new Rng(1), { keep: { id, target: null } });
 

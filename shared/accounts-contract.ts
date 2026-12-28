@@ -202,6 +202,8 @@ export const nextStepSchema = z.object({
 
 /** GET /me and the body of a successful sign-in. */
 export const meSchema = z.object({
+  /** Stays the same when the nickname changes. Absent from a Worker before v0.120.0. */
+  id: z.string().optional(),
   nickname: z.string(),
   role: roleSchema,
   tier: z.enum(TIERS),

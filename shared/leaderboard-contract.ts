@@ -45,7 +45,11 @@ export const playerNameSchema = z
   .transform((s) => s.trim().replace(/\s+/g, ' '))
   .pipe(z.string().regex(NAME_PATTERN));
 
-export const createRunRequestSchema = z.object({ mode: gameModeSchema });
+export const createRunRequestSchema = z.object({
+  mode: gameModeSchema,
+  /** Seconds a Survival run kept on the device was played before; the server credits what earlier tickets prove. */
+  playedS: z.int().min(0).max(30 * 24 * 3600).optional(),
+});
 
 export const runTicketSchema = z.object({
   runId: z.uuid(),

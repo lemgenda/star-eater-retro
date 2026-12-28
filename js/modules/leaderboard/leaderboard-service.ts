@@ -64,10 +64,11 @@ export class LeaderboardService {
     return this.#port.online;
   }
 
-  async startRun(mode: GameModeWire): Promise<StartedRun> {
+  /** `playedS`: how long a run that goes on was played before. */
+  async startRun(mode: GameModeWire, playedS?: number): Promise<StartedRun> {
     if (!this.#port.online) return { ticket: null, seed: randomSeed() };
     try {
-      const ticket = await this.#port.createRun(mode);
+      const ticket = await this.#port.createRun(mode, playedS === undefined ? undefined : Math.floor(playedS));
       return { ticket, seed: ticket.seed };
     } catch (error) {
       if (!(error instanceof LeaderboardError)) throw error;

@@ -49,6 +49,7 @@ export const tierOfUser = (user: UserRow): Me['tier'] =>
 export function meOf(user: UserRow): Me {
   const tier = tierOfUser(user);
   return {
+    id: user.id,
     nickname: user.nickname ?? '',
     role: user.role,
     tier,

@@ -240,6 +240,10 @@ export interface HangarSnapshot {
   readonly energyCapacity: number;
   /** Shield Upgrades and Hull Plates collected; 0 means the base value. */
   readonly ship: ShipUpgrades;
+  /** Levels of the ship components collected; they work in Endless Mode only. */
+  readonly components: Readonly<Record<ComponentId, number>>;
+  /** The Alien Laser was found. */
+  readonly alienLaser: boolean;
 }
 
 /** Live mastery: profile counters plus this run's uses, and badges earned. */

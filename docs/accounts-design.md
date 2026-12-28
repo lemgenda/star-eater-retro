@@ -221,9 +221,10 @@ Notes:
 - Since v0.42.0 a player has one Survival run (game design spec,
   Section 20.2). The `auto-endless` slot and the manual slots hold
   snapshots of that run; loading one replaces the run, and the next
-  level start stores it on the device too. The progress API is
-  unchanged: the hangar's counters and capacities are still read and
-  merged (never lowered), but the game no longer raises them.
+  level start stores it on the device too. Since
+  v0.120.0 upgrades are not part of it: the hangar profile in
+  `profiles.hangar_json` holds them all, component levels and the Alien
+  Laser included, for every signed-in player.
 - Since v0.43.0 snapshots are `format` 2: they add the run's ship
   component levels (spec Section 20.3). The game reads formats 1 and 2;
   a format 1 snapshot derives its levels from its hull and capacities.
@@ -703,7 +704,9 @@ entry, like the Survival evolution.
   the game and the Worker.
 - Import: the first sign-in on a device with local progress asks once
   whether to add it to the account. After a no, that device keeps its own
-  progress for the account and does not sync.
+  progress for the account and does not sync. Since v0.120.0 another account
+  on the device has progress of its own, and `GET /me` answers the `id` that
+  tells them apart.
 - Autosaves: one slot per mode (`auto-campaign` for Pilots and up,
   `auto-endless` for Aces), written when the level after a boss or
   mini-boss level starts (after the perk choice). The snapshot holds what

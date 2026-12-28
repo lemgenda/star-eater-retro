@@ -74,8 +74,8 @@ export class HttpLeaderboard implements LeaderboardPort {
   }
 
   /** Runs and scores carry the session cookie: Survival needs an account. */
-  createRun(mode: GameModeWire): Promise<RunTicket> {
-    return this.#request('/runs', runTicketSchema, { method: 'POST', credentials: 'include', body: JSON.stringify({ mode }) });
+  createRun(mode: GameModeWire, playedS?: number): Promise<RunTicket> {
+    return this.#request('/runs', runTicketSchema, { method: 'POST', credentials: 'include', body: JSON.stringify({ mode, playedS }) });
   }
 
   submit(run: RunSubmission): Promise<SubmitResult> {

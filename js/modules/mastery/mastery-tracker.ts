@@ -7,6 +7,7 @@
  */
 import { type HangarSnapshot, type MasteryState, type World } from '../world/types.ts';
 import { MASTERY_COUNTERS, type MasteryCounter } from '../../../shared/progress-contract.ts';
+import { noComponents } from '../endless/components.ts';
 import { withLent } from './lent-mastery.ts';
 import { masteryRank, milestoneReached } from './mastery-curve.ts';
 import { milestonesFor, tracksFor, type MilestoneRef } from './mastery-tracks.ts';
@@ -17,6 +18,8 @@ export const EMPTY_HANGAR: HangarSnapshot = {
   magazineCapacity: 0,
   energyCapacity: 0,
   ship: { shieldMax: 0, shieldRegen: 0, hullMax: 0 },
+  components: noComponents(),
+  alienLaser: false,
 };
 
 export const newMastery = (hangar: HangarSnapshot): MasteryState => ({

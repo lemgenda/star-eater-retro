@@ -78,6 +78,7 @@ function newArsenal(
   hasMagazine: boolean,
   stored = 0,
   storedEnergy: number | null = null,
+  alienLaser = false,
 ): ArsenalState {
   const m = config.arsenal.starBlaster.magazine;
   const base = armed || hasMagazine ? m.unlockCapacity : 0;
@@ -93,7 +94,7 @@ function newArsenal(
     fabricator: 0,
     energy,
     energyCapacity: energy,
-    alienLaser: false,
+    alienLaser,
     beam: { status: 'ready', timer: 0, dual: false, powerDown: 0, previousSegments: [] },
     unlockRolled: 0,
     unlockTimer: null,
@@ -198,6 +199,7 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
         unlocks.has('ammoStorage'),
         endless ? Math.max(hangar.magazineCapacity, valueAt(parts.ammoMagazine, components.ammoMagazine)) : 0,
         endless ? Math.max(hangar.energyCapacity, valueAt(parts.energyCell, components.energyCell)) : null,
+        endless && hangar.alienLaser,
       ),
       components,
       streak: 0,

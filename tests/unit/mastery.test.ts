@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { masteryFraction, masteryValue } from '../../js/modules/mastery/mastery-curve.ts';
 import { masteryTracks } from '../../js/modules/mastery/mastery-tracks.ts';
-import { recordUse } from '../../js/modules/mastery/mastery-tracker.ts';
+import { noComponents } from '../../js/modules/endless/components.ts';
+import { EMPTY_HANGAR, recordUse } from '../../js/modules/mastery/mastery-tracker.ts';
 import { STORAGE_KEYS } from '../../js/modules/persistence/storage-keys.ts';
 import { MemoryStore, VersionedStorage } from '../../js/modules/persistence/storage-port.ts';
 import { defaultProfile, loadProfile, recordRun, toSnapshot } from '../../js/modules/profile/hangar-profile.ts';
@@ -12,11 +13,10 @@ import type { GameMode, HangarSnapshot } from '../../js/modules/world/types.ts';
 import { config, newWorld } from '../helpers/world.ts';
 
 const hangarWith = (shots: number, magazine = 0, badges: string[] = []): HangarSnapshot => ({
-  counters: { blasterShots: shots, beamEnergy: 0, ionPulses: 0, starPowerSeconds: 0, shieldSeconds: 0, shieldRegenerated: 0, thrustSeconds: 0 },
+  ...EMPTY_HANGAR,
+  counters: { ...EMPTY_HANGAR.counters, blasterShots: shots },
   badges,
   magazineCapacity: magazine,
-  energyCapacity: 0,
-  ship: { shieldMax: 0, shieldRegen: 0, hullMax: 0 },
 });
 
 const runWith = (mode: GameMode, hangar: HangarSnapshot) =>
@@ -187,6 +187,8 @@ describe('hangar profile (design Section 7)', () => {
       magazineCapacity: 20,
       energyCapacity: 0,
       ship: { shieldMax: 0, shieldRegen: 0, hullMax: 0 },
+      components: noComponents(),
+      alienLaser: false,
     });
   });
 });

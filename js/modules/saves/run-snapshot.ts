@@ -10,8 +10,9 @@ import * as z from 'zod';
 import { planFirstLevel } from '../endless/adaptive-level.ts';
 import { MASTERY_COUNTERS, type MasteryCounter, type TokenPurse } from '../../../shared/progress-contract.ts';
 import { COMPONENT_IDS, FIELD_MISSION_IDS, PERK_IDS } from '../config/endless-schema.ts';
-import { componentsFromValues, noComponents, type ComponentLevels } from '../endless/components.ts';
+import { componentsFromValues, fitComponents, noComponents, type ComponentLevels } from '../endless/components.ts';
 import { missionChoice, type MissionChoice } from '../endless/missions.ts';
+import { shipUpgradesOf } from '../combat/health-pool.ts';
 import type { GameConfig } from '../config/game-config.ts';
 import { collectableKindSchema, enemyTypeIdSchema, rewardIdSchema } from '../config/schemas.ts';
 import { startLevel } from '../progression/level-flow.ts';
@@ -165,6 +166,17 @@ function migrateComponents(config: GameConfig, snap: RunSnapshot): World['run'][
 export const snapshotLevels = (config: GameConfig, snap: RunSnapshot): ComponentLevels =>
   snap.components === undefined ? migrateComponents(config, snap) : { ...noComponents(), ...clampLevels(config, snap.components) };
 
+/** The upgrades a snapshot holds, in the shape of the hangar profile. */
+export const snapshotUpgrades = (config: GameConfig, snap: RunSnapshot): HangarSnapshot => ({
+  counters: snap.mastery.counters,
+  badges: snap.mastery.badges,
+  magazineCapacity: snap.arsenal.capacity,
+  energyCapacity: snap.arsenal.energyCapacity,
+  ship: snap.player.health === null ? { shieldMax: 0, shieldRegen: 0, hullMax: 0 } : shipUpgradesOf(snap.player.health),
+  components: snapshotLevels(config, snap),
+  alienLaser: snap.arsenal.alienLaser ?? snap.arsenal.energyCapacity > 0,
+});
+
 export interface RestoreOptions {
   readonly seed: number;
   readonly options: SimulationOptions;
@@ -230,13 +242,18 @@ export function restoreRun(config: GameConfig, snap: RunSnapshot, opts: RestoreO
     table.clocks[parsed.data] = { ...clock };
   }
   run.spawnTable = { ...table, turnTimer: snap.spawnTable.turnTimer };
-  run.mastery = { counters: { ...snap.mastery.counters }, badges: new Set(snap.mastery.badges) };
+  // Upgrades earned since the save stay (owner, 2026-12-28): a save holds the level, not the ship.
+  run.mastery = {
+    counters: Object.fromEntries(MASTERY_COUNTERS.map((c) => [c, Math.max(snap.mastery.counters[c], opts.hangar.counters[c])])) as Record<MasteryCounter, number>,
+    badges: new Set([...snap.mastery.badges, ...opts.hangar.badges]),
+  };
   world.player.lives = snap.player.lives;
   world.player.starPower = snap.player.starPower;
   const h = snap.player.health;
   world.player.health = h === null ? null : { ...h, contactGrace: 0 };
   world.powers.shield = newPower(run.unlocks.has('shield'));
   world.powers.ionPulse = newPower(run.unlocks.has('ionPulse'));
+  if (mode === 'endless' && opts.santa === undefined) fitComponents(world);
   if (opts.santa !== undefined) enterSanta(world, opts.santa);
   if (snap.mission !== undefined) run.plan = planLevel(config, snap.level, world.rng, { keep: snap.mission });
   planFirstLevel(world);

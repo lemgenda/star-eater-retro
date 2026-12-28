@@ -2,7 +2,7 @@
 import { loadConfig, type GameConfig } from '../../js/modules/config/game-config.ts';
 import { STEP } from '../../js/modules/core/game-loop.ts';
 import { startRun, stepWorld } from '../../js/modules/simulation/simulation.ts';
-import { NO_INPUT, type GameMode, type InputSnapshot, type World } from '../../js/modules/world/types.ts';
+import { NO_INPUT, type GameMode, type HangarSnapshot, type InputSnapshot, type World } from '../../js/modules/world/types.ts';
 
 let cached: GameConfig | null = null;
 
@@ -20,6 +20,7 @@ export interface WorldOptions {
   readonly invincible?: boolean;
   readonly warp?: boolean;
   readonly killerRam?: boolean;
+  readonly hangar?: HangarSnapshot;
 }
 
 export function newWorld(o: WorldOptions = {}): World {
@@ -28,6 +29,7 @@ export function newWorld(o: WorldOptions = {}): World {
     mode: o.mode ?? 'campaign',
     assist: o.assist ?? false,
     ...(o.startLevel === undefined ? {} : { startLevel: o.startLevel }),
+    ...(o.hangar === undefined ? {} : { hangar: o.hangar }),
     options: {
       disableInversion: o.disableInversion ?? false,
       invincible: o.invincible ?? false,

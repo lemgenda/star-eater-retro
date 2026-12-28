@@ -59,12 +59,6 @@ const growingGoal = z.object({ start: z.int().min(1), step: z.int().min(0), ever
 export type GrowingGoal = z.infer<typeof growingGoal>;
 
 export const endlessFileSchema = z.object({
-  /**
-   * The Endless run (spec 20.2). `resetMastery`: mastery counters,
-   * capacities and ship upgrades belong to the run and reset with it
-   * (owner, D-03); false restores the hangar that keeps them for every run.
-   */
-  run: z.object({ resetMastery: z.boolean() }),
   components: z
     .object(Object.fromEntries(COMPONENT_IDS.map((id) => [id, componentDef])) as Record<ComponentId, typeof componentDef>)
     .refine((c) => new Set(Object.values(c).map((d) => d.collectable)).size === COMPONENT_IDS.length, {

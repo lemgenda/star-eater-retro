@@ -158,7 +158,7 @@ describe('Survival', () => {
     expect(optOut().open).toBe(false);
     expect(byId('choice-warning', HTMLElement).textContent).toBe('');
     pick('fresh');
-    for (const word of ['ship upgrades', 'capacities', 'weapon unlocks', 'perks', 'weapon mastery', 'badges', 'achievements', 'statistics', 'scores']) {
+    for (const word of ['level', 'score', 'perks', 'Upgrades', 'weapon mastery', 'badges', 'achievements', 'statistics', 'scores']) {
       expect(byId('choice-warning', HTMLElement).textContent).toContain(word);
     }
     await answer(popup, '');

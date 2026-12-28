@@ -1,7 +1,7 @@
 /**
  * The hangar profile (design Section 7): mastery counters, badges, the
- * largest magazine and energy cell, and ship upgrades, kept between runs on
- * this device. Versioned and
+ * largest magazine and energy cell, ship upgrades and components, kept between
+ * runs on this device and, signed in, in the account. Versioned and
  * zod-validated; older versions are migrated step by step on load.
  */
 import * as z from 'zod';
@@ -9,7 +9,9 @@ import { logger } from '../core/logger.ts';
 import { STORAGE_KEYS } from '../persistence/storage-keys.ts';
 import type { StoragePort } from '../persistence/storage-port.ts';
 import { shipUpgradesOf } from '../combat/health-pool.ts';
+import { COMPONENT_IDS, type ComponentId } from '../config/endless-schema.ts';
 import { nonNegative } from '../config/schema-primitives.ts';
+import { noComponents } from '../endless/components.ts';
 import { type HangarSnapshot, type ShipUpgrades, type World } from '../world/types.ts';
 import { MASTERY_COUNTERS, type MasteryCounter } from '../../../shared/progress-contract.ts';
 
@@ -30,6 +32,9 @@ const hangarProfileSchema = z.object({
   magazineCapacity: z.int().min(0),
   /** Since version 3: the largest energy cell; 0 until the Cosmic Horror grants one. */
   energyCapacity: z.int().min(0),
+  /** Ship components and the Alien Laser: absent before v0.120.0, when they belonged to a run. */
+  components: z.object(Object.fromEntries(COMPONENT_IDS.map((id) => [id, z.int().min(0).default(0)])) as Record<ComponentId, z.ZodDefault<z.ZodInt>>).default(noComponents),
+  alienLaser: z.boolean().default(false),
   /** Since version 2: Shield Upgrades and Hull Plates; 0 means the base value. */
   ship: z.object({ shieldMax: nonNegative, shieldRegen: nonNegative, hullMax: nonNegative }),
 });
@@ -55,6 +60,8 @@ export const defaultProfile = (): HangarProfile => ({
   magazineCapacity: 0,
   energyCapacity: 0,
   ship: { ...NO_UPGRADES },
+  components: noComponents(),
+  alienLaser: false,
 });
 
 function migrate(data: Record<string, unknown> & { version: number }): unknown {
@@ -91,6 +98,8 @@ export const toSnapshot = (profile: HangarProfile): HangarSnapshot => ({
   magazineCapacity: profile.magazineCapacity,
   energyCapacity: profile.energyCapacity,
   ship: { ...profile.ship },
+  components: { ...profile.components },
+  alienLaser: profile.alienLaser,
 });
 
 const mergeShip = (a: ShipUpgrades, b: ShipUpgrades): ShipUpgrades => ({
@@ -99,10 +108,7 @@ const mergeShip = (a: ShipUpgrades, b: ShipUpgrades): ShipUpgrades => ({
   hullMax: Math.max(a.hullMax, b.hullMax),
 });
 
-/**
- * Merge only a run's badges into the stored profile, keeping every other
- * stored value as it is: used while mastery belongs to the run (D-03).
- */
+/** Merge only a run's badges into the stored profile, keeping every other stored value as it is. */
 export function recordBadges(storage: StoragePort, world: World): HangarProfile {
   const stored = loadProfile(storage);
   const next: HangarProfile = { ...stored, badges: [...new Set([...stored.badges, ...world.run.mastery.badges])] };
@@ -116,21 +122,36 @@ export function recordBadge(storage: StoragePort, badge: string): void {
   if (!stored.badges.includes(badge)) storage.write(STORAGE_KEYS.hangar, { ...stored, badges: [...stored.badges, badge] });
 }
 
-/** Merge a run into the stored profile; nothing kept ever goes down. */
-export function recordRun(storage: StoragePort, world: World): HangarProfile {
+/** Merge upgrades into the stored profile; nothing kept ever goes down. */
+export function mergeIntoProfile(storage: StoragePort, gained: HangarSnapshot): HangarProfile {
   const stored = loadProfile(storage);
-  const live = world.run.mastery;
   const next: HangarProfile = {
     version: PROFILE_VERSION,
     counters: Object.fromEntries(
       // Stored counters are whole uses; the beam counts energy in fractions within a run.
-      MASTERY_COUNTERS.map((c) => [c, Math.max(stored.counters[c], Math.floor(live.counters[c]))]),
+      MASTERY_COUNTERS.map((c) => [c, Math.max(stored.counters[c], Math.floor(gained.counters[c]))]),
     ) as Record<MasteryCounter, number>,
-    badges: [...new Set([...stored.badges, ...live.badges])],
-    magazineCapacity: Math.max(stored.magazineCapacity, world.run.arsenal.capacity),
-    energyCapacity: Math.max(stored.energyCapacity, world.run.arsenal.energyCapacity),
-    ship: mergeShip(stored.ship, world.player.health === null ? NO_UPGRADES : shipUpgradesOf(world.player.health)),
+    badges: [...new Set([...stored.badges, ...gained.badges])],
+    magazineCapacity: Math.max(stored.magazineCapacity, gained.magazineCapacity),
+    energyCapacity: Math.max(stored.energyCapacity, gained.energyCapacity),
+    ship: mergeShip(stored.ship, gained.ship),
+    components: Object.fromEntries(COMPONENT_IDS.map((id) => [id, Math.max(stored.components[id], gained.components[id])])) as Record<ComponentId, number>,
+    alienLaser: stored.alienLaser || gained.alienLaser,
   };
   storage.write(STORAGE_KEYS.hangar, next);
   return next;
+}
+
+/** Merge what a run has so far into the stored profile. */
+export function recordRun(storage: StoragePort, world: World): HangarProfile {
+  const { mastery, arsenal, components } = world.run;
+  return mergeIntoProfile(storage, {
+    counters: mastery.counters,
+    badges: [...mastery.badges],
+    magazineCapacity: arsenal.capacity,
+    energyCapacity: arsenal.energyCapacity,
+    ship: world.player.health === null ? NO_UPGRADES : shipUpgradesOf(world.player.health),
+    components,
+    alienLaser: arsenal.alienLaser,
+  });
 }

@@ -1608,24 +1608,26 @@ requirement), **project** (a rule of `CLAUDE.md` or `.claude/rules/`) or
 Built in v0.42.0 (Stage 3) except the run components (Stage 4) and the
 Alien Laser (Stage 6): see the notes at the end of this section.
 
-- A player has at most one Survival run. It holds the run's components,
-  capacities, unlocks, perks, mastery counters and checkpoint, and lives
-  in the Survival autosave slot on the server (owner, D-02).
+- A player has at most one Survival run. It holds the level, score, perks
+  and checkpoint, and lives in the Survival autosave slot on the server
+  (owner, D-02). Upgrades belong to the player (D-15).
 - Continue and checkpoint continue resume it without limit, as today.
   Manual save slots hold snapshots of the same run; loading one replaces
   the run state and never creates a second run.
 - Starting a new run is a separate action behind a confirmation dialog
-  (EN and HR). It names what is reset (upgrades, capacities, unlocks,
-  perks, mastery) and what is kept (badges, achievements, statistics,
-  scores). Buttons "Start new run" and "Cancel"; Cancel has the focus.
-- Weapon mastery counters belong to the run and reset with it (owner,
-  D-03). Earned badges stay on the account. The hangar's persistent
-  counters, ship upgrades and capacities are retired, behind one data
-  switch so the owner can revert D-03.
+  (EN and HR). It names what is given up (level, score, perks) and what is
+  kept (upgrades, mastery, badges, achievements, statistics, scores).
+  Buttons "Start new run" and "Cancel"; Cancel has the focus.
+- Upgrades last for good (owner, 2026-12-28, D-15, in place of D-03): weapon
+  mastery, ship components, capacities, hull and the Alien Laser. Uses in the
+  campaign and in Survival count together. They are kept when a level is
+  cleared, lost or left, also halfway, so playing a level again to grow
+  stronger is a strategy the rules allow. The campaign counts uses but keeps
+  its starting values. Practice runs and Santa Adventure count nothing.
 - The campaign keeps lives and has no components. Its ship shows the
   base variation of every layer (owner, D-13, A-04).
 - The Alien Laser unlock (Section 20.5) counts Structural Integrity
-  levels of the current run (A-02, follows from D-02).
+  levels (A-02).
 
 Implementation notes (v0.42.0):
 
@@ -1634,15 +1636,17 @@ Implementation notes (v0.42.0):
   `auto-endless` slot for accounts that have it. Continuing it
   restores it as a new ranked run that counts one continue, as loading
   a save already did.
-- `run.resetMastery` in `data/endless.json` is the D-03 switch. While it
-  is on, every run (the campaign too) starts its counters, capacities
-  and ship upgrades from zero, with every badge earned so far, and only
-  badges reach the hangar profile. The profile keeps its older values
-  for compatibility: the cloud merge still reads them and never lowers
-  them.
-- The first Survival run on a device without a stored run starts from
-  the hangar's older values, so no player loses progress the day this
-  ships. A confirmed new run starts from zero.
+- Since v0.120.0 the hangar profile (`star-eater:v1:hangar`) holds every
+  upgrade: counters, badges, capacities, hull, component levels and the Alien
+  Laser. It takes the larger value at every cleared level, boss, badge, pause,
+  end of a run and exit, and `POST /me/progress` merges it into the account
+  after a cleared or lost level and on the start screen. A save restores its
+  level with the upgrades of today. Upgrades of a run stored before v0.120.0
+  join the profile when the game starts.
+- A device keeps the progress of each account apart
+  (`star-eater:v1:progress-owner`).
+- A stored run that goes on sends its play time with `POST /runs`; the server
+  credits as much as the player's earlier Survival tickets prove.
 - The save format is unchanged: a snapshot already holds capacities,
   ship pools, perks, unlocks and counters. Component levels join it,
   with a format bump and migration, in Stage 4.
@@ -1733,7 +1737,7 @@ Implementation notes (v0.43.0, Stage 4):
   data whose Ammo Magazine and Energy Cell maximums differ from
   `data/arsenal.json` or whose Structural Integrity range differs from
   the hull's start and maximum (`hull.max` is now 1,000). Levels are
-  `run.components`, run state of the one Survival run
+  `run.components`, kept in the hangar profile since v0.120.0
   (`js/modules/endless/components.ts`).
 - Decimal rarity: `rarityTiming` in `shared/rarity.ts`,
   with the P-10 fit as `collectables.rarityFit` in `data/game.json`.
@@ -2119,8 +2123,8 @@ rule; then it goes back to the owner.
 | Id   | Decision                                                      |
 | ---- | ------------------------------------------------------------- |
 | D-01 | Retro 8-bit pixel art is the default style                    |
-| D-02 | One Survival run per player; a new run resets everything      |
-| D-03 | Mastery belongs to that run and resets with it                |
+| D-02 | One Survival run per player; upgrades outlive it since D-15   |
+| D-03 | Replaced by D-15 (mastery belonged to the run)                |
 | D-04 | Keep the timed Shield power-up (Q)                            |
 | D-05 | "Armour Plating"; every hit costs at least 1                  |
 | D-06 | Fit today's rarity table and interpolate decimals             |
@@ -2132,5 +2136,6 @@ rule; then it goes back to the owner.
 | D-12 | Missing numbers proposed in Stage 1 for owner approval        |
 | D-13 | Campaign shows the base variation of every layer              |
 | D-14 | Style saved on the device and in the profile, checked by tier |
+| D-15 | Upgrades last for good; campaign and Survival count together  |
 | D-15 | Shots keep a fixed shape and a light core; glow in decal      |
 | D-16 | Art briefs written here; the owner supplies or licenses art   |

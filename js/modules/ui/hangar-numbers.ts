@@ -42,6 +42,18 @@ export function formatNumber(value: number, digits = 0): string {
   return formatter.format(value);
 }
 
+/** How far `uses` have come toward `goal`, 0 to 100: whole, but in tenths below 1, where the first uses would not show. */
+export function percentOf(uses: number, goal: number): number {
+  const percent = Math.min(1, uses / goal) * 100;
+  return percent > 0 && percent < 1 ? Math.max(0.1, Math.floor(percent * 10) / 10) : Math.floor(percent);
+}
+
+/** Uses toward a goal with their share, for example `20 / 10,000 (0.2%)`. */
+export function progressText(uses: number, goal: number): string {
+  const percent = percentOf(uses, goal);
+  return `${formatNumber(Math.min(uses, goal))} / ${formatNumber(goal)} (${formatNumber(percent, Number.isInteger(percent) ? 0 : 1)}%)`;
+}
+
 /** A mastery value with its unit. */
 export function statText(stat: string, value: number): string {
   const format = STAT_FORMAT[stat];
