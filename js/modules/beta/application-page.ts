@@ -18,7 +18,7 @@ const isField = (node: Element): node is Field =>
   node instanceof HTMLInputElement || node instanceof HTMLSelectElement || node instanceof HTMLTextAreaElement;
 
 /** The form as the server takes it; what does not fit is for the server's own check. */
-export function answersOf(form: HTMLFormElement): Record<string, unknown> {
+function answersOf(form: HTMLFormElement): Record<string, unknown> {
   const data = new FormData(form);
   const text = (name: string): string => {
     const value = data.get(name);
