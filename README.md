@@ -40,6 +40,36 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.106.0] - 2026-12-28
+
+#### Features & Architecture (v0.106.0)
+
+- **[FEAT] Assets: Recorded Sounds Removed**
+  (`assets/audio/`, `js/modules/audio/autoplay.ts`, `sandbox/sounds.ts`)
+  - **Mechanism**: the 75 files of the 25 old recordings are deleted. The
+    game has computed every sound since v0.102.0, and the owner approved all
+    of them on 2026-12-28. `soundAllowed` plays `assets/audio/silence.mp3`
+    (157 bytes, made with FFmpeg) to ask whether sound may start by itself.
+  - **Control Planes**: the listening page of the sandbox, now without the
+    "Old" buttons.
+  - **Invariants & Config**: 600 files in the asset manifest (674 before),
+    484 provenance records (559 before). 428 files have no recorded licence
+    (503 before).
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.106.0)
+
+- **[PATHOLOGY-NEW] Firefox Always Reported That Sound May Start**
+  (`js/modules/audio/autoplay.ts`)
+  - **Symptom / Recognition**: with autoplay blocked, Firefox 155 played the
+    probe before any press, so `soundAllowed` answered true.
+  - **Root Cause**: the probe was a recording at volume 0, and Firefox does
+    not block media at volume 0. Chromium 153 blocks both.
+  - **Remediation**: the probe is a silent file at full volume. Both browsers
+    refuse it with `NotAllowedError` before a press.
+  - **Verification**: `tests/dom/autoplay.test.ts`, "asks at full volume,
+    because Firefox lets anything at volume 0 play".
+
 ### [v0.105.0] - 2026-12-28
 
 #### Features & Architecture (v0.105.0)

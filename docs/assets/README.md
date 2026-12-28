@@ -32,7 +32,7 @@ Every image in the repository is an SVG or a WebP
 
 ## Totals
 
-674 files, 34.95 MiB (files under `assets/`, which the game and the sandbox
+600 files, 31.58 MiB (files under `assets/`, which the game and the sandbox
 share).
 
 | Category | Files | Notes |
@@ -51,20 +51,20 @@ share).
 | Player Ship | 10 | |
 | Player Weapons | 5 | |
 | Projectiles | 24 | |
-| Sound Effects | 75 | |
+| Sound Effects | 1 | silence; every sound is computed |
 
 | Usage status | Files | Note |
 | --- | ---: | --- |
-| active | 577 | |
-| unused | 64 | 50 of them are the Opus and AAC copies of the old sounds |
+| active | 553 | |
+| unused | 14 | |
 | referenced | 32 | |
 | duplicate | 1 | |
 
 | Licence | Files | Note |
 | --- | ---: | --- |
-| Not recorded | 503 | |
+| Not recorded | 428 | |
 | OFL-1.1 | 9 | |
-| project-owned | 46 | |
+| project-owned | 47 | |
 | CC-BY-4.0 | 40 | |
 | CC-BY-3.0 | 76 | |
 
@@ -83,22 +83,21 @@ questions about a file:
   `docs/architecture/style-contract.md`, Section 1, and in
   `docs/tracking/completion-report.md`.
 
-The provenance register contains exactly 559 records: 75 audio files,
-32 badge SVGs, 269 Futuristic files, 140 Modern files (98 SVG, 42
-WebP), 18 Retro space objects and 25 films. It records a
-SHA-256 for each file and the exact evidence limits. Thirteen Modern HUD SVGs,
-including the pause icon, have an embedded Font Awesome Free 7.1.0 notice and
-are recorded as CC-BY-4.0 with attribution. The five mission icons come from
-Game Icons, as SVG for Modern and rendered for Futuristic; all ten files are
-recorded as CC-BY-3.0 with their authors. The 32 badge
-icons are CC-BY-3.0 as well, by Delapouite, and so are 17 files of five game
-mode icons, by Lorc and Delapouite. The other 487 records retain `license:
+The provenance register contains exactly 484 records: 32 badge SVGs, 269
+Futuristic files, 140 Modern files (98 SVG, 42 WebP), 18 Retro space objects and
+25 films. It records a SHA-256 for each file and the exact evidence limits.
+Thirteen Modern HUD SVGs, including the pause icon, have an embedded Font
+Awesome Free 7.1.0 notice and are recorded as CC-BY-4.0 with attribution. The
+five mission icons come from Game Icons, as SVG for Modern and rendered for
+Futuristic; all ten files are recorded as CC-BY-3.0 with their authors. The 32
+badge icons are CC-BY-3.0 as well, by Delapouite, and so are 17 files of five
+game mode icons, by Lorc and Delapouite. The other 412 records retain `license:
 null` and `needs-licence`, which says that no licence is recorded, not where a
 file came from.
 
 | Provenance status | Files | Groups |
 | --- | ---: | --- |
-| owner-confirmed | 415 | 75 audio, 24 films, rest style pictures |
+| owner-confirmed | 340 | 24 films, rest style pictures |
 | partially-verified | 112 | icons, start screen pictures, logo, opening film |
 | verified | 32 | badge icons |
 

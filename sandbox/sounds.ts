@@ -1,48 +1,16 @@
 /**
  * The listening page of the sandbox: every sound of the game, played by the
- * players of the game, beside the recording it replaces.
+ * players of the game.
  */
 import { NO_LOOPS } from '../js/modules/audio/ship-loops.ts';
 import { EffectPlayer } from '../js/modules/audio/sfx/effect-player.ts';
 import { LoopPlayer } from '../js/modules/audio/sfx/loop-player.ts';
 import { gameSounds, SoundLibrary } from '../js/modules/audio/sfx/sound-library.ts';
 import type { LoopId, SoundId } from '../js/modules/config/schemas.ts';
-import { detach } from '../js/modules/core/detach.ts';
 import { byId } from '../js/modules/ui/dom.ts';
 import { isLoop, soundGroups, type SoundEntry } from './sound-names.ts';
 
-/** The recordings of before v0.102.0, until the owner has heard their successors (plan 5.1, step 6). */
-const OLD: Readonly<Partial<Record<SoundId | LoopId, string>>> = {
-  engine: 'player-thrust',
-  'player-collect-star': 'collectable-gold-star',
-  'collectable-freeze': 'collectable-green-star',
-  'player-powerup': 'collectable-blue-star',
-  'collectable-purple': 'collectable-purple-star',
-  'collectable-life': 'collectable-life',
-  'collectable-bomb': 'collectable-bomb',
-  'boss-hit': 'boss-hit',
-  'player-hit': 'player-hit',
-  'player-die': 'player-die',
-  'enemy-shoot': 'enemy-shoot',
-  'enemy-laser': 'enemy-laser',
-  'enemy-die': 'enemy-die',
-  'enemy-frozen': 'enemy-frozen',
-  'power-up-shield': 'power-up-shield',
-  'power-up-ion-pulse': 'power-up-ion-pulse',
-  'power-up-radar': 'power-up-radar',
-  'boss-intro': 'boss-intro',
-  'attack.laserGrid': 'boss-laser-fire',
-  'attack.meteorSpread': 'boss-meteor',
-  'attack.skullBarrage': 'boss-spread-fire',
-  'attack.summon': 'boss-spawn-release',
-  'boss-explode': 'boss-die',
-  'ui-game-over': 'ui-game-over',
-  'ui-click': 'ui-click',
-};
-const FILES: Readonly<Record<string, string>> = import.meta.glob('../assets/audio/design/*.mp3', { query: '?url', import: 'default', eager: true });
-
 const volume = byId('sounds-volume', HTMLInputElement);
-const recording = new Audio();
 const marked = new Set<string>();
 const loops = new Map<LoopId, HTMLButtonElement>();
 
@@ -75,14 +43,6 @@ class Player {
 let player: Player | null = null;
 const sound = (): Player => (player ??= new Player());
 
-function playOld(file: string): void {
-  const url = FILES[`../assets/audio/design/${file}.mp3`];
-  if (url === undefined) throw new Error(`No recording ${file}`);
-  recording.src = url;
-  recording.volume = Number(volume.value) / 100;
-  detach(recording.play(), 'sounds.recordingRejected');
-}
-
 function pressButton(text: string, label: string, press: (button: HTMLButtonElement) => void): HTMLButtonElement {
   const button = document.createElement('button');
   button.type = 'button';
@@ -111,12 +71,6 @@ function row({ id, name }: SoundEntry): HTMLLIElement {
     loops.set(id, play);
   }
   item.append(play);
-  const old = OLD[id];
-  if (old !== undefined) {
-    item.append(pressButton('Old', `Old: ${name}`, () => {
-      playOld(old);
-    }));
-  }
   const label = document.createElement('label');
   const tick = document.createElement('input');
   tick.type = 'checkbox';
@@ -147,7 +101,6 @@ volume.addEventListener('input', () => {
   player?.level();
 });
 byId('sounds-stop', HTMLButtonElement).addEventListener('click', () => {
-  recording.pause();
   for (const button of loops.values()) button.setAttribute('aria-pressed', 'false');
   player?.loops();
 });

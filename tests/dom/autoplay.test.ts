@@ -25,6 +25,17 @@ describe('soundAllowed', () => {
     expect(pause).toHaveBeenCalledOnce();
   });
 
+  it('asks at full volume, because Firefox lets anything at volume 0 play', async () => {
+    let asked: [number, boolean] | null = null;
+    vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(() => undefined);
+    vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(function play(this: HTMLMediaElement) {
+      asked = [this.volume, this.muted];
+      return Promise.resolve();
+    });
+    await soundAllowed(NO_PRESS);
+    expect(asked).toEqual([1, false]);
+  });
+
   it('is false where the browser refuses, and logs only what it did not expect', async () => {
     const play = vi.spyOn(HTMLMediaElement.prototype, 'play').mockRejectedValue(new DOMException('no', 'NotAllowedError'));
     expect(await soundAllowed(NO_PRESS)).toBe(false);
