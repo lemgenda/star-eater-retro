@@ -11,8 +11,8 @@
  *   that is not `noindex`. Without it the links stay relative and no
  *   sitemap is written: a sitemap needs absolute URLs.
  *
- * No robots.txt: crawlers read it only at a host's root, and this site is
- * served from a subfolder on both hosts.
+ * A site at the root of its host also gets `robots.txt` with the address of the
+ * sitemap; crawlers read that file nowhere else.
  */
 import type { Plugin } from 'vite';
 
@@ -51,6 +51,11 @@ export function sitemapXml(urls: readonly string[]): string {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
 }
 
+/** What crawlers may read (all of it) and where the sitemap is; null for a site in a folder. */
+export function robotsTxt(site: URL): string | null {
+  return site.pathname === '/' ? `User-agent: *\nAllow: /\nSitemap: ${site.href}sitemap.xml\n` : null;
+}
+
 export function siteMeta(site: URL | null): Plugin[] {
   const pageLinks: Plugin = {
     name: 'star-eater-page-links',
@@ -77,6 +82,8 @@ export function siteMeta(site: URL | null): Plugin[] {
       }
       if (site === null) return;
       this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: sitemapXml(indexable) });
+      const robots = robotsTxt(site);
+      if (robots !== null) this.emitFile({ type: 'asset', fileName: 'robots.txt', source: robots });
     },
   };
   return [pageLinks, finalPages];

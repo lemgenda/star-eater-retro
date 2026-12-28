@@ -1,32 +1,33 @@
 # Hosting on lemgenda.hr
 
-The game is served by the cPanel site at
-`https://lemgenda.hr/merry-fucking-xmas/`. The API stays a Cloudflare
-Worker with its D1 database and answers on the same site at
-`https://lemgenda.hr/merry-fucking-xmas/api/`, so the session cookie is
+The game is served by the cPanel site at `https://stareater.lemgenda.hr/`.
+The API stays a Cloudflare Worker with its D1 database and answers on the
+same host at `https://stareater.lemgenda.hr/api/`, so the session cookie is
 first-party (accounts decision 1). Mail goes out from the cPanel mailbox
 `star.eater@lemgenda.hr` over SMTP.
 
-Run every `npx wrangler` command from the `server/leaderboard` folder.
+Until v0.108.3 the address was `https://lemgenda.hr/merry-fucking-xmas/`;
+section 7 says how it moved and what is left of it.
 
-The site redirects `lemgenda.hr` to `www.lemgenda.hr`, so the game runs
-on `https://www.lemgenda.hr/merry-fucking-xmas/`. Both hosts are allowed
-in `ALLOWED_ORIGINS`; both are one site, so the session cookie works.
+Run every `npx wrangler` command from the `server/leaderboard` folder.
 
 Since v0.99.0 accounts, saves and scores also work from the copy on GitHub Pages
 and from `npm run dev`, with a cookie for each of those sites
-(`accounts-setup.md`, Section 1). Links in emails always open lemgenda.hr.
+(`accounts-setup.md`, Section 1). Links in emails always open
+stareater.lemgenda.hr.
 
 ## 1. What changes for the rest of lemgenda.hr
 
 - Only the DNS moves to Cloudflare. The website, the mailboxes and cPanel
   stay at the host; Cloudflare passes requests through to them.
-- Cloudflare handles exactly one path itself:
+- Cloudflare handles only the paths of the API itself:
+  `stareater.lemgenda.hr/api/*` and the old
   `lemgenda.hr/merry-fucking-xmas/api/*`. Every other URL reaches the
   cPanel site as before.
-- The game is copied only into `public_html/merry-fucking-xmas/`.
-- The session cookie is sent only to `/merry-fucking-xmas/api`, never to
-  the other pages of the site.
+- The game is copied only into `public_html/stareater.lemgenda.hr/`, the
+  document root of the subdomain.
+- The session cookie is sent only to `stareater.lemgenda.hr`, never to the
+  other pages of the domain.
 - To undo everything, set the nameservers back at the registrar.
 
 ## 2. Move the DNS to Cloudflare without downtime
@@ -38,7 +39,7 @@ and from `npm run dev`, with a cookie for each of those sites
    `AAAA`, `CNAME`, all `MX`, and every `TXT` (SPF, DKIM, DMARC), plus
    `mail`, `webmail`, `cpanel`, `ftp` and `autodiscover` if they exist.
 4. Set the proxy status:
-   - proxied (orange): `lemgenda.hr` and `www` only;
+   - proxied (orange): `lemgenda.hr`, `www` and `stareater` only;
    - DNS only (grey): everything else, above all every mail record and
      `mail.lemgenda.hr`. Mail must never be proxied.
 5. In cPanel **SSL/TLS Status**, check that `lemgenda.hr` has a valid
@@ -84,7 +85,7 @@ and from `npm run dev`, with a cookie for each of those sites
    migrates and deploys). The route in `wrangler.toml` needs the
    domain active on Cloudflare, so deploy after section 2.
 5. Check that this answers with JSON:
-   `https://lemgenda.hr/merry-fucking-xmas/api/v1/boards/campaign`.
+   `https://stareater.lemgenda.hr/api/v1/boards/campaign`.
 
 ## 5. Game files through cPanel Git Version Control
 
@@ -94,23 +95,15 @@ the result to the `deploy` branch, which cPanel pulls.
 
 1. On GitHub, open **Settings**, **Secrets and variables**, **Actions**,
    **Variables**, and add `SITE_API_URL` with the value
-   `https://lemgenda.hr/merry-fucking-xmas/api`, and `SITE_URL` with
-   `https://lemgenda.hr/merry-fucking-xmas/`. Both deploy workflows build
+   `https://stareater.lemgenda.hr/api`, `LEADERBOARD_URL` (for GitHub
+   Pages) with the same value, and `SITE_URL` with
+   `https://stareater.lemgenda.hr/`. Both deploy workflows build
    with `SITE_URL`, so the canonical, `hreflang` and Open Graph URLs of the
    GitHub Pages copy also point at this site, and `sitemap.xml` lists its
    pages. Submit that sitemap in Google Search Console and Bing Webmaster
    Tools.
-2. Crawlers read `robots.txt` only at the domain root, so it belongs to
-   the main site, not to this build. In cPanel **File Manager**, open
-   `public_html/robots.txt` (create it if it is missing, with the two
-   lines `User-agent: *` and `Allow: /`) and add this line, which may
-   point into the game's folder:
-
-   ```text
-   Sitemap: https://lemgenda.hr/merry-fucking-xmas/sitemap.xml
-   ```
-
-   Keep any `Disallow` lines off `/merry-fucking-xmas/`.
+2. The build writes `robots.txt` with the address of the sitemap, because
+   the game sits at the root of its host. Nothing is to be done by hand.
 3. In **Actions**, run **Build game for cPanel** once. It creates the
    `deploy` branch.
 4. In cPanel **Git Version Control**, choose **Create**:
@@ -120,7 +113,7 @@ the result to the `deploy` branch, which cPanel pulls.
 5. Under **Manage**, set the checked-out branch to `deploy`.
 6. Under **Pull or Deploy**, choose **Deploy HEAD Commit**. The
    `.cpanel.yml` in the branch copies the files into
-   `public_html/merry-fucking-xmas/`.
+   `public_html/stareater.lemgenda.hr/`.
 7. For later releases choose **Update from Remote**, then **Deploy HEAD
    Commit**. To do this automatically, add a cPanel **Cron Job** every
    15 minutes with this command. The script pulls the branch and copies
@@ -130,8 +123,8 @@ the result to the `deploy` branch, which cPanel pulls.
    sh "$HOME/repositories/star-eater-retro/update.sh"
    ```
 
-If the document root of `lemgenda.hr` is not `public_html`, change
-`DEPLOYPATH` in `deploy/cpanel.yml`.
+If cPanel shows another document root for the subdomain under **Domains**,
+change `DEPLOYPATH` in `deploy/cpanel.yml`.
 
 The build also carries a `.htaccess` (`deploy/htaccess`) for the game
 folder: the site's own rules strip `.html` from addresses, which would
@@ -151,3 +144,28 @@ long browsers keep files: never the pages, and for a year the sounds.
 
 3. Sign out and in again, open **Staff tools** and set up the
    authenticator app.
+
+## 7. The move from the old address (v0.108.3)
+
+1. In cPanel **Domains**, the subdomain `stareater.lemgenda.hr` exists with
+   the document root `public_html/stareater.lemgenda.hr`, and its
+   certificate is valid. In Cloudflare DNS it is proxied (orange).
+2. The three GitHub variables of section 5 hold the new address.
+3. Merge v0.108.3. The Worker then answers at both addresses.
+4. In cPanel, **Update from Remote** and **Deploy HEAD Commit**. Until the
+   files are there, the main site's own rules send the subdomain to `www`;
+   the `.htaccess` of the game ends that.
+5. Players sign in once more: a cookie belongs to one host. Accounts, saves
+   and scores are on the server and stay. What a browser keeps by itself (the
+   campaign of a guest, settings) does not come along.
+6. When the new address works, send visitors of the old one there: replace
+   everything in `public_html/merry-fucking-xmas/.htaccess` with
+
+   ```text
+   RewriteEngine Off
+   RedirectMatch 302 "^/merry-fucking-xmas/(.*)$" "https://stareater.lemgenda.hr/$1"
+   ```
+
+   Links in emails keep working through it. Change 302 to 301 after a few
+   weeks. The old route and the two old entries of `ALLOWED_ORIGINS` may go
+   then too.
