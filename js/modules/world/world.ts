@@ -12,12 +12,13 @@ import { planLevel } from '../progression/level-planner.ts';
 import type { SantaEntry } from '../santa/santa-season.ts';
 import type { GameEvents } from './events.ts';
 import {
-  NO_INPUT,
   type ArsenalState,
   type Checkpoint,
+  type FlightLog,
   type GameMode,
   type HangarSnapshot,
   type HealthPool,
+  NO_INPUT,
   type PlayerState,
   type PowerState,
   type SimulationOptions,
@@ -153,6 +154,9 @@ function startingLives(config: GameConfig, assist: boolean): number {
   return Math.min(p.maxLives, p.startLives + (assist ? p.assistLives : 0));
 }
 
+/** An empty log of what the player did in a level. */
+export const newFlightLog = (): FlightLog => ({ shots: 0, hits: 0, beamTime: 0, beamOnTarget: 0, kills: 0, hullLost: 0 });
+
 export function createWorld(config: GameConfig, opts: NewRunOptions): World {
   const rng = new Rng(opts.seed);
   const endless = opts.mode === 'endless';
@@ -196,6 +200,7 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
       ),
       components,
       streak: 0,
+      pilot: { form: config.difficulty.pilot.start, log: newFlightLog() },
       purpleDue: 0,
       sectorTime: 0,
       recharge: 0,

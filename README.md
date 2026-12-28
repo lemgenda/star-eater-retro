@@ -40,6 +40,47 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.105.0] - 2026-12-28
+
+#### Features & Architecture (v0.105.0)
+
+- **[FEAT] Survival: Threat of Every Enemy and Boss**
+  (`js/modules/endless/threat.ts`, `data/difficulty.json`)
+  - **Mechanism**: `enemyThreat` and `bossThreat` add five shares from 0 to 1
+    (hull, damage, pace, cunning, powers), each times its weight, times a
+    factor for the kind. The scale follows the strongest of each class.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `threat` in `data/difficulty.json`, checked by
+    `difficultyFileSchema`. Every boss is above every enemy.
+  - **Status**: `INACTIVE (Unwired)`
+
+- **[FEAT] Survival: Score of the Player**
+  (`js/modules/endless/pilot-score.ts`)
+  - **Mechanism**: the simulation counts shots, hits, beam time, kills and
+    hull lost in `run.pilot.log`; `recordLevel` turns them into the form when a
+    level is cleared. `pilotScore` joins form, ship and levels.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `pilot` in `data/difficulty.json`. Snapshots gain
+    the optional `form`; a run without it starts at 0.5. No random number is
+    drawn: 16 recorded games of 60 s in Campaign and Survival are the same as
+    in v0.104.0.
+  - **Status**: the form is counted and saved; `pilotScore` is
+    `INACTIVE (Unwired)`
+
+#### Pathologies & Remediations (v0.105.0)
+
+- **[PATHOLOGY-NEW] Build Warned of a Script Above 500 kB**
+  (`tooling/site-output.ts`)
+  - **Symptom / Recognition**: `npm run build` reported the main script of
+    the game at 502.7 kB; v0.104.0 had 499.8 kB.
+  - **Root Cause**: the counters and numbers of this version took it past the
+    limit; the recipes of music and effects were part of the script.
+  - **Remediation**: `data/music.json` and `data/sounds.json` are a file of
+    their own (`sound-recipes`), which the browser keeps between versions. The
+    limit is unchanged.
+  - **Verification**: `npm run build` ends without a warning; no test covers
+    the size.
+
 ### [v0.104.0] - 2026-12-28
 
 #### Features & Architecture (v0.104.0)

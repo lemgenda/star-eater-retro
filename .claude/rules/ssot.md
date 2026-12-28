@@ -9,6 +9,9 @@ canonical one below and delete the other in the same change.
 
 - **Game content** (enemies, bosses, levels, arsenal, endless, sounds,
   music, achievements, ship colours): `data/*.json`.
+- **Threat of enemies and bosses, score of the player:**
+  `data/difficulty.json` (schema in
+  `js/modules/config/difficulty-schema.ts`).
 - **Ids derived from content** (`BOSS_IDS`, `SOUND_IDS`, `MUSIC_IDS`,
   `REWARD_IDS`, ...) and the content schemas:
   `js/modules/config/schemas.ts`.

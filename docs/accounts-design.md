@@ -227,6 +227,8 @@ Notes:
   component levels (spec Section 20.3). The game reads formats 1 and 2;
   a format 1 snapshot derives its levels from its hull and capacities.
   The Worker stores any format from 1 to 1,000 unchanged.
+- Since v0.105.0 a snapshot holds `form`, how the last Survival levels went
+  (spec Section 13.3). It is optional, so the format stays 2.
 - The hangar wire schema (`shared/progress-contract.ts`) bounds the
   magazine and energy cell by their maximums in `data/arsenal.json`
   (1,000 and 5,000) and the ship values by the pools' own maximums in

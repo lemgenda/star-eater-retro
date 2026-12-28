@@ -1,0 +1,43 @@
+{
+  "pilot": {
+    "start": 0.5,
+    "smoothing": 0.4,
+    "weights": { "ship": 1.0, "levels": 0.8, "kills": 0.4, "accuracy": 0.6, "hull": 0.8 },
+    "levelsForHalf": 20,
+    "killsPerHull": 12,
+    "goodAccuracy": 0.6,
+    "beamShotsPerSecond": 5
+  },
+  "threat": {
+    "weights": { "hull": 1.0, "damage": 1.2, "pace": 0.8, "cunning": 0.8, "powers": 1.0 },
+    "kinds": { "ram": 1.0, "burst": 1.0, "beam": 1.0, "dual": 1.0, "boss": 3.0 },
+    "pace": { "speed": 0.7, "smallness": 0.3 },
+    "cunning": { "movement": 0.5, "aim": 0.5 },
+    "movement": {
+      "wander": 0,
+      "strafe": 0.25,
+      "alternatingPursuit": 0.35,
+      "orbit": 0.4,
+      "pressurePursuit": 0.5,
+      "figureEight": 0.6,
+      "blindSpot": 0.7,
+      "interceptPosition": 0.8,
+      "flank": 1
+    },
+    "aim": { "current": 0, "lead": 0.35, "intercept": 0.75, "interceptBiased": 1 },
+    "powers": {
+      "ram": { "base": 0, "steering": 0.5 },
+      "burst": { "base": 0.1, "volley": 0.5 },
+      "beam": { "base": 0.3, "turning": 0.4 },
+      "dual": { "base": 0.3, "burst": 0.35, "beam": 0.65 }
+    },
+    "bossHullCurve": 0.5,
+    "bosses": {
+      "meteorCommander": { "damage": 0.55, "pace": 0.3, "cunning": 0.25, "powers": 0.3 },
+      "skullReaper": { "damage": 0.9, "pace": 0.8, "cunning": 0.6, "powers": 0.5 },
+      "theMachine": { "damage": 0.8, "pace": 0.4, "cunning": 0.5, "powers": 0.7 },
+      "biohazardTitan": { "damage": 0.5, "pace": 0.2, "cunning": 0.4, "powers": 0.8 },
+      "cosmicHorror": { "damage": 1, "pace": 1, "cunning": 1, "powers": 1 }
+    }
+  }
+}

@@ -13,7 +13,13 @@ export const siteOutput = {
   entryFileNames: 'js/[name]-[hash].js',
   chunkFileNames: 'js/modules/[name]-[hash].js',
   assetFileNames: ({ names }: { readonly names: readonly string[] }): string => `${assetDir(names[0] ?? '')}/[name]-[hash][extname]`,
-  // A third of the game script, and it hardly ever changes: as its own file it
-  // stays in the browser's cache when a new version of the game comes out.
-  codeSplitting: { groups: [{ name: 'zod', test: /node_modules[\\/]zod[\\/]/ }] },
+  // As their own files these stay in the browser's cache when a new version of
+  // the game leaves them as they are: zod, which hardly ever changes, and the
+  // recipes of music and effects, which the start screen does without.
+  codeSplitting: {
+    groups: [
+      { name: 'zod', test: /node_modules[\\/]zod[\\/]/ },
+      { name: 'sound-recipes', test: /[\\/]data[\\/](?:music|sounds)\.json$/ },
+    ],
+  },
 };

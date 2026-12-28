@@ -429,6 +429,24 @@ export interface SpawnTableState {
   pending: PendingSpawn[];
 }
 
+/** What the player did in the current level, for the score of the player. */
+export interface FlightLog {
+  shots: number;
+  hits: number;
+  /** Seconds the beam fired, and those with a target in it. */
+  beamTime: number;
+  beamOnTarget: number;
+  kills: number;
+  /** Hull lost, in whole hulls. */
+  hullLost: number;
+}
+
+interface PilotState {
+  /** How the last levels went, from 0 to 1. */
+  form: number;
+  log: FlightLog;
+}
+
 interface RunState {
   mode: GameMode;
   readonly startMode: GameMode;
@@ -442,6 +460,8 @@ interface RunState {
   comboTimer: number;
   progress: number;
   hitThisLevel: boolean;
+  /** Survival: how well the player does (endless/pilot-score.ts). */
+  pilot: PilotState;
   purpleThisLevel: number;
   spawnTable: SpawnTableState;
   unlocks: Set<RewardId>;

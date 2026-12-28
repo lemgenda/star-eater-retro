@@ -163,6 +163,8 @@ late types dominate.
 - The goals grow with the level without an upper limit. Until v0.61.0 it was
   a quota of 2 kills per enemy, or 90 s of survival.
 - No Gold Stars and no combo.
+- A cleared level moves the form of the player (`recordLevel`, spec 13.3,
+  `pilot` in `data/difficulty.json`). Nothing reads it in play yet.
 
 ### 2.3 Damage Taken
 

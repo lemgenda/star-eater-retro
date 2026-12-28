@@ -10,6 +10,7 @@ import { grantReward } from '../powerups/powerup-system.ts';
 import { missionChoice } from '../endless/missions.ts';
 import { missionCleared } from '../endless/mission-flow.ts';
 import { awaitsOpeningPerk, offerPerks } from '../endless/perks.ts';
+import { recordLevel } from '../endless/pilot-score.ts';
 import { restoreStoredEnergy } from '../weapons/energy-cell.ts';
 import { resetBeam } from '../weapons/nose-beam.ts';
 import { fitComponents } from '../endless/components.ts';
@@ -198,6 +199,7 @@ function clearLevel(world: World): void {
   const run = world.run;
   const noHit = !run.hitThisLevel;
   const bonus = levelClearBonus(world, run.level, noHit);
+  recordLevel(world);
   dissolveEnemies(world);
   sweepCollectables(world);
   removeCollectables(world, () => true);
@@ -225,6 +227,7 @@ function awardBoss(world: World, boss: BossState): void {
 
 /** Clear the level after its last boss, which fell at `at`. */
 function clearBossLevel(world: World, at: Vec2): void {
+  recordLevel(world);
   dissolveEnemies(world);
   removeCollectables(world, (c) => c.kind === 'azureBomb');
   // A reward drop, not a spawn-table appearance: the table's clock runs on.

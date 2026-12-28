@@ -212,7 +212,10 @@ function sweptProjectileHitsBeam(
   return false;
 }
 
-/** Burn only the first target; projectiles are destroyed but never occlude the beam. */
+/**
+ * Burn only the first target; projectiles are destroyed but never occlude the
+ * beam. Answers whether a target took damage.
+ */
 function burn(
   world: World,
   s: BeamSegment,
@@ -221,12 +224,12 @@ function burn(
   reachStart: number,
   reachSpeed: number,
   activeFraction: number,
-): void {
+): boolean {
   for (const projectile of world.projectiles) {
     if (!projectile.dead && sweptProjectileHitsBeam(projectile, previous, s, activeFraction)) hitProjectile(world, projectile);
   }
   const target = nearestTargetEntry(world, s);
-  if (target === null || activeDt <= 0) return;
+  if (target === null || activeDt <= 0) return false;
   // The target only takes DPS after the expanding beam front reaches its entry
   // point. If energy runs out mid-tick, activeDt ends the exposure at depletion.
   const timeToReach = target.distance <= reachStart || reachSpeed <= 0
@@ -234,9 +237,10 @@ function burn(
     : (target.distance - reachStart) / reachSpeed;
   const exposure = Math.max(0, activeDt - timeToReach);
   const amount = s.damagePerSecond * exposure;
-  if (amount <= 0) return;
+  if (amount <= 0) return false;
   if (target.enemy !== undefined) damageEnemy(world, target.enemy, amount, 'noseBeam');
   else if (target.boss !== undefined) damageBossBy(world, target.boss, amount);
+  return true;
 }
 
 function fireTick(world: World, dt: number): void {
@@ -261,9 +265,13 @@ function fireTick(world: World, dt: number): void {
   // Projectiles move for the full simulation tick, so retain the active
   // interval as a fraction of that full tick when sweeping their paths.
   const activeFraction = dt > 0 ? activeDt / dt : 0;
+  let onTarget = false;
   for (const [index, s] of segments.entries()) {
-    burn(world, s, beam.previousSegments[index], activeDt, reachStart, stats.reachSpeed, activeFraction);
+    if (burn(world, s, beam.previousSegments[index], activeDt, reachStart, stats.reachSpeed, activeFraction)) onTarget = true;
   }
+  const log = world.run.pilot.log;
+  log.beamTime += activeDt;
+  if (onTarget) log.beamOnTarget += activeDt;
   beam.previousSegments = segments.map((s) => ({ from: { ...s.from }, to: { ...s.to }, width: s.width }));
 }
 

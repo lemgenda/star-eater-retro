@@ -962,12 +962,16 @@ table before anything changes for players.
 
 **Steps, one pull request each:**
 
-- [ ] 1. **Threat and numbers.** `data/difficulty.json` with its schema, and
-      the threat of every enemy and boss. Nothing changes in play.
-- [ ] 2. **Score of the player.** Counted inside the simulation from the run
-      alone, kept in the saved run. Old saved runs start with an average score.
-      A beam has no single shots, so its accuracy is the share of time on a
-      target.
+- [x] 1. **Threat and numbers** (v0.105.0). `data/difficulty.json` with its
+      schema, and the threat of every enemy and boss. Nothing changes in play.
+      Beside the measured damage to a scripted pilot the order of the 16 enemies
+      agrees by 0.80 (1 is perfect); that of their points today by 0.17.
+- [x] 2. **Score of the player** (v0.105.0). Counted inside the simulation from
+      the run alone, kept in the saved run. Old saved runs start with an average
+      score. A beam has no single shots, so its accuracy is the share of time on
+      a target. A Survival run has one life, so kills count against hull lost,
+      not against ships lost. The report of step 3 needs better scripted pilots:
+      the present ones score too close together.
 - [ ] 3. **Levels.** Planner, escorts, reinforcements, and a report that plays
       many levels as a weak, an average and a strong player. *Owner approves
       the numbers from the report.* Until then a switch keeps the levels of

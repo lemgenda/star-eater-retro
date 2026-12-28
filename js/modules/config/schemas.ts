@@ -31,8 +31,8 @@ const AIM_LEVELS = ['current', 'lead', 'intercept', 'interceptBiased'] as const;
 export const enemyTypeIdSchema = z.enum(
   ENEMY_TYPE_IDS as [(typeof ENEMY_TYPE_IDS)[number], ...(typeof ENEMY_TYPE_IDS)[number][]],
 );
-const movementIdSchema = z.enum(MOVEMENT_IDS);
-const aimLevelSchema = z.enum(AIM_LEVELS);
+export const movementIdSchema = z.enum(MOVEMENT_IDS);
+export const aimLevelSchema = z.enum(AIM_LEVELS);
 
 const ramAttackSchema = z.object({
   kind: z.literal('ram'),
@@ -111,7 +111,7 @@ export const BOSS_IDS = [
   'biohazardTitan',
   'cosmicHorror',
 ] as const;
-const bossIdSchema = z.enum(BOSS_IDS);
+export const bossIdSchema = z.enum(BOSS_IDS);
 
 export const REWARD_IDS = ['radar', 'shield', 'ionPulse', 'extendedPower', 'endless', 'ammoStorage', 'energyStorage'] as const;
 export const rewardIdSchema = z.enum(REWARD_IDS);
