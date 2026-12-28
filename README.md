@@ -40,6 +40,27 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.110.1] - 2026-12-28
+
+#### Pathologies & Remediations (v0.110.1)
+
+- **[PATHOLOGY-NEW] Nothing Could Be Tapped on an iPad**
+  (`js/modules/app/landscape-play.ts`, `js/modules/core/safari-engine.ts`)
+  - **Symptom / Recognition**: on an iPad of the 9th generation (iPadOS 26.5,
+    Safari) every tap on the start screen showed the empty play field for a
+    moment, then the start screen again. A window that a button had opened was
+    gone or could not be used.
+  - **Root Cause**: every tap on a touch screen asks for the full screen.
+    Safari on iPad has one, but lays the page over every open `dialog` there.
+    Measured in WebKit: with the window still open,
+    `document.elementFromPoint` on its button gave `BODY`; Chromium gave
+    `BUTTON`. Safari on iPhone has no full screen for a page, so it was safe.
+  - **Remediation**: `browserScreen.canFill` and `canLock` say no on the engine
+    of Safari (`onSafariEngine`), so the game never asks there. An iPad shows
+    the prompt to turn the device, as an iPhone does.
+  - **Verification**: `tests/dom/landscape-play.test.ts`, "the full screen of
+    the browser".
+
 ### [v0.110.0] - 2026-12-28
 
 #### Features & Architecture (v0.110.0)

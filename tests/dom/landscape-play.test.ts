@@ -1,8 +1,8 @@
 /**
  * @vitest-environment jsdom
  */
-import { describe, expect, it, vi } from 'vitest';
-import { LandscapePlay, onChosenRun, type QueryWatch, type ScreenPort } from '../../js/modules/app/landscape-play.ts';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { browserScreen, LandscapePlay, onChosenRun, type QueryWatch, type ScreenPort } from '../../js/modules/app/landscape-play.ts';
 import { fakeScreen } from '../helpers/fake-screen.ts';
 
 class Query implements QueryWatch {
@@ -211,5 +211,19 @@ describe('onChosenRun', () => {
     play.active = true;
     intro.dispatchEvent(new Event('close'));
     expect(begin).toHaveBeenCalledOnce();
+  });
+});
+
+describe('the full screen of the browser', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    Reflect.deleteProperty(document, 'fullscreenEnabled');
+  });
+
+  it.each([['Google Inc.', true], ['', true], ['Apple Computer, Inc.', false]])('for the vendor "%s": %s, since Safari lays the page over open windows', (vendor, fills) => {
+    Object.defineProperty(document, 'fullscreenEnabled', { configurable: true, value: true });
+    vi.spyOn(navigator, 'vendor', 'get').mockReturnValue(vendor);
+    expect(browserScreen.canFill()).toBe(fills);
+    if (!fills) expect(browserScreen.canLock()).toBe(false);
   });
 });
