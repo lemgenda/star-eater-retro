@@ -98,6 +98,25 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
   - **Verification**: `tests/dom/staff-beta.test.ts`, "offers moderators only
     the pages they may use".
 
+### [v0.108.3] - 2026-12-28
+
+#### Features & Architecture (v0.108.3)
+
+- **[FEAT] Build: The Game Moves to `stareater.lemgenda.hr`**
+  (`server/leaderboard/wrangler.toml`, `deploy/cpanel.yml`,
+  `tooling/site-meta.ts`)
+  - **Mechanism**: cPanel copies the build into the folder of the subdomain, and
+    the Worker answers at `/api/` of the same host. The old address of the API
+    stays open, so pages still open there keep working. A site at the root of
+    its host now gets `robots.txt` with the address of its sitemap.
+  - **Control Planes**: the repository variables `LEADERBOARD_URL`,
+    `SITE_API_URL` and `SITE_URL`; the steps are in `docs/hosting-lemgenda.md`,
+    section 7.
+  - **Invariants & Config**: `APP_URL`, `ALLOWED_ORIGINS` and `routes` in
+    `wrangler.toml`, `VITE_LEADERBOARD_URL` in `.env.development` and
+    `DEPLOYPATH`; `tests/unit/hosting.test.ts` checks that they agree.
+  - **Status**: `ACTIVE`
+
 ### [v0.108.2] - 2026-12-28
 
 #### Pathologies & Remediations (v0.108.2)
