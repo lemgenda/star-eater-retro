@@ -5,6 +5,9 @@
  * held (Safari on iPhone and iPad), ui/turn-prompt.ts asks the player to turn
  * the device, and a run pauses while it is upright.
  *
+ * Safari on iPad has a full screen, but lays the page over every open window
+ * there, so nothing in them can be tapped: the game never asks for it.
+ *
  * During a run the page also drops everything that is not needed to play
  * (`html[data-play="touch"]` in the stylesheets).
  *
@@ -13,10 +16,11 @@
  * manifest, and turns freely again with the setting off.
  */
 import { errorContext, logger } from '../core/logger.ts';
+import { onSafariEngine } from '../core/safari-engine.ts';
 
 /** The browser screen APIs this module uses, injected for tests. */
 export interface ScreenPort {
-  /** The browser can show the page on the full screen (Safari on iPhone cannot). */
+  /** The browser can show the page on the full screen with its windows in front (Safari cannot). */
   canFill(): boolean;
   isFullscreen(): boolean;
   enterFullscreen(): Promise<void>;
@@ -43,12 +47,14 @@ function lockTo(direction: 'landscape' | 'any'): Promise<void> {
   return lock === undefined ? Promise.reject(new TypeError('Screen orientation lock is not supported')) : lock.call(screen.orientation, direction);
 }
 
+const fills = (): boolean => document.fullscreenEnabled && !onSafariEngine(navigator);
+
 export const browserScreen: ScreenPort = {
-  canFill: () => document.fullscreenEnabled,
+  canFill: fills,
   isFullscreen: () => document.fullscreenElement !== null,
   enterFullscreen: () => document.documentElement.requestFullscreen({ navigationUI: 'hide' }),
   exitFullscreen: () => document.exitFullscreen(),
-  canLock: () => document.fullscreenEnabled && orientation().lock !== undefined,
+  canLock: () => fills() && orientation().lock !== undefined,
   lockLandscape: () => lockTo('landscape'),
   unlockOrientation: () => {
     orientation().unlock?.call(screen.orientation);
