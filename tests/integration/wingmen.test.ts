@@ -63,6 +63,16 @@ describe('wingmen of Survival', () => {
     expect(close / ticks).toBeLessThan(0.05);
   });
 
+  it('lets the two of a team part when they fly to the same target', () => {
+    const world = called('berserker');
+    const [first, second] = world.wingmen;
+    if (first === undefined || second === undefined) throw new Error('No team');
+    first.pos = { x: 400, y: 600 };
+    second.pos = { x: 425, y: 600 };
+    fly(world, 0.5);
+    expect(distance(first.pos, second.pos)).toBeGreaterThan(50);
+  });
+
   it('pays nothing for what a wingman destroys', () => {
     const world = called('berserker', 7, 91);
     const paid: number[] = [];

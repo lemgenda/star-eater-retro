@@ -106,7 +106,9 @@ function apart(world: World, w: WingmanState, goal: Vec2, place: number): Vec2 {
   const gap = distance(w.pos, other.pos);
   if (gap >= SPACING) return goal;
   const way = gap > 0 ? normalize(sub(w.pos, other.pos)) : { x: place % 2 === 0 ? 1 : -1, y: 0 };
-  return add(goal, scale(way, SPACING - gap));
+  // The further the goal, the stronger the push, or both would fly there side by side in one place.
+  const push = (1 - gap / SPACING) * Math.max(SPACING, 3 * distance(w.pos, goal));
+  return add(goal, scale(way, push));
 }
 
 /** Full speed toward `to`, slower for the last pixels; 1 is the top speed. */
