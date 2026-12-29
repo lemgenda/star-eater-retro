@@ -3,8 +3,8 @@ import * as z from 'zod';
 import { PILOTS_PER_DAY, PORTRAIT_WAIT_MS } from '../../../../shared/pilot-contract.ts';
 import { VISUAL_STYLE_IDS, type VisualStyleId } from '../../../../shared/visual-styles.ts';
 import type { SqlDatabase } from '../env.ts';
+import { DAY_MS } from '../../../../shared/durations.ts';
 
-const DAY_MS = 24 * 60 * 60 * 1000;
 /** Workers AI gives the account this many neurons a day for free; the owner allows not one more. */
 export const NEURONS_PER_DAY = 10_000;
 /** What one picture costs, measured on the live site (2026-12-27: 1,560 for nine). */

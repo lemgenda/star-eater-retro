@@ -40,6 +40,27 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.128.6] - 2026-12-29
+
+#### Features & Architecture (v0.128.6)
+
+- **[FEAT] Shared: One Home for Small Copies**
+  (`shared/durations.ts`, `js/modules/ui/dates.ts`,
+  `js/modules/scenes/film-rules.ts`)
+  - **Mechanism**: the lengths of a minute, an hour and a day, the format of
+    dates and of names of countries, the keys that skip a film and the answer
+    for an expired link each had two to seven copies.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: no value and no text changed.
+    `tests/unit/film-rules.test.ts`.
+  - **Status**: `ACTIVE`
+- **[FEAT] Docs: Android App and Wingmen After Version 1.0**
+  (`docs/implementation-plan.md`)
+  - **Mechanism**: both decided by the owner on 2026-12-29.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: no code changed.
+  - **Status**: `INACTIVE (Unwired)`
+
 ### [v0.128.5] - 2026-12-29
 
 #### Features & Architecture (v0.128.5)

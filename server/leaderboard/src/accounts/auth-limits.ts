@@ -8,9 +8,8 @@
 import type { SqlDatabase } from '../env.ts';
 import { HttpError } from '../services/http.ts';
 import { countOf } from '../services/rows.ts';
+import { HOUR_MS, MINUTE_MS } from '../../../../shared/durations.ts';
 
-const MINUTE_MS = 60 * 1000;
-const HOUR_MS = 60 * MINUTE_MS;
 
 export const EMAILS_PER_ADDRESS_HOUR = 3;
 const EMAILS_PER_CLIENT_HOUR = 10;

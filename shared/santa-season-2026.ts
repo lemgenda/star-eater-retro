@@ -4,6 +4,7 @@
  * All boundaries use Europe/Zagreb local time (CET, UTC+01:00).
  */
 import { isStaffRole, type Role } from './roles.ts';
+import { DAY_MS } from './durations.ts';
 
 const SANTA_EVENT_TIME_ZONE = 'Europe/Zagreb';
 
@@ -45,7 +46,6 @@ export const maySantaPlay = (role: Role, access: 'staff' | 'everyone' = SANTA_AC
 /** Skill level of each day from 15 December (owner, 2026-12-26); the two peaks are at level 10 whatever it says. */
 const SKILL_BY_DAY = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 10, 9, 9, 8, 8, 7, 7, 6, 6, 5, 5, 4, 4, 3, 3, 2, 2, 1, 1, 1, 1, 1] as const;
 const SKILL_MAX = 10;
-const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** Day of the season in Zagreb, 0 on 15 December; the whole season is in winter time. */
 export const santaDayAt = (now: number): number => Math.floor((now - SANTA_2026.startsAt) / DAY_MS);
@@ -97,5 +97,5 @@ export function nextSantaLivesResetAt(now = Date.now()): number {
     day: '2-digit',
   }).format(date);
   const [year, month, day] = local.split('-').map(Number);
-  return at(`${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}T00:00:00+01:00`) + 24 * 60 * 60 * 1000;
+  return at(`${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}T00:00:00+01:00`) + DAY_MS;
 }

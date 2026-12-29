@@ -44,7 +44,7 @@ import {
   SIGNUP_CONSENTS,
   setPasswordHash,
 } from '../accounts/users.ts';
-import { HttpError, json } from '../services/http.ts';
+import { HttpError, json, linkInvalid } from '../services/http.ts';
 import { isBlocked } from '../services/name-filter.ts';
 import {
   currentSession,
@@ -60,8 +60,6 @@ import {
 /** A dummy hash verified when the address is unknown, so timing does not reveal it. */
 const dummyHash = (iterations: number): string =>
   `pbkdf2-sha256$${String(iterations)}$AAAAAAAAAAAAAAAAAAAAAA$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA`;
-
-const linkInvalid = (): HttpError => new HttpError(400, 'linkInvalid', 'This link has expired or was already used');
 
 /** POST /auth/register: a setup link for a new address, a sign-in link for a known one. */
 export async function register(ctx: AuthContext): Promise<Response> {

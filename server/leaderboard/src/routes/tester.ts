@@ -29,8 +29,8 @@ import type { UserRow } from '../accounts/users.ts';
 import { HttpError, json } from '../services/http.ts';
 import { parse, requireRight, type AuthContext } from './account-context.ts';
 import { requireStaff } from './staff-guard.ts';
+import { DAY_MS } from '../../../../shared/durations.ts';
 
-const DAY_MS = 24 * 60 * 60 * 1000;
 
 async function requireTester(ctx: AuthContext): Promise<UserRow> {
   const { user } = await requireRight(ctx, 'profile');

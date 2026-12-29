@@ -6,6 +6,7 @@
  * from the bubble. In the upright layout the bubble stands below the window and
  * a pointer takes the place of the line.
  */
+import { clamp } from '../core/math.ts';
 import { STAGE } from './hangar-outfit.ts';
 
 interface BubbleParts {
@@ -25,7 +26,6 @@ const RING = 16;
 /** The pointer stays off the corners of the bubble. */
 const CORNER = 40;
 
-const clamp = (value: number, low: number, high: number): number => Math.max(low, Math.min(high, value));
 const px = (value: number): string => `${Math.round(value).toString()}px`;
 
 export function placeBubble({ frame, bubble, mark, arrow }: BubbleParts, at: readonly [x: number, y: number, ...rest: number[]] | null): void {

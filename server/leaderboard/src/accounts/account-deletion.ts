@@ -5,10 +5,11 @@
  * remaining account row after 30 days.
  */
 import type { Deps, SqlDatabase } from '../env.ts';
+import { DAY_MS } from '../../../../shared/durations.ts';
 
 /** Board name shown for scores of deleted accounts (fits `NAME_PATTERN`). */
 export const DELETED_NAME = 'DeletedPilot';
-export const PURGE_AFTER_MS = 30 * 24 * 60 * 60 * 1000;
+export const PURGE_AFTER_MS = 30 * DAY_MS;
 
 /** Tables whose rows belong to one account and leave with it. */
 const PERSONAL_TABLES = [

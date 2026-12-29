@@ -5,6 +5,7 @@ import type { HoloPages } from './holo/holo-pages.ts';
 import { getLocale, t } from './i18n.ts';
 import { flownBy } from './staff-ships-view.ts';
 import { duration } from './stats-panel.ts';
+import { dateText } from './dates.ts';
 
 type Tester = TesterTeam['testers'][number];
 
@@ -33,7 +34,7 @@ export function teamRow(tester: Tester, pages: Pick<HoloPages, 'enter'>, opened:
   pick.append(make('span', name), make('small', t('team.row', { played: duration(tester.playedS), skill: mark(tester.skill) })));
   pick.addEventListener('click', () => {
     setText(byId('staff-tester-name', HTMLElement), name);
-    const since = new Intl.DateTimeFormat(getLocale(), { dateStyle: 'medium' }).format(new Date(tester.since));
+    const since = dateText(tester.since);
     setText(byId('staff-tester-since', HTMLElement), t('team.since', { date: since }));
     byId('staff-tester-facts', HTMLElement).replaceChildren(...facts(tester).flatMap(([label, value]) => [make('dt', label), make('dd', value)]));
     opened(tester);

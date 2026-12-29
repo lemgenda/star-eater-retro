@@ -1164,7 +1164,8 @@ the test runs, each survey before a tester can reach its hour.
 
 ## 7. Android App
 
-Decided by the owner on 2026-12-28: way A with version 1.0, way B after it.
+The whole app comes after version 1.0 (owner, 2026-12-29): first way A, then
+way B. Until then nobody works on it.
 
 | Way                  | For                      | Against                 |
 | -------------------- | ------------------------ | ----------------------- |
@@ -1175,15 +1176,14 @@ Decided by the owner on 2026-12-28: way A with version 1.0, way B after it.
 The rules of the store below were read on 2026-12-28 and are checked again
 before each step.
 
-### 7.1 With version 1.0: the site in the store
+### 7.1 First: the site in the store
 
-Set aside by the owner on 2026-12-29 until the developer account (D1) can be
-opened. D4 and D5 wait for it.
+D4 and D5 need the developer account (D1).
 
 - [ ] **D1. Developer account** (owner). An account of a person made after
       13 November 2023 needs a closed test with at least 12 testers who stay in
-      it for 14 days in a row before the app can be public. So the account
-      comes before the beta test, and beta testers with Android are asked.
+      it for 14 days in a row before the app can be public. Beta
+      testers with Android can be asked then.
 - [ ] **D2. Trader or not** (owner). Every account declares it by
       1 February 2027. The store shows the address and phone number of a trader
       to everyone, from 1 March 2027.
@@ -1205,7 +1205,7 @@ opened. D4 and D5 wait for it.
       to do: the owner's word and the pictures.
 - [x] **D7. The install offer** stays away inside the app (v0.125.2).
 
-### 7.2 After version 1.0: the game packed in
+### 7.2 Then: the game packed in
 
 - [ ] **D8. Plan** for playing the campaign offline, sign-in and saves from
       inside the app, updates, and vibration. Same name and store entry.
@@ -1298,9 +1298,9 @@ model flies the player's own ship.
 - **Pirate**, defensive: hunts collectables, avoids enemy fire and shoots only
   to defend itself.
 
-Open, for the owner:
+For the owner:
 
-- [ ] Before or after version 1.0. Proposal: after.
+- [x] After version 1.0 (owner, 2026-12-29).
 - [ ] Rules. Proposal: Survival only, one wingman chosen by the player; it can
       be shot down and returns at the next level; what it collects goes to the
       player; its kills count for the mission, but give no points and no

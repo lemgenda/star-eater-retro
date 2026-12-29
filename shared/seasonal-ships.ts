@@ -1,5 +1,5 @@
 /** Seasonal ship availability, evaluated in the game's Croatian calendar timezone. */
-const HOUR_MS = 3_600_000;
+import { HOUR_MS } from './durations.ts';
 const zagrebDate = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Zagreb', month: 'numeric', day: 'numeric' });
 
 /**

@@ -25,10 +25,8 @@ import { StaffGiftView, tokenName } from './staff-gift-view.ts';
 import { StaffProfileView } from './staff-profile-view.ts';
 import { StaffMfaView } from './staff-mfa-view.ts';
 import { detach } from '../core/detach.ts';
+import { dateText, dateTimeText } from './dates.ts';
 
-const formatDate = (ms: number): string => new Intl.DateTimeFormat(getLocale(), { dateStyle: 'medium' }).format(new Date(ms));
-const formatDateTime = (ms: number): string =>
-  new Intl.DateTimeFormat(getLocale(), { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(ms));
 
 const isRole = (value: string): value is Role => ROLES.some((role) => role === value);
 
@@ -128,7 +126,7 @@ export class StaffPanel {
           const item = document.createElement('li');
           const who = e.target === null ? '' : ` ${t('staff.auditOn', { target: e.target })}`;
           const detail = e.detail === null ? '' : ` ${e.detail}`;
-          setText(item, `${formatDateTime(e.createdAt)}: ${e.actor ?? t('staff.system')} ${e.action}${who}${detail}`);
+          setText(item, `${dateTimeText(e.createdAt)}: ${e.actor ?? t('staff.system')} ${e.action}${who}${detail}`);
           return item;
         }),
       );
@@ -217,7 +215,7 @@ export class StaffPanel {
     const email = detail.email === null ? '' : ` ${detail.email}.`;
     setText(
       byId('staff-detail-meta', HTMLElement),
-      `${standingName(detail)}, ${t(`staff.status.${detail.status}`)}. ${t('staff.joined', { date: formatDate(detail.createdAt) })}${email}`,
+      `${standingName(detail)}, ${t(`staff.status.${detail.status}`)}. ${t('staff.joined', { date: dateText(detail.createdAt) })}${email}`,
     );
     const ban = detail.ban;
     setText(
@@ -226,7 +224,7 @@ export class StaffPanel {
         ? ''
         : ban.expiresAt === null
           ? t('staff.bannedForever', { reason: ban.reason })
-          : t('staff.bannedUntil', { reason: ban.reason, date: formatDateTime(ban.expiresAt) }),
+          : t('staff.bannedUntil', { reason: ban.reason, date: dateTimeText(ban.expiresAt) }),
     );
     byId('staff-profile-open', HTMLButtonElement).hidden = detail.nickname === null || detail.status === 'deleted';
     byId('staff-profile-full', HTMLButtonElement).hidden = !this.#isAdmin || detail.status === 'deleted';
@@ -246,7 +244,7 @@ export class StaffPanel {
     const item = document.createElement('li');
     const label = document.createElement('span');
     const state = score.hidden === 0 ? '' : ` (${t(score.hidden === 2 ? 'staff.hiddenByBan' : 'staff.hidden')})`;
-    setText(label, `${String(score.score)}, ${t(`staff.mode.${score.mode}`)}, ${t('staff.level', { level: score.level })}, ${formatDate(score.createdAt)}${state}`);
+    setText(label, `${String(score.score)}, ${t(`staff.mode.${score.mode}`)}, ${t('staff.level', { level: score.level })}, ${dateText(score.createdAt)}${state}`);
     item.append(label);
     if (score.hidden !== 2) {
       const toggle = document.createElement('button');
