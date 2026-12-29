@@ -21,11 +21,11 @@ together; they last ran on v0.130.0.
 
 ## Open now, in short
 
-- [ ] Full checks and one pull request for all audit changes
-- [ ] After the AI training: time per frame (S1)
-- [ ] Workbench page (C10), browser gate (C7)
+- [x] Full checks and one pull request for all audit changes
+- [x] Time per frame (S1): 60 frames a second in every scene measured
+- [ ] Workbench page (C10), browser gate (C7): after 1.0, agreed by the owner
 - [ ] Rest of the looks (S2)
-- [ ] Owner: listen on the live site after the merges
+- [x] Owner: listened on the live site
 - [ ] Summary and release (S6)
 
 ## S1. Code
@@ -38,7 +38,9 @@ Tasks:
 - [x] Listeners, timers and pictures that stay alive
 - [x] Strict types: no `any`, no silenced check
 - [x] The Worker and the sandbox read line by line
-- [ ] Time per frame measured
+- [x] Time per frame measured on 2026-12-29: Full HD, three styles, campaign 11
+      and 75, Survival 135, 230 and 300. Work 0.6 to 1.1 ms a frame, 95 % below
+      3.1 ms of the 16.7 ms there are; a few single stops while pictures load
 
 Found:
 
@@ -143,7 +145,7 @@ Tasks:
 - [x] Shield, engines, brake, beam and alarm start and end cleanly
 - [x] Every button sounds: a click, a latch in the hangar, tabs, switches and
       sliders of their own
-- [ ] Heard on the live site after the merges (owner)
+- [x] Heard on the live site after the merges (owner, 2026-12-29)
 
 Found:
 
