@@ -204,6 +204,8 @@ Found:
       gate are not in the published site
 - [x] Live database, server settings, 10,000 neurons a day and the backup
       checked by reading only
+- [ ] LemNet and its Admiral, before 1.0 since 2026-12-29
+      (`docs/implementation-plan.md`, section 10)
 - [ ] Findings of the beta test fixed
 - [ ] Owner on the live site: new account with its first portrait, change of
       style, new portrait with a token and the refusal without one, sound, a

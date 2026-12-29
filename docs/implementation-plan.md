@@ -789,8 +789,9 @@ Steps:
 
 ## 4. Not planned
 
-- The five game modes for later (two teams, LemNet and its two teams) before
-  version 1.0. The new start screen shows them switched off.
+- Four of the five later game modes (Home Team, Team, LemNet Home Team, LemNet
+  Team) before version 1.0. The start screen shows them switched off. LemNet
+  itself moved before 1.0 on 2026-12-29 (section 10).
 - More raster art for Modern. The contract forbids it, and the briefs M-1 to M-5
   are withdrawn.
 
@@ -1300,3 +1301,57 @@ the training before version 1.0. Rules and numbers:
 - [ ] Owner: flown on the website by the model or by the fixed rules. The model
       needs its runtime in the site (about 29 MB) and a wider security policy.
       Until then the rules fly.
+
+## 10. LemNet and Its Admiral
+
+Asked for by the owner on 2026-12-29, before version 1.0. The player fights round
+after round against enemies that an AI, the Admiral, buys and commands.
+
+Rules of the owner:
+
+- Every enemy, mini boss and boss has a cost: its threat in Survival.
+- The Admiral gets a fresh budget each round. It starts at the cost of three teal
+  Rammers (3.4) and rises every round.
+- It first picks a strategy, then the best enemies for it within the budget.
+- In the fight it controls all enemy units to carry the strategy out.
+
+The present role `admiral` flies the ship of the player with reversed rewards. It
+can do none of this and is not trained any more.
+
+### 10.1 Proposed, waits for the owner
+
+- **Budget:** 3.4 in round 1 and 1.13 more (one teal Rammer) each round, at most
+  60 from round 52 on, the limit of Survival. What is left over is lost.
+- **On the field:** at most 10 enemies at once; the Admiral sends the others
+  when it wants. At most one big boss a round.
+- **One scale for bosses:** mini bosses were rated by flights and big ones by a
+  formula, so a mini Meteor Commander costs up to 6.1 and the big one 4.8. All
+  are rated by flights before they get a price.
+- **Strategies:**
+
+| Strategy          | What the Admiral does                                  |
+| ----------------- | ------------------------------------------------------ |
+| Swarm             | many cheap ships from all sides at once                |
+| Crossfire         | Shooters on two sides, so one dodge meets another shot |
+| Hammer and anvil  | beams close the ways out, Rammers drive the player in  |
+| Siege             | keeps away, wears the shield down, guards the pickups  |
+| Elite strike      | few strong ships that attack together                  |
+| Ambush            | holds half back until the player has used the Shield   |
+| Flagship          | a boss or mini boss with ships that guard it           |
+
+- **Fairness:** warnings, cooldowns, speeds and damage of the units stay. The
+  Admiral decides where they go, whom they attack and when.
+
+### 10.2 Steps
+
+- [ ] Owner: strategies, budget and limits approved.
+- [ ] One price list for all units, computed from the data.
+- [ ] The round in the simulation: buy, fight, next round.
+- [ ] Orders for units and bosses instead of their own movement.
+- [ ] An Admiral by fixed rules, as the first opponent and as the bar that a
+      model must beat.
+- [ ] A bridge for the training with two parts, the buyer (once a round) and the
+      commander (several times a second), with inputs and rewards of their own.
+      Opponents are the test pilot and the trained player model.
+- [ ] Look of the mode, first as a mock-up.
+- [ ] The mode playable for admins, then for every player with the owner's word.
