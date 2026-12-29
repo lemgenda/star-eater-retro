@@ -22,6 +22,7 @@
   color: #dcffe9;
   font-size: calc(15 * var(--px));
   line-height: 1.25;
+  scrollbar-color: var(--holo-line) transparent;
 }
 
 .holo[open] {
@@ -89,7 +90,7 @@ body.readable-font .holo :is(p, li, label) {
 /* The page and its tabs */
 .holo-main {
   display: grid;
-  grid-template: minmax(0, 1fr) / var(--tabs-width) minmax(0, 1fr);
+  grid-template: minmax(0, 1fr) / minmax(var(--tabs-width), min-content) minmax(0, 1fr);
   min-height: 0;
 }
 
@@ -113,7 +114,6 @@ body.readable-font .holo :is(p, li, label) {
 .holo-link {
   flex: none;
   text-align: start;
-  overflow-wrap: anywhere;
 }
 
 /* Tabs with a way out below them, which looks like one of them. */
@@ -124,6 +124,8 @@ body.readable-font .holo :is(p, li, label) {
   min-height: 0;
   padding: 10px 0 10px 10px;
   overflow: hidden auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
 }
 
 .holo-side > .holo-tabs {

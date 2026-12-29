@@ -40,6 +40,22 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.125.3] - 2026-12-29
+
+#### Pathologies & Remediations (v0.125.3)
+
+- **[PATHOLOGY-NEW] The Scrollbar Broke a Word in Staff Tools**
+  (`css/components/holo.css`)
+  - **Symptom / Recognition**: the last letter of "Applications" stood on a line
+    of its own, beside a grey scrollbar.
+  - **Root Cause**: with seven entries the list scrolls. The scrollbar took its
+    room from the buttons, whose words could break anywhere.
+  - **Remediation**: the slim scrollbar has a place of its own and the colour of
+    the window, the column is at least as wide as its longest word, and words
+    stay whole.
+  - **Verification**: measured in Chromium with visible scrollbars, in the three
+    styles, in English and Croatian: no word is cut or broken.
+
 ### [v0.125.2] - 2026-12-29
 
 #### Features & Architecture (v0.125.2)
