@@ -5,11 +5,13 @@
  * (survival-gate.ts) and, before the campaign is finished, the player's word
  * that it starts without the bonus perk (spec 20.2).
  */
+import type { GameConfig } from '../config/game-config.ts';
 import { detach } from '../core/detach.ts';
-import { loadEndlessRun, resetEndlessRun } from '../endless/endless-run.ts';
+import { loadEndlessRun, resetEndlessRun, saveEndlessRun } from '../endless/endless-run.ts';
 import type { StoragePort } from '../persistence/storage-port.ts';
+import { atCheckpoint, type RunSnapshot } from '../saves/run-snapshot.ts';
 import type { SaveState } from '../saves/save-writer.ts';
-import type { GameMode } from '../world/types.ts';
+import type { Checkpoint, GameMode } from '../world/types.ts';
 import type { ChoicePopup } from './choice-popup.ts';
 import { byId } from './dom.ts';
 import { t } from './i18n.ts';
@@ -18,6 +20,7 @@ import { manualSaves, RUN_CHOICES, saveChoices, startOptions } from './start-opt
 import type { SurvivalGate } from './survival-gate.ts';
 
 export interface ModeLauncherOptions {
+  readonly config: Pick<GameConfig, 'arsenal' | 'progression'>;
   readonly storage: StoragePort;
   readonly modals: Pick<ModalController, 'open' | 'close'>;
   readonly popup: Pick<ChoicePopup, 'ask'>;
@@ -67,8 +70,22 @@ export class ModeLauncher {
     const choice = await this.#ask(mode);
     if (choice === null) return;
     if (choice === RUN_CHOICES.fresh && mode === 'endless') resetEndlessRun(this.#o.storage);
-    const isMode = choice === RUN_CHOICES.fresh || choice === RUN_CHOICES.resume;
+    if (choice === RUN_CHOICES.checkpoint) this.#goBack();
+    const isMode = choice === RUN_CHOICES.fresh || choice === RUN_CHOICES.resume || choice === RUN_CHOICES.checkpoint;
     this.#o.modals.close(this.#o.intro, isMode ? mode : choice);
+  }
+
+  /** The stored run stands at its latest checkpoint from now on. */
+  #goBack(): void {
+    const run = loadEndlessRun(this.#o.storage);
+    if (run !== null) saveEndlessRun(this.#o.storage, atCheckpoint(this.#o.config, run));
+  }
+
+  /** The latest checkpoint, unless the run stands there or it is the start of Survival. */
+  #checkpointOf(run: RunSnapshot | null): Checkpoint | null {
+    const checkpoint = run?.checkpoint ?? null;
+    if (checkpoint === null || checkpoint.level === run?.level) return null;
+    return checkpoint.level > this.#o.config.progression.endless.startLevel ? checkpoint : null;
   }
 
   async #mayPlaySurvival(): Promise<boolean> {
@@ -84,7 +101,8 @@ export class ModeLauncher {
 
   async #ask(mode: GameMode): Promise<string | null> {
     const { saves, tokens } = this.#o.saves();
-    const choices = startOptions(mode, { storedLevel: loadEndlessRun(this.#o.storage)?.level ?? null, saves, tokens });
+    const run = loadEndlessRun(this.#o.storage);
+    const choices = startOptions(mode, { storedLevel: run?.level ?? null, checkpoint: this.#checkpointOf(run), saves, tokens });
     if (choices.length === 1 && !this.#o.phone()) return RUN_CHOICES.fresh;
     const title = t(mode === 'endless' ? 'mode.survival' : 'mode.campaign');
     this.#popupAssist.checked = this.#assist.checked;

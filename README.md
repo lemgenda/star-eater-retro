@@ -40,6 +40,35 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.127.0] - 2026-12-29
+
+#### Features & Architecture (v0.127.0)
+
+- **[FEAT] UI: Back to the Last Checkpoint From the Start Screen**
+  (`js/modules/ui/mode-launcher.ts`, `js/modules/ui/start-options.ts`,
+  `js/modules/saves/run-snapshot.ts`)
+  - **Mechanism**: `atCheckpoint` turns the stored Survival run into the same
+    run at its latest checkpoint: that level and score, a whole ship, a full
+    magazine and energy cell. `restoreRun` takes off what does not fit.
+  - **Control Planes**: `#intro-endless`, answer `checkpoint` in the window that
+    follows, with a warning that names the level given up.
+  - **Invariants & Config**: offered only above `endless.startLevel` and only
+    when the run is past the checkpoint. Perks and upgrades stay; it counts one
+    continue. Nothing new is stored and the server is unchanged.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.127.0)
+
+- **[PATHOLOGY-NEW] An Old Save Set the Shield Back**
+  (`js/modules/endless/components.ts`)
+  - **Symptom / Recognition**: loading a save made before the shield grew gave a
+    shield of 50 instead of 500 when the size came from Shield Upgrades.
+  - **Root Cause**: `fitComponents` compared hull and capacities of the save
+    with the hangar profile, but not `shieldMax` and `shieldRegen`.
+  - **Remediation**: it takes the larger value for the shield too.
+  - **Verification**: `tests/unit/endless-run.test.ts`, "loads an old save
+    without setting back the shield, the hull or a capacity".
+
 ### [v0.126.0] - 2026-12-29
 
 #### Features & Architecture (v0.126.0)

@@ -1095,6 +1095,8 @@ export const stringsHr = {
   'choice.understood': 'U redu',
   'start.goOnCampaign': 'Nastavi kampanju od razine {level}',
   'start.goOnSurvival': 'Nastavi igru preživljavanja od razine {level}',
+  'start.checkpoint': 'Natrag na posljednju kontrolnu točku: razina {level}',
+  'start.losesLevel': 'Odustaješ od razine {level} i vraćaš se na rezultat kontrolne točke: {score}. Brod je cijel i pun. Nadogradnje i pogodnosti ostaju.',
   'start.fromAccount': 'iz tvog računa',
   'start.newCampaign': 'Nova kampanja',
   'start.newSurvival': 'Nova igra preživljavanja',

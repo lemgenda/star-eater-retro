@@ -142,6 +142,30 @@ export function captureRun(world: World): RunSnapshot {
   };
 }
 
+/**
+ * The same run back at its latest checkpoint, as "Continue" after a lost level
+ * (`continueFromCheckpoint`): the level and score of the checkpoint, a whole
+ * ship and full stores, however much today's ship holds. Without a checkpoint
+ * the run stays as it is.
+ */
+export function atCheckpoint(config: Pick<GameConfig, 'arsenal'>, snap: RunSnapshot): RunSnapshot {
+  if (snap.checkpoint === null) return snap;
+  const { level, score } = snap.checkpoint;
+  const h = snap.player.health;
+  const { starBlaster, noseBeam } = config.arsenal;
+  const back: RunSnapshot = {
+    ...snap,
+    level,
+    score,
+    // `restoreRun` takes off what does not fit.
+    arsenal: { ...snap.arsenal, bullets: starBlaster.magazine.maxCapacity, energy: noseBeam.energy.maxCapacity },
+    player: { ...snap.player, starPower: 0, health: h === null ? null : { ...h, shield: h.shieldMax, hull: h.hullMax } },
+  };
+  // The mission belongs to the level the run leaves.
+  delete back.mission;
+  return back;
+}
+
 type Levels = NonNullable<RunSnapshot['components']>;
 
 /** Stored levels clamped to each component's steps. */
@@ -258,6 +282,8 @@ export function restoreRun(config: GameConfig, snap: RunSnapshot, opts: RestoreO
   world.powers.shield = newPower(run.unlocks.has('shield'));
   world.powers.ionPulse = newPower(run.unlocks.has('ionPulse'));
   if (mode === 'endless' && opts.santa === undefined) fitComponents(world);
+  run.arsenal.bullets = Math.min(run.arsenal.bullets, run.arsenal.capacity);
+  run.arsenal.energy = Math.min(run.arsenal.energy, run.arsenal.energyCapacity);
   if (opts.santa !== undefined) enterSanta(world, opts.santa);
   if (snap.mission !== undefined) run.plan = planLevel(config, snap.level, world.rng, { keep: snap.mission });
   planFirstLevel(world);

@@ -1093,6 +1093,8 @@ export const stringsEn = {
   'choice.understood': 'OK',
   'start.goOnCampaign': 'Continue the campaign from level {level}',
   'start.goOnSurvival': 'Continue the Survival run from level {level}',
+  'start.checkpoint': 'Back to the last checkpoint: level {level}',
+  'start.losesLevel': 'You give up level {level} and go back to the score of the checkpoint: {score}. The ship is whole and full. Upgrades and perks stay.',
   'start.fromAccount': 'from your account',
   'start.newCampaign': 'New campaign',
   'start.newSurvival': 'New Survival run',

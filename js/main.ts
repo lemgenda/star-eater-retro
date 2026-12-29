@@ -792,6 +792,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     return false;
   };
   new ModeLauncher({
+    config,
     storage,
     modals,
     popup,

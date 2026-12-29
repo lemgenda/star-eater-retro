@@ -1053,6 +1053,11 @@ Once a run reaches Survival Mode, checkpoints apply:
   "Finish run". Continuing restarts at the last checkpoint with a full hull,
   shield, magazine and energy cell, all power-ups, and the score the run had
   when it first reached that checkpoint.
+- The start screen offers the same for the stored run (owner, 2026-12-29):
+  "Back to the last checkpoint", once the run is past a checkpoint above level
+  76. Only the latest one can be chosen; a saved game is the other way back.
+- Neither a checkpoint nor a saved game sets upgrades back: the run goes on
+  with the ship of today.
 - Unlimited continues within the run ticket's 24 h validity.
 - The run's leaderboard score is the highest score reached across all
   attempts. The entry also shows the number of continues used.
