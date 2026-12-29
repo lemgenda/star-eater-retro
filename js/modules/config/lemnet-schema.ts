@@ -32,6 +32,8 @@ export const lemnetFileSchema = z.object({
   attackTokens: z.int().min(1),
   /** Seconds between two orders to a ship. */
   orderEvery: positive,
+  /** Seconds after which the Admiral judges its tactic. */
+  patience: positive,
   strategies: z.record(z.enum(STRATEGY_IDS), strategySchema),
   flagship: z.object({
     /** The part of the budget that goes to bosses. */

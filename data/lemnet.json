@@ -3,6 +3,7 @@
   "field": 10,
   "attackTokens": 5,
   "orderEvery": 0.25,
+  "patience": 6,
   "strategies": {
     "swarm": {
       "ships": { "start": 3, "perRound": 1, "most": 24 },

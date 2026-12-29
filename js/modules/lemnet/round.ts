@@ -6,12 +6,14 @@
  */
 import type { GameConfig } from '../config/game-config.ts';
 import type { StrategyId } from '../config/lemnet-schema.ts';
-import type { EnemyTypeId } from '../config/schemas.ts';
+import type { BossAttackId, EnemyTypeId } from '../config/schemas.ts';
 import type { Rng } from '../core/rng.ts';
 import type { LevelPlan, World } from '../world/types.ts';
 import { campaignEnd, tally } from '../progression/level-planner.ts';
 import { allowedFleet, roundBudget, type Fleet } from './prices.ts';
+import { newWatch, type PlayerWatch } from './player-watch.ts';
 import { buyFleet, chooseStrategy, type StrategyRecord } from './rule-buyer.ts';
+import type { TacticId } from './tactics.ts';
 
 export interface Purchase {
   readonly strategy: StrategyId;
@@ -32,11 +34,20 @@ export interface LemnetState {
   damage: number;
   /** Shield and hull a moment ago, to see what was lost. */
   health: number;
-  /** Seconds until the next orders, and how long the present part of the strategy lasts. */
-  nextOrders: number;
+  /** What the Admiral has learnt about the player, kept from round to round. */
+  readonly watch: PlayerWatch;
+  /** How the ships fight now, for how long, and what the player had lost before. */
+  tactic: TacticId | null;
   clock: number;
-  /** The ships strike together; before that they take their places. */
-  striking: boolean;
+  damageBefore: number;
+  /** What each tactic took off this player per second, kept from round to round. */
+  lessons: Partial<Record<TacticId, number>>;
+  /** What each boss attack took off this player, from its start to the start of the next one. */
+  bossLessons: Partial<Record<BossAttackId, number>>;
+  /** The attack each boss made last, and what the player had lost before it. */
+  readonly bossAttacks: Map<number, { readonly attack: BossAttackId; readonly at: number; readonly damage: number }>;
+  /** Seconds until the next orders. */
+  nextOrders: number;
   /** Who buys, and whether the fixed rules command in the fight. */
   readonly buyer: Buyer;
   readonly rulesCommand: boolean;
@@ -55,9 +66,14 @@ export const newLemnet = (buyer: Buyer = rulesBuy, rulesCommand = true): LemnetS
   reserve: [],
   damage: 0,
   health: 0,
-  nextOrders: 0,
+  watch: newWatch(),
+  tactic: null,
   clock: 0,
-  striking: false,
+  damageBefore: 0,
+  lessons: {},
+  bossLessons: {},
+  bossAttacks: new Map(),
+  nextOrders: 0,
   buyer,
   rulesCommand,
 });
@@ -91,11 +107,12 @@ export function planRound(world: World, state: LemnetState, level: number): Leve
   const { config } = world;
   judge(state);
   const round = level - campaignEnd(config);
+  state.bossAttacks.clear();
   const { strategy, fleet } = state.buyer(world, round);
   if (!allowedFleet(config, round, fleet)) throw new RangeError(`The Admiral may not buy this fleet for ${String(roundBudget(config, round))}: ${JSON.stringify(fleet)}`);
   const ships = shuffled(world.rng, fleet.ships);
   const held = Math.floor(ships.length * config.lemnet.strategies[strategy].heldBack);
   const first = ships.slice(held);
-  Object.assign(state, { round, strategy, reserve: ships.slice(0, held), damage: 0, health: 0, nextOrders: 0, clock: 0, striking: false } satisfies Partial<LemnetState>);
+  Object.assign(state, { round, strategy, reserve: ships.slice(0, held), damage: 0, health: 0, nextOrders: 0, tactic: null, clock: 0, damageBefore: 0 } satisfies Partial<LemnetState>);
   return planOf(config, level, fleet, first);
 }

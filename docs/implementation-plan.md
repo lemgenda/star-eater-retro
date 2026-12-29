@@ -1314,11 +1314,13 @@ Rules of the owner:
   Rammers (3.4) and rises every round.
 - It first picks a strategy, then the best enemies for it within the budget.
 - In the fight it controls all enemy units to carry the strategy out.
+- It learns to track how the player moves and what it does, adapts its strategy
+  to that and orders its units accordingly.
 
 The present role `admiral` flies the ship of the player with reversed rewards. It
 can do none of this and is not trained any more.
 
-### 10.1 Proposed, waits for the owner
+### 10.1 Approved by the Owner on 2026-12-29
 
 - **Budget:** 3.4 in round 1 and 1.13 more (one teal Rammer) each round, at most
   60 from round 52 on, the limit of Survival. What is left over is lost.
@@ -1344,14 +1346,18 @@ can do none of this and is not trained any more.
 
 ### 10.2 Steps
 
-- [ ] Owner: strategies, budget and limits approved.
-- [ ] One price list for all units, computed from the data.
-- [ ] The round in the simulation: buy, fight, next round.
+- [x] Owner: strategies, budget and limits approved.
+- [x] One price list for all units, computed from the data.
+- [x] The round in the simulation: buy, fight, next round.
+- [ ] The Admiral watches the player: course, turns, favourite area, fleeing,
+      Shield and Star Power; it gives up a tactic that takes nothing off it.
 - [ ] Orders for units and bosses instead of their own movement.
 - [ ] An Admiral by fixed rules, as the first opponent and as the bar that a
       model must beat.
 - [ ] A bridge for the training with two parts, the buyer (once a round) and the
       commander (several times a second), with inputs and rewards of their own.
+      The inputs hold the movement and actions of the player over time, and the
+      model has a memory, so it can learn a player during a run.
       Opponents are the test pilot and the trained player model.
 - [ ] Look of the mode, first as a mock-up.
 - [ ] The mode playable for admins, then for every player with the owner's word.

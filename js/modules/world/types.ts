@@ -125,6 +125,12 @@ export interface UnitOrder {
   readonly hold: boolean;
 }
 
+/** What it tells a boss: where to be and what to attack with, among what the boss can do. */
+export interface BossOrder {
+  readonly goal: Vec2 | null;
+  readonly attack: BossAttackId | null;
+}
+
 export interface EnemyState extends Body {
   readonly id: EntityId;
   readonly def: EnemyDef;
@@ -404,6 +410,8 @@ export interface BossState extends Body {
   /** A mini boss of the campaign: its only attack; null for every other boss. */
   readonly skill: BossAttackId | null;
   readonly cooldownDivisor: number;
+  /** LemNet only. */
+  order: BossOrder | null;
   hp: number;
   readonly maxHp: number;
   phase: 1 | 2 | 3;
