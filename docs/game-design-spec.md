@@ -1049,9 +1049,9 @@ Once a run reaches Survival Mode, checkpoints apply:
   (91, 106, 121, ...). A Survival run started from the intro starts at the
   level 76 checkpoint.
 - On Game Over in Survival, the modal offers "Continue from level N" or
-  "Finish run". Continuing restarts at the last checkpoint with 3 lives,
-  all power-ups, and the score the run had when it first reached that
-  checkpoint.
+  "Finish run". Continuing restarts at the last checkpoint with a full hull,
+  shield, magazine and energy cell, all power-ups, and the score the run had
+  when it first reached that checkpoint.
 - Unlimited continues within the run ticket's 24 h validity.
 - The run's leaderboard score is the highest score reached across all
   attempts. The entry also shows the number of continues used.

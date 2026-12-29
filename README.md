@@ -40,6 +40,21 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.125.4] - 2026-12-29
+
+#### Pathologies & Remediations (v0.125.4)
+
+- **[PATHOLOGY-NEW] Empty Gun After "Continue"**
+  (`js/modules/progression/level-flow.ts`)
+  - **Symptom / Recognition**: a Survival run lost with 0 bullets went on from
+    its checkpoint with 0 bullets, a full hull and full energy.
+  - **Root Cause**: `continueFromCheckpoint` fitted the hull and the energy cell
+    again, but not the magazine.
+  - **Remediation**: it calls `restoreStoredMagazine` as `enterEndless` does.
+    Section 13.1 of the specification names what is filled.
+  - **Verification**: `tests/unit/progression.test.ts`, "continues with a full
+    magazine and a full energy cell"; it failed before the fix with 0 of 50.
+
 ### [v0.125.3] - 2026-12-29
 
 #### Pathologies & Remediations (v0.125.3)

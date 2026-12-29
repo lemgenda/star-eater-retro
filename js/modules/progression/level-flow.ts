@@ -140,7 +140,7 @@ export function enterEndless(world: World): void {
 
 export const canContinue = (world: World): boolean => world.run.mode === 'endless' && world.run.santa === null && world.run.checkpoint !== null;
 
-/** Restart at the last checkpoint with fresh lives and that score. */
+/** Restart at the last checkpoint with a whole, fully loaded ship and that score. */
 export function continueFromCheckpoint(world: World): void {
   const cp = world.run.checkpoint;
   if (cp === null || world.run.mode !== 'endless') throw new Error('No Endless checkpoint to continue from');
@@ -154,6 +154,7 @@ export function continueFromCheckpoint(world: World): void {
   run.level = cp.level;
   run.plan = planFor(world, cp.level, { avoid: run.plan.mission?.id });
   fitHull(world);
+  restoreStoredMagazine(world);
   restoreStoredEnergy(world);
   world.events.enqueue('score:changed', { score: run.score, delta: 0 });
   restartLevel(world);

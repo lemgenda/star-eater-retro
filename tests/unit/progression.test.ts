@@ -196,4 +196,16 @@ describe('level flow and checkpoints', () => {
     expect(w.player.lives).toBe(1);
     expect(w.player.health).toMatchObject({ shield: w.config.endless.shield.start, hull: 100 });
   });
+
+  it('continues with a full magazine and a full energy cell', () => {
+    const w = newWorld({ mode: 'endless' });
+    const a = w.run.arsenal;
+    a.bullets = 0;
+    a.energy = 0;
+    w.player.lives = 0;
+    continueFromCheckpoint(w);
+    expect(a.capacity).toBeGreaterThan(0);
+    expect(a.bullets).toBe(a.capacity);
+    expect(a.energy).toBe(a.energyCapacity);
+  });
 });
