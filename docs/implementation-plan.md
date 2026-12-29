@@ -1209,3 +1209,69 @@ opened. D4 and D5 wait for it.
 
 - [ ] **D8. Plan** for playing the campaign offline, sign-in and saves from
       inside the app, updates, and vibration. Same name and store entry.
+
+## 8. Final Audit Before Version 1.0
+
+Asked for by the owner on 2026-12-29: five audits, each with a written report
+first and the fixes after it. The prompts were written for an earlier state of
+the game. What they ask for stays; where they differ, this holds:
+
+| The prompts say                    | Here                                   |
+| ---------------------------------- | -------------------------------------- |
+| Stages 1 to 5 in that order        | Stage 4 first: the AI training waits   |
+| Apply the balance changes          | The owner approves every number first  |
+| `tsc` and tests after each stage   | `npm run validate:all`, as always      |
+| `src/`, `worker/`                  | `js/`, `shared/`, `server/leaderboard` |
+| Upright phones and tablets         | Turn notice upright; play is sideways  |
+| Pause at 5 % for every sound       | The same; less if the player set less  |
+| 3 new portraits a day              | One a day, and it costs a token        |
+| `schema.sql` run by hand           | Migrations, run by the merge           |
+| `wrangler deploy` by hand          | The merge deploys the server           |
+| `JWT_SECRET`, `STAFF_ADMIN_SECRET` | Do not exist: sessions and second step |
+| MySQL                              | There is none                          |
+| Open rules on the picture store    | Private; the server hands them out     |
+
+**Rules for all stages.** One stage at a time, one pull request each. The report
+goes to `docs/audits/` before any code changes. Approved looks, the Retro
+background, agreed rules and the files of the AI model are not touched. Nothing
+is deleted without proof that nothing uses it, and no record of origin or
+licence is deleted at all. A finding that would change the look or the rules is
+a question to the owner, not a fix.
+
+### 8.1 Stages
+
+- [ ] **S4. Logic and balance** (`04-logic-mechanics-balance-audit.md`).
+      Campaign, Survival, hangar, bosses, mini bosses, win and loss. Look for
+      dead ends and state left over between runs. Test flights with the bots of
+      `tests/helpers/` and a table of all numbers: value now, effect, proposal,
+      reason. The Word document about the upgrades is compared with the game.
+      Bugs are fixed at once; numbers wait for the owner.
+- [ ] **S1. Code** (`01-code-architecture-audit.md`). Double and unused code,
+      two sources for one fact, modules with two jobs (the longest first),
+      listeners, timers and sound nodes that stay alive, time per frame.
+- [ ] **S2. Looks and screens** (`02-visuals-vfx-responsive-audit.md`). Every
+      window and the game in three styles and two languages, sideways at 667 x
+      375, 844 x 390, 1024 x 768, 1280 x 800, 1366 x 768, 1920 x 1080 and
+      2560 x 1440, plus the turn notice upright. This includes the windows not
+      seen on screen yet: report window, later surveys, Beta team, "End the
+      test", install window, page without a connection, reward of a mini boss.
+- [ ] **S3. Sound** (`03-audio-sfx-music-audit.md`). Every change of theme,
+      loops, 20 % and 50 % for new players, 5 % in the pause, first press,
+      a sound for each weapon, boss attack and button, no sound left hanging.
+- [ ] **S5. Tests** (`05-test-coverage-qa-audit.md`). Coverage is 94.2 % of
+      lines. Files without unit tests run only in the browser gate or not at
+      all (`tester-desk.ts`, `tester-api.ts`, `santa-door.ts`, `santa-api.ts`,
+      `scene-setup.ts`, `fatal-error.ts`): risk decides, not the percentage.
+- [ ] **S6. Summary** (`00-pre-release-summary.md`): results, changed numbers,
+      what was not tested.
+
+### 8.2 Release
+
+- [ ] Tables of the live database, server settings, the budget of 10,000
+      neurons a day and the backup are checked by reading only.
+- [ ] Findings of the beta test are fixed. Numbers changed after it need new
+      test flights, and the AI player may need more training.
+- [ ] Owner on the live site: a new account with its first portrait, change of
+      style, a new portrait with a token and the refusal without one, sound,
+      a Survival run past a boss, phone, tablet and computer.
+- [ ] Last full check, version 1.0, merge, cPanel.
