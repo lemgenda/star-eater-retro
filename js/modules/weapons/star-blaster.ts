@@ -5,6 +5,8 @@
  * (beams excepted). In the campaign it stops on a boss without hurting it
  * (decision 4); in Endless Mode it damages the boss (design Section 5.3).
  */
+import type { Target } from '../wingmen/targets.ts';
+import { wingmanDamage } from '../wingmen/wingman-weapons.ts';
 import { distance, fromAngle, add, scale } from '../core/vec2.ts';
 import { damageBossBy, damageEnemy } from '../combat/damage.ts';
 import { hitProjectile } from '../combat/projectile-hit.ts';
@@ -64,7 +66,7 @@ function fire(world: World): void {
 /** Whether a shot may leave this tick. */
 function canFire(world: World): boolean {
   const a = world.run.arsenal;
-  const live = world.playerShots.reduce((n, s) => n + (s.dead ? 0 : 1), 0);
+  const live = world.playerShots.reduce((n, s) => n + (s.dead || s.wingman !== undefined ? 0 : 1), 0);
   const volleySize = firingMounts(world).length;
   return (
     a.blaster &&
@@ -82,8 +84,14 @@ function outside(world: World, shot: PlayerShot): boolean {
 }
 
 function reportHit(world: World, shot: PlayerShot, target: GameEvents['shot:hit']['target']): void {
-  world.run.pilot.log.hits += 1;
-  world.events.enqueue('shot:hit', { target, pos: { ...shot.pos }, heading: Math.atan2(shot.vel.y, shot.vel.x) });
+  if (shot.wingman === undefined) world.run.pilot.log.hits += 1;
+  world.events.enqueue('shot:hit', { target, pos: { ...shot.pos }, heading: Math.atan2(shot.vel.y, shot.vel.x), wingman: shot.wingman !== undefined });
+}
+
+function strike(world: World, shot: PlayerShot, target: Target): void {
+  if (shot.wingman !== undefined) wingmanDamage(world, world.wingmen.find((w) => w.id === shot.wingman), target, shot.damage);
+  else if ('spawning' in target) damageEnemy(world, target, shot.damage, 'starBlaster');
+  else damageBossBy(world, target, shot.damage);
 }
 
 /** Resolve one shot against enemies, enemy projectiles and bosses. */
@@ -92,7 +100,7 @@ function hit(world: World, shot: PlayerShot): void {
   for (const enemy of world.enemies) {
     if (enemy.dead || enemy.spawning > 0) continue;
     if (distance(enemy.pos, shot.pos) > r + enemy.def.size * 0.4) continue;
-    damageEnemy(world, enemy, shot.damage, 'starBlaster');
+    strike(world, shot, enemy);
     shot.dead = true;
     reportHit(world, shot, 'enemy');
     return;
@@ -110,7 +118,7 @@ function hit(world: World, shot: PlayerShot): void {
     shot.dead = true;
     reportHit(world, shot, 'boss');
     // Campaign bosses are immune (decision 4); Endless bosses take weapon damage (design 5.3).
-    if (world.run.mode === 'endless') damageBossBy(world, boss, shot.damage);
+    if (world.run.mode === 'endless') strike(world, shot, boss);
     else world.events.enqueue('shot:deflected', { pos: { ...shot.pos } });
     return;
   }

@@ -13,6 +13,8 @@ import { canGrowMagazine, isMagazineFull } from '../weapons/magazine.ts';
 import type { World } from '../world/types.ts';
 import { spawnItem as item } from './spawn-item.ts';
 
+const WINGMEN_CALLS: ReadonlySet<CollectableKind> = new Set(['berserkerSupport', 'sentinelSupport', 'pirateSupport']);
+
 export type SpawnRule = (world: World, kind: CollectableKind) => boolean;
 
 const reachedLevel: SpawnRule = (world, kind) => world.run.level >= (item(world, kind)?.fromLevel ?? Infinity);
@@ -74,6 +76,10 @@ const beamUnlocked: SpawnRule = (world) => world.run.mode !== 'endless' || world
 /** A spare life only helps below the maximum; the campaign lets the rocket pass by. */
 const livesHaveRoom: SpawnRule = (world) => world.run.santa === null || world.player.lives < world.config.rules.player.maxLives;
 
+/** One team of wingmen at a time, and one call on the field. */
+const noWingmen: SpawnRule = (world) =>
+  world.wingmen.length === 0 && !world.collectables.some((c) => !c.dead && WINGMEN_CALLS.has(c.kind));
+
 /** Extra rules for single kinds. */
 const KIND_SPAWN_RULES: Readonly<Partial<Record<CollectableKind, readonly SpawnRule[]>>> = {
   redRocket: [livesHaveRoom],
@@ -89,6 +95,9 @@ const KIND_SPAWN_RULES: Readonly<Partial<Record<CollectableKind, readonly SpawnR
   saveToken: [tokenHasRoom('save')],
   loadToken: [tokenHasRoom('load')],
   pilotToken: [tokenHasRoom('pilot')],
+  berserkerSupport: [noWingmen],
+  sentinelSupport: [noWingmen],
+  pirateSupport: [noWingmen],
 };
 
 /** The kind rules in force: in Endless a component's collectable answers to its component alone. */

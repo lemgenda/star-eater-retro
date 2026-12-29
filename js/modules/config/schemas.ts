@@ -366,6 +366,9 @@ export const COLLECTABLE_KINDS = [
   'present',
   'nickToken',
   'pilotToken',
+  'berserkerSupport',
+  'sentinelSupport',
+  'pirateSupport',
 ] as const;
 export const collectableKindSchema = z.enum(COLLECTABLE_KINDS);
 
@@ -500,6 +503,9 @@ export const gameFileSchema = z.object({
       present: collectableDef,
       nickToken: collectableDef,
       pilotToken: collectableDef,
+      berserkerSupport: collectableDef,
+      sentinelSupport: collectableDef,
+      pirateSupport: collectableDef,
     }),
     blinkLast: positive,
     /** Kinds that chime and get an arena-edge marker while on the field. */

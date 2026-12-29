@@ -10,11 +10,12 @@ import { GIFT_SIZE, SHOT_BODY } from './player-fire-art.ts';
 import type { DrawFrame } from './presenter.ts';
 import { iconPlace, projectileIcon } from './projectile-icons.ts';
 import { playerBeamStrokes, type Stroke, WEAPON_COLOUR } from './ship-module-painter.ts';
+import { blasterOf, wingmanColour, wingmanLasers } from './wingman-look.ts';
 
-/** Enemy shots, then the player's. */
+/** Enemy shots, then those of the player and the wingmen. */
 export function shotViews(f: DrawFrame, world: World, look: ShipLook): ObjectView[] {
   const santa = fliesSanta(look, 'modern');
-  const { blaster } = drawnWeapons(look, 'modern');
+  const weapons = drawnWeapons(look, 'modern');
   const enemy = world.projectiles.filter((shot) => !shot.dead).map((shot): ObjectView => {
     const icon = projectileIcon(shot);
     const base = { key: `shot-${String(shot.id)}`, at: f.at(shot), depth: 'fire' as const };
@@ -25,6 +26,7 @@ export function shotViews(f: DrawFrame, world: World, look: ShipLook): ObjectVie
   });
   const own = world.playerShots.filter((shot) => !shot.dead).map((shot): ObjectView => {
     const base = { key: `own-${String(shot.id)}`, at: shot.pos, depth: 'fire' as const };
+    const blaster = blasterOf(world, shot, weapons);
     if (blaster.effect === 'present') return { ...base, sprite: 'gift', color: null, size: GIFT_SIZE, angle: 0 };
     return {
       ...base, sprite: 'shot-player', color: blaster.colour ?? WEAPON_COLOUR.blaster,
@@ -38,13 +40,16 @@ export function shotViews(f: DrawFrame, world: World, look: ShipLook): ObjectVie
 export const enemyBeams = (world: World, look: ShipLook): Stroke[] =>
   world.beams.flatMap((beam) => enemyBeamStrokes(beam, fliesSanta(look, 'modern')));
 
-/** The beams of the player, which lie over the objects. */
+/** The beams of the player and the wingmen, which lie over the objects. */
 export class PlayerBeams {
   readonly #sweep = new BeamSweep();
 
   strokes(f: DrawFrame, world: World, look: ShipLook): Stroke[] {
     const segments = beamSegments(world, f.reducedMotion);
     const looks = this.#sweep.looks(segments.length, drawnWeapons(look, 'modern').beams);
-    return segments.flatMap((segment, index) => playerBeamStrokes(segment, looks[index]?.colour ?? null));
+    return [
+      ...segments.flatMap((segment, index) => playerBeamStrokes(segment, looks[index]?.colour ?? null)),
+      ...wingmanLasers(world).flatMap(({ role, segment }) => playerBeamStrokes(segment, wingmanColour(role))),
+    ];
   }
 }

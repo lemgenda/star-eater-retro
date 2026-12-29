@@ -137,12 +137,12 @@ describe('component pickups', () => {
     expect(a).toMatchObject({ capacity: 98, bullets: 10, energyCapacity: 100, energy: 5 });
   });
 
-  it('keep the campaign Ammo Storage at its fixed step (P-19)', () => {
+  it('keep the campaign Ammo Storage at its fixed step (P-19), and count it for Survival', () => {
     const w = newWorld({ startLevel: 40 });
     w.run.arsenal.capacity = cfg.arsenal.starBlaster.magazine.unlockCapacity;
     pick(w, 'ammoStorage');
     expect(w.run.arsenal.capacity).toBe(40);
-    expect(w.run.components.ammoMagazine).toBe(0);
+    expect(w.run.components.ammoMagazine).toBe(1);
   });
 
   it('stop spawning at the maximum, and a pickup already on the field is refused with no effect', () => {

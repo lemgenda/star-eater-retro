@@ -789,8 +789,9 @@ Steps:
 
 ## 4. Not planned
 
-- The five game modes for later (two teams, LemNet and its two teams) before
-  version 1.0. The new start screen shows them switched off.
+- Four of the five later game modes (Home Team, Team, LemNet Home Team, LemNet
+  Team) before version 1.0. The start screen shows them switched off. LemNet
+  itself moved before 1.0 on 2026-12-29 (section 10).
 - More raster art for Modern. The contract forbids it, and the briefs M-1 to M-5
   are withdrawn.
 
@@ -1283,38 +1284,74 @@ Every single task and its state stand only in the
 
 ## 9. Wingmen
 
-Asked for by the owner on 2026-12-29: three roles of the AI model for friendly
-wingmen. Nothing is built. The game has no wingmen yet, and every role of the
-model flies the player's own ship.
+Asked for by the owner on 2026-12-29: friendly wingmen in Survival, called by
+three collectables, and three roles of the AI model that can fly them, ready for
+the training before version 1.0. Rules and numbers:
+`docs/game-design-spec.md`, section 13.5.
 
-- **Berserker**, aggressive: attacks the strongest enemy on the screen with all
-  weapons and full shields. When the laser is overheated or empty and the Ion
-  Pulse is on cooldown, or the shield is under 10 %, it runs away to recharge
-  before the next attack.
-- **Sentinel support**, neutral: stays close to the player, places itself
-  between the player and enemy fire, and fires at the enemies closest to the
-  player.
-- **Pirate**, defensive: hunts collectables, avoids enemy fire and shoots only
-  to defend itself.
+- [x] Pickups Berserker support, Sentinel support and Pirate support in three
+      styles (look approved 2026-12-29).
+- [x] The wingmen in the game, flown by fixed rules (v0.131.0; look approved
+      2026-12-29).
+- [x] What a model sees of a wingman and three roles after `admiral` in
+      `SHOOTER_ROLES`: 7 Berserker, 8 Sentinel, 9 Pirate, with rewards of their
+      own (`docs/training-bridge.md`, "Wingmen of Survival").
+- [ ] The trainer adds three rows to its table of roles and trains them, after
+      the training of the campaign levels.
+- [ ] Owner: flown on the website by the model or by the fixed rules. The model
+      needs its runtime in the site (about 29 MB) and a wider security policy.
+      Until then the rules fly.
 
-For the owner:
+## 10. LemNet and Its Admiral
 
-- [x] After version 1.0 (owner, 2026-12-29).
-- [ ] Rules. Proposal: Survival only, one wingman chosen by the player; it can
-      be shot down and returns at the next level; what it collects goes to the
-      player; its kills count for the mission, but give no points and no
-      progress of upgrades.
-- [ ] Flown on the website by the model or by fixed rules. The model needs its
-      runtime in the site (about 29 MB) and a wider security policy.
+Asked for by the owner on 2026-12-29, before version 1.0. The player fights round
+after round against enemies that an AI, the Admiral, buys and commands.
 
-Order of work:
+Rules of the owner:
 
-- [ ] 1. Wingmen in the game, flown by fixed rules, with test flights.
-- [ ] 2. The observation shows friends, the player and the strength of an enemy.
-      Today a friend has no row, and in Survival nearly all enemies show full
-      health. This changes what models see: agree on it with the trainer first.
-- [ ] 3. Three roles after `admiral` in `SHOOTER_ROLES`, so the numbers of the
-      present ones stay, each with its own rewards. The trainer adds three rows
-      to its table of roles; until then it takes a new number for `admiral`.
-- [ ] 4. Training from the closest roles: `hunter` or `assassin`, `shepherd` and
-      `ant`.
+- Every enemy, mini boss and boss has a cost: its threat in Survival.
+- The Admiral gets a fresh budget each round. It starts at the cost of three teal
+  Rammers (3.4) and rises every round.
+- It first picks a strategy, then the best enemies for it within the budget.
+- In the fight it controls all enemy units to carry the strategy out.
+
+The present role `admiral` flies the ship of the player with reversed rewards. It
+can do none of this and is not trained any more.
+
+### 10.1 Proposed, waits for the owner
+
+- **Budget:** 3.4 in round 1 and 1.13 more (one teal Rammer) each round, at most
+  60 from round 52 on, the limit of Survival. What is left over is lost.
+- **On the field:** at most 10 enemies at once; the Admiral sends the others
+  when it wants. At most one big boss a round.
+- **One scale for bosses:** mini bosses were rated by flights and big ones by a
+  formula, so a mini Meteor Commander costs up to 6.1 and the big one 4.8. All
+  are rated by flights before they get a price.
+- **Strategies:**
+
+| Strategy          | What the Admiral does                                  |
+| ----------------- | ------------------------------------------------------ |
+| Swarm             | many cheap ships from all sides at once                |
+| Crossfire         | Shooters on two sides, so one dodge meets another shot |
+| Hammer and anvil  | beams close the ways out, Rammers drive the player in  |
+| Siege             | keeps away, wears the shield down, guards the pickups  |
+| Elite strike      | few strong ships that attack together                  |
+| Ambush            | holds half back until the player has used the Shield   |
+| Flagship          | a boss or mini boss with ships that guard it           |
+
+- **Fairness:** warnings, cooldowns, speeds and damage of the units stay. The
+  Admiral decides where they go, whom they attack and when.
+
+### 10.2 Steps
+
+- [ ] Owner: strategies, budget and limits approved.
+- [ ] One price list for all units, computed from the data.
+- [ ] The round in the simulation: buy, fight, next round.
+- [ ] Orders for units and bosses instead of their own movement.
+- [ ] An Admiral by fixed rules, as the first opponent and as the bar that a
+      model must beat.
+- [ ] A bridge for the training with two parts, the buyer (once a round) and the
+      commander (several times a second), with inputs and rewards of their own.
+      Opponents are the test pilot and the trained player model.
+- [ ] Look of the mode, first as a mock-up.
+- [ ] The mode playable for admins, then for every player with the owner's word.

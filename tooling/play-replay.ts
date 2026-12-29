@@ -3,7 +3,7 @@
  * says at every step what the AI player would have seen and what the person
  * did, in the shape of the browser recorder of `js/ai-agent-bridge.ts`.
  */
-import { snapshotToAgentAction, type AgentAction, type RecordedTransition, type ShooterRole } from '../js/ai-agent-bridge.ts';
+import { snapshotToAgentAction, type AgentAction, type RecordedTransition, type ShipRole } from '../js/ai-agent-bridge.ts';
 import type { GameConfig } from '../js/modules/config/game-config.ts';
 import { choosePerk } from '../js/modules/endless/perks.ts';
 import { CHECK_STEPS, checkOf, unpackMove, type PlayRecording } from '../js/modules/recording/play-recording.ts';
@@ -26,7 +26,7 @@ export interface Replay {
   readonly complete: boolean;
 }
 
-export function replayPlay(config: GameConfig, recording: PlayRecording, role: ShooterRole = 'campaign'): Replay {
+export function replayPlay(config: GameConfig, recording: PlayRecording, role: ShipRole = 'campaign'): Replay {
   const world = worldOfPlay({ ...config, difficulty: recording.difficulty }, recording.start);
   const run = new TrainingRun(config, { seed: recording.start.seed, role }, world);
   const perks = [...recording.perks];

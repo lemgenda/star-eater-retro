@@ -39,6 +39,9 @@ export const COLLECTABLE_COLORS: Readonly<Record<CollectableKind, string>> = {
   present: '#ff4d5e',
   nickToken: '#7dd3fc',
   pilotToken: '#8b7cff',
+  berserkerSupport: '#ff4d6d',
+  sentinelSupport: '#5b8cff',
+  pirateSupport: '#ffe0a3',
 };
 
 const POP_TIME = 0.35;

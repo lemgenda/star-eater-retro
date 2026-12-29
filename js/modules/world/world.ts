@@ -6,7 +6,7 @@ import { REWARD_IDS, type CollectableKind, type RewardId } from '../config/schem
 import { EventBus } from '../core/event-bus.ts';
 import { Rng } from '../core/rng.ts';
 import { newHealthPool } from '../combat/health-pool.ts';
-import { componentsFromHangar, noComponents, valueAt } from '../endless/components.ts';
+import { campaignComponents, componentsFromHangar, valueAt } from '../endless/components.ts';
 import { EMPTY_HANGAR, newMastery } from '../mastery/mastery-tracker.ts';
 import { planLevel } from '../progression/level-planner.ts';
 import type { SantaEntry } from '../santa/santa-season.ts';
@@ -169,7 +169,7 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
   const checkpoint: Checkpoint | null = endless ? { level, score: 0 } : null;
   const hangar = opts.hangar ?? EMPTY_HANGAR;
   const parts = config.endless.components;
-  const components = endless ? componentsFromHangar(config.endless, hangar) : noComponents();
+  const components = endless ? componentsFromHangar(config.endless, hangar) : campaignComponents(config.endless, hangar);
   return {
     config,
     nextDifficulty: null,
@@ -255,6 +255,7 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
     purpleWaves: [],
     playerShots: [],
     bosses: [],
+    wingmen: [],
     target: null,
     director: {
       maxTokens: 1,
@@ -311,5 +312,6 @@ export function sweepDead(world: World): void {
   compact(world.eyes);
   compact(world.playerShots);
   compact(world.bosses);
+  compact(world.wingmen);
 }
 

@@ -67,6 +67,7 @@ export const assetRegistry = new AssetRegistry(
     futuristic: async () => new Map([
       ...(await import('./player-fire-sprites.ts')).PLAYER_FIRE_SPRITES,
       ...(await import('./boss-attack-sprites.ts')).BOSS_ATTACK_SPRITES,
+      ...(await import('./wingman-sprites.ts')).WINGMAN_SPRITES,
     ]),
   },
 );

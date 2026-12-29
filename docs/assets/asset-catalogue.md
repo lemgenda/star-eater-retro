@@ -2,9 +2,9 @@
 
 # Asset Catalogue
 
-Generated from `asset-manifest.json` (snapshot 2026-12-28). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
+Generated from `asset-manifest.json` (snapshot 2026-12-29). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
 
-**609 files · 32355.5 KiB total.**
+**621 files · 32439.2 KiB total.**
 
 ## Animation and Particle Definitions
 
@@ -201,7 +201,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-28). This catalogue is a 
 
 ## Collectibles
 
-89 files · 567.5 KiB.
+98 files · 623.9 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
@@ -211,6 +211,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-28). This catalogue is a 
 | `assets/images/design/collectable-azure-bomb.svg` | 640 × 640 | 1.0 KiB | CC-BY-4.0 | active | adapt |
 | `assets/images/design/collectable-battery-bank.svg` | 640 × 640 | 0.3 KiB | project-owned | active | keep |
 | `assets/images/design/collectable-battery-pack.svg` | 640 × 640 | 0.2 KiB | project-owned | active | keep |
+| `assets/images/design/collectable-berserker-support.svg` | 512 × 512 | 1.2 KiB | CC-BY-3.0 | active | keep |
 | `assets/images/design/collectable-blue-star.svg` | 640 × 640 | 0.7 KiB | CC-BY-4.0 | active | adapt |
 | `assets/images/design/collectable-bullet-pack.svg` | 640 × 640 | 0.3 KiB | project-owned | active | keep |
 | `assets/images/design/collectable-bullet.svg` | 640 × 640 | 0.2 KiB | project-owned | active | keep |
@@ -221,10 +222,12 @@ Generated from `asset-manifest.json` (snapshot 2026-12-28). This catalogue is a 
 | `assets/images/design/collectable-load-token.svg` | 576 × 512 | 0.4 KiB | project-owned | active | keep |
 | `assets/images/design/collectable-nick-changer-token.svg` | 640 × 512 | 0.6 KiB | Not recorded | active | needs-licence |
 | `assets/images/design/collectable-pilot-token.svg` | 100 × 100 | 0.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/design/collectable-pirate-support.svg` | 512 × 512 | 1.8 KiB | CC-BY-3.0 | active | keep |
 | `assets/images/design/collectable-present.svg` | 1024 × 1024 | 0.6 KiB | Not recorded | active | needs-licence |
 | `assets/images/design/collectable-purple-star.svg` | 640 × 640 | 0.7 KiB | CC-BY-4.0 | active | adapt |
 | `assets/images/design/collectable-red-rocket.svg` | 640 × 640 | 0.9 KiB | CC-BY-4.0 | active | adapt |
 | `assets/images/design/collectable-save-token.svg` | 448 × 512 | 0.4 KiB | project-owned | active | keep |
+| `assets/images/design/collectable-sentinel-support.svg` | 512 × 512 | 1.2 KiB | CC-BY-3.0 | active | keep |
 | `assets/images/design/collectable-shield-generator.svg` | 640 × 640 | 0.3 KiB | project-owned | active | keep |
 | `assets/images/design/collectable-shield-upgrade.svg` | 640 × 640 | 0.2 KiB | project-owned | active | keep |
 | `assets/images/design/collectable-star-blaster.svg` | 640 × 640 | 0.4 KiB | project-owned | active | keep |
@@ -245,6 +248,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-28). This catalogue is a 
 | `assets/images/styles/futuristic/collectables/azure_bomb.webp` | 256 × 256 | 21.0 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/collectables/battery_bank.webp` | 256 × 256 | 22.4 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/collectables/battery_pack.webp` | 256 × 256 | 21.0 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/collectables/berserker_support.webp` | 256 × 256 | 17.0 KiB | CC-BY-3.0 | active | keep |
 | `assets/images/styles/futuristic/collectables/blue_star.webp` | 256 × 256 | 22.9 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/collectables/bullet.webp` | 256 × 256 | 15.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/collectables/bullet_pack.webp` | 256 × 256 | 19.3 KiB | Not recorded | active | needs-licence |
@@ -255,10 +259,12 @@ Generated from `asset-manifest.json` (snapshot 2026-12-28). This catalogue is a 
 | `assets/images/styles/futuristic/collectables/load_token.webp` | 256 × 256 | 15.6 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/collectables/nick_changer_token.webp` | 256 × 256 | 16.8 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/collectables/pilot_token.webp` | 256 × 256 | 15.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/collectables/pirate_support.webp` | 256 × 256 | 14.8 KiB | CC-BY-3.0 | active | keep |
 | `assets/images/styles/futuristic/collectables/present.webp` | 192 × 192 | 14.7 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/collectables/purple_star.webp` | 256 × 256 | 21.2 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/collectables/red_rocket.webp` | 256 × 256 | 17.8 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/collectables/save_token.webp` | 256 × 256 | 15.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/collectables/sentinel_support.webp` | 256 × 256 | 16.3 KiB | CC-BY-3.0 | active | keep |
 | `assets/images/styles/futuristic/collectables/shield_generator.webp` | 256 × 256 | 24.0 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/collectables/shield_upgrade.webp` | 256 × 256 | 23.5 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/collectables/star_blaster.webp` | 256 × 256 | 20.3 KiB | Not recorded | active | needs-licence |
@@ -276,6 +282,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-28). This catalogue is a 
 | `assets/images/styles/modern/collectables/solid/collectable-azure-bomb.svg` | 512 × 512 | 0.7 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/collectables/solid/collectable-battery-bank.svg` | 24 × 24 | 0.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/collectables/solid/collectable-battery-pack.svg` | 256 × 256 | 0.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/collectables/solid/collectable-berserker-support.svg` | 512 × 512 | 1.2 KiB | CC-BY-3.0 | active | keep |
 | `assets/images/styles/modern/collectables/solid/collectable-blue-star.svg` | 256 × 256 | 0.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/collectables/solid/collectable-engine-parts.svg` | 512 × 512 | 1.1 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/collectables/solid/collectable-gold-star.svg` | 256 × 256 | 0.4 KiB | Not recorded | active | needs-licence |
@@ -283,10 +290,12 @@ Generated from `asset-manifest.json` (snapshot 2026-12-28). This catalogue is a 
 | `assets/images/styles/modern/collectables/solid/collectable-load-token.svg` | 100 × 100 | 0.4 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/collectables/solid/collectable-nick-changer-token.svg` | 100 × 100 | 0.7 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/collectables/solid/collectable-pilot-token.svg` | 100 × 100 | 0.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/collectables/solid/collectable-pirate-support.svg` | 512 × 512 | 1.8 KiB | CC-BY-3.0 | active | keep |
 | `assets/images/styles/modern/collectables/solid/collectable-present.svg` | 1024 × 1024 | 0.6 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/collectables/solid/collectable-purple-star.svg` | 512 × 512 | 1.7 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/collectables/solid/collectable-red-rocket.svg` | 512 × 512 | 0.6 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/collectables/solid/collectable-save-token.svg` | 100 × 100 | 0.4 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/collectables/solid/collectable-sentinel-support.svg` | 512 × 512 | 1.2 KiB | CC-BY-3.0 | active | keep |
 | `assets/images/styles/modern/collectables/solid/collectable-shield-generator.svg` | 24 × 24 | 0.6 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/collectables/solid/collectable-shield-upgrade.svg` | 24 × 24 | 0.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/collectables/solid/collectable-star-blaster.svg` | 512 × 512 | 0.8 KiB | Not recorded | active | needs-licence |
@@ -654,7 +663,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-28). This catalogue is a 
 
 ## Player Ship
 
-10 files · 4663.1 KiB.
+13 files · 4690.4 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
@@ -665,6 +674,9 @@ Generated from `asset-manifest.json` (snapshot 2026-12-28). This catalogue is a 
 | `assets/images/styles/futuristic/ships/player/shadow_topdown.webp` | 2560 × 1536 | 741.2 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/player/striker_topdown.webp` | 2560 × 1536 | 729.0 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/player/thunder_topdown.webp` | 2560 × 1536 | 694.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/wingmen/berserker.webp` | 192 × 192 | 9.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/wingmen/pirate.webp` | 192 × 192 | 8.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/wingmen/sentinel.webp` | 192 × 192 | 9.7 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/ships/xmas/santa_topdown.webp` | 2560 × 1536 | 1157.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/ships/santa.svg` | not measured | 22.0 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/ships/vfx/gift.svg` | 1024 × 1024 | 0.6 KiB | Not recorded | active | needs-licence |

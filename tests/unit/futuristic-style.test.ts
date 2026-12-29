@@ -48,12 +48,12 @@ describe('the Futuristic style pack', () => {
     const files = walk(dir);
     const entries = manifest.assets.filter((asset) => asset.path.startsWith('assets/images/styles/futuristic/'));
     const relativePaths = files.map((file) => file.slice(ROOT.length + 1).replaceAll('\\', '/')).sort();
-    expect(entries).toHaveLength(273);
+    expect(entries).toHaveLength(279);
     expect(relativePaths).toEqual(entries.map((asset) => asset.path).sort());
     const totalBytes = files.reduce((sum, file) => sum + statSync(file).size, 0);
     expect(totalBytes).toBe(entries.reduce((sum, asset) => sum + asset.fileSize, 0));
     const active = entries.filter((asset) => asset.usageStatus === 'active');
-    expect(active).toHaveLength(268);
+    expect(active).toHaveLength(274);
     const activeBytes = active.filter((asset) => !ofCockpit(asset)).reduce((sum, asset) => sum + asset.fileSize, 0);
     expect(activeBytes).toBeLessThanOrEqual(FUTURISTIC_BUDGET_BYTES);
   });

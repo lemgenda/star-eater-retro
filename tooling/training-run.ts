@@ -5,7 +5,7 @@
  * reaches the training with the code. The rewards are the only thing of the
  * training itself.
  */
-import { agentActionToSnapshot, SHOOTER_ROLES, type AgentAction, type ShooterRole } from '../js/ai-agent-bridge.ts';
+import { agentActionToSnapshot, SHIP_ROLES, type AgentAction, type ShipRole } from '../js/ai-agent-bridge.ts';
 import { collectableValue, EPISODE_TICKS, extractWorldObservation, type AgentObservation } from '../js/modules/ai/world-view.ts';
 import type { GameConfig } from '../js/modules/config/game-config.ts';
 import { STEP } from '../js/modules/core/game-loop.ts';
@@ -26,7 +26,7 @@ interface Rewards {
 }
 
 /** Every role flies the player's ship; a role is a set of rewards (values of the owner). */
-const ROLE_REWARDS: Readonly<Record<ShooterRole, Rewards>> = {
+const ROLE_REWARDS: Readonly<Record<ShipRole, Rewards>> = {
   campaign: { survive: 0.002, hit: 0.25, kill: 1, star: 0.6, dmg: -0.4, safeDist: 0, shieldUse: 0 },
   autopilot: { survive: 0.01, hit: 0, kill: 0, star: 0.1, dmg: -1.5, safeDist: 0.015, shieldUse: 0.08 },
   shepherd: { survive: 0.008, hit: 0.1, kill: 0.3, star: 0.5, dmg: -1, safeDist: 0.01, shieldUse: 0.04 },
@@ -47,7 +47,7 @@ const JUMP = 0.1;
 const WALL = { from: 0.85, near: -0.08, pushing: -0.02, leaving: 0.015 } as const;
 
 /** What one step earned. */
-interface Outcome {
+export interface Outcome {
   readonly reward: number;
   readonly terminated: boolean;
 }
@@ -59,6 +59,8 @@ export interface EpisodeOptions {
   /** The level to start at; the first of the mode when left out. */
   readonly level?: number | undefined;
   readonly maxSteps?: number | undefined;
+  /** Every part and weapon at this level, 1 to 10, for Survival; the bare ship when left out. */
+  readonly ship?: number | undefined;
 }
 
 export interface StepResult extends AgentObservation, Outcome {
@@ -78,17 +80,17 @@ export interface StepResult extends AgentObservation, Outcome {
   };
 }
 
-const roleOf = (name: string | undefined): ShooterRole => SHOOTER_ROLES.find((role) => role === name) ?? 'campaign';
+const roleOf = (name: string | undefined): ShipRole => SHIP_ROLES.find((role) => role === name) ?? 'campaign';
 
-function newWorld(config: GameConfig, role: ShooterRole, options: EpisodeOptions): World {
-  const mode = options.mode ?? (role === 'campaign' ? 'campaign' : 'endless');
+export function newWorld(config: GameConfig, mode: GameMode, options: EpisodeOptions): World {
   const { level } = options;
   const survival = config.progression.endless.startLevel;
   if (level !== undefined && level >= survival !== (mode === 'endless')) {
     throw new RangeError(`The campaign has the levels 1 to ${String(survival - 1)}, Survival starts at ${String(survival)}: no level ${String(level)} in ${mode}`);
   }
   const start = level === undefined ? {} : practiceStart(config, level);
-  return startRun(config, { seed: options.seed, mode, assist: false, ...start });
+  const testShip = options.ship === undefined ? {} : { testShip: options.ship };
+  return startRun(config, { seed: options.seed, mode, assist: false, ...start, ...testShip });
 }
 
 export class TrainingRun {
@@ -110,7 +112,7 @@ export class TrainingRun {
     const role = roleOf(options.role);
     this.#rewards = ROLE_REWARDS[role];
     this.#maxSteps = options.maxSteps ?? EPISODE_TICKS;
-    this.#world = world ?? newWorld(config, role, options);
+    this.#world = world ?? newWorld(config, options.mode ?? (role === 'campaign' ? 'campaign' : 'endless'), options);
     this.#listen();
   }
 

@@ -11,14 +11,14 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { z } from 'zod';
 import packageJson from '../package.json' with { type: 'json' };
-import { SHOOTER_ROLES } from '../js/ai-agent-bridge.ts';
+import { SHIP_ROLES } from '../js/ai-agent-bridge.ts';
 import { loadConfig } from '../js/modules/config/game-config.ts';
 import { configureLogger } from '../js/modules/core/logger.ts';
 import { playRecordingSchema } from '../js/modules/recording/play-recording.ts';
 import { replayPlay } from '../tooling/play-replay.ts';
 
 const [from, to, role = 'campaign'] = process.argv.slice(2);
-const known = SHOOTER_ROLES.find((name) => name === role);
+const known = SHIP_ROLES.find((name) => name === role);
 if (from === undefined || to === undefined || known === undefined) {
   throw new Error('Use: node scripts/export-play.ts <recordings> <data> [role]');
 }

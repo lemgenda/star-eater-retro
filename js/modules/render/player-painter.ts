@@ -8,8 +8,7 @@
  * Futuristic draws the selected WebP sprite-sheet design. Flicker warnings
  * near expiry stay at 2 Hz, under the three-flashes limit.
  */
-import { pixelGridOf, type VisualStyleId } from '../../../shared/visual-styles.ts';
-import { MODERN_SHIP_SPAN } from '../../../shared/modern-ship-span.ts';
+import type { VisualStyleId } from '../../../shared/visual-styles.ts';
 import { isSantaShipAvailable } from '../../../shared/seasonal-ships.ts';
 import type { FuturisticShipDesign } from '../../../shared/ship-designs.ts';
 import { partLayoutOf, shipAppearanceConfig } from '../../../shared/ship-appearance.ts';
@@ -31,6 +30,7 @@ import type { DrawnStyle, ModernShipPictures, ShipArt } from './modern-ship-pict
 import { drawAura, drawBrakeJets, drawFlame, drawNozzle, drawPickupGlow, drawStarPower } from './ship-light-painter.ts';
 import { retroHull, shield, shieldIntegrity, warnOff } from './ship-module-painter.ts';
 import { MOUNT_TABLES } from './ship-mounts.ts';
+import { drawNoseUp } from './nose-up.ts';
 import { drawShipParts } from './ship-parts-painter.ts';
 
 const STAR_BLUE = '#1e90ff';
@@ -42,19 +42,6 @@ const FLICKER_FPS = 12;
 interface DrawnShip {
   readonly ship: ModernShipPictures;
   readonly ghost: ModernShipPictures;
-}
-
-/**
- * Draws a ship whose art points up, turned so its nose lies on +x of ship
- * space. A pixel of the Retro ship is one cell of the arena's pixel grid.
- */
-function drawNoseUp(ctx: CanvasRenderingContext2D, image: ShipArt, shipSize: number): void {
-  const grid = pixelGridOf('retro') ?? 1;
-  const size = image instanceof HTMLCanvasElement ? image.width * grid : shipSize * MODERN_SHIP_SPAN;
-  ctx.save();
-  ctx.rotate(Math.PI / 2);
-  ctx.drawImage(image, -size / 2, -size / 2, size, size);
-  ctx.restore();
 }
 
 /** The Futuristic ship on show: Santa's flies in its season only. */

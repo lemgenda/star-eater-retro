@@ -19,6 +19,7 @@ function files() {
     arsenal: arsenalFileSchema.parse(raw.arsenal),
     endless: endlessFileSchema.parse(raw.endless),
     difficulty: raw.difficulty,
+    wingmen: raw.wingmen,
   };
 }
 type Files = ReturnType<typeof files>;

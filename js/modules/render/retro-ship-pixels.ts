@@ -63,17 +63,17 @@ function canvasOf(size: number): { readonly canvas: HTMLCanvasElement; readonly 
   return { canvas, ctx: canvas.getContext('2d', { willReadFrequently: true }) };
 }
 
-/** The picture as a canvas of `RETRO_SHIP_PIXELS` pixels a side; the picture itself where the browser gives no canvas. */
-export function pixelShip(picture: HTMLImageElement): HTMLImageElement | HTMLCanvasElement {
-  const large = RETRO_SHIP_PIXELS * SAMPLES;
+/** The picture as a canvas of `size` pixels a side; the picture itself where the browser gives no canvas. */
+export function pixelShip(picture: HTMLImageElement, size: number = RETRO_SHIP_PIXELS): HTMLImageElement | HTMLCanvasElement {
+  const large = size * SAMPLES;
   const source = canvasOf(large);
-  const { canvas, ctx } = canvasOf(RETRO_SHIP_PIXELS);
+  const { canvas, ctx } = canvasOf(size);
   if (source.ctx === null || ctx === null) return picture;
   source.ctx.drawImage(picture, 0, 0, large, large);
-  shipPixels(source.ctx.getImageData(0, 0, large, large).data).forEach((colour, index) => {
+  shipPixels(source.ctx.getImageData(0, 0, large, large).data, size).forEach((colour, index) => {
     if (colour === -1) return;
     ctx.fillStyle = `#${colour.toString(16).padStart(6, '0')}`;
-    ctx.fillRect(index % RETRO_SHIP_PIXELS, Math.floor(index / RETRO_SHIP_PIXELS), 1, 1);
+    ctx.fillRect(index % size, Math.floor(index / size), 1, 1);
   });
   return canvas;
 }

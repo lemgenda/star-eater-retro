@@ -48,13 +48,13 @@ export function modernShipSvg(layers: readonly ShipLayer[], look: ShipLook, moun
 }
 
 /** The chosen ship with every upgrade, for the hangar. */
-export const finishedShipSvg = (look: ShipLook, style: DrawnStyle): string => modernShipSvg(buildShipPresentation({
+export const finishedShipSvg = (look: ShipLook, style: DrawnStyle, shortFlame = false): string => modernShipSvg(buildShipPresentation({
   style: 'modern', hullColour: look.hull, decalColour: look.decal ?? RETRO_DECAL,
   engineRank: LAST_STEP, hullRank: LAST_STEP, beamRank: LAST_STEP, blasterRank: LAST_STEP, ionCoreRank: LAST_STEP, shieldRank: LAST_STEP,
   beamVisible: true, beamAnimation: 'idle', blasterVisible: true, blasterAnimation: 'idle',
   shieldVisible: false, thrusting: true, hullHit: false, blasterTracks: {}, beamTracks: {},
   innerWingBlasters: true, thirdNoseBlaster: true, wingTipLasers: true,
-}), look, MOUNT_TABLES[style], false, style);
+}), look, MOUNT_TABLES[style], shortFlame, style);
 
 /** An image of the SVG; the size lets every browser paint it on a canvas. */
 export function shipImage(svg: string): HTMLImageElement {

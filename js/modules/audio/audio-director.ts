@@ -36,6 +36,9 @@ const COLLECT_SOUND: Readonly<Record<CollectableKind, SoundId>> = {
   alienLaser: 'weapon-unlocked',
   present: 'player-collect-star',
   nickToken: 'token-pickup',
+  berserkerSupport: 'weapon-unlocked',
+  sentinelSupport: 'weapon-unlocked',
+  pirateSupport: 'weapon-unlocked',
 };
 
 /** A combo chime plays each time the combo reaches a multiple of this. */
@@ -123,6 +126,18 @@ export function connectAudio(events: EventBus<GameEvents>, audio: AudioPort, mus
     }),
     events.on('enemy:killed', (e) => {
       audio.play(e.type.startsWith('destroyer.') ? 'enemy-die-big' : 'enemy-die');
+    }),
+    events.on('wingman:fired', () => {
+      audio.play('player-blaster', { volume: 0.25, rate: 1.25 });
+    }),
+    events.on('wingman:pulse', () => {
+      audio.play('power-up-ion-pulse', { volume: 0.45, rate: 1.2 });
+    }),
+    events.on('wingman:destroyed', () => {
+      audio.play('shield-down', { rate: 0.8 });
+    }),
+    events.on('wingmen:left', () => {
+      audio.play('star-power-end', { volume: 0.5 });
     }),
     events.on('component:raised', () => {
       audio.play('part-raised');

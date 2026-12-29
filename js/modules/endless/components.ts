@@ -89,6 +89,19 @@ export function componentsFromHangar(rules: EndlessRules, hangar: HangarSnapshot
 }
 
 /**
+ * Levels a campaign run starts with: only the magazine can rise there. The
+ * level is counted for Survival; the campaign's own magazine grows by its
+ * own steps.
+ */
+export const campaignComponents = (rules: EndlessRules, hangar: HangarSnapshot): ComponentLevels =>
+  ({ ...noComponents(), ammoMagazine: componentsFromHangar(rules, hangar).ammoMagazine });
+
+/** Ammo Storage picked up in the campaign counts for Survival (owner, 2026-12-28: both count together). */
+export function countCampaignMagazine(world: World): void {
+  if (!isMaxed(world, 'ammoMagazine')) world.run.components.ammoMagazine += 1;
+}
+
+/**
  * Entering Endless Mode from the campaign or a save: levels from the hangar
  * (never fewer than the run already has), then each value applied to the ship.
  */

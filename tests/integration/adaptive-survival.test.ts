@@ -8,7 +8,7 @@ import { continueFromCheckpoint } from '../../js/modules/progression/level-flow.
 import { captureRun, restoreRun } from '../../js/modules/saves/run-snapshot.ts';
 import { startRun, stepWorld } from '../../js/modules/simulation/simulation.ts';
 import { NO_INPUT, type GameMode, type World } from '../../js/modules/world/types.ts';
-import { botInput } from '../helpers/bot.ts';
+import { botInput } from '../../tooling/bot-pilot.ts';
 import { config, run, runUntil } from '../helpers/world.ts';
 
 const active: GameConfig = { ...config(), difficulty: { ...config().difficulty, active: true } };

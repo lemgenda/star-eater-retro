@@ -40,6 +40,102 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.131.0] - 2026-12-29
+
+#### Features & Architecture (v0.131.0)
+
+- **[FEAT] Wingmen: Friendly Ships in Survival**
+  (`js/modules/wingmen/`, `data/wingmen.json`)
+  - **Mechanism**: `callWingmen` adds one or two ships to `world.wingmen`;
+    `wingmanSystem` steers them, `rulePilot` holds their controls by role, and
+    `useWeapons` fires with shares of the player's own weapon steps. Berserkers
+    hunt the strongest enemy, Sentinels stand between the player and the nearest
+    threat, a Pirate collects for the player. Enemy fire hits them through
+    shield and hull.
+  - **Control Planes**: the collectables `berserkerSupport`, `sentinelSupport`
+    and `pirateSupport` in the Survival table.
+  - **Invariants & Config**: rarity 7, 6 and 5; 20, 20 and 40 s of play; one team
+    at a time. Kills by `'wingman'` count for the mission, but give no points, no
+    upgrade progress and no statistics. Eight runs of a bot from level 76: 1.27
+    levels a minute, 1.08 without wingmen.
+  - **Status**: `ACTIVE`
+- **[FEAT] Rendering: Wingmen in Three Styles**
+  (`js/modules/render/wingman-presenter.ts`, `js/modules/render/wingman-look.ts`)
+  - **Mechanism**: Modern and Retro draw the Interceptor, the Battle Star and the
+    Scout in the colour of the pickup through `WingmanPictures`; Futuristic shows
+    three prepared WebP pictures. A ring in that colour marks a friend; its arc
+    is the time left. Shots, lasers and pulses take the colour of the role, except
+    for the prepared effects of Futuristic.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `WINGMAN_SCALE` 0.78; the pictures load with
+    Survival (28 kB) or with the first wingman.
+  - **Status**: `ACTIVE`
+- **[FEAT] Agent: Three Wingman Roles for the Training**
+  (`js/ai-agent-bridge.ts`, `tooling/wingman-run.ts`,
+  `scripts/training-bridge.ts`)
+  - **Mechanism**: `SHOOTER_ROLES` ends with `berserker`, `sentinel` and `pirate`
+    (7 to 9). `WingmanRun` plays one call an episode while the bot flies the
+    player; `extractWingmanObservation` shows the world from the wingman. The
+    bridge takes `pilot: "rules"` for examples and `ship` for the level of the
+    ship.
+  - **Control Planes**: `scripts/headless_bridge.mjs`, roles `berserker`,
+    `sentinel` and `pirate` (`docs/training-bridge.md`).
+  - **Invariants & Config**: the numbers of the present roles and the shapes of
+    the tensors stay as they are.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.131.0)
+
+- **[PATHOLOGY-NEW] Published Specification Named Old Bombs of Mini Bosses**
+  (`src/docs/game-spec.html`, `src/docs/game-spec-hr.html`)
+  - **Symptom / Recognition**: the table named 8 bombs for level 7 and 6 for
+    level 11; the game asks for 12 and 9 since v0.129.0.
+  - **Root Cause**: v0.129.0 changed `data/mini-bosses.json` and the design
+    specification, and nothing compared the two pages with the data.
+  - **Remediation**: both tables name the present numbers, and a test compares
+    every row with the data.
+  - **Verification**: `tests/unit/game-spec-tables.test.ts`, "names the bombs
+    of every mini boss level as the data does".
+
+- **[PATHOLOGY-NEW] Ammo Storage of the Campaign Did Not Add Up**
+  (`js/modules/endless/components.ts`, `js/modules/saves/run-snapshot.ts`)
+  - **Symptom / Recognition**: Ammo Storage picked up from level 61 on did not
+    move the Ammunition Magazine in the hangar, though campaign and Survival are
+    meant to count together.
+  - **Root Cause**: a campaign run starts with a magazine of 20, and the hangar
+    kept only the largest magazine of any run. A pickup was lost unless the run
+    passed the record.
+  - **Remediation**: `campaignComponents` takes the magazine level of the hangar
+    into the run, and `countCampaignMagazine` adds one for each pickup, also
+    after a save is loaded. The magazine of the campaign itself still grows by
+    20. The hangar says that upgrades of Ion Pulse and Star Power work in
+    Survival, no longer that they grow only there.
+  - **Verification**: `tests/unit/star-blaster.test.ts`, "adds Ammo Storage of
+    the campaign to the upgrade of Survival, on top of what the hangar holds"
+    and "counts Ammo Storage in a loaded campaign save from what the hangar
+    holds now".
+- **[PATHOLOGY-NEW] High Scores Could Not Be Scrolled With the Keyboard**
+  (`index.html`)
+  - **Symptom / Recognition**: the browser gate on GitHub found
+    `scrollable-region-focusable` in `#scores-panel > .holo-body`, on the weekly
+    boards in Croatian and Retro. The same commit passed on Windows.
+  - **Root Cause**: the body of the window scrolls when its text is taller than
+    the window, but nothing inside it takes the focus and the body did not
+    either.
+  - **Remediation**: the body is a named group with `tabindex="0"`, as in the
+    Footlocker and in Santa Adventure.
+  - **Verification**: `tests/dom/dialogs.test.ts`, "lets the keyboard scroll a
+    board that is longer than the window".
+
+#### Boundaries & Negative Constraints (v0.131.0)
+
+- **[BOUNDARY] Wingmen: Fixed Rules Fly Them on the Website**
+  (`js/modules/wingmen/wingman-pilots.ts`)
+  - **Limitation**: no trained model holds the three roles yet, and the website
+    does not load the runtime a model needs.
+  - **Enforcement**: `WingmanState.controls` is null outside the training, which
+    leaves a wingman to `rulePilot`.
+
 ### [v0.130.1] - 2026-12-29
 
 #### Pathologies & Remediations (v0.130.1)

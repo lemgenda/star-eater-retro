@@ -16,6 +16,7 @@ import type {
   WeightedBossAttack,
 } from '../config/schemas.ts';
 import type { ComponentId, PerkId } from '../config/endless-schema.ts';
+import type { WingmanRole } from '../config/wingmen-schema.ts';
 import type { EventBus } from '../core/event-bus.ts';
 import type { Rng } from '../core/rng.ts';
 import type { Vec2 } from '../core/vec2.ts';
@@ -225,6 +226,56 @@ export interface PlayerShot {
   readonly vel: Vec2;
   life: number;
   readonly damage: number;
+  /** Fired by a wingman: it earns the player nothing. */
+  readonly wingman?: EntityId;
+  dead: boolean;
+}
+
+/** What a pilot, by rules or a trained model, does with a wingman in one step. */
+export interface WingmanControls {
+  /** Where to fly; a length of 1 is the top speed. */
+  readonly move: Vec2;
+  /** Where to point the nose; null leaves it. */
+  readonly look: Vec2 | null;
+  readonly fire: boolean;
+  readonly ion: boolean;
+  readonly beam: boolean;
+}
+
+/** What a wingman did on this call. */
+interface WingmanTally {
+  /** Hull taken off enemies and bosses, and the part of it on the target its role goes for. */
+  damage: number;
+  chosenDamage: number;
+  kills: number;
+  /** Shots caught that would have reached the player. */
+  blocked: number;
+  collected: number;
+  /** Shares of its own shield and hull lost. */
+  lost: number;
+}
+
+/** A friendly ship of Survival, called by a pickup for a few seconds. */
+export interface WingmanState extends Body {
+  readonly id: EntityId;
+  readonly role: WingmanRole;
+  facing: number;
+  /** Seconds of play left. */
+  left: number;
+  /** Seconds until it is out of sight; 0 while it is on duty. */
+  leaving: number;
+  readonly health: HealthPool;
+  /** Charge of the laser, 0 to 1. */
+  energy: number;
+  /** Seconds the laser stays locked. */
+  overheated: number;
+  shotCooldown: number;
+  ionCooldown: number;
+  retreating: boolean;
+  /** Set by whoever flies it from outside, such as a model; null leaves it to the rules. */
+  controls: WingmanControls | null;
+  readonly tally: WingmanTally;
+  laser: NoseBeamSegmentState | null;
   dead: boolean;
 }
 
@@ -636,6 +687,7 @@ export interface World {
   purpleWaves: PurpleWave[];
   playerShots: PlayerShot[];
   bosses: BossState[];
+  wingmen: WingmanState[];
   /** Which of a pair of mini bosses takes the damage; null without a pair. */
   target: BossTarget | null;
   director: DirectorState;

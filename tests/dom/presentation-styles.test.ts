@@ -18,7 +18,7 @@ import { Renderer } from '../../js/modules/render/renderer.ts';
 import { SpriteCache } from '../../js/modules/render/sprite-cache.ts';
 import { byId } from '../../js/modules/ui/dom.ts';
 import { DEFAULT_VISUAL_STYLE, VISUAL_STYLE_IDS } from '../../shared/visual-styles.ts';
-import { botInput } from '../helpers/bot.ts';
+import { botInput } from '../../tooling/bot-pilot.ts';
 import { installCanvas, loadIndexHtml } from '../helpers/dom-doubles.ts';
 import { newWorld, run } from '../helpers/world.ts';
 import { STANDARD_WEAPONS } from '../helpers/ship-look.ts';
@@ -94,7 +94,7 @@ describe('asset registry', () => {
     expect(futuristicFiles.length).toBeGreaterThan(0);
     const imageFiles = futuristicFiles.filter((path) => /\.(?:png|jpe?g|webp)$/iu.test(path));
     const sourceFiles = futuristicFiles.filter((path) => !/\.(?:png|jpe?g|webp)$/iu.test(path));
-    expect(imageFiles).toHaveLength(273);
+    expect(imageFiles).toHaveLength(279);
     expect(sourceFiles).toEqual([]);
     const futuristic = [...(await assetRegistry.own('futuristic')).keys()];
     const objectIds = drawn.filter((id) => /^(?:boss|enemy|collectable)-/u.test(id));

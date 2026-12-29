@@ -7,6 +7,7 @@ import enemiesJson from '../../../data/enemies.json' with { type: 'json' };
 import gameJson from '../../../data/game.json' with { type: 'json' };
 import miniBossesJson from '../../../data/mini-bosses.json' with { type: 'json' };
 import progressionJson from '../../../data/progression.json' with { type: 'json' };
+import wingmenJson from '../../../data/wingmen.json' with { type: 'json' };
 import {
   bossesFileSchema,
   enemiesFileSchema,
@@ -25,6 +26,7 @@ import { arsenalFileSchema, type ArsenalRules } from './arsenal-schema.ts';
 import { difficultyFileSchema, type DifficultyRules } from './difficulty-schema.ts';
 import { endlessFileSchema, type EndlessRules } from './endless-schema.ts';
 import { miniBossesFileSchema, type MiniBossRules } from './mini-boss-schema.ts';
+import { wingmenFileSchema, type WingmenRules } from './wingmen-schema.ts';
 import { buildSpawnTables, type SpawnTables } from './spawn-tables.ts';
 
 export class ConfigError extends Error {
@@ -52,6 +54,8 @@ export interface GameConfig {
   readonly endless: EndlessRules;
   /** Threat of enemies and bosses (data/difficulty.json). */
   readonly difficulty: DifficultyRules;
+  /** Wingmen of Survival (data/wingmen.json). */
+  readonly wingmen: WingmenRules;
   /** Campaign and Endless spawn tables, derived from the two files above. */
   readonly spawnTables: SpawnTables;
 }
@@ -65,6 +69,7 @@ export interface RawConfig {
   arsenal: unknown;
   endless: unknown;
   difficulty: unknown;
+  wingmen: unknown;
 }
 
 export const bundledRawConfig = (): RawConfig => ({
@@ -76,6 +81,7 @@ export const bundledRawConfig = (): RawConfig => ({
   arsenal: arsenalJson,
   endless: endlessJson,
   difficulty: difficultyJson,
+  wingmen: wingmenJson,
 });
 
 function parse<T>(file: string, schema: z.ZodType<T>, value: unknown): T {
@@ -153,6 +159,7 @@ export function buildConfig(raw: RawConfig): GameConfig {
   const arsenal = parse('arsenal.json', arsenalFileSchema, raw.arsenal);
   const endless = parse('endless.json', endlessFileSchema, raw.endless);
   const difficulty = parse('difficulty.json', difficultyFileSchema, raw.difficulty);
+  const wingmen = parse('wingmen.json', wingmenFileSchema, raw.wingmen);
 
   const issues: string[] = [];
   const enemies = new Map(enemyList.map((e) => [e.id, e] as const));
@@ -217,6 +224,7 @@ export function buildConfig(raw: RawConfig): GameConfig {
     arsenal,
     endless,
     difficulty,
+    wingmen,
     spawnTables: buildSpawnTables(rules, endless),
   };
 }

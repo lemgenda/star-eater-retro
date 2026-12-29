@@ -66,8 +66,7 @@ test pilot is weaker than a player, so this is no proof that they are too hard.
 ## Not tested
 
 - Time per frame on a slow device.
-- The pictures of the last boss (level 75), all animations and the HUD in every
-  mode and size.
+- All animations, and the HUD in every mode and size.
 - The sound on the live site, by ear.
 - Swiping between cards on a real phone.
 - Screen readers with a person.

@@ -2,7 +2,7 @@
  * Canvas 2D renderer: scales the arena to the canvas, then runs the
  * presenters back to front (guide 8.13, spec 20.1): arena (hazards,
  * telegraphs, radar), blasts (explosion art), entities (collectables, enemies), bosses, fire
- * (projectiles, player weapons), player, overlay (effects, cues, tints).
+ * (projectiles, player weapons), wingmen, player, overlay (effects, cues, tints).
  * In Modern the collectables, enemies, bosses, wrecks, fire, explosions and
  * the lights of the ship are page elements around the upper of two canvases (`modern-object-layer.ts`).
  * Rendering only reads the world; a presentation style changes the art a
@@ -35,6 +35,7 @@ import { RetroHudLayer } from './retro-hud-layer.ts';
 import type { DrawFrame, Presenter } from './presenter.ts';
 import { PREPARED_SHIP_HULL } from './ship-parts-painter.ts';
 import type { SpriteCache } from './sprite-cache.ts';
+import { WingmanPresenter } from './wingman-presenter.ts';
 
 /** A second canvas right behind `canvas`, of the same size and place. */
 function underCanvas(canvas: HTMLCanvasElement): { canvas: HTMLCanvasElement; ctx: CanvasRenderingContext2D } {
@@ -115,6 +116,7 @@ export class Renderer {
     this.#front = [
       new EyePresenter(sprites, inPage),
       new FirePresenter(sprites, renderLook, inPage),
+      new WingmanPresenter(sprites, () => { this.#dirty = true; }),
       player,
       new OverlayPresenter(effects, () => sprites.style === 'modern'),
     ];

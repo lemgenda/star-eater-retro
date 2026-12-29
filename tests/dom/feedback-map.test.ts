@@ -44,6 +44,10 @@ const CASES: readonly (readonly [string, (bus: EventBus<GameEvents>) => void])[]
   ['shot hit', (b) => { b.emit('shot:hit', { target: 'enemy', pos: at, heading: 0 }); }],
   ['burning', (b) => { b.emit('player:damaged', { amount: 1, shield: 9, hull: 50, source: 'beam' }); }],
   ['destroyer killed', (b) => { b.emit('enemy:killed', { id: 1, type: 'destroyer.teal', points: 1, cause: 'starBlaster', pos: at }); }],
+  ['wingman fires', (b) => { b.emit('wingman:fired', { role: 'pirate', pos: at, angle: 0 }); }],
+  ['wingman pulse', (b) => { b.emit('wingman:pulse', { role: 'berserker', pos: at, radius: 100 }); }],
+  ['wingman lost', (b) => { b.emit('wingman:destroyed', { role: 'berserker', pos: at }); }],
+  ['wingmen leave', (b) => { b.emit('wingmen:left', { role: 'berserker' }); }],
   ['part raised', (b) => { b.emit('component:raised', { id: 'armourPlating', level: 1, value: 1 }); }],
   ['wave', (b) => { b.emit('wave:started', { wave: 1 }); }],
   ['wave beaten', (b) => { b.emit('wave:cleared', { wave: 1, goal: 2, seconds: 3 }); }],
@@ -85,6 +89,10 @@ const SHARED: Readonly<Partial<Record<SoundId, readonly string[]>>> = {
   'shield-block': ['absorbed', 'shield damaged', 'deflected'],
   'player-hit': ['player hit', 'hull damaged'],
   'power-up-ready': ['beam ready', 'ion ready'],
+  // The fire of a friend is friendly fire, only softer; and a lost friend is a lost protection.
+  'player-blaster': ['blaster', 'wingman fires'],
+  'power-up-ion-pulse': ['wingman pulse', 'ion'],
+  'shield-down': ['wingman lost', 'shield on, then off'],
 };
 
 function soundsOf(emit: (bus: EventBus<GameEvents>) => void): SoundId[] {

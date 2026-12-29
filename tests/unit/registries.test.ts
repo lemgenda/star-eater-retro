@@ -28,6 +28,9 @@ describe('pickup effect registry', () => {
       'engineParts',
       'starEnergy',
       'alienLaser',
+      'berserkerSupport',
+      'sentinelSupport',
+      'pirateSupport',
       'present',
       'nickToken',
     ]);

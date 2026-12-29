@@ -62,6 +62,19 @@ describe('stat contract', () => {
 });
 
 describe('stat tracker', () => {
+  it('leaves out what a wingman destroys', async () => {
+    const { t, sent } = tracker();
+    const w = newWorld({ mode: 'endless' });
+    t.attach(w);
+    w.events.enqueue('enemy:killed', { id: 1, type: 'rammer.blue', points: 0, cause: 'wingman', pos: { x: 0, y: 0 } });
+    w.events.enqueue('enemy:killed', { id: 2, type: 'rammer.blue', points: 1, cause: 'starBlaster', pos: { x: 0, y: 0 } });
+    w.events.enqueue('shot:hit', { target: 'enemy', pos: { x: 0, y: 0 }, heading: 0, wingman: true });
+    w.events.flush();
+    await t.flush(false);
+    expect(sent.at(-1)?.deltas).toEqual({ 'kills.total': 1, 'kills.starBlaster': 1 });
+    for (const report of sent) for (const key of Object.keys(report.deltas)) expect(statRate(key)).not.toBeNull();
+  });
+
   it('opens the session, then sums events and play time into one report', () => {
     const { t, sent } = tracker();
     const w = newWorld({ mode: 'endless' });

@@ -1,10 +1,10 @@
 /** Scripted test bot (fairness invariant F11): collects stars, dodges threats. */
-import { distPointSegment, distance, type Vec2 } from '../../js/modules/core/vec2.ts';
-import { beamEnd, isBeamLive, isHazardLive } from '../../js/modules/combat/spawn.ts';
-import { shapeHits } from '../../js/modules/combat/collision-system.ts';
-import { beamStats } from '../../js/modules/weapons/weapon-stats.ts';
-import { clamp, wrapAngle } from '../../js/modules/core/math.ts';
-import type { BeamState, BossState, HazardShape, InputSnapshot, World } from '../../js/modules/world/types.ts';
+import { distPointSegment, distance, type Vec2 } from '../js/modules/core/vec2.ts';
+import { beamEnd, isBeamLive, isHazardLive } from '../js/modules/combat/spawn.ts';
+import { shapeHits } from '../js/modules/combat/shape-hits.ts';
+import { beamStats } from '../js/modules/weapons/weapon-stats.ts';
+import { clamp, wrapAngle } from '../js/modules/core/math.ts';
+import type { BeamState, BossState, HazardShape, InputSnapshot, World } from '../js/modules/world/types.ts';
 
 const DIRECTIONS = 16;
 const LOOKAHEAD = 0.25;
@@ -176,10 +176,11 @@ function rayEscape(world: World): { x: number; y: number } | null {
   return len < 1e-6 ? { x: 0, y: 0 } : { x: steer.x / len, y: steer.y / len };
 }
 
-export function botInput(world: World): InputSnapshot {
+/** With `collects` off it leaves the collectables to others. */
+export function botInput(world: World, collects = true): InputSnapshot {
   const p = world.player;
   const escape = rayEscape(world);
-  const target = escape === null ? goal(world) : null;
+  const target = escape === null && collects ? goal(world) : null;
   const pull = (at: Vec2, dir: Vec2): number => {
     if (escape !== null) return (1 - (dir.x * escape.x + dir.y * escape.y)) * RAY_WEIGHT;
     return target === null ? 0 : distance(at, target) * 0.5;

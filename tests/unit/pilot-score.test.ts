@@ -8,7 +8,7 @@ import { captureRun, restoreRun, runSnapshotSchema } from '../../js/modules/save
 import { EMPTY_HANGAR } from '../../js/modules/mastery/mastery-tracker.ts';
 import type { FlightLog, World } from '../../js/modules/world/types.ts';
 import { newFlightLog } from '../../js/modules/world/world.ts';
-import { botInput } from '../helpers/bot.ts';
+import { botInput } from '../../tooling/bot-pilot.ts';
 import { config, newWorld, run } from '../helpers/world.ts';
 
 const rules = config().difficulty.pilot;

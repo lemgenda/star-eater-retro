@@ -1,11 +1,11 @@
 # Asset Gaps
 
-Genuine gaps, duplicates and owner decisions, checked on 2026-12-28 against 609
+Genuine gaps, duplicates and owner decisions, checked on 2026-12-29 against 621
 files under `assets/`. The manifest is the file-level source of truth.
 
 ## Broken or Missing Today
 
-- The manifest matches all 609 files exactly once, with exact sizes.
+- The manifest matches all 621 files exactly once, with exact sizes.
   `tests/unit/asset-manifest.test.ts` checks file presence, size, duplicate
   paths and ids, and references from game data. No referenced file is missing.
 - The 33 achievement badge icons are present and loaded by the statistics panel.
@@ -14,8 +14,8 @@ files under `assets/`. The manifest is the file-level source of truth.
 - The six player and Xmas chassis sheets are loaded from
   `assets/images/styles/futuristic/ships/{player,xmas}/` by production and
   sandbox.
-- The Futuristic folder holds 273 files, 14.32 MiB:
-  - 268 have the manifest status `active`; `asset-usage-map.md` lists them by
+- The Futuristic folder holds 279 files, 14.39 MiB:
+  - 274 have the manifest status `active`; `asset-usage-map.md` lists them by
     kind.
   - 5 have the status `unused`: icons of later game modes.
 - Modern keeps two older line icons of the present and the nickname token; Santa
@@ -23,7 +23,7 @@ files under `assets/`. The manifest is the file-level source of truth.
 - 96 files that nothing loaded, 5.71 MiB, were deleted on 2026-12-26 at the
   request of the owner. The 26 images of icon buttons of v0.89.0 (0.45 MiB) and
   38 more pictures of v0.89.1 (0.68 MiB) followed on the same day.
-- The active Futuristic files without the cockpit total 14.02 MiB of the 15 MiB
+- The active Futuristic files without the cockpit total 14.10 MiB of the 15 MiB
   that the owner set on 2026-12-24.
 - The pictures of the cockpit have a budget of their own of 2 MiB (owner,
   2026-12-26). They take 0.21 MiB, both styles together.
@@ -61,7 +61,7 @@ files under `assets/`. The manifest is the file-level source of truth.
 ## Existing Fallbacks and Style Coverage
 
 - `AssetRegistry` resolves style files by logical ID. Retro and Modern own no
-  generic sprite; Futuristic owns 61 (five bosses, 16 enemies, 26 collectables,
+  generic sprite; Futuristic owns 64 (five bosses, 16 enemies, 29 collectables,
   eight projectile sheets, eight enemy beams and two explosion strips).
   Every other ID falls back to the base SVG file in `assets/images/design/`.
   `SpriteCache` draws all of these as canvas rasters.
@@ -82,7 +82,7 @@ made for Modern; its contract forbids it.
 
 ## Blockers and Owner Decisions
 
-- **Licences:** 437 files are marked `needs-licence`: 261 Futuristic files, 116
+- **Licences:** 440 files are marked `needs-licence`: 264 Futuristic files, 116
   Modern files, the flask of the beta testers, 18 Retro space objects, 25 films,
   the five app and tab icons made from the logo of the owner, the base pictures
   of the present, the nickname token and the pilot change token, and the eight

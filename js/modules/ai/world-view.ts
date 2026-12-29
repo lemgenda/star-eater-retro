@@ -26,11 +26,11 @@ const MAX_ENTITIES = 32;
 /** Seconds beyond this look the same to the model. */
 const HORIZON = 2;
 const FULL_HP = 5;
-const LEVELS = 10;
+export const LEVELS = 10;
 /** One minute of the game, as long as an episode of the training always was. */
 export const EPISODE_TICKS = 3600;
-const CROWD = 16;
-const LOOT = 8;
+export const CROWD = 16;
+export const LOOT = 8;
 /** An announced Gold Star is worth less than one that is there. */
 const ANNOUNCED = 0.5;
 const EYE = 2;
@@ -41,7 +41,7 @@ const DEADLY = [0, 1] as const;
 const LOOTABLE = [-1, 0] as const;
 
 const soon = (seconds: number): number => Math.min(HORIZON, Math.max(0, seconds));
-const share = (value: number, full: number): number => (full > 0 ? Math.min(1, Math.max(0, value / full)) : 0);
+export const share = (value: number, full: number): number => (full > 0 ? Math.min(1, Math.max(0, value / full)) : 0);
 
 /** What picking it up is worth to the model: a Gold Star 1, everything else 2. */
 export const collectableValue = (kind: CollectableKind): number => (kind === 'goldStar' ? 1 : 2);
@@ -89,11 +89,11 @@ function enemyWait(e: EnemyState): number {
 
 const bossWait = (b: BossState): number => (b.running === null ? Math.max(b.cooldown, b.transition, b.vulnerable) : 0);
 
-class Field {
+export class Field {
   readonly #from: Vec2;
   readonly #halfW: number;
   readonly #halfH: number;
-  readonly #rows: { dist: number; row: number[] }[] = [];
+  readonly #rows: { dist: number; row: number[]; friend: boolean }[] = [];
 
   constructor(from: Vec2, halfW: number, halfH: number) {
     this.#from = from;
@@ -102,10 +102,15 @@ class Field {
   }
 
   /** `a`: health, seconds left or value; `b`: seconds of warning (negative), wait or size. */
-  add(at: Vec2, vel: Vec2 | null, kind: readonly [number, number], a: number, b: number): void {
+  add(at: Vec2, vel: Vec2 | null, kind: readonly [number, number], a: number, b: number, friend = false): void {
     const dx = (at.x - this.#from.x) / this.#halfW;
     const dy = (at.y - this.#from.y) / this.#halfH;
-    this.#rows.push({ dist: Math.hypot(dx, dy), row: [dx, dy, (vel?.x ?? 0) / this.#halfW, (vel?.y ?? 0) / this.#halfH, kind[0], kind[1], a, b] });
+    this.#rows.push({ dist: Math.hypot(dx, dy), row: [dx, dy, (vel?.x ?? 0) / this.#halfW, (vel?.y ?? 0) / this.#halfH, kind[0], kind[1], a, b], friend });
+  }
+
+  /** A friendly ship; it comes before everything else, however far it is. */
+  friend(at: Vec2, vel: Vec2, kind: readonly [number, number], a: number, b: number): void {
+    this.add(at, vel, kind, a, b, true);
   }
 
   /** A beam or danger zone: a negative last column counts down to the moment it can hurt. */
@@ -114,7 +119,7 @@ class Field {
   }
 
   nearest(): Pick<AgentObservation, 'entities' | 'entity_mask'> {
-    const rows = this.#rows.sort((a, b) => a.dist - b.dist).slice(0, MAX_ENTITIES);
+    const rows = this.#rows.sort((a, b) => Number(b.friend) - Number(a.friend) || a.dist - b.dist).slice(0, MAX_ENTITIES);
     const empty = MAX_ENTITIES - rows.length;
     return {
       entities: [...rows.map((r) => r.row), ...Array.from({ length: empty }, () => Array.from({ length: 8 }, () => 0))],
@@ -123,9 +128,8 @@ class Field {
   }
 }
 
-function look(world: World, halfW: number, halfH: number): Pick<AgentObservation, 'entities' | 'entity_mask'> {
-  const p = world.player.pos;
-  const field = new Field(p, halfW, halfH);
+/** Everything around `p` that can hurt it or is worth having. */
+export function lookAround(world: World, field: Field, p: Vec2, halfW: number): void {
   for (const e of world.enemies) if (!e.dead) field.add(e.pos, e.vel, HOSTILE, share(e.hp, FULL_HP), soon(enemyWait(e)));
   // The health of a boss lies above 1, which tells it from an enemy; above 2, nothing hurts it until the mark moves.
   for (const b of world.bosses) if (!b.defeated) field.add(b.pos, b.vel, HOSTILE, (isTarget(world, b) ? 1 : 2) + share(b.hp, b.maxHp), soon(bossWait(b)));
@@ -141,7 +145,6 @@ function look(world: World, halfW: number, halfH: number): Pick<AgentObservation
   // Flying into an eye of the Cosmic Horror hurts the boss.
   for (const eye of world.eyes) if (!eye.dead) field.add(eye.pos, null, LOOTABLE, EYE, 0);
   for (const r of world.spawners.radar) field.add(r.pos, null, LOOTABLE, ANNOUNCED, -soon(r.timer));
-  return field.nearest();
 }
 
 /** The Shield as one number: the pool in Survival; else 1 when ready, or what is left of an active one. */
@@ -160,9 +163,9 @@ export const STATUS = [
   'levelDone', 'inPlay', 'boss', 'warped', 'combo', 'lives',
   ...([...FIELD_MISSION_IDS, 'bosses'] as const).map((id) => `mission.${id}` as const),
 ] as const;
-type StatusKey = (typeof STATUS)[number];
+export type StatusKey = (typeof STATUS)[number];
 
-function statusOf(world: World): number[] {
+export function statusOf(world: World): number[] {
   const { powers, player, run, config } = world;
   const { arsenal } = run;
   const rules = config.rules;
@@ -213,5 +216,7 @@ export function extractWorldObservation(world: World): AgentObservation {
     (world.enemies.length + world.bosses.length) / CROWD,
     world.collectables.length / LOOT,
   ];
-  return { ego, ...look(world, halfW, halfH), status: statusOf(world) };
+  const field = new Field(p.pos, halfW, halfH);
+  lookAround(world, field, p.pos, halfW);
+  return { ego, ...field.nearest(), status: statusOf(world) };
 }

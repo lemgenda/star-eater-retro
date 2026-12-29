@@ -11,7 +11,7 @@ import type { CollectableKind } from '../../js/modules/config/schemas.ts';
 import { masteryTracks, milestonesFor } from '../../js/modules/mastery/mastery-tracks.ts';
 import type { World } from '../../js/modules/world/types.ts';
 import { createEnemy } from '../../js/modules/enemies/enemy-factory.ts';
-import { botInput } from './bot.ts';
+import { botInput } from '../../tooling/bot-pilot.ts';
 import { config, newWorld, run } from './world.ts';
 
 interface PickupTally {

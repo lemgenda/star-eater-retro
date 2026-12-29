@@ -9,7 +9,7 @@ import { LeaderboardService } from '../../js/modules/leaderboard/leaderboard-ser
 import { loadHighScores } from '../../js/modules/persistence/high-scores.ts';
 import { loadMeta } from '../../js/modules/persistence/meta-progress.ts';
 import { MemoryStore, VersionedStorage } from '../../js/modules/persistence/storage-port.ts';
-import { botInput } from '../helpers/bot.ts';
+import { botInput } from '../../tooling/bot-pilot.ts';
 import { config, newWorld, run } from '../helpers/world.ts';
 
 describe('dev options', () => {

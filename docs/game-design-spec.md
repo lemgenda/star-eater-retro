@@ -1148,6 +1148,46 @@ level. Santa Adventure and the campaign do not use this section.
   teal rammer to 60 for a pink destroyer, and never more than the dearest enemy
   of the campaign (75). Bosses keep theirs.
 
+### 13.5 Wingmen
+
+Friendly ships in Survival only (owner, 2026-12-29; v0.131.0). Three
+collectables call them; the numbers are in `data/wingmen.json`.
+
+| Role      | Ships | Time | Weapons | What it does                          |
+| --------- | ----- | ---- | ------- | ------------------------------------- |
+| Berserker | 2     | 20 s | all     | attacks the strongest enemy           |
+| Sentinel  | 2     | 20 s | blaster | covers the player, fires at the       |
+|           |       |      |         | enemies nearest to the player         |
+| Pirate    | 1     | 40 s | blaster | collects, avoids fire, defends itself |
+
+- **Berserkers** break off when the laser is empty or overheated while the Ion
+  Pulse cools down, or when the shield is under 10 %. They fly 340 px away,
+  recharge (shield 20 % a second) and return with a full shield and laser.
+- **Sentinels** stand 62 px from the player, on the side of the shot or the enemy
+  that threatens the player most; the second takes the next threat from another
+  side, or widens the wall.
+- **Pirates** fly to the nearest item the player has a use for. What they
+  collect goes to the player. They fire at enemies within 230 px.
+- **Strength:** half of the player's shield, hull and damage; the blaster fires
+  at 2/3 of the rate; the laser burns 3 s and recharges in 4 s, and an empty one
+  overheats with a chance of 30 % for 6 s; the Ion Pulse has 60 % of the reach
+  and a cooldown of 10 s.
+- **Fair play:** enemy fire hits them as it hits the player, and they can be shot
+  down. A shot they catch does not reach the player. Their kills count for the
+  mission, but give no points, no progress of upgrades and no statistics.
+- Their time runs only during the fight; between levels and in scenes they stay
+  beside the player. One team flies at a time. A saved game does not hold them.
+- **Calls:** rarity 7 (Berserker), 6 (Sentinel) and 5 (Pirate). A call lies on the
+  field for 12 s.
+- **Look** (owner, 2026-12-29): the Interceptor, the Battle Star and the Scout in
+  the colour of the pickup in Retro and Modern, prepared pictures of the Comet,
+  the Thunder and the Shadow in Futuristic, at 78 % of the player's size. A ring
+  in the colour of the role marks a friend; its bright arc is the time left.
+
+Fixed rules fly them (`js/modules/wingmen/wingman-pilots.ts`). A model can hold
+the same controls in the training (`docs/training-bridge.md`); the website keeps
+the rules until a model beats them and the owner decides to ship its runtime.
+
 ## 14. Meta progression and persistence
 
 | Data          | Scope   | Contents                                       |
@@ -1317,6 +1357,11 @@ All three styles sound the same.
 | Red Rocket pickup      | collectable-life     | Life icon pulse     |
 | Azure Bomb pickup      | collectable-bomb     | Bolt to boss        |
 | Bullets                | ammo-pickup          | Burst               |
+| Call of wingmen        | weapon-unlocked      | Card, ships fly in  |
+| Wingman fires          | player-blaster, soft | Shot in role colour |
+| Wingman's Ion Pulse    | power-up-ion-pulse   | Ring in role colour |
+| Wingman shot down      | shield-down, low     | Explosion           |
+| Wingmen leave          | star-power-end       | Fly out, fade       |
 | Energy                 | energy-pickup        | Burst               |
 | Ship part              | part-pickup          | Burst               |
 | Part raised one level  | part-raised          | Notice              |
@@ -2214,6 +2259,8 @@ Reasoning:
 - **P-18 and P-19 (campaign).** D-13 keeps the campaign's look to the
   base layers, and the campaign has lives, so it gets no pools and no
   component progression. Its magazine stays 20 with +20 Ammo Storage.
+  Each Ammo Storage also counts as one level of the Ammunition Magazine
+  of Survival (owner, 2026-12-28: both modes count together).
 - **P-20 (consumable rarities).** The pack gives Welding Tools rarity 2
   (today 3), Bullet 2 (today 4), Ammo Box 5 (today 7) and Battery Pack 5
   (today 6). Adopting them makes consumables commoner in Survival; the

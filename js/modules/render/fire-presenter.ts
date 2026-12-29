@@ -16,8 +16,9 @@ import { drawGift, drawPlayerBeamArt, drawPlayerShotArt, requestPlayerFire, SHOT
 import { drawProjectileIcon, projectileIcon } from './projectile-icons.ts';
 import { dot, type DrawFrame, type Presenter } from './presenter.ts';
 import { beamSize } from './ship-layers.ts';
-import { drawBeamSegment, drawPlayerShot, WEAPON_COLOUR } from './ship-module-painter.ts';
+import { drawBeamSegment, drawPlayerShot, WEAPON_COLOUR, type BeamVisualSegment } from './ship-module-painter.ts';
 import type { SpriteCache } from './sprite-cache.ts';
+import { blasterOf, wingmanLasers, wingmanWeapons } from './wingman-look.ts';
 
 const PROJECTILE_SPRITES = {
   burst: 'projectile-burst',
@@ -35,10 +36,12 @@ function shotArt(f: DrawFrame, shot: PlayerShot, { effect, colour }: DrawnWeapon
   return drawProjectileIcon(f.ctx, sprites, 'shot-player', { ...shot.pos, radius: SHOT_BODY, heading }, colour ?? WEAPON_COLOUR.blaster);
 }
 
-/** StarBlaster shots: prepared art, else the painter shared with the sandbox. */
-function playerShots(f: DrawFrame, world: World, { blaster }: DrawnWeapons, sprites: SpriteCache): void {
+/** StarBlaster shots of the player and the wingmen: prepared art, else the painter shared with the sandbox. */
+function playerShots(f: DrawFrame, world: World, own: DrawnWeapons, sprites: SpriteCache): void {
   for (const shot of world.playerShots) {
-    if (shot.dead || shotArt(f, shot, blaster, sprites)) continue;
+    if (shot.dead) continue;
+    const blaster = blasterOf(world, shot, own);
+    if (shotArt(f, shot, blaster, sprites)) continue;
     drawPlayerShot(f.ctx, shot, blaster.colour, sprites.style, world.config.rules.player.size);
   }
 }
@@ -108,15 +111,19 @@ export class FirePresenter implements Presenter {
     if (this.#sprites.style !== 'modern') purpleWaves(f.ctx, world);
   }
 
-  /** The Nose Beam, or the two Dual Laser wing beams. */
+  /** The Nose Beam, or the two Dual Laser wing beams; then the lasers of the wingmen. */
   #playerBeams(f: DrawFrame, world: World, { beams }: DrawnWeapons): void {
     const segments = beamSegments(world, f.reducedMotion);
     const looks = this.#sweep.looks(segments.length, beams);
     for (const [index, segment] of segments.entries()) {
-      const look = looks[index] ?? beams[0];
-      if (this.#sprites.style === 'futuristic' && drawPlayerBeamArt(f.ctx, this.#sprites, look.effect, segment, beamSize(world))) continue;
-      drawBeamSegment(f.ctx, segment, look.colour, this.#sprites.style);
+      this.#beam(f, world, looks[index] ?? beams[0], segment);
     }
+    for (const { role, segment } of wingmanLasers(world)) this.#beam(f, world, wingmanWeapons(role).beams[0], segment);
+  }
+
+  #beam(f: DrawFrame, world: World, look: DrawnWeapons['beams'][number], segment: BeamVisualSegment): void {
+    if (this.#sprites.style === 'futuristic' && drawPlayerBeamArt(f.ctx, this.#sprites, look.effect, segment, beamSize(world))) return;
+    drawBeamSegment(f.ctx, segment, look.colour, this.#sprites.style);
   }
 
   #projectiles(f: DrawFrame, world: World): void {

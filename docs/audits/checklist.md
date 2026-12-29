@@ -83,8 +83,8 @@ Tasks:
       three styles, on a phone and a big screen
 - [x] The same windows looked at with own eyes, with contrast
 - [x] Ships, enemies, shots, icons and four of five bosses in every style
-- [ ] The last boss (level 75): the pictures did not load while the AI training
-      used the whole processor
+- [x] The last boss (level 75) in three styles, looked at on 2026-12-29: no
+      faults
 - [ ] Clear pixels in Retro, plain shapes in Modern, glow in Futuristic
 - [ ] Animations: engines, muzzle flash, shield hits, phases of bosses,
       explosions, shaking, buttons and windows; all end cleanly
@@ -204,6 +204,8 @@ Found:
       gate are not in the published site
 - [x] Live database, server settings, 10,000 neurons a day and the backup
       checked by reading only
+- [ ] LemNet and its Admiral, before 1.0 since 2026-12-29
+      (`docs/implementation-plan.md`, section 10)
 - [ ] Findings of the beta test fixed
 - [ ] Owner on the live site: new account with its first portrait, change of
       style, new portrait with a token and the refusal without one, sound, a

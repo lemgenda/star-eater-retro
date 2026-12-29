@@ -12,7 +12,7 @@ import { captureRun } from '../../js/modules/saves/run-snapshot.ts';
 import { startRun } from '../../js/modules/simulation/simulation.ts';
 import { NO_INPUT, type InputSnapshot, type World } from '../../js/modules/world/types.ts';
 import { replayPlay } from '../../tooling/play-replay.ts';
-import { botInput } from '../helpers/bot.ts';
+import { botInput } from '../../tooling/bot-pilot.ts';
 import { config } from '../helpers/world.ts';
 
 const OPTIONS = { disableInversion: false };
