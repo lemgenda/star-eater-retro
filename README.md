@@ -97,6 +97,24 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
   - **Verification**: `tests/unit/game-spec-tables.test.ts`, "names the bombs
     of every mini boss level as the data does".
 
+- **[PATHOLOGY-NEW] Ammo Storage of the Campaign Did Not Add Up**
+  (`js/modules/endless/components.ts`, `js/modules/saves/run-snapshot.ts`)
+  - **Symptom / Recognition**: Ammo Storage picked up from level 61 on did not
+    move the Ammunition Magazine in the hangar, though campaign and Survival are
+    meant to count together.
+  - **Root Cause**: a campaign run starts with a magazine of 20, and the hangar
+    kept only the largest magazine of any run. A pickup was lost unless the run
+    passed the record.
+  - **Remediation**: `campaignComponents` takes the magazine level of the hangar
+    into the run, and `countCampaignMagazine` adds one for each pickup, also
+    after a save is loaded. The magazine of the campaign itself still grows by
+    20. The hangar says that upgrades of Ion Pulse and Star Power work in
+    Survival, no longer that they grow only there.
+  - **Verification**: `tests/unit/star-blaster.test.ts`, "adds Ammo Storage of
+    the campaign to the upgrade of Survival, on top of what the hangar holds"
+    and "counts Ammo Storage in a loaded campaign save from what the hangar
+    holds now".
+
 #### Boundaries & Negative Constraints (v0.131.0)
 
 - **[BOUNDARY] Wingmen: Fixed Rules Fly Them on the Website**

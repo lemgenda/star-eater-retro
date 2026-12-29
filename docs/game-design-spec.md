@@ -2259,6 +2259,8 @@ Reasoning:
 - **P-18 and P-19 (campaign).** D-13 keeps the campaign's look to the
   base layers, and the campaign has lives, so it gets no pools and no
   component progression. Its magazine stays 20 with +20 Ammo Storage.
+  Each Ammo Storage also counts as one level of the Ammunition Magazine
+  of Survival (owner, 2026-12-28: both modes count together).
 - **P-20 (consumable rarities).** The pack gives Welding Tools rarity 2
   (today 3), Bullet 2 (today 4), Ammo Box 5 (today 7) and Battery Pack 5
   (today 6). Adopting them makes consumables commoner in Survival; the

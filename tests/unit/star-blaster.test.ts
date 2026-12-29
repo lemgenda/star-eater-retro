@@ -6,11 +6,13 @@ import { collect } from '../../js/modules/collectables/collectable-effects.ts';
 import { isEligible } from '../../js/modules/collectables/spawn-table.ts';
 import { spawnProjectile } from '../../js/modules/combat/spawn.ts';
 import { spawnEnemyOfType } from '../../js/modules/enemies/director.ts';
+import { EMPTY_HANGAR } from '../../js/modules/mastery/mastery-tracker.ts';
 import { defaultSettings, loadSettings } from '../../js/modules/persistence/settings.ts';
 import { STORAGE_KEYS } from '../../js/modules/persistence/storage-keys.ts';
 import { MemoryStore, VersionedStorage } from '../../js/modules/persistence/storage-port.ts';
 import { grantReward } from '../../js/modules/powerups/powerup-system.ts';
 import { enterEndless } from '../../js/modules/progression/level-flow.ts';
+import { captureRun, restoreRun } from '../../js/modules/saves/run-snapshot.ts';
 import { startRun } from '../../js/modules/simulation/simulation.ts';
 import { unlockChance, updateBlasterUnlock } from '../../js/modules/weapons/blaster-unlock.ts';
 import { equipBlaster } from '../../js/modules/weapons/magazine.ts';
@@ -106,6 +108,26 @@ describe('magazine and pickups', () => {
     w.run.arsenal.capacity = 1000;
     collect(w, spawnCollectable(w, 'ammoStorage', ahead(w, 0)));
     expect(w.run.arsenal.capacity).toBe(1000);
+  });
+
+  it('adds Ammo Storage of the campaign to the upgrade of Survival, on top of what the hangar holds', () => {
+    const hangar = { ...EMPTY_HANGAR, components: { ...EMPTY_HANGAR.components, ammoMagazine: 3 } };
+    const w = newWorld({ startLevel: 62, hangar });
+    grantReward(w, 'ammoStorage');
+    expect(w.run.arsenal.capacity).toBe(20);
+    collect(w, spawnCollectable(w, 'ammoStorage', ahead(w, 0)));
+    expect(w.run.arsenal.capacity).toBe(40);
+    expect(w.run.components.ammoMagazine).toBe(4);
+  });
+
+  it('counts Ammo Storage in a loaded campaign save from what the hangar holds now', () => {
+    const w = newWorld({ startLevel: 62 });
+    grantReward(w, 'ammoStorage');
+    const hangar = { ...EMPTY_HANGAR, components: { ...EMPTY_HANGAR.components, ammoMagazine: 5 } };
+    const loaded = restoreRun(w.config, captureRun(w), { seed: 1, options: { disableInversion: false }, hangar });
+    expect(loaded.run.arsenal.capacity).toBe(20);
+    collect(loaded, spawnCollectable(loaded, 'ammoStorage', ahead(loaded, 0)));
+    expect(loaded.run.components.ammoMagazine).toBe(6);
   });
 
   it('spawns Bullets and Ammo Storage only when they can help', () => {
