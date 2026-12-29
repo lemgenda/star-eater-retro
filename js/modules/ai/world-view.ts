@@ -40,7 +40,7 @@ const HOSTILE = [1, 0] as const;
 const DEADLY = [0, 1] as const;
 const LOOTABLE = [-1, 0] as const;
 
-export const soon = (seconds: number): number => Math.min(HORIZON, Math.max(0, seconds));
+const soon = (seconds: number): number => Math.min(HORIZON, Math.max(0, seconds));
 export const share = (value: number, full: number): number => (full > 0 ? Math.min(1, Math.max(0, value / full)) : 0);
 
 /** What picking it up is worth to the model: a Gold Star 1, everything else 2. */

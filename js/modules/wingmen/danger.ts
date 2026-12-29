@@ -11,7 +11,7 @@ const STEP = 46;
 const LOOKAHEAD = 0.3;
 
 /** How dangerous a place is; 0 is safe. */
-export function dangerAt(world: World, at: Vec2, radius: number): number {
+function dangerAt(world: World, at: Vec2, radius: number): number {
   let risk = 0;
   for (const enemy of world.enemies) {
     if (enemy.dead) continue;

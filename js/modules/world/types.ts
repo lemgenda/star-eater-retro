@@ -243,7 +243,7 @@ export interface WingmanControls {
 }
 
 /** What a wingman did on this call. */
-export interface WingmanTally {
+interface WingmanTally {
   /** Hull taken off enemies and bosses, and the part of it on the target its role goes for. */
   damage: number;
   chosenDamage: number;
