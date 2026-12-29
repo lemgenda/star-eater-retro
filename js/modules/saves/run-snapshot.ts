@@ -11,6 +11,7 @@ import { planFirstLevel } from '../endless/adaptive-level.ts';
 import { MASTERY_COUNTERS, type MasteryCounter, type TokenPurse } from '../../../shared/progress-contract.ts';
 import { COMPONENT_IDS, FIELD_MISSION_IDS, PERK_IDS } from '../config/endless-schema.ts';
 import { componentsFromValues, fitComponents, noComponents, type ComponentLevels } from '../endless/components.ts';
+import { errorContext, logger } from '../core/logger.ts';
 import { missionChoice, type MissionChoice } from '../endless/missions.ts';
 import { shipUpgradesOf } from '../combat/health-pool.ts';
 import type { GameConfig } from '../config/game-config.ts';
@@ -93,6 +94,17 @@ export const runSnapshotSchema = z.object({
 });
 
 export type RunSnapshot = z.infer<typeof runSnapshotSchema>;
+
+/** The snapshot in a stored text, or null when the text is damaged; the caller says what was lost. */
+export function parseSnapshot(text: string): RunSnapshot | null {
+  try {
+    return runSnapshotSchema.parse(JSON.parse(text));
+  } catch (error) {
+    if (!(error instanceof SyntaxError || error instanceof z.ZodError)) throw error;
+    logger.warning('saves.damaged', errorContext(error));
+    return null;
+  }
+}
 
 export function captureRun(world: World): RunSnapshot {
   const { run, player } = world;

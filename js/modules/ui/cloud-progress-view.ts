@@ -12,7 +12,7 @@ import { ProgressApi } from '../accounts/progress-api.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import type { StoragePort } from '../persistence/storage-port.ts';
 import { NO_TOKENS, SaveWriter, type SaveState } from '../saves/save-writer.ts';
-import { runSnapshotSchema, snapshotFormatSchema, type RunSnapshot } from '../saves/run-snapshot.ts';
+import { parseSnapshot, snapshotFormatSchema, type RunSnapshot } from '../saves/run-snapshot.ts';
 import type { ChoicePopup } from './choice-popup.ts';
 import { byId } from './dom.ts';
 import type { ModalController } from './modal-controller.ts';
@@ -105,14 +105,14 @@ export class CloudProgressView {
         logger.warning('saves.unknownFormat', { slot, format: resumed.format });
         return null;
       }
-      const parsed = runSnapshotSchema.safeParse(JSON.parse(resumed.data));
-      if (!parsed.success) {
+      const snapshot = parseSnapshot(resumed.data);
+      if (snapshot === null) {
         logger.warning('saves.invalidSnapshot', { slot });
         return null;
       }
       await this.#refreshQuietly();
       const tokens = this.tokensForRun();
-      return { ticket: resumed.ticket, snapshot: parsed.data, ...(tokens === undefined ? {} : { tokens }) };
+      return { ticket: resumed.ticket, snapshot, ...(tokens === undefined ? {} : { tokens }) };
     } catch (error) {
       logger.warning('saves.resumeFailed', { slot, ...errorContext(error) });
       return null;

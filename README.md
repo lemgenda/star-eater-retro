@@ -40,6 +40,21 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.128.1] - 2026-12-29
+
+#### Pathologies & Remediations (v0.128.1)
+
+- **[PATHOLOGY-NEW] A Damaged Santa Save Stopped the Start**
+  (`js/modules/app/santa-adventure.ts`, `js/modules/saves/run-snapshot.ts`)
+  - **Symptom / Recognition**: found by reading: a stored Santa run with broken
+    JSON threw a `SyntaxError` out of `begin` instead of starting over.
+  - **Root Cause**: `readSave` checked the shape of the snapshot, but called
+    `JSON.parse` without handling its error.
+  - **Remediation**: `parseSnapshot` handles both and logs `saves.damaged`.
+    Santa Adventure and the saved games of the account use it.
+  - **Verification**: `tests/unit/santa-visit.test.ts`, "starts over with the
+    lives and Presents kept when the stored run is damaged".
+
 ### [v0.128.0] - 2026-12-29
 
 #### Features & Architecture (v0.128.0)

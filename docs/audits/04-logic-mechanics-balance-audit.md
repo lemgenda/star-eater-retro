@@ -14,8 +14,9 @@ owner approved N2 to N5, and N1 in another form; all are built.**
   enemies by level, bosses in Survival.
 - Flown: the test pilot of `tests/helpers/bot.ts` with a delay of 0.2 s,
   shooting all the time and using Shield and Ion Pulse.
-- Still open: attacks of enemies and bosses line by line, Santa Adventure,
-  saving and loading, flights of the campaign.
+- Read later the same day: attacks and movement of enemies, all boss attacks,
+  planning of levels, Santa Adventure, saving and loading.
+- Still open: flights of the campaign.
 
 ## Errors found
 
@@ -26,9 +27,14 @@ owner approved N2 to N5, and N1 in another form; all are built.**
       magazine and a full energy cell" in `tests/unit/progression.test.ts`.
 - [x] **L2. The specification promised 3 lives after "Continue".** Survival has
       a hull and no lives. The text of section 13.1 is corrected.
-- [ ] **L3. The Word document about the upgrades is out of date.** It says they
-      last for one run. Since v0.120.0 they are kept for good. The values
-      compared (shield, regulator, jets, Star Power, Ion Pulse) match the game.
+- [x] **L3. The Word document about the upgrades was out of date.** It said they
+      last for one run. A corrected copy went to the owner. Since v0.120.0 they
+      are kept for good. The values compared (shield, regulator, jets, Star
+      Power, Ion Pulse) match the game.
+- [x] **L5. A damaged Santa save would have stopped the game.** The stored text
+      was read without a check for broken JSON, so the start failed instead of
+      beginning anew. No such save is known. Fixed in v0.128.1
+      (`parseSnapshot`), now the one reader for Santa and for saved games.
 
 Suspected and cleared:
 
@@ -129,7 +135,6 @@ nothing.
 - [x] The owner decided on N5: 2 times is enough.
 - [ ] After the training: flights of the campaign, levels 1 to 15 first, with
       more seeds, and flights with the approved numbers.
-- [ ] Read the open parts listed above.
 
 ## Completed changes
 
@@ -140,3 +145,4 @@ nothing.
   kept every upgrade except a larger shield from the Shield Upgrades of older
   versions. Fixed in `fitComponents`.
 - v0.128.0: N5, the Rear Jets reach 2 times the speed.
+- v0.128.1: L5, and misplaced comments put right.

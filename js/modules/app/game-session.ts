@@ -418,10 +418,6 @@ export class GameSession {
     return outcome;
   }
 
-  /**
-   * A dev start at a later level brings the rewards of the bosses it skips,
-   * and the StarBlaster once it starts past the gun's unlock window.
-   */
   /** Practice runs (invincible, level skip) never feed the hangar. */
   #saveProfile(world: World): void {
     if (!this.#practice) keepRunProgress(this.#storage, world);

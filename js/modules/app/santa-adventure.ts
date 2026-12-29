@@ -10,7 +10,7 @@ import type { SantaApi } from '../accounts/santa-api.ts';
 import { detach } from '../core/detach.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import type { SantaEntry } from '../santa/santa-season.ts';
-import { runSnapshotSchema, SNAPSHOT_FORMAT, snapshotFormatSchema, type RunSnapshot } from '../saves/run-snapshot.ts';
+import { parseSnapshot, SNAPSHOT_FORMAT, snapshotFormatSchema, type RunSnapshot } from '../saves/run-snapshot.ts';
 import type { World } from '../world/types.ts';
 import type { GameSession, SantaOptions } from './game-session.ts';
 import { GAME_VERSION } from './game-version.ts';
@@ -160,8 +160,5 @@ function readSave(save: SantaStart['save']): RunSnapshot | null {
     logger.warning('santa.unknownFormat', { format: save.format });
     return null;
   }
-  const parsed = runSnapshotSchema.safeParse(JSON.parse(save.data));
-  if (parsed.success) return parsed.data;
-  logger.warning('santa.invalidSnapshot', { issues: parsed.error.issues.length });
-  return null;
+  return parseSnapshot(save.data);
 }

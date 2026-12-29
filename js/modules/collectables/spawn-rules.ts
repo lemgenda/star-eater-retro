@@ -11,10 +11,9 @@ import { componentOf, isMaxed } from '../endless/components.ts';
 import { canGrowEnergy, isEnergyFull } from '../weapons/energy-cell.ts';
 import { canGrowMagazine, isMagazineFull } from '../weapons/magazine.ts';
 import type { World } from '../world/types.ts';
+import { spawnItem as item } from './spawn-item.ts';
 
 export type SpawnRule = (world: World, kind: CollectableKind) => boolean;
-
-import { spawnItem as item } from './spawn-item.ts';
 
 const reachedLevel: SpawnRule = (world, kind) => world.run.level >= (item(world, kind)?.fromLevel ?? Infinity);
 
@@ -92,17 +91,17 @@ const KIND_SPAWN_RULES: Readonly<Partial<Record<CollectableKind, readonly SpawnR
   pilotToken: [tokenHasRoom('pilot')],
 };
 
-/**
- * Whether a queued winner may still appear when its delay runs out: none
- * of its kind is on the field and its kind rules still hold (the magazine
- * may have filled, or the hull been repaired, while it waited).
- */
 /** The kind rules in force: in Endless a component's collectable answers to its component alone. */
 function kindRules(world: World, kind: CollectableKind): readonly SpawnRule[] {
   if (world.run.mode === 'endless' && componentOf(world.config.endless, kind) !== undefined) return [componentCanRise];
   return KIND_SPAWN_RULES[kind] ?? [];
 }
 
+/**
+ * Whether a queued winner may still appear when its delay runs out: none
+ * of its kind is on the field and its kind rules still hold (the magazine
+ * may have filled, or the hull been repaired, while it waited).
+ */
 export function stillHelps(world: World, kind: CollectableKind): boolean {
   const extra = kindRules(world, kind);
   return notOnField(world, kind) && extra.every((rule) => rule(world, kind));
