@@ -5,13 +5,15 @@ import type { StaffApi } from '../accounts/staff-api.ts';
 import { csvOf } from './csv.ts';
 import { byId, make, setText } from './dom.ts';
 import type { HoloPages } from './holo/holo-pages.ts';
-import { getLocale, t } from './i18n.ts';
+import { t } from './i18n.ts';
+import { formatNumber } from './numbers.ts';
 import { saveFile } from './save-file.ts';
 import { StaffFolderForm } from './staff-folder-form.ts';
 import { shipResults } from './staff-ships-view.ts';
 import { teamRow } from './staff-team-view.ts';
 import { duration } from './stats-panel.ts';
 import { surveyWords } from './survey-window.ts';
+import { dateText } from './dates.ts';
 
 type Report = ReportListing['reports'][number];
 type Api = Pick<StaffApi, 'reports' | 'markReport' | 'surveyResults' | 'testers' | 'endTest' | 'setUploads'>;
@@ -20,7 +22,6 @@ type Guard = (errorId: string, action: () => Promise<void>) => void;
 const write = (id: string, text: string): void => {
   setText(byId(id, HTMLElement), text);
 };
-const dateOf = (time: number): string => new Intl.DateTimeFormat(getLocale(), { dateStyle: 'medium' }).format(new Date(time));
 
 /** The counts and the written lines, one row each. */
 function resultsTable(survey: Survey, results: SurveyResults): string {
@@ -75,7 +76,16 @@ export class StaffFeedbackView {
   }
 
   load(): void {
-    this.#guard('staff-feedback-error', () => this.#load());
+    this.#guard('staff-feedback-error', async () => {
+      try {
+        await this.#load();
+      } catch (error) {
+        // The guard says what went wrong; the rows of another list would look like the answer.
+        this.#rows.replaceChildren();
+        this.#results.replaceChildren();
+        throw error;
+      }
+    });
   }
 
   async #load(): Promise<void> {
@@ -135,7 +145,7 @@ export class StaffFeedbackView {
   #row(report: Report): HTMLLIElement {
     const pick = make('button', undefined, 'holo-go');
     pick.type = 'button';
-    const about = t('feedback.row', { kind: t(`report.kind.${report.kind}`), level: report.place.level, date: dateOf(report.createdAt) });
+    const about = t('feedback.row', { kind: t(`report.kind.${report.kind}`), level: report.place.level, date: dateText(report.createdAt) });
     pick.append(make('span', report.nickname ?? t('feedback.gone')), make('small', about));
     pick.addEventListener('click', () => {
       this.#show(report);
@@ -150,9 +160,9 @@ export class StaffFeedbackView {
     this.#current = report;
     const { place } = report;
     write('staff-report-name', report.nickname ?? t('feedback.gone'));
-    write('staff-report-kind', `${t(`report.kind.${report.kind}`)}, ${dateOf(report.createdAt)}`);
+    write('staff-report-kind', `${t(`report.kind.${report.kind}`)}, ${dateText(report.createdAt)}`);
     write('staff-report-text', report.text);
-    const where = t('feedback.place', { mode: t(`feedback.mode.${place.mode}`), level: place.level, score: place.score, time: duration(place.playTimeS), style: t(`settings.style.${place.style}`) });
+    const where = t('feedback.place', { mode: t(`feedback.mode.${place.mode}`), level: place.level, score: formatNumber(place.score), time: duration(place.playTimeS), style: t(`settings.style.${place.style}`) });
     const kind = place.testShip === undefined ? (place.practice ? t('feedback.practice') : '') : t('feedback.testShip', { level: place.testShip });
     write('staff-report-place', `${where} ${kind}`.trimEnd());
     write('staff-report-device', t('feedback.device', { version: place.version, screen: place.screen, browser: place.browser }));

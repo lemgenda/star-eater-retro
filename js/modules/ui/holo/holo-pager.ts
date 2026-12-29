@@ -10,25 +10,7 @@
  */
 import { byId, setText } from '../dom.ts';
 import { t } from '../i18n.ts';
-
-/** Where each page starts: `fits` tries the entries from `start` up to `end`. */
-export function pageStarts(count: number, fits: (start: number, end: number) => boolean): number[] {
-  const starts = [0];
-  let start = 0;
-  while (start < count && !fits(start, count)) {
-    // The largest number of entries that fits; one always shows, however high it is.
-    let low = 1;
-    let high = count - start - 1;
-    while (low < high) {
-      const middle = Math.ceil((low + high) / 2);
-      if (fits(start, start + middle)) low = middle;
-      else high = middle - 1;
-    }
-    start += low;
-    if (start < count) starts.push(start);
-  }
-  return starts;
-}
+import { pageStarts } from './page-starts.ts';
 
 export class HoloPager {
   readonly #foot: HTMLElement;
@@ -49,7 +31,8 @@ export class HoloPager {
     this.#label = label;
     for (const button of foot.querySelectorAll<HTMLButtonElement>('[data-turn]')) {
       button.addEventListener('click', () => {
-        this.#turn(button.dataset['turn'] === 'next' ? 1 : -1);
+        const by = button.dataset['turn'] === 'next' ? 1 : -1;
+        if (!this.turn(by)) this.#turnTo(by === 1 ? 0 : this.#starts.length - 1);
       });
     }
     new MutationObserver((changes) => {
@@ -63,6 +46,23 @@ export class HoloPager {
       this.#plan();
     }).observe(this.#body);
     this.fit();
+  }
+
+  /** Whether the list is on show; a closed window or another page has no height. */
+  get shown(): boolean {
+    return this.#body.clientHeight > 0;
+  }
+
+  isIn(window: HTMLElement): boolean {
+    return window.contains(this.#foot);
+  }
+
+  /** One page on or back; false at the end, where nothing moves. */
+  turn(by: 1 | -1): boolean {
+    const page = this.#page + by;
+    if (page < 0 || page >= this.#starts.length) return false;
+    this.#turnTo(page);
+    return true;
   }
 
   get #entries(): HTMLElement[] {
@@ -99,8 +99,8 @@ export class HoloPager {
     });
   }
 
-  #turn(step: number): void {
-    this.#page = (this.#page + step + this.#starts.length) % this.#starts.length;
+  #turnTo(page: number): void {
+    this.#page = page;
     this.fit();
   }
 }

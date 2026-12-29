@@ -1,0 +1,329 @@
+/* The ship page: the panel with its tabs, and the arena with the ship. */
+.bench {
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.bench-work {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+#sidebar {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 396px;
+  border-right: 1px solid var(--sb-line);
+}
+
+.missing-sheets {
+  flex: none;
+  margin: 10px 12px 0;
+  padding: 8px 10px;
+  border: 1px solid var(--sb-main);
+  border-radius: 8px;
+}
+
+.bench-tabs {
+  display: grid;
+  flex: none;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--sb-line);
+}
+
+.sb .bench-tabs button {
+  min-height: 36px;
+  padding: 0;
+}
+
+.sb .bench-tabs button[aria-selected="true"] {
+  border-color: var(--sb-text);
+  background-color: var(--sb-text);
+  color: var(--sb-ink);
+  font-weight: 600;
+}
+
+.bench-panels {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.bench-panel {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  padding: 12px;
+}
+
+.part-ship {
+  padding: 4px 0;
+  color: var(--sb-soft);
+}
+
+#panel-save p {
+  color: var(--sb-soft);
+  font-size: 13px;
+}
+
+.setup-versions li {
+  padding: 6px 0;
+  border-top: 1px solid var(--sb-line);
+}
+
+/* The arena */
+.bench-stage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+#arena {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background: radial-gradient(circle at center, #0d1528 0%, #050811 100%);
+}
+
+/* The canvas lies over the light of the collectables, under everything after it. */
+#arena canvas {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The game's own background and HUD (game-stage.html), under and over the canvas. */
+.game-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  color-scheme: dark;
+  pointer-events: none;
+}
+
+.game-stage[hidden] {
+  display: none;
+}
+
+#css-shield {
+  position: absolute;
+  display: none;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+#svg-rig {
+  --hull-color: #38bdf8;
+  --decal-color: #f59e0b;
+
+  position: absolute;
+  display: none;
+  width: 110px;
+  height: 110px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+#modern-glow,
+#modern-beams,
+#modern-effects {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.modern-effect {
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+}
+
+.modern-effect[data-shape="disc"] {
+  border-radius: 50%;
+  background: currentcolor;
+}
+
+.modern-effect[data-shape="ring"] {
+  border: 0 solid;
+  border-radius: 50%;
+}
+
+.modern-effect-cut {
+  display: block;
+  height: 100%;
+  background: currentcolor;
+}
+
+/* The beam adds its light to what it crosses, as in css/components/style-modern.css. */
+.modern-beams {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.modern-beams-over,
+.modern-beams-over line {
+  mix-blend-mode: screen;
+}
+
+.modern-effects-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.modern-effects-layer svg {
+  width: 100%;
+  height: 100%;
+}
+
+.retro-mode #arena canvas {
+  image-rendering: pixelated;
+}
+
+/* The keys of the ship, over the lower edge of the arena */
+#hud {
+  position: absolute;
+  inset: auto 12px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: center;
+  padding: 8px 10px;
+  border: 1px solid var(--sb-line);
+  border-radius: 8px;
+  background: rgb(13 21 38 / 92%);
+}
+
+.flight-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.sb button.flight-key {
+  padding: 0 9px;
+  touch-action: none;
+  user-select: none;
+}
+
+.sb button.flight-key:active {
+  background-color: #2f5fa3;
+}
+
+#hud kbd {
+  padding: 1px 4px;
+  border: 1px solid var(--sb-edge);
+  border-radius: 3px;
+  background: var(--sb-ground);
+  font-size: 12px;
+}
+
+#telemetry {
+  color: var(--sb-soft);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.bench-ship {
+  display: flex;
+  gap: 8px;
+  margin-inline-start: auto;
+}
+
+/* Fingers need room; there is no keyboard to name the keys of. */
+@media (width <= 900px), (pointer: coarse) {
+  .sb button.flight-key {
+    min-height: 44px;
+  }
+
+  #hud kbd,
+  #telemetry {
+    display: none;
+  }
+}
+
+/* A phone on its side: the panel beside the arena. */
+@media (width <= 900px) {
+  #sidebar {
+    width: 330px;
+  }
+
+  .bench-tabs {
+    display: flex;
+    padding: 6px 8px;
+  }
+
+  .sb .bench-tabs button {
+    flex: 1 1 auto;
+    min-height: 38px;
+    padding: 0 4px;
+    font-size: 13px;
+  }
+
+  .bench-panel {
+    gap: 0;
+    padding: 0;
+  }
+
+  .bench-panel .row {
+    grid-template-columns: minmax(0, 1fr) 104px 42px;
+  }
+
+  #hud {
+    inset: auto 8px 8px;
+    padding: 6px;
+  }
+
+  .flight-keys {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 4px;
+    width: 100%;
+  }
+
+  .sb button.flight-key {
+    padding: 0 2px;
+    font-size: 12px;
+    line-height: 1.15;
+  }
+}
+
+/* Every width: the order of the parts has two buttons in a row. */
+#panel-parts .part-order .row {
+  grid-template-columns: minmax(0, 1fr) auto auto;
+}
+
+/* A phone upright: the arena above, the panel under it. */
+@media (width <= 700px) and (orientation: portrait) {
+  .bench-work {
+    flex-direction: column-reverse;
+  }
+
+  #sidebar {
+    width: 100%;
+    height: 46%;
+    border-top: 1px solid var(--sb-line);
+    border-right: 0;
+  }
+
+  .flight-keys {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .bench-panel .row {
+    grid-template-columns: minmax(0, 1fr) 160px 46px;
+  }
+}

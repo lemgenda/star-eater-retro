@@ -22,6 +22,14 @@ export class EmailSendError extends Error {
   }
 }
 
+/** Any failure on the way to the mail server, a lost connection too, as the one error the callers know. */
+export function sendError(error: unknown): EmailSendError {
+  if (error instanceof EmailSendError) return error;
+  const message = error instanceof Error ? error.message : String(error);
+  log('error', 'email.connectionFailed', { error: message });
+  return new EmailSendError(message);
+}
+
 export type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
 
 const RESEND_URL = 'https://api.resend.com/emails';
@@ -43,6 +51,8 @@ export class ResendSender implements EmailSender {
       method: 'POST',
       headers: { authorization: `Bearer ${this.#key}`, 'content-type': 'application/json' },
       body: JSON.stringify({ from: this.#from, to: [message.to], subject: message.subject, text: message.text }),
+    }).catch((error: unknown) => {
+      throw sendError(error);
     });
     if (!response.ok) {
       log('error', 'email.rejected', { status: response.status });

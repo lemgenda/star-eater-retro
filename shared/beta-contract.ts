@@ -8,9 +8,8 @@ import { emailSchema, nicknameSchema } from './accounts-contract.ts';
 import { COUNTRY_CODES } from './countries.ts';
 import { LOCALES } from './locales.ts';
 import { AGE_GROUPS, GENDERS } from './player-about.ts';
+import { DAY_MS, HOUR_MS } from './durations.ts';
 
-const HOUR_MS = 60 * 60 * 1000;
-const DAY_MS = 24 * HOUR_MS;
 
 /** How long an applicant has to open the link in the first email. */
 export const BETA_CONFIRM_MS = 24 * HOUR_MS;

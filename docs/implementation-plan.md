@@ -70,7 +70,7 @@ The owner wants the same HUD work as in Futuristic, for Campaign and Survival.
 - [x] Look at both at 1920, 1280, 768, 390 and 320 px and in phone landscape.
 - [x] Show the owner pictures of both before the work is finished.
 - [x] Name tag of the record holder before the best score, in every style.
-- [x] Survival mission in the gauge row; the next mini-boss hides if it does not
+- [x] Survival mission in the gauge row; the next big boss hides if it does not
       fit.
 - [x] Phones and tablets: a run plays in landscape on the whole screen.
 - [x] Admin accounts can always start every mode (v0.63.2).
@@ -1164,7 +1164,8 @@ the test runs, each survey before a tester can reach its hour.
 
 ## 7. Android App
 
-Decided by the owner on 2026-12-28: way A with version 1.0, way B after it.
+The whole app comes after version 1.0 (owner, 2026-12-29): first way A, then
+way B. Until then nobody works on it.
 
 | Way                  | For                      | Against                 |
 | -------------------- | ------------------------ | ----------------------- |
@@ -1175,12 +1176,14 @@ Decided by the owner on 2026-12-28: way A with version 1.0, way B after it.
 The rules of the store below were read on 2026-12-28 and are checked again
 before each step.
 
-### 7.1 With version 1.0: the site in the store
+### 7.1 First: the site in the store
+
+D4 and D5 need the developer account (D1).
 
 - [ ] **D1. Developer account** (owner). An account of a person made after
       13 November 2023 needs a closed test with at least 12 testers who stay in
-      it for 14 days in a row before the app can be public. So the account
-      comes before the beta test, and beta testers with Android are asked.
+      it for 14 days in a row before the app can be public. Beta
+      testers with Android can be asked then.
 - [ ] **D2. Trader or not** (owner). Every account declares it by
       1 February 2027. The store shows the address and phone number of a trader
       to everyone, from 1 March 2027.
@@ -1189,14 +1192,129 @@ before each step.
 - [ ] **D4. Proof that the site belongs to the app:** the file
       `.well-known/assetlinks.json` in the build, with the key the store signs
       with. It needs the game at the root of its address.
+      The host serves it (tested 2026-12-29 with a file in that folder: 200,
+      `application/json`, no redirect). While the folder is missing, the address
+      answers 403, because the main site refuses files that start with a dot.
 - [ ] **D5. The app itself**, made from the web manifest, with its signing key
       kept by the owner outside the repository. A check on the owner's phone:
       sideways, full screen, sound, sign-in, saves.
 - [ ] **D6. Store page** in English and Croatian: pictures, age rating, and a
-      data safety form that agrees with the privacy notice.
-- [ ] **D7. The install offer** stays away inside the app.
+      data safety form that agrees with the privacy notice. Texts and answers
+      are drafted in `docs/android-store.md`; `legal.html#delete-account` is the
+      page about deleting an account that the store asks for (v0.125.2). Still
+      to do: the owner's word and the pictures.
+- [x] **D7. The install offer** stays away inside the app (v0.125.2).
 
-### 7.2 After version 1.0: the game packed in
+### 7.2 Then: the game packed in
 
 - [ ] **D8. Plan** for playing the campaign offline, sign-in and saves from
       inside the app, updates, and vibration. Same name and store entry.
+
+## 8. Final Audit Before Version 1.0
+
+Asked for by the owner on 2026-12-29: five audits, each with a written report
+first and the fixes after it. The prompts were written for an earlier state of
+the game. What they ask for stays; where they differ, this holds:
+
+| The prompts say                    | Here                                   |
+| ---------------------------------- | -------------------------------------- |
+| Stages 1 to 5 in that order        | Stage 4 first: the AI training waits   |
+| Apply the balance changes          | The owner approves every number first  |
+| `tsc` and tests after each stage   | `npm run validate:all`, as always      |
+| `src/`, `worker/`                  | `js/`, `shared/`, `server/leaderboard` |
+| Upright phones and tablets         | Turn notice upright; play is sideways  |
+| Pause at 5 % for every sound       | The same; less if the player set less  |
+| 3 new portraits a day              | One a day, and it costs a token        |
+| `schema.sql` run by hand           | Migrations, run by the merge           |
+| `wrangler deploy` by hand          | The merge deploys the server           |
+| `JWT_SECRET`, `STAFF_ADMIN_SECRET` | Do not exist: sessions and second step |
+| MySQL                              | There is none                          |
+| Open rules on the picture store    | Private; the server hands them out     |
+
+**Rules for all stages.** One stage at a time, one pull request each. The report
+goes to `docs/audits/` before any code changes. Approved looks, the Retro
+background, agreed rules and the files of the AI model are not touched. Nothing
+is deleted without proof that nothing uses it, and no record of origin or
+licence is deleted at all. A finding that would change the look or the rules is
+a question to the owner, not a fix.
+
+### 8.1 Stages
+
+Every single task and its state stand only in the
+[checklist](audits/checklist.md).
+
+- [ ] **S4. Logic and balance** (`04-logic-mechanics-balance-audit.md`).
+      Campaign, Survival, hangar, bosses, mini bosses, win and loss. Look for
+      dead ends and state left over between runs. Test flights with the bots of
+      `tests/helpers/` and a table of all numbers: value now, effect, proposal,
+      reason. The Word document about the upgrades is compared with the game.
+      Bugs are fixed at once; numbers wait for the owner.
+- [ ] **S1. Code** (`01-code-architecture-audit.md`). Double and unused code,
+      two sources for one fact, modules with two jobs (the longest first),
+      listeners, timers and sound nodes that stay alive, time per frame.
+- [ ] **S2. Looks and screens** (`02-visuals-vfx-responsive-audit.md`). Every
+      window and the game in three styles and two languages, sideways at 667 x
+      375, 844 x 390, 1024 x 768, 1280 x 800, 1366 x 768, 1920 x 1080 and
+      2560 x 1440, plus the turn notice upright. This includes the windows not
+      seen on screen yet: report window, later surveys, Beta team, "End the
+      test", install window, page without a connection, reward of a mini boss.
+      The sandbox too: tabs in sensible groups and one design (owner,
+      2026-12-29).
+- [ ] **S3. Sound** (`03-audio-sfx-music-audit.md`). Every change of theme,
+      loops, 20 % and 50 % for new players, 5 % in the pause, first press,
+      a sound for each weapon, boss attack and button, no sound left hanging.
+- [ ] **S5. Tests** (`05-test-coverage-qa-audit.md`). Coverage is 94.2 % of
+      lines. Files without unit tests run only in the browser gate or not at
+      all (`tester-desk.ts`, `tester-api.ts`, `santa-door.ts`, `santa-api.ts`,
+      `scene-setup.ts`, `fatal-error.ts`): risk decides, not the percentage.
+- [ ] **S6. Summary** (`00-pre-release-summary.md`): results, changed numbers,
+      what was not tested.
+
+### 8.2 Release
+
+- [ ] Tables of the live database, server settings, the budget of 10,000
+      neurons a day and the backup are checked by reading only.
+- [ ] Findings of the beta test are fixed. Numbers changed after it need new
+      test flights, and the AI player may need more training.
+- [ ] Owner on the live site: a new account with its first portrait, change of
+      style, a new portrait with a token and the refusal without one, sound,
+      a Survival run past a boss, phone, tablet and computer.
+- [ ] Last full check, version 1.0, merge, cPanel.
+
+## 9. Wingmen
+
+Asked for by the owner on 2026-12-29: three roles of the AI model for friendly
+wingmen. Nothing is built. The game has no wingmen yet, and every role of the
+model flies the player's own ship.
+
+- **Berserker**, aggressive: attacks the strongest enemy on the screen with all
+  weapons and full shields. When the laser is overheated or empty and the Ion
+  Pulse is on cooldown, or the shield is under 10 %, it runs away to recharge
+  before the next attack.
+- **Sentinel support**, neutral: stays close to the player, places itself
+  between the player and enemy fire, and fires at the enemies closest to the
+  player.
+- **Pirate**, defensive: hunts collectables, avoids enemy fire and shoots only
+  to defend itself.
+
+For the owner:
+
+- [x] After version 1.0 (owner, 2026-12-29).
+- [ ] Rules. Proposal: Survival only, one wingman chosen by the player; it can
+      be shot down and returns at the next level; what it collects goes to the
+      player; its kills count for the mission, but give no points and no
+      progress of upgrades.
+- [ ] Flown on the website by the model or by fixed rules. The model needs its
+      runtime in the site (about 29 MB) and a wider security policy.
+
+Order of work:
+
+- [ ] 1. Wingmen in the game, flown by fixed rules, with test flights.
+- [ ] 2. The observation shows friends, the player and the strength of an enemy.
+      Today a friend has no row, and in Survival nearly all enemies show full
+      health. This changes what models see: agree on it with the trainer first.
+- [ ] 3. Three roles after `admiral` in `SHOOTER_ROLES`, so the numbers of the
+      present ones stay, each with its own rewards. The trainer adds three rows
+      to its table of roles; until then it takes a new number for `admiral`.
+- [ ] 4. Training from the closest roles: `hunter` or `assassin`, `shepherd` and
+      `ant`.

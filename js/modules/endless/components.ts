@@ -106,6 +106,11 @@ export function fitComponents(world: World): void {
       pool.hull += hull - pool.hullMax;
       pool.hullMax = hull;
     }
+    const { shieldMax, shieldRegen } = world.run.hangar.ship;
+    const shield = Math.min(world.config.endless.shield.max, Math.max(pool.shieldMax, shieldMax));
+    pool.shield += shield - pool.shieldMax;
+    pool.shieldMax = shield;
+    pool.shieldRegen = Math.min(world.config.endless.shield.maxRegen, Math.max(pool.shieldRegen, shieldRegen));
   }
 }
 
@@ -146,8 +151,8 @@ export function raiseComponent(world: World, id: ComponentId): boolean {
 }
 
 /**
- * Drag of a coasting ship: Maneuvering Thrusters cut the drift by their
- * value (spec 20.8, P-05), in Endless only.
+ * Drag of a ship that does not brake: Maneuvering Thrusters cut the drift by
+ * their value (spec 20.8, P-05), in Endless only.
  */
 export function coastDrag(world: World, drag: number): number {
   if (world.run.mode !== 'endless') return drag;

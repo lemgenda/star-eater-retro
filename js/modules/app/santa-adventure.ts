@@ -4,13 +4,13 @@
  * reports every change. Reports go one at a time and always carry the latest
  * state, so a slow or broken connection only delays them.
  */
-import type { SantaAnswer, SantaReport, SantaStart, SantaStatus } from '../../../shared/santa-contract.ts';
+import type { SantaAnswer, SantaReport, SantaStart } from '../../../shared/santa-contract.ts';
 import { AccountsError, type AccountsErrorCode } from '../accounts/api-transport.ts';
 import type { SantaApi } from '../accounts/santa-api.ts';
 import { detach } from '../core/detach.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import type { SantaEntry } from '../santa/santa-season.ts';
-import { runSnapshotSchema, SNAPSHOT_FORMAT, snapshotFormatSchema, type RunSnapshot } from '../saves/run-snapshot.ts';
+import { parseSnapshot, SNAPSHOT_FORMAT, snapshotFormatSchema, type RunSnapshot } from '../saves/run-snapshot.ts';
 import type { World } from '../world/types.ts';
 import type { GameSession, SantaOptions } from './game-session.ts';
 import { GAME_VERSION } from './game-version.ts';
@@ -21,7 +21,7 @@ export type SantaVisit = Pick<SantaOptions, 'ticket' | 'entry' | 'snapshot'>;
 const FINAL: readonly AccountsErrorCode[] = ['conflict', 'notFound', 'forbidden', 'unauthorized'];
 
 export interface SantaAdventureOptions {
-  readonly api: Pick<SantaApi, 'status' | 'start' | 'report' | 'gainNickToken'>;
+  readonly api: Pick<SantaApi, 'start' | 'report' | 'gainNickToken'>;
   readonly session: () => Pick<GameSession, 'setSantaSeason' | 'addSantaLives'>;
   /** The server no longer takes this visit. */
   readonly ended: (code: AccountsErrorCode) => void;
@@ -39,10 +39,6 @@ export class SantaAdventure {
 
   constructor(options: SantaAdventureOptions) {
     this.#o = options;
-  }
-
-  status(): Promise<SantaStatus> {
-    return this.#o.api.status();
   }
 
   /** Begin a visit: the server's values, and the run where it was left. */
@@ -160,8 +156,5 @@ function readSave(save: SantaStart['save']): RunSnapshot | null {
     logger.warning('santa.unknownFormat', { format: save.format });
     return null;
   }
-  const parsed = runSnapshotSchema.safeParse(JSON.parse(save.data));
-  if (parsed.success) return parsed.data;
-  logger.warning('santa.invalidSnapshot', { issues: parsed.error.issues.length });
-  return null;
+  return parseSnapshot(save.data);
 }

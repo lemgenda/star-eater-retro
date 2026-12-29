@@ -290,7 +290,7 @@ During the 15 s pause of "Keep 'em coming" (`missions.recharge` in
 `batteryPack` appear at the start and every 5 s, each only while it helps.
 They do not touch the clocks of the spawn table.
 
-### 2.5 Mini-Boss Levels
+### 2.5 Big Boss Levels
 
 Levels 90, 105, 120 and every 15th after; from 106 the boss is random,
 up to two come at once from 120, three from 165, four from 210 and five from

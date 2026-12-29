@@ -9,13 +9,11 @@
 import { detach } from '../core/detach.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import { byId } from '../ui/dom.ts';
+import { isSkipKey, START_LIMIT_MS } from './film-rules.ts';
 
 const FILM = new URL('../../../assets/video/opening.mp4', import.meta.url).href;
-/** A film that has not begun after this long is given up. */
-const START_LIMIT_MS = 2500;
 /** The film lasts 8 s; one that stalls ends at this time. */
 const LONGEST_MS = 10_000;
-const MODIFIERS: ReadonlySet<string> = new Set(['Shift', 'Control', 'Alt', 'AltGraph', 'Meta', 'CapsLock']);
 
 export class Opening {
   readonly #dialog = byId('dlg-opening', HTMLDialogElement);
@@ -101,7 +99,7 @@ export class Opening {
       skip();
     });
     const onKey = (event: KeyboardEvent): void => {
-      if (MODIFIERS.has(event.key) || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (!isSkipKey(event)) return;
       // The keyboard has to reach the sound button and press it.
       if (!this.#sound.hidden && (event.key === 'Tab' || (event.target === this.#sound && (event.key === 'Enter' || event.key === ' ')))) return;
       event.preventDefault();

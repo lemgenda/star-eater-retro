@@ -5,10 +5,11 @@
  * remaining account row after 30 days.
  */
 import type { Deps, SqlDatabase } from '../env.ts';
+import { DAY_MS } from '../../../../shared/durations.ts';
 
 /** Board name shown for scores of deleted accounts (fits `NAME_PATTERN`). */
 export const DELETED_NAME = 'DeletedPilot';
-export const PURGE_AFTER_MS = 30 * 24 * 60 * 60 * 1000;
+export const PURGE_AFTER_MS = 30 * DAY_MS;
 
 /** Tables whose rows belong to one account and leave with it. */
 const PERSONAL_TABLES = [
@@ -55,8 +56,9 @@ export async function purgeDeletedAccounts(db: SqlDatabase, now: number): Promis
   const before = now - PURGE_AFTER_MS;
   // Clear every reference first; the final delete is safe to repeat if it fails.
   await db.batch([
-    db.prepare(`DELETE FROM consents WHERE user_id IN (${PURGEABLE})`).bind(before),
+    // Bans before the rest: without them the moderator who gave them may be free to go too.
     db.prepare(`DELETE FROM bans WHERE user_id IN (${PURGEABLE})`).bind(before),
+    db.prepare(`DELETE FROM consents WHERE user_id IN (${PURGEABLE})`).bind(before),
     db.prepare(`UPDATE scores SET user_id = NULL WHERE user_id IN (${PURGEABLE})`).bind(before),
     db.prepare(`UPDATE runs SET user_id = NULL WHERE user_id IN (${PURGEABLE})`).bind(before),
     db.prepare(`UPDATE game_setups SET created_by = NULL WHERE created_by IN (${PURGEABLE})`).bind(before),

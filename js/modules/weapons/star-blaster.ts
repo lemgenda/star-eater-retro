@@ -15,8 +15,7 @@ import { hasMilestone, recordUse } from '../mastery/mastery-tracker.ts';
 import { shipAppearanceConfig } from '../../../shared/ship-appearance.ts';
 import { shipMountToArena } from '../../../shared/ship-mount-geometry.ts';
 import { blasterStats } from './weapon-stats.ts';
-
-const firing = (world: World): boolean => world.flow.phase === 'active' || world.flow.phase === 'bossFight';
+import { inPlay } from '../world/in-play.ts';
 
 const shotRules = (world: World) => world.config.arsenal.starBlaster.shot;
 
@@ -70,7 +69,7 @@ function canFire(world: World): boolean {
   return (
     a.blaster &&
     world.input.fireHeld &&
-    firing(world) &&
+    inPlay(world) &&
     a.cooldown <= 0 &&
     a.bullets > 0 &&
     live + volleySize <= shotRules(world).maxShots

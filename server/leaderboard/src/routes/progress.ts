@@ -5,7 +5,7 @@
  * issues a new run ticket that carries the save's proven play time. A
  * manual slot costs a Save Token to write and a Load Token to continue.
  */
-import { can, type Right } from '../../../../shared/accounts-contract.ts';
+import { can } from '../../../../shared/accounts-contract.ts';
 import { TICKET_TTL_MS } from '../../../../shared/leaderboard-contract.ts';
 import {
   isManualSlot,
@@ -17,6 +17,7 @@ import {
   type Resume,
   type SaveSlot,
 } from '../../../../shared/progress-contract.ts';
+import { rightOfSlot } from '../../../../shared/save-rights.ts';
 import { loadProgress, mergeIntoProgress } from '../accounts/cloud-progress.ts';
 import { claimRun, getSave, listSaves, writeSave } from '../accounts/saves.ts';
 import { addToken, gainToken, spendToken, tokensOf } from '../accounts/tokens.ts';
@@ -26,11 +27,6 @@ import { elapsedSeconds, issueResumeTicket, openTicket } from '../services/run-t
 import { validateSubmission } from '../services/score-validator.ts';
 import { parse, requireRight, tierOfUser, type AuthContext } from './account-context.ts';
 import { awardAchievements } from './stats.ts';
-
-const rightOfSlot = (slot: SaveSlot): Right => {
-  if (isManualSlot(slot)) return 'saveTokens';
-  return slot === 'auto-campaign' ? 'campaignAutosave' : 'endlessAutosave';
-};
 
 function slotParam(ctx: AuthContext): SaveSlot {
   const parsed = saveSlotSchema.safeParse(ctx.params[0]);
@@ -69,7 +65,7 @@ export async function postTokenGain(ctx: AuthContext): Promise<Response> {
   const ticket = await openTicket(ctx.deps, body.runId, body.mode, 'any');
   if (!(await claimRun(ctx.deps.db, body.runId, user.id))) throw new HttpError(403, 'forbidden', 'This run belongs to another player');
   const playS = Math.min(body.playS, elapsedSeconds(ctx.deps, ticket));
-  if (!(await gainToken(ctx.deps.db, user.id, body.runId, body.kind, playS))) {
+  if (!(await gainToken(ctx.deps.db, user.id, body.runId, body.kind, playS, ctx.deps.now()))) {
     log('warning', 'token.gainRefused', { runId: body.runId, kind: body.kind, playS });
     throw new HttpError(422, 'implausible', 'No token gain allowed now');
   }

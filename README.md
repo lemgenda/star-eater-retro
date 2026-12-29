@@ -40,6 +40,797 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.130.1] - 2026-12-29
+
+#### Pathologies & Remediations (v0.130.1)
+
+- **[PATHOLOGY-NEW] Browser Gate Missed the Thrust Button of the Sandbox**
+  (`scripts/sandbox-site.ts`)
+  - **Symptom / Recognition**: one of two runs of the same commit stopped with
+    `page.waitForFunction: Timeout 30000ms exceeded` at the speed of the ship.
+  - **Root Cause**: two faults of the check. After the screen turns, the button
+    moves from y 319 to y 369, and a press between the two lands on the arena. A
+    ship that coasted to the upper edge before the second press reaches 45 px/s
+    at most, and the check waits for 50.
+  - **Remediation**: the check centres the ship before each turn, and `hover`
+    waits until the button rests.
+  - **Verification**: `npm run validate:browser`, "sandboxSite". Eight first
+    presses straight after the turn and eight after 1.5 s of flight all fly.
+
+### [v0.130.0] - 2026-12-29
+
+#### Features & Architecture (v0.130.0)
+
+- **[FEAT] Enemies: Large Campaign Levels Come in Two Groups**
+  (`js/modules/enemies/director.ts`, `data/progression.json`)
+  - **Mechanism**: `queuePopulation` lets every second enemy of a campaign level
+    enter `groups.after` seconds into play. In 24 test flights each, level 3 is
+    cleared 13 times (was 5), level 6 15 times (was 3), level 9 10 times (was 2)
+    and level 14 4 times (was 1).
+  - **Control Planes**: campaign levels.
+  - **Invariants & Config**: `groups` `{ "from": 5, "after": 20 }`. Levels of
+    fewer enemies, Survival and Santa Adventure are unchanged.
+  - **Status**: `ACTIVE`
+
+### [v0.129.0] - 2026-12-29
+
+#### Features & Architecture (v0.129.0)
+
+- **[FEAT] Data: Stronger Mini Bosses on Campaign Levels 7 and 11**
+  (`data/mini-bosses.json`)
+  - **Mechanism**: `hits` is 12 on level 7 (was 8) and 9 for each of the two
+    on level 11 (was 6). In 24 test flights each, level 7 takes 38 s (was 28)
+    and level 11 takes 48 s (was 35); the big boss of level 15 needs 20 bombs.
+  - **Control Planes**: campaign levels 7 and 11.
+  - **Invariants & Config**: attacks, rewards and points are unchanged. The
+    test pilot still wins all 24 flights; attacks of phase 2 made no
+    difference that could be measured, so they stay at phase 1.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.129.0)
+
+- **[PATHOLOGY-NEW] Long Names of Countries Were Cut in the Profile**
+  (`css/components/holo.css`)
+  - **Symptom / Recognition**: the browser gate found 48 names of English and
+    Croatian together cut in Retro, and 5 in Modern and Futuristic, such as
+    "South Georgia & South Sandwich Islands".
+  - **Root Cause**: `#profile-country` had the common width of a field, 188 px
+    for words; the longest name needs 380 px in Retro and 276 px elsewhere.
+  - **Remediation**: the box has a line of its own, and 8 px letters in Retro.
+  - **Verification**: `npm run validate:browser`, `cutChoices`.
+- **[PATHOLOGY-NEW] Browser Gate Read the Workbench Before Its Reset**
+  (`scripts/validate-browser.ts`)
+  - **Symptom / Recognition**: three "reset should" problems, although the reset
+    works.
+  - **Root Cause**: the answer of the question window arrives with its `close`
+    event, a moment after the press.
+  - **Remediation**: the gate waits for "Saved configuration reset".
+  - **Verification**: `npm run validate:browser`, the sandbox check.
+
+### [v0.128.20] - 2026-12-29
+
+#### Pathologies & Remediations (v0.128.20)
+
+- **[PATHOLOGY-NEW] Engine and Shield Time of the Campaign Was Not Counted**
+  (`js/modules/endless/ship-mastery.ts`, `js/modules/endless/survival.ts`)
+  - **Symptom / Recognition**: a player with hours of campaign had 0 of
+    18,000 seconds of thrust and 0 of 3,600 seconds of shield.
+  - **Root Cause**: `countThrust` and `survivalSystem` returned early outside
+    Survival, from the time when upgrades belonged to a Survival run. Since
+    v0.120.0 both modes count together.
+  - **Remediation**: both count in every mode during play. The campaign
+    still flies at base speed (`jetsMultiplier` is 1).
+  - **Verification**: `tests/unit/weapon-mastery.test.ts`, "counts thrust and
+    shield time of the campaign too".
+- **[PATHOLOGY-NEW] Hangar Did Not Say Why Progress Stood Still**
+  (`js/modules/ui/hangar-cards.ts`, `js/modules/ui/hangar-bay.ts`)
+  - **Symptom / Recognition**: the cards of the hangar stayed at 0 and said
+    "Campaign and Survival count together" for every part.
+  - **Root Cause**: two reasons for a standing value were not shown. A test
+    option of the staff (`adminPlay` in the settings) makes every run a
+    practice run, which is never counted; and hull and lasers grow in
+    Survival only, the lasers not before the Alien Laser.
+  - **Remediation**: `growthNote` writes what holds for the open part and
+    for this player on the card (`#bay-card-counts`). Counting is unchanged.
+  - **Verification**: `tests/dom/hangar-bay.test.ts`, "says why the values
+    of a part stand still"; a run in the browser with an account counted 3
+    shots, and 0 with the test option on.
+- **[PATHOLOGY-NEW] Browser Gate Looked for the Style on the Wrong Card**
+  (`scripts/pilot-portrait.ts`, `scripts/holo-windows.ts`)
+  - **Symptom / Recognition**: `npm run validate:browser` stopped after 30 s
+    at `#profile-style`, which was not visible.
+  - **Root Cause**: since v0.128.18 a Profile with a portrait is two cards
+    high at 1366 by 768; the gate never turned them.
+  - **Remediation**: `turnTo` presses the arrow until the field is on show.
+  - **Verification**: `scripts/validate-browser.ts`, step "pilot".
+
+### [v0.128.19] - 2026-12-29
+
+#### Features & Architecture (v0.128.19)
+
+- **[FEAT] Sandbox: One Design for All Four Pages**
+  (`sandbox/sandbox.css`, `sandbox/workbench.css`,
+  `sandbox/starship-sandbox.html`, `sandbox/showroom.html`,
+  `sandbox/difficulty.html`, `sandbox/sounds.html`)
+  - **Mechanism**: one stylesheet with one kind of slider, switch, list, button
+    and group; every page has the same head with links to the others. The ship
+    page has six tabs in place of eleven groups (`sandbox/tabs.ts`), with the
+    flight keys in a bar under the arena. A setting without effect now is not
+    shown (`sandbox/fitting-rows.ts`).
+  - **Control Planes**: `#tab-ship`, `#tab-upgrades`, `#tab-flight`,
+    `#tab-parts`, `#tab-test`, `#tab-save`.
+  - **Invariants & Config**: saved sessions, exported files and the setup for
+    all players keep their form; a file no longer names a mount style, and one
+    that does still opens. axe finds nothing on the four pages at 1366 x 900,
+    844 x 390 and 390 x 844.
+  - **Status**: `ACTIVE`
+- **[FEAT] Sandbox: Cards to Swipe on Phones**
+  (`sandbox/cards.ts`, `js/modules/ui/holo/wipe.ts`,
+  `js/modules/ui/holo/page-starts.ts`)
+  - **Mechanism**: `Cards` puts the rows of the groups on cards that fit the
+    screen. The wipe and the cut into cards are those of the game windows, moved
+    out of `holo-swipe.ts` and `holo-pager.ts`.
+  - **Control Planes**: a wipe, or the arrows of `.sb-turn`.
+  - **Invariants & Config**: only where the stylesheet hides what is too high
+    (900 px wide and less); a hint stays with its row.
+  - **Status**: `ACTIVE`
+- **[FEAT] Sandbox: Five More Parts of the Workbench Are Typed Modules**
+  (`sandbox/mount-editor.ts`, `sandbox/flight-settings.ts`,
+  `sandbox/test-settings.ts`, `sandbox/questions.ts`, `sandbox/tabs.ts`)
+  - **Mechanism**: mount points, flight, test settings, questions and tabs left
+    the script of the page, which has about 1,380 lines now.
+  - **Control Planes**: `sandbox/starship-sandbox.html`.
+  - **Invariants & Config**: `npm run lint:css` and `npm run validate:html` now
+    read the sandbox too.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.128.19)
+
+- **[PATHOLOGY-NEW] The Workbench Forgot Its Test Settings**
+  (`sandbox/starship-sandbox.html`)
+  - **Symptom / Recognition**: 24 settings of bots, obstacles, HUD and scene
+    were back at their defaults after a reload.
+  - **Root Cause**: only the exported configuration was written to the browser.
+  - **Remediation**: `TestSettings` keeps them under a key of its own; "Reset to
+    the game" clears them.
+  - **Verification**: `tests/dom/sandbox-page-parts.test.ts`, "are there again
+    after the page is opened anew".
+- **[PATHOLOGY-NEW] Shots Could Start at the Points of Another Style**
+  (`sandbox/starship-sandbox.html`)
+  - **Symptom / Recognition**: the list "Mount geometry style" stood apart from
+    the style on show.
+  - **Root Cause**: two controls held one fact.
+  - **Remediation**: the list is gone; `MountEditor.show` follows the style.
+  - **Verification**: `tests/dom/sandbox-mount-geometry.test.ts`.
+
+#### Boundaries & Negative Constraints (v0.128.19)
+
+- **[BOUNDARY] Sandbox: Lower Arena on a Sideways Phone**
+  (`scripts/sandbox-site.ts`)
+  - **Limitation**: at 844 x 390 the arena is 346 px high; the new head with the
+    links takes 44 px.
+  - **Enforcement**: the browser gate asks for 340 px there, 380 px upright.
+
+### [v0.128.18] - 2026-12-29
+
+#### Features & Architecture (v0.128.18)
+
+- **[FEAT] UI: Windows Turn Cards Instead of Scrolling**
+  (`js/modules/ui/holo/holo-cards.ts`, `js/modules/ui/holo/holo-swipe.ts`)
+  - **Mechanism**: `HoloCards` cuts a page that is higher than its window with
+    `pageStarts` and marks the parts out of sight with `data-off-card`. A
+    heading stays with its text, a message stands on every card, and a field
+    that is missing brings its card. `wipe` turns the cards or the list on show,
+    at their end the next tab.
+  - **Control Planes**: arrows in the head of every `dialog.holo`; a finger
+    sideways on a touch screen.
+  - **Invariants & Config**: a wipe goes 50 px or more, and twice as far sideways
+    as up or down; sliders, lists and text fields keep their own. Computers get
+    the arrows too. No slide with `body.reduced-motion`. Upright sheets keep
+    growing with their content.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.128.18)
+
+- **[PATHOLOGY-NEW] Start Window Cut Its Last Lines on Phones**
+  (`css/components/cockpit.css`, `css/components/cockpit-retro.css`)
+  - **Symptom / Recognition**: the note about public names was out of sight, by
+    up to 22 px in Modern; the campaign map of Retro was 26 px too high.
+  - **Root Cause**: rows of 44 px in a page of about 160 px, and level numbers
+    that broke into two lines in Retro.
+  - **Remediation**: rows of 32 px on phones, level numbers on one line.
+  - **Verification**: measured at 667 x 375, 740 x 360 and 844 x 390, in three
+    styles and two languages: nothing left to scroll.
+
+- **[PATHOLOGY-NEW] Tabs of Large Windows Did Not Fit**
+  (`css/components/holo.css`, `css/components/cockpit.css`)
+  - **Symptom / Recognition**: at 667 x 375 the column of High scores and Staff
+    tools was 352 px high in 313 px, so its last tab was cut.
+  - **Root Cause**: seven tabs of 44 px with their gaps are higher than a low
+    window, and the tabs could not shrink.
+  - **Remediation**: tabs shrink to 32 px at least when the column is full.
+  - **Verification**: `scripts/holo-windows.ts`, `scrolling`, opens every page of
+    every window at 667 x 375 in the browser gate;
+    `tests/dom/holo-cards.test.ts` covers cards and wipes.
+
+### [v0.128.17] - 2026-12-29
+
+#### Features & Architecture (v0.128.17)
+
+- **[FEAT] Docs: Audit of the Sandbox Pages**
+  (`docs/audits/02-visuals-vfx-responsive-audit.md`)
+  - **Mechanism**: all four pages measured and photographed at two sizes; a
+    script worked the 84 settings and 13 buttons of the workbench.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: five findings, V7 to V11, open until the owner
+    approves the new design.
+  - **Status**: `ACTIVE`
+
+### [v0.128.16] - 2026-12-29
+
+#### Features & Architecture (v0.128.16)
+
+- **[FEAT] Sandbox: Four Parts of the Workbench Are Typed Modules**
+  (`sandbox/beam-path.ts`, `sandbox/upgrade-sliders.ts`,
+  `sandbox/exact-values.ts`, `sandbox/weapon-choice.ts`)
+  - **Mechanism**: `beamEnd` finds the first bot or live obstacle of a beam,
+    `UpgradeSliders` builds and reads the upgrades, `ExactValues` keeps the
+    value of a file until its slider moves, and `WeaponChoice` holds the colour
+    and effect of each weapon. The page only calls them.
+  - **Control Planes**: `sandbox/starship-sandbox.html`.
+  - **Invariants & Config**: same defaults and the same saved session as before,
+    compared in Chrome with the old page.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.128.16)
+
+- **[PATHOLOGY-NEW] The Reports of the Audit Were Out of Date**
+  (`docs/audits/`, `docs/implementation-plan.md`)
+  - **Symptom / Recognition**: report 1 still said "C1 begun" after C1 was done,
+    and finding L4 stood only in the checklist.
+  - **Root Cause**: the state of each task was written in the report, the
+    checklist and the plan; only the checklist was kept.
+  - **Remediation**: the state stands in the checklist alone. The checklist also
+    has the new audit of the sandbox pages (owner).
+  - **Verification**: `tests/unit/audit-checklist.test.ts` compares the findings
+    and boxes of every report with the checklist.
+- **[PATHOLOGY-NEW] The Radar Lay on the Best Score**
+  (`css/components/music-display.css`)
+  - **Symptom / Recognition**: beside a wide field the gauges stood 70 px too
+    high; at 1280 x 720 the radar covered the best score in Modern and Retro.
+  - **Root Cause**: the room for the music display was set on `.game`, while
+    `hud-sides.css` sets it to 0 on `.game:has(> .hud[data-mode])`, which wins.
+  - **Remediation**: both rules name the same element.
+  - **Verification**: `scripts/validate-browser.ts`, `gaugesFit`, now also at
+    1280 x 720, reports parts of the HUD that cover each other.
+- **[PATHOLOGY-NEW] The Name of the Record Holder Left the Screen**
+  (`css/components/hud-sides.css`)
+  - **Symptom / Recognition**: a name of twelve letters ran out of the window in
+    Retro at 1280 x 720. In Modern the best score had no plate.
+  - **Root Cause**: only the tag of the player was fitted to the column. The
+    size `--plate` of Futuristic replaced the colour `--plate` of Modern.
+  - **Remediation**: the tag keeps to the column with smaller signs, a name of
+    very wide letters ends in dots, and the size is for Futuristic only.
+  - **Verification**: measured at seven sizes in three styles; the browser gate
+    now has a record holder with twelve letters.
+- **[PATHOLOGY-NEW] Dark Words on a Dark Button**
+  (`css/components/hud-futuristic.css`)
+  - **Symptom / Recognition**: "Play sideways" on an upright phone and
+    "Continue" on an untested device had a contrast of 1.53 in Futuristic.
+  - **Root Cause**: the plate of `.button` in Futuristic replaced the yellow of
+    `.turn-main` but not its dark text.
+  - **Remediation**: the main button keeps its yellow inside the steel frame.
+  - **Verification**: `scripts/validate-browser.ts`, `dialogsIn`, audits both
+    notices in every style with their buttons in use.
+
+### [v0.128.15] - 2026-12-29
+
+#### Pathologies & Remediations (v0.128.15)
+
+- **[PATHOLOGY-NEW] The Page of a Tester Squeezed "Ships in Survival"**
+  (`css/components/holo-parts.css`)
+  - **Symptom / Recognition**: with five ships flown, the name of the line
+    stood with one letter under the other, in all styles and at 1280 x 720 as
+    well as 667 x 375. Seen in pictures of the windows with long content.
+  - **Root Cause**: the second column of `.holo-facts` was `auto`, so a long
+    value took the whole width.
+  - **Remediation**: the name keeps at least 34 % and the value wraps.
+  - **Verification**: pictures of the page in Futuristic and Retro, before and
+    after; jsdom has no layout to test it with.
+- **[PATHOLOGY-NEW] A List That Failed to Load Kept the Rows of the Old One**
+  (`js/modules/ui/staff-feedback-view.ts`)
+  - **Symptom / Recognition**: "Beta team" was chosen, the server did not
+    answer, and the reports still stood under the error.
+  - **Root Cause**: the rows were replaced only after an answer.
+  - **Remediation**: a failure empties the list; the error stays.
+  - **Verification**: `tests/dom/tester-windows.test.ts`, "lists reports, marks
+    one as finished and counts a survey".
+- **[PATHOLOGY-NEW] A Tab Half out of Sight Stayed There When Pressed**
+  (`js/modules/ui/holo/holo-pages.ts`)
+  - **Symptom / Recognition**: at 667 x 375 the last tabs of High scores and
+    Staff tools are cut by the edge of the window, also when chosen.
+  - **Root Cause**: only the arrow keys moved the focus, which scrolls.
+  - **Remediation**: a chosen tab scrolls into view.
+  - **Verification**: `tests/dom/holo.test.ts`, "brings a tab that is half out
+    of sight into view".
+- **[PATHOLOGY-NEW] Long Numbers Without Separators, and Two Full Stops**
+  (`js/modules/ui/numbers.ts`, `js/modules/ui/strings-hr.ts`)
+  - **Symptom / Recognition**: the statistics, the score lists of Staff tools
+    and the best score of the start screen showed `1234567`, while High scores
+    showed `1,234,567`. An application read "28. prosinca 2026.." in Croatian.
+  - **Root Cause**: six places formatted numbers on their own and four did not;
+    a Croatian date brings its own full stop.
+  - **Remediation**: `formatNumber` moved to `js/modules/ui/numbers.ts`, and
+    all of them use it. The text has no full stop after the date.
+  - **Verification**: `tests/dom/stats-panel.test.ts`, "shows the numbers, masks
+    hidden badges and limits the showcase"; `tests/dom/staff-beta.test.ts`,
+    "writes the date once in Croatian, whose dates end with a full stop".
+
+### [v0.128.14] - 2026-12-29
+
+#### Features & Architecture (v0.128.14)
+
+- **[FEAT] App: Ranks and Sound Switches Have Their Own Modules**
+  (`js/modules/app/own-standing.ts`, `js/modules/ui/mute-buttons.ts`,
+  `js/main.ts`)
+  - **Mechanism**: `OwnStanding` tells the rank and role of whoever plays on
+    this device and whether the rewards of the campaign are theirs.
+    `MuteButtons` wires and shows the three sound buttons. `js/main.ts` went
+    from 882 to 861 lines.
+  - **Control Planes**: `#btn-mute`, `#console-mute-all`,
+    `#console-mute-music`; the key of `mute`.
+  - **Invariants & Config**: no change to the game. Tests:
+    `tests/unit/own-standing.test.ts`, `tests/dom/app-views.test.ts`.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.128.14)
+
+- **[PATHOLOGY-NEW] The Big Bosses of Survival Were Called Mini-Bosses**
+  (`js/modules/ui/strings-en.ts`, `js/modules/ui/strings-hr.ts`,
+  `manual.html`, `manual-hr.html`, `shared/survival-levels.ts`)
+  - **Symptom / Recognition**: the HUD named the next "Mini-boss" at level 90,
+    although mini bosses come at 80 and 85; the perk window and the manual did
+    the same, and the manual promised a checkpoint after "each mini-boss".
+  - **Root Cause**: the name is older than the real mini bosses (v0.123.0,
+    v0.124.0) and stayed in code, data and texts.
+  - **Remediation**: the HUD says "Next boss" ("Idući boss"), the texts "big
+    boss". Renamed: `isEndlessBossLevel`, `bossFirst`, `bossEvery`,
+    `bossRandomFrom`, `bossHpScale`, `bossCooldownDivisor` in
+    `data/progression.json`. No number changed.
+  - **Verification**: `tests/unit/text-hygiene.test.ts`, "calls the big bosses
+    of Survival no mini bosses: only they give a perk and a checkpoint".
+
+### [v0.128.13] - 2026-12-29
+
+#### Features & Architecture (v0.128.13)
+
+- **[FEAT] Audio: The Music of Mini Bosses Builds Up**
+  (`js/modules/audio/level-music.ts`)
+  - **Mechanism**: mini bosses have no phases, so their theme stayed on its
+    calmest layer. `LevelMusic` now passes the share of hull they have lost
+    together to `levelIntensity`. The hull of a fallen one counts as lost.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: the steps are those of a level, 30 % and 65 %
+    (`buildUp` in `data/music.json`), in Campaign and Survival. Big bosses
+    still follow their phases. Test: `tests/unit/level-music.test.ts`,
+    "builds up as mini bosses lose their hull together, for they have no
+    phases".
+  - **Status**: `ACTIVE`
+
+### [v0.128.12] - 2026-12-29
+
+#### Features & Architecture (v0.128.12)
+
+- **[FEAT] UI: An Arrow in the Select Boxes**
+  (`css/components/holo.css`)
+  - **Mechanism**: two triangles make the arrow in Modern and Futuristic, three
+    lines of 10, 6 and 2 px the stepped one of Retro. It replaces a line of
+    10 x 2 px that did not say that a list opens.
+  - **Control Planes**: every `.holo-row > select`, such as `#report-kind`.
+  - **Invariants & Config**: colour `--holo-line`; no picture is loaded. Chosen
+    by the owner on 2026-12-29.
+  - **Status**: `ACTIVE`
+
+### [v0.128.11] - 2026-12-29
+
+#### Features & Architecture (v0.128.11)
+
+- **[FEAT] Docs: One Checklist for the Final Audit**
+  (`docs/audits/checklist.md`,
+  `docs/audits/02-visuals-vfx-responsive-audit.md`,
+  `docs/audits/03-audio-sfx-music-audit.md`,
+  `docs/audits/05-test-coverage-qa-audit.md`)
+  - **Mechanism**: every task of the audit prompts and every finding of the
+    audits with its state, and the reports about looks, sound and tests.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: section 8 of `docs/implementation-plan.md` links
+    to it; a box is ticked only when the work is done and tested.
+  - **Status**: `ACTIVE`
+- **[FEAT] App: Tests for Five Modules Without Any**
+  (`tests/dom/tester-desk.test.ts`, `tests/dom/santa-door.test.ts`,
+  `tests/dom/scene-setup.test.ts`, `tests/dom/fatal-error.test.ts`,
+  `tests/unit/santa-api.test.ts`)
+  - **Mechanism**: the real clients talk to `FakeBackend`. `status` of
+    `SantaAdventure`, which nothing called, is gone.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: the clock of the Santa tests stands inside the
+    event (`SANTA_2026.startsAt`).
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.128.11)
+
+- **[PATHOLOGY-NEW] The Reason Why a Santa Run Stopped Was Lost**
+  (`js/modules/ui/santa-invitation.ts`)
+  - **Symptom / Recognition**: after another device took a run over, the
+    window said only "The server could not be reached".
+  - **Root Cause**: a failed request for the standing of the day replaced the
+    whole message, the reason included.
+  - **Remediation**: `reasoned` puts the reason before every text of the
+    window.
+  - **Verification**: `tests/dom/santa-door.test.ts`, "leaves the run and
+    keeps the reason on show, even when the server is gone next".
+- **[PATHOLOGY-NEW] Select Boxes of Retro Cut Their Words**
+  (`css/components/holo.css`, `scripts/holo-windows.ts`)
+  - **Symptom / Recognition**: "Something does no.." under "Report a
+    problem"; 10 choices in English and 8 in Croatian were cut in
+    `#report-kind`, `#staff-feedback-list` and `#staff-rank`.
+  - **Root Cause**: the boxes are 210 px wide in every style, and the
+    letters of Retro need up to 280 px.
+  - **Remediation**: these three are 320 px wide in Retro.
+  - **Verification**: `cutChoices` in the browser gate (`layoutFits`), which
+    counted 10 and 8 before the fix and none after it.
+
+### [v0.128.10] - 2026-12-29
+
+#### Features & Architecture (v0.128.10)
+
+- **[FEAT] App: The Start of a Run Has Its Own Module**
+  (`js/modules/app/run-starter.ts`, `js/main.ts`)
+  - **Mechanism**: `RunStarter.play` takes what the start screen answered and
+    begins a mode, a saved game or Santa Adventure. It was a function in
+    `js/main.ts`, which went from 905 to 882 lines. The game plays as before.
+  - **Control Planes**: `#dlg-intro`, and "Play again" at the end of a run.
+  - **Invariants & Config**: options for admins count only for accounts with the
+    right; a lent ship and numbers on test leave the stored Survival run alone.
+    `tests/unit/run-starter.test.ts` has nine tests; there were none before.
+  - **Status**: `ACTIVE`
+
+### [v0.128.9] - 2026-12-29
+
+#### Pathologies & Remediations (v0.128.9)
+
+- **[PATHOLOGY-NEW] Sliders of the Sandbox Ignored the Arrow Keys**
+  (`sandbox/flight-keys.ts`, `sandbox/starship-sandbox.html`)
+  - **Symptom / Recognition**: the arrow keys flew the ship while a slider had
+    the focus, and Space did not tick a box.
+  - **Root Cause**: the page called `preventDefault` for these keys whatever had
+    the focus; only buttons were left out.
+  - **Remediation**: `connectFlightKeys` leaves each control the keys that work
+    it. All other keys still fly the ship.
+  - **Verification**: `tests/dom/sandbox-flight-keys.test.ts`, "the keyboard of
+    the sandbox".
+- **[PATHOLOGY-NEW] Held Keys Never Ended in the Sandbox**
+  (`sandbox/flight-keys.ts`)
+  - **Symptom / Recognition**: after a change of window with a key held, the
+    ship flew on by itself.
+  - **Root Cause**: the other window got the `keyup`.
+  - **Remediation**: `blur` lets go of every held key.
+  - **Verification**: `tests/dom/sandbox-flight-keys.test.ts`, "lets go of every
+    held key when the window loses the keyboard".
+- **[PATHOLOGY-NEW] An Older Style Could Replace a Newer One**
+  (`js/modules/render/sprite-cache.ts`, `sandbox/showroom.ts`)
+  - **Symptom / Recognition**: with two loads at once, the art that arrived last
+    was shown, not the art that was asked for last. In the game
+    `StylePresenter` loads one style after another, so only the sandbox could
+    show it.
+  - **Root Cause**: `SpriteCache.load` did not know of a newer call.
+  - **Remediation**: a load drops its art when a newer one was asked for.
+  - **Verification**: `tests/dom/presentation-styles.test.ts`, "ends on the
+    newer one, even when the older one arrives last".
+
+#### Features & Architecture (v0.128.9)
+
+- **[FEAT] Sandbox: Copies Replaced by One Source**
+  (`sandbox/weapon-numbers.ts`, `sandbox/saved-versions.ts`,
+  `sandbox/save-file.ts`)
+  - **Mechanism**: `beamTrackRanks` reads the milestones of the beam from the
+    data of the game; the workbench had them as numbers. The panels that publish
+    a setup and the difficulty share their words, and three downloads share
+    `saveFile`.
+  - **Control Planes**: the workbench and difficulty pages of the sandbox.
+  - **Invariants & Config**: `data/arsenal.json`. The unused text `touch.stick`
+    is gone from both languages.
+  - **Status**: `ACTIVE`
+
+### [v0.128.8] - 2026-12-29
+
+#### Pathologies & Remediations (v0.128.8)
+
+- **[PATHOLOGY-NEW] Finished Changes Answered With an Error**
+  (`server/leaderboard/src/routes/account-context.ts`,
+  `server/leaderboard/src/accounts/email.ts`)
+  - **Symptom / Recognition**: with the mail server down, a new password, a new
+    address and a deleted account answered 500, although the change was stored.
+  - **Root Cause**: the notice after the change was sent without a catch, and a
+    lost connection was not an `EmailSendError`.
+  - **Remediation**: `sendNotice` logs `accounts.noticeFailed` and goes on; both
+    senders turn every failure into an `EmailSendError`.
+  - **Verification**: `server/leaderboard/test/audit-worker.test.ts`, "a mail
+    server that is down".
+- **[PATHOLOGY-NEW] Beta Application Left Behind by a New Address**
+  (`server/leaderboard/src/accounts/users.ts`)
+  - **Symptom / Recognition**: the application was missing in the export and
+    stayed when the account was deleted.
+  - **Root Cause**: it is found by the hash of the address, which `changeEmail`
+    changed in `users` only.
+  - **Remediation**: `changeEmail` moves the application in the same batch.
+  - **Verification**: `server/leaderboard/test/audit-worker.test.ts`, "takes the
+    beta application along".
+- **[PATHOLOGY-NEW] Links Outlived the Password They Were Asked With**
+  (`server/leaderboard/src/accounts/email-tokens.ts`)
+  - **Symptom / Recognition**: a link that changes the address still worked
+    after the password was changed.
+  - **Root Cause**: a new password ended the sessions, but not the open links.
+  - **Remediation**: `dropEmailTokens` after a new password, a reset and a new
+    address.
+  - **Verification**: `server/leaderboard/test/audit-worker.test.ts`, "links
+    sent before".
+- **[PATHOLOGY-NEW] Scores That a Ban Did Not Reach**
+  (`server/leaderboard/src/routes/submit-score.ts`)
+  - **Symptom / Recognition**: a player banned during a run could still put its
+    score on the board, and a campaign run that went on into Survival had no
+    player.
+  - **Root Cause**: the status of the account was not read, and only the player
+    of the ticket was stored.
+  - **Remediation**: only active accounts send scores (403 `forbidden`), and the
+    score keeps the signed-in player.
+  - **Verification**: `server/leaderboard/test/audit-worker.test.ts`, "scores".
+- **[PATHOLOGY-NEW] Tokens From Continuing the Same Save**
+  (`server/leaderboard/src/accounts/tokens.ts`)
+  - **Symptom / Recognition**: six continues of one save of ten minutes gave six
+    Save Tokens.
+  - **Root Cause**: a new run starts with no gains, but with the play time of
+    its save.
+  - **Remediation**: all runs of a player in the last 24 hours share one
+    allowance.
+  - **Verification**: `server/leaderboard/test/audit-worker.test.ts`, "come no
+    faster when the same save is continued again and again".
+- **[PATHOLOGY-NEW] Two Requests That Ended in an Internal Error**
+  (`server/leaderboard/src/routes/profile.ts`,
+  `server/leaderboard/src/accounts/account-deletion.ts`)
+  - **Symptom / Recognition**: `GET /profiles/%E0%A4%A` answered 500, and the
+    daily job could stop at a deleted moderator who had banned a deleted player.
+  - **Root Cause**: `decodeURIComponent` throws on broken text; bans were
+    deleted after the consents, which freed one more account too late.
+  - **Remediation**: such a name answers 404; bans go first.
+  - **Verification**: `server/leaderboard/test/audit-worker.test.ts`, "public
+    profiles" and "the daily job".
+
+### [v0.128.7] - 2026-12-29
+
+#### Features & Architecture (v0.128.7)
+
+- **[FEAT] App: Fixtures of the Browser Gate in Their Own Module**
+  (`js/modules/app/browser-fixtures.ts`, `js/main.ts`)
+  - **Mechanism**: `installBrowserFixtures` takes over what `boot` did itself,
+    word for word. `js/main.ts` has 905 lines instead of 1,037.
+  - **Control Planes**: `window.__STAR_EATER_TEST__`, only in the browser-test
+    build.
+  - **Invariants & Config**: the published site has no such hook.
+  - **Status**: `ACTIVE`
+
+### [v0.128.6] - 2026-12-29
+
+#### Features & Architecture (v0.128.6)
+
+- **[FEAT] Shared: One Home for Small Copies**
+  (`shared/durations.ts`, `js/modules/ui/dates.ts`,
+  `js/modules/scenes/film-rules.ts`)
+  - **Mechanism**: the lengths of a minute, an hour and a day, the format of
+    dates and of names of countries, the keys that skip a film and the answer
+    for an expired link each had two to seven copies.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: no value and no text changed.
+    `tests/unit/film-rules.test.ts`.
+  - **Status**: `ACTIVE`
+- **[FEAT] Docs: Android App and Wingmen After Version 1.0**
+  (`docs/implementation-plan.md`)
+  - **Mechanism**: both decided by the owner on 2026-12-29.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: no code changed.
+  - **Status**: `INACTIVE (Unwired)`
+
+### [v0.128.5] - 2026-12-29
+
+#### Features & Architecture (v0.128.5)
+
+- **[FEAT] Docs: Plan for Wingmen**
+  (`docs/implementation-plan.md`)
+  - **Mechanism**: section 9 records the three roles the owner asked for, the
+    open decisions and the order of work.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: no code changed.
+  - **Status**: `INACTIVE (Unwired)`
+
+### [v0.128.4] - 2026-12-29
+
+#### Features & Architecture (v0.128.4)
+
+- **[FEAT] Shared: One Home for Rules That Existed Twice**
+  (`shared/survival-levels.ts`, `shared/save-rights.ts`,
+  `js/modules/world/in-play.ts`)
+  - **Mechanism**: the end of the campaign, the boss levels of Survival and
+    the most bosses of a level were written in `level-planner.ts` and again in
+    `shared/score-bounds.ts`; the right of a save slot in the game and in the
+    Worker; the check whether the fight is on in nine modules. Each has one
+    function now.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: no rule and no number changed.
+    `tests/unit/shared-rules.test.ts`.
+  - **Status**: `ACTIVE`
+
+### [v0.128.3] - 2026-12-29
+
+#### Features & Architecture (v0.128.3)
+
+- **[FEAT] App: Recording With F8 Only on the Development Server**
+  (`js/modules/app/training-tools.ts`, `js/main.ts`)
+  - **Mechanism**: `TrainingTools` holds the recorder (F8) and the autopilot
+    (F9). `main.ts` builds it only where `import.meta.env.DEV` is true. Until now
+    F8 also started a hidden, growing recording for players of the website.
+  - **Control Planes**: F8 and F9 and `window.__starEaterAi`, all on the
+    development server. Beta testers keep their recording button.
+  - **Invariants & Config**: the format of the recording is unchanged.
+    `tests/unit/training-tools.test.ts` holds the rule.
+  - **Status**: `ACTIVE`
+
+### [v0.128.2] - 2026-12-29
+
+#### Features & Architecture (v0.128.2)
+
+- **[FEAT] Docs: First Report of the Code Audit**
+  (`docs/audits/01-code-architecture-audit.md`)
+  - **Mechanism**: seven findings (C1 to C7), one question for the owner (Q1),
+    what was cleared, the order of work and what is still open.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: no code changed.
+  - **Status**: `ACTIVE`
+
+### [v0.128.1] - 2026-12-29
+
+#### Pathologies & Remediations (v0.128.1)
+
+- **[PATHOLOGY-NEW] A Damaged Santa Save Stopped the Start**
+  (`js/modules/app/santa-adventure.ts`, `js/modules/saves/run-snapshot.ts`)
+  - **Symptom / Recognition**: found by reading: a stored Santa run with broken
+    JSON threw a `SyntaxError` out of `begin` instead of starting over.
+  - **Root Cause**: `readSave` checked the shape of the snapshot, but called
+    `JSON.parse` without handling its error.
+  - **Remediation**: `parseSnapshot` handles both and logs `saves.damaged`.
+    Santa Adventure and the saved games of the account use it.
+  - **Verification**: `tests/unit/santa-visit.test.ts`, "starts over with the
+    lives and Presents kept when the stored run is damaged".
+
+### [v0.128.0] - 2026-12-29
+
+#### Features & Architecture (v0.128.0)
+
+- **[FEAT] Data: Rear Jets Reach 2 Times the Speed**
+  (`data/arsenal.json`)
+  - **Mechanism**: `rearJets.stats.speed.best` is 2 instead of 3, so the ship
+    stays steerable when fully upgraded (owner, 2026-12-29). Every rank follows
+    the same curve; the seconds of thrust a player has flown are kept.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: goal 18,000 s of thrust, Survival only. Santa
+    Adventure keeps its limit of 1.5 (`santaMax`).
+  - **Status**: `ACTIVE`
+
+### [v0.127.0] - 2026-12-29
+
+#### Features & Architecture (v0.127.0)
+
+- **[FEAT] UI: Back to the Last Checkpoint From the Start Screen**
+  (`js/modules/ui/mode-launcher.ts`, `js/modules/ui/start-options.ts`,
+  `js/modules/saves/run-snapshot.ts`)
+  - **Mechanism**: `atCheckpoint` turns the stored Survival run into the same
+    run at its latest checkpoint: that level and score, a whole ship, a full
+    magazine and energy cell. `restoreRun` takes off what does not fit.
+  - **Control Planes**: `#intro-endless`, answer `checkpoint` in the window that
+    follows, with a warning that names the level given up.
+  - **Invariants & Config**: offered only above `endless.startLevel` and only
+    when the run is past the checkpoint. Perks and upgrades stay; it counts one
+    continue. Nothing new is stored and the server is unchanged.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.127.0)
+
+- **[PATHOLOGY-NEW] An Old Save Set the Shield Back**
+  (`js/modules/endless/components.ts`)
+  - **Symptom / Recognition**: loading a save made before the shield grew gave a
+    shield of 50 instead of 500 when the size came from Shield Upgrades.
+  - **Root Cause**: `fitComponents` compared hull and capacities of the save
+    with the hangar profile, but not `shieldMax` and `shieldRegen`.
+  - **Remediation**: it takes the larger value for the shield too.
+  - **Verification**: `tests/unit/endless-run.test.ts`, "loads an old save
+    without setting back the shield, the hull or a capacity".
+
+### [v0.126.0] - 2026-12-29
+
+#### Features & Architecture (v0.126.0)
+
+- **[FEAT] Collectables: Supplies That Grow With the Ship in Survival**
+  (`js/modules/endless/supplies.ts`,
+  `js/modules/collectables/pickup-effects.ts`)
+  - **Mechanism**: `supplyAmount` returns the fixed amount or a share of the
+    maximum, whichever is higher. A full ship gets 100 hull, 50 bullets and 250
+    energy instead of 30, 5 and 50; a new ship gets what it got before.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `supplyShares` in `data/endless.json`
+    (`weldingSet` 0.1, `bulletPack` 0.05, `batteryPack` 0.05). The campaign and
+    Santa Adventure keep the fixed amounts.
+  - **Status**: `ACTIVE`
+
+### [v0.125.4] - 2026-12-29
+
+#### Pathologies & Remediations (v0.125.4)
+
+- **[PATHOLOGY-NEW] Empty Gun After "Continue"**
+  (`js/modules/progression/level-flow.ts`)
+  - **Symptom / Recognition**: a Survival run lost with 0 bullets went on from
+    its checkpoint with 0 bullets, a full hull and full energy.
+  - **Root Cause**: `continueFromCheckpoint` fitted the hull and the energy cell
+    again, but not the magazine.
+  - **Remediation**: it calls `restoreStoredMagazine` as `enterEndless` does.
+    Section 13.1 of the specification names what is filled.
+  - **Verification**: `tests/unit/progression.test.ts`, "continues with a full
+    magazine and a full energy cell"; it failed before the fix with 0 of 50.
+
+### [v0.125.3] - 2026-12-29
+
+#### Pathologies & Remediations (v0.125.3)
+
+- **[PATHOLOGY-NEW] The Scrollbar Broke a Word in Staff Tools**
+  (`css/components/holo.css`)
+  - **Symptom / Recognition**: the last letter of "Applications" stood on a line
+    of its own, beside a grey scrollbar.
+  - **Root Cause**: with seven entries the list scrolls. The scrollbar took its
+    room from the buttons, whose words could break anywhere.
+  - **Remediation**: the slim scrollbar has a place of its own and the colour of
+    the window, the column is at least as wide as its longest word, and words
+    stay whole. The pages of every window get the same scrollbar.
+  - **Verification**: measured in Chromium with visible scrollbars, in the three
+    styles, in English and Croatian: no word is cut or broken.
+
+### [v0.125.2] - 2026-12-29
+
+#### Features & Architecture (v0.125.2)
+
+- **[FEAT] UI: No Install Offer Inside the App**
+  (`js/modules/app/install-source.ts`, `js/above-the-fold.ts`)
+  - **Mechanism**: the boot script asks once, before the game goes full screen by
+    itself, whether the page runs in the display mode of an app. `InstallSource`
+    then has no way to install, whatever the browser offers.
+  - **Control Planes**: `#dlg-install`, `#set-install-open`.
+  - **Invariants & Config**: `InstallDevice.installed`. The address the visitor
+    came from is not used: links opened from other apps look the same.
+  - **Status**: `ACTIVE`
+- **[FEAT] Docs: Draft of the Store Page**
+  (`docs/android-store.md`)
+  - **Mechanism**: texts in English and Croatian, answers for data safety, age
+    rating and audience, and what the owner decides.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: 80 characters for the short description, 4,000 for
+    the full one.
+  - **Status**: `INACTIVE (Unwired)`
+- **[FEAT] Docs: How to Delete an Account**
+  (`legal.html`, `legal-hr.html`)
+  - **Mechanism**: a section of its own with the steps, the way for players who
+    cannot sign in, and what is deleted, when, and what stays.
+  - **Control Planes**: `legal.html#delete-account`,
+    `legal-hr.html#delete-account`.
+  - **Invariants & Config**: the same facts as in the section about rights.
+  - **Status**: `ACTIVE`
+
 ### [v0.125.1] - 2026-12-29
 
 #### Pathologies & Remediations (v0.125.1)

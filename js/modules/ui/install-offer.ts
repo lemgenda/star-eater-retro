@@ -12,8 +12,9 @@ import type { StoragePort } from '../persistence/storage-port.ts';
 import { byId } from './dom.ts';
 import type { ModalController } from './modal-controller.ts';
 import { startFree } from './start-free.ts';
+import { DAY_MS } from '../../../shared/durations.ts';
 
-export const INSTALL_REST_MS = 30 * 24 * 60 * 60 * 1000;
+export const INSTALL_REST_MS = 30 * DAY_MS;
 
 export interface InstallOfferOptions {
   readonly source: Pick<InstallSource, 'way' | 'install' | 'onChange'>;

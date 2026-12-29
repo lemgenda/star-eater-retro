@@ -1,5 +1,5 @@
 /**
- * The run perk choice at the start of Endless Mode and after a mini-boss
+ * The run perk choice at the start of Endless Mode and after a big boss
  * (design Section 8). Shows the
  * offered perks as cards with their effect and how often each was
  * picked, out of how often it can be; the dialog cannot be dismissed
@@ -15,7 +15,7 @@ import type { ModalController } from './modal-controller.ts';
 
 const isPerkId = (value: string): value is PerkId => value in PERK_TEXT;
 
-const NOTE: Readonly<Record<PerkOfferReason, StringKey>> = { endlessStart: 'perk.noteStart', miniBoss: 'perk.note' };
+const NOTE: Readonly<Record<PerkOfferReason, StringKey>> = { endlessStart: 'perk.noteStart', boss: 'perk.note' };
 
 export class PerkModal {
   readonly dialog = byId('dlg-perk', HTMLDialogElement);

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { ionPulseStats } from '../../js/modules/powerups/power-stats.ts';
 import { beamStats, blasterStats, wingBeamStats } from '../../js/modules/weapons/weapon-stats.ts';
 import type { World } from '../../js/modules/world/types.ts';
-import { beamNumbers, blasterNumbers, pulseNumbers } from '../../sandbox/weapon-numbers.ts';
+import { beamNumbers, beamTrackRanks, blasterNumbers, pulseNumbers } from '../../sandbox/weapon-numbers.ts';
 import { SLIDERS } from '../helpers/sandbox.ts';
 import { config, newWorld } from '../helpers/world.ts';
 
@@ -31,6 +31,14 @@ describe('weapon numbers of the sandbox', () => {
   it('puts a middle step where its rank begins', () => {
     const { milestone } = config().arsenal.noseBeam.stats.width;
     expect(beamNumbers(SLIDERS.middle).width).toBeCloseTo(beamStats(survival(milestone / 2)).width);
+  });
+
+  it.each([
+    [1, { energyUse: 2, cooldown: 1, overheatChance: 2, duration: 1 }],
+    [5, { energyUse: 10, cooldown: 8, overheatChance: 10, duration: 7 }],
+    [10, { energyUse: 10, cooldown: 10, overheatChance: 10, duration: 10 }],
+  ])('ranks every part of the beam by the energy that damage step %i takes', (beamDmg, ranks) => {
+    expect(beamTrackRanks({ ...SLIDERS.start, beamDmg, beamWidth: 3 })).toEqual({ damagePerSecond: beamDmg, width: 3, range: 1, reachSpeed: 1, ...ranks });
   });
 
   it('adds the barrels at the ranks of the game', () => {

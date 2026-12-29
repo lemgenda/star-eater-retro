@@ -20,6 +20,7 @@ import { PilotPortrait } from './pilot-portrait.ts';
 import { PilotApi } from '../accounts/pilot-api.ts';
 import type { VisualStyleId } from '../../../shared/visual-styles.ts';
 import { detach } from '../core/detach.ts';
+import { dateText, dateTimeText } from './dates.ts';
 
 export interface ProfileDialogOptions {
   readonly api: AccountsApi;
@@ -39,12 +40,6 @@ export interface ProfileDialogOptions {
   /** A new pilot was paid for; so many Pilot Change Tokens are left. */
   readonly onPilotToken?: (left: number) => void;
 }
-
-const formatDate = (ms: number): string =>
-  new Intl.DateTimeFormat(getLocale(), { dateStyle: 'medium' }).format(new Date(ms));
-
-const formatDateTime = (ms: number): string =>
-  new Intl.DateTimeFormat(getLocale(), { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(ms));
 
 /** Without "I would rather not say", which the empty choice already is. */
 const OFFERED_GENDERS = GENDERS.filter((gender) => gender !== 'unsaid');
@@ -116,7 +111,7 @@ export class ProfileDialog {
     setText(byId('profile-email', HTMLElement), profile.email);
     setText(
       byId('profile-meta', HTMLElement),
-      t('profile.meta', { tier: t(`auth.tier.${profile.tier}`), date: formatDate(profile.joinedAt) }),
+      t('profile.meta', { tier: t(`auth.tier.${profile.tier}`), date: dateText(profile.joinedAt) }),
     );
     const nickname = input('profile-nickname');
     nickname.value = profile.nickname;
@@ -125,7 +120,7 @@ export class ProfileDialog {
       byId('profile-nickname-hint', HTMLElement),
       profile.nicknameChangeAt === null
         ? t('profile.nicknameRule')
-        : t('profile.nicknameWait', { date: formatDate(profile.nicknameChangeAt) }),
+        : t('profile.nicknameWait', { date: dateText(profile.nicknameChangeAt) }),
     );
     this.#country.value = profile.country ?? '';
     input('profile-public').checked = profile.public;
@@ -163,7 +158,7 @@ export class ProfileDialog {
       browser !== null && system !== null
         ? t('profile.deviceOn', { browser, system })
         : (browser ?? system ?? t('profile.unknownDevice'));
-    setText(label, `${session.current ? `${t('profile.thisDevice')}: ` : ''}${device}. ${t('profile.lastSeen', { date: formatDateTime(session.lastSeen) })}`);
+    setText(label, `${session.current ? `${t('profile.thisDevice')}: ` : ''}${device}. ${t('profile.lastSeen', { date: dateTimeText(session.lastSeen) })}`);
     item.append(label);
     if (!session.current) {
       const end = document.createElement('button');

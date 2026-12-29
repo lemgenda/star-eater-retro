@@ -6,7 +6,7 @@
  * dot-stuffing and no 8-bit transport is assumed.
  */
 import { log } from '../services/log.ts';
-import { EmailSendError, type EmailMessage, type EmailSender } from './email.ts';
+import { EmailSendError, sendError, type EmailMessage, type EmailSender } from './email.ts';
 
 export interface SmtpSocket {
   readonly readable: ReadableStream<Uint8Array>;
@@ -162,6 +162,8 @@ export class SmtpSender implements EmailSender {
       await step('data', 'DATA\r\n', [354]);
       await step('message', smtpPayload(message, this.#config.from, this.#clock), [250]);
       await writer.write(encoder.encode('QUIT\r\n'));
+    } catch (error) {
+      throw sendError(error);
     } finally {
       writer.releaseLock();
       reader.release();

@@ -8,11 +8,13 @@ import { browserStorage } from '../js/modules/persistence/storage-port.ts';
 import { STORAGE_KEYS } from '../js/modules/persistence/storage-keys.ts';
 import { byId } from '../js/modules/ui/dom.ts';
 import { difficultySettingsSchema, type DifficultyNumbers } from '../shared/difficulty-settings.ts';
+import { Cards } from './cards.ts';
 import { DifficultyChart, LINES } from './difficulty-chart.ts';
 import { changedKeys, DifficultyFields, withNumber } from './difficulty-fields.ts';
 import { enemiesByThreat, nextLevels, PLAYERS, threatByLevel } from './difficulty-forecast.ts';
 import { DifficultyPublisher } from './difficulty-publisher.ts';
 import { element, tableRow } from './elements.ts';
+import { Questions } from './questions.ts';
 
 /** The forecast waits this long after the last move of a slider. */
 const PAUSE_MS = 60;
@@ -34,7 +36,7 @@ const player = byId('difficulty-player', HTMLSelectElement);
 const start = byId('difficulty-start', HTMLInputElement);
 const from = byId('difficulty-from', HTMLInputElement);
 const text = byId('difficulty-text', HTMLTextAreaElement);
-const ask = byId('difficulty-ask', HTMLDialogElement);
+const questions = new Questions(document.body);
 const chart = new DifficultyChart(byId('difficulty-chart', HTMLElement), byId('difficulty-read', HTMLElement));
 
 const say = (message: string): void => {
@@ -96,18 +98,6 @@ function show(): void {
   if (fits) waiting = window.setTimeout(showForecast, PAUSE_MS);
 }
 
-function confirmed(question: string, detail: string): Promise<boolean> {
-  byId('difficulty-ask-title', HTMLElement).textContent = question;
-  byId('difficulty-ask-text', HTMLElement).textContent = detail;
-  ask.returnValue = '';
-  ask.showModal();
-  return new Promise((resolve) => {
-    ask.addEventListener('close', () => {
-      resolve(ask.returnValue === 'yes');
-    }, { once: true });
-  });
-}
-
 const fields = new DifficultyFields(byId('difficulty-fields', HTMLElement), (key, value) => {
   numbers = withNumber(numbers, key, value ?? published[key]);
   show();
@@ -120,7 +110,7 @@ const publisher =
     : new DifficultyPublisher({
         api: new DifficultyApi(new ApiTransport(url)),
         list: byId('difficulty-versions', HTMLElement),
-        confirm: confirmed,
+        confirm: (question, detail) => questions.ask(question, detail),
         say,
         published(settings) {
           published = settings?.numbers ?? factory;
@@ -185,4 +175,5 @@ function parsed(json: string): unknown {
 
 byId('difficulty-off', HTMLElement).hidden = config.difficulty.active;
 show();
+new Cards(byId('difficulty-cards', HTMLElement));
 if (publisher !== null) detach(publisher.load(), 'sandbox.difficultyRejected');

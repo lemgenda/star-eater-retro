@@ -32,6 +32,11 @@ export async function issueEmailToken(
   return secret;
 }
 
+/** Links that wait for the player stop working once the password or the address behind them changed. */
+export async function dropEmailTokens(db: SqlDatabase, userId: string): Promise<void> {
+  await db.prepare('DELETE FROM email_tokens WHERE user_id = ? AND used_at IS NULL').bind(userId).run();
+}
+
 /** The account behind a live link, without using it up (the reset form's salt). */
 export async function peekEmailToken(
   db: SqlDatabase,

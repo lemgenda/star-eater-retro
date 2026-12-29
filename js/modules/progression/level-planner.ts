@@ -1,4 +1,5 @@
 /** Builds the plan for a level (spec Sections 11 and 13). Pure and seeded. */
+import { isSurvivalBossLevel, lastCampaignLevel, mostSurvivalBosses } from '../../../shared/survival-levels.ts';
 import { enemyByIndex, type GameConfig } from '../config/game-config.ts';
 import type { MiniBossLevel } from '../config/mini-boss-schema.ts';
 import type { BossId, EnemyTypeId, TierDef } from '../config/schemas.ts';
@@ -8,8 +9,7 @@ import type { LevelPlan, LevelPopulation, LevelScaling, Mission } from '../world
 
 const NO_SCALING: LevelScaling = { speed: 1, cooldown: 1, hpScale: 1, points: 1 };
 
-export const campaignEnd = (config: GameConfig): number =>
-  config.progression.endless.startLevel - 1;
+export const campaignEnd = (config: GameConfig): number => lastCampaignLevel(config.progression.endless);
 
 export function bossForLevel(config: GameConfig, level: number): BossId | null {
   return config.progression.bossLevels.find((b) => b.level === level)?.boss ?? null;
@@ -19,16 +19,13 @@ export function bossForLevel(config: GameConfig, level: number): BossId | null {
 export const campaignMiniBoss = (config: GameConfig, level: number): MiniBossLevel | null =>
   config.miniBosses.levels.find((m) => m.level === level) ?? null;
 
-export function isMiniBossLevel(config: GameConfig, level: number): boolean {
-  const e = config.progression.endless;
-  return level >= e.miniBossFirst && (level - e.miniBossFirst) % e.miniBossEvery === 0;
-}
+export const isEndlessBossLevel = (config: GameConfig, level: number): boolean => isSurvivalBossLevel(config.progression.endless, level);
 
-/** The first mini-boss level at or after `level` (Endless cadence, HUD milestone). */
-export function nextMiniBossLevel(config: GameConfig, level: number): number {
+/** The first big boss level at or after `level` (Endless cadence, HUD milestone). */
+export function nextEndlessBossLevel(config: GameConfig, level: number): number {
   const e = config.progression.endless;
-  if (level <= e.miniBossFirst) return e.miniBossFirst;
-  return e.miniBossFirst + Math.ceil((level - e.miniBossFirst) / e.miniBossEvery) * e.miniBossEvery;
+  if (level <= e.bossFirst) return e.bossFirst;
+  return e.bossFirst + Math.ceil((level - e.bossFirst) / e.bossEvery) * e.bossEvery;
 }
 
 /**
@@ -109,14 +106,13 @@ function merge(parts: readonly LevelPopulation[]): LevelPopulation[] {
 }
 
 /** The most bosses a boss level may have. */
-export const mostBosses = (config: GameConfig, level: number): number =>
-  Math.max(1, ...config.progression.endless.bossCounts.filter((c) => level >= c.fromLevel).map((c) => c.max));
+export const mostBosses = (config: GameConfig, level: number): number => mostSurvivalBosses(config.progression.endless, level);
 
 function endlessBosses(config: GameConfig, level: number, rng: Rng): BossId[] {
   const e = config.progression.endless;
   const order = config.bossOrder.map((b) => b.id);
-  const index = (level - e.miniBossFirst) / e.miniBossEvery;
-  if (level < e.miniBossRandomFrom) {
+  const index = (level - e.bossFirst) / e.bossEvery;
+  if (level < e.bossRandomFrom) {
     const id = order[index % order.length];
     return id === undefined ? [] : [id];
   }
@@ -156,7 +152,7 @@ export function planLevel(config: GameConfig, level: number, rng: Rng, request: 
     const e = prog.endless;
     const scaling = endlessScaling(config, level);
     const tokens = level >= e.tokensLateFrom ? e.tokensLate : e.tokens;
-    if (isMiniBossLevel(config, level)) {
+    if (isEndlessBossLevel(config, level)) {
       const bosses = endlessBosses(config, level, rng);
       return {
         level,

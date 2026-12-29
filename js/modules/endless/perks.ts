@@ -1,5 +1,5 @@
 /**
- * Run perks (design Section 8). After each mini-boss the player picks one
+ * Run perks (design Section 8). After each big boss the player picks one
  * of `choices` perks drawn from `endless.perks.list`. Perks last for the
  * run (continues included) and stack: each pick adds its value again, up
  * to the perk's `maxPicks`; a perk at its cap is no longer offered.

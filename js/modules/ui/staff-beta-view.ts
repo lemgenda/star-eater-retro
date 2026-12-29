@@ -8,13 +8,13 @@ import type { StaffApi } from '../accounts/staff-api.ts';
 import { byId, make, setText } from './dom.ts';
 import type { HoloPages } from './holo/holo-pages.ts';
 import { getLocale, t } from './i18n.ts';
+import { nameOf } from './dates.ts';
 
 type Api = Pick<StaffApi, 'applications' | 'application' | 'decideApplication' | 'mailApplication'>;
 /** Runs an action and writes what went wrong into the line with this id. */
 type Guard = (errorId: string, action: () => Promise<void>) => void;
 
 const joined = (parts: readonly string[]): string => new Intl.ListFormat(getLocale(), { type: 'conjunction' }).format(parts);
-const nameOf = (type: 'region' | 'language', code: string): string => new Intl.DisplayNames([getLocale()], { type }).of(code) ?? code;
 const devicesOf = (row: BetaRow): string => joined(row.devices.map((device) => t(`beta.device.${device}`)));
 const button = (id: string): HTMLButtonElement => byId(id, HTMLButtonElement);
 const write = (id: string, text: string): void => {

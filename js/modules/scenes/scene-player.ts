@@ -8,14 +8,12 @@ import { errorContext, logger } from '../core/logger.ts';
 import { setText } from '../ui/dom.ts';
 import type { FilmShelf } from './film-shelf.ts';
 import { SCENE_SECONDS, type SceneId } from './scene-ids.ts';
+import { isSkipKey, START_LIMIT_MS } from './film-rules.ts';
 
-/** A film that has not begun after this long is given up. */
-const START_LIMIT_MS = 2500;
 /** A film that stalls ends this much after its length. */
 const STALL_MS = 1500;
 /** Keys and taps of the fight just before the scene do not skip it. */
 const SKIP_AFTER_MS = 700;
-const MODIFIERS: ReadonlySet<string> = new Set(['Shift', 'Control', 'Alt', 'AltGraph', 'Meta', 'CapsLock']);
 
 export interface SceneCaption {
   readonly kicker: string;
@@ -52,7 +50,7 @@ export class ScenePlayer {
     });
     // Before the game and any button see the key.
     window.addEventListener('keydown', (event) => {
-      if (this.#stop === null || MODIFIERS.has(event.key) || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (this.#stop === null || !isSkipKey(event)) return;
       event.preventDefault();
       event.stopImmediatePropagation();
       if (!event.repeat) this.press();

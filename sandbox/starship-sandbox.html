@@ -6,594 +6,179 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
-<title>Starship 0G Testing Sandbox</title>
-<style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  /* Author display rules such as .row must never override the hidden attribute. */
-  [hidden] { display: none !important; }
-  body {
-    background: #070b14;
-    color: #e2e8f0;
-    font-family: system-ui, -apple-system, sans-serif;
-    display: flex;
-    height: 100vh;
-    overflow: hidden;
-  }
-  #sidebar {
-    width: 365px;
-    background: #0f172a;
-    border-right: 1px solid #1e293b;
-    padding: 12px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  /* The sidebar scrolls: an open section must not squeeze the headings under it. */
-  #sidebar > * { flex: none; }
-  h1 { font-size: 15px; color: #38bdf8; letter-spacing: 0.4px; margin-bottom: 2px; }
-  .acc-item {
-    border: 1px solid #1e293b;
-    border-radius: 6px;
-    background: #131c31;
-    overflow: hidden;
-  }
-  .acc-head {
-    width: 100%;
-    background: #1e293b;
-    color: #e2e8f0;
-    border: none;
-    padding: 8px 10px;
-    text-align: left;
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .acc-head:hover { background: #263449; }
-  .acc-body {
-    display: none;
-    padding: 10px;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .acc-item.open .acc-body { display: flex; }
-  .row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; gap: 8px; }
-  .row label { flex: 1; color: #cbd5e1; cursor: pointer; }
-  .row input[type="range"] { width: 110px; accent-color: #38bdf8; cursor: pointer; }
-  .row input[type="checkbox"] { width: 15px; height: 15px; accent-color: #38bdf8; cursor: pointer; }
-  .val { width: 28px; text-align: right; font-weight: 700; color: #38bdf8; font-size: 11px; }
-  select, input[type="color"] {
-    background: #1e293b;
-    color: #fff;
-    border: 1px solid #334155;
-    border-radius: 4px;
-    padding: 4px 6px;
-    font-size: 12px;
-  }
-  input[type="color"]:disabled { opacity: 0.35; }
-  button.btn {
-    background: #0284c7;
-    color: #fff;
-    border: none;
-    padding: 6px 10px;
-    border-radius: 5px;
-    font-weight: 600;
-    cursor: pointer;
-    font-size: 11px;
-    flex: 1;
-    text-align: center;
-  }
-  button.btn:hover { background: #0369a1; }
-  button.btn.sec { background: #334155; }
-  button.btn.sec:hover { background: #475569; }
-  .btn-row { display: flex; gap: 6px; }
-  .mini-btn:disabled { opacity: 0.35; cursor: default; }
-  .showroom-link { color: #38bdf8; font-size: 12px; }
-  .part-editor { display: contents; }
-  .part-ship { font-size: 11px; font-weight: 700; color: #94a3b8; }
-  .part-order { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
-  .part-name { flex: 1; color: #cbd5e1; }
-  .setup-hint, #setupSaver { font-size: 11px; color: #94a3b8; }
-  .setup-versions { display: grid; gap: 6px; padding-left: 18px; }
-  .setup-versions .btn { padding: 4px 8px; }
-  #missingSheets {
-    display: grid;
-    gap: 6px;
-    padding: 8px;
-    border: 1px solid #f59e0b;
-    border-radius: 4px;
-    font-size: 12px;
-    line-height: 1.4;
-  }
-  #file-list {
-    max-height: 155px;
-    overflow-y: auto;
-    border: 1px solid #1e293b;
-    border-radius: 4px;
-    background: #0b1120;
-    padding: 4px;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    font-size: 11px;
-  }
-  .file-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 4px;
-    padding: 3px 5px;
-    background: #131c31;
-    border-radius: 3px;
-  }
-  .file-name {
-    flex: 1;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    color: #94a3b8;
-  }
-  .mini-btn {
-    background: #1e293b;
-    color: #cbd5e1;
-    border: 1px solid #334155;
-    border-radius: 3px;
-    padding: 2px 5px;
-    font-size: 10px;
-    cursor: pointer;
-  }
-  .mini-btn.active { background: #0284c7; color: #fff; border-color: #38bdf8; }
-  main { display: contents; }
-  #arena {
-    flex: 1;
-    position: relative;
-    overflow: hidden;
-    background: radial-gradient(circle at center, #0d1528 0%, #050811 100%);
-  }
-  canvas { display: block; width: 100%; height: 100%; }
-  /* The game's own background and HUD (game-stage.html), under and over the canvas. */
-  .game-stage {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-    pointer-events: none;
-    color-scheme: dark;
-  }
-  #hud {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    background: rgba(15, 23, 42, 0.85);
-    border: 1px solid #1e293b;
-    padding: 8px 12px;
-    border-radius: 8px;
-    font-size: 11px;
-    line-height: 1.6;
-    pointer-events: none;
-  }
-  #telemetry { margin-top: 2px; color: #94a3b8; overflow-wrap: anywhere; }
-  #flightKeys { display: flex; flex-wrap: wrap; gap: 6px; }
-  .flight-key {
-    padding: 4px 6px;
-    border: 1px solid #334155;
-    border-radius: 5px;
-    background: #131c31;
-    color: #e2e8f0;
-    font: inherit;
-    cursor: pointer;
-    pointer-events: auto;
-    touch-action: none;
-    user-select: none;
-  }
-  .flight-key:active { background: #0369a1; }
-  kbd {
-    background: #1e293b;
-    border: 1px solid #475569;
-    border-radius: 3px;
-    padding: 1px 4px;
-    font-size: 10px;
-    color: #38bdf8;
-  }
-  #css-shield {
-    position: absolute;
-    pointer-events: none;
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    display: none;
-  }
-  #svg-rig {
-    position: absolute;
-    pointer-events: none;
-    transform: translate(-50%, -50%);
-    display: none;
-    width: 110px;
-    height: 110px;
-    --hull-color: #38bdf8;
-    --decal-color: #f59e0b;
-  }
-  /* Over the light of the collectables, under everything after it. */
-  #gameCanvas { position: relative; }
-  #modern-glow,
-  #modern-beams,
-  #modern-effects {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    pointer-events: none;
-  }
-  .modern-effect {
-    position: absolute;
-    top: 0;
-    left: 0;
-    box-sizing: border-box;
-  }
-  .modern-effect[data-shape="disc"] {
-    border-radius: 50%;
-    background: currentColor;
-  }
-  .modern-effect[data-shape="ring"] {
-    border: 0 solid;
-    border-radius: 50%;
-  }
-  .modern-effect-cut {
-    display: block;
-    height: 100%;
-    background: currentColor;
-  }
-  /* The beam adds its light to what it crosses, as in css/components/style-modern.css. */
-  .modern-beams { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .modern-beams-over,
-  .modern-beams-over line { mix-blend-mode: screen; }
-  .modern-effects-layer {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-  .modern-effects-layer svg { width: 100%; height: 100%; }
-  .retro-mode canvas { image-rendering: pixelated; }
-  /* Fingers need room; there is no keyboard to name the keys of. */
-  @media (pointer: coarse) {
-    .flight-key { min-width: 44px; min-height: 44px; }
-    .flight-key kbd { display: none; }
-    .acc-head, .row { min-height: 40px; }
-  }
-  /* A phone on its side: a narrow list beside the arena. */
-  @media (max-width: 900px) {
-    #sidebar { width: 300px; flex: none; }
-    /* The keys lie under the thumbs. */
-    #hud { top: auto; right: 8px; bottom: 8px; left: 8px; padding: 6px 8px; }
-  }
-  /* A phone upright: the arena above, the list under it. */
-  @media (max-width: 700px) and (orientation: portrait) {
-    body { flex-direction: column-reverse; height: 100dvh; }
-    #sidebar { width: 100%; height: 42dvh; border-top: 1px solid #1e293b; border-right: 0; }
-    .row input[type="range"] { width: 45%; }
-  }
-</style>
+<title>Ship workbench - Star Eater Sandbox</title>
+<link rel="stylesheet" href="./sandbox.css">
+<link rel="stylesheet" href="./workbench.css">
 </head>
-<body>
-
-<aside id="sidebar" aria-label="Settings">
-  <h1>Starship 0G Sandbox</h1>
-
-  <div id="missingSheets" role="status" hidden>
+<body class="sb-page bench">
+<header class="sb-head sb">
+  <strong>Star Eater Sandbox</strong>
+  <nav class="sb-nav" aria-label="Sandbox">
+    <a href="./starship-sandbox.html" aria-current="page">Ship</a>
+    <a href="./showroom.html">Bosses and enemies</a>
+    <a href="./difficulty.html">Survival difficulty</a>
+    <a href="./sounds.html">Sounds</a>
+  </nav>
+  <span class="sb-state">Kept in this browser</span>
+</header>
+<div class="bench-work">
+<aside id="sidebar" class="sb" aria-label="Settings">
+  <div id="missingSheets" class="missing-sheets" role="status" hidden>
     <p id="missingSheetsText"></p>
-    <div class="btn-row">
-      <button type="button" class="btn" id="giveSheetsBtn">Choose Pictures</button>
-      <button type="button" class="btn sec" id="useGameSheetsBtn">Use the Game's Pictures</button>
+    <div class="sb-buttons">
+      <button type="button" class="is-main" id="giveSheetsBtn">Choose pictures</button>
+      <button type="button" id="useGameSheetsBtn">Use the game's pictures</button>
     </div>
   </div>
-
-  <div class="acc-item open">
-    <button type="button" class="acc-head" aria-expanded="true"><span>Ship, Colours & Flight</span><span aria-hidden="true">▼</span></button>
-    <div class="acc-body">
-      <div class="row">
-        <label for="visualStyle">Visual Style</label>
-        <select id="visualStyle">
-          <option value="3d">Futuristic</option>
-          <option value="2d">Modern</option>
-          <option value="8bit">Retro</option>
-        </select>
-      </div>
-      <div class="row" id="chassisPresetRow">
-        <label for="chassisPreset">3D Chassis Preset</label>
-        <select id="chassisPreset">
-          <option value="comet">Comet</option>
-          <option value="hunter">Hunter</option>
-          <option value="shadow">Shadow</option>
-          <option value="striker">Striker</option>
-          <option value="thunder">Thunder</option>
-          <option value="santa">Santa (seasonal)</option>
-        </select>
-      </div>
-      <div class="row" id="modernDesignRow">
-        <label for="modernDesign">Ship</label>
-        <select id="modernDesign">
-          <option value="starfighter">Starfighter</option>
-          <option value="battlestar">Battle Star</option>
-          <option value="scout">Scout</option>
-          <option value="interceptor">Interceptor</option>
-        </select>
-      </div>
-      <div class="row" id="hullColorRow">
-        <label for="hullColor">Hull / Base Colour</label>
-        <input type="color" id="hullColor" value="#cbd5e1">
-      </div>
-      <div class="row" id="decalColorRow">
-        <label for="decalNone">Decal Colour (None)</label>
-        <input type="checkbox" id="decalNone">
-        <input type="color" id="decalColor" aria-label="Decal Colour" value="#38bdf8">
-      </div>
-      <div class="row weapon-colour-row">
-        <label for="fireColorBlaster">StarBlaster Fire Colour</label>
-        <input type="color" id="fireColorBlaster" value="#ff9f1c">
-      </div>
-      <div class="row weapon-colour-row">
-        <label for="fireColorBeam">Beam Fire Colour</label>
-        <input type="color" id="fireColorBeam" value="#ff4fd8">
-      </div>
-      <div class="row weapon-colour-row">
-        <label for="fireColorIon">Ion Pulse Colour</label>
-        <input type="color" id="fireColorIon" value="#7fd4ff">
-      </div>
-      <div class="row weapon-effect-row">
-        <label for="fireEffectBlaster">StarBlaster Effect</label>
-        <select id="fireEffectBlaster"></select>
-      </div>
-      <div class="row weapon-effect-row">
-        <label for="fireEffectBeam">Beam Effect</label>
-        <select id="fireEffectBeam"></select>
-      </div>
-      <div class="row weapon-effect-row">
-        <label for="fireEffectIon">Ion Pulse Effect</label>
-        <select id="fireEffectIon"></select>
-      </div>
-      <div class="row">
-        <label for="shieldSource">3D Shield Source</label>
-        <select id="shieldSource">
-          <option value="sprite">Sprite Sheet (Row 2)</option>
-          <option value="css">CSS Energy Ring</option>
-        </select>
-      </div>
-      <div class="row">
-        <label for="zeroG">0G Inertia Physics</label>
-        <input type="checkbox" id="zeroG" checked>
-      </div>
-      <div class="row">
-        <label for="driftPct">0G Linear Drift %</label>
-        <input type="range" id="driftPct" min="0" max="98" step="0.1" value="57.9">
-        <span class="val" id="val-driftPct">57.9</span>
-      </div>
-      <div class="row">
-        <label for="turnSpd">Turn Speed (A/D)</label>
-        <input type="range" id="turnSpd" min="0.5" max="8.5" step="0.05" value="3">
-        <span class="val" id="val-turnSpd">3</span>
-      </div>
-      <div class="row">
-        <label for="spinPct">Turn Spin Inertia %</label>
-        <input type="range" id="spinPct" min="0" max="95" value="10">
-        <span class="val" id="val-spinPct">10</span>
-      </div>
-      <div class="row">
-        <label for="flightAcceleration">Forward Acceleration</label>
-        <input type="range" id="flightAcceleration" min="100" max="2000" step="10" value="1500">
-        <span class="val" id="val-flightAcceleration">1500</span>
-      </div>
-      <div class="row">
-        <label for="flightBrakeRatio">Reverse Thruster Strength %</label>
-        <input type="range" id="flightBrakeRatio" min="0" max="100" value="80">
-        <span class="val" id="val-flightBrakeRatio">80</span>
-      </div>
-      <div class="row">
-        <label for="flightMaxSpeed">Maximum Speed</label>
-        <input type="range" id="flightMaxSpeed" min="100" max="600" step="10" value="300">
-        <span class="val" id="val-flightMaxSpeed">300</span>
-      </div>
+  <div class="bench-tabs" id="benchTabs" role="tablist" aria-label="Settings">
+      <button type="button" role="tab" id="tab-ship" aria-controls="panel-ship" aria-selected="true">Ship</button>
+      <button type="button" role="tab" id="tab-upgrades" aria-controls="panel-upgrades" aria-selected="false">Upgrades</button>
+      <button type="button" role="tab" id="tab-flight" aria-controls="panel-flight" aria-selected="false">Flight</button>
+      <button type="button" role="tab" id="tab-parts" aria-controls="panel-parts" aria-selected="false">Parts</button>
+      <button type="button" role="tab" id="tab-test" aria-controls="panel-test" aria-selected="false">Test</button>
+      <button type="button" role="tab" id="tab-save" aria-controls="panel-save" aria-selected="false">Save</button>
+  </div>
+  <div class="bench-panels sb-cards" id="benchPanels">
+    <div class="bench-panel" id="panel-ship" role="tabpanel" aria-labelledby="tab-ship">
+      <section class="sb-group" aria-labelledby="g-look">
+        <h2 id="g-look">Ship</h2>
+        <div class="row"><label for="visualStyle">Style</label><select id="visualStyle"><option value="3d">Futuristic</option><option value="2d">Modern</option><option value="8bit">Retro</option></select></div>
+        <div class="row" id="chassisPresetRow"><label for="chassisPreset">Ship</label><select id="chassisPreset"><option value="comet">Comet</option><option value="hunter">Hunter</option><option value="shadow">Shadow</option><option value="striker">Striker</option><option value="thunder">Thunder</option><option value="santa">Santa (seasonal)</option></select></div>
+        <div class="row" id="modernDesignRow"><label for="modernDesign">Ship</label><select id="modernDesign"><option value="starfighter">Starfighter</option><option value="battlestar">Battle Star</option><option value="scout">Scout</option><option value="interceptor">Interceptor</option></select></div>
+        <div class="row" id="hullColorRow"><label for="hullColor">Hull</label><input type="color" id="hullColor" value="#cbd5e1"></div>
+        <div class="row" id="decalColorRow"><label for="decalColor">Decal</label><input type="color" id="decalColor" value="#38bdf8"></div>
+        <div class="row" data-when="visualStyle=2d|8bit"><label for="decalNone">Plain, without decal</label><input type="checkbox" id="decalNone"></div>
+      </section>
+      <section class="sb-group" aria-labelledby="g-weapons" id="weaponGroup">
+        <h2 id="g-weapons">Weapons</h2>
+        <div class="row" data-weapon="colour"><label for="fireColorBlaster">StarBlaster</label><input type="color" id="fireColorBlaster" value="#ff9f1c"></div>
+        <div class="row" data-weapon="colour"><label for="fireColorBeam">Nose Beam</label><input type="color" id="fireColorBeam" value="#ff4fd8"></div>
+        <div class="row" data-weapon="colour"><label for="fireColorIon">Ion Pulse</label><input type="color" id="fireColorIon" value="#7fd4ff"></div>
+        <div class="row" data-weapon="effect"><label for="fireEffectBlaster">StarBlaster</label><select id="fireEffectBlaster"></select></div>
+        <div class="row" data-weapon="effect"><label for="fireEffectBeam">Nose Beam</label><select id="fireEffectBeam"></select></div>
+        <div class="row" data-weapon="effect"><label for="fireEffectIon">Ion Pulse</label><select id="fireEffectIon"></select></div>
+      </section>
+      <section class="sb-group" aria-labelledby="g-scene" id="sceneSettings">
+        <h2 id="g-scene">Scene</h2>
+        <div class="row"><label for="showBackground">Background of the game</label><input type="checkbox" id="showBackground"></div>
+        <div class="row"><label for="starPower">Star Power</label><input type="checkbox" id="starPower"></div>
+        <div class="row"><label for="showCollectables">Collectables</label><input type="checkbox" id="showCollectables"></div>
+      </section>
+    </div>
+    <div class="bench-panel" id="panel-upgrades" role="tabpanel" aria-labelledby="tab-upgrades" hidden>
+    </div>
+    <div class="bench-panel" id="panel-flight" role="tabpanel" aria-labelledby="tab-flight" hidden>
+      <section class="sb-group" aria-labelledby="g-speed">
+        <h2 id="g-speed">Speed</h2>
+        <div class="row"><label for="flightAcceleration">Acceleration</label><input type="range" id="flightAcceleration" min="100" max="2000" step="10" value="1500"><span class="val" id="val-flightAcceleration">1500</span></div>
+        <div class="row"><label for="flightMaxSpeed">Highest speed</label><input type="range" id="flightMaxSpeed" min="100" max="600" step="10" value="300"><span class="val" id="val-flightMaxSpeed">300</span></div>
+        <div class="row"><label for="flightBrakeRatio">Brake, % of the engine</label><input type="range" id="flightBrakeRatio" min="0" max="100" value="80"><span class="val" id="val-flightBrakeRatio">80</span></div>
+      </section>
+      <section class="sb-group" aria-labelledby="g-turning">
+        <h2 id="g-turning">Turning</h2>
+        <div class="row"><label for="turnSpd">Turn speed</label><input type="range" id="turnSpd" min="0.5" max="8.5" step="0.05" value="3"><span class="val" id="val-turnSpd">3</span></div>
+        <div class="row" data-when="zeroG=on"><label for="spinPct">Turns on after release, %</label><input type="range" id="spinPct" min="0" max="95" value="10"><span class="val" id="val-spinPct">10</span></div>
+      </section>
+      <section class="sb-group" aria-labelledby="g-drift">
+        <h2 id="g-drift">Weightlessness</h2>
+        <div class="row"><label for="zeroG">Ship drifts</label><input type="checkbox" id="zeroG" checked></div>
+        <div class="row" data-when="zeroG=on"><label for="driftPct">Drift, %</label><input type="range" id="driftPct" min="0" max="98" step="0.1" value="57.9"><span class="val" id="val-driftPct">57.9</span></div>
+      </section>
+    </div>
+    <div class="bench-panel" id="panel-parts" role="tabpanel" aria-labelledby="tab-parts" hidden>
+      <section class="sb-group" aria-labelledby="g-mounts">
+        <h2 id="g-mounts">Where shots, beam and flames start</h2>
+        <p class="sb-hint">For the style on show. Mirrored points stay symmetric.</p>
+        <div class="row"><label for="mountNoseX">Nose guns, forward</label><input type="range" id="mountNoseX" min="-0.5" max="0.5" step="0.01" value="0.22"><span class="val" id="val-mountNoseX">0.22</span></div>
+        <div class="row"><label for="mountNoseY">Nose guns, sideways</label><input type="range" id="mountNoseY" min="-0.5" max="0.5" step="0.01" value="0"><span class="val" id="val-mountNoseY">0.00</span></div>
+        <div class="row"><label for="mountWingX">Wing guns, forward</label><input type="range" id="mountWingX" min="-0.5" max="0.5" step="0.01" value="-0.06"><span class="val" id="val-mountWingX">-0.06</span></div>
+        <div class="row"><label for="mountWingY">Wing guns, sideways</label><input type="range" id="mountWingY" min="-0.5" max="0.5" step="0.01" value="0.22"><span class="val" id="val-mountWingY">0.22</span></div>
+        <div class="row"><label for="mountThirdX">Third nose gun, forward</label><input type="range" id="mountThirdX" min="-0.5" max="0.5" step="0.01" value="0.33"><span class="val" id="val-mountThirdX">0.33</span></div>
+        <div class="row"><label for="mountEmitterX">Nose Beam, forward</label><input type="range" id="mountEmitterX" min="-0.5" max="0.5" step="0.01" value="0.4"><span class="val" id="val-mountEmitterX">0.40</span></div>
+        <div class="row"><label for="mountTipX">Wing tips, forward</label><input type="range" id="mountTipX" min="-0.5" max="0.5" step="0.01" value="-0.2"><span class="val" id="val-mountTipX">-0.20</span></div>
+        <div class="row"><label for="mountTipY">Wing tips, sideways</label><input type="range" id="mountTipY" min="-0.5" max="0.5" step="0.01" value="0.36"><span class="val" id="val-mountTipY">0.36</span></div>
+        <div class="row"><label for="mountEngineX">Engine, forward</label><input type="range" id="mountEngineX" min="-0.5" max="0.5" step="0.01" value="-0.36"><span class="val" id="val-mountEngineX">-0.36</span></div>
+        <div class="row"><label for="mountEngineY">Engine, sideways</label><input type="range" id="mountEngineY" min="-0.5" max="0.5" step="0.01" value="0"><span class="val" id="val-mountEngineY">0.00</span></div>
+      </section>
+      <section class="sb-group" aria-labelledby="g-parts">
+        <h2 id="g-parts">Pictures of the parts</h2>
+        <p class="sb-hint">Moves the pictures only; shots start where they did.</p>
+        <div id="partEditor" data-rows></div>
+      </section>
+      <section class="sb-group" aria-labelledby="g-sheet" data-when="visualStyle=3d">
+        <h2 id="g-sheet">Ship sheet and shield (Futuristic)</h2>
+        <div class="row"><label for="orientation">Ship points</label><select id="orientation"><option value="down">Down (standard)</option><option value="up">Up</option></select></div>
+        <div class="row" data-when="shieldSource=sprite"><label for="shieldOrientation">Shield points</label><select id="shieldOrientation"><option value="down">Down (standard)</option><option value="up">Up</option></select></div>
+        <div class="row"><label for="shieldSource">Shield drawn from</label><select id="shieldSource"><option value="sprite">The ship sheet</option><option value="css">The game, as a ring</option></select></div>
+        <div class="row" data-when="shieldSource=sprite"><label for="shieldY">Shield up or down</label><input type="range" id="shieldY" min="-60" max="60" value="0"><span class="val" id="val-shieldY">0</span></div>
+        <div class="row" data-when="shieldSource=sprite"><label for="shieldScale">Shield size, %</label><input type="range" id="shieldScale" min="80" max="200" value="145"><span class="val" id="val-shieldScale">145</span></div>
+        <div class="row"><label for="keyThresh">Black made clear, up to</label><input type="range" id="keyThresh" min="0" max="80" value="24"><span class="val" id="val-keyThresh">24</span></div>
+        <div class="row"><label for="showCrosshair">Cross in the middle</label><input type="checkbox" id="showCrosshair"></div>
+      </section>
+    </div>
+    <div class="bench-panel" id="panel-test" role="tabpanel" aria-labelledby="tab-test" hidden>
+      <section class="sb-group" aria-labelledby="g-bots">
+        <h2 id="g-bots">Bots</h2>
+        <div class="sb-buttons"><button type="button" id="spawnDroneBtn">Add a bot</button><button type="button" id="clearDroneBtn">Remove all</button></div>
+        <div class="row"><label for="droneEnemy">Looks like</label><select id="droneEnemy"><option value="">All enemies in turn</option></select></div>
+        <div class="row"><label for="droneHp">Hull of a bot</label><input type="range" id="droneHp" min="100" max="2000" step="50" value="600"><span class="val" id="val-droneHp">600</span></div>
+        <div class="row"><label for="droneShoot">Shoots back</label><input type="checkbox" id="droneShoot" checked></div>
+        <div class="row" data-when="droneShoot=on"><label for="droneWeapon">Attacks with</label><select id="droneWeapon"><option value="projectile">Projectiles</option><option value="beam">A beam</option><option value="pulse">An Ion Pulse</option></select></div>
+        <div class="row" data-when="droneShoot=on droneWeapon=projectile"><label for="enemyShot">Its projectile</label><select id="enemyShot"><option value="burst:enemy-shooter-teal">Teal Shooter</option><option value="burst:enemy-shooter-silver">Silver Shooter</option><option value="burst:enemy-shooter-blue">Blue Shooter</option><option value="burst:enemy-shooter-pink">Pink Shooter</option><option value="meteor">Meteor Commander: meteor</option><option value="bigMeteor">Meteor Commander: big meteor</option><option value="skull">Skull Reaper: skull</option><option value="missile">The Machine: missile</option></select></div>
+        <div class="row" data-when="droneShoot=on droneWeapon=projectile"><label for="projectileDamage">Damage of a shot</label><input type="range" id="projectileDamage" min="0" max="300" step="5" value="75"><span class="val" id="val-projectileDamage">75</span></div>
+        <div class="row" data-when="droneShoot=on droneWeapon=beam"><label for="beamDamage">Damage of a beam, a second</label><input type="range" id="beamDamage" min="0" max="500" step="5" value="120"><span class="val" id="val-beamDamage">120</span></div>
+        <div class="row" data-when="droneShoot=on droneWeapon=pulse"><label for="pulseDamage">Damage of a pulse</label><input type="range" id="pulseDamage" min="0" max="300" step="5" value="20"><span class="val" id="val-pulseDamage">20</span></div>
+      </section>
+      <section class="sb-group" aria-labelledby="g-own">
+        <h2 id="g-own">Your ship</h2>
+        <div class="row"><label for="hullMaxHp">Hull</label><input type="range" id="hullMaxHp" min="100" max="2000" step="50" value="1000"><span class="val" id="val-hullMaxHp">1000</span></div>
+        <div class="row"><label for="shieldEnabled">Shield on</label><input type="checkbox" id="shieldEnabled" checked></div>
+        <div class="row" data-when="shieldEnabled=on"><label for="shieldMaxHp">Shield</label><input type="range" id="shieldMaxHp" min="0" max="2000" step="25" value="600"><span class="val" id="val-shieldMaxHp">600</span></div>
+      </section>
+      <section class="sb-group" aria-labelledby="g-obstacles">
+        <h2 id="g-obstacles">Obstacles</h2>
+        <div class="sb-buttons"><button type="button" id="spawnCircleObstacleBtn">Circle</button><button type="button" id="spawnRectObstacleBtn">Rectangle</button><button type="button" id="spawnBandObstacleBtn">Band</button><button type="button" id="clearObstaclesBtn">Remove all</button></div>
+        <p class="sb-hint">Only live ones stop a beam. The settings are for the next one you add.</p>
+        <div class="row"><label for="obstacleState">State</label><select id="obstacleState"><option value="live">Live</option><option value="telegraph">Only announced</option><option value="expired">Over</option></select></div>
+        <div class="row"><label for="bandGapMode">Gap of a band</label><select id="bandGapMode"><option value="blocking">Beside the beam</option><option value="aligned">In the beam</option></select></div>
+      </section>
+      <section class="sb-group" aria-labelledby="g-hud">
+        <h2 id="g-hud">HUD of the game</h2>
+        <div class="row"><label for="hudMode">HUD</label><select id="hudMode"><option value="off">Off</option><option value="campaign">Campaign</option><option value="endless">Survival</option></select></div>
+        <div class="row" data-when="hudMode=campaign|endless"><label for="hudRank">Rank</label><select id="hudRank"></select></div>
+        <div class="row" data-when="hudMode=campaign|endless"><label for="hudScore">Score</label><input type="range" id="hudScore" min="0" max="99999" step="1" value="1250"><span class="val" id="val-hudScore">1250</span></div>
+        <div class="row" data-when="hudMode=campaign"><label for="hudLives">Lives</label><input type="range" id="hudLives" min="1" max="9" value="3"><span class="val" id="val-hudLives">3</span></div>
+        <div class="row" data-when="hudMode=campaign|endless"><label for="hudStars">Stars or progress</label><input type="range" id="hudStars" min="0" max="10" value="4"><span class="val" id="val-hudStars">4</span></div>
+        <div class="row" data-when="hudMode=endless"><label for="hudMission">Mission</label><select id="hudMission"><option value="killAll">Destroy enemies</option><option value="hunt">Hunt</option><option value="survive">Survive</option><option value="waves">Waves</option></select></div>
+        <div class="row" data-when="hudMode=campaign|endless"><label for="hudStarTimers">Star timers</label><input type="checkbox" id="hudStarTimers"></div>
+        <div class="row" data-when="hudMode=campaign|endless"><label for="hudBoss">Boss bar</label><input type="checkbox" id="hudBoss"></div>
+      </section>
+    </div>
+    <div class="bench-panel" id="panel-save" role="tabpanel" aria-labelledby="tab-save" hidden>
+      <section class="sb-group" aria-labelledby="g-game">
+        <h2 id="g-game">For all players (admins)</h2>
+        <p class="sb-hint">Ships, start points, parts and flight. Colours and the style on show stay out of it.</p>
+        <div id="setupSaver" data-rows></div>
+      </section>
+      <section class="sb-group" aria-labelledby="g-bench">
+        <h2 id="g-bench">This workbench</h2>
+        <p class="sb-hint">Kept in this browser by itself. A file takes it to another computer.</p>
+        <div class="sb-buttons"><button type="button" id="exportPresetConfigBtn">Save as a file</button><button type="button" id="importPresetConfigBtn">Open a file</button><button type="button" id="resetPresetConfigBtn">Reset to the game</button></div>
+        <p id="presetConfigStatus" role="status"></p>
+        <input type="file" id="presetConfigInput" aria-label="File to open" accept="application/json,.json,image/webp" multiple hidden>
+        <div id="file-list" hidden></div>
+      </section>
+      <section class="sb-group" aria-labelledby="g-files">
+        <h2 id="g-files">Files for the project</h2>
+        <div class="sb-buttons"><button type="button" id="exportGameFlightConfigBtn">Flight</button><button type="button" id="exportGameAppearanceConfigBtn">Ships and parts</button></div>
+      </section>
     </div>
   </div>
-
-  <div class="acc-item open">
-    <button type="button" class="acc-head" aria-expanded="true"><span>Ship Pictures & Files</span><span aria-hidden="true">▼</span></button>
-    <div class="acc-body">
-      <div class="row">
-        <label for="orientation">Sheet Orientation</label>
-        <select id="orientation">
-          <option value="down">Facing Down (Standard)</option>
-          <option value="up">Facing Up</option>
-        </select>
-      </div>
-      <div class="row">
-        <label for="shieldOrientation">Shield Orientation</label>
-        <select id="shieldOrientation">
-          <option value="down">Facing Down (Standard)</option>
-          <option value="up">Facing Up</option>
-        </select>
-      </div>
-      <div class="row">
-        <label for="shieldY">Shield Y Fine-Tune</label>
-        <input type="range" id="shieldY" min="-60" max="60" value="0">
-        <span class="val" id="val-shieldY">0</span>
-      </div>
-      <div class="row">
-        <label for="shieldScale">Shield Scale %</label>
-        <input type="range" id="shieldScale" min="80" max="200" value="145">
-        <span class="val" id="val-shieldScale">145</span>
-      </div>
-      <div class="row">
-        <label for="keyThresh">Black Key Threshold</label>
-        <input type="range" id="keyThresh" min="0" max="80" value="24">
-        <span class="val" id="val-keyThresh">24</span>
-      </div>
-      <div class="row">
-        <label for="showCrosshair">Show Center Crosshair</label>
-        <input type="checkbox" id="showCrosshair">
-      </div>
-      <div class="btn-row">
-        <button type="button" class="btn" id="exportPresetConfigBtn">Export Workbench Config</button>
-        <button type="button" class="btn sec" id="exportGameFlightConfigBtn">Export Game Flight Settings</button>
-        <button type="button" class="btn sec" id="exportGameAppearanceConfigBtn">Export Game Appearance Settings</button>
-      </div>
-      <div class="btn-row">
-        <button type="button" class="btn sec" id="importPresetConfigBtn">Import</button>
-        <input type="file" id="presetConfigInput" accept="application/json,.json,image/webp" multiple style="display:none;">
-        <button type="button" class="btn sec" id="resetPresetConfigBtn">Reset</button>
-        <span id="presetConfigStatus" role="status" aria-live="polite" style="font-size:10px;color:#94a3b8;"></span>
-      </div>
-      <div id="file-list" hidden></div>
-    </div>
-  </div>
-
-  <div class="acc-item">
-    <button type="button" class="acc-head" aria-expanded="false"><span>Save for the Game</span><span aria-hidden="true">▼</span></button>
-    <div class="acc-body" id="setupSaver">
-      <p class="setup-hint">For admins. Saves the ships, their mount points and parts, and the flight for every player. Colours and the style on show stay out of it. Reset above shows what players have now.</p>
-    </div>
-  </div>
-
-  <div class="acc-item">
-    <button type="button" class="acc-head" aria-expanded="false"><span>Mount Positions</span><span aria-hidden="true">▼</span></button>
-    <div class="acc-body">
-      <div style="font-size:10px;color:#94a3b8;">Positions are normalized to ship size. Mirrored mounts stay symmetric.</div>
-      <div class="row"><label for="mountStyle">Mount geometry style</label><select id="mountStyle"><option value="retro">Retro</option><option value="modern">Modern</option><option value="futuristic">Futuristic</option></select></div>
-      <div class="row"><label for="mountNoseX">Nose blasters X</label><input type="range" id="mountNoseX" min="-0.5" max="0.5" step="0.01" value="0.22"><span class="val" id="val-mountNoseX">0.22</span></div>
-      <div class="row"><label for="mountNoseY">Nose blasters Y</label><input type="range" id="mountNoseY" min="-0.5" max="0.5" step="0.01" value="0"><span class="val" id="val-mountNoseY">0.00</span></div>
-      <div class="row"><label for="mountWingX">Inner wing X</label><input type="range" id="mountWingX" min="-0.5" max="0.5" step="0.01" value="-0.06"><span class="val" id="val-mountWingX">-0.06</span></div>
-      <div class="row"><label for="mountWingY">Inner wing Y</label><input type="range" id="mountWingY" min="-0.5" max="0.5" step="0.01" value="0.22"><span class="val" id="val-mountWingY">0.22</span></div>
-      <div class="row"><label for="mountThirdX">Third nose blaster X</label><input type="range" id="mountThirdX" min="-0.5" max="0.5" step="0.01" value="0.33"><span class="val" id="val-mountThirdX">0.33</span></div>
-      <div class="row"><label for="mountEmitterX">Beam emitter X</label><input type="range" id="mountEmitterX" min="-0.5" max="0.5" step="0.01" value="0.4"><span class="val" id="val-mountEmitterX">0.40</span></div>
-      <div class="row"><label for="mountTipX">Wing tip laser X</label><input type="range" id="mountTipX" min="-0.5" max="0.5" step="0.01" value="-0.2"><span class="val" id="val-mountTipX">-0.20</span></div>
-      <div class="row"><label for="mountTipY">Wing tip laser Y</label><input type="range" id="mountTipY" min="-0.5" max="0.5" step="0.01" value="0.36"><span class="val" id="val-mountTipY">0.36</span></div>
-      <div class="row"><label for="mountEngineX">Engine mount X</label><input type="range" id="mountEngineX" min="-0.5" max="0.5" step="0.01" value="-0.36"><span class="val" id="val-mountEngineX">-0.36</span></div>
-      <div class="row"><label for="mountEngineY">Engine mount Y</label><input type="range" id="mountEngineY" min="-0.5" max="0.5" step="0.01" value="0"><span class="val" id="val-mountEngineY">0.00</span></div>
-    </div>
-  </div>
-
-  <div class="acc-item">
-    <button type="button" class="acc-head" aria-expanded="false"><span>Ship Parts</span><span aria-hidden="true">▼</span></button>
-    <div class="acc-body">
-      <div style="font-size:10px;color:#94a3b8;">Moves the pictures only. Shots and beams keep their start points.</div>
-      <div class="part-editor" id="partEditor"></div>
-    </div>
-  </div>
-
-  <div class="acc-item">
-    <button type="button" class="acc-head" aria-expanded="false"><span>Showcase & Bots</span><span aria-hidden="true">▼</span></button>
-    <div class="acc-body">
-      <div class="btn-row">
-        <button type="button" class="btn" id="spawnDroneBtn">+ Spawn Drone</button>
-        <button type="button" class="btn sec" id="clearDroneBtn">Clear Drones</button>
-      </div>
-      <a class="showroom-link" href="./showroom.html">Boss and enemy showroom</a>
-      <a class="showroom-link" href="./sounds.html">Sounds of the game</a>
-      <a class="showroom-link" href="./difficulty.html">Survival difficulty</a>
-      <div style="font-size:10px;color:#94a3b8;">Environmental obstacles block live beams; telegraphs and expired hazards do not.</div>
-      <div class="row">
-        <label for="obstacleState">New obstacle state</label>
-        <select id="obstacleState">
-          <option value="live">Live</option>
-          <option value="telegraph">Telegraph</option>
-          <option value="expired">Expired</option>
-        </select>
-      </div>
-      <div class="row">
-        <label for="bandGapMode">Band safe gap</label>
-        <select id="bandGapMode">
-          <option value="blocking">Away from beam (blocks)</option>
-          <option value="aligned">Aligned with beam (passes)</option>
-        </select>
-      </div>
-      <div class="btn-row">
-        <button type="button" class="btn sec" id="spawnCircleObstacleBtn">+ Circle</button>
-        <button type="button" class="btn sec" id="spawnRectObstacleBtn">+ Rectangle</button>
-        <button type="button" class="btn sec" id="spawnBandObstacleBtn">+ Band</button>
-      </div>
-      <div class="btn-row">
-        <button type="button" class="btn sec" id="clearObstaclesBtn">Clear Obstacles</button>
-      </div>
-      <div class="btn-row">
-        <button type="button" class="btn sec" id="resetShipBtn">Center & Repair</button>
-        <button type="button" class="btn sec" id="showcaseBtn">Showcase Burst</button>
-      </div>
-      <div class="row">
-        <label for="droneShoot">Drones Shoot Back</label>
-        <input type="checkbox" id="droneShoot" checked>
-      </div>
-      <div class="row">
-        <label for="droneWeapon">Drone Attack Type</label>
-        <select id="droneWeapon">
-          <option value="projectile">Plasma Projectiles</option>
-          <option value="beam">Focused Beam Laser</option>
-          <option value="pulse">Disruptor Ion Pulse</option>
-        </select>
-      </div>
-      <div class="row">
-        <label for="enemyShot">Enemy Projectile</label>
-        <select id="enemyShot">
-          <option value="burst:enemy-shooter-teal">Teal Shooter</option>
-          <option value="burst:enemy-shooter-silver">Silver Shooter</option>
-          <option value="burst:enemy-shooter-blue">Blue Shooter</option>
-          <option value="burst:enemy-shooter-pink">Pink Shooter</option>
-          <option value="meteor">Meteor Commander: meteor</option>
-          <option value="bigMeteor">Meteor Commander: big meteor</option>
-          <option value="skull">Skull Reaper: skull</option>
-          <option value="missile">The Machine: missile</option>
-        </select>
-      </div>
-      <div class="row"><label for="droneEnemy">Drone Looks Like</label><select id="droneEnemy"><option value="">All enemies in turn</option></select></div>
-      <div class="row"><label for="starPower">Star Power</label><input type="checkbox" id="starPower"></div>
-      <div class="row"><label for="showCollectables">Show Collectables</label><input type="checkbox" id="showCollectables"></div>
-      <div class="row"><label for="droneHp">Bot HP</label><input type="range" id="droneHp" min="100" max="2000" step="50" value="600"><span class="val" id="val-droneHp">600</span></div>
-      <div class="row"><label for="hullMaxHp">Hull HP</label><input type="range" id="hullMaxHp" min="100" max="2000" step="50" value="1000"><span class="val" id="val-hullMaxHp">1000</span></div>
-      <div class="row"><label for="shieldMaxHp">Shield HP</label><input type="range" id="shieldMaxHp" min="0" max="2000" step="25" value="600"><span class="val" id="val-shieldMaxHp">600</span></div>
-      <div class="row"><label for="shieldEnabled">Shield Enabled</label><input type="checkbox" id="shieldEnabled" checked></div>
-      <div class="row"><label for="projectileDamage">Projectile Damage</label><input type="range" id="projectileDamage" min="0" max="300" step="5" value="75"><span class="val" id="val-projectileDamage">75</span></div>
-      <div class="row"><label for="beamDamage">Beam Damage / sec</label><input type="range" id="beamDamage" min="0" max="500" step="5" value="120"><span class="val" id="val-beamDamage">120</span></div>
-      <div class="row"><label for="pulseDamage">Ion Pulse Damage</label><input type="range" id="pulseDamage" min="0" max="300" step="5" value="20"><span class="val" id="val-pulseDamage">20</span></div>
-    </div>
-  </div>
-
-  <div class="acc-item">
-    <button type="button" class="acc-head" aria-expanded="false"><span>HUD & Background of the Game</span><span aria-hidden="true">▼</span></button>
-    <div class="acc-body">
-      <div class="row"><label for="showBackground">Show Background</label><input type="checkbox" id="showBackground"></div>
-      <div class="row">
-        <label for="hudMode">HUD</label>
-        <select id="hudMode">
-          <option value="off">Off</option>
-          <option value="campaign">Campaign</option>
-          <option value="endless">Survival</option>
-        </select>
-      </div>
-      <div class="row"><label for="hudRank">Rank</label><select id="hudRank"></select></div>
-      <div class="row"><label for="hudScore">Score</label><input type="range" id="hudScore" min="0" max="99999" step="1" value="1250"></div>
-      <div class="row"><label for="hudLives">Lives</label><input type="range" id="hudLives" min="1" max="9" value="3"></div>
-      <div class="row"><label for="hudStars">Stars / Mission Progress</label><input type="range" id="hudStars" min="0" max="10" value="4"></div>
-      <div class="row">
-        <label for="hudMission">Mission</label>
-        <select id="hudMission">
-          <option value="killAll">Destroy enemies</option>
-          <option value="hunt">Hunt</option>
-          <option value="survive">Survive</option>
-          <option value="waves">Waves</option>
-        </select>
-      </div>
-      <div class="row"><label for="hudStarTimers">Star Timers</label><input type="checkbox" id="hudStarTimers"></div>
-      <div class="row"><label for="hudBoss">Boss Bar</label><input type="checkbox" id="hudBoss"></div>
-    </div>
-  </div>
-
-  <div id="upgrade-accordions" style="display:flex;flex-direction:column;gap:8px;"></div>
 </aside>
 
-<main>
-<div id="arena" tabindex="0" role="application" aria-label="Starship game arena">
+<main class="bench-stage">
+<h1 class="sb-unseen">Ship workbench</h1>
+<div id="arena" tabindex="0" role="application" aria-label="Arena with the ship">
   <iframe class="game-stage" id="stage-background" title="Background of the game" tabindex="-1" src="./game-stage.html?part=background" hidden></iframe>
   <div id="modern-glow"></div>
   <canvas id="gameCanvas"></canvas>
@@ -602,13 +187,17 @@
   <div id="svg-rig"></div>
   <div id="modern-effects"></div>
   <iframe class="game-stage" id="stage-hud" title="HUD of the game" tabindex="-1" src="./game-stage.html?part=hud" hidden></iframe>
-  <div id="hud">
-    <div id="flightKeys"></div>
-    <div id="telemetry"></div>
+</div>
+<div id="hud" class="sb">
+  <div id="flightKeys" class="flight-keys"></div>
+  <div id="telemetry"></div>
+  <div class="bench-ship sb-buttons" id="shipButtons">
+    <button type="button" id="resetShipBtn">Centre and repair</button>
+    <button type="button" id="showcaseBtn">Fire everything</button>
   </div>
 </div>
 </main>
-
+</div>
 <script type="module">
 import { stepShipFlight } from '../shared/ship-flight-physics.js';
 import { shipFlightSettings } from '../shared/ship-flight-settings.ts';
@@ -621,7 +210,7 @@ import { shipAppearanceConfig as shipAppearanceDefaults } from '../shared/ship-a
 import { buildShipPresentation } from '../shared/ship-presentation.ts';
 import { arrangedSheetRows, partOffset } from '../shared/ship-part-layout.ts';
 import { centeredShipModuleMount, shipMountToArena } from '../shared/ship-mount-geometry.ts';
-import { distancePointToSegment, nearestBandEntry, nearestCircleEntry, nearestRectEntry, pointAlongSegment } from '../shared/beam-geometry.ts';
+import { distancePointToSegment } from '../shared/beam-geometry.ts';
 import { CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS as DESIGNS } from '../shared/ship-designs.ts';
 import { MODERN_SHIP_SPAN } from '../shared/modern-ship-span.ts';
 import { ModernBeamLines } from '../js/modules/render/modern-beam-lines.ts';
@@ -630,7 +219,7 @@ import { brakeViews, shieldViews } from '../js/modules/render/modern-ship-effect
 import { ModernShipPictures, modernShipSvg } from '../js/modules/render/modern-ship-pictures.ts';
 import { isSantaShipAvailable } from '../shared/seasonal-ships.ts';
 import giftUrl from '../assets/images/styles/modern/ships/vfx/gift.svg?url';
-import { PLAYER_WEAPONS, WEAPON_EFFECTS } from '../shared/weapon-loadout.ts';
+import { DEFAULT_WEAPON_COLOURS, DEFAULT_WEAPON_EFFECTS } from '../shared/weapon-loadout.ts';
 import { drawnWeapons, fliesSanta } from '../js/modules/accounts/ship-look.ts';
 import { drawGift, drawPlayerBeamArt, drawPlayerBurstArt, drawPlayerShotArt, SHOT_BODY } from '../js/modules/render/player-fire-art.ts';
 import { PLAYER_FIRE_SPRITES } from '../js/modules/render/player-fire-sprites.ts';
@@ -645,13 +234,28 @@ import { drawBrakeJets, drawNozzle } from '../js/modules/render/ship-light-paint
 import { shipSheetUrl } from '../js/modules/render/futuristic-ship-sheets.ts';
 import { drawSheetCell } from '../js/modules/render/ship-sheet-rows.ts';
 import { drawShipParts, PREPARED_SHIP_HULL } from '../js/modules/render/ship-parts-painter.ts';
-import { beamNumbers, blasterNumbers, pulseNumbers } from './weapon-numbers.ts';
+import { beamNumbers, beamTrackRanks, blasterNumbers, pulseNumbers } from './weapon-numbers.ts';
 import { gamePartLayouts, PartEditor } from './part-editor.ts';
 import { SetupSaver } from './setup-saver.ts';
 import { SheetReader } from './sheet-reader.ts';
-import { flightKeyButtons } from './flight-keys.ts';
+import { connectFlightKeys, flightKeyButtons } from './flight-keys.ts';
+import { saveFile } from './save-file.ts';
+import { beamEnd, obstacleAt } from './beam-path.ts';
+import { ExactValues } from './exact-values.ts';
+import { UPGRADE_DEFAULTS, UpgradeSliders } from './upgrade-sliders.ts';
+import { WeaponChoice } from './weapon-choice.ts';
 import { damageShip, newlyReached, rescaled } from './bot-combat.ts';
-import { appearanceFile, gameSettings, gameSheet, isSheetFile, MAPPER_BUCKETS, mirroredMount, mountSliders, ownSheet, parseWorkbenchFile, STYLE_OPTIONS, WORKBENCH_VERSION } from './workbench-config.ts';
+import { Cards } from './cards.ts';
+import { FittingRows } from './fitting-rows.ts';
+import { FlightSettings } from './flight-settings.ts';
+import { MountEditor } from './mount-editor.ts';
+import { Questions } from './questions.ts';
+import { Tabs } from './tabs.ts';
+import { TestSettings } from './test-settings.ts';
+import { appearanceFile, gameSettings, gameSheet, isSheetFile, MAPPER_BUCKETS, ownSheet, parseWorkbenchFile, STYLE_OPTIONS, WORKBENCH_VERSION } from './workbench-config.ts';
+import { detach } from '../js/modules/core/detach.ts';
+import { enemyName } from '../js/modules/ui/enemy-name.ts';
+import { t } from '../js/modules/ui/i18n.ts';
 import { ENEMY_IDS, GameArena, SHIP_SIZE } from './game-arena.ts';
 
 import { ION_COLOUR, drawBeamSegment as drawSharedBeamSegment, drawPlayerShot as drawSharedPlayerShot, ionPulseRing as drawIonPulseRing, playerBeamStrokes, shield as drawShipShield, WEAPON_COLOUR } from '../js/modules/render/ship-module-painter.ts';
@@ -661,105 +265,43 @@ const serverUrl = import.meta.env.VITE_LEADERBOARD_URL ?? '';
 const server = serverUrl === '' ? null : new ApiTransport(serverUrl);
 if (server !== null) await useSavedSetup(server, browserStorage());
 
-const SLIDERS = [
-  { group: 'Core Ship Modules', items: [
-    { id: 'hull', label: 'Structural Integrity (Hull)', val: 10 },
-    { id: 'shield', label: 'Shield Capacitor', val: 10 },
-    { id: 'engine', label: 'Rear Jets (Engines)', val: 10 }
-  ]},
-  { group: 'Projectile Weapon', items: [
-    { id: 'projDmg', label: 'Customized Projectiles (Tier)', val: 10 },
-    { id: 'projRate', label: 'Loading Belt (Fire Rate)', val: 10 },
-    { id: 'projRange', label: 'Targeting Sensor (Range)', val: 1 },
-    { id: 'projSpeed', label: 'Blaster Barrel (Speed)', val: 10 }
-  ]},
-  { group: 'Beam Weapon', items: [
-    { id: 'beamDmg', label: 'Laser Amplifier (Tier/DPS)', val: 10 },
-    { id: 'beamWidth', label: 'Laser Regulator (Width)', val: 1 },
-    { id: 'beamReach', label: 'Focus Adjuster (Reach)', val: 1 },
-    { id: 'beamSpeed', label: 'Collider (Sweep Speed)', val: 10 }
-  ]},
-  { group: 'Ion Pulse', items: [
-    { id: 'ionRadius', label: 'Pulse Generator (Radius)', val: 1 },
-    { id: 'ionSpeed', label: 'Frequency Modulator (Speed)', val: 10 },
-    { id: 'ionPower', label: 'Ionizer (Damage/Echo)', val: 10 },
-    { id: 'ionCool', label: 'Coolant Plasma (Cooldown)', val: 10 }
-  ]}
-];
+const upgrades = new UpgradeSliders(document.getElementById('panel-upgrades'), () => persistPresetConfig());
+const state = upgrades.steps;
 
-const UPGRADE_DEFAULTS = Object.fromEntries(SLIDERS.flatMap(sec => sec.items.map(s => [s.id, s.val])));
-const state = {};
-const upgContainer = document.getElementById('upgrade-accordions');
-SLIDERS.forEach(sec => {
-  const item = document.createElement('div');
-  item.className = 'acc-item';
-  const head = document.createElement('button');
-  head.type = 'button';
-  head.className = 'acc-head';
-  head.setAttribute('aria-expanded', 'false');
-  head.innerHTML = `<span>${sec.group}</span><span aria-hidden="true">▼</span>`;
-  const body = document.createElement('div');
-  body.className = 'acc-body';
-  sec.items.forEach(s => {
-    state[s.id] = s.val;
-    const r = document.createElement('div');
-    r.className = 'row';
-    r.innerHTML = `<label for="upgrade-${s.id}">${s.label}</label><input type="range" id="upgrade-${s.id}" min="1" max="10" value="${s.val}" data-k="${s.id}"><span class="val" id="val-${s.id}">${s.val}</span>`;
-    body.appendChild(r);
-  });
-  item.appendChild(head);
-  item.appendChild(body);
-  upgContainer.appendChild(item);
+const panels = document.getElementById('benchPanels');
+const tabs = new Tabs(document.getElementById('benchTabs'), () => cards.open());
+/** On a phone: after the last card of a tab comes the first one of the next tab. */
+const cards = new Cards(panels, (by, act) => {
+  const there = tabs.step(by, act);
+  if (there && act) cards.open(by === 1 ? 'first' : 'last');
+  return there;
 });
+const questions = new Questions(document.body);
 
-document.getElementById('sidebar').addEventListener('click', e => {
-  const h = e.target.closest('.acc-head');
-  if (!h) return;
-  const parent = h.parentElement;
-  const wasOpen = parent.classList.contains('open');
-  document.querySelectorAll('#sidebar .acc-item').forEach(el => {
-    const open = el === parent && !wasOpen;
-    el.classList.toggle('open', open);
-    el.querySelector('.acc-head').setAttribute('aria-expanded', String(open));
-  });
-});
+// The settings of a test come back before anything reads them.
+document.getElementById('droneEnemy').append(...ENEMY_IDS.map(id => new Option(enemyName(id), id)));
+document.getElementById('hudRank').replaceChildren(...PILOT_RANKS.map(rank => new Option(t(`rank.${rank}`), rank)));
+const testSettings = new TestSettings([document.getElementById('sceneSettings'), document.getElementById('panel-test')], localStorage);
+const fittingRows = new FittingRows(document.getElementById('sidebar'));
+
+// A phone has no room for more keys over the arena: these two stand with the settings of the ship.
+const phone = window.matchMedia('(width <= 900px)');
+const placeShipButtons = () => {
+  (phone.matches ? document.getElementById('g-own') : document.getElementById('telemetry')).after(document.getElementById('shipButtons'));
+};
+phone.addEventListener('change', placeShipButtons);
+placeShipButtons();
 
 document.getElementById('sidebar').addEventListener('input', e => {
-  if (e.target.dataset.k) {
-    state[e.target.dataset.k] = Number(e.target.value);
-    document.getElementById('val-' + e.target.dataset.k).textContent = e.target.value;
-    persistPresetConfig();
-  } else if (e.target.id && document.getElementById('val-' + e.target.id)) {
+  if (e.target.id && document.getElementById('val-' + e.target.id)) {
     document.getElementById('val-' + e.target.id).textContent = e.target.value;
   }
-  if (FLIGHT_CONTROL_IDS.includes(e.target.id)) persistPresetConfig();
+  if (e.target.closest('#panel-flight')) persistPresetConfig();
 });
 
-function applyUpgrades(saved) {
-  for (const [id, value] of Object.entries(saved)) {
-    if (!Object.hasOwn(UPGRADE_DEFAULTS, id)) continue;
-    state[id] = value;
-    document.querySelector(`[data-k="${id}"]`).value = String(value);
-    document.getElementById('val-' + id).textContent = String(value);
-  }
-}
-
-/**
- * A slider has coarse steps, a file may not. The value of the file is kept
- * until the slider is moved, so looking at a setting never rounds it.
- */
-const exactValues = new Map();
-function showExact(id, shown, exact) {
-  const control = document.getElementById(id);
-  control.value = String(shown);
-  exactValues.set(id, { shown: control.value, exact });
-  document.getElementById('val-' + id).textContent = control.value;
-}
-function readExact(id, fromSlider = Number) {
-  const { value } = document.getElementById(id);
-  const kept = exactValues.get(id);
-  return kept?.shown === value ? kept.exact : fromSlider(value);
-}
+const exactValues = new ExactValues();
+const flight = new FlightSettings(exactValues);
+const mounts = new MountEditor(() => persistPresetConfig());
 
 // Each Futuristic design owns one 10x6 top-down sheet; Retro has no sprite sheet.
 const assetMapperSettings = Object.fromEntries(MAPPER_BUCKETS.map(key => [key, gameSettings(key)]));
@@ -777,47 +319,6 @@ const requestedSheets = new Set();
 const PRESET_CONFIG_STORAGE_KEY = 'star-eater-sandbox-preset-config-v1';
 
 const FLIGHT_DEFAULTS = shipFlightSettings.flight;
-const FLIGHT_CONTROL_IDS = ['zeroG', 'driftPct', 'turnSpd', 'spinPct', 'flightAcceleration', 'flightBrakeRatio', 'flightMaxSpeed'];
-const MOUNT_CONTROL_IDS = ['mountNoseX', 'mountNoseY', 'mountWingX', 'mountWingY', 'mountThirdX', 'mountEmitterX', 'mountTipX', 'mountTipY', 'mountEngineX', 'mountEngineY'];
-
-const share = value => Number(value) / 100;
-function readFlightSettings() {
-  return {
-    zeroG: document.getElementById('zeroG').checked,
-    driftPct: readExact('driftPct', share),
-    turnSpeed: readExact('turnSpd'),
-    spinInertia: readExact('spinPct', share),
-    acceleration: readExact('flightAcceleration'),
-    brakeRatio: readExact('flightBrakeRatio', share),
-    maxSpeed: readExact('flightMaxSpeed')
-  };
-}
-
-function applyFlightSettings(flight) {
-  const percent = value => Number((value * 100).toFixed(1));
-  document.getElementById('zeroG').checked = flight.zeroG;
-  showExact('driftPct', percent(flight.driftPct), flight.driftPct);
-  showExact('turnSpd', flight.turnSpeed, flight.turnSpeed);
-  showExact('spinPct', percent(flight.spinInertia), flight.spinInertia);
-  showExact('flightAcceleration', flight.acceleration, flight.acceleration);
-  showExact('flightBrakeRatio', percent(flight.brakeRatio), flight.brakeRatio);
-  showExact('flightMaxSpeed', flight.maxSpeed, flight.maxSpeed);
-}
-
-function readMountSettings() {
-  return Object.fromEntries(MOUNT_CONTROL_IDS.map(id => [id, Number(document.getElementById(id).value)]));
-}
-
-/** Show the mount table of the style in the list. */
-function showMounts() {
-  document.getElementById('mountStyle').value = activeMountStyle;
-  const sliders = mountSliders(mountTablesByStyle[activeMountStyle]);
-  for (const id of MOUNT_CONTROL_IDS) {
-    document.getElementById(id).value = String(sliders[id]);
-    document.getElementById('val-' + id).textContent = sliders[id].toFixed(2);
-  }
-}
-
 /** The production weapon art, fetched when it is first drawn. */
 const fireImages = new Map();
 const fireSprites = {
@@ -853,79 +354,12 @@ function drawCollectables(time, modern) {
     return modern ? collectableGlow(item, radius, false) : [];
   });
 }
-const fireControl = (kind, weapon) => document.getElementById(`fire${kind}${weapon[0].toUpperCase()}${weapon.slice(1)}`);
-for (const weapon of PLAYER_WEAPONS) {
-  fireControl('Effect', weapon).replaceChildren(...WEAPON_EFFECTS[weapon].map(effect => new Option(effect, effect)));
-}
-/** The hangar's weapon choice; a colour not yet picked follows the decal, as in the game. */
-function readWeaponLoadout() {
-  return {
-    weaponColours: Object.fromEntries(PLAYER_WEAPONS.map(weapon => {
-      const control = fireControl('Color', weapon);
-      return [weapon, control.dataset.chosen === 'true' ? control.value : null];
-    })),
-    weaponEffects: Object.fromEntries(PLAYER_WEAPONS.map(weapon => [weapon, fireControl('Effect', weapon).value]))
-  };
-}
-function applyWeaponLoadout(saved) {
-  for (const weapon of PLAYER_WEAPONS) {
-    const colour = saved?.weaponColours?.[weapon];
-    const control = fireControl('Color', weapon);
-    control.dataset.chosen = String(/^#[0-9a-f]{6}$/i.test(colour || ''));
-    if (control.dataset.chosen === 'true') control.value = colour;
-    const effect = saved?.weaponEffects?.[weapon];
-    fireControl('Effect', weapon).value = WEAPON_EFFECTS[weapon].includes(effect) ? effect : WEAPON_EFFECTS[weapon][0];
-  }
-}
+const weaponChoice = new WeaponChoice(() => persistPresetConfig());
 /** Which of Santa's beams a single beam shows during this sweep. */
 let sweepLook = null;
 
-function updateMountTableFromControl(id) {
-  const table = mountTablesByStyle[activeMountStyle];
-  const value = Number(document.getElementById(id).value);
-  const settings = readMountSettings();
-  switch (id) {
-    case 'mountNoseX':
-    case 'mountNoseY':
-      table.modules.noseBlasters = mirroredMount(
-        id === 'mountNoseX' ? value : settings.mountNoseX,
-        id === 'mountNoseY' ? value : settings.mountNoseY
-      );
-      break;
-    case 'mountWingX':
-    case 'mountWingY':
-      table.modules.innerWingBlasters = mirroredMount(
-        id === 'mountWingX' ? value : settings.mountWingX,
-        id === 'mountWingY' ? value : settings.mountWingY
-      );
-      break;
-    case 'mountThirdX':
-      table.modules.thirdNoseBlaster = [{ ...table.modules.thirdNoseBlaster[0], x: value }];
-      break;
-    case 'mountEmitterX':
-      table.modules.noseEmitter = [{ ...table.modules.noseEmitter[0], x: value }];
-      break;
-    case 'mountTipX':
-    case 'mountTipY':
-      table.modules.wingTipLasers = mirroredMount(
-        id === 'mountTipX' ? value : settings.mountTipX,
-        id === 'mountTipY' ? value : settings.mountTipY
-      );
-      break;
-    case 'mountEngineX':
-      table.engine = { ...table.engine, x: value };
-      break;
-    case 'mountEngineY':
-      table.engine = { ...table.engine, y: value };
-      break;
-  }
-}
-const mountTablesByStyle = Object.fromEntries(
-  Object.entries(shipAppearanceDefaults.mounts).map(([style, table]) => [style, structuredClone(table)])
-);
 /** The ship of Retro in pixels, the same pictures as in the game. */
 const retroShips = new ModernShipPictures(() => undefined, 'retro');
-let activeMountStyle = 'retro';
 const partEditor = new PartEditor(document.getElementById('partEditor'), () => persistPresetConfig());
 
 function buildPresetConfig() {
@@ -935,15 +369,14 @@ function buildPresetConfig() {
     visualStyle: document.getElementById('visualStyle').value,
     chassisPreset: document.getElementById('chassisPreset').value,
     modernDesign: document.getElementById('modernDesign').value,
-    mountStyle: activeMountStyle,
     appearance: {
       hullColor: document.getElementById('hullColor').value,
       decalColor: document.getElementById('decalColor').value,
       decalNone: document.getElementById('decalNone').checked,
-      ...readWeaponLoadout()
+      ...weaponChoice.read()
     },
-    flight: readFlightSettings(),
-    mountTables: mountTablesByStyle,
+    flight: flight.read(),
+    mountTables: mounts.tables,
     partLayouts: partEditor.layouts,
     upgrades: { ...state },
     settings: assetMapperSettings,
@@ -972,13 +405,11 @@ function applyWorkbenchParts(parts) {
   };
   for (const id of ['visualStyle', 'chassisPreset', 'modernDesign', 'hullColor', 'decalColor']) setIfGiven(id, parts[id]);
   if (parts.decalNone !== undefined) document.getElementById('decalNone').checked = parts.decalNone;
-  if (parts.weapons !== undefined) applyWeaponLoadout(parts.weapons);
-  if (parts.flight !== undefined) applyFlightSettings(parts.flight);
-  if (parts.upgrades !== undefined) applyUpgrades(parts.upgrades);
-  if (parts.mountTables !== undefined) Object.assign(mountTablesByStyle, structuredClone(parts.mountTables));
+  if (parts.weapons !== undefined) weaponChoice.apply(parts.weapons);
+  if (parts.flight !== undefined) flight.apply(parts.flight);
+  if (parts.upgrades !== undefined) upgrades.apply(parts.upgrades);
+  if (parts.mountTables !== undefined) mounts.apply(parts.mountTables);
   if (parts.partLayouts !== undefined) partEditor.apply(parts.partLayouts);
-  activeMountStyle = parts.mountStyle ?? activeMountStyle;
-  showMounts();
   for (const key of MAPPER_BUCKETS) {
     const before = assetMapperSettings[key].keyThresh;
     Object.assign(assetMapperSettings[key], parts.settings?.[key]);
@@ -994,7 +425,7 @@ function applyWorkbenchParts(parts) {
 
 /** The settings of the game, for the first visit and for Reset. */
 function applyGameDefaults() {
-  const { defaults, mounts } = shipAppearanceDefaults;
+  const { defaults } = shipAppearanceDefaults;
   applyWorkbenchParts({
     visualStyle: STYLE_OPTIONS[defaults.visualStyle],
     chassisPreset: defaults.futuristicDesign,
@@ -1002,12 +433,11 @@ function applyGameDefaults() {
     hullColor: defaults.hullColor,
     decalColor: defaults.decalColor ?? undefined,
     decalNone: defaults.decalColor === null,
-    weapons: {},
+    weapons: { weaponColours: DEFAULT_WEAPON_COLOURS, weaponEffects: DEFAULT_WEAPON_EFFECTS },
     flight: FLIGHT_DEFAULTS,
     upgrades: UPGRADE_DEFAULTS,
-    mountTables: mounts,
+    mountTables: shipAppearanceDefaults.mounts,
     partLayouts: gamePartLayouts(),
-    mountStyle: defaults.visualStyle,
     settings: Object.fromEntries(MAPPER_BUCKETS.map(key => [key, gameSettings(key)])),
     assignments: Object.fromEntries(DESIGNS.map(key => [key, gameSheet(key)]))
   });
@@ -1083,7 +513,7 @@ function saveVisibleAssetMapperSettings() {
   settings.orientation = document.getElementById('orientation').value;
   settings.shieldOrientation = document.getElementById('shieldOrientation').value;
   settings.shieldSource = document.getElementById('shieldSource').value;
-  for (const id of ['shieldY', 'shieldScale', 'keyThresh']) settings[id] = readExact(id);
+  for (const id of ['shieldY', 'shieldScale', 'keyThresh']) settings[id] = exactValues.read(id);
   settings.showCrosshair = document.getElementById('showCrosshair').checked;
   persistPresetConfig();
 }
@@ -1094,7 +524,7 @@ function applyAssetMapperSettings(bucketKey) {
   document.getElementById('orientation').value = settings.orientation;
   document.getElementById('shieldOrientation').value = settings.shieldOrientation;
   document.getElementById('shieldSource').value = settings.shieldSource;
-  for (const id of ['shieldY', 'shieldScale', 'keyThresh']) showExact(id, settings[id], settings[id]);
+  for (const id of ['shieldY', 'shieldScale', 'keyThresh']) exactValues.show(id, settings[id], settings[id]);
   document.getElementById('showCrosshair').checked = settings.showCrosshair;
 }
 
@@ -1229,29 +659,12 @@ document.getElementById('useGameSheetsBtn').addEventListener('click', () => {
 
 document.getElementById('exportPresetConfigBtn').addEventListener('click', () => {
   saveVisibleAssetMapperSettings();
-  const blob = new Blob([JSON.stringify(buildPresetConfig(), null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'star-eater-preset-config.json';
-  link.click();
-  // Let the browser consume the Blob URL before revoking it; revoking
-  // synchronously after anchor.click() can cancel downloads in Chromium.
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  saveFile('star-eater-preset-config.json', buildPresetConfig());
 });
 
 document.getElementById('exportGameFlightConfigBtn').addEventListener('click', () => {
-  const gameConfig = { version: 1, flight: readFlightSettings() };
-  const blob = new Blob([JSON.stringify(gameConfig, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'ship-flight.json';
-  link.click();
-  // Let the browser consume the Blob URL before revoking it; revoking
-  // synchronously after anchor.click() can cancel downloads in Chromium.
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-  document.getElementById('presetConfigStatus').textContent = 'Game flight settings exported — replace data/ship-flight.json';
+  saveFile('ship-flight.json', { version: 1, flight: flight.read() });
+  document.getElementById('presetConfigStatus').textContent = 'Game flight settings saved: replace data/ship-flight.json';
 });
 
 /** The settings on show as `data/ship-appearance.json`. */
@@ -1269,7 +682,7 @@ function currentAppearance() {
     },
     assetMapperSettings,
     Object.fromEntries(DESIGNS.map(key => [key, sheetCache[key].top])),
-    mountTablesByStyle,
+    mounts.tables,
     partEditor.layouts
   );
 }
@@ -1279,26 +692,17 @@ new SetupSaver(document.getElementById('setupSaver'), {
   current() {
     const own = DESIGNS.find(key => sheetCache[key].top.own);
     if (own !== undefined) throw new Error('The picture of ' + own + ' is your own. A new picture needs a new version of the game, so choose a picture of the game first.');
-    const setup = gameSetupSchema.safeParse({ version: 1, appearance: currentAppearance(), flight: readFlightSettings() });
+    const setup = gameSetupSchema.safeParse({ version: 1, appearance: currentAppearance(), flight: flight.read() });
     if (!setup.success) throw new Error('The game cannot use this setup: ' + setup.error.issues[0].path.join('.') + ' (' + setup.error.issues[0].message + ').');
     return setup.data;
   },
-  confirm: question => window.confirm(question)
+  confirm: (question, text) => questions.ask(question, text)
 });
 
 document.getElementById('exportGameAppearanceConfigBtn').addEventListener('click', () => {
   try {
-    const gameConfig = currentAppearance();
-    const blob = new Blob([JSON.stringify(gameConfig, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'ship-appearance.json';
-    link.click();
-    // Let the browser consume the Blob URL before revoking it; revoking
-  // synchronously after anchor.click() can cancel downloads in Chromium.
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-    document.getElementById('presetConfigStatus').textContent = 'Game appearance settings exported — replace data/ship-appearance.json';
+    saveFile('ship-appearance.json', currentAppearance());
+    document.getElementById('presetConfigStatus').textContent = 'Game appearance settings saved: replace data/ship-appearance.json';
   } catch (error) {
     document.getElementById('presetConfigStatus').textContent = error.message;
   }
@@ -1332,7 +736,7 @@ document.getElementById('presetConfigInput').addEventListener('change', async ev
     }
     if (status !== '') document.getElementById('presetConfigStatus').textContent = status;
   } catch (error) {
-    alert('Could not import: ' + error.message);
+    detach(questions.tell('This file cannot be opened', error.message), 'sandbox.questionRejected');
   }
 });
 
@@ -1344,18 +748,13 @@ function showImportedParts() {
   renderFileMapper();
 }
 
-document.getElementById('resetPresetConfigBtn').addEventListener('click', () => {
-  if (!confirm('Reset saved settings and sheet assignments to defaults?')) return;
+document.getElementById('resetPresetConfigBtn').addEventListener('click', async () => {
+  if (!await questions.ask('Reset the workbench to the game?', 'Your ship, its parts, the flight and the settings of the test go back to what players have.')) return;
+  testSettings.reset();
   applyGameDefaults();
   showImportedParts();
   localStorage.removeItem(PRESET_CONFIG_STORAGE_KEY);
   document.getElementById('presetConfigStatus').textContent = 'Saved configuration reset';
-});
-
-document.getElementById('mountStyle').addEventListener('change', e => {
-  activeMountStyle = e.target.value;
-  showMounts();
-  persistPresetConfig();
 });
 
 document.getElementById('chassisPreset').addEventListener('change', e => {
@@ -1368,20 +767,23 @@ document.getElementById('chassisPreset').addEventListener('change', e => {
   document.getElementById('arena').focus({ preventScroll: true });
 });
 function updateChassisPresetVisibility() {
-  const isFuturistic = document.getElementById('visualStyle').value === '3d';
+  const style = document.getElementById('visualStyle').value;
+  const isFuturistic = style === '3d';
   // Chassis presets belong exclusively to the futuristic 3D visual style.
   document.getElementById('chassisPresetRow').hidden = !isFuturistic;
-  document.getElementById('modernDesignRow').hidden = document.getElementById('visualStyle').value === '3d';
+  document.getElementById('modernDesignRow').hidden = isFuturistic;
   // Futuristic chassis use fixed sprite-sheet materials, not editable 2D colours.
   document.getElementById('hullColorRow').hidden = isFuturistic;
   document.getElementById('decalColorRow').hidden = isFuturistic;
-  // The Santa ship has a fixed loadout, as in the hangar.
-  const style = document.getElementById('visualStyle').value;
   // At once, not with the next frame: the next change must reach this ship.
   partEditor.show(isFuturistic ? document.getElementById('chassisPreset').value : style === '2d' ? 'modern' : 'retro');
+  mounts.show(isFuturistic ? 'futuristic' : style === '2d' ? 'modern' : 'retro');
+  // The Santa ship has a fixed loadout, as in the hangar; Retro has the colours of the game.
   const fixedLoadout = style !== '8bit' && isSantaShipAvailable() && document.getElementById('chassisPreset').value === 'santa';
-  for (const row of document.querySelectorAll('.weapon-colour-row')) row.hidden = fixedLoadout || style !== '2d';
-  for (const row of document.querySelectorAll('.weapon-effect-row')) row.hidden = fixedLoadout || !isFuturistic;
+  for (const row of document.querySelectorAll('[data-weapon="colour"]')) row.hidden = style !== '2d';
+  for (const row of document.querySelectorAll('[data-weapon="effect"]')) row.hidden = !isFuturistic;
+  document.getElementById('weaponGroup').hidden = fixedLoadout || style === '8bit';
+  fittingRows.update();
 }
 
 document.getElementById('visualStyle').addEventListener('change', () => {
@@ -1396,29 +798,11 @@ updateChassisPresetVisibility();
 applyAssetMapperSettings(getActiveBucketKey());
 persistPresetConfig();
 
-MOUNT_CONTROL_IDS.forEach(id => {
-  const control = document.getElementById(id);
-  control.addEventListener('input', () => {
-    updateMountTableFromControl(id);
-    document.getElementById('val-' + id).textContent = Number(control.value).toFixed(2);
-    persistPresetConfig();
-  });
-  control.addEventListener('change', persistPresetConfig);
-});
-
 ['hullColor', 'decalColor', 'decalNone', 'chassisPreset', 'modernDesign'].forEach(id => {
   const control = document.getElementById(id);
   control.addEventListener('input', persistPresetConfig);
   control.addEventListener('change', persistPresetConfig);
 });
-
-for (const weapon of PLAYER_WEAPONS) {
-  fireControl('Color', weapon).addEventListener('input', event => {
-    event.target.dataset.chosen = 'true';
-    persistPresetConfig();
-  });
-  fireControl('Effect', weapon).addEventListener('change', persistPresetConfig);
-}
 
 ['orientation', 'shieldOrientation', 'shieldSource', 'shieldY', 'shieldScale', 'keyThresh', 'showCrosshair'].forEach(id => {
   const control = document.getElementById(id);
@@ -1445,7 +829,7 @@ const currentLook = () => ({
   decal: document.getElementById('decalNone').checked ? null : document.getElementById('decalColor').value,
   futuristicDesign: document.getElementById('chassisPreset').value,
   modernDesign: document.getElementById('modernDesign').value,
-  ...readWeaponLoadout()
+  ...weaponChoice.read()
 });
 const telem = document.getElementById('telemetry');
 
@@ -1464,7 +848,6 @@ window.addEventListener('resize', resize);
 resize();
 
 gameArena = new GameArena(ctx, gameSprites, document.getElementById('modern-effects'), currentLook);
-document.getElementById('droneEnemy').append(...ENEMY_IDS.map(id => new Option(id, id)));
 
 const ship = {
   x: W / 2, y: H / 2, vx: 0, vy: 0,
@@ -1492,13 +875,7 @@ function pressKey(code) {
   keys[code] = true;
 }
 const releaseKey = code => { keys[code] = false; };
-window.addEventListener('keydown', e => {
-  // Space and Enter press a button that has the focus.
-  if (e.target instanceof HTMLButtonElement && ['Space', 'Enter'].includes(e.code)) return;
-  if (['AltLeft', 'Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
-  pressKey(e.code);
-});
-window.addEventListener('keyup', e => releaseKey(e.code));
+connectFlightKeys(window, { press: pressKey, release: releaseKey });
 flightKeyButtons(document.getElementById('flightKeys'), { press: pressKey, release: releaseKey });
 
 const projectiles = [], enemyProjs = [], pulses = [], drones = [], floaters = [], environmentalObstacles = [];
@@ -1525,19 +902,9 @@ document.getElementById('spawnDroneBtn').onclick = spawnDrone;
 
 function spawnEnvironmentalObstacle(type) {
   const distance = 155;
-  const centerX = ship.x + Math.cos(ship.angle) * distance;
-  const centerY = ship.y + Math.sin(ship.angle) * distance;
-  const state = document.getElementById('obstacleState').value;
-  if (type === 'circle') {
-    environmentalObstacles.push({ type, x: centerX, y: centerY, radius: 24, state });
-  } else if (type === 'rect') {
-    environmentalObstacles.push({ type, x: centerX - 22, y: centerY - 26, width: 44, height: 52, state });
-  } else {
-    const aligned = document.getElementById('bandGapMode').value === 'aligned';
-    const gapWidth = 52;
-    const gapX = aligned ? centerX - gapWidth / 2 : centerX + 70;
-    environmentalObstacles.push({ type, y: centerY, height: 42, gapX, gapWidth, state });
-  }
+  const ahead = { x: ship.x + Math.cos(ship.angle) * distance, y: ship.y + Math.sin(ship.angle) * distance };
+  const aligned = document.getElementById('bandGapMode').value === 'aligned';
+  environmentalObstacles.push(obstacleAt(type, ahead, document.getElementById('obstacleState').value, aligned));
 }
 document.getElementById('spawnCircleObstacleBtn').onclick = () => spawnEnvironmentalObstacle('circle');
 document.getElementById('spawnRectObstacleBtn').onclick = () => spawnEnvironmentalObstacle('rect');
@@ -1579,6 +946,8 @@ bindBotSetting('hullMaxHp', 'val-hullMaxHp', 'hullMaxHp', value => {
 function switchShield(on) {
   ship.shieldOn = on;
   document.getElementById('shieldEnabled').checked = on;
+  fittingRows.update();
+  testSettings.save();
 }
 document.getElementById('shieldEnabled').addEventListener('change', event => switchShield(event.currentTarget.checked));
 switchShield(document.getElementById('shieldEnabled').checked);
@@ -1619,11 +988,11 @@ function fireProjectiles() {
   // A shot takes the speed of the ship with it and flies for a fixed time.
   const vx = ship.vx + cos * blaster.speed, vy = ship.vy + sin * blaster.speed;
   const maxDist = Math.hypot(vx, vy) * (blaster.range / blaster.speed);
-  const { modules } = mountTablesByStyle[activeMountStyle];
-  const mounts = blaster.wings ? [...modules.innerWingBlasters] : [...modules.noseBlasters];
-  if (blaster.thirdNose) mounts.push(...modules.thirdNoseBlaster);
+  const { modules } = mounts.current;
+  const guns = blaster.wings ? [...modules.innerWingBlasters] : [...modules.noseBlasters];
+  if (blaster.thirdNose) guns.push(...modules.thirdNoseBlaster);
   // From the same mount points as the game.
-  const origins = mounts.map(mount => shipMountToArena({ x: ship.x, y: ship.y }, ship.angle, SHIP_SIZE, mount));
+  const origins = guns.map(mount => shipMountToArena({ x: ship.x, y: ship.y }, ship.angle, SHIP_SIZE, mount));
   gameArena.fired(origins[0].x, origins[0].y, ship.angle);
   origins.forEach(origin => {
     projectiles.push({
@@ -1643,7 +1012,6 @@ function drawSlicedLayer(sheet, row, tierIdx, targetSize, yOffset, mirrorX, xOff
 }
 
 const stageControl = id => document.getElementById(id);
-stageControl('hudRank').replaceChildren(...PILOT_RANKS.map(rank => new Option(rank, rank)));
 /** Hands the sandbox's numbers to the game's own HUD and background. */
 function showGameStage(style, time) {
   const mode = stageControl('hudMode').value;
@@ -1670,7 +1038,6 @@ function showGameStage(style, time) {
     // Until its page has loaded, a frame has no stage.
     if (shown) frame.contentWindow.gameStage?.show(stage);
   }
-  stageControl('hud').hidden = frames['stage-hud'];
 }
 
 let lastT = performance.now();
@@ -1720,28 +1087,17 @@ function loop(now) {
       range: state.projRange,
       bulletSpeed: state.projSpeed
     },
-    beamTracks: {
-      damagePerSecond: state.beamDmg,
-      width: state.beamWidth,
-      range: state.beamReach,
-      reachSpeed: state.beamSpeed,
-      // Match the production Endless mastery adapter: each beam stat advances
-      // against its own milestone using the shared beam-use counter.
-      energyUse: Math.min(10, Math.floor(10 * Math.ceil(27500 * state.beamDmg / 10) / 10500)),
-      cooldown: Math.min(10, Math.floor(10 * Math.ceil(27500 * state.beamDmg / 10) / 15750)),
-      overheatChance: Math.min(10, Math.floor(10 * Math.ceil(27500 * state.beamDmg / 10) / 13000)),
-      duration: Math.min(10, Math.floor(10 * Math.ceil(27500 * state.beamDmg / 10) / 19000))
-    },
-    innerWingBlasters: state.projDmg >= 3,
-    thirdNoseBlaster: state.projDmg === 10,
-    wingTipLasers: state.beamDmg >= 8
+    beamTracks: beamTrackRanks(state),
+    innerWingBlasters: blasterNumbers(state).wings,
+    thirdNoseBlaster: blasterNumbers(state).thirdNose,
+    wingTipLasers: beamNumbers(state).dual
   });
   if (new URLSearchParams(location.search).has('a1test')) window.__sandboxShipPresentation = shipPresentation;
   const presentationById = Object.fromEntries(shipPresentation.map(layer => [layer.id, layer]));
-  const activeMountTable = mountTablesByStyle[activeMountStyle];
+  const activeMountTable = mounts.current;
   const partLayout = partEditor.current;
 
-  document.body.className = vStyle === '8bit' ? 'retro-mode' : '';
+  document.body.classList.toggle('retro-mode', vStyle === '8bit');
   document.getElementById('decalColor').disabled = decalNone;
 
   // Shared ship flight physics: controls and tuning remain owned by this sandbox.
@@ -1936,7 +1292,7 @@ function loop(now) {
   ctx.setTransform(1 / grid, 0, 0, 1 / grid, Math.round(shake.x / grid), Math.round(shake.y / grid));
 
   const fireStyle = vStyle === '8bit' ? 'retro' : vStyle === '2d' ? 'modern' : 'futuristic';
-  const fireLook = { decal: vStyle === '3d' || decalNone ? null : decalColor, futuristicDesign: document.getElementById('chassisPreset').value, ...readWeaponLoadout() };
+  const fireLook = { decal: vStyle === '3d' || decalNone ? null : decalColor, futuristicDesign: document.getElementById('chassisPreset').value, ...weaponChoice.read() };
   const weapons = drawnWeapons(fireLook, fireStyle);
   const santaFlies = fliesSanta(fireLook, fireStyle);
   ctx.imageSmoothingEnabled = fireStyle !== 'retro';
@@ -1973,58 +1329,15 @@ function loop(now) {
       const sweepDirection = dualBeam && index === 0 ? -1 : 1;
       const angle = ship.angle + (ship.beamClosing ? ship.beamSweep * sweepDirection : 0);
       const fullTo = { x: from.x + Math.cos(angle) * reach, y: from.y + Math.sin(angle) * reach };
-      let firstDrone = null;
-      let firstObstacle = null;
-      let firstDistance = Infinity;
-      for (const obstacle of environmentalObstacles) {
-        if (obstacle.state !== 'live') continue;
-        let entry = null;
-        if (obstacle.type === 'circle') {
-          entry = nearestCircleEntry(from, fullTo, {
-            x: obstacle.x,
-            y: obstacle.y,
-            radius: obstacle.radius + width * 0.5
-          });
-        } else if (obstacle.type === 'rect') {
-          const pad = width * 0.5;
-          entry = nearestRectEntry(from, fullTo, {
-            x: obstacle.x - pad,
-            y: obstacle.y - pad,
-            width: obstacle.width + pad * 2,
-            height: obstacle.height + pad * 2
-          });
-        } else {
-          entry = nearestBandEntry(from, fullTo, {
-            y: obstacle.y,
-            height: obstacle.height,
-            gapX: obstacle.gapX,
-            gapWidth: obstacle.gapWidth
-          }, width * 0.5);
-        }
-        if (entry !== null && entry < firstDistance) {
-          firstDistance = entry;
-          firstObstacle = obstacle;
-        }
-      }
-      for (const drone of drones) {
-        const entry = nearestCircleEntry(from, fullTo, { x: drone.x, y: drone.y, radius: drone.r + width * 0.5 });
-        if (entry !== null && entry < firstDistance) {
-          firstDistance = entry;
-          firstDrone = drone;
-          firstObstacle = null;
-        }
-      }
-      const clippedTo = firstDistance < Math.hypot(fullTo.x - from.x, fullTo.y - from.y)
-        ? pointAlongSegment(from, fullTo, firstDistance)
-        : fullTo;
-      if (firstDrone !== null) firstDrone.hp -= dps;
+      const { to: clippedTo, bot, blocker } = beamEnd(from, fullTo, width, environmentalObstacles, drones);
+      if (bot !== null) bot.hp -= dps;
       for (let i = ship.beamClosing ? -1 : enemyProjs.length - 1; i >= 0; i--) {
         const projectile = enemyProjs[i];
         if (distancePointToSegment({ x: projectile.x, y: projectile.y }, from, clippedTo) <= width * 0.5 + 3) {
           enemyProjs.splice(i, 1);
         }
       }
-      beamPreviewDebug.segments.push({ from: { ...from }, to: { ...clippedTo }, blocker: firstDrone !== null ? 'drone' : firstObstacle?.type ?? null });
+      beamPreviewDebug.segments.push({ from: { ...from }, to: { ...clippedTo }, blocker });
       const beamLook = weapons.beams[((dualBeam ? 0 : sweepLook) + index) % weapons.beams.length];
       const beamSegment = { from, to: clippedTo, width, opacity };
       if (fireStyle === 'modern') beamStrokes.push(...playerBeamStrokes(beamSegment, beamLook.colour));
@@ -2087,7 +1400,7 @@ function loop(now) {
     decal: decalNone ? null : decalColor,
     futuristicDesign: document.getElementById('chassisPreset').value,
     modernDesign: document.getElementById('modernDesign').value,
-    ...readWeaponLoadout()
+    ...weaponChoice.read()
   };
   if (vStyle === '2d') {
     svgRig.style.display = 'block';

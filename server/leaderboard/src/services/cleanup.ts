@@ -10,8 +10,8 @@ import { forgetApplications } from '../accounts/beta-applications.ts';
 import { liftExpiredBans } from '../accounts/bans.ts';
 import { forgetPortraitDays } from '../accounts/pilots.ts';
 import type { SqlDatabase } from '../env.ts';
+import { DAY_MS } from '../../../../shared/durations.ts';
 
-const DAY_MS = 24 * 60 * 60 * 1000;
 const RETAIN_MS = 7 * DAY_MS;
 const AUTH_ATTEMPTS_MS = 2 * DAY_MS;
 const AUDIT_MS = 2 * 365 * DAY_MS;

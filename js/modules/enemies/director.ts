@@ -66,16 +66,20 @@ export function spawnEnemyOfType(world: World, type: EnemyTypeId, summoned: bool
   return enemy;
 }
 
-/** Queue the level population with the intro stagger. */
+/**
+ * Queue the level population with the intro stagger. A large campaign level
+ * comes in two groups of the same mix: every second enemy enters later.
+ */
 export function queuePopulation(world: World): void {
-  const stagger = world.config.rules.levelFlow.spawnStagger;
-  let i = 0;
-  for (const entry of world.run.plan.population) {
-    for (let n = 0; n < entry.count; n++) {
-      world.director.queue.push({ type: entry.type, delay: i * stagger });
-      i += 1;
-    }
-  }
+  const { spawnStagger, intro } = world.config.rules.levelFlow;
+  const { from, after } = world.config.progression.groups;
+  const types = world.run.plan.population.flatMap((entry) => Array.from({ length: entry.count }, () => entry.type));
+  const inGroups = world.run.mode === 'campaign' && types.length >= from;
+  types.forEach((type, i) => {
+    const second = inGroups && i % 2 === 1;
+    const place = inGroups ? Math.floor(i / 2) : i;
+    world.director.queue.push({ type, delay: (second ? intro + after : 0) + place * spawnStagger });
+  });
 }
 
 /** Queue extra ships, which do not return once destroyed. */

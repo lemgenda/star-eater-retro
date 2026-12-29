@@ -186,7 +186,7 @@ Notes:
 - Pilot: the campaign autosaves after each completed boss level, the mini
   bosses included (v0.123.0).
 - Ace: the campaign (re-runs) autosaves after each boss level, and
-  Survival after each boss and mini-boss encounter.
+  Survival after each big boss.
 - Continuing from the autosave is free and unlimited, on any device.
 - A continued run is a new leaderboard run that records the continue,
   like Survival continues do today (Decision 4).
@@ -709,8 +709,8 @@ entry, like the Survival evolution.
   on the device has progress of its own, and `GET /me` answers the `id` that
   tells them apart.
 - Autosaves: one slot per mode (`auto-campaign` for Pilots and up,
-  `auto-endless` for Aces), written when the level after a boss or
-  mini-boss level starts (after the perk choice). The snapshot holds what
+  `auto-endless` for Aces), written when the level after a boss
+  level starts (after the perk choice). The snapshot holds what
   carries between levels: score, rewards, arsenal, ship pools, perks,
   mastery and spawn clocks. Every write is checked like a finished run so
   far against the run ticket and names the revision it replaces (409 on
@@ -737,7 +737,10 @@ entry, like the Survival evolution.
   reports it with `POST /me/tokens/gain`, and the Worker accepts at most
   one gain of each kind per `TOKEN_GAIN_SECONDS` (the token's spawn
   cooldown, 190 s) of the run's play time, capped by the
-  ticket's elapsed time, and never above 5 held.
+  ticket's elapsed time, and never above 5 held. A continued run brings its
+  old play time along, so all runs of a player in the last 24 hours together
+  gain at most one more than the time since the first of them holds
+  (v0.128.8).
 - Manual slots: `manual-1` to `manual-5` for Aces. Every level start of
   a ranked run is a save point (after any perk choice). Save game in the
   pause menu spends a Save Token and writes that point into the first free

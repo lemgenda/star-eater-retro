@@ -17,6 +17,7 @@
     "starEnergyRestore": 50
   },
   "hull": { "start": 100, "max": 1000, "plateStep": 10, "weldRepair": 30 },
+  "supplyShares": { "weldingSet": 0.1, "bulletPack": 0.05, "batteryPack": 0.05 },
   "damage": {
     "contact": 25,
     "contactGrace": 0.5,

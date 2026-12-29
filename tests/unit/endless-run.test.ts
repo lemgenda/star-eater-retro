@@ -31,7 +31,7 @@ import { localProgress } from '../../js/modules/accounts/cloud-sync.ts';
 import { fitShieldMastery } from '../../js/modules/endless/ship-mastery.ts';
 import { blasterStats } from '../../js/modules/weapons/weapon-stats.ts';
 import { stepWorld } from '../../js/modules/simulation/simulation.ts';
-import { captureRun, restoreRun } from '../../js/modules/saves/run-snapshot.ts';
+import { atCheckpoint, captureRun, restoreRun } from '../../js/modules/saves/run-snapshot.ts';
 import { NO_INPUT, type World } from '../../js/modules/world/types.ts';
 import { config, newWorld } from '../helpers/world.ts';
 
@@ -214,6 +214,49 @@ describe('what a run starts with', () => {
     if (world.player.health !== null) fitShieldMastery(world, world.player.health);
     keepRunProgress(s, world);
     expect(() => localProgress(s)).not.toThrow();
+  });
+});
+
+describe('going back to the latest checkpoint', () => {
+  const FULL_SHIP = {
+    ...EMPTY_HANGAR,
+    alienLaser: true,
+    magazineCapacity: 1000,
+    energyCapacity: 5000,
+    ship: { shieldMax: 500, shieldRegen: 20, hullMax: 1000 },
+    components: Object.fromEntries(COMPONENT_IDS.map((id) => [id, config().endless.components[id].steps])) as World['run']['components'],
+  };
+  const options = { disableInversion: false };
+
+  /** A run on level 94 that lost most of its ship after the checkpoint at level 91. */
+  function pastCheckpoint(): World {
+    const w = newWorld({ mode: 'endless', startLevel: 94 });
+    w.run.checkpoint = { level: 91, score: 5000 };
+    Object.assign(w.run, { score: 7000, bestScore: 7000, perks: { magnet: 1 } });
+    Object.assign(w.run.arsenal, { bullets: 0, energy: 0 });
+    if (w.player.health !== null) Object.assign(w.player.health, { hull: 1, shield: 0 });
+    return w;
+  }
+
+  it('starts that level again with its score, a full ship and the perks', () => {
+    const w = restoreRun(config(), atCheckpoint(config(), captureRun(pastCheckpoint())), { seed: 1, options, hangar: EMPTY_HANGAR });
+    expect(w.run).toMatchObject({ level: 91, maxLevel: 94, score: 5000, bestScore: 7000, continues: 1, perks: { magnet: 1 } });
+    expect(w.player.health).toMatchObject({ hull: 100, shield: 50 });
+    expect(w.run.arsenal).toMatchObject({ bullets: 50, capacity: 50, energy: 50, energyCapacity: 50 });
+  });
+
+  it('keeps every upgrade made since, also a full ship of today', () => {
+    const w = restoreRun(config(), atCheckpoint(config(), captureRun(pastCheckpoint())), { seed: 1, options, hangar: FULL_SHIP });
+    expect(w.run.components).toEqual(FULL_SHIP.components);
+    expect(w.player.health).toMatchObject({ hull: 1000, hullMax: 1000, shield: 500, shieldMax: 500, shieldRegen: 20 });
+    expect(w.run.arsenal).toMatchObject({ bullets: 1000, capacity: 1000, energy: 5000, energyCapacity: 5000, alienLaser: true });
+  });
+
+  it('loads an old save without setting back the shield, the hull or a capacity', () => {
+    const old = captureRun(newWorld({ mode: 'endless' }));
+    const w = restoreRun(config(), old, { seed: 1, options, hangar: FULL_SHIP });
+    expect(w.player.health).toMatchObject({ hullMax: 1000, shieldMax: 500, shieldRegen: 20 });
+    expect(w.run.arsenal).toMatchObject({ capacity: 1000, energyCapacity: 5000, alienLaser: true });
   });
 });
 

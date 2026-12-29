@@ -8,7 +8,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cockpitScene } from '../../js/modules/ui/cockpit/cockpit-layout.ts';
 import { watchDeviceControls } from '../../js/modules/ui/device-controls.ts';
 import { applyStaticText, byId } from '../../js/modules/ui/dom.ts';
-import { HoloPager, pageStarts, wirePagers } from '../../js/modules/ui/holo/holo-pager.ts';
+import { HoloPager, wirePagers } from '../../js/modules/ui/holo/holo-pager.ts';
+import { pageStarts } from '../../js/modules/ui/holo/page-starts.ts';
 import { HoloPages } from '../../js/modules/ui/holo/holo-pages.ts';
 import { HoloPlacer, holoBox } from '../../js/modules/ui/holo/holo-place.ts';
 import { setLocale } from '../../js/modules/ui/i18n.ts';
@@ -43,6 +44,13 @@ describe('HoloPages', () => {
     dialog.showModal();
     return { dialog, pages, selected };
   };
+
+  it('brings a tab that is half out of sight into view', () => {
+    setup();
+    const seen = vi.spyOn(button('profile-tab-account'), 'scrollIntoView');
+    button('profile-tab-account').click();
+    expect(seen).toHaveBeenCalledWith({ block: 'nearest', inline: 'nearest' });
+  });
 
   it('shows one page at a time and walks through the tabs with the arrow keys', () => {
     const { dialog, selected } = setup();

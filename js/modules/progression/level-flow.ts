@@ -22,9 +22,10 @@ import { equipBlaster, restoreStoredMagazine } from '../weapons/magazine.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import { clearArena, newPower, newSpawnTable } from '../world/world.ts';
 import type { BossState, CollectableState, FlowPhase, System, World } from '../world/types.ts';
-import { campaignEnd, isMiniBossLevel } from './level-planner.ts';
+import { campaignEnd, isEndlessBossLevel } from './level-planner.ts';
 import { endHeadStart, giveHeadStart } from './head-start.ts';
 import { addScore, levelClearBonus, paid, updateCombo } from './scoring.ts';
+import { inPlay } from '../world/in-play.ts';
 
 const PLAY_PHASES: ReadonlySet<FlowPhase> = new Set(['intro', 'active', 'clear', 'bossIntro', 'bossFight', 'bossDefeat']);
 
@@ -85,14 +86,14 @@ function setCheckpoint(world: World): void {
 
 export function advanceLevel(world: World): void {
   const run = world.run;
-  const wasMiniBoss = run.mode === 'endless' && isMiniBossLevel(world.config, run.level);
+  const wasBossLevel = run.mode === 'endless' && isEndlessBossLevel(world.config, run.level);
   run.level += 1;
   run.maxLevel = Math.max(run.maxLevel, run.level);
   run.plan = planFor(world, run.level, { avoid: run.plan.mission?.id });
-  if (wasMiniBoss) {
+  if (wasBossLevel) {
     setCheckpoint(world);
-    // A beaten mini-boss earns a run perk; the session holds play until one is chosen.
-    offerPerks(world, 'miniBoss');
+    // A beaten big boss earns a run perk; the session holds play until one is chosen.
+    offerPerks(world, 'boss');
   }
   startLevel(world);
 }
@@ -140,7 +141,7 @@ export function enterEndless(world: World): void {
 
 export const canContinue = (world: World): boolean => world.run.mode === 'endless' && world.run.santa === null && world.run.checkpoint !== null;
 
-/** Restart at the last checkpoint with fresh lives and that score. */
+/** Restart at the last checkpoint with a whole, fully loaded ship and that score. */
 export function continueFromCheckpoint(world: World): void {
   const cp = world.run.checkpoint;
   if (cp === null || world.run.mode !== 'endless') throw new Error('No Endless checkpoint to continue from');
@@ -154,6 +155,7 @@ export function continueFromCheckpoint(world: World): void {
   run.level = cp.level;
   run.plan = planFor(world, cp.level, { avoid: run.plan.mission?.id });
   fitHull(world);
+  restoreStoredMagazine(world);
   restoreStoredEnergy(world);
   world.events.enqueue('score:changed', { score: run.score, delta: 0 });
   restartLevel(world);
@@ -267,7 +269,7 @@ export const levelFlowSystem: System = {
     if (awaitsOpeningPerk(world)) offerPerks(world, 'endlessStart');
     world.run.playTime += dt;
     // The combo window runs only in play: a level change never breaks a chain.
-    if (world.flow.phase === 'active' || world.flow.phase === 'bossFight') updateCombo(world, dt);
+    if (inPlay(world)) updateCombo(world, dt);
     world.flow.timer -= dt;
     if (world.flow.timer > 0) return;
     switch (world.flow.phase) {

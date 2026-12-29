@@ -1,99 +1,111 @@
-:root {
-  color-scheme: dark;
-}
-
-body {
-  margin: 0;
-  background-color: #070b16;
-  color: #e6edf7;
-  font: 1rem/1.5 system-ui, sans-serif;
-}
-
+/* The listening page. */
 .sounds {
-  max-width: 76rem;
-  margin: 0 auto;
-  padding: 1rem;
-}
-
-.sounds h1 {
-  margin: 0;
-  font-size: 1.5rem;
-}
-
-.sounds h2 {
-  margin: 1.5rem 0 0.5rem;
-  font-size: 1.15rem;
-}
-
-.sounds button {
-  min-height: 2.75rem;
-  padding: 0 0.8rem;
-  border: 1px solid #5b7aa8;
-  border-radius: 0.3rem;
-  background-color: #14213b;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-}
-
-.sounds button:hover {
-  background-color: #1e335a;
-}
-
-.sounds :is(button, input, textarea):focus-visible {
-  outline: 3px solid #ffd54a;
-  outline-offset: 2px;
-}
-
-.sounds button[aria-pressed="true"] {
-  background-color: #ffd54a;
-  color: #10141f;
+  padding: 12px 16px;
 }
 
 .sounds-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.8rem;
+  gap: 8px 12px;
   align-items: center;
+  margin-bottom: 6px;
+}
+
+.sounds-bar h1 {
+  margin-inline-end: auto;
+  font-size: 18px;
+}
+
+.sounds-bar input[type="range"] {
+  width: 180px;
+}
+
+.sounds-bar output {
+  min-width: 46px;
+}
+
+.sounds-cards,
+#sounds-groups {
+  display: grid;
+  gap: 10px;
 }
 
 .sounds-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 23rem), 1fr));
-  gap: 0.5rem 1rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: 4px 20px;
 }
 
 .sounds-list li {
   display: flex;
-  gap: 0.5rem;
+  gap: 8px;
   align-items: center;
 }
 
-.sounds-name {
+.sounds-list .sounds-name {
   flex: 1;
   text-align: start;
 }
 
 .sounds-list label {
   display: flex;
-  gap: 0.3rem;
+  gap: 6px;
   align-items: center;
-  min-height: 2.75rem;
+  min-height: 38px;
+  color: var(--sb-soft);
 }
 
-.sounds-list input {
-  width: 1.4rem;
-  height: 1.4rem;
+@media (width <= 900px) {
+  .sounds {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-height: 0;
+    padding: 6px 0 0;
+  }
+
+  .sounds-bar {
+    flex-wrap: nowrap;
+    margin: 0;
+    padding: 0 12px;
+  }
+
+  .sounds-cards {
+    display: block;
+  }
+
+  #sounds-groups {
+    gap: 0;
+  }
+
+  .sounds > .sb-hint {
+    padding: 4px 12px;
+  }
+
+  .sounds-list {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  }
+
+  .sounds-list .sounds-name {
+    padding: 0 8px;
+    font-size: 13px;
+    line-height: 1.15;
+  }
 }
 
-.sounds textarea {
-  display: block;
-  box-sizing: border-box;
-  width: 100%;
-  background-color: #0d1526;
-  color: inherit;
-  font: inherit;
+@media (width <= 480px) {
+  .sounds-bar h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .sounds-bar input[type="range"] {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+  }
 }

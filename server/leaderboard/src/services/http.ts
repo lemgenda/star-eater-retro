@@ -46,3 +46,6 @@ export async function readJson(request: Request): Promise<unknown> {
     throw new HttpError(400, 'badRequest', 'Body is not valid JSON');
   }
 }
+
+/** The answer for a link from an email that no longer counts. */
+export const linkInvalid = (): HttpError => new HttpError(400, 'linkInvalid', 'This link has expired or was already used');

@@ -1,5 +1,6 @@
 /** How the hangar writes mastery values: the unit and precision of each stat, in the language on screen. */
-import { getLocale, isStringKey, t } from './i18n.ts';
+import { isStringKey, t } from './i18n.ts';
+import { formatNumber } from './numbers.ts';
 
 interface StatFormat {
   readonly unit: string;
@@ -28,19 +29,6 @@ const STAT_FORMAT: Readonly<Record<string, StatFormat>> = {
   regen: { unit: 'HP/s', digits: 1 },
   speed: { unit: 'x', digits: 2 },
 };
-
-const formatters = new Map<string, Intl.NumberFormat>();
-
-export function formatNumber(value: number, digits = 0): string {
-  const locale = getLocale();
-  const key = `${locale} ${digits.toString()}`;
-  let formatter = formatters.get(key);
-  if (formatter === undefined) {
-    formatter = new Intl.NumberFormat(locale, { maximumFractionDigits: digits, minimumFractionDigits: digits });
-    formatters.set(key, formatter);
-  }
-  return formatter.format(value);
-}
 
 /** How far `uses` have come toward `goal`, 0 to 100: whole, but in tenths below 1, where the first uses would not show. */
 export function percentOf(uses: number, goal: number): number {

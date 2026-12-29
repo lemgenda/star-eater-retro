@@ -140,7 +140,7 @@ describe('Endless kills (design Section 5.4)', () => {
 });
 
 describe('Endless bosses (design Section 5.3)', () => {
-  it('keeps the first mini-boss as tuned and grows the later ones by the enemy rate', () => {
+  it('keeps the first big boss as tuned and grows the later ones by the enemy rate', () => {
     const e = config().progression.endless;
     const hpAt = (level: number): number => {
       const w = endlessWorld(level);
@@ -149,12 +149,12 @@ describe('Endless bosses (design Section 5.3)', () => {
     };
     const def = bossDef(config(), 'meteorCommander');
     const wholeBombs = (share: number): number => Math.ceil((def.hp * share) / def.bombDamage) * def.bombDamage;
-    expect(hpAt(e.miniBossFirst)).toBe(wholeBombs(e.miniBossHpScale));
-    const later = e.miniBossFirst + 10 * e.miniBossEvery;
-    const grown = enemyHpScale(config(), later - campaignEnd(config())) / enemyHpScale(config(), e.miniBossFirst - campaignEnd(config()));
-    expect(hpAt(later)).toBe(wholeBombs(e.miniBossHpScale * grown));
-    expect(hpAt(later)).toBeGreaterThan(hpAt(e.miniBossFirst + e.miniBossEvery));
-    expect(hpAt(e.miniBossFirst + e.miniBossEvery)).toBeGreaterThan(hpAt(e.miniBossFirst));
+    expect(hpAt(e.bossFirst)).toBe(wholeBombs(e.bossHpScale));
+    const later = e.bossFirst + 10 * e.bossEvery;
+    const grown = enemyHpScale(config(), later - campaignEnd(config())) / enemyHpScale(config(), e.bossFirst - campaignEnd(config()));
+    expect(hpAt(later)).toBe(wholeBombs(e.bossHpScale * grown));
+    expect(hpAt(later)).toBeGreaterThan(hpAt(e.bossFirst + e.bossEvery));
+    expect(hpAt(e.bossFirst + e.bossEvery)).toBeGreaterThan(hpAt(e.bossFirst));
   });
 
   it('lose 10% of their maximum HP to an Azure Bomb', () => {

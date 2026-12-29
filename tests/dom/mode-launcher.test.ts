@@ -5,7 +5,7 @@
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { SaveSummary } from '../../shared/progress-contract.ts';
-import { hasEndlessRun, saveEndlessRun } from '../../js/modules/endless/endless-run.ts';
+import { hasEndlessRun, loadEndlessRun, saveEndlessRun } from '../../js/modules/endless/endless-run.ts';
 import { MemoryStore, VersionedStorage } from '../../js/modules/persistence/storage-port.ts';
 import { captureRun } from '../../js/modules/saves/run-snapshot.ts';
 import type { SaveState } from '../../js/modules/saves/save-writer.ts';
@@ -17,7 +17,7 @@ import { ModeLauncher } from '../../js/modules/ui/mode-launcher.ts';
 import { startOptions } from '../../js/modules/ui/start-options.ts';
 import { SurvivalGate } from '../../js/modules/ui/survival-gate.ts';
 import { installDialogs, loadIndexHtml } from '../helpers/dom-doubles.ts';
-import { newWorld } from '../helpers/world.ts';
+import { config, newWorld } from '../helpers/world.ts';
 
 const settle = (): Promise<void> => new Promise((resolve) => setTimeout(resolve, 0));
 const saved = (slot: SaveSummary['slot'], over: Partial<SaveSummary> = {}): SaveSummary => ({
@@ -27,6 +27,8 @@ const NOTHING: SaveState = { saves: [], tokens: { save: 0, load: 0, pilot: 0 } }
 
 interface Setup {
   readonly run?: boolean;
+  /** The run on this device is on level 94, past its checkpoint at level 91. */
+  readonly pastCheckpoint?: boolean;
   readonly finished?: boolean;
   readonly signedIn?: boolean;
   readonly phone?: boolean;
@@ -38,6 +40,11 @@ interface Setup {
 function setup(o: Setup = {}) {
   const storage = new VersionedStorage(new MemoryStore());
   if (o.run === true) saveEndlessRun(storage, captureRun(newWorld({ mode: 'endless' })));
+  if (o.pastCheckpoint === true) {
+    const world = newWorld({ mode: 'endless', startLevel: 94 });
+    world.run.checkpoint = { level: 91, score: 5000 };
+    saveEndlessRun(storage, captureRun(world));
+  }
   const intro = byId('dlg-intro', HTMLDialogElement);
   intro.showModal();
   const account = { signedIn: o.signedIn ?? true };
@@ -47,6 +54,7 @@ function setup(o: Setup = {}) {
   const popup = new ChoicePopup(modals);
   new ModeLauncher({
     storage, modals, popup, intro, gate,
+    config: config(),
     saves: () => o.saves ?? NOTHING,
     campaignFinished: () => o.finished ?? true,
     phone: () => o.phone ?? false,
@@ -145,7 +153,7 @@ describe('loading a saved game', () => {
   });
 
   it('switches loading off without a token and says why', () => {
-    const [load] = startOptions('campaign', { storedLevel: null, saves: [saved('manual-1')], tokens: { save: 1, load: 0, pilot: 0 } });
+    const [load] = startOptions('campaign', { storedLevel: null, checkpoint: null, saves: [saved('manual-1')], tokens: { save: 1, load: 0, pilot: 0 } });
     expect([load?.value, load?.off]).toEqual(['load', true]);
     expect(load?.note).toContain('no Load Token');
   });
@@ -173,10 +181,38 @@ describe('Survival', () => {
     expect([intro.returnValue, hasEndlessRun(storage)]).toEqual(['endless', false]);
   });
 
+  it('goes back to the latest checkpoint after naming what is lost', async () => {
+    const { storage, intro, popup } = setup({ pastCheckpoint: true });
+    await press('intro-endless');
+    expect(answers().map((node) => [node.value, node.checked])).toEqual([['resume', true], ['checkpoint', false], ['fresh', false]]);
+    expect(byId('choice-list', HTMLElement).textContent).toContain('Back to the last checkpoint: level 91');
+    pick('checkpoint');
+    for (const part of ['level 94', '5000', 'Upgrades']) expect(byId('choice-warning', HTMLElement).textContent).toContain(part);
+    await answer(popup, '');
+    expect(loadEndlessRun(storage)?.level).toBe(94);
+    await press('intro-endless');
+    pick('checkpoint');
+    await answer(popup);
+    expect(intro.returnValue).toBe('endless');
+    expect(loadEndlessRun(storage)).toMatchObject({ level: 91, score: 5000 });
+  });
+
+  it('offers no checkpoint at the checkpoint itself or at the start of Survival', async () => {
+    const { storage, popup } = setup({ run: true });
+    await press('intro-endless');
+    expect(answers().map((node) => node.value)).toEqual(['resume', 'fresh']);
+    const world = newWorld({ mode: 'endless', startLevel: 91 });
+    world.run.checkpoint = { level: 91, score: 5000 };
+    saveEndlessRun(storage, captureRun(world));
+    await answer(popup, '');
+    await press('intro-endless');
+    expect(answers().map((node) => node.value)).toEqual(['resume', 'fresh']);
+  });
+
   it('offers the run of the account beside another one on this device', () => {
     const inAccount = saved('auto-endless', { mode: 'endless', level: 90 });
     const values = (storedLevel: number | null): string[] =>
-      startOptions('endless', { storedLevel, saves: [inAccount], tokens: { save: 0, load: 0, pilot: 0 } }).map((choice) => choice.value);
+      startOptions('endless', { storedLevel, checkpoint: null, saves: [inAccount], tokens: { save: 0, load: 0, pilot: 0 } }).map((choice) => choice.value);
     expect(values(81)).toEqual(['resume', 'auto-endless', 'fresh']);
     expect(values(90)).toEqual(['resume', 'fresh']);
     expect(values(null)).toEqual(['auto-endless', 'fresh']);

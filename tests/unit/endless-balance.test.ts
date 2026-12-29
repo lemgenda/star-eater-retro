@@ -51,12 +51,12 @@ describe('E-02: perks stop at their cap', () => {
     w.run.perks.salvager = salvager.maxPicks;
     for (let i = 0; i < 30; i++) {
       w.run.perkOffer = null;
-      offerPerks(w, 'miniBoss');
+      offerPerks(w, 'boss');
       expect(w.run.perkOffer).not.toContain('salvager');
     }
     for (const p of cfg.endless.perks.list) w.run.perks[p.id] = p.maxPicks;
     w.run.perkOffer = null;
-    offerPerks(w, 'miniBoss');
+    offerPerks(w, 'boss');
     expect(w.run.perkOffer).toBeNull();
   });
 
@@ -64,7 +64,7 @@ describe('E-02: perks stop at their cap', () => {
     const w = newWorld({ mode: 'endless', startLevel: START + 1 });
     const left: PerkId[] = ['magnet', 'plating'];
     for (const p of cfg.endless.perks.list) if (!left.includes(p.id)) w.run.perks[p.id] = p.maxPicks;
-    offerPerks(w, 'miniBoss');
+    offerPerks(w, 'boss');
     expect([...(w.run.perkOffer ?? [])].sort()).toEqual([...left].sort());
   });
 });
@@ -93,25 +93,25 @@ describe('E-05: the Endless boss drop helps', () => {
   };
 
   it('drops a Bullet Pack while the hull is whole', () => {
-    expect(dropAfterKill(miniBossFight(e.miniBossFirst))).toContain('bulletPack');
+    expect(dropAfterKill(miniBossFight(e.bossFirst))).toContain('bulletPack');
   });
 
   it('drops a Welding Set while the hull is damaged', () => {
-    const w = miniBossFight(e.miniBossFirst);
+    const w = miniBossFight(e.bossFirst);
     const pool = poolOf(w);
     resolveDamage(pool, 30, { shieldActive: false, absorption: 0, repair: 0, armour: 0, scale: 1 });
     expect(dropAfterKill(w)).toContain('weldingSet');
   });
 });
 
-describe('E-07: mini-bosses attack faster with the level', () => {
-  it('keeps the first mini-boss as tuned and shortens later cooldowns by the enemy curve', () => {
-    const first = miniBossFight(e.miniBossFirst).bosses[0];
-    const later = miniBossFight(e.miniBossFirst + 10 * e.miniBossEvery).bosses[0];
-    if (first === undefined || later === undefined) throw new Error('no mini-boss');
-    expect(first.cooldownDivisor).toBeCloseTo(e.miniBossCooldownDivisor);
-    const ratio = endlessScaling(cfg, e.miniBossFirst).cooldown / endlessScaling(cfg, e.miniBossFirst + 10 * e.miniBossEvery).cooldown;
-    expect(later.cooldownDivisor).toBeCloseTo(e.miniBossCooldownDivisor * ratio);
+describe('E-07: big bosses attack faster with the level', () => {
+  it('keeps the first big boss as tuned and shortens later cooldowns by the enemy curve', () => {
+    const first = miniBossFight(e.bossFirst).bosses[0];
+    const later = miniBossFight(e.bossFirst + 10 * e.bossEvery).bosses[0];
+    if (first === undefined || later === undefined) throw new Error('no big boss');
+    expect(first.cooldownDivisor).toBeCloseTo(e.bossCooldownDivisor);
+    const ratio = endlessScaling(cfg, e.bossFirst).cooldown / endlessScaling(cfg, e.bossFirst + 10 * e.bossEvery).cooldown;
+    expect(later.cooldownDivisor).toBeCloseTo(e.bossCooldownDivisor * ratio);
     expect(later.cooldownDivisor).toBeGreaterThan(first.cooldownDivisor);
   });
 });

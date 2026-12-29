@@ -1,5 +1,5 @@
 /** The arena and HUD of the game's own page, for the pages of the sandbox. */
-import { byId } from '../js/modules/ui/dom.ts';
+import { byId, make } from '../js/modules/ui/dom.ts';
 import { syncHudIcons } from '../js/modules/ui/modern-hud-icons.ts';
 import page from '../index.html?raw';
 
@@ -11,5 +11,9 @@ export function gameMarkup(): HTMLElement {
   // they load; one that Retro does not have (it draws its own) waits for the next style.
   syncHudIcons(game, 'retro');
   for (const image of game.querySelectorAll('img[src^="assets/"]')) image.removeAttribute('src');
-  return document.adoptNode(game);
+  // The page of the sandbox has its own `main`.
+  const box = make('div', undefined, game.className);
+  box.id = game.id;
+  box.append(...game.childNodes);
+  return box;
 }

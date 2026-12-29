@@ -45,7 +45,7 @@ export interface SessionHooks {
   attach(world: World): () => void;
   gameOver(world: World, canContinue: boolean): void;
   victory(world: World): void;
-  /** A mini-boss fell: show the offered run perks; play waits for `choosePerk`. */
+  /** A big boss fell: show the offered run perks; play waits for `choosePerk`. */
   perkOffer(world: World, choices: readonly PerkId[], reason: PerkOfferReason): void;
   /** Whether a run starts with the bonus perk of a finished campaign; left out, the progress on this device decides. */
   bonusPerk?(): boolean;
@@ -418,10 +418,6 @@ export class GameSession {
     return outcome;
   }
 
-  /**
-   * A dev start at a later level brings the rewards of the bosses it skips,
-   * and the StarBlaster once it starts past the gun's unlock window.
-   */
   /** Practice runs (invincible, level skip) never feed the hangar. */
   #saveProfile(world: World): void {
     if (!this.#practice) keepRunProgress(this.#storage, world);

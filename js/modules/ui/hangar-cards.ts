@@ -10,7 +10,8 @@ import { masteryRank, masteryValue } from '../mastery/mastery-curve.ts';
 import { milestonesFor, tracksFor, type MasteryTrackRef, type MilestoneRef } from '../mastery/mastery-tracks.ts';
 import type { MasteryCounter } from '../../../shared/progress-contract.ts';
 import type { HangarSnapshot } from '../world/types.ts';
-import { dataLabel, formatNumber, percentOf, progressText, statText } from './hangar-numbers.ts';
+import { dataLabel, percentOf, progressText, statText } from './hangar-numbers.ts';
+import { formatNumber } from './numbers.ts';
 import { t } from './i18n.ts';
 
 export const HANGAR_PARTS = ['hull', 'shield', 'engines', 'blasters', 'lasers', 'ion'] as const;
@@ -48,6 +49,16 @@ const COMPONENT_TEXT: Readonly<Record<ComponentId, (value: number) => string>> =
   ammoMagazine: (value) => formatNumber(value),
   energyCell: (value) => formatNumber(value),
 };
+
+/** What makes the values of a part grow, or why they stand still. */
+export function growthNote(config: GameConfig, profile: HangarSnapshot, part: HangarPart, testing: boolean): string {
+  if (testing) return t('hangar.counts.testing');
+  if (part === 'lasers' && !profile.alienLaser) {
+    return t('hangar.counts.noLaser', { level: config.arsenal.noseBeam.unlock.structuralIntegrityLevel });
+  }
+  // The lasers and what is collected for the hull exist in Survival only.
+  return t(part === 'lasers' || part === 'hull' ? 'hangar.counts.survival' : 'hangar.counts');
+}
 
 const badgeState = (earned: boolean): string => t(earned ? 'hangar.earned' : 'hangar.locked');
 

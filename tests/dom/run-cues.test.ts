@@ -4,7 +4,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { EventBus } from '../../js/modules/core/event-bus.ts';
 import { DEFAULT_BINDINGS } from '../../js/modules/persistence/settings.ts';
-import { nextMiniBossLevel } from '../../js/modules/progression/level-planner.ts';
+import { nextEndlessBossLevel } from '../../js/modules/progression/level-planner.ts';
 import { byId } from '../../js/modules/ui/dom.ts';
 import { Hud } from '../../js/modules/ui/hud.ts';
 import { setLocale } from '../../js/modules/ui/i18n.ts';
@@ -53,26 +53,26 @@ describe('HUD cues', () => {
     expect(byId('hud-lives-item', HTMLElement).dataset['warn']).toBe('true');
   });
 
-  it('names the next mini-boss level in Endless Mode only', () => {
+  it('names the next big boss level in Endless Mode only', () => {
     const hud = new Hud();
     hud.update(newWorld());
-    expect(byId('hud-miniboss-item', HTMLElement).hidden).toBe(true);
+    expect(byId('hud-next-boss-item', HTMLElement).hidden).toBe(true);
     const world = newWorld({ mode: 'endless' });
     hud.update(world);
-    const first = cfg.progression.endless.miniBossFirst;
-    expect(byId('hud-miniboss-item', HTMLElement).hidden).toBe(false);
-    expect(text('hud-miniboss')).toBe(`level ${String(first)} (${String(first - world.run.level)} to go)`);
+    const first = cfg.progression.endless.bossFirst;
+    expect(byId('hud-next-boss-item', HTMLElement).hidden).toBe(false);
+    expect(text('hud-next-boss')).toBe(`level ${String(first)} (${String(first - world.run.level)} to go)`);
     world.run.level = first;
     hud.update(world);
-    expect(text('hud-miniboss')).toBe('this level');
+    expect(text('hud-next-boss')).toBe('this level');
   });
 
-  it('finds the next mini-boss level on the cadence', () => {
-    const { miniBossFirst: first, miniBossEvery: every } = cfg.progression.endless;
-    expect(nextMiniBossLevel(cfg, 76)).toBe(first);
-    expect(nextMiniBossLevel(cfg, first)).toBe(first);
-    expect(nextMiniBossLevel(cfg, first + 1)).toBe(first + every);
-    expect(nextMiniBossLevel(cfg, first + every)).toBe(first + every);
+  it('finds the next big boss level on the cadence', () => {
+    const { bossFirst: first, bossEvery: every } = cfg.progression.endless;
+    expect(nextEndlessBossLevel(cfg, 76)).toBe(first);
+    expect(nextEndlessBossLevel(cfg, first)).toBe(first);
+    expect(nextEndlessBossLevel(cfg, first + 1)).toBe(first + every);
+    expect(nextEndlessBossLevel(cfg, first + every)).toBe(first + every);
   });
 });
 
@@ -81,7 +81,7 @@ describe('perk picks', () => {
     const magnet = cfg.endless.perks.list.find((p) => p.id === 'magnet');
     if (magnet === undefined) throw new Error('Config has no magnet perk');
     const modal = new PerkModal(cfg, new ModalController());
-    const picked = modal.choose(['magnet', 'salvager'], { magnet: 2 }, 'miniBoss');
+    const picked = modal.choose(['magnet', 'salvager'], { magnet: 2 }, 'boss');
     const buttons = byId('perk-choices', HTMLElement).querySelectorAll('button');
     expect(buttons[0]?.querySelector('small')?.textContent).toBe(`Picked 2 of ${String(magnet.maxPicks)}`);
     expect(buttons[1]?.querySelector('small')?.textContent).toMatch(/^Picked 0 of/u);

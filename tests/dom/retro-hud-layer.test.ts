@@ -69,8 +69,8 @@ describe('Retro HUD layer', () => {
   });
 
   it('breaks words that are wider than their box into lines', () => {
-    const html = '<p class="hud-item"><span class="hud-label">Mini-boss of the sector</span><span class="hud-value">level 90 (14 to go), so be ready</span></p>';
-    expect(paint(html, FRAME, 40).words).toEqual(['Mini-boss of the sector level 90 (14', 'to go), so be ready']);
+    const html = '<p class="hud-item"><span class="hud-label">Big boss of the sector</span><span class="hud-value">level 90 (14 to go), so be ready</span></p>';
+    expect(paint(html, FRAME, 40).words).toEqual(['Big boss of the sector level 90 (14', 'to go), so be ready']);
   });
 
   it('leaves out a label that is kept for screen readers only', () => {

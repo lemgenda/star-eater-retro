@@ -153,11 +153,19 @@ export async function setPasswordHash(db: SqlDatabase, userId: string, passwordH
   await db.prepare('UPDATE users SET password_hash = ?, updated_at = ? WHERE id = ?').bind(passwordHash, now, userId).run();
 }
 
+/**
+ * A new address, also on the player's beta application, which is found by its
+ * address. One the player sent from the new address gives way to it.
+ */
 export async function changeEmail(db: SqlDatabase, userId: string, email: string, emailHash: string, now: number): Promise<void> {
-  await db
-    .prepare('UPDATE users SET email = ?, email_hash = ?, updated_at = ? WHERE id = ?')
-    .bind(email, emailHash, now, userId)
-    .run();
+  const own = 'SELECT email_hash FROM users WHERE id = ?';
+  await db.batch([
+    db
+      .prepare(`DELETE FROM beta_applications WHERE email_hash = ? AND EXISTS (SELECT 1 FROM beta_applications WHERE email_hash = (${own}))`)
+      .bind(emailHash, userId),
+    db.prepare(`UPDATE beta_applications SET email = ?, email_hash = ? WHERE email_hash = (${own})`).bind(email, emailHash, userId),
+    db.prepare('UPDATE users SET email = ?, email_hash = ?, updated_at = ? WHERE id = ?').bind(email, emailHash, now, userId),
+  ]);
 }
 
 export async function findUserByNickname(db: SqlDatabase, nickname: string): Promise<UserRow | null> {

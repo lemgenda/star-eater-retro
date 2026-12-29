@@ -5,8 +5,9 @@ import { SURVEYS } from '../../../../shared/tester-contract.ts';
 import type { SqlDatabase } from '../env.ts';
 import { log } from '../services/log.ts';
 import { EmailSendError, type EmailMessage, type EmailSender } from './email.ts';
+import { DAY_MS } from '../../../../shared/durations.ts';
 
-export const SURVEY_REMIND_MS = 3 * 24 * 60 * 60 * 1000;
+export const SURVEY_REMIND_MS = 3 * DAY_MS;
 
 const TEXT: Readonly<Record<Locale, { readonly subject: string; readonly body: string }>> = {
   en: {

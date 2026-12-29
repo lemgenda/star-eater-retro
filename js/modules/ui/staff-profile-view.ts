@@ -12,6 +12,7 @@ import { byId, make, setText } from './dom.ts';
 import type { HoloPages } from './holo/holo-pages.ts';
 import { getLocale, t } from './i18n.ts';
 import { duration, statRows } from './stats-panel.ts';
+import { dateText, nameOf } from './dates.ts';
 
 type Api = Pick<StaffApi, 'publicProfile' | 'fullProfile' | 'picture'>;
 type Guard = (errorId: string, action: () => Promise<void>) => void;
@@ -20,8 +21,6 @@ interface Player {
   readonly nickname: string;
 }
 
-const nameOf = (type: 'region' | 'language', code: string): string => new Intl.DisplayNames([getLocale()], { type }).of(code) ?? code;
-const dateOf = (time: number): string => new Intl.DateTimeFormat(getLocale(), { dateStyle: 'medium' }).format(new Date(time));
 
 export class StaffProfileView {
   readonly #api: Api;
@@ -107,7 +106,7 @@ export class StaffProfileView {
       ...(country === null ? [] : [[t('profile.country'), nameOf('region', country)] as const]),
       ...(ageGroup === null ? [] : [[t('profile.age'), ageGroup] as const]),
       ...(gender === null ? [] : [[t('profile.gender'), t(`profile.gender.${gender}`)] as const]),
-      ...(joinedAt === null ? [] : [[t('staff.joinedOn'), dateOf(joinedAt)] as const]),
+      ...(joinedAt === null ? [] : [[t('staff.joinedOn'), dateText(joinedAt)] as const]),
       ...(stats === null ? [] : [[t('staff.streak'), t('staff.streakDays', { current: stats.streak.current, best: stats.streak.best })] as const]),
     ];
   }

@@ -1,6 +1,6 @@
 /** HUD binding: labelled text values updated from world state. */
 import type { BossId } from '../config/schemas.ts';
-import { nextMiniBossLevel } from '../progression/level-planner.ts';
+import { nextEndlessBossLevel } from '../progression/level-planner.ts';
 import { hasNoseBeam } from '../weapons/nose-beam.ts';
 import type { PowerState, World } from '../world/types.ts';
 import { byId, setText } from './dom.ts';
@@ -71,8 +71,8 @@ export class Hud {
   readonly #combo = byId('hud-combo', HTMLOutputElement);
   readonly #comboItem = byId('hud-combo-item', HTMLElement);
   readonly #comboGoal = byId('hud-combo-goal', HTMLElement);
-  readonly #miniBoss = byId('hud-miniboss', HTMLOutputElement);
-  readonly #miniBossItem = byId('hud-miniboss-item', HTMLElement);
+  readonly #nextBoss = byId('hud-next-boss', HTMLOutputElement);
+  readonly #nextBossItem = byId('hud-next-boss-item', HTMLElement);
   readonly #ammo = byId('hud-ammo', HTMLOutputElement);
   readonly #ammoItem = byId('hud-ammo-item', HTMLElement);
   readonly #energy = poolView('hud-energy');
@@ -109,7 +109,7 @@ export class Hud {
     this.#arsenal(world);
     setText(this.#combo, run.combo.toString());
     this.#purpleGoal(world);
-    this.#nextMiniBoss(world);
+    this.#showNextBoss(world);
     this.#power(this.#powers.shield, world.powers.shield);
     this.#power(this.#powers.ionPulse, world.powers.ionPulse);
     showCharge(this.#powers.shield.item, powerCharge(world, 'shield'));
@@ -157,14 +157,14 @@ export class Hud {
     if (shown) setText(this.#comboGoal, t('hud.comboGoal', { count: run.combo % c.combo, goal: c.combo }));
   }
 
-  /** Endless Mode: the level of the next mini-boss and how many levels away it is. */
-  #nextMiniBoss(world: World): void {
+  /** Endless Mode: the level of the next big boss and how many levels away it is. */
+  #showNextBoss(world: World): void {
     const endless = world.run.mode === 'endless';
-    this.#miniBossItem.hidden = !endless;
+    this.#nextBossItem.hidden = !endless;
     if (!endless) return;
     const level = world.run.level;
-    const next = nextMiniBossLevel(world.config, level);
-    setText(this.#miniBoss, next === level ? t('hud.miniBossNow') : t('hud.miniBossValue', { level: next, count: next - level }));
+    const next = nextEndlessBossLevel(world.config, level);
+    setText(this.#nextBoss, next === level ? t('hud.nextBossNow') : t('hud.nextBossValue', { level: next, count: next - level }));
   }
 
   /** Ammo counter once there is a magazine; Santa Adventure never runs out. */

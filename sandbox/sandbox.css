@@ -1,0 +1,443 @@
+/* The one look of the sandbox: its bar, its controls, its groups, and cards on phones. */
+:root {
+  color-scheme: dark;
+
+  --sb-ground: #070b16;
+  --sb-panel: #0d1526;
+  --sb-raised: #14213b;
+  --sb-line: #2b3d5f;
+  --sb-edge: #5b7aa8;
+  --sb-text: #e6edf7;
+  --sb-soft: #a9b8d0;
+  --sb-main: #ffd54a;
+  --sb-ink: #10141f;
+  --sb-blue: #7db4f5;
+  --sb-head: 52px;
+}
+
+.sb-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--sb-ground);
+}
+
+.sb {
+  color: var(--sb-text);
+  font: 14px/1.4 system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+.sb,
+.sb * {
+  box-sizing: border-box;
+}
+
+.sb[hidden],
+.sb [hidden] {
+  display: none !important;
+}
+
+.sb :is(h1, h2, p, ol, ul, dl, dd) {
+  margin: 0;
+}
+
+.sb :is(h1, h2) {
+  color: var(--sb-text);
+  font-weight: 600;
+  font-family: inherit;
+  font-size: 15px;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.sb :is(ol, ul) {
+  padding: 0;
+  list-style: none;
+}
+
+.sb :focus-visible {
+  outline: 3px solid var(--sb-main);
+  outline-offset: 2px;
+}
+
+/* For screen readers only */
+.sb-unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The bar over every page */
+.sb-head {
+  display: flex;
+  flex: none;
+  gap: 22px;
+  align-items: center;
+  height: var(--sb-head);
+  padding: 0 16px;
+  border-bottom: 1px solid var(--sb-line);
+  background: #0b1224;
+}
+
+.sb-head strong {
+  font-size: 17px;
+  white-space: nowrap;
+}
+
+.sb-nav {
+  display: flex;
+  gap: 4px;
+  height: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.sb-nav a {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  border-block: 3px solid transparent;
+  color: var(--sb-soft);
+  font-size: 15px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.sb-nav a:hover {
+  color: var(--sb-text);
+}
+
+.sb-nav a:focus-visible {
+  outline-offset: -3px;
+}
+
+.sb-nav a[aria-current] {
+  border-bottom-color: var(--sb-main);
+  color: var(--sb-text);
+  font-weight: 600;
+}
+
+.sb-state {
+  margin-inline-start: auto;
+  color: var(--sb-soft);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Controls */
+.sb :is(button, select, textarea, input[type="number"]) {
+  min-height: 34px;
+  border: 1px solid var(--sb-edge);
+  border-radius: 6px;
+  background-color: var(--sb-raised);
+  color: var(--sb-text);
+  font: inherit;
+  letter-spacing: 0;
+}
+
+.sb button {
+  padding: 0 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sb button:hover {
+  background-color: #1e335a;
+}
+
+.sb button:is(.is-main, [aria-pressed="true"]) {
+  border-color: var(--sb-main);
+  background-color: var(--sb-main);
+  color: var(--sb-ink);
+  font-weight: 600;
+}
+
+.sb button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.sb input[type="number"] {
+  padding: 0 0 0 10px;
+}
+
+.sb textarea {
+  display: block;
+  width: 100%;
+  padding: 6px 10px;
+  background-color: var(--sb-ground);
+}
+
+.sb select {
+  min-width: 0;
+  padding: 0 30px 0 10px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23e6edf7' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  text-overflow: ellipsis;
+  appearance: none;
+}
+
+.sb input[type="range"] {
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  background: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.sb input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: #3a5078;
+}
+
+.sb input[type="range"]::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: #3a5078;
+}
+
+.sb input[type="range"]::-webkit-slider-thumb {
+  width: 16px;
+  height: 16px;
+  margin-block-start: -6px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sb-blue);
+  appearance: none;
+}
+
+.sb input[type="range"]::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sb-blue);
+}
+
+.sb input[type="color"] {
+  width: 100%;
+  height: 34px;
+  padding: 4px;
+  border: 1px solid var(--sb-edge);
+  border-radius: 6px;
+  background: var(--sb-raised);
+  cursor: pointer;
+}
+
+.sb input[type="color"]:disabled {
+  opacity: 0.35;
+}
+
+/* A switch turns something on; a tick (.sb-tick) marks something in a list. */
+.sb input[type="checkbox"] {
+  position: relative;
+  flex: none;
+  width: 42px;
+  height: 24px;
+  margin: 0;
+  border: 1px solid var(--sb-edge);
+  border-radius: 12px;
+  background: var(--sb-raised);
+  appearance: none;
+  cursor: pointer;
+}
+
+.sb input[type="checkbox"]::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--sb-soft);
+}
+
+.sb input[type="checkbox"]:checked {
+  border-color: var(--sb-main);
+  background: var(--sb-main);
+}
+
+.sb input[type="checkbox"]:checked::before {
+  left: 21px;
+  background: var(--sb-ink);
+}
+
+.sb input[type="checkbox"].sb-tick {
+  width: 24px;
+  border-radius: 5px;
+}
+
+.sb input[type="checkbox"].sb-tick::before {
+  display: none;
+}
+
+.sb input[type="checkbox"].sb-tick:checked {
+  background: var(--sb-main) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10l4 4 8-9' fill='none' stroke='%2310141f' stroke-width='3'/%3E%3C/svg%3E") center / 18px no-repeat;
+}
+
+/* A group of settings: one row for each, its name, its control, its number */
+.sb-group {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--sb-line);
+  border-radius: 8px;
+  background: var(--sb-panel);
+}
+
+.sb-group > :is(h2, summary) {
+  margin-bottom: 6px;
+}
+
+.sb .sb-hint {
+  padding-bottom: 6px;
+  color: var(--sb-soft);
+  font-size: 13px;
+}
+
+.sb-group .row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 126px 46px;
+  gap: 0 8px;
+  align-items: center;
+  min-height: 38px;
+}
+
+.sb-group .row :is(select, input[type="color"], input[type="number"]) {
+  grid-column: 2 / 4;
+  width: 100%;
+}
+
+.sb-group .row input[type="checkbox"] {
+  grid-column: 3;
+  justify-self: end;
+}
+
+.sb :is(.val, output) {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+
+.sb-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 4px 0;
+}
+
+.sb-group .sb-buttons > button {
+  flex: 1 1 auto;
+}
+
+/* Questions */
+.sb-ask {
+  max-width: 28rem;
+  padding: 18px;
+  border: 1px solid var(--sb-edge);
+  border-radius: 8px;
+  background: var(--sb-panel);
+}
+
+.sb-ask::backdrop {
+  background: rgb(0 0 0 / 67%);
+}
+
+.sb-ask p {
+  margin: 8px 0 12px;
+}
+
+/* Cards (cards.ts) */
+.sb [data-off-card] {
+  display: none !important;
+}
+
+.sb-turn {
+  display: flex;
+  flex: none;
+  gap: 14px;
+  justify-content: center;
+  align-items: center;
+  height: 44px;
+  border-top: 1px solid var(--sb-line);
+  color: var(--sb-soft);
+}
+
+.sb .sb-turn button {
+  width: 48px;
+  min-height: 36px;
+  padding: 0;
+  font-size: 20px;
+}
+
+/* A phone or a small tablet: nothing scrolls; the groups stand on cards. */
+@media (width <= 900px) {
+  :root {
+    --sb-head: 44px;
+  }
+
+  .sb-page {
+    height: 100dvh;
+    overflow: hidden;
+  }
+
+  .sb-head {
+    gap: 12px;
+    padding: 0 10px;
+  }
+
+  .sb-head :is(strong, .sb-state) {
+    display: none;
+  }
+
+  .sb-nav a {
+    padding: 0 9px;
+    font-size: 14px;
+  }
+
+  .sb-page .sb-cards {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .sb-page .sb-cards .sb-group {
+    padding: 6px 12px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  .sb-page .sb-cards .sb-group > :is(h2, summary) {
+    margin-bottom: 2px;
+  }
+
+  /* Always open here, so there is nothing to press. */
+  .sb-page .sb-cards details.sb-group > summary {
+    list-style: none;
+    pointer-events: none;
+  }
+}
+
+@media (width <= 480px) {
+  .sb-nav {
+    width: 100%;
+  }
+
+  .sb-nav a {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 0 4px;
+    font-size: 13px;
+  }
+}

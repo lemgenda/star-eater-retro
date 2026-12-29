@@ -15,6 +15,12 @@ export async function eachPage(page: Page, dialog: string, look: (name: string) 
   if (tabs.length === 0) await look(dialog.slice(1));
 }
 
+/** Turns the cards of the open window, as a player does, until `part` is on show. */
+export async function turnTo(page: Page, dialog: string, part: string): Promise<void> {
+  const next = page.locator(`${dialog} .holo-cards [data-turn="next"]`);
+  for (let turns = 0; turns < 8 && !(await page.locator(part).isVisible()) && await next.isVisible(); turns++) await next.click();
+}
+
 /** What of the open window is cut off or stands outside it. */
 export function misplaced(page: Page, dialog: string): Promise<string[]> {
   return page.evaluate((selector) => {
@@ -57,6 +63,63 @@ export function tooWide(page: Page): Promise<string[]> {
       }
       for (const [i, part] of pages.entries()) part.hidden = before[i] ?? true;
       dialog.close();
+    }
+    return found;
+  });
+}
+
+/** Opens every page of every window; returns those that scroll. On a sideways phone they turn cards instead (ui/holo/holo-cards.ts). */
+export function scrolling(page: Page): Promise<string[]> {
+  return page.evaluate(async () => {
+    // Cards are cut in the frame after a change.
+    const cutAnew = async (): Promise<void> => {
+      for (let frame = 0; frame < 3; frame++) {
+        await new Promise((done) => {
+          requestAnimationFrame(done);
+        });
+      }
+    };
+    const found: string[] = [];
+    for (const dialog of document.querySelectorAll<HTMLDialogElement>('dialog.holo')) {
+      const pages = [...dialog.querySelectorAll<HTMLElement>('.holo-page')];
+      const before = pages.map((part) => part.hidden);
+      dialog.showModal();
+      for (const shown of pages) {
+        for (const part of pages) part.hidden = part !== shown;
+        await cutAnew();
+        for (const part of dialog.querySelectorAll<HTMLElement>('.holo-body, .holo-tabs, .holo-side')) {
+          if (part.clientHeight > 0 && part.scrollHeight > part.clientHeight + 1) found.push(`${dialog.id} ${shown.id} ${part.className} (${String(part.scrollHeight)} in ${String(part.clientHeight)} px)`);
+        }
+      }
+      for (const [i, part] of pages.entries()) part.hidden = before[i] ?? true;
+      dialog.close();
+    }
+    return found;
+  });
+}
+
+/** Every choice of every select box whose words do not fit into the closed box. */
+export function cutChoices(page: Page): Promise<string[]> {
+  return page.evaluate(async () => {
+    await document.fonts.ready;
+    const pen = document.createElement('canvas').getContext('2d');
+    if (pen === null) return ['no canvas to measure words with'];
+    const found: string[] = [];
+    for (const select of document.querySelectorAll<HTMLSelectElement>('dialog.holo select')) {
+      const dialog = select.closest('dialog');
+      if (dialog === null) continue;
+      const wasOpen = dialog.open;
+      const hidden: HTMLElement[] = [];
+      for (let part: HTMLElement | null = select; part !== null && part !== dialog; part = part.parentElement) if (part.hidden) hidden.push(part);
+      for (const part of hidden) part.hidden = false;
+      if (!wasOpen) dialog.showModal();
+      const look = getComputedStyle(select);
+      const room = select.clientWidth - Number.parseFloat(look.paddingLeft) - Number.parseFloat(look.paddingRight);
+      pen.font = `${look.fontWeight} ${look.fontSize} ${look.fontFamily}`;
+      pen.letterSpacing = look.letterSpacing;
+      for (const { text } of select.options) if (pen.measureText(text).width > room + 1) found.push(`${select.id}: ${text}`);
+      if (!wasOpen) dialog.close();
+      for (const part of hidden) part.hidden = true;
     }
     return found;
   });

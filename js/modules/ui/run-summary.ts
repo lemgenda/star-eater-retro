@@ -11,7 +11,8 @@ import { MASTERY_COUNTERS, type MasteryCounter } from '../../../shared/progress-
 import type { CollectableKind } from '../config/schemas.ts';
 import type { GameEvents } from '../world/events.ts';
 import type { World } from '../world/types.ts';
-import { getLocale, t } from './i18n.ts';
+import { t } from './i18n.ts';
+import { formatNumber } from './numbers.ts';
 import { duration } from './stats-panel.ts';
 import type { StringKey } from './strings-en.ts';
 import { onLevelWon } from '../progression/level-end.ts';
@@ -73,11 +74,10 @@ export class RunSummary {
   tiles(): SummaryLine[] {
     const world = this.#world;
     if (world === null) return [];
-    const count = new Intl.NumberFormat(getLocale());
     return [
       { label: t('pause.time'), value: duration(world.run.playTime) },
-      { label: t('over.enemies'), value: count.format(this.#kills) },
-      { label: t('over.bosses'), value: count.format(world.run.bossesDefeated) },
+      { label: t('over.enemies'), value: formatNumber(this.#kills) },
+      { label: t('over.bosses'), value: formatNumber(world.run.bossesDefeated) },
     ];
   }
 
@@ -86,19 +86,18 @@ export class RunSummary {
     const world = this.#world;
     const start = this.#start;
     if (world === null || start === null) return [];
-    const count = new Intl.NumberFormat(getLocale());
     const endless = world.run.mode === 'endless';
     const gains = MASTERY_COUNTERS.flatMap((c) => {
       const gained = Math.floor(world.run.mastery.counters[c] - start[c]);
-      return gained > 0 ? [t(COUNTER_TEXT[c], { count: count.format(gained) })] : [];
+      return gained > 0 ? [t(COUNTER_TEXT[c], { count: formatNumber(gained) })] : [];
     });
     const lines: SummaryLine[] = [
-      { label: t('summary.levels'), value: count.format(this.#cleared) },
+      { label: t('summary.levels'), value: formatNumber(this.#cleared) },
     ];
-    if (this.#upgrades > 0) lines.push({ label: t('summary.upgrades'), value: count.format(this.#upgrades) });
+    if (this.#upgrades > 0) lines.push({ label: t('summary.upgrades'), value: formatNumber(this.#upgrades) });
     if (gains.length > 0) lines.push({ label: t('summary.mastery'), value: gains.join(', ') });
     if (this.#badges.length > 0) lines.push({ label: t('summary.badges'), value: this.#badges.join(', ') });
-    if (endless && world.run.continues > 0) lines.push({ label: t('summary.continues'), value: count.format(world.run.continues) });
+    if (endless && world.run.continues > 0) lines.push({ label: t('summary.continues'), value: formatNumber(world.run.continues) });
     return lines;
   }
 }

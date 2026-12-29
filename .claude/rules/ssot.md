@@ -37,6 +37,10 @@ canonical one below and delete the other in the same change.
   the lists of traits: `data/pilot-traits.json`.
 - **Score plausibility bounds:** `shared/score-bounds.ts` (computed from
   `data/`).
+- **Levels of Survival with bosses, end of the campaign:**
+  `shared/survival-levels.ts`; **right of a save slot:**
+  `shared/save-rights.ts`.
+- **Lengths of a minute, an hour and a day:** `shared/durations.ts`.
 - **Game version:** `package.json` (`GAME_VERSION` reads it).
 - **Asset inventory:** `docs/assets/asset-manifest.json` (schema in
   `tooling/asset-manifest.ts`); presentation style ids:

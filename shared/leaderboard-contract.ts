@@ -5,13 +5,14 @@
 import * as z from 'zod';
 import { PILOT_RANKS } from './pilot-rank.ts';
 import { ROLES } from './roles.ts';
+import { DAY_MS } from './durations.ts';
 
 // Keep schema validation compatible with the site's strict CSP. This disables
 // Zod's dynamic-code JIT optimization; parsing and validation remain enabled.
 z.config({ jitless: true });
 
 export const API_VERSION = 'v1';
-export const TICKET_TTL_MS = 24 * 60 * 60 * 1000;
+export const TICKET_TTL_MS = DAY_MS;
 export const NAME_MAX = 12;
 export const BOARD_LIMIT_MAX = 100;
 

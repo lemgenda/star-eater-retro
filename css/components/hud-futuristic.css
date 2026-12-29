@@ -458,6 +458,12 @@ body[data-style="futuristic"] {
     background-color: #234e66;
   }
 
+  /* The main button of a notice stays yellow under its dark words (turn-prompt.css). */
+  .turn-main,
+  .turn-main:not(:disabled):hover {
+    background-color: #ffd23f;
+  }
+
   .icon-button:hover,
   .touch-button:active {
     filter: drop-shadow(0 0 0.35rem #35d6ff);

@@ -18,6 +18,7 @@
     { "newType": "destroyer.pink", "counts": [3, 6, 8], "tokens": 3 }
   ],
   "composition": { "newTypeShare": 0.7, "recentTypes": 4 },
+  "groups": { "from": 5, "after": 20 },
   "bossLevels": [
     { "level": 15, "boss": "meteorCommander" },
     { "level": 30, "boss": "skullReaper" },
@@ -45,11 +46,11 @@
     "tokensLate": 6,
     "tokensLateFrom": 100,
     "scorePerLevel": 0.02,
-    "miniBossEvery": 15,
-    "miniBossFirst": 90,
-    "miniBossRandomFrom": 106,
-    "miniBossHpScale": 0.3,
-    "miniBossCooldownDivisor": 1.5,
+    "bossEvery": 15,
+    "bossFirst": 90,
+    "bossRandomFrom": 106,
+    "bossHpScale": 0.3,
+    "bossCooldownDivisor": 1.5,
     "bossCounts": [
       { "fromLevel": 90, "max": 1 },
       { "fromLevel": 120, "max": 2 },

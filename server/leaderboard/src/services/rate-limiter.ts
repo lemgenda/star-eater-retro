@@ -2,9 +2,9 @@
 import type { SqlDatabase } from '../env.ts';
 import { HttpError } from './http.ts';
 import { countOf } from './rows.ts';
+import { HOUR_MS } from '../../../../shared/durations.ts';
 
 export const HOURLY_LIMIT = 20;
-const HOUR_MS = 60 * 60 * 1000;
 
 async function count(db: SqlDatabase, sql: string, hash: string, since: number): Promise<number> {
   return countOf(await db.prepare(sql).bind(hash, since).first());

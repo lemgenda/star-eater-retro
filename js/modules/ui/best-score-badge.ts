@@ -11,6 +11,7 @@ import type { LeaderboardService } from '../leaderboard/leaderboard-service.ts';
 import type { LocalScore } from '../persistence/high-scores.ts';
 import { byId, setText } from './dom.ts';
 import { t } from './i18n.ts';
+import { formatNumber } from './numbers.ts';
 import { showHolderTag, type Standing } from './pilot-tag.ts';
 
 export type BestScoreBoard = Pick<LeaderboardService, 'online' | 'board'>;
@@ -66,7 +67,7 @@ export class BestScoreBadge {
     const shown = this.#shown;
     setText(this.#node, shown === null ? t('hud.bestNone') : t('hud.bestBy', { score: shown.best.score, name: shown.best.name }));
     setText(this.#number, (shown?.best.score ?? 0).toString());
-    setText(byId('cockpit-best', HTMLElement), shown === null ? '' : t('console.best', { score: shown.best.score }));
+    setText(byId('cockpit-best', HTMLElement), shown === null ? '' : t('console.best', { score: formatNumber(shown.best.score) }));
     setText(byId('cockpit-holder', HTMLElement), shown === null ? '' : t('console.pilotName', { rank: t(`rank.${shown.standing.rank}`), name: shown.best.name }));
     showHolderTag(shown === null ? null : { name: shown.best.name, standing: shown.standing });
   }

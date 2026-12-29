@@ -139,4 +139,29 @@ describe('music of a level', () => {
     follow(world);
     expect(smooth).toEqual([last]);
   });
+
+  it('builds up as mini bosses lose their hull together, for they have no phases', () => {
+    const world = newWorld({ startLevel: 11 });
+    const { heard, follow } = listen();
+    follow(world);
+    const [a, b] = world.bosses;
+    if (a === undefined || b === undefined) throw new Error('expected two mini bosses');
+    expect(heard).toEqual([0]);
+    a.hp = a.maxHp * 0.5;
+    follow(world);
+    expect(heard).toEqual([0]);
+    a.hp = 0;
+    a.defeated = true;
+    follow(world);
+    // The first has left the field; its hull stays lost.
+    world.bosses = [b];
+    follow(world);
+    expect(heard).toEqual([0, 1]);
+    b.hp = b.maxHp * 0.5;
+    follow(world);
+    expect(heard).toEqual([0, 1, 2]);
+    startLevel(world);
+    follow(world);
+    expect(heard).toEqual([0, 1, 2, 0]);
+  });
 });

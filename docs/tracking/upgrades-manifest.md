@@ -13,7 +13,7 @@ Categories:
   modes).
 - **Ship:** shield and hull capacity (Survival only).
 - **Capacity:** magazine and energy cell size.
-- **Perk:** a run bonus chosen after a Survival mini-boss.
+- **Perk:** a run bonus chosen after a Survival big boss.
 
 Persistence: **run** lasts for the run; **hangar** is merged into the
 hangar profile (`js/modules/profile/hangar-profile.ts`, `recordRun`) at
@@ -117,6 +117,9 @@ Counters (`shared/progress-contract.ts`, `MASTERY_COUNTERS`):
 | `shieldRegenerated` | one shield HP regenerated   | `ship-mastery.ts`    |
 | `thrustSeconds`     | one second of thrust        | `ship-mastery.ts`    |
 
+Campaign and Survival count together. Shield HP regenerated and beam
+energy exist in Survival only.
+
 Only real use counts: a shot that leaves, energy actually drawn, a
 pulse the player fires. Invalid fire, pickups and the secondary pulse
 never count.
@@ -144,7 +147,7 @@ never count.
 | `starPower.auraRadius`      | 24    | 33    | 47.8  | 60    | 800    |
 | `shieldCapacitor.capacity`  | 50    | 163   | 347   | 500   | 3,600  |
 | `shieldRegulator.regen`     | 1     | 3.26  | 6.94  | 10    | 50,000 |
-| `rearJets.speed`            | 1     | 1.5   | 2.32  | 3     | 18,000 |
+| `rearJets.speed`            | 1     | 1.25  | 1.66  | 2     | 18,000 |
 
 Notes on the logic:
 
@@ -240,6 +243,8 @@ Refills that are not upgrades, listed for completeness: Ammo Fabricator
 (1 bullet per 2 s while the magazine has room), kill scrap, `bullet`
 (+1), `bulletPack` (+5), reactor (2 energy per second while the beam is
 not firing) and `batteryPack` (+50).
+In Survival `weldingSet`, `bulletPack` and `batteryPack` give at least a
+share of the maximum (`supplyShares`: 10 %, 5 % and 5 %).
 
 ### 2.6 Ship Components (Component)
 
@@ -274,7 +279,7 @@ snapshot (format 2) carries them too.
 
 In the intro of level 76 (once the campaign is finished and while no
 perk is held, `perks.atStart` and `run.bonusPerk`) and
-after each beaten mini-boss (levels 90, 105, 120, ...) the game offers up
+after each beaten big boss (levels 90, 105, 120, ...) the game offers up
 to 3 different perks at random, only perks below their `maxPicks`; the
 pick lasts for the run, continues included, and stacks: the bonus is
 `value x picks` (`js/modules/endless/perks.ts`, `perkBonus`). Caps and

@@ -23,6 +23,7 @@ export async function submitScore(request: Request, deps: Deps, hash: string | n
   const survival = run.mode === 'endless' || run.level >= startLevelFor('endless');
   const signedIn = survival && ticket.user_id === null ? await requireRight({ deps, request }, 'playEndless') : null;
   const player = signedIn?.user ?? (ticket.user_id === null ? null : await getUser(deps.db, ticket.user_id));
+  if (player !== null && player.status !== 'active') throw new HttpError(403, 'forbidden', 'This account cannot send scores');
   const newcomer = run.mode === 'endless' && player !== null && !campaignRewards(player.given_rank, player.endless_unlocked === 1);
   try {
     validateSubmission(run, elapsedSeconds(deps, ticket), ticket.loads);
@@ -50,8 +51,8 @@ export async function submitScore(request: Request, deps: Deps, hash: string | n
         run.continues,
         now,
         SCORE_RULESET,
-        // A run bound to an account (by a save) keeps that link, so bans can hide its score.
-        ticket.user_id,
+        // The link to the account lets a ban hide the score.
+        player?.id ?? null,
         newcomer ? 1 : 0,
       ),
     deps.db.prepare("UPDATE runs SET status = 'submitted' WHERE id = ? AND status = 'open'").bind(run.runId),

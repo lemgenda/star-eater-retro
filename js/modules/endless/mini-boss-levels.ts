@@ -2,7 +2,7 @@
 import type { GameConfig } from '../config/game-config.ts';
 import type { HeadStart } from '../config/mini-boss-schema.ts';
 import type { BossAttackId, BossId } from '../config/schemas.ts';
-import { campaignEnd, isMiniBossLevel } from '../progression/level-planner.ts';
+import { campaignEnd, isEndlessBossLevel } from '../progression/level-planner.ts';
 
 export interface MiniBoss {
   readonly boss: BossId;
@@ -13,7 +13,7 @@ export interface MiniBoss {
 /** Every fifth level of Survival that has no big bosses. */
 export function isSurvivalMiniLevel(config: GameConfig, level: number): boolean {
   const n = level - campaignEnd(config);
-  return n > 0 && n % config.miniBosses.survival.every === 0 && !isMiniBossLevel(config, level);
+  return n > 0 && n % config.miniBosses.survival.every === 0 && !isEndlessBossLevel(config, level);
 }
 
 /** Every boss with each of its skills. */

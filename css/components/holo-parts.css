@@ -1,9 +1,9 @@
 /* What single windows of the holoscreen show: tiles, badges, tables, the pictures of the items, the end of a run. */
 
-/* Name and value in one line */
+/* Name and value in one line; a long value goes on in the next one and leaves its name a third. */
 .holo-facts {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(34%, 1fr) minmax(0, auto);
 }
 
 .holo-facts > :is(dt, dd) {

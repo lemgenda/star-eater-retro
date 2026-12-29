@@ -40,15 +40,13 @@ import { linkUrl } from '../accounts/email-templates.ts';
 import { issueEmailToken } from '../accounts/email-tokens.ts';
 import { sha256Hex } from '../accounts/secrets.ts';
 import { createPendingUser, findUserByEmailHash, nicknameAvailable, type UserRow } from '../accounts/users.ts';
-import { HttpError, json } from '../services/http.ts';
+import { HttpError, json, linkInvalid } from '../services/http.ts';
 import { log } from '../services/log.ts';
 import { isBlocked } from '../services/name-filter.ts';
 import { parse, type AuthContext } from './account-context.ts';
 import { requireStaff } from './staff-guard.ts';
 
 const answer = (next: BetaStep, status = 200): Response => json({ next }, status);
-const linkInvalid = (): HttpError => new HttpError(400, 'linkInvalid', 'This link has expired or was already used');
-
 function checkNickname(nickname: string): void {
   if (isBlocked(nickname)) throw new HttpError(400, 'nicknameRejected', 'Choose another nickname');
 }

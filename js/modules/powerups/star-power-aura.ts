@@ -9,8 +9,7 @@ import { damageBossBy, damageEnemy } from '../combat/damage.ts';
 import { recordUse } from '../mastery/mastery-tracker.ts';
 import type { System, World } from '../world/types.ts';
 import { starPowerBurns, starPowerStats } from './power-stats.ts';
-
-const playing = (world: World): boolean => world.flow.phase === 'active' || world.flow.phase === 'bossFight';
+import { inPlay } from '../world/in-play.ts';
 
 function burn(world: World, dt: number): void {
   const { damagePerSecond, auraRadius } = starPowerStats(world);
@@ -29,7 +28,7 @@ function burn(world: World, dt: number): void {
 export const starPowerAuraSystem: System = {
   id: 'starPowerAura',
   update(world, dt) {
-    if (world.player.starPower <= 0 || !playing(world)) return;
+    if (world.player.starPower <= 0 || !inPlay(world)) return;
     // Burn at the stats earned so far, then count this tick's seconds.
     if (starPowerBurns(world)) burn(world, dt);
     recordUse(world, 'starPowerSeconds', dt);

@@ -5,7 +5,7 @@ import {
   campaignEnd,
   campaignMiniBoss,
   endlessScaling,
-  isMiniBossLevel,
+  isEndlessBossLevel,
   mixedWeight,
   planLevel,
   populationSize,
@@ -99,11 +99,11 @@ describe('level planner', () => {
     expect(endlessScaling(cfg, 76).points).toBeGreaterThan(1);
   });
 
-  it('puts Endless mini-bosses every 15 levels from 90', () => {
-    expect(isMiniBossLevel(cfg, 90)).toBe(true);
-    expect(isMiniBossLevel(cfg, 105)).toBe(true);
-    expect(isMiniBossLevel(cfg, 91)).toBe(false);
-    expect(isMiniBossLevel(cfg, 75)).toBe(false);
+  it('puts Endless big bosses every 15 levels from 90', () => {
+    expect(isEndlessBossLevel(cfg, 90)).toBe(true);
+    expect(isEndlessBossLevel(cfg, 105)).toBe(true);
+    expect(isEndlessBossLevel(cfg, 91)).toBe(false);
+    expect(isEndlessBossLevel(cfg, 75)).toBe(false);
     const plan = planLevel(cfg, 90, new Rng(1));
     expect(plan.kind).toBe('endlessBoss');
     expect(plan.bosses).toEqual(['meteorCommander']);
@@ -176,7 +176,7 @@ describe('level flow and checkpoints', () => {
     expect(canContinue(w)).toBe(true);
   });
 
-  it('sets a checkpoint after a cleared mini-boss level and continues from it', () => {
+  it('sets a checkpoint after a cleared big boss level and continues from it', () => {
     const w = newWorld({ mode: 'endless', startLevel: 90 });
     addScore(w, 5000);
     advanceLevel(w);
@@ -195,5 +195,17 @@ describe('level flow and checkpoints', () => {
     // Endless has no lives: a continue refits a full shield and hull (design 5.1).
     expect(w.player.lives).toBe(1);
     expect(w.player.health).toMatchObject({ shield: w.config.endless.shield.start, hull: 100 });
+  });
+
+  it('continues with a full magazine and a full energy cell', () => {
+    const w = newWorld({ mode: 'endless' });
+    const a = w.run.arsenal;
+    a.bullets = 0;
+    a.energy = 0;
+    w.player.lives = 0;
+    continueFromCheckpoint(w);
+    expect(a.capacity).toBeGreaterThan(0);
+    expect(a.bullets).toBe(a.capacity);
+    expect(a.energy).toBe(a.energyCapacity);
   });
 });

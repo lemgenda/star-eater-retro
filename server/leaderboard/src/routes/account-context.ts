@@ -6,13 +6,15 @@
 import { can, RIGHTS, tierOf, type EmailTokenPurpose, type Me, type NextStep, type Right } from '../../../../shared/accounts-contract.ts';
 import { checkLogin, recordAttempt } from '../accounts/auth-limits.ts';
 import type { Locale } from '../../../../shared/locales.ts';
-import { linkEmail, linkUrl } from '../accounts/email-templates.ts';
+import { EmailSendError } from '../accounts/email.ts';
+import { linkEmail, linkUrl, noticeEmail, type NoticeKind } from '../accounts/email-templates.ts';
 import { issueEmailToken } from '../accounts/email-tokens.ts';
 import { verifyPassword } from '../accounts/passwords.ts';
 import { readSession, sessionSecretOf, type Session } from '../accounts/sessions.ts';
 import { getUser, type UserRow } from '../accounts/users.ts';
 import type { AccountDeps, Deps } from '../env.ts';
 import { HttpError, json, readJson } from '../services/http.ts';
+import { log } from '../services/log.ts';
 
 export interface AuthContext {
   readonly deps: Deps;
@@ -104,6 +106,16 @@ export async function sendLink(ctx: AuthContext, mail: LinkMail): Promise<void> 
   await ctx.accounts.email.send(linkEmail(mail.to, mail.purpose, linkUrl(ctx.accounts.appUrl, mail.purpose, secret), mail.locale));
   await recordAttempt(ctx.deps.db, mail.emailHash, 'email-sent', now);
   if (ctx.clientHash !== null) await recordAttempt(ctx.deps.db, ctx.clientHash, 'email-sent', now);
+}
+
+/** Tell the player what was changed. The change stands, so a mail server that is down makes no error of it. */
+export async function sendNotice(ctx: AuthContext, to: string, kind: NoticeKind, locale: Locale | null): Promise<void> {
+  try {
+    await ctx.accounts.email.send(noticeEmail(to, kind, locale ?? 'en'));
+  } catch (error) {
+    if (!(error instanceof EmailSendError)) throw error;
+    log('error', 'accounts.noticeFailed', { kind, error: error.message });
+  }
 }
 
 /**

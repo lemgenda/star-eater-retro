@@ -47,7 +47,7 @@ const CASES: readonly (readonly [string, (bus: EventBus<GameEvents>) => void])[]
   ['part raised', (b) => { b.emit('component:raised', { id: 'armourPlating', level: 1, value: 1 }); }],
   ['wave', (b) => { b.emit('wave:started', { wave: 1 }); }],
   ['wave beaten', (b) => { b.emit('wave:cleared', { wave: 1, goal: 2, seconds: 3 }); }],
-  ['perks', (b) => { b.emit('perk:offered', { choices: [], reason: 'miniBoss' }); }],
+  ['perks', (b) => { b.emit('perk:offered', { choices: [], reason: 'boss' }); }],
   ['perk', (b) => { b.emit('perk:chosen', { perk: 'magnet', count: 1 }); }],
   ['last stand', (b) => { b.emit('boss:critical', { boss: 'meteorCommander' }); }],
   ...STRIKE_IDS.map((kind) => [`strike ${kind}`, (b: EventBus<GameEvents>) => { b.emit('danger:struck', { kind }); }] as const),

@@ -19,9 +19,8 @@ import { passwordProofSchema, passwordSaltSchema } from './password-proof.ts';
 import { DEFAULT_VISUAL_STYLE, VISUAL_STYLE_IDS, type VisualStyleId } from './visual-styles.ts';
 import { CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS, FUTURISTIC_SHIP_DESIGN_IDS, MODERN_SHIP_DESIGN_IDS } from './ship-designs.ts';
 import { uploadsUrlSchema } from './uploads-url.ts';
+import { DAY_MS, MINUTE_MS } from './durations.ts';
 
-const MINUTE_MS = 60 * 1000;
-const DAY_MS = 24 * 60 * MINUTE_MS;
 
 /** Login, setup and reset links (design Section 3). */
 export const EMAIL_LINK_TTL_MS = 15 * MINUTE_MS;

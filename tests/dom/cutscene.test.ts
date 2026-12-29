@@ -33,7 +33,7 @@ describe('boss cutscenes', () => {
     expect(sceneText(w, 'defeat').sub).toBe('Radar unlocked');
   });
 
-  it('gives mini-bosses no reward line', () => {
+  it('gives big bosses no reward line', () => {
     const w = newWorld({ startLevel: 90, mode: 'endless' });
     w.bosses.length = 0;
     createBoss(w, bossDef(w.config, 'skullReaper'), true, 0, 1);

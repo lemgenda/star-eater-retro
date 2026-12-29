@@ -40,8 +40,8 @@ import { createPendingUser, findUserByEmailHash, getUser } from '../accounts/use
 import { HttpError, json } from '../services/http.ts';
 import { parse, sendLink, step, type AuthContext, type SignedIn } from './account-context.ts';
 import { requireStaff } from './staff-guard.ts';
+import { DAY_MS } from '../../../../shared/durations.ts';
 
-const DAY_MS = 24 * 60 * 60 * 1000;
 const SEARCH_MAX = 64;
 
 const toStaffUser = (row: StaffListRow): StaffUser => ({

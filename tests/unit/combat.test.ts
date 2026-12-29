@@ -97,7 +97,7 @@ describe('beam discharge (spec 5.3)', () => {
 });
 
 describe('bosses', () => {
-  it('scales mini-boss HP to whole bombs', () => {
+  it('scales big boss HP to whole bombs', () => {
     const w = newWorld();
     const machine = bossDef(w.config, 'theMachine');
     expect(bossHp(machine, false, 0.3)).toBe(1000);

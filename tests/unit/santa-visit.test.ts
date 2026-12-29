@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { SantaAnswer, SantaReport, SantaStart, SantaStatus } from '../../shared/santa-contract.ts';
+import type { SantaAnswer, SantaReport, SantaStart } from '../../shared/santa-contract.ts';
 import { AccountsError } from '../../js/modules/accounts/api-transport.ts';
 import { GameSession } from '../../js/modules/app/game-session.ts';
 import { SantaAdventure } from '../../js/modules/app/santa-adventure.ts';
@@ -11,6 +11,7 @@ import { takeDamage } from '../../js/modules/endless/endless-damage.ts';
 import { loadHighScores } from '../../js/modules/persistence/high-scores.ts';
 import { MemoryStore, VersionedStorage } from '../../js/modules/persistence/storage-port.ts';
 import { NO_INPUT, type World } from '../../js/modules/world/types.ts';
+import { SNAPSHOT_FORMAT } from '../../js/modules/saves/run-snapshot.ts';
 import { STEP } from '../../js/modules/core/game-loop.ts';
 import { config, runUntil } from '../helpers/world.ts';
 
@@ -25,8 +26,6 @@ class FakeSanta {
   save: SantaStart['save'] = null;
   lives = 3;
   presents = 0;
-
-  status = (): Promise<SantaStatus> => Promise.reject(new AccountsError('offline'));
 
   start = (): Promise<SantaStart> =>
     Promise.resolve({
@@ -97,6 +96,16 @@ describe('a visit to Santa Adventure', () => {
     s.pick(world, 'present');
     await tick();
     expect(s.server.reports.at(-1)).toMatchObject({ presents: 1, lives: 3, save: null });
+  });
+
+  it('starts over with the lives and Presents kept when the stored run is damaged', async () => {
+    for (const data of ['{"mode":"endless"', '{"mode":"endless"}']) {
+      const s = setup();
+      Object.assign(s.server, { save: { format: SNAPSHOT_FORMAT, data }, lives: 2, presents: 12 });
+      const world = await s.play();
+      expect(world.run).toMatchObject({ level: 76, score: 12 });
+      expect(world.player.lives).toBe(2);
+    }
   });
 
   it('goes on where the run was left, with the lives and Presents of the server', async () => {

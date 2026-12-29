@@ -19,6 +19,7 @@ import { syncHudIcons } from '../js/modules/ui/modern-hud-icons.ts';
 import { Parallax } from '../js/modules/ui/parallax.ts';
 import type { ChosenAttack } from '../js/modules/world/types.ts';
 import { VISUAL_STYLE_IDS } from '../shared/visual-styles.ts';
+import { Cards } from './cards.ts';
 import { gameMarkup } from './game-markup.ts';
 import { attacksOf, choicesOf, SHIP_PATHS, SHOWN_BOSSES, SHOWN_ENEMIES, ShowroomWorld, type Act, type Phase } from './showroom-world.ts';
 
@@ -81,9 +82,8 @@ function syncControls(): void {
   const boss = shownBoss();
   for (const [id, forBoss] of [['show-phase', true], ['show-enraged', true], ['show-count', false]] as const) {
     const hidden = forBoss !== (boss !== undefined);
-    byId(id, HTMLElement).hidden = hidden;
-    const label = document.querySelector<HTMLElement>(`label[for="${id}"]`);
-    if (label !== null) label.hidden = hidden;
+    const row = byId(id, HTMLElement).closest<HTMLElement>('.row');
+    if (row !== null) row.hidden = hidden;
   }
   const attack = field('show-attack');
   const before = attack.value;
@@ -125,12 +125,14 @@ function showNumbers(): void {
       ...(phase?.attacks ?? []).map(({ attack, params }): [string, unknown] => [words(attack), params]),
     ];
   }
-  byId('show-numbers', HTMLElement).replaceChildren(...rows.flatMap(([name, value]) => {
+  byId('show-numbers', HTMLElement).replaceChildren(...rows.map(([name, value]) => {
     const term = document.createElement('dt');
     term.textContent = name;
     const text = document.createElement('dd');
     text.textContent = asText(value);
-    return [term, text];
+    const row = document.createElement('div');
+    row.append(term, text);
+    return row;
   }));
 }
 
@@ -155,6 +157,8 @@ function restart(): void {
 async function showStyle(): Promise<void> {
   const style = VISUAL_STYLE_IDS.find((id) => id === field('show-style').value) ?? 'retro';
   await Promise.all([sprites.load(style), renderer.prepare(style)]);
+  // Another style was chosen meanwhile, and its own load shows it.
+  if (field('show-style').value !== style) return;
   document.body.dataset['style'] = style;
   syncHudIcons(game, style);
   renderer.requestWeapons();
@@ -170,8 +174,10 @@ for (const id of ['show-who', 'show-phase', 'show-attack', 'show-enraged', 'show
 }
 field('show-path').addEventListener('change', () => { show.path = shownPath(); });
 byId('show-restart', HTMLButtonElement).addEventListener('click', restart);
-byId('show-attack-now', HTMLButtonElement).addEventListener('click', () => { show.attackNow(); });
-byId('showroom-form', HTMLFormElement).addEventListener('submit', (event) => { event.preventDefault(); });
+byId('showroom-form', HTMLFormElement).addEventListener('submit', (event) => {
+  event.preventDefault();
+  show.attackNow();
+});
 canvas.addEventListener('pointermove', (event) => {
   const box = canvas.getBoundingClientRect();
   const { width, height } = show.world.config.rules.arena;
@@ -179,6 +185,7 @@ canvas.addEventListener('pointermove', (event) => {
   show.pointer = pointer;
 });
 
+new Cards(byId('showroom-form', HTMLElement));
 syncControls();
 showNumbers();
 restart();

@@ -11,6 +11,7 @@ import { planFirstLevel } from '../endless/adaptive-level.ts';
 import { MASTERY_COUNTERS, type MasteryCounter, type TokenPurse } from '../../../shared/progress-contract.ts';
 import { COMPONENT_IDS, FIELD_MISSION_IDS, PERK_IDS } from '../config/endless-schema.ts';
 import { componentsFromValues, fitComponents, noComponents, type ComponentLevels } from '../endless/components.ts';
+import { errorContext, logger } from '../core/logger.ts';
 import { missionChoice, type MissionChoice } from '../endless/missions.ts';
 import { shipUpgradesOf } from '../combat/health-pool.ts';
 import type { GameConfig } from '../config/game-config.ts';
@@ -94,6 +95,17 @@ export const runSnapshotSchema = z.object({
 
 export type RunSnapshot = z.infer<typeof runSnapshotSchema>;
 
+/** The snapshot in a stored text, or null when the text is damaged; the caller says what was lost. */
+export function parseSnapshot(text: string): RunSnapshot | null {
+  try {
+    return runSnapshotSchema.parse(JSON.parse(text));
+  } catch (error) {
+    if (!(error instanceof SyntaxError || error instanceof z.ZodError)) throw error;
+    logger.warning('saves.damaged', errorContext(error));
+    return null;
+  }
+}
+
 export function captureRun(world: World): RunSnapshot {
   const { run, player } = world;
   const a = run.arsenal;
@@ -140,6 +152,30 @@ export function captureRun(world: World): RunSnapshot {
       health: h === null ? null : { shield: h.shield, shieldMax: h.shieldMax, shieldRegen: h.shieldRegen, hull: h.hull, hullMax: h.hullMax },
     },
   };
+}
+
+/**
+ * The same run back at its latest checkpoint, as "Continue" after a lost level
+ * (`continueFromCheckpoint`): the level and score of the checkpoint, a whole
+ * ship and full stores, however much today's ship holds. Without a checkpoint
+ * the run stays as it is.
+ */
+export function atCheckpoint(config: Pick<GameConfig, 'arsenal'>, snap: RunSnapshot): RunSnapshot {
+  if (snap.checkpoint === null) return snap;
+  const { level, score } = snap.checkpoint;
+  const h = snap.player.health;
+  const { starBlaster, noseBeam } = config.arsenal;
+  const back: RunSnapshot = {
+    ...snap,
+    level,
+    score,
+    // `restoreRun` takes off what does not fit.
+    arsenal: { ...snap.arsenal, bullets: starBlaster.magazine.maxCapacity, energy: noseBeam.energy.maxCapacity },
+    player: { ...snap.player, starPower: 0, health: h === null ? null : { ...h, shield: h.shieldMax, hull: h.hullMax } },
+  };
+  // The mission belongs to the level the run leaves.
+  delete back.mission;
+  return back;
 }
 
 type Levels = NonNullable<RunSnapshot['components']>;
@@ -258,6 +294,8 @@ export function restoreRun(config: GameConfig, snap: RunSnapshot, opts: RestoreO
   world.powers.shield = newPower(run.unlocks.has('shield'));
   world.powers.ionPulse = newPower(run.unlocks.has('ionPulse'));
   if (mode === 'endless' && opts.santa === undefined) fitComponents(world);
+  run.arsenal.bullets = Math.min(run.arsenal.bullets, run.arsenal.capacity);
+  run.arsenal.energy = Math.min(run.arsenal.energy, run.arsenal.energyCapacity);
   if (opts.santa !== undefined) enterSanta(world, opts.santa);
   if (snap.mission !== undefined) run.plan = planLevel(config, snap.level, world.rng, { keep: snap.mission });
   planFirstLevel(world);

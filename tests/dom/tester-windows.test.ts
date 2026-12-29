@@ -190,6 +190,19 @@ describe('Feedback in Staff tools', () => {
     await vi.waitFor(() => {
       expect(rows.children).toHaveLength(1);
     });
+    const lists = byId('staff-feedback-list', HTMLSelectElement);
+    lists.value = 'team';
+    lists.dispatchEvent(new Event('change'));
+    // The server does not answer that list: no rows of the old one under it.
+    await vi.waitFor(() => {
+      expect(text('staff-feedback-error')).not.toBe('');
+      expect(rows.children).toHaveLength(0);
+    });
+    lists.value = 'open';
+    lists.dispatchEvent(new Event('change'));
+    await vi.waitFor(() => {
+      expect(rows.children).toHaveLength(1);
+    });
     rows.querySelector('button')?.click();
     expect(text('staff-report-text')).toBe('The boss flew away');
     expect(text('staff-report-place')).toContain('Survival');

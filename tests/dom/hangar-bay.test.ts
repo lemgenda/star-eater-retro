@@ -86,7 +86,7 @@ function open(over: Partial<Profile> = {}, options: Partial<HangarBayOptions> = 
   });
   const sound = vi.fn();
   const bay = new HangarBay({
-    config: config(), progress: defaultProfile, levels: noComponents, testShip: new TestShip(() => false), profile: () => current, save, click: sound, calm: () => false, ...options,
+    config: config(), progress: defaultProfile, levels: noComponents, testing: () => false, testShip: new TestShip(() => false), profile: () => current, save, click: sound, calm: () => false, ...options,
   });
   bay.dialog.showModal();
   bay.show('futuristic', FuturisticOutfit);
@@ -105,6 +105,33 @@ beforeEach(() => {
 afterEach(() => {
   vi.useRealTimers();
   vi.restoreAllMocks();
+});
+
+describe('the note on a card', () => {
+  const note = (part: string): string => {
+    click(`bay-part-${part}`);
+    vi.advanceTimersByTime(5000);
+    return byId('bay-card-counts', HTMLElement).textContent;
+  };
+
+  it('says why the values of a part stand still', () => {
+    open();
+    expect(note('lasers')).toContain('pick up the Alien Laser');
+    expect(note('lasers')).not.toContain('{level}');
+    expect(note('hull')).toContain('Survival only');
+    expect(note('engines')).toBe('Campaign and Survival count together. Practice runs do not.');
+    expect(note('blasters')).toBe('Campaign and Survival count together. Practice runs do not.');
+  });
+
+  it('drops the hint about the Alien Laser once it is found', () => {
+    open({}, { progress: () => ({ ...defaultProfile(), alienLaser: true }) });
+    expect(note('lasers')).toContain('Survival only');
+  });
+
+  it('warns that a test option of the staff stops the counting', () => {
+    open({}, { testing: () => true });
+    expect(note('blasters')).toContain('Nothing is counted now');
+  });
 });
 
 describe('the ships of the hangar', () => {
@@ -330,7 +357,7 @@ describe('the hangar button', () => {
   const door = (signedIn: boolean) => {
     return new HangarDoor({
       config: config(), modals: new ModalController(), progress: defaultProfile, levels: noComponents, testShip: new TestShip(() => false), profile: () => (signedIn ? profile({}) : null),
-      save: () => Promise.resolve(), click: vi.fn(), calm: () => false,
+      save: () => Promise.resolve(), click: vi.fn(), calm: () => false, testing: () => false,
     });
   };
 

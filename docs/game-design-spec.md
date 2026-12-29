@@ -318,7 +318,8 @@ value and the measured intervals. Revised again in v0.32.0: an item gives
 only its rarity and first level; its cooldown and recovery come from the
 one rarity table, `collectables.rarities`, which the Survival table uses
 too. The amounts of the Bullet, Bullet Pack and Battery Pack live in
-`collectables.kinds` of the same file, for both modes.
+`collectables.kinds` of the same file, for both modes; in Survival section 20.3
+adds a least share.
 
 The Pilot Change Token (owner, 2026-12-27) stands in the table of every mode at
 rarity 9 (`collectables.everyMode`), for signed-in players who hold none. Its
@@ -699,6 +700,11 @@ introduced just before it, whatever their archetype:
 Example, level 20 (Silver Shooter tier, count 6): 5 Silver Shooters and 1
 of Teal Shooter, Teal Beam, Teal Destroyer or Silver Rammer.
 
+**Two groups** (owner, 2026-12-29; v0.130.0): a campaign level of 5 enemies or
+more sends half of them at the start and the other half after 20 seconds of
+play, in the same mix (`groups` in `data/progression.json`). Of 10 enemies, 5
+come at once. Levels of 3 enemies, Survival and Santa Adventure are unchanged.
+
 ### 11.3 Levels 61 to 74
 
 Counts: 6, 7, 8, 9, 10, 11, 12, 13, 14, 14, 15, 16
@@ -771,8 +777,8 @@ alone, the second as a pair.
 
 | Level | Mini boss          | Bombs | Points | The next level starts with  |
 | ----- | ------------------ | ----- | ------ | --------------------------- |
-| 7     | 1 Meteor Commander | 8     | 130    | Star Power 10 s             |
-| 11    | 2 Meteor Commander | 6     | 85     | 2 Purple Stars, 15 s apart  |
+| 7     | 1 Meteor Commander | 12    | 130    | Star Power 10 s             |
+| 11    | 2 Meteor Commander | 9     | 85     | 2 Purple Stars, 15 s apart  |
 | 22    | 1 Skull Reaper     | 12    | 280    | Star Power 10 s, Green Star |
 | 26    | 2 Skull Reaper     | 9     | 160    | Shield, that level only     |
 | 37    | 1 The Machine      | 14    | 430    | Star Power 15 s             |
@@ -960,20 +966,20 @@ Reality Warp (weight 0.5, never twice within 30 s).
 | Attack tokens       | 5, then 6 from level 100                        |
 | Kill score          | `points * (1 + 0.02 * e)`                       |
 
-Mini-bosses every 15 levels (90, 105, 120, ...):
+Big bosses every 15 levels (90, 105, 120, ...):
 
 - Order Boss 1 to Boss 5, then random from level 106.
 - HP 30% of normal at level 90; after it, HP grows by the enemy HP
   multiplier above and attack cooldowns (divided by 1.5 at level 90)
   shrink by the cooldown multiplier, both relative to level 90. Rounded up
   to whole bomb hits.
-- One mini-boss up to level 150; up to three at once from level 165, four from
+- One big boss up to level 150; up to three at once from level 165, four from
   210 and five from 255 (`bossCounts` in `data/progression.json`). Section 13.4
   chooses them, and no two are of the same kind. Each gives its score when it falls;
   the level ends after the last (v0.62.0).
-- Mini-bosses grant score and a perk choice (below); no rewards.
+- Big bosses grant score and a perk choice (below); no rewards.
 - **Perks.** The intro of level 76 (the bonus perk: only once the
-  campaign is finished, while no perk is held) and every beaten mini-boss
+  campaign is finished, while no perk is held) and every beaten big boss
   offer up to 3 perks below their `maxPicks` in `data/endless.json`
   (Salvager 5, Quartermaster 6, the others 4); with every perk at its cap,
   nothing is offered (v0.33.0).
@@ -1045,13 +1051,18 @@ marked one takes damage. Numbers: `survival` in `data/mini-bosses.json`.
 The campaign (levels 1 to 75) has no continues: Game Over ends the run.
 Once a run reaches Survival Mode, checkpoints apply:
 
-- Checkpoints: level 76, and the level after each cleared mini-boss level
+- Checkpoints: level 76, and the level after each cleared big boss level
   (91, 106, 121, ...). A Survival run started from the intro starts at the
   level 76 checkpoint.
 - On Game Over in Survival, the modal offers "Continue from level N" or
-  "Finish run". Continuing restarts at the last checkpoint with 3 lives,
-  all power-ups, and the score the run had when it first reached that
-  checkpoint.
+  "Finish run". Continuing restarts at the last checkpoint with a full hull,
+  shield, magazine and energy cell, all power-ups, and the score the run had
+  when it first reached that checkpoint.
+- The start screen offers the same for the stored run (owner, 2026-12-29):
+  "Back to the last checkpoint", once the run is past a checkpoint above level
+  76. Only the latest one can be chosen; a saved game is the other way back.
+- Neither a checkpoint nor a saved game sets upgrades back: the run goes on
+  with the ship of today.
 - Unlimited continues within the run ticket's 24 h validity.
 - The run's leaderboard score is the highest score reached across all
   attempts. The entry also shows the number of continues used.
@@ -1436,6 +1447,8 @@ recording (since v0.89.2). The music is the same in every style.
   Campaign level, or the kills, waves or seconds of a mission. Every level
   starts calm.
 - **Boss phases do the same:** phase 2 adds layer 2 and phase 3 adds layer 3.
+- **Mini bosses have no phases** (owner, 2026-12-29): the layers join when they
+  have lost 30 % and 65 % of their hull together (`buildUp`).
 - **Changes are smooth** (owner, 2026-12-28): from one piece to another, the
   new one starts on the next beat while the last one plays on for 1.2 s and
   fades (`crossfade`). So it is between start screen, level, boss, pause, high
@@ -1443,14 +1456,14 @@ recording (since v0.89.2). The music is the same in every style.
 - **Several bosses take turns** (owner, 2026-12-28): the first one named opens;
   the next theme follows after 30 s (`bossTurn`), or when the boss of the theme
   falls, and waits for a new bar. Each theme is as intense as the phase of its
-  own boss.
+  own boss, or for mini bosses as the hull lost by all.
 - New layers come in at the next bar, so they fall on the beat.
 - The level or Survival theme loops without stopping, across levels and
   deaths, until a boss arrives, and returns after the boss is defeated.
   Game Over switches to `gameOver` while its dialog is open; continuing
   starts the checkpoint level, whose intro brings back its theme (or the
   boss's), and leaving returns to the menu theme.
-  Mini-bosses in Survival use their boss's variant.
+  Big bosses in Survival use their boss's variant.
 - **Menus:** the start screen and its dialogs play `main`, starting at the
   first click or key press, since browsers block audio until a gesture. High
   scores plays the `victory` (winner) theme while open, then returns to the
@@ -1636,7 +1649,7 @@ requirement), **project** (a rule of `CLAUDE.md` or `.claude/rules/`) or
   has the gauges; the Nose Beam ring empties while it fires and fills as it
   cools. The third row is the mission (Section 13.2): its icon in a golden slot,
   a red frame twice as high with the enemy to hunt or the remaining bosses in
-  turn, and the progress or a countdown. The next mini-boss stands at its end.
+  turn, and the progress or a countdown. The next big boss stands at its end.
 - Built in v0.63.0 (owner, 2026-12-24): Modern and Retro have the same HUD for
   Campaign and Survival, with the same rows, gauges and star countdowns. Modern
   is SVG and CSS in solid colours: plates with a coloured edge, icon slots for
@@ -1650,7 +1663,7 @@ requirement), **project** (a rule of `CLAUDE.md` or `.claude/rules/`) or
   above the play area. It is larger then and still 1280 x 720 units, so nothing
   of the game changes. Squarer windows keep the rows above it.
 - Also in v0.63.0 (owner, 2026-12-24), in every style: the mission stands at the
-  right of the gauges, not in a third row, and the next mini-boss is hidden
+  right of the gauges, not in a third row, and the next big boss is hidden
   where it does not fit. The touch stick looks the same in every style.
 - Since v0.90.0 (owner, 2026-12-26) phones and tablets show the whole game in
   landscape and on the full screen, its windows too, from the first tap on. An
@@ -1762,7 +1775,7 @@ Implementation notes (v0.42.0):
   track has `milestone x skill / 10` uses lent to it. The run's own counters
   hold real use only, so a badge is earned as in any other run.
 - The Rear Jets give at most 1.5 times the speed (`rearJets.santaMax`, owner,
-  2026-12-26); in Survival they reach 3 times. The ship was hard to steer.
+  2026-12-26); in Survival they reach 2 times. The ship was hard to steer.
 - Destroying the hull costs a life and restarts the level with a whole ship;
   there is no checkpoint continue. Shots cost no bullets.
 - Only a Present scores (1 point). The spawn table is `santa` in
@@ -1802,20 +1815,31 @@ same curve and ranks as weapon tracks (Section 20.5).
 | -------------------------- | -------------- | ------------------------ |
 | Shield Integrity Capacitor | 50 to 500 HP   | seconds of active shield |
 | Shield Regulator           | 1 to 10 HP/s   | shield HP regenerated    |
-| Rear Jets (Survival only)  | 1x to 3x speed | seconds of thrust        |
+| Rear Jets (Survival only)  | 1x to 2x speed | seconds of thrust        |
 
 - The timed Shield power-up (key Q) stays (owner, D-04). "Shield-on
   time" is time with the power-up active, and the shield regenerates
   only during its cooldown. The Capacitor sets the shield's HP, the
   Generators its absorption.
+- All three help in Survival only, but seconds of active shield and of
+  thrust count in the campaign too: gains of both modes count together
+  (owner, 2026-12-28; built in v0.128.20).
 - Rear Jets exist only in Survival, and the fairness suite (F1 to F11)
-  must stay green with them (owner, D-11). See P-07.
+  must stay green with them (owner, D-11). See P-07. Their maximum was 3x
+  until v0.128.0 (owner, 2026-12-29).
 
 Consumables (owner): Welding Tools (rarity 2, repairs existing hull
 damage only), Star Energy (rarity 4, recharges existing shield HP),
 Bullet (rarity 2, +1), Ammo Box (rarity 5, +5; today's Bullet Pack) and
 Battery Pack (rarity 5, +50). The amounts of Welding Tools and Star
 Energy are set by P-09.
+
+In Survival three supplies give at least a share of what the ship can hold
+(owner, 2026-12-29; `supplyShares` in `endless.json`): Welding Tools 10 % of
+the maximum hull, an Ammo Box 5 % of the magazine, a Battery Pack 5 % of the
+energy cell. The fixed amount counts while it is higher, so a new ship gets
+what it always got; a full ship gets 100 hull, 50 bullets and 250 energy. The
+campaign and Santa Adventure keep the fixed amounts.
 
 Rarity of the `k`-th upgrade of a component with `N` upgrades (owner):
 
@@ -2021,7 +2045,7 @@ Implementation notes (v0.45.0, Stage 6):
   fed by `shieldSeconds`, `shieldRegenerated` and `thrustSeconds`
   (`endless/ship-mastery.ts`), counted in Survival only. P-07 holds:
   `tests/integration/simulation.test.ts` plays Survival with the jets at
-  3x, and F1, F4, F8 and F10 stay green, so no cap is needed.
+  their maximum, and F1, F4, F8 and F10 stay green (at 3x until v0.128.0).
 - The Hangar shows a rank column (0 to 10) and one row per milestone
   with the track and rank that unlocks it. In Futuristic each track,
   milestone and ship component is a card of one of six ship parts.
@@ -2142,7 +2166,8 @@ Reasoning:
 - **P-07 (Rear Jets).** Speed changes spawn safety, mercy radius timing
   and F1 to F11 (a 3x ship crosses the arena in 1.4 s). Stage 4 tests
   the 3x value; if an invariant fails, the multiplier is capped at the
-  highest value that passes and the result goes to the owner.
+  highest value that passes and the result goes to the owner. It passed;
+  the owner lowered it to 2x on 2026-12-29 for easier steering.
 - **P-08 (hull).** The pack's 100 to 1,000 HP over 10 levels is 90 per
   level. Today's hull reaches 500 in 40 pickups of +10.
 - **P-09 (repair amounts).** Today's Welding Set repairs 30 hull

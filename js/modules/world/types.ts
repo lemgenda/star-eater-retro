@@ -512,7 +512,7 @@ interface RunState {
   perks: Partial<Record<PerkId, number>>;
   /** Survival Mode: whether the run opens with the bonus perk, which a finished campaign earns. */
   bonusPerk: boolean;
-  /** Endless Mode: the perks offered after a mini-boss, until one is chosen. */
+  /** Endless Mode: the perks offered after a big boss, until one is chosen. */
   perkOffer: readonly PerkId[] | null;
   readonly hangar: HangarSnapshot;
   /** Endless Mode: collectable component levels of the run, 0 to their steps (spec 20.3). */

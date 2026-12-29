@@ -48,8 +48,8 @@ export function adaptPlan(config: GameConfig, plan: LevelPlan, rng: Rng, score: 
   }
   if (plan.kind === 'endlessBoss') {
     // At first every boss comes once, alone and in the usual order.
-    const { miniBossFirst, miniBossEvery } = config.progression.endless;
-    const next = config.bossOrder[(level - miniBossFirst) / miniBossEvery];
+    const { bossFirst, bossEvery } = config.progression.endless;
+    const next = config.bossOrder[(level - bossFirst) / bossEvery];
     if (next !== undefined) return { ...plan, bosses: [next.id], mission: { id: 'bosses', goal: 1 } };
     const bosses = chooseBosses(config, rng, mostBosses(config, level), score).map((b) => b.id);
     return { ...plan, bosses, population: escorts(config, rng, level, score), mission: { id: 'bosses', goal: bosses.length } };
