@@ -1057,7 +1057,8 @@ it. Then Survival. Version 1.0 follows after both. The open points of the owner
 
 Asked for by the owner on 2026-12-28, before version 1.0. The owner found the
 first preview good, asked for more the same day and then gave the start; both are
-below. Steps 1 to 3 are built (v0.110.0).
+below. Steps 1 to 3 are built (v0.110.0), step 10 too (v0.111.0), and step 4
+with the first three surveys (v0.112.0).
 
 ### 6.1 Points for the owner
 
@@ -1094,22 +1095,27 @@ below. Steps 1 to 3 are built (v0.110.0).
       - Somebody with an account gets the role and a notice of it by email and in
         the game, no link (owner). A higher rank stays, and so does the
         nickname. The applicant learns nothing about accounts from the page.
-- [ ] 4. **Report a problem.** A button for testers in the pause window that adds
+- [x] 4. **Report a problem.** A button for testers in the pause window that adds
       level, style, device and version, and a list for the staff.
-- [ ] 5. **Surveys.** By active play time since the role was given, shown on the
+- [x] 5. **Surveys.** By active play time since the role was given, shown on the
       start screen and never in play, one at a time. After 3 days without an
-      answer one email.
-- [ ] 6. **Beta team.** Tab in the Staff tools: play time, accuracy, best level,
-      surveys, reports and skill from 1 to 5 beside what the tester said in the
-      application. The skill is the form of section 13.3 of the design
-      specification, which only Survival moves; until three levels of Survival
-      are cleared it reads "not known yet". Results of each survey as counts and
-      as a file.
-- [ ] 7. **Profile.** Age group and gender, both optional and hidden from other
-      players unless the player shows them; part of "Download my data".
-- [ ] 8. **Pilot portraits.** With the player's consent the lot takes `sex` and
-      `age` from the profile in place of drawing them. The privacy notice
-      changes with it, because it promises words drawn by lot only.
+      answer one email. All six are built (v0.112.0, v0.115.0). Whether a tester
+      may be named in the credits is asked when the test ends.
+- [x] 5b. **End of the test** (v0.117.0). "End the test" below the Beta team, for
+      admins, with a question first: names off reports and answers, the role
+      ends, and every tester gets the badge.
+- [x] 6. **Beta team** (v0.116.0). On the page Feedback of the Staff tools: play
+      time, accuracy, best level, surveys, reports and skill from 1 to 5 beside
+      what the tester said in the application. The skill is the form of section
+      13.3 of the design specification, which only Survival moves; until three
+      levels of Survival are cleared it reads "not known yet". Results of each
+      survey as counts and as a file.
+- [x] 7. **Profile** (v0.118.0). Age group and gender, both optional and hidden
+      from other players unless the player shows them; part of "Download my
+      data".
+- [x] 8. **Pilot portraits** (v0.118.0). With a tick in the profile, off by
+      default, a new pilot takes age and sex from the profile in place of the
+      lot. The privacy notice says so.
 - [ ] 9. **Ship level for testers** (owner). In the hangar a tester sets the ship
       to a level from 1 to 10, and every part and weapon takes it, by the rule
       of the Santa ship (`santa-ship.ts`). "Own ship" switches it off. Such a
@@ -1124,3 +1130,42 @@ below. Steps 1 to 3 are built (v0.110.0).
 
 Steps 1 to 4 and the first survey come before the call; the rest can follow while
 the test runs, each survey before a tester can reach its hour.
+
+## 7. Android App
+
+Decided by the owner on 2026-12-28: way A with version 1.0, way B after it.
+
+| Way                  | For                      | Against                 |
+| -------------------- | ------------------------ | ----------------------- |
+| A. Site in the store | One game, updates itself | Needs a browser, online |
+| B. Game packed in    | Offline, phone extras    | A release per update    |
+| C. Rewritten         | Best speed and control   | A second game to keep   |
+
+The rules of the store below were read on 2026-12-28 and are checked again
+before each step.
+
+### 7.1 With version 1.0: the site in the store
+
+- [ ] **D1. Developer account** (owner). An account of a person made after
+      13 November 2023 needs a closed test with at least 12 testers who stay in
+      it for 14 days in a row before the app can be public. So the account
+      comes before the beta test, and beta testers with Android are asked.
+- [ ] **D2. Trader or not** (owner). Every account declares it by
+      1 February 2027. The store shows the address and phone number of a trader
+      to everyone, from 1 March 2027.
+- [x] **D3. No connection** (v0.114.0). A service worker shows a page of the
+      game's own without a connection. The app would close with an error otherwise.
+- [ ] **D4. Proof that the site belongs to the app:** the file
+      `.well-known/assetlinks.json` in the build, with the key the store signs
+      with. It needs the game at the root of its address.
+- [ ] **D5. The app itself**, made from the web manifest, with its signing key
+      kept by the owner outside the repository. A check on the owner's phone:
+      sideways, full screen, sound, sign-in, saves.
+- [ ] **D6. Store page** in English and Croatian: pictures, age rating, and a
+      data safety form that agrees with the privacy notice.
+- [ ] **D7. The install offer** stays away inside the app.
+
+### 7.2 After version 1.0: the game packed in
+
+- [ ] **D8. Plan** for playing the campaign offline, sign-in and saves from
+      inside the app, updates, and vibration. Same name and store entry.

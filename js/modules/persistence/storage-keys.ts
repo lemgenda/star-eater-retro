@@ -24,6 +24,8 @@ export const STORAGE_KEYS = {
   difficultyTest: 'star-eater:v1:difficulty-test',
   /** The player goes on although the game was not tested on this device (ui/device-notice.ts). */
   untestedDevice: 'star-eater:v1:untested-device',
+  /** When the player last said "Not now" to installing the game (ui/install-offer.ts). */
+  installDeclined: 'star-eater:v1:install-declined',
 } as const;
 
 /** Kept only until the game is closed (`sessionStorage`). */

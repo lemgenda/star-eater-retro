@@ -4,10 +4,13 @@
  * and its stylesheet.
  */
 import './modules/config/zod-setup.ts';
+import { InstallSource } from './modules/app/install-source.ts';
 import { readDevOptions } from './modules/app/dev-options.ts';
+import { detach } from './modules/core/detach.ts';
 import { installCrashReporter } from './modules/core/crash-reporter.ts';
 import { errorContext, logger } from './modules/core/logger.ts';
 import { firstOpening, NOTHING_SAVED, readEarlySettings, type EarlySettings } from './modules/persistence/saved-settings.ts';
+import { registerOffline } from './modules/offline/register.ts';
 import { Opening } from './modules/scenes/opening.ts';
 import { askOnUntestedDevice } from './modules/ui/device-notice.ts';
 import { applyStaticText, byId } from './modules/ui/dom.ts';
@@ -23,6 +26,8 @@ import { browserHints, pickLocale, setLocale } from './modules/ui/i18n.ts';
 import { isLocale, type Locale } from '../shared/locales.ts';
 
 installCrashReporter(window);
+// The browser offers its install window once, perhaps before the game has loaded.
+const install = new InstallSource(window, { touch: window.matchMedia('(pointer: coarse)').matches, browser: navigator });
 
 function savedSettings(): EarlySettings {
   // localStorage itself throws where storage is blocked (a DOMException).
@@ -90,9 +95,12 @@ const opening = new Opening(cutScenes && films && location.hash === '' && firstP
 const question = byId('dlg-turn', HTMLDialogElement);
 if (upright) question.showModal();
 
+// The dev server has no worker file.
+if (import.meta.env.PROD) detach(registerOffline(navigator, document.baseURI), 'offline.registerRejected');
+
 import('./main.ts')
   .then(async (mod) => {
-    await mod.boot(intro, startWindow, opening);
+    await mod.boot(intro, startWindow, opening, install);
   })
   .catch((error: unknown) => {
     logger.error('boot.failed', errorContext(error));

@@ -102,9 +102,11 @@ export class StaffProfileView {
     }
   }
 
-  #about({ country, joinedAt, stats }: PublicProfile): (readonly [string, string])[] {
+  #about({ country, joinedAt, stats, ageGroup, gender }: PublicProfile): (readonly [string, string])[] {
     return [
       ...(country === null ? [] : [[t('profile.country'), nameOf('region', country)] as const]),
+      ...(ageGroup === null ? [] : [[t('profile.age'), ageGroup] as const]),
+      ...(gender === null ? [] : [[t('profile.gender'), t(`profile.gender.${gender}`)] as const]),
       ...(joinedAt === null ? [] : [[t('staff.joinedOn'), dateOf(joinedAt)] as const]),
       ...(stats === null ? [] : [[t('staff.streak'), t('staff.streakDays', { current: stats.streak.current, best: stats.streak.best })] as const]),
     ];

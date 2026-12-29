@@ -7,7 +7,6 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { beforeEach, describe, expect, it } from 'vitest';
 import {
-  AGE_GROUPS,
   BETA_BROWSERS,
   BETA_CONTROLS,
   BETA_DEVICES,
@@ -19,9 +18,9 @@ import {
   BETA_TESTED,
   betaApplySchema,
   betaStepSchema,
-  GENDERS,
 } from '../../shared/beta-contract.ts';
 import { LOCALES } from '../../shared/locales.ts';
+import { AGE_GROUPS, GENDERS } from '../../shared/player-about.ts';
 import { ApplicationPage } from '../../js/modules/beta/application-page.ts';
 import { byId } from '../../js/modules/ui/dom.ts';
 import { FakeBackend } from '../helpers/fake-backend.ts';

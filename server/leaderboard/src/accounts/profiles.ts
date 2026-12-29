@@ -9,6 +9,7 @@ import {
   NICKNAME_RESERVATION_MS,
   type ProfileUpdate,
 } from '../../../../shared/accounts-contract.ts';
+import { AGE_GROUPS, GENDERS } from '../../../../shared/player-about.ts';
 import { canonicalFuturisticShipDesign } from '../../../../shared/ship-designs.ts';
 import type { SqlDatabase, SqlStatement } from '../env.ts';
 
@@ -24,6 +25,10 @@ const profileRowSchema = z.object({
   modern_design: z.string().nullable(),
   weapon_colours: z.string().nullable(),
   weapon_effects: z.string().nullable(),
+  age_group: z.enum(AGE_GROUPS).nullable(),
+  gender: z.enum(GENDERS).exclude(['unsaid']).nullable(),
+  show_about: z.number().int(),
+  portrait_about: z.number().int(),
   created_at: z.number().int(),
   nickname_changed_at: z.number().int().nullable(),
   nick_token: z.number().int(),
@@ -37,7 +42,7 @@ export type ProfileRow = z.infer<typeof profileRowSchema>;
 export async function getProfileRow(db: SqlDatabase, userId: string): Promise<ProfileRow | null> {
   const row = await db
     .prepare(
-      'SELECT p.avatar_seed, p.country, p.locale, p.public, p.ship_base, p.ship_decal, p.visual_style, p.futuristic_design, p.modern_design, p.weapon_colours, p.weapon_effects, p.save_tokens, p.load_tokens, p.pilot_tokens, u.created_at, u.nickname_changed_at, u.nick_token FROM users u JOIN profiles p ON p.user_id = u.id WHERE u.id = ?',
+      'SELECT p.avatar_seed, p.country, p.locale, p.public, p.ship_base, p.ship_decal, p.visual_style, p.futuristic_design, p.modern_design, p.weapon_colours, p.weapon_effects, p.age_group, p.gender, p.show_about, p.portrait_about, p.save_tokens, p.load_tokens, p.pilot_tokens, u.created_at, u.nickname_changed_at, u.nick_token FROM users u JOIN profiles p ON p.user_id = u.id WHERE u.id = ?',
     )
     .bind(userId)
     .first();
@@ -79,6 +84,10 @@ export async function updateProfile(
   if (update.modernDesign !== undefined) fields.push(['modern_design', update.modernDesign]);
   if (update.weaponColours !== undefined) fields.push(['weapon_colours', jsonColumn(update.weaponColours)]);
   if (update.weaponEffects !== undefined) fields.push(['weapon_effects', jsonColumn(update.weaponEffects)]);
+  if (update.ageGroup !== undefined) fields.push(['age_group', update.ageGroup]);
+  if (update.gender !== undefined) fields.push(['gender', update.gender]);
+  if (update.showAbout !== undefined) fields.push(['show_about', update.showAbout ? 1 : 0]);
+  if (update.portraitAbout !== undefined) fields.push(['portrait_about', update.portraitAbout ? 1 : 0]);
   if (fields.length > 0) {
     const set = fields.map(([column]) => `${column} = ?`).join(', ');
     statements.push(

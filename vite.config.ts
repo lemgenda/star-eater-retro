@@ -1,7 +1,7 @@
 import { resolve } from 'node:path';
 import { loadEnv } from 'vite';
 import { defineConfig } from 'vitest/config';
-import { PAGES } from './tooling/pages.ts';
+import { PAGES, SERVICE_WORKER } from './tooling/pages.ts';
 import { contentSecurityPolicy } from './tooling/security-policy.ts';
 import { siteMeta, siteUrl } from './tooling/site-meta.ts';
 import { siteOutput } from './tooling/site-output.ts';
@@ -22,7 +22,7 @@ export default defineConfig(({ mode }) => ({
     target: 'es2024',
     assetsInlineLimit: 0,
     rolldownOptions: {
-      input: Object.fromEntries(Object.entries(PAGES).map(([name, page]) => [name, resolve(root, page)])),
+      input: Object.fromEntries(Object.entries({ ...PAGES, ...SERVICE_WORKER }).map(([name, page]) => [name, resolve(root, page)])),
       output: siteOutput,
     },
   },

@@ -22,6 +22,7 @@ import {
 } from '../../../shared/accounts-contract.ts';
 import type { Role } from '../../../shared/roles.ts';
 import { betaDetailSchema, betaListSchema, type BetaDecision, type BetaDetail, type BetaList, type BetaListing } from '../../../shared/beta-contract.ts';
+import { okSchema, reportListSchema, surveyResultsSchema, testerTeamSchema, type ReportListing, type ReportStatus, type SurveyResults, type TesterTeam } from '../../../shared/tester-contract.ts';
 import type { AccountToken } from '../../../shared/account-tokens.ts';
 import type { ApiTransport } from './api-transport.ts';
 import type { PasswordProver } from './password-proof-client.ts';
@@ -137,6 +138,26 @@ export class StaffApi {
   /** Send the email with the decision again. */
   mailApplication(id: string): Promise<BetaDetail> {
     return this.#t.request(`${application(id)}/mail`, betaDetailSchema, {});
+  }
+
+  reports(status: ReportStatus): Promise<ReportListing> {
+    return this.#t.request(`/admin/reports?status=${status}`, reportListSchema);
+  }
+
+  async markReport(id: string, status: ReportStatus): Promise<void> {
+    await this.#t.request(`/admin/reports/${encodeURIComponent(id)}`, okSchema, { status });
+  }
+
+  testers(): Promise<TesterTeam> {
+    return this.#t.request('/admin/testers', testerTeamSchema);
+  }
+
+  async endTest(): Promise<void> {
+    await this.#t.request('/admin/testers/end', okSchema, {});
+  }
+
+  surveyResults(survey: string): Promise<SurveyResults> {
+    return this.#t.request(`/admin/surveys/${encodeURIComponent(survey)}`, surveyResultsSchema);
   }
 
   async audit(): Promise<AuditEntry[]> {

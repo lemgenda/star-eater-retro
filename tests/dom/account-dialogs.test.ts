@@ -320,6 +320,25 @@ describe('ProfileDialog', () => {
     expect(byId('profile-error', HTMLElement).dataset['ok']).toBe('true');
   });
 
+  it('saves age group and gender, which stay hidden unless shown', async () => {
+    const backend = new FakeBackend();
+    backend.on('PATCH', '/me/profile', (body: unknown) => profile({ ...(body as Partial<Profile>) }));
+    await opened(backend);
+    const age = byId('profile-age', HTMLSelectElement);
+    const gender = byId('profile-gender', HTMLSelectElement);
+    expect([age.value, gender.value, byId('profile-show-about', HTMLInputElement).checked]).toEqual(['', '', false]);
+    age.value = '35-44';
+    gender.value = 'non-binary';
+    expect(byId('profile-portrait-about', HTMLInputElement).checked).toBe(false);
+    byId('profile-portrait-about', HTMLInputElement).checked = true;
+    submit('profile-form');
+    await vi.waitFor(() => {
+      expect(byId('profile-error', HTMLElement).dataset['ok']).toBe('true');
+    });
+    expect(backend.sent('PATCH', '/me/profile')[0]?.body).toMatchObject({ ageGroup: '35-44', gender: 'non-binary', showAbout: false, portraitAbout: true });
+    expect([age.value, gender.value]).toEqual(['35-44', 'non-binary']);
+  });
+
   it('changes the password and the email, ends a device and exports the data', async () => {
     const backend = new FakeBackend()
       .on('POST', '/me/password', { next: 'signedIn' })

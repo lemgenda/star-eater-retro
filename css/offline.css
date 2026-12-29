@@ -1,0 +1,76 @@
+/* The page for no connection (offline.html). It stands alone: no fonts and no pictures to load. */
+:root {
+  color-scheme: dark;
+}
+
+body {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  margin: 0;
+  background: #05060f;
+  color: #e8ebff;
+  font: 1.0625rem/1.5 system-ui, sans-serif;
+}
+
+main {
+  max-width: 44rem;
+  padding: 1.5rem;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  color: #ffd700;
+  font-size: 1.75rem;
+}
+
+h2 {
+  margin: 0;
+  color: #35d6ff;
+  font-size: 1.25rem;
+}
+
+section + section {
+  padding-block-start: 1rem;
+  border-block-start: 1px solid #343c70;
+}
+
+p {
+  margin: 0.5rem 0 1rem;
+}
+
+.again {
+  display: inline-block;
+  padding: 0.7rem 1.25rem;
+  border: 2px solid #35d6ff;
+  color: #35d6ff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.again:is(:hover, :focus-visible) {
+  background: #35d6ff;
+  color: #05060f;
+}
+
+.again:focus-visible {
+  outline: 3px solid #ffd700;
+  outline-offset: 3px;
+}
+
+@media (width >= 40rem) and (height <= 30rem) {
+  main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 2rem;
+  }
+
+  h1 {
+    grid-column: 1 / -1;
+  }
+
+  section + section {
+    padding-block-start: 0;
+    border: 0;
+  }
+}

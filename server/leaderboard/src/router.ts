@@ -16,6 +16,7 @@ import * as santa from './routes/santa.ts';
 import * as stats from './routes/stats.ts';
 import * as staff from './routes/staff.ts';
 import * as staffProfile from './routes/staff-profile.ts';
+import * as tester from './routes/tester.ts';
 import { submitScore } from './routes/submit-score.ts';
 import { crossSiteCookie } from './accounts/sessions.ts';
 import { corsHeaders, isCrossSite, withHeaders } from './services/cors.ts';
@@ -106,6 +107,14 @@ const ACCOUNT_ROUTES: readonly AccountRoute[] = [
   accountRoute('GET', `/admin/beta/(${UUID})`, beta.betaApplication),
   accountRoute('POST', `/admin/beta/(${UUID})/decision`, beta.decideBeta),
   accountRoute('POST', `/admin/beta/(${UUID})/mail`, beta.mailBeta),
+  accountRoute('POST', '/me/reports', tester.postReport),
+  accountRoute('GET', '/me/surveys', tester.getSurvey),
+  accountRoute('POST', '/me/surveys/([a-z-]{1,40})', tester.postSurvey),
+  accountRoute('GET', '/admin/reports', tester.getReports),
+  accountRoute('GET', '/admin/testers', tester.getTeam),
+  accountRoute('POST', '/admin/testers/end', tester.endBeta),
+  accountRoute('POST', `/admin/reports/(${UUID})`, tester.markReport),
+  accountRoute('GET', '/admin/surveys/([a-z-]{1,40})', tester.getResults),
   accountRoute('GET', '/admin/game-setups', gameSetup.listSetups),
   accountRoute('POST', '/admin/game-setups', gameSetup.postSetup),
   accountRoute('POST', '/admin/game-setups/([0-9]{1,15})/restore', gameSetup.postRestore),

@@ -96,6 +96,9 @@ import { chooseRun } from './modules/ui/start-menu.ts';
 import { TurnPrompt } from './modules/ui/turn-prompt.ts';
 import { isSantaChoice } from './modules/ui/santa-invitation.ts';
 import { DifficultyTrial, trialLevel } from './modules/app/difficulty-trial.ts';
+import type { InstallSource } from './modules/app/install-source.ts';
+import { InstallOffer } from './modules/ui/install-offer.ts';
+import { TesterDesk } from './modules/app/tester-desk.ts';
 import { SantaDoor } from './modules/app/santa-door.ts';
 import type { Opening } from './modules/scenes/opening.ts';
 import { createScenes } from './modules/scenes/scene-setup.ts';
@@ -131,7 +134,7 @@ function devAutopilot(): Autopilot {
   });
 }
 
-export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, opening: Pick<Opening, 'playing' | 'over' | 'skip' | 'begin' | 'offerSound'>): Promise<void> {
+export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, opening: Pick<Opening, 'playing' | 'over' | 'skip' | 'begin' | 'offerSound'>, installSource: InstallSource): Promise<void> {
   const config = readConfig();
   if (config === null) {
     if (intro.open) intro.close();
@@ -550,6 +553,16 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     if (!serverAnswers) detach(best.update(), 'best.updateRejected');
     return showIntro();
   };
+  const testerDesk = new TesterDesk({
+    transport: accountBar?.transport ?? null,
+    account: () => (testLevel === null ? accountBar?.account ?? null : null),
+    modals,
+    intro,
+    session,
+    style: () => sprites.style,
+    santa: () => santa?.flying === true,
+  });
+  const installOffer = new InstallOffer({ source: installSource, modals, storage, intro, now: () => Date.now() });
   const pauseWindow = new PauseWindow({
     modals,
     session,
@@ -558,6 +571,9 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     muted: () => settings.muted,
     mute: (muted) => {
       changeSettings({ ...settings, muted });
+    },
+    opening: () => {
+      testerDesk.paused();
     },
     openSettings,
     say: (message) => {
@@ -579,6 +595,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     pause: togglePause,
   });
   session.fsm.onChange((_from, to) => {
+    if (to === 'over' || to === 'victory') installOffer.runEnded();
     if (to === 'title') {
       santa?.left();
       landscape.leave();
@@ -797,6 +814,14 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
   });
   santa = santaDoor;
   const accountStart = accountBar?.start() ?? Promise.resolve();
+  // One question at a time: the survey first.
+  const askPlayer = async (): Promise<void> => {
+    await Promise.all([accountStart, opening.over]);
+    if (!(await testerDesk.offerSurvey())) await installOffer.offer();
+  };
+  const askOnStart = (): void => {
+    detach(askPlayer(), 'intro.askRejected');
+  };
   const trial = new DifficultyTrial({
     level: testLevel,
     allowed: () => testedDifficulty() !== null,
@@ -821,6 +846,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     greet();
     assistInput.checked = settings.assist;
     if (intro.open) {
+      askOnStart();
       return new Promise((resolve) => {
         intro.addEventListener(
           'close',
@@ -833,6 +859,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     }
     const answer = modals.open(intro, { dismissable: false });
     santaDoor.sync();
+    askOnStart();
     return answer;
   };
 

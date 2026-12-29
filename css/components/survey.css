@@ -1,0 +1,54 @@
+/* What beta testers write: a problem report and a survey (ui/report-window.ts, ui/survey-window.ts). */
+.holo textarea {
+  flex: 1 0 100%;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid rgb(89 255 155 / 53%);
+  background: #032312;
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+
+.holo .survey-question {
+  padding: 0;
+  margin-block-start: 16px;
+  border: 0;
+}
+
+.survey-question > legend {
+  padding: 0 0 4px;
+  color: var(--holo-title);
+  font-weight: 700;
+}
+
+.survey-choice {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 34px;
+  cursor: pointer;
+}
+
+/* One look in the three styles, as for the switches */
+.holo input[type="radio"] {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 2px solid var(--holo-line);
+  border-radius: 50%;
+  appearance: none;
+  background: #032312;
+  cursor: pointer;
+}
+
+.holo input[type="radio"]:checked {
+  background: var(--holo-line);
+  box-shadow: inset 0 0 0 3px #032312;
+}
+
+/* What was written, under the counts of a survey */
+#staff-feedback-results > h3 {
+  margin-block-start: 14px;
+}

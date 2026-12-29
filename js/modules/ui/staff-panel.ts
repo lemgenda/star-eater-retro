@@ -20,6 +20,7 @@ import type { ItemPictures } from './item-pictures.ts';
 import type { ModalController } from './modal-controller.ts';
 import { standingName } from './standing-name.ts';
 import { StaffBetaView } from './staff-beta-view.ts';
+import { StaffFeedbackView } from './staff-feedback-view.ts';
 import { StaffGiftView, tokenName } from './staff-gift-view.ts';
 import { StaffProfileView } from './staff-profile-view.ts';
 import { StaffMfaView } from './staff-mfa-view.ts';
@@ -43,8 +44,10 @@ export class StaffPanel {
   readonly #sandbox = byId('staff-sandbox', HTMLAnchorElement);
   readonly #pages = new HoloPages(this.dialog, (tab) => {
     if (tab.id === 'staff-tab-beta') this.#beta.load();
+    if (tab.id === 'staff-tab-feedback') this.#feedback.load();
   });
   readonly #beta: StaffBetaView;
+  readonly #feedback: StaffFeedbackView;
   readonly #security = byId('staff-tab-security', HTMLButtonElement);
   #current: StaffUserDetail | null = null;
   #isAdmin = false;
@@ -61,6 +64,9 @@ export class StaffPanel {
       detach(this.#guard('staff-gift-error', () => this.#give(token)), 'staff.actionRejected');
     });
     this.#beta = new StaffBetaView(api, this.#pages, (errorId, action) => {
+      detach(this.#guard(errorId, action), 'staff.actionRejected');
+    });
+    this.#feedback = new StaffFeedbackView(api, this.#pages, (errorId, action) => {
       detach(this.#guard(errorId, action), 'staff.actionRejected');
     });
     new StaffProfileView(api, this.#pages, (errorId, action) => {

@@ -40,6 +40,170 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.118.0] - 2026-12-28
+
+#### Features & Architecture (v0.118.0)
+
+- **[FEAT] UI: Age Group and Gender on the Profile**
+  (`shared/player-about.ts`, `js/modules/ui/profile-dialog.ts`,
+  `server/leaderboard/src/routes/profile.ts`)
+  - **Mechanism**: two optional choices, and one box that shows them to others.
+    The Worker leaves them out of a public profile unless both the profile and
+    these two are shown. They are part of the data export and leave with the
+    account.
+  - **Control Planes**: `#profile-age`, `#profile-gender`,
+    `#profile-show-about`; `PATCH /me/profile`.
+  - **Invariants & Config**: migration `0023_profile_about.sql`; the choices are
+    those of the application for the beta test, from 18 years up.
+  - **Status**: `ACTIVE`
+- **[FEAT] Worker: Age Group and Gender in the Pilot Portrait**
+  (`server/leaderboard/src/accounts/pilot-words.ts`,
+  `server/leaderboard/src/routes/pilot.ts`)
+  - **Mechanism**: with the player's tick, `drawPilot` takes the words for age and
+    sex from `profile` in `data/pilot-traits.json` in place of the lot, for a
+    human, a cyborg or an alien. Everything else stays drawn by lot. Without the
+    tick, or with one of the two missing, three in four pilots are robots or
+    aliens.
+  - **Control Planes**: `#profile-portrait-about`; `PATCH /me/profile`,
+    `POST /me/avatar`.
+  - **Invariants & Config**: column `profiles.portrait_about`, 0 by default, in
+    `0023_profile_about.sql`; both legal pages.
+  - **Status**: `ACTIVE`
+
+### [v0.117.0] - 2026-12-28
+
+#### Features & Architecture (v0.117.0)
+
+- **[FEAT] UI: End of the Beta Test**
+  (`js/modules/ui/staff-feedback-view.ts`,
+  `server/leaderboard/src/accounts/tester-team.ts`)
+  - **Mechanism**: `endTest` takes the names off problem reports and survey
+    answers, deletes reminders and accepted applications, gives the badge
+    `testPilot` to testers without it, and makes them players with their rank.
+  - **Control Planes**: `#staff-end-form`, `POST /admin/testers/end`.
+  - **Invariants & Config**: `manageUsers` right and second factor; audit action
+    `beta-ended` with the number of testers. Nothing brings the names back.
+  - **Status**: `ACTIVE`
+
+### [v0.116.0] - 2026-12-28
+
+#### Features & Architecture (v0.116.0)
+
+- **[FEAT] UI: The Beta Team in Staff Tools**
+  (`js/modules/ui/staff-team-view.ts`,
+  `server/leaderboard/src/accounts/tester-team.ts`)
+  - **Mechanism**: every tester with play time, accuracy, best level, surveys,
+    reports, and the skill from 1 to 5 beside the one from the application. The
+    results of a survey can be saved as a table.
+  - **Control Planes**: `#staff-feedback-list`, `GET /admin/testers`.
+  - **Invariants & Config**: `skillOf` takes the `form` of the latest saved
+    Survival run and gives null before three cleared levels. Cells that start
+    like a formula are marked as text.
+  - **Status**: `ACTIVE`
+
+### [v0.115.0] - 2026-12-28
+
+#### Features & Architecture (v0.115.0)
+
+- **[FEAT] UI: The Surveys After 24, 48 and 100 Hours**
+  (`shared/tester-contract.ts`, `js/modules/ui/survey-window.ts`)
+  - **Mechanism**: three more surveys, on Survival, on what keeps a tester
+    playing, and a last word before version 1.0. A question without choices is
+    answered in the tester's own words and must not stay empty.
+  - **Control Planes**: `#dlg-survey`; the list `#staff-feedback-list`.
+  - **Invariants & Config**: `SURVEYS`, at most six questions each; the server
+    refuses an empty answer in words.
+  - **Status**: `ACTIVE`
+
+### [v0.114.0] - 2026-12-28
+
+#### Features & Architecture (v0.114.0)
+
+- **[FEAT] Build: A Page for No Connection**
+  (`offline.html`, `js/service-worker.ts`,
+  `js/modules/offline/no-connection.ts`, `scripts/offline-page.ts`)
+  - **Mechanism**: a service worker keeps one page with its stylesheet. Without
+    a connection every page of the site turns into it, by a redirect. Pages and
+    files still come from the network, so nobody plays an old version.
+  - **Control Planes**: `service-worker.js` at the root of the site, registered
+    by the boot script of a built game.
+  - **Invariants & Config**: `OFFLINE_CACHE` names the version kept; the page
+    holds both languages and is `noindex`; the browser gate cuts the connection
+    and checks it. The Android app needs it (plan, section 7).
+  - **Status**: `ACTIVE`
+
+### [v0.113.0] - 2026-12-28
+
+#### Features & Architecture (v0.113.0)
+
+- **[FEAT] UI: Offer to Install the Game**
+  (`js/modules/ui/install-offer.ts`, `js/modules/app/install-source.ts`)
+  - **Mechanism**: after a finished run the start screen of a phone or tablet
+    offers to keep the game on the home screen. The boot script keeps the
+    `beforeinstallprompt` event, and "Install" opens the browser's own window.
+    An iPhone or iPad shows the steps in the browser menu.
+  - **Control Planes**: `#dlg-install`; `#set-install-open` in Settings, page
+    Game.
+  - **Invariants & Config**: `INSTALL_REST_MS` (30 days) after "Not now", kept
+    under `star-eater:v1:install-declined`; never on the first look, in play,
+    over another window, on a computer or in the installed game.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Docs: Plan for an Android App**
+  (`docs/implementation-plan.md`)
+  - **Mechanism**: section 7 lists the steps to put the site in the store with
+    version 1.0, and a packed game after it.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: the closed test of the store runs beside the beta
+    test, because it takes 14 days with 12 testers.
+  - **Status**: `INACTIVE (Unwired)`
+
+### [v0.112.0] - 2026-12-28
+
+#### Features & Architecture (v0.112.0)
+
+- **[FEAT] UI: Report a Problem**
+  (`js/modules/ui/report-window.ts`, `js/modules/app/tester-desk.ts`,
+  `server/leaderboard/src/routes/tester.ts`)
+  - **Mechanism**: a beta tester picks a kind and writes what happened; the game
+    adds mode, level, score, play time, style, version, window size and browser.
+    The words stay in the field when sending fails.
+  - **Control Planes**: `#pause-report`, `#dlg-report`, `POST /me/reports`.
+  - **Invariants & Config**: `REPORTS_PER_DAY` 20, `REPORT_TEXT_MIN` 10,
+    `REPORT_TEXT_MAX` 1000 in `shared/tester-contract.ts`; migration
+    `0022_tester_feedback.sql`; testers only.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] UI: Surveys for Beta Testers**
+  (`js/modules/ui/survey-window.ts`,
+  `server/leaderboard/src/accounts/survey-reminders.ts`)
+  - **Mechanism**: three surveys of six questions each, due after 1, 6 and 12
+    hours of play as a tester. One opens on the start screen once no other
+    window is open. The daily job sends one email after three days without an
+    answer, and tries again the next day when the mail fails.
+  - **Control Planes**: `#dlg-survey`, `GET /me/surveys`,
+    `POST /me/surveys/:id`.
+  - **Invariants & Config**: `SURVEYS` is the one list of questions; the server
+    refuses answers that do not fit it, early answers and second answers.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] UI: Feedback in Staff Tools**
+  (`js/modules/ui/staff-feedback-view.ts`)
+  - **Mechanism**: open and finished reports, one report with its place, and the
+    counts of each survey with the written lines and no names.
+  - **Control Planes**: `#staff-tab-feedback`, `GET /admin/reports`,
+    `POST /admin/reports/:id`, `GET /admin/surveys/:id`.
+  - **Invariants & Config**: needs the right `manageUsers` and the second factor.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Agent: No Idle Time**
+  (`CLAUDE.md`)
+  - **Mechanism**: while checks run, the agent takes the next task, or looks for
+    one in the plan, in another worktree than the one under test.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: heavy work waits for the running checks.
+  - **Status**: `ACTIVE`
+
 ### [v0.111.0] - 2026-12-28
 
 #### Features & Architecture (v0.111.0)

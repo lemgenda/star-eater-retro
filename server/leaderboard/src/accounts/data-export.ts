@@ -11,7 +11,7 @@ const QUERIES = {
   account:
     'SELECT id, email, nickname, role, tester_since, status, endless_unlocked, given_rank, nickname_changed_at, nick_token, created_at, updated_at FROM users WHERE id = ?',
   profile:
-    'SELECT avatar_seed, country, locale, public, ship_base, ship_decal, visual_style, futuristic_design, modern_design, weapon_colours, weapon_effects, hangar_json, meta_json, save_tokens, load_tokens, pilot_tokens, revision, updated_at FROM profiles WHERE user_id = ?',
+    'SELECT avatar_seed, country, locale, public, age_group, gender, show_about, portrait_about, ship_base, ship_decal, visual_style, futuristic_design, modern_design, weapon_colours, weapon_effects, hangar_json, meta_json, save_tokens, load_tokens, pilot_tokens, revision, updated_at FROM profiles WHERE user_id = ?',
   consents: 'SELECT kind, version, granted_at FROM consents WHERE user_id = ? ORDER BY granted_at',
   saves: 'SELECT slot, format, game_ver, data_json, revision, saved_at FROM saves WHERE user_id = ? ORDER BY slot',
   stats: 'SELECT key, value FROM stats WHERE user_id = ? ORDER BY key',
@@ -26,6 +26,9 @@ const QUERIES = {
   pilot: 'SELECT words, day, made FROM pilots WHERE user_id = ?',
   betaApplication:
     'SELECT email, nickname, age_group, gender, answers_json, status, consent_version, created_at, confirmed_at, decided_at FROM beta_applications WHERE email_hash = (SELECT email_hash FROM users WHERE id = ?)',
+  testerReports: 'SELECT kind, text, place_json, status, created_at FROM tester_reports WHERE user_id = ? ORDER BY created_at',
+  surveyAnswers: 'SELECT survey, answers_json, answered_at FROM survey_answers WHERE user_id = ? ORDER BY answered_at',
+  surveyReminders: 'SELECT survey, due_at, mailed_at FROM survey_reminders WHERE user_id = ? ORDER BY due_at',
   nicknameReservations: 'SELECT nickname, until FROM nickname_reservations WHERE user_id = ?',
 } as const;
 

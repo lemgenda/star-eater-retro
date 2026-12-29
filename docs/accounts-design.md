@@ -458,6 +458,13 @@ best streak is kept. The day boundary is a single time zone (Decision 8).
 | `POST .../confirm`              | anyone     | Confirm with the email link |
 | `POST .../withdraw`             | anyone     | Delete the application      |
 | `POST /me/tester-notice`        | signed in  | The welcome was read        |
+| `POST /me/reports`              | tester     | Report a problem            |
+| `GET /me/surveys`               | tester     | The survey to ask now       |
+| `POST /me/surveys/:id`          | tester     | Answer a survey, once       |
+| `GET /admin/reports?status=`    | admin      | Problem reports, newest 100 |
+| `POST /admin/reports/:id`       | admin      | Finish or reopen a report   |
+| `GET /admin/testers`            | admin      | The beta team               |
+| `GET /admin/surveys/:id`        | admin      | Counts of a survey          |
 | `GET /admin/beta?list=`         | admin      | Applications, oldest first  |
 | `GET /admin/beta/:id`           | admin      | One application             |
 | `POST /admin/beta/:id/decision` | admin      | Accept, wait or reject      |
@@ -767,6 +774,9 @@ entry, like the Survival evolution.
   achievement (hidden ones masked until earned) and saves up to 3 shown badges;
   pressing an earned badge shows or hides it. A public profile adds kills, play
   time, bosses, the streak and the shown badges.
+- Age group and gender (v0.118.0, `shared/player-about.ts`) are optional and for
+  players of at least 18. Others see them only while the profile is public and
+  `profiles.show_about` is 1; "View full profile" of the Staff tools shows them.
 
 ### 15.8 Phase H: ship colours
 
@@ -852,7 +862,10 @@ entry, like the Survival evolution.
   `shared/pilot-contract.ts`. A new pilot is drawn from
   `data/pilot-traits.json` and kept as words (`pilots.words`), so it stays the
   same person in every style; one a day (UTC). The player sends only the
-  style, which must be within the tier.
+  style, which must be within the tier. With `profiles.portrait_about` at 1
+  (v0.118.0, off by default) the age group and gender of the profile take the
+  place of the drawn ones, and the pilot is a human, a cyborg or an alien. While
+  one of them is missing, three in four pilots are robots or aliens (`race`).
   - One claim per player (`busy_until`, 60 s) lets one picture be made at a
     time. The day's neurons are taken off before the model is asked and are not
     given back; the try is counted only when the picture is stored.
@@ -910,3 +923,28 @@ entry, like the Survival evolution.
 - Every account has a sign for its role beside the rank
   (`js/modules/ui/pilot-tag.ts`). The record holder shows it only with a public
   profile. The achievement `testPilot` stays when the test ends.
+
+### 15.12 Problem reports and surveys (v0.112.0)
+
+- `shared/tester-contract.ts` holds the kinds of a report, the questions and
+  every limit. A tester sends at most 20 reports within a day.
+- "Report a problem" stands in the pause window of a tester. Mode, level, score,
+  play time, style, version, window size and browser go with the report.
+- A survey is due after 1, 6, 12, 24, 48 and 100 hours of play since the account
+  became a tester's (`play_sessions.active_s`). It opens on the start screen,
+  never in play or over another window. "Later" brings it back on the next
+  visit.
+- The daily job notes what became due and sends one email after three days
+  without an answer (`server/leaderboard/src/accounts/survey-reminders.ts`).
+- Admins read both in Staff tools, page Feedback, after the second factor. The
+  results of a survey carry no names.
+- The beta team is on the same page: play time as a tester, accuracy, best level,
+  surveys, reports, and the skill from 1 to 5 beside the one in the application.
+  The skill is the `form` of the latest saved run of Survival in five steps, once
+  three levels of Survival are cleared (`skillOf`).
+- Reports, answers and reminders are part of "Download my data" and leave with
+  the account.
+- "End the test" (`POST /admin/testers/end`, admins, after the second factor)
+  sets `user_id` of reports and answers to null, deletes reminders and accepted
+  applications, gives `testPilot` to testers who have not got it yet, and ends
+  the role. The rank stays. The staff log keeps the number of testers.

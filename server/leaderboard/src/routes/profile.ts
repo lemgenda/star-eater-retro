@@ -80,6 +80,10 @@ export async function getProfile(ctx: AuthContext): Promise<Response> {
     weaponColours: weaponColoursSchema.nullable().safeParse(JSON.parse(row.weapon_colours ?? 'null')).data ?? null,
     weaponEffects: weaponEffectsSchema.nullable().safeParse(JSON.parse(row.weapon_effects ?? 'null')).data ?? null,
     tokens: { save: row.save_tokens, load: row.load_tokens, nickname: nicknameChangeAt === null ? ACCOUNT_TOKEN_MAX.nickname : 0, pilot: row.pilot_tokens },
+    ageGroup: row.age_group,
+    gender: row.gender,
+    showAbout: row.show_about === 1,
+    portraitAbout: row.portrait_about === 1,
   };
   return json(profile);
 }
@@ -201,6 +205,7 @@ export async function getPublicProfile(ctx: AuthContext): Promise<Response> {
   const row = user?.status === 'active' ? await getProfileRow(ctx.deps.db, user.id) : null;
   if (user === null || row === null) throw new HttpError(404, 'notFound', 'No such pilot');
   const shown = row.public === 1;
+  const about = shown && row.show_about === 1;
   const profile: PublicProfile = {
     nickname: user.nickname ?? '',
     public: shown,
@@ -208,6 +213,8 @@ export async function getPublicProfile(ctx: AuthContext): Promise<Response> {
     avatarSeed: shown ? row.avatar_seed : null,
     country: shown ? row.country : null,
     joinedAt: shown ? row.created_at : null,
+    ageGroup: about ? row.age_group : null,
+    gender: about ? row.gender : null,
     stats: shown ? await publicStatsOf(ctx.deps.db, user.id, ctx.deps.now()) : null,
   };
   return json(profile);

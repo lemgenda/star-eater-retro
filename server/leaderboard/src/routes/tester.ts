@@ -1,0 +1,110 @@
+/** Beta testers report problems and answer surveys; admins read the reports. */
+import {
+  dueSurvey,
+  fitsSurvey,
+  REPORT_STATUSES,
+  REPORTS_PER_DAY,
+  reportSchema,
+  reportStatusSchema,
+  surveyAnswersSchema,
+  surveyOf,
+  tally,
+  type ReportStatus,
+} from '../../../../shared/tester-contract.ts';
+import {
+  addAnswers,
+  addReport,
+  answeredSurveys,
+  answersTo,
+  listReports,
+  playedAsTester,
+  reportsSince,
+  setReportStatus,
+} from '../accounts/tester-feedback.ts';
+import { audit } from '../accounts/audit.ts';
+import { endTest, testerTeam } from '../accounts/tester-team.ts';
+import type { UserRow } from '../accounts/users.ts';
+import { HttpError, json } from '../services/http.ts';
+import { parse, requireRight, type AuthContext } from './account-context.ts';
+import { requireStaff } from './staff-guard.ts';
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+async function requireTester(ctx: AuthContext): Promise<UserRow> {
+  const { user } = await requireRight(ctx, 'profile');
+  if (user.role !== 'tester') throw new HttpError(403, 'forbidden', 'For beta testers');
+  return user;
+}
+
+/** POST /me/reports */
+export async function postReport(ctx: AuthContext): Promise<Response> {
+  const user = await requireTester(ctx);
+  const report = await parse(ctx.request, reportSchema);
+  const { db } = ctx.deps;
+  const now = ctx.deps.now();
+  if ((await reportsSince(db, user.id, now - DAY_MS)) >= REPORTS_PER_DAY) throw new HttpError(429, 'rateLimited', 'Too many reports today', 3600);
+  await addReport(db, ctx.deps.uuid(), user.id, report, now);
+  return json({ ok: true }, 201);
+}
+
+/** GET /me/surveys: the survey to ask on the start screen, or none. */
+export async function getSurvey(ctx: AuthContext): Promise<Response> {
+  const user = await requireTester(ctx);
+  const { db } = ctx.deps;
+  const survey = dueSurvey(await playedAsTester(db, user.id), await answeredSurveys(db, user.id));
+  return json({ due: survey?.id ?? null });
+}
+
+/** POST /me/surveys/:id */
+export async function postSurvey(ctx: AuthContext): Promise<Response> {
+  const user = await requireTester(ctx);
+  const survey = surveyOf(ctx.params[0] ?? '');
+  if (survey === null) throw new HttpError(404, 'notFound', 'No such survey');
+  const { answers } = await parse(ctx.request, surveyAnswersSchema);
+  if (!fitsSurvey(survey, answers)) throw new HttpError(400, 'badRequest', 'The answers do not fit the survey');
+  const { db } = ctx.deps;
+  if ((await playedAsTester(db, user.id)) < survey.hours * 3600) throw new HttpError(409, 'conflict', 'This survey is not due yet');
+  if (!(await addAnswers(db, user.id, survey.id, answers, ctx.deps.now()))) throw new HttpError(409, 'conflict', 'This survey was answered already');
+  return json({ ok: true }, 201);
+}
+
+const isStatus = (value: string | null): value is ReportStatus => REPORT_STATUSES.some((status) => status === value);
+
+/** GET /admin/reports?status=open */
+export async function getReports(ctx: AuthContext): Promise<Response> {
+  await requireStaff(ctx, 'manageUsers');
+  const status = new URL(ctx.request.url).searchParams.get('status');
+  if (!isStatus(status)) throw new HttpError(400, 'badRequest', 'No such list');
+  return json(await listReports(ctx.deps.db, status));
+}
+
+/** POST /admin/reports/:id: done, or open again. */
+export async function markReport(ctx: AuthContext): Promise<Response> {
+  await requireStaff(ctx, 'manageUsers');
+  const { status } = await parse(ctx.request, reportStatusSchema);
+  if (!(await setReportStatus(ctx.deps.db, ctx.params[0] ?? '', status))) throw new HttpError(404, 'notFound', 'No such report');
+  return json({ ok: true });
+}
+
+/** GET /admin/testers */
+export async function getTeam(ctx: AuthContext): Promise<Response> {
+  await requireStaff(ctx, 'manageUsers');
+  return json(await testerTeam(ctx.deps.db));
+}
+
+/** POST /admin/testers/end: the test is over. Nothing brings the names back. */
+export async function endBeta(ctx: AuthContext): Promise<Response> {
+  const actor = await requireStaff(ctx, 'manageUsers');
+  const now = ctx.deps.now();
+  const testers = await endTest(ctx.deps.db, now);
+  await audit(ctx.deps.db, actor.user.id, 'beta-ended', null, now, { testers });
+  return json({ ok: true });
+}
+
+/** GET /admin/surveys/:id */
+export async function getResults(ctx: AuthContext): Promise<Response> {
+  await requireStaff(ctx, 'manageUsers');
+  const survey = surveyOf(ctx.params[0] ?? '');
+  if (survey === null) throw new HttpError(404, 'notFound', 'No such survey');
+  return json(tally(survey, await answersTo(ctx.deps.db, survey.id)));
+}

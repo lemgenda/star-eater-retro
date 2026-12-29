@@ -7,6 +7,7 @@
 import * as z from 'zod';
 import { accountTokensSchema } from './account-tokens.ts';
 import { LOCALES } from './locales.ts';
+import { AGE_GROUPS, GENDERS } from './player-about.ts';
 import { customColourSchema, shipBaseSchema, shipDecalSchema } from './ship-colours.ts';
 import { weaponColoursSchema, weaponEffectsSchema } from './weapon-loadout.ts';
 import { myStatsSchema, publicStatsSchema } from './stats-contract.ts';
@@ -218,6 +219,10 @@ export type NextStep = z.infer<typeof nextStepSchema>['next'];
 export const AVATAR_SEED_MAX = 0xffff_ffff;
 const avatarSeedSchema = z.int().min(0).max(AVATAR_SEED_MAX);
 
+/** On the profile "I would rather not say" is no answer at all. */
+const ageGroupSchema = z.enum(AGE_GROUPS).nullable();
+const genderSchema = z.enum(GENDERS).exclude(['unsaid']).nullable();
+
 /** GET /me/profile: the owner's own account and profile (design Section 9). */
 export const profileSchema = z.object({
   nickname: z.string(),
@@ -255,6 +260,12 @@ export const profileSchema = z.object({
   weaponEffects: weaponEffectsSchema.nullable().default(null),
   /** Every token the account holds, for the Footlocker. Added in v0.94.0, optional like the above. */
   tokens: accountTokensSchema.nullable().default(null),
+  /** Both optional, and others see them only with `showAbout` on a public profile. Added in v0.118.0, optional like the above. */
+  ageGroup: ageGroupSchema.default(null),
+  gender: genderSchema.default(null),
+  showAbout: z.boolean().default(false),
+  /** Whether a new pilot portrait takes them. */
+  portraitAbout: z.boolean().default(false),
 });
 
 /** PATCH /me/profile: any subset of the editable fields. */
@@ -276,6 +287,10 @@ export const profileUpdateSchema = z
     modernDesign: z.enum(MODERN_SHIP_DESIGN_IDS).nullable(),
     weaponColours: weaponColoursSchema.nullable(),
     weaponEffects: weaponEffectsSchema.nullable(),
+    ageGroup: ageGroupSchema,
+    gender: genderSchema,
+    showAbout: z.boolean(),
+    portraitAbout: z.boolean(),
   })
   .partial()
   .refine((v) => Object.keys(v).length > 0, 'Nothing to change');
@@ -320,6 +335,9 @@ export const publicProfileSchema = z.object({
   avatarSeed: avatarSeedSchema.nullable(),
   country: z.enum(COUNTRY_CODES).nullable(),
   joinedAt: z.int().nullable(),
+  /** Null unless the player shows them. */
+  ageGroup: ageGroupSchema.default(null),
+  gender: genderSchema.default(null),
   /** Kills, play time, bosses, streak and shown badges; null on a private profile. */
   stats: publicStatsSchema.nullable(),
 });
