@@ -18,25 +18,13 @@ describe('sandbox beam preview contract', () => {
     expect(sandbox).toContain('Math.min(beam.range, beam.reachSpeed * ship.beamTimer)');
   });
 
-  it('clips at the first drone and clears enemy projectiles along the reached segment', () => {
-    expect(sandbox).toContain('nearestCircleEntry(from, fullTo');
-    expect(sandbox).toContain('const clippedTo = firstDistance < Math.hypot(fullTo.x - from.x, fullTo.y - from.y)');
-    expect(sandbox).toContain('pointAlongSegment(from, fullTo, firstDistance)');
+  it('hurts the bot it ends at and clears enemy shots along the way it reached', () => {
+    expect(sandbox).toContain('beamEnd(from, fullTo, width, environmentalObstacles, drones)');
+    expect(sandbox).toContain('if (bot !== null) bot.hp -= dps');
     expect(sandbox).toContain('distancePointToSegment({ x: projectile.x, y: projectile.y }, from, clippedTo)');
     expect(sandbox).toContain('enemyProjs.splice(i, 1)');
   });
 
-  it('shares production rectangle and band occlusion geometry with sandbox obstacles', () => {
-    expect(sandbox).toContain("import { distancePointToSegment, nearestBandEntry, nearestCircleEntry, nearestRectEntry, pointAlongSegment } from '../shared/beam-geometry.ts'");
-    expect(sandbox).toContain('const projectiles = [], enemyProjs = [], pulses = [], drones = [], floaters = [], environmentalObstacles = []');
-    expect(sandbox).toContain("document.getElementById('spawnCircleObstacleBtn')");
-    expect(sandbox).toContain("document.getElementById('spawnRectObstacleBtn')");
-    expect(sandbox).toContain("document.getElementById('spawnBandObstacleBtn')");
-    expect(sandbox).toContain("if (obstacle.state !== 'live') continue");
-    expect(sandbox).toContain('nearestRectEntry(from, fullTo');
-    expect(sandbox).toContain('nearestBandEntry(from, fullTo');
-    expect(sandbox).toContain('if (firstDrone !== null) firstDrone.hp -= dps');
-  });
   it('uses the same shared circle, rectangle, and band geometry in production', () => {
     expect(productionBeam).toContain("import { nearestBandEntry, nearestCircleEntry, nearestRectEntry } from '../../../shared/beam-geometry.ts'");
     expect(productionBeam).toContain('nearestCircleEntry(s.from, s.to');

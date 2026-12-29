@@ -1,9 +1,8 @@
 # Audit 2: Looks and Screens
 
 Final audit before version 1.0, [plan](../implementation-plan.md) section 8.
-Started on 2026-12-29 on v0.128.10. **Status: windows measured, the first ones
-looked at. The game itself, its effects and most windows with real content are
-still open.**
+Started on 2026-12-29 on v0.128.10. What is done and what is
+open stands only in the [checklist](checklist.md).
 
 ## What was checked
 
@@ -19,6 +18,13 @@ still open.**
   connection. Contents were made up. The install window lacked the part that
   belongs to a real phone.
 - Pictures the game never loads: see audit 1.
+- With long content (names of twelve letters, scores of nine digits, texts of
+  four lines): every page of Profile, High scores and Staff tools, at 667 x 375
+  in Croatian in three styles and at 1280 x 720 in English in Modern and
+  Futuristic. No colour contrast below the limit.
+- The game at 1280 x 720 in three styles: a scene with one of everything, the
+  levels 5, 11, 15, 30, 45 and 60. The right column at seven sizes.
+- The turn notice at 390 x 844 in three styles, with contrast.
 
 ## Found
 
@@ -30,18 +36,24 @@ still open.**
       part of the approved windows (v0.85.0), but did not say that a list opens.
       The owner chose an arrow on 2026-12-29. Built in v0.128.12.
 
+- [x] **V3. Long content.** The name "Ships in Survival" stood with one letter
+      under the other; a list kept its old rows under an error; a chosen tab
+      stayed half out of sight; numbers had no separators. Fixed in v0.128.15.
+- [x] **V4. The gauges beside the field stood 70 px too high** in a window of
+      640 px or more, since the music display came: the radar lay on the best
+      score in Modern and Retro. Fixed in v0.128.16.
+- [x] **V5. The name of the record holder left the screen in Retro** with twelve
+      letters, and the best score of Modern had lost its plate. Fixed in
+      v0.128.16. The browser gate now has such a holder and finds parts that
+      cover each other.
+- [x] **V6. "Play sideways" could not be read in Futuristic:** dark words on a
+      dark plate, contrast 1.53. The button "Continue" for untested devices had
+      the same fault. Fixed in v0.128.16; the gate checks both notices.
+
 Suspected and cleared:
 
 - Buttons of the start screen that seemed to overlap: they are tilted, so only
   their straight outlines cross.
+- Level pages that "crashed" in the script: its own time limit had closed Chrome.
 - An overlap in the hangar at 667 x 375: not there in the picture taken after
   the window had settled.
-
-## Still open
-
-- [ ] Beta team, "End the test", reward of a mini boss, "Ship level" on a phone,
-      each with real content
-- [ ] The longest windows with real content: profile, staff tools, scores,
-      hangar
-- [ ] The game: ships, enemies, bosses, shots, effects and HUD in three styles
-- [ ] Contrast, turn notice upright

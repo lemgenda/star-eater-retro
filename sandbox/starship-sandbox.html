@@ -621,7 +621,7 @@ import { shipAppearanceConfig as shipAppearanceDefaults } from '../shared/ship-a
 import { buildShipPresentation } from '../shared/ship-presentation.ts';
 import { arrangedSheetRows, partOffset } from '../shared/ship-part-layout.ts';
 import { centeredShipModuleMount, shipMountToArena } from '../shared/ship-mount-geometry.ts';
-import { distancePointToSegment, nearestBandEntry, nearestCircleEntry, nearestRectEntry, pointAlongSegment } from '../shared/beam-geometry.ts';
+import { distancePointToSegment } from '../shared/beam-geometry.ts';
 import { CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS as DESIGNS } from '../shared/ship-designs.ts';
 import { MODERN_SHIP_SPAN } from '../shared/modern-ship-span.ts';
 import { ModernBeamLines } from '../js/modules/render/modern-beam-lines.ts';
@@ -630,7 +630,7 @@ import { brakeViews, shieldViews } from '../js/modules/render/modern-ship-effect
 import { ModernShipPictures, modernShipSvg } from '../js/modules/render/modern-ship-pictures.ts';
 import { isSantaShipAvailable } from '../shared/seasonal-ships.ts';
 import giftUrl from '../assets/images/styles/modern/ships/vfx/gift.svg?url';
-import { PLAYER_WEAPONS, WEAPON_EFFECTS } from '../shared/weapon-loadout.ts';
+import { DEFAULT_WEAPON_COLOURS, DEFAULT_WEAPON_EFFECTS } from '../shared/weapon-loadout.ts';
 import { drawnWeapons, fliesSanta } from '../js/modules/accounts/ship-look.ts';
 import { drawGift, drawPlayerBeamArt, drawPlayerBurstArt, drawPlayerShotArt, SHOT_BODY } from '../js/modules/render/player-fire-art.ts';
 import { PLAYER_FIRE_SPRITES } from '../js/modules/render/player-fire-sprites.ts';
@@ -651,6 +651,10 @@ import { SetupSaver } from './setup-saver.ts';
 import { SheetReader } from './sheet-reader.ts';
 import { connectFlightKeys, flightKeyButtons } from './flight-keys.ts';
 import { saveFile } from './save-file.ts';
+import { beamEnd, obstacleAt } from './beam-path.ts';
+import { ExactValues } from './exact-values.ts';
+import { UPGRADE_DEFAULTS, UpgradeSliders } from './upgrade-sliders.ts';
+import { WeaponChoice } from './weapon-choice.ts';
 import { damageShip, newlyReached, rescaled } from './bot-combat.ts';
 import { appearanceFile, gameSettings, gameSheet, isSheetFile, MAPPER_BUCKETS, mirroredMount, mountSliders, ownSheet, parseWorkbenchFile, STYLE_OPTIONS, WORKBENCH_VERSION } from './workbench-config.ts';
 import { ENEMY_IDS, GameArena, SHIP_SIZE } from './game-arena.ts';
@@ -662,56 +666,8 @@ const serverUrl = import.meta.env.VITE_LEADERBOARD_URL ?? '';
 const server = serverUrl === '' ? null : new ApiTransport(serverUrl);
 if (server !== null) await useSavedSetup(server, browserStorage());
 
-const SLIDERS = [
-  { group: 'Core Ship Modules', items: [
-    { id: 'hull', label: 'Structural Integrity (Hull)', val: 10 },
-    { id: 'shield', label: 'Shield Capacitor', val: 10 },
-    { id: 'engine', label: 'Rear Jets (Engines)', val: 10 }
-  ]},
-  { group: 'Projectile Weapon', items: [
-    { id: 'projDmg', label: 'Customized Projectiles (Tier)', val: 10 },
-    { id: 'projRate', label: 'Loading Belt (Fire Rate)', val: 10 },
-    { id: 'projRange', label: 'Targeting Sensor (Range)', val: 1 },
-    { id: 'projSpeed', label: 'Blaster Barrel (Speed)', val: 10 }
-  ]},
-  { group: 'Beam Weapon', items: [
-    { id: 'beamDmg', label: 'Laser Amplifier (Tier/DPS)', val: 10 },
-    { id: 'beamWidth', label: 'Laser Regulator (Width)', val: 1 },
-    { id: 'beamReach', label: 'Focus Adjuster (Reach)', val: 1 },
-    { id: 'beamSpeed', label: 'Collider (Sweep Speed)', val: 10 }
-  ]},
-  { group: 'Ion Pulse', items: [
-    { id: 'ionRadius', label: 'Pulse Generator (Radius)', val: 1 },
-    { id: 'ionSpeed', label: 'Frequency Modulator (Speed)', val: 10 },
-    { id: 'ionPower', label: 'Ionizer (Damage/Echo)', val: 10 },
-    { id: 'ionCool', label: 'Coolant Plasma (Cooldown)', val: 10 }
-  ]}
-];
-
-const UPGRADE_DEFAULTS = Object.fromEntries(SLIDERS.flatMap(sec => sec.items.map(s => [s.id, s.val])));
-const state = {};
-const upgContainer = document.getElementById('upgrade-accordions');
-SLIDERS.forEach(sec => {
-  const item = document.createElement('div');
-  item.className = 'acc-item';
-  const head = document.createElement('button');
-  head.type = 'button';
-  head.className = 'acc-head';
-  head.setAttribute('aria-expanded', 'false');
-  head.innerHTML = `<span>${sec.group}</span><span aria-hidden="true">▼</span>`;
-  const body = document.createElement('div');
-  body.className = 'acc-body';
-  sec.items.forEach(s => {
-    state[s.id] = s.val;
-    const r = document.createElement('div');
-    r.className = 'row';
-    r.innerHTML = `<label for="upgrade-${s.id}">${s.label}</label><input type="range" id="upgrade-${s.id}" min="1" max="10" value="${s.val}" data-k="${s.id}"><span class="val" id="val-${s.id}">${s.val}</span>`;
-    body.appendChild(r);
-  });
-  item.appendChild(head);
-  item.appendChild(body);
-  upgContainer.appendChild(item);
-});
+const upgrades = new UpgradeSliders(document.getElementById('upgrade-accordions'), () => persistPresetConfig());
+const state = upgrades.steps;
 
 document.getElementById('sidebar').addEventListener('click', e => {
   const h = e.target.closest('.acc-head');
@@ -726,41 +682,13 @@ document.getElementById('sidebar').addEventListener('click', e => {
 });
 
 document.getElementById('sidebar').addEventListener('input', e => {
-  if (e.target.dataset.k) {
-    state[e.target.dataset.k] = Number(e.target.value);
-    document.getElementById('val-' + e.target.dataset.k).textContent = e.target.value;
-    persistPresetConfig();
-  } else if (e.target.id && document.getElementById('val-' + e.target.id)) {
+  if (e.target.id && document.getElementById('val-' + e.target.id)) {
     document.getElementById('val-' + e.target.id).textContent = e.target.value;
   }
   if (FLIGHT_CONTROL_IDS.includes(e.target.id)) persistPresetConfig();
 });
 
-function applyUpgrades(saved) {
-  for (const [id, value] of Object.entries(saved)) {
-    if (!Object.hasOwn(UPGRADE_DEFAULTS, id)) continue;
-    state[id] = value;
-    document.querySelector(`[data-k="${id}"]`).value = String(value);
-    document.getElementById('val-' + id).textContent = String(value);
-  }
-}
-
-/**
- * A slider has coarse steps, a file may not. The value of the file is kept
- * until the slider is moved, so looking at a setting never rounds it.
- */
-const exactValues = new Map();
-function showExact(id, shown, exact) {
-  const control = document.getElementById(id);
-  control.value = String(shown);
-  exactValues.set(id, { shown: control.value, exact });
-  document.getElementById('val-' + id).textContent = control.value;
-}
-function readExact(id, fromSlider = Number) {
-  const { value } = document.getElementById(id);
-  const kept = exactValues.get(id);
-  return kept?.shown === value ? kept.exact : fromSlider(value);
-}
+const exactValues = new ExactValues();
 
 // Each Futuristic design owns one 10x6 top-down sheet; Retro has no sprite sheet.
 const assetMapperSettings = Object.fromEntries(MAPPER_BUCKETS.map(key => [key, gameSettings(key)]));
@@ -785,24 +713,24 @@ const share = value => Number(value) / 100;
 function readFlightSettings() {
   return {
     zeroG: document.getElementById('zeroG').checked,
-    driftPct: readExact('driftPct', share),
-    turnSpeed: readExact('turnSpd'),
-    spinInertia: readExact('spinPct', share),
-    acceleration: readExact('flightAcceleration'),
-    brakeRatio: readExact('flightBrakeRatio', share),
-    maxSpeed: readExact('flightMaxSpeed')
+    driftPct: exactValues.read('driftPct', share),
+    turnSpeed: exactValues.read('turnSpd'),
+    spinInertia: exactValues.read('spinPct', share),
+    acceleration: exactValues.read('flightAcceleration'),
+    brakeRatio: exactValues.read('flightBrakeRatio', share),
+    maxSpeed: exactValues.read('flightMaxSpeed')
   };
 }
 
 function applyFlightSettings(flight) {
   const percent = value => Number((value * 100).toFixed(1));
   document.getElementById('zeroG').checked = flight.zeroG;
-  showExact('driftPct', percent(flight.driftPct), flight.driftPct);
-  showExact('turnSpd', flight.turnSpeed, flight.turnSpeed);
-  showExact('spinPct', percent(flight.spinInertia), flight.spinInertia);
-  showExact('flightAcceleration', flight.acceleration, flight.acceleration);
-  showExact('flightBrakeRatio', percent(flight.brakeRatio), flight.brakeRatio);
-  showExact('flightMaxSpeed', flight.maxSpeed, flight.maxSpeed);
+  exactValues.show('driftPct', percent(flight.driftPct), flight.driftPct);
+  exactValues.show('turnSpd', flight.turnSpeed, flight.turnSpeed);
+  exactValues.show('spinPct', percent(flight.spinInertia), flight.spinInertia);
+  exactValues.show('flightAcceleration', flight.acceleration, flight.acceleration);
+  exactValues.show('flightBrakeRatio', percent(flight.brakeRatio), flight.brakeRatio);
+  exactValues.show('flightMaxSpeed', flight.maxSpeed, flight.maxSpeed);
 }
 
 function readMountSettings() {
@@ -854,30 +782,7 @@ function drawCollectables(time, modern) {
     return modern ? collectableGlow(item, radius, false) : [];
   });
 }
-const fireControl = (kind, weapon) => document.getElementById(`fire${kind}${weapon[0].toUpperCase()}${weapon.slice(1)}`);
-for (const weapon of PLAYER_WEAPONS) {
-  fireControl('Effect', weapon).replaceChildren(...WEAPON_EFFECTS[weapon].map(effect => new Option(effect, effect)));
-}
-/** The hangar's weapon choice; a colour not yet picked follows the decal, as in the game. */
-function readWeaponLoadout() {
-  return {
-    weaponColours: Object.fromEntries(PLAYER_WEAPONS.map(weapon => {
-      const control = fireControl('Color', weapon);
-      return [weapon, control.dataset.chosen === 'true' ? control.value : null];
-    })),
-    weaponEffects: Object.fromEntries(PLAYER_WEAPONS.map(weapon => [weapon, fireControl('Effect', weapon).value]))
-  };
-}
-function applyWeaponLoadout(saved) {
-  for (const weapon of PLAYER_WEAPONS) {
-    const colour = saved?.weaponColours?.[weapon];
-    const control = fireControl('Color', weapon);
-    control.dataset.chosen = String(/^#[0-9a-f]{6}$/i.test(colour || ''));
-    if (control.dataset.chosen === 'true') control.value = colour;
-    const effect = saved?.weaponEffects?.[weapon];
-    fireControl('Effect', weapon).value = WEAPON_EFFECTS[weapon].includes(effect) ? effect : WEAPON_EFFECTS[weapon][0];
-  }
-}
+const weaponChoice = new WeaponChoice(() => persistPresetConfig());
 /** Which of Santa's beams a single beam shows during this sweep. */
 let sweepLook = null;
 
@@ -941,7 +846,7 @@ function buildPresetConfig() {
       hullColor: document.getElementById('hullColor').value,
       decalColor: document.getElementById('decalColor').value,
       decalNone: document.getElementById('decalNone').checked,
-      ...readWeaponLoadout()
+      ...weaponChoice.read()
     },
     flight: readFlightSettings(),
     mountTables: mountTablesByStyle,
@@ -973,9 +878,9 @@ function applyWorkbenchParts(parts) {
   };
   for (const id of ['visualStyle', 'chassisPreset', 'modernDesign', 'hullColor', 'decalColor']) setIfGiven(id, parts[id]);
   if (parts.decalNone !== undefined) document.getElementById('decalNone').checked = parts.decalNone;
-  if (parts.weapons !== undefined) applyWeaponLoadout(parts.weapons);
+  if (parts.weapons !== undefined) weaponChoice.apply(parts.weapons);
   if (parts.flight !== undefined) applyFlightSettings(parts.flight);
-  if (parts.upgrades !== undefined) applyUpgrades(parts.upgrades);
+  if (parts.upgrades !== undefined) upgrades.apply(parts.upgrades);
   if (parts.mountTables !== undefined) Object.assign(mountTablesByStyle, structuredClone(parts.mountTables));
   if (parts.partLayouts !== undefined) partEditor.apply(parts.partLayouts);
   activeMountStyle = parts.mountStyle ?? activeMountStyle;
@@ -1003,7 +908,7 @@ function applyGameDefaults() {
     hullColor: defaults.hullColor,
     decalColor: defaults.decalColor ?? undefined,
     decalNone: defaults.decalColor === null,
-    weapons: {},
+    weapons: { weaponColours: DEFAULT_WEAPON_COLOURS, weaponEffects: DEFAULT_WEAPON_EFFECTS },
     flight: FLIGHT_DEFAULTS,
     upgrades: UPGRADE_DEFAULTS,
     mountTables: mounts,
@@ -1084,7 +989,7 @@ function saveVisibleAssetMapperSettings() {
   settings.orientation = document.getElementById('orientation').value;
   settings.shieldOrientation = document.getElementById('shieldOrientation').value;
   settings.shieldSource = document.getElementById('shieldSource').value;
-  for (const id of ['shieldY', 'shieldScale', 'keyThresh']) settings[id] = readExact(id);
+  for (const id of ['shieldY', 'shieldScale', 'keyThresh']) settings[id] = exactValues.read(id);
   settings.showCrosshair = document.getElementById('showCrosshair').checked;
   persistPresetConfig();
 }
@@ -1095,7 +1000,7 @@ function applyAssetMapperSettings(bucketKey) {
   document.getElementById('orientation').value = settings.orientation;
   document.getElementById('shieldOrientation').value = settings.shieldOrientation;
   document.getElementById('shieldSource').value = settings.shieldSource;
-  for (const id of ['shieldY', 'shieldScale', 'keyThresh']) showExact(id, settings[id], settings[id]);
+  for (const id of ['shieldY', 'shieldScale', 'keyThresh']) exactValues.show(id, settings[id], settings[id]);
   document.getElementById('showCrosshair').checked = settings.showCrosshair;
 }
 
@@ -1387,14 +1292,6 @@ MOUNT_CONTROL_IDS.forEach(id => {
   control.addEventListener('change', persistPresetConfig);
 });
 
-for (const weapon of PLAYER_WEAPONS) {
-  fireControl('Color', weapon).addEventListener('input', event => {
-    event.target.dataset.chosen = 'true';
-    persistPresetConfig();
-  });
-  fireControl('Effect', weapon).addEventListener('change', persistPresetConfig);
-}
-
 ['orientation', 'shieldOrientation', 'shieldSource', 'shieldY', 'shieldScale', 'keyThresh', 'showCrosshair'].forEach(id => {
   const control = document.getElementById(id);
   control.addEventListener('input', saveVisibleAssetMapperSettings);
@@ -1420,7 +1317,7 @@ const currentLook = () => ({
   decal: document.getElementById('decalNone').checked ? null : document.getElementById('decalColor').value,
   futuristicDesign: document.getElementById('chassisPreset').value,
   modernDesign: document.getElementById('modernDesign').value,
-  ...readWeaponLoadout()
+  ...weaponChoice.read()
 });
 const telem = document.getElementById('telemetry');
 
@@ -1494,19 +1391,9 @@ document.getElementById('spawnDroneBtn').onclick = spawnDrone;
 
 function spawnEnvironmentalObstacle(type) {
   const distance = 155;
-  const centerX = ship.x + Math.cos(ship.angle) * distance;
-  const centerY = ship.y + Math.sin(ship.angle) * distance;
-  const state = document.getElementById('obstacleState').value;
-  if (type === 'circle') {
-    environmentalObstacles.push({ type, x: centerX, y: centerY, radius: 24, state });
-  } else if (type === 'rect') {
-    environmentalObstacles.push({ type, x: centerX - 22, y: centerY - 26, width: 44, height: 52, state });
-  } else {
-    const aligned = document.getElementById('bandGapMode').value === 'aligned';
-    const gapWidth = 52;
-    const gapX = aligned ? centerX - gapWidth / 2 : centerX + 70;
-    environmentalObstacles.push({ type, y: centerY, height: 42, gapX, gapWidth, state });
-  }
+  const ahead = { x: ship.x + Math.cos(ship.angle) * distance, y: ship.y + Math.sin(ship.angle) * distance };
+  const aligned = document.getElementById('bandGapMode').value === 'aligned';
+  environmentalObstacles.push(obstacleAt(type, ahead, document.getElementById('obstacleState').value, aligned));
 }
 document.getElementById('spawnCircleObstacleBtn').onclick = () => spawnEnvironmentalObstacle('circle');
 document.getElementById('spawnRectObstacleBtn').onclick = () => spawnEnvironmentalObstacle('rect');
@@ -1894,7 +1781,7 @@ function loop(now) {
   ctx.setTransform(1 / grid, 0, 0, 1 / grid, Math.round(shake.x / grid), Math.round(shake.y / grid));
 
   const fireStyle = vStyle === '8bit' ? 'retro' : vStyle === '2d' ? 'modern' : 'futuristic';
-  const fireLook = { decal: vStyle === '3d' || decalNone ? null : decalColor, futuristicDesign: document.getElementById('chassisPreset').value, ...readWeaponLoadout() };
+  const fireLook = { decal: vStyle === '3d' || decalNone ? null : decalColor, futuristicDesign: document.getElementById('chassisPreset').value, ...weaponChoice.read() };
   const weapons = drawnWeapons(fireLook, fireStyle);
   const santaFlies = fliesSanta(fireLook, fireStyle);
   ctx.imageSmoothingEnabled = fireStyle !== 'retro';
@@ -1931,58 +1818,15 @@ function loop(now) {
       const sweepDirection = dualBeam && index === 0 ? -1 : 1;
       const angle = ship.angle + (ship.beamClosing ? ship.beamSweep * sweepDirection : 0);
       const fullTo = { x: from.x + Math.cos(angle) * reach, y: from.y + Math.sin(angle) * reach };
-      let firstDrone = null;
-      let firstObstacle = null;
-      let firstDistance = Infinity;
-      for (const obstacle of environmentalObstacles) {
-        if (obstacle.state !== 'live') continue;
-        let entry = null;
-        if (obstacle.type === 'circle') {
-          entry = nearestCircleEntry(from, fullTo, {
-            x: obstacle.x,
-            y: obstacle.y,
-            radius: obstacle.radius + width * 0.5
-          });
-        } else if (obstacle.type === 'rect') {
-          const pad = width * 0.5;
-          entry = nearestRectEntry(from, fullTo, {
-            x: obstacle.x - pad,
-            y: obstacle.y - pad,
-            width: obstacle.width + pad * 2,
-            height: obstacle.height + pad * 2
-          });
-        } else {
-          entry = nearestBandEntry(from, fullTo, {
-            y: obstacle.y,
-            height: obstacle.height,
-            gapX: obstacle.gapX,
-            gapWidth: obstacle.gapWidth
-          }, width * 0.5);
-        }
-        if (entry !== null && entry < firstDistance) {
-          firstDistance = entry;
-          firstObstacle = obstacle;
-        }
-      }
-      for (const drone of drones) {
-        const entry = nearestCircleEntry(from, fullTo, { x: drone.x, y: drone.y, radius: drone.r + width * 0.5 });
-        if (entry !== null && entry < firstDistance) {
-          firstDistance = entry;
-          firstDrone = drone;
-          firstObstacle = null;
-        }
-      }
-      const clippedTo = firstDistance < Math.hypot(fullTo.x - from.x, fullTo.y - from.y)
-        ? pointAlongSegment(from, fullTo, firstDistance)
-        : fullTo;
-      if (firstDrone !== null) firstDrone.hp -= dps;
+      const { to: clippedTo, bot, blocker } = beamEnd(from, fullTo, width, environmentalObstacles, drones);
+      if (bot !== null) bot.hp -= dps;
       for (let i = ship.beamClosing ? -1 : enemyProjs.length - 1; i >= 0; i--) {
         const projectile = enemyProjs[i];
         if (distancePointToSegment({ x: projectile.x, y: projectile.y }, from, clippedTo) <= width * 0.5 + 3) {
           enemyProjs.splice(i, 1);
         }
       }
-      beamPreviewDebug.segments.push({ from: { ...from }, to: { ...clippedTo }, blocker: firstDrone !== null ? 'drone' : firstObstacle?.type ?? null });
+      beamPreviewDebug.segments.push({ from: { ...from }, to: { ...clippedTo }, blocker });
       const beamLook = weapons.beams[((dualBeam ? 0 : sweepLook) + index) % weapons.beams.length];
       const beamSegment = { from, to: clippedTo, width, opacity };
       if (fireStyle === 'modern') beamStrokes.push(...playerBeamStrokes(beamSegment, beamLook.colour));
@@ -2045,7 +1889,7 @@ function loop(now) {
     decal: decalNone ? null : decalColor,
     futuristicDesign: document.getElementById('chassisPreset').value,
     modernDesign: document.getElementById('modernDesign').value,
-    ...readWeaponLoadout()
+    ...weaponChoice.read()
   };
   if (vStyle === '2d') {
     svgRig.style.display = 'block';

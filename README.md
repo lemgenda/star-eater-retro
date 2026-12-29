@@ -40,6 +40,63 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.128.16] - 2026-12-29
+
+#### Features & Architecture (v0.128.16)
+
+- **[FEAT] Sandbox: Four Parts of the Workbench Are Typed Modules**
+  (`sandbox/beam-path.ts`, `sandbox/upgrade-sliders.ts`,
+  `sandbox/exact-values.ts`, `sandbox/weapon-choice.ts`)
+  - **Mechanism**: `beamEnd` finds the first bot or live obstacle of a beam,
+    `UpgradeSliders` builds and reads the upgrades, `ExactValues` keeps the
+    value of a file until its slider moves, and `WeaponChoice` holds the colour
+    and effect of each weapon. The page only calls them.
+  - **Control Planes**: `sandbox/starship-sandbox.html`.
+  - **Invariants & Config**: same defaults and the same saved session as before,
+    compared in Chrome with the old page.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.128.16)
+
+- **[PATHOLOGY-NEW] The Reports of the Audit Were Out of Date**
+  (`docs/audits/`, `docs/implementation-plan.md`)
+  - **Symptom / Recognition**: report 1 still said "C1 begun" after C1 was done,
+    and finding L4 stood only in the checklist.
+  - **Root Cause**: the state of each task was written in the report, the
+    checklist and the plan; only the checklist was kept.
+  - **Remediation**: the state stands in the checklist alone. The checklist also
+    has the new audit of the sandbox pages (owner).
+  - **Verification**: `tests/unit/audit-checklist.test.ts` compares the findings
+    and boxes of every report with the checklist.
+- **[PATHOLOGY-NEW] The Radar Lay on the Best Score**
+  (`css/components/music-display.css`)
+  - **Symptom / Recognition**: beside a wide field the gauges stood 70 px too
+    high; at 1280 x 720 the radar covered the best score in Modern and Retro.
+  - **Root Cause**: the room for the music display was set on `.game`, while
+    `hud-sides.css` sets it to 0 on `.game:has(> .hud[data-mode])`, which wins.
+  - **Remediation**: both rules name the same element.
+  - **Verification**: `scripts/validate-browser.ts`, `gaugesFit`, now also at
+    1280 x 720, reports parts of the HUD that cover each other.
+- **[PATHOLOGY-NEW] The Name of the Record Holder Left the Screen**
+  (`css/components/hud-sides.css`)
+  - **Symptom / Recognition**: a name of twelve letters ran out of the window in
+    Retro at 1280 x 720. In Modern the best score had no plate.
+  - **Root Cause**: only the tag of the player was fitted to the column. The
+    size `--plate` of Futuristic replaced the colour `--plate` of Modern.
+  - **Remediation**: the tag keeps to the column with smaller signs, a name of
+    very wide letters ends in dots, and the size is for Futuristic only.
+  - **Verification**: measured at seven sizes in three styles; the browser gate
+    now has a record holder with twelve letters.
+- **[PATHOLOGY-NEW] Dark Words on a Dark Button**
+  (`css/components/hud-futuristic.css`)
+  - **Symptom / Recognition**: "Play sideways" on an upright phone and
+    "Continue" on an untested device had a contrast of 1.53 in Futuristic.
+  - **Root Cause**: the plate of `.button` in Futuristic replaced the yellow of
+    `.turn-main` but not its dark text.
+  - **Remediation**: the main button keeps its yellow inside the steel frame.
+  - **Verification**: `scripts/validate-browser.ts`, `dialogsIn`, audits both
+    notices in every style with their buttons in use.
+
 ### [v0.128.15] - 2026-12-29
 
 #### Pathologies & Remediations (v0.128.15)

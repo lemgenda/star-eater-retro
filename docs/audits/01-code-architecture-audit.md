@@ -1,8 +1,8 @@
 # Audit 1: Code and Architecture
 
 Final audit before version 1.0, [plan](../implementation-plan.md) section 8.
-Started on 2026-12-29 on v0.128.1. **Status: first reading done, Q1
-decided and built, C2 to C6 and C8 fixed, C1 begun.**
+Started on 2026-12-29 on v0.128.1. What is done and what is
+open stands only in the [checklist](checklist.md).
 
 ## What was checked
 
@@ -13,7 +13,6 @@ decided and built, C2 to C6 and C8 fixed, C1 begun.**
 - Read: `js/main.ts`, screen loops, sound decks, pictures held in memory.
 - Read line by line: sign-in, sessions, saves, tokens, scores, staff, beta test
   and emails in the Worker.
-- Still open: time per frame.
 
 ## Findings
 
@@ -79,7 +78,9 @@ Worker had some (C8).
          `data/arsenal.json`.
 - [ ] **C10. The workbench has about 1,600 lines of script inside its page.**
       `sandbox/starship-sandbox.html` is the only code that neither the type
-      check nor ESLint reads. Move it into modules in small steps.
+      check nor ESLint reads. Move it into modules in small steps. First step
+      in v0.128.16: the end of a beam, the upgrade sliders, the exact values and
+      the weapon choice; about 1,450 lines are left.
 
 - [x] **C11. An old name misled.** `isMiniBossLevel` and `miniBossFirst` meant
       the levels of the big Survival bosses. Since v0.124.0 there are real mini

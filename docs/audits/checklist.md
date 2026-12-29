@@ -6,13 +6,14 @@ and the order; the reports beside this file hold the reasons. A box is ticked
 only when the work is done and tested. A new finding is added here in the same
 commit as in its report.
 
-State on 2026-12-29 (v0.128.15). "Full checks" are all gates together; they
-have not run since v0.125.1 and wait for the end of the AI training.
+This list is the only place that says what is done and what is open. A test
+compares its boxes with those of the reports. "Full checks" are all gates
+together; they last ran on v0.125.1 and wait for the end of the AI training.
 
 | Stage      | Report                                | State              |
 | ---------- | ------------------------------------- | ------------------ |
 | S1 Code    | `01-code-architecture-audit.md`       | Mostly done        |
-| S2 Looks   | `02-visuals-vfx-responsive-audit.md`  | Begun              |
+| S2 Looks   | `02-visuals-vfx-responsive-audit.md`  | Mostly done        |
 | S3 Sound   | `03-audio-sfx-music-audit.md`         | Read, not listened |
 | S4 Balance | `04-logic-mechanics-balance-audit.md` | One step left      |
 | S5 Tests   | `05-test-coverage-qa-audit.md`        | Full run left      |
@@ -22,11 +23,11 @@ have not run since v0.125.1 and wait for the end of the AI training.
 
 - [ ] After the AI training: test flights of campaign levels 1 to 15 (S4)
 - [ ] After the AI training: full checks of three branches, one pull request
-      each: the small one (v0.125.3), balance (v0.128.1), code, looks, sound
-      and tests (v0.128.13)
+      each: the small one, balance, and code with looks, sound and tests
 - [ ] After the AI training: time per frame (S1)
 - [ ] Workbench page (C10), browser gate (C7)
-- [ ] Most of the looks (S2)
+- [ ] Sandbox: one design, tabs in sensible groups (S2)
+- [ ] Rest of the looks (S2)
 - [ ] Owner: listen on the live site after the merges
 - [ ] Summary and release (S6)
 
@@ -67,8 +68,8 @@ Found:
   - [x] A held key stayed pressed when the window lost the keyboard
   - [x] With two quick changes the older style could stay
   - [x] Numbers of the beam and the extra guns were copies
-- [ ] **C10.** About 1,600 lines of script inside the workbench page, read by no
-      check; move them into modules in small steps
+- [ ] **C10.** About 1,450 lines of script inside the workbench page, read by no
+      check; four parts moved into modules in v0.128.16, more to follow
 - [x] **C11.** "Mini-boss" meant the big Survival bosses, in the code, the HUD,
       the perk window and the manual
 - [x] **Q1.** F8 recorded for every player; now only on the development server
@@ -83,23 +84,46 @@ Tasks:
       scrolling, missing pictures
 - [x] The same with real, long content: profile, scores and staff tools, in
       three styles, on a phone and a big screen
-- [ ] The same windows looked at with own eyes, with contrast
-- [ ] Ships, enemies, bosses, shots and icons in every style
+- [x] The same windows looked at with own eyes, with contrast
+- [x] Ships, enemies, shots, icons and four of five bosses in every style
+- [ ] The last boss (level 75): the pictures did not load while the AI training
+      used the whole processor
 - [ ] Clear pixels in Retro, plain shapes in Modern, glow in Futuristic
 - [ ] Animations: engines, muzzle flash, shield hits, phases of bosses,
       explosions, shaking, buttons and windows; all end cleanly
 - [ ] HUD in every mode and size
-- [ ] Turn notice on upright phones and tablets
+- [x] Turn notice on an upright phone (390 x 844)
 - [x] Seen for the first time: report, a later survey, install, page without a
       connection
-- [ ] Not seen yet: Beta team, "End the test", reward of a mini boss, "Ship
-      level" on a phone
+- [x] Beta team and "End the test"
+- [ ] Not seen yet: reward of a mini boss, "Ship level" on a phone, the hangar
+      with real content
 - [x] Unused pictures searched
 
 Found:
 
 - [x] **V1.** Words cut off in three select boxes of Retro
 - [x] **V2.** The mark of a select box was a thin line, now an arrow
+- [x] **V3.** Long content: a squeezed name on the page of a tester, old rows
+      under an error, tabs half out of sight, numbers without separators
+- [x] **V4.** The gauges stood 70 px too high, on the record of the best player
+- [x] **V5.** A record holder with twelve letters left the screen in Retro
+- [x] **V6.** Dark words on a dark button in the two notices of Futuristic
+
+### Sandbox (owner, 2026-12-29)
+
+The four pages: workbench, showroom, Survival difficulty, sounds.
+
+- [ ] Audit of every tab and every control: what it does, whether it works,
+      double or useless ones, names, order, keyboard, contrast
+- [ ] Tabs grouped in a sensible order, on every page the same way
+- [ ] One design for all controls: sliders with their number, switches, colours,
+      lists, buttons, files, notes and messages
+- [ ] One look for the whole sandbox: head with links between the four pages,
+      colours, fonts, spacing, panels, phone and tablet, from one stylesheet
+- [ ] Pictures of the new design shown to the owner before it is built
+- [ ] Every control tested before and after; saved sessions and files still open
+- [ ] Together with C10: each group moves into a module of its own
 
 ## S3. Sound
 

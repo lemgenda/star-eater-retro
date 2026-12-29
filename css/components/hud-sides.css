@@ -96,10 +96,25 @@ html:not([data-play="touch"]) body[data-style]:has(> .topbar) {
     .topbar-record {
       flex-direction: column;
       gap: var(--edge);
+      width: 100%;
     }
 
-    .topbar-best {
-      --plate: var(--record);
+    /* The name of the record holder keeps to the column, like that of the player below. */
+    .topbar-record > .rank-tag {
+      max-width: calc(var(--side-room) + var(--edge));
+      padding-inline-end: 0.3rem;
+      font-size: max(12px, var(--hud-bar) * 0.36);
+
+      > .role-icon {
+        width: calc(var(--hud-bar) * 0.55);
+        height: calc(var(--hud-bar) * 0.55);
+      }
+    }
+
+    #best-holder-name {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .game > :is(.hud, .powers) {
@@ -210,8 +225,31 @@ html:not([data-play="touch"]) body[data-style]:has(> .topbar) {
       font-size: max(8px, var(--hud-bar) * 0.24);
     }
 
+    .topbar-record > .rank-tag {
+      gap: 2px;
+      padding-inline: 2px;
+      font-size: max(8px, var(--hud-bar) * 0.24);
+
+      > .rank-sign,
+      > .role-icon {
+        width: 16px;
+        height: 16px;
+      }
+
+      .role-sign {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+      }
+    }
+
     #hud-next-boss-item {
       height: calc(var(--hud-text) * 5.5);
     }
+  }
+
+  /* In Modern `--plate` is a colour, so only Futuristic gets the size. */
+  html:not([data-play="touch"]) body[data-style="futuristic"]:has(> .topbar) .topbar-best {
+    --plate: var(--record);
   }
 }

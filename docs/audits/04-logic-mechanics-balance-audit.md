@@ -1,8 +1,8 @@
 # Audit 4: Logic, Mechanics and Balance
 
 Final audit before version 1.0, [plan](../implementation-plan.md) section 8.
-Started on 2026-12-29 on v0.125.3. **Status: read and measured in part. The
-owner approved N2 to N5, and N1 in another form; all are built.**
+Started on 2026-12-29 on v0.125.3. What is done and what is
+open stands only in the [checklist](checklist.md).
 
 ## What was checked
 
@@ -16,7 +16,6 @@ owner approved N2 to N5, and N1 in another form; all are built.**
   shooting all the time and using Shield and Ion Pulse.
 - Read later the same day: attacks and movement of enemies, all boss attacks,
   planning of levels, Santa Adventure, saving and loading.
-- Still open: flights of the campaign.
 
 ## Errors found
 
@@ -31,6 +30,9 @@ owner approved N2 to N5, and N1 in another form; all are built.**
       last for one run. A corrected copy went to the owner. Since v0.120.0 they
       are kept for good. The values compared (shield, regulator, jets, Star
       Power, Ion Pulse) match the game.
+- [x] **L4. A loaded run could lose a larger shield.** A shield pool from the
+      Shield Upgrades of older versions came back in its basic size. Fixed in
+      v0.127.0.
 - [x] **L5. A damaged Santa save would have stopped the game.** The stored text
       was read without a check for broken JSON, so the start failed instead of
       beginning anew. No such save is known. Fixed in v0.128.1
@@ -125,16 +127,6 @@ player who gets two of three bombs needs about 168 s for the Biohazard Titan and
 Part 2 of the training flies campaign levels 1 to 15. N1 to N5 touch Survival
 only, so they do not hold it up, provided that the open campaign flights find
 nothing.
-
-## Next steps
-
-- [x] The owner decided on N1 to N4 on 2026-12-29: N2 to N4 yes. N1
-      only from the latest checkpoint or from any save, and going on from
-      either never sets the upgrades back.
-- [x] Build N1 in that form.
-- [x] The owner decided on N5: 2 times is enough.
-- [ ] After the training: flights of the campaign, levels 1 to 15 first, with
-      more seeds, and flights with the approved numbers.
 
 ## Completed changes
 

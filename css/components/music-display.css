@@ -204,7 +204,7 @@ html[data-play="touch"] .music-display[data-size="strip"] {
 
 /* Beside a wide field (hud-sides.css) it stands under the buttons, as wide as the gauges. */
 @media (aspect-ratio >= 5/3) and (width >= 64rem) and (height >= 40rem) {
-  html:not([data-play="touch"]) body[data-style]:has(> .topbar) .game {
+  html:not([data-play="touch"]) body[data-style]:has(> .topbar) .game:has(> .hud[data-mode]) {
     --music: 70px;
   }
 

@@ -12,6 +12,9 @@ Documentation changes ship in the same commit as the code they describe.
 - **Work listed in `docs/implementation-plan.md`:** tick or change its
   item there. It is the only list of open work; finished or replaced
   documents are deleted, not archived.
+- **Work of the final audit:** its box in `docs/audits/checklist.md`, the only
+  place for the state; the report beside it holds the reason and the same box
+  (`tests/unit/audit-checklist.test.ts`).
 - **The look of a style or a ship invariant:**
   `docs/architecture/style-contract.md` (the owner approves changes).
 - **Game rules, numbers in `data/*.json`, fairness invariants:**

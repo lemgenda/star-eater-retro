@@ -232,6 +232,21 @@ async function dialogsIn(page: Page, label: string, style: CheckedStyle): Promis
   } else problems.push(`${label} ${style}: the hangar did not open`);
   await page.keyboard.press('Escape');
   await opened(page, '#dlg-intro');
+  // The notices of a phone held upright and of an untested device, with every button in use.
+  for (const notice of ['#dlg-turn', '#dlg-device']) {
+    await page.evaluate((selector) => {
+      const dialog = document.querySelector<HTMLDialogElement>(selector);
+      for (const button of dialog?.querySelectorAll('button') ?? []) {
+        button.hidden = false;
+        button.disabled = false;
+      }
+      dialog?.showModal();
+    }, notice);
+    await audit(page, `${label} ${style} ${notice}`);
+    await page.evaluate((selector) => {
+      document.querySelector<HTMLDialogElement>(selector)?.close();
+    }, notice);
+  }
 }
 
 /** The game in one language: runtime in a normal context, axe in a CSP-bypassing one. */
@@ -1280,6 +1295,9 @@ async function sandbox(browser: Browser): Promise<void> {
   }
 }
 
+/** The best score of every board: a name of twelve letters, the most there may be, and a number of eight digits. */
+const RECORD = { rank: 1, name: 'Orbiter_2026', score: 98_765_432, level: 75, mode: 'campaign', bosses: 5, continues: 0, assist: false, createdAt: 1_760_000_000_000, pilotRank: 'elite', pilotRole: 'player' } as const;
+
 async function mockAceAccount(context: BrowserContext, locale: string): Promise<readonly VisualStyleId[]> {
   const language = locale === 'hr-HR' ? 'hr' : 'en';
   const me = {
@@ -1354,7 +1372,7 @@ async function mockAceAccount(context: BrowserContext, locale: string): Promise<
     await route.fulfill({
       status: 200,
       contentType: 'application/json',
-      body: JSON.stringify({ board, entries: [] }),
+      body: JSON.stringify({ board, entries: [RECORD] }),
     });
   });
   await context.route('**/api/v1/runs', async (route) => {
@@ -1907,23 +1925,27 @@ async function noticeStandsClear(page: Page): Promise<boolean> {
   return clear;
 }
 
-/** Wide windows have the gauges beside the field, squarer ones above it. Nothing covers it, and it gets most of the width. */
+/** Wide windows have the gauges beside the field, squarer ones above it. Nothing covers it or another part, and it gets most of the width. */
 async function gaugesFit(page: Page, label: string): Promise<void> {
-  for (const [width, height, least] of [[1920, 1080, 0.8], [2000, 970, 0.8], [1366, 768, 0.74], [1180, 820, 0.7]] as const) {
+  for (const [width, height, least] of [[1920, 1080, 0.8], [2000, 970, 0.8], [1366, 768, 0.74], [1280, 720, 0.7], [1180, 820, 0.7]] as const) {
     await page.setViewportSize({ width, height });
     const found = await page.evaluate((wanted) => {
       window.scrollTo(0, 0);
       const field = document.querySelector('#arena')?.getBoundingClientRect();
       if (field === undefined) return ['no play field'];
       const faults: string[] = [];
+      const seen: { readonly name: string; readonly box: DOMRect }[] = [];
       if (field.width / window.innerWidth < wanted) faults.push(`the play field has ${String(Math.round(field.width))} px`);
       if (field.bottom > window.innerHeight + 1) faults.push('the play field leaves the window');
-      for (const item of document.querySelectorAll<HTMLElement>('.hud-item, .power, .boss-bar, .topbar-best, .icon-button')) {
+      for (const item of document.querySelectorAll<HTMLElement>('.hud-item, .power, .boss-bar, .rank-tag, .topbar-best, .icon-button, .topbar > .music-display')) {
         const box = item.getBoundingClientRect();
         if (box.width === 0 || !item.checkVisibility() || item.closest('dialog') !== null) continue;
         const name = item.id === '' ? item.dataset['hud'] ?? item.className : item.id;
         if (box.left < -1 || box.right > window.innerWidth + 1) faults.push(`${name} leaves the window`);
         if (box.right > field.left + 1 && box.left < field.right - 1 && box.bottom > field.top + 1 && box.top < field.bottom - 1) faults.push(`${name} covers the play field`);
+        const under = seen.find((other) => box.right > other.box.left + 1 && box.left < other.box.right - 1 && box.bottom > other.box.top + 1 && box.top < other.box.bottom - 1);
+        if (under !== undefined) faults.push(`${name} covers ${under.name}`);
+        seen.push({ name, box });
       }
       return faults;
     }, least);

@@ -1,8 +1,8 @@
 # Audit 5: Tests
 
 Final audit before version 1.0, [plan](../implementation-plan.md) section 8.
-Started on 2026-12-29 on v0.128.10. **Status: map made, first gaps closed. The
-whole suite and its coverage have not run on this branch yet.**
+Started on 2026-12-29 on v0.128.10. What is done and what is
+open stands only in the [checklist](checklist.md).
 
 ## Map
 
@@ -48,8 +48,3 @@ What the names of the tests promise in the areas the prompt asks for:
 - `tests/unit/santa-api.test.ts`: what is sent, and answers that do not fit.
 - `tests/dom/scene-setup.test.ts`: films only for Futuristic.
 - `tests/dom/fatal-error.test.ts`: message and change of language.
-
-## Still open
-
-- The whole suite with coverage, the build and the browser gate: they wait for
-  the end of the AI training.

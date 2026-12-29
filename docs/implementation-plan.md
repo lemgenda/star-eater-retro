@@ -1240,7 +1240,8 @@ a question to the owner, not a fix.
 
 ### 8.1 Stages
 
-Every single task and its state: [checklist](audits/checklist.md).
+Every single task and its state stand only in the
+[checklist](audits/checklist.md).
 
 - [ ] **S4. Logic and balance** (`04-logic-mechanics-balance-audit.md`).
       Campaign, Survival, hangar, bosses, mini bosses, win and loss. Look for
@@ -1248,36 +1249,24 @@ Every single task and its state: [checklist](audits/checklist.md).
       `tests/helpers/` and a table of all numbers: value now, effect, proposal,
       reason. The Word document about the upgrades is compared with the game.
       Bugs are fixed at once; numbers wait for the owner.
-      2026-12-29: report written, one bug fixed (v0.125.4), N2 to N4 approved
-      and built (v0.126.0), N1 built as the owner decided it (v0.127.0: the
-      latest checkpoint or any save, upgrades never set back), N5 built
-      (v0.128.0: Rear Jets 2 times); campaign flights wait for the AI training.
 - [ ] **S1. Code** (`01-code-architecture-audit.md`). Double and unused code,
       two sources for one fact, modules with two jobs (the longest first),
       listeners, timers and sound nodes that stay alive, time per frame.
-      2026-12-29: report written; double rules, small copies, nine errors in
-      the Worker and four in the sandbox fixed (v0.128.3 to v0.128.10). Open:
-      the workbench page, the browser gate, frame time.
 - [ ] **S2. Looks and screens** (`02-visuals-vfx-responsive-audit.md`). Every
       window and the game in three styles and two languages, sideways at 667 x
       375, 844 x 390, 1024 x 768, 1280 x 800, 1366 x 768, 1920 x 1080 and
       2560 x 1440, plus the turn notice upright. This includes the windows not
       seen on screen yet: report window, later surveys, Beta team, "End the
       test", install window, page without a connection, reward of a mini boss.
-      2026-12-29: all windows measured, one error fixed (v0.128.11), select
-      boxes with an arrow (owner, v0.128.12); the game itself and real contents
-      are open.
+      The sandbox too: tabs in sensible groups and one design (owner,
+      2026-12-29).
 - [ ] **S3. Sound** (`03-audio-sfx-music-audit.md`). Every change of theme,
       loops, 20 % and 50 % for new players, 5 % in the pause, first press,
       a sound for each weapon, boss attack and button, no sound left hanging.
-      2026-12-29: all read, no error found; the music of mini bosses builds
-      up now (owner, v0.128.13).
 - [ ] **S5. Tests** (`05-test-coverage-qa-audit.md`). Coverage is 94.2 % of
       lines. Files without unit tests run only in the browser gate or not at
       all (`tester-desk.ts`, `tester-api.ts`, `santa-door.ts`, `santa-api.ts`,
       `scene-setup.ts`, `fatal-error.ts`): risk decides, not the percentage.
-      2026-12-29: tests for these written, one error found and fixed
-      (v0.128.11); the full run is left.
 - [ ] **S6. Summary** (`00-pre-release-summary.md`): results, changed numbers,
       what was not tested.
 

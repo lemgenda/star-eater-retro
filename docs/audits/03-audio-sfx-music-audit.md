@@ -1,9 +1,8 @@
 # Audit 3: Sound
 
 Final audit before version 1.0, [plan](../implementation-plan.md) section 8.
-Read on 2026-12-29 on v0.128.10. **Status: all code read, no error found.
-Nothing was listened to in this audit**; the owner heard and approved the
-sounds and the music earlier.
+Read on 2026-12-29 on v0.128.10. What is done and what is
+open stands only in the [checklist](checklist.md).
 
 ## What was checked
 
@@ -48,7 +47,3 @@ after a lost run, `victory` after the last level and with the high scores.
       grows with the phase of a boss, and mini bosses have no phases. Decided on
       2026-12-29: it builds up as they lose their hull together. Built in
       v0.128.13.
-
-## Still open
-
-- Listen once on the live site after the merges (owner).
