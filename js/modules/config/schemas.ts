@@ -301,6 +301,8 @@ const tierSchema = z.object({
 export const progressionFileSchema = z.object({
   tiers: z.array(tierSchema).min(1),
   composition: z.object({ newTypeShare: fraction, recentTypes: z.int().min(1) }),
+  /** A campaign level of `from` enemies or more sends every second one `after` seconds into play. */
+  groups: z.object({ from: z.int().min(2), after: positive }),
   bossLevels: z.array(z.object({ level: z.int().min(1), boss: bossIdSchema })).length(5),
   mixed: z.object({
     levels: z.tuple([z.int().min(1), z.int().min(1)]),

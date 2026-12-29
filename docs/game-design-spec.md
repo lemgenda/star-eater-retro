@@ -700,6 +700,11 @@ introduced just before it, whatever their archetype:
 Example, level 20 (Silver Shooter tier, count 6): 5 Silver Shooters and 1
 of Teal Shooter, Teal Beam, Teal Destroyer or Silver Rammer.
 
+**Two groups** (owner, 2026-12-29; v0.130.0): a campaign level of 5 enemies or
+more sends half of them at the start and the other half after 30 seconds of
+play, in the same mix (`groups` in `data/progression.json`). Of 10 enemies, 5
+come at once. Levels of 3 enemies, Survival and Santa Adventure are unchanged.
+
 ### 11.3 Levels 61 to 74
 
 Counts: 6, 7, 8, 9, 10, 11, 12, 13, 14, 14, 15, 16
