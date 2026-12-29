@@ -224,6 +224,49 @@ describe('pilot portraits', () => {
   });
 });
 
+describe('a pilot with the age group and gender of the player', () => {
+  const wordsOf = async (): Promise<string> => {
+    const { pilot } = (await (await h.call('GET', '/me/export')).json()) as { pilot: { words: string }[] };
+    return pilot[0]?.words ?? '';
+  };
+
+  it('is painted so only with the tick in the profile', async () => {
+    const about = { ageGroup: '35-44', gender: 'woman' } as const;
+    // A seed that draws a human with them.
+    const seed = Array.from({ length: 500 }, (_, i) => i).find((i) => drawPilot(i, about).includes(' female human in'));
+    if (seed === undefined) throw new Error('No such seed');
+    Object.assign(h.deps, { seed: () => seed });
+    await h.call('PATCH', '/me/profile', about);
+    await newPilot();
+    expect(await wordsOf()).toBe(drawPilot(seed));
+    expect(studio.asked.at(-1)?.prompt).not.toMatch(/late 30s|early 40s/);
+    await h.call('PATCH', '/me/profile', { portraitAbout: true });
+    giveTokens();
+    h.deps.clock += DAY_MS;
+    await newPilot();
+    expect(await wordsOf()).toMatch(/^mature \w+ female human in their (late 30s|early 40s) as/);
+    expect(studio.asked.at(-1)?.prompt).toMatch(/ female human in their (late 30s|early 40s) as/);
+  });
+
+  it('keeps the rest of the lot, and is never a robot', () => {
+    for (let seed = 0; seed < 500; seed++) {
+      const own = drawPilot(seed, { ageGroup: '55+', gender: 'man' });
+      expect(own).toMatch(/^old .*\bmale\b.* in their (late 50s|early 60s|late 60s) as/);
+      expect(own.split(', ').slice(-4)).toEqual(drawPilot(seed).split(', ').slice(-4));
+      expect(drawPilot(seed, { ageGroup: '18-24', gender: 'woman' })).not.toMatch(/beard|mustache|goatee/);
+    }
+  });
+
+  it('is mostly a robot or an alien while age group or gender is missing', () => {
+    const others = (about: Parameters<typeof drawPilot>[1]): number =>
+      Array.from({ length: 1000 }, (_, seed) => drawPilot(seed, about)).filter((words) => / (robot|alien)\b.* as a space pilot/.test(words.split(',')[0] ?? '')).length;
+    expect(others({ ageGroup: null, gender: null })).toBeGreaterThan(650);
+    expect(others({ ageGroup: null, gender: 'woman' })).toBeGreaterThan(650);
+    expect(others({ ageGroup: '25-34', gender: null })).toBeGreaterThan(650);
+    expect(others({ ageGroup: '25-34', gender: 'woman' })).toBeLessThan(400);
+  });
+});
+
 describe('drawing a pilot by lot', () => {
   const pilots = Array.from({ length: 3000 }, (_, seed) => drawPilot(seed));
   const of = (race: string): string[] => pilots.filter((p) => p.split(',')[0]?.includes(` ${race} as`));

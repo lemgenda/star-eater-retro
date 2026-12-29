@@ -56,6 +56,19 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
   - **Invariants & Config**: migration `0023_profile_about.sql`; the choices are
     those of the application for the beta test, from 18 years up.
   - **Status**: `ACTIVE`
+- **[FEAT] Worker: Age Group and Gender in the Pilot Portrait**
+  (`server/leaderboard/src/accounts/pilot-words.ts`,
+  `server/leaderboard/src/routes/pilot.ts`)
+  - **Mechanism**: with the player's tick, `drawPilot` takes the words for age and
+    sex from `profile` in `data/pilot-traits.json` in place of the lot, for a
+    human, a cyborg or an alien. Everything else stays drawn by lot. Without the
+    tick, or with one of the two missing, three in four pilots are robots or
+    aliens.
+  - **Control Planes**: `#profile-portrait-about`; `PATCH /me/profile`,
+    `POST /me/avatar`.
+  - **Invariants & Config**: column `profiles.portrait_about`, 0 by default, in
+    `0023_profile_about.sql`; both legal pages.
+  - **Status**: `ACTIVE`
 
 ### [v0.117.0] - 2026-12-28
 

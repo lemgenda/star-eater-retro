@@ -132,6 +132,7 @@ export class ProfileDialog {
     this.#age.value = profile.ageGroup ?? '';
     this.#gender.value = profile.gender ?? '';
     input('profile-show-about').checked = profile.showAbout;
+    input('profile-portrait-about').checked = profile.portraitAbout;
   }
 
   #fillChoices(): void {
@@ -195,6 +196,7 @@ export class ProfileDialog {
       ageGroup: AGE_GROUPS.find((age) => age === this.#age.value) ?? null,
       gender: OFFERED_GENDERS.find((gender) => gender === this.#gender.value) ?? null,
       showAbout: input('profile-show-about').checked,
+      portraitAbout: input('profile-portrait-about').checked,
     });
     this.#show(updated);
     if (updated.nickname !== old.nickname) this.#o.onRenamed(updated.nickname);

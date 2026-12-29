@@ -808,6 +808,8 @@ export const stringsEn = {
   'profile.notGiven': 'Not given',
   'profile.aboutHint': 'Both are optional, for players of at least 18.',
   'profile.showAbout': 'Show age group and gender on my public profile',
+  'profile.portraitAbout': 'Draw my new pilot with my age group and gender',
+  'profile.portraitHint': 'It counts from your next new pilot. Without it, or with one of the two missing, your pilot is mostly a robot or an alien.',
   'profile.save': 'Save profile',
   'profile.saved': 'Profile saved.',
   'profile.meta': '{tier}, playing since {date}',

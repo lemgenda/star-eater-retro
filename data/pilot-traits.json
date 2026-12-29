@@ -1,6 +1,19 @@
 {
+  "profile": {
+    "age": {
+      "18-24": { "words": "young adult", "years": ["late teens", "early 20s"] },
+      "25-34": { "words": "young", "years": ["late 20s", "early 30s"] },
+      "35-44": { "words": "mature", "years": ["late 30s", "early 40s"] },
+      "45-54": { "words": "middle-aged", "years": ["late 40s", "early 50s"] },
+      "55+": { "words": "old", "years": ["late 50s", "early 60s", "late 60s"] }
+    },
+    "sex": { "woman": "female", "man": "male", "non-binary": "androgynous" }
+  },
   "specialShare": 0.6,
-  "race": ["human", "human", "alien", "cyborg", "robot"],
+  "race": {
+    "known": ["human", "human", "cyborg", "alien"],
+    "unknown": ["robot", "robot", "robot", "alien", "alien", "alien", "human", "cyborg"]
+  },
   "sex": ["female", "male", "androgynous"],
   "age": ["young adult", "middle-aged", "veteran", "very old"],
   "build": ["slim", "athletic", "stocky", "huge"],
@@ -31,7 +44,7 @@
     { "words": "jelly", "hair": false },
     { "words": "big-eyed grey", "hair": true }
   ],
-  "robotKind": ["polished chrome", "rusty junk", "retro tin toy", "sleek white android", "heavy war machine"],
+  "robotKind": ["polished chrome", "rusty junk", "retro tin toy", "sleek white android", "human-shaped android", "heavy war machine"],
   "humanSkin": ["pale", "light", "olive", "brown", "dark brown"],
   "alienSkin": ["white", "black", "yellow", "red", "green", "blue", "pink", "grey"],
   "headgear": [

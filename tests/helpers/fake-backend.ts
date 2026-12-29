@@ -90,6 +90,7 @@ export const profile = (over: Partial<Profile> = {}): Profile => ({
   ageGroup: null,
   gender: null,
   showAbout: false,
+  portraitAbout: false,
   shipBase: null,
   shipDecal: null,
   shipBaseCustom: null,

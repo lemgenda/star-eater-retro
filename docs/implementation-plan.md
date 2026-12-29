@@ -1113,9 +1113,9 @@ with the first three surveys (v0.112.0).
 - [x] 7. **Profile** (v0.118.0). Age group and gender, both optional and hidden
       from other players unless the player shows them; part of "Download my
       data".
-- [ ] 8. **Pilot portraits.** With the player's consent the lot takes `sex` and
-      `age` from the profile in place of drawing them. The privacy notice
-      changes with it, because it promises words drawn by lot only.
+- [x] 8. **Pilot portraits** (v0.118.0). With a tick in the profile, off by
+      default, a new pilot takes age and sex from the profile in place of the
+      lot. The privacy notice says so.
 - [ ] 9. **Ship level for testers** (owner). In the hangar a tester sets the ship
       to a level from 1 to 10, and every part and weapon takes it, by the rule
       of the Santa ship (`santa-ship.ts`). "Own ship" switches it off. Such a
