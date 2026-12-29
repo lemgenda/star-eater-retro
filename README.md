@@ -73,6 +73,17 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
     6 to 7 bombs beat it.
   - **Verification**: `tests/unit/survival-mini-boss.test.ts`, "gives a mini boss
     fewer bombs than a big one".
+- **[PATHOLOGY-NEW] Threat of Mini Bosses Measured Without Shooting**
+  (`data/mini-bosses.json`)
+  - **Symptom / Recognition**: Biohazard Titan with `acidRain` was rated 2.4, the
+    weakest of all, although it has nine times the hull of a Meteor Commander.
+  - **Root Cause**: the test pilot of the first measurement chased Azure Bombs
+    and did not aim at the boss, so every boss fell after 6 to 7 bombs and its
+    hull did not count.
+  - **Remediation**: all 17 pairs measured again with pilots that shoot and take
+    bombs; ratings are now 4.0 to 9.8 (`survival.threat`).
+  - **Verification**: `tests/unit/survival-mini-boss.test.ts`, "rates a mini boss
+    with a big hull above one with a small hull".
 
 ### [v0.123.0] - 2026-12-29
 

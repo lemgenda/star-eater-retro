@@ -10,8 +10,8 @@ import { headStartAfter } from '../../js/modules/progression/head-start.ts';
 import { captureRun, restoreRun } from '../../js/modules/saves/run-snapshot.ts';
 import { bossNames, miniBossReward } from '../../js/modules/ui/mini-boss-words.ts';
 import { setLocale } from '../../js/modules/ui/i18n.ts';
-import type { World } from '../../js/modules/world/types.ts';
-import { config, newWorld, runUntil } from '../helpers/world.ts';
+import { NO_INPUT, type World } from '../../js/modules/world/types.ts';
+import { config, newWorld, run, runUntil } from '../helpers/world.ts';
 
 const survival = config().miniBosses.survival;
 const levels = Array.from({ length: 60 }, (_, i) => 76 + i).filter((level) => isSurvivalMiniLevel(config(), level));
@@ -39,6 +39,14 @@ describe('mini boss levels of Survival', () => {
     const all = survivalMiniBosses(config());
     expect(all).toHaveLength(Object.values(config().miniBosses.skills).flat().length);
     for (const mini of all) expect(mini.threat, `${mini.boss} ${mini.skill}`).toBeGreaterThan(0);
+  });
+
+  it('rates a mini boss with a big hull above one with a small hull', () => {
+    const mean = (boss: string): number => {
+      const threats = survivalMiniBosses(config()).filter((m) => m.boss === boss).map((m) => m.threat);
+      return threats.reduce((sum, threat) => sum + threat, 0) / threats.length;
+    };
+    for (const big of ['theMachine', 'biohazardTitan', 'cosmicHorror']) expect(mean(big), big).toBeGreaterThan(mean('meteorCommander'));
   });
 
   it('refuse data without the threat of a skill', () => {
@@ -80,6 +88,22 @@ describe('the fight with mini bosses of Survival', () => {
     const bombs = Math.ceil(mini.maxHp / bossDamageAmount(w, mini, 'bomb'));
     expect(bombs).toBeGreaterThanOrEqual(6);
     expect(bombs).toBeLessThanOrEqual(7);
+  });
+
+  it('hurts a mini boss with the StarBlaster and the beam, without any bomb', () => {
+    for (const weapon of [{ fireHeld: true }, { beamHeld: true }]) {
+      const w = fight(world(80));
+      const [mini] = w.bosses;
+      if (mini === undefined) throw new Error('No mini boss');
+      // A new ship has no beam yet. The ship stays below the boss, which flies on.
+      w.run.arsenal.alienLaser = true;
+      run(w, 3, () => {
+        w.player.pos = { x: mini.pos.x, y: mini.pos.y + mini.def.size / 2 + 60 };
+        w.player.facing = -Math.PI / 2;
+        return { ...NO_INPUT, ...weapon };
+      });
+      expect(mini.hp).toBeLessThan(mini.maxHp);
+    }
   });
 
   it('lets at most half of them use their skills at once', () => {

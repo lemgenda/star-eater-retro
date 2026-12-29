@@ -1000,36 +1000,38 @@ marked one takes damage. Numbers: `survival` in `data/mini-bosses.json`.
   strongest possible group, and one of the three closest groups comes. A boss
   can come twice with different skills. At most one until level 85, two from
   95, three from 140, four from 185, five from 230 (`counts`).
-- **Threat** of each boss with each skill (`threat`), measured on level 90 in 28
-  fights each with a quick and a slow test pilot: 0.77 times the square root of
-  the mean damage taken, which also gives the ratings of the big bosses.
+- **Threat** of each boss with each skill (`threat`), measured on level 90 in 14
+  fights each with a quick and a slow (0.25 s) test pilot that shoot and take
+  bombs with a new ship, which has no beam yet: 0.375 times the square root of the mean
+  damage taken, the scale that fits the big bosses flown in the same way.
 
 | Boss             | Skill            | Threat |
 | ---------------- | ---------------- | ------ |
-| Meteor Commander | `meteorSpread`   | 4.3    |
-| Meteor Commander | `orbitalStrike`  | 4.1    |
-| Meteor Commander | `bigMeteor`      | 4.7    |
-| Skull Reaper     | `skullBarrage`   | 5.2    |
-| Skull Reaper     | `reaperSweep`    | 6.4    |
-| Skull Reaper     | `deathSpiral`    | 10.3   |
-| The Machine      | `rotatingLasers` | 4.9    |
-| The Machine      | `missileBarrage` | 9.9    |
-| The Machine      | `laserGrid`      | 5.5    |
-| Biohazard Titan  | `summon`         | 4.3    |
-| Biohazard Titan  | `toxicClouds`    | 5.2    |
-| Biohazard Titan  | `acidRain`       | 2.4    |
-| Cosmic Horror    | `tentacleWhip`   | 4.8    |
-| Cosmic Horror    | `cosmicRay`      | 8.1    |
-| Cosmic Horror    | `voidBlast`      | 4.2    |
-| Cosmic Horror    | `meteorSpread`   | 5.8    |
-| Cosmic Horror    | `skullBarrage`   | 5.5    |
+| Meteor Commander | `meteorSpread`   | 6.1    |
+| Meteor Commander | `orbitalStrike`  | 5.0    |
+| Meteor Commander | `bigMeteor`      | 4.0    |
+| Skull Reaper     | `skullBarrage`   | 7.1    |
+| Skull Reaper     | `reaperSweep`    | 6.9    |
+| Skull Reaper     | `deathSpiral`    | 9.8    |
+| The Machine      | `rotatingLasers` | 7.4    |
+| The Machine      | `missileBarrage` | 7.9    |
+| The Machine      | `laserGrid`      | 7.0    |
+| Biohazard Titan  | `summon`         | 9.0    |
+| Biohazard Titan  | `toxicClouds`    | 7.6    |
+| Biohazard Titan  | `acidRain`       | 8.1    |
+| Cosmic Horror    | `tentacleWhip`   | 7.1    |
+| Cosmic Horror    | `cosmicRay`      | 9.0    |
+| Cosmic Horror    | `voidBlast`      | 7.1    |
+| Cosmic Horror    | `meteorSpread`   | 7.7    |
+| Cosmic Horror    | `skullBarrage`   | 7.6    |
 
-- **Hull:** 60 % of that of the big boss on a boss level, so an Azure Bomb, which
-  removes the same as there, beats one in 6 to 7.
+- **Hull:** 60 % of that of the big boss on a boss level. StarBlaster, beam, Ion
+  Pulse and Star Power damage it, as they do every boss of Survival; an Azure
+  Bomb is extra and removes as much as from the big boss.
 - **Taking turns:** at most half of them, rounded up, use their skills at once,
   and 1.5 s pass between two starts.
 - **Escorts** come as on boss levels, from 165.
-- **Points:** 100 for each point of threat (`pointsPerThreat`), so 240 to 1030.
+- **Points:** 100 for each point of threat (`pointsPerThreat`), so 400 to 980.
   A Welding Set or a Bullet Pack is left as after a big boss.
 - **The next level starts with**, in turn: Star Power for 10 s, two Purple Stars
   15 s apart, a full magazine (`rewards`).
