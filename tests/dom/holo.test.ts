@@ -286,7 +286,7 @@ describe('PauseWindow', () => {
     const world = newWorld();
     const session = { state: 'playing' as 'playing' | 'title', world, savePoint: {}, practice: false, pause: vi.fn(), resume: vi.fn(), quitToTitle: vi.fn() };
     const options = {
-      modals: new ModalController(), session, audio: { setPaused: vi.fn() }, slots: () => null, muted: () => true, mute: vi.fn(), openSettings: vi.fn(), say: vi.fn(),
+      modals: new ModalController(), session, audio: { setPaused: vi.fn() }, slots: () => null, muted: () => true, mute: vi.fn(), opening: vi.fn(), openSettings: vi.fn(), say: vi.fn(),
       backToTitle: vi.fn(() => Promise.resolve()), ...over,
     };
     const view = new PauseWindow(options as unknown as PauseWindowOptions);
