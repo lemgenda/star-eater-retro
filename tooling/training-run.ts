@@ -13,6 +13,7 @@ import { choosePerk } from '../js/modules/endless/perks.ts';
 import { startRun, stepWorld } from '../js/modules/simulation/simulation.ts';
 import type { GameMode, InputSnapshot, World } from '../js/modules/world/types.ts';
 import { practiceStart } from '../js/modules/world/world.ts';
+import { onLevelWon } from '../js/modules/progression/level-end.ts';
 
 interface Rewards {
   readonly survive: number;
@@ -175,12 +176,10 @@ export class TrainingRun {
       this.#kills += 1;
       this.#reward += rw.kill;
     });
-    events.on('boss:defeated', (e) => {
+    events.on('boss:defeated', () => {
       this.#kills += 1;
       this.#bosses += 1;
       this.#reward += rw.kill;
-      // The game raises no `level:cleared` after a boss level.
-      if (e.last) this.#reward += LEVEL_CLEARED;
     });
     events.on('collectable:collected', (e) => {
       if (e.swept) return;
@@ -199,7 +198,7 @@ export class TrainingRun {
     events.on('powerup:changed', (e) => {
       if (e.id === 'shield' && e.status === 'active') this.#reward += rw.shieldUse;
     });
-    events.on('level:cleared', () => {
+    onLevelWon(events, () => {
       this.#reward += LEVEL_CLEARED;
     });
     events.on('wave:cleared', () => {

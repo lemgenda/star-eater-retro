@@ -11,6 +11,7 @@ import { OWN_SHIP, testShipKey, type TestShipCount } from '../../../shared/test-
 import { errorContext, logger } from '../core/logger.ts';
 import type { World } from '../world/types.ts';
 import { detach } from '../core/detach.ts';
+import { onLevelWon } from '../progression/level-end.ts';
 
 /** The Worker takes at most an hour of play per report. */
 const REPORT_MAX_S = 3600;
@@ -93,14 +94,14 @@ export class StatTracker {
       e.on('perk:chosen', (ev) => {
         this.add(`endless.perks.${ev.perk}`);
       }),
-      e.on('level:cleared', (ev) => {
+      onLevelWon(e, () => {
         this.add('levels.cleared');
         this.#addForShip('levels');
-        if (world.run.mode === 'endless') {
-          this.add('sectors.cleared');
-          if (ev.noHit) this.add('sectors.flawless');
-        }
+        if (world.run.mode === 'endless') this.add('sectors.cleared');
         this.flushSoon();
+      }),
+      e.on('level:cleared', (ev) => {
+        if (world.run.mode === 'endless' && ev.noHit) this.add('sectors.flawless');
       }),
       e.on('boss:defeated', (ev) => {
         // The mini bosses of the campaign are no boss victories.

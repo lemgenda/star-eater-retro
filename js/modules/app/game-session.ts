@@ -22,9 +22,7 @@ import type { SantaEntry, SantaSeason } from '../santa/santa-season.ts';
 import { startRun, stepWorld } from '../simulation/simulation.ts';
 import type { GameMode, InputSnapshot, SimulationOptions, World } from '../world/types.ts';
 import { practiceStart } from '../world/world.ts';
-
-/** The moments that send the hangar profile to the account; leaving a run does it from the start screen. */
-const ENDS_LEVEL: ReadonlySet<string> = new Set(['level:cleared', 'game:over', 'game:victory']);
+import { onLevelWon } from '../progression/level-end.ts';
 
 /** Any testing aid makes a practice run: never ranked, saved or fed to the hangar. */
 const isPracticeRun = (options: SimulationOptions): boolean =>
@@ -253,9 +251,15 @@ export class GameSession {
     for (const moment of ['level:cleared', 'boss:defeated', 'mastery:badge', 'game:over', 'game:victory'] as const) {
       world.events.on(moment, () => {
         this.#saveProfile(world);
-        if (!this.#practice && ENDS_LEVEL.has(moment)) this.#hooks.progressKept?.();
       });
     }
+    // The end of a level sends the profile to the account; leaving a run does it from the start screen.
+    const send = (): void => {
+      if (!this.#practice) this.#hooks.progressKept?.();
+    };
+    onLevelWon(world.events, send);
+    world.events.on('game:over', send);
+    world.events.on('game:victory', send);
     world.events.on('game:over', (e) => {
       if (this.fsm.state !== 'playing') return;
       this.fsm.transition('over');

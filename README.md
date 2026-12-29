@@ -44,17 +44,24 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 #### Pathologies & Remediations (v0.125.1)
 
-- **[PATHOLOGY-NEW] Training Paid Nothing for a Cleared Boss Level**
-  (`tooling/training-run.ts`)
-  - **Symptom / Recognition**: the last boss of a level paid the AI player 1,
-    the same as any enemy, while a cleared level of stars pays 3 more.
-  - **Root Cause**: the reward listens to `level:cleared`, which the game raises
-    only from `clearLevel`; a boss level ends through `clearBossLevel`.
-  - **Remediation**: `boss:defeated` with `last` pays `LEVEL_CLEARED`.
-    `docs/training-bridge.md` says so, and no longer says that only bombs harm
-    the mini bosses of Survival.
+- **[PATHOLOGY-NEW] A Cleared Boss Level Did Not Count as a Level**
+  (`js/modules/progression/level-end.ts`, `tooling/training-run.ts`)
+  - **Symptom / Recognition**: the training of the AI player paid 3 for a cleared
+    level of stars and nothing for one of bosses. In the game such a level was
+    missing in `levels.cleared`, `sectors.cleared` and the summary of a run, and
+    the upgrades went to the account only after the next level.
+  - **Root Cause**: all of them listened to `level:cleared`, which only
+    `clearLevel` raises; a boss level ends through `clearBossLevel`. With mini
+    bosses this became one level in five of Survival.
+  - **Remediation**: `onLevelWon` calls its listener for `level:cleared` and for
+    `boss:defeated` with `last`; the five places use it. `sectors.flawless`
+    stays with `level:cleared`. `docs/training-bridge.md` says what is paid, and
+    no longer says that only bombs harm the mini bosses of Survival.
   - **Verification**: `tests/unit/training-run.test.ts`, "pays a boss level like
-    any cleared level, when its last boss falls".
+    any cleared level, when its last boss falls"; `tests/unit/stats.test.ts`,
+    "counts a level of two mini bosses once, when the last one falls";
+    `tests/unit/endless-run.test.ts`, "tells the account after a boss level too,
+    once its last boss falls".
 
 ### [v0.125.0] - 2026-12-29
 

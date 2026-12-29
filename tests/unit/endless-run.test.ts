@@ -276,6 +276,21 @@ describe('session and the Endless run', () => {
     }
   });
 
+  it('tells the account after a boss level too, once its last boss falls', async () => {
+    const kept = vi.fn();
+    const s = campaignFinished();
+    const run = new GameSession(config(), new LeaderboardService(new OfflineLeaderboard(), s), s, { ...hooks, progressKept: kept });
+    await run.start({ mode: 'endless', assist: false, name: 'Tester', options: { disableInversion: false } });
+    pastOpeningPerk(run);
+    const { world } = run;
+    if (world === null) throw new Error('expected a world');
+    for (const last of [false, true]) {
+      world.events.enqueue('boss:defeated', { boss: 'theMachine', skill: 'laserGrid', reward: null, score: 0, pos: { x: 0, y: 0 }, size: 1, last });
+      run.step(NO_INPUT, 1 / 60);
+      expect(kept).toHaveBeenCalledTimes(last ? 1 : 0);
+    }
+  });
+
   it('never stores a campaign run or a practice run as the Endless run', async () => {
     const s = campaignFinished();
     const campaign = session(s);
