@@ -40,6 +40,23 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.130.1] - 2026-12-29
+
+#### Pathologies & Remediations (v0.130.1)
+
+- **[PATHOLOGY-NEW] Browser Gate Missed the Thrust Button of the Sandbox**
+  (`scripts/sandbox-site.ts`)
+  - **Symptom / Recognition**: one of two runs of the same commit stopped with
+    `page.waitForFunction: Timeout 30000ms exceeded` at the speed of the ship.
+  - **Root Cause**: two faults of the check. After the screen turns, the button
+    moves from y 319 to y 369, and a press between the two lands on the arena. A
+    ship that coasted to the upper edge before the second press reaches 45 px/s
+    at most, and the check waits for 50.
+  - **Remediation**: the check centres the ship before each turn, and `hover`
+    waits until the button rests.
+  - **Verification**: `npm run validate:browser`, "sandboxSite". Eight first
+    presses straight after the turn and eight after 1.5 s of flight all fly.
+
 ### [v0.130.0] - 2026-12-29
 
 #### Features & Architecture (v0.130.0)
