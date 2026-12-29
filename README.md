@@ -81,6 +81,17 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 #### Pathologies & Remediations (v0.132.0)
 
+- **[PATHOLOGY-NEW] Browser Gate Lost Its Pilot on a Loaded Computer**
+  (`scripts/validate-browser.ts`)
+  - **Symptom / Recognition**: `page.click` on `#btn-pause` timed out after 30 s,
+    with `#dlg-over` in front of it, in the Croatian picture run.
+  - **Root Cause**: the pictures of the ship are taken in a live run of level 1.
+    With the computer at 74 % load they took long enough for the enemies to
+    destroy the ship.
+  - **Remediation**: the run of the pictures sets `invincible`, as the runs of
+    the boss pictures do. Nothing in it measures damage.
+  - **Verification**: `npm run validate:browser`, both languages.
+
 - **[PATHOLOGY-NEW] Counters of the Last Run at a New Start**
   (`js/modules/ui/hud.ts`)
   - **Symptom / Recognition**: a film of an iPhone 17 Pro showed the score and

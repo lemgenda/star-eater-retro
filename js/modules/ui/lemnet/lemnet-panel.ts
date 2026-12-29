@@ -39,7 +39,8 @@ function momentOf(world: World): Moment {
     case 'clear':
     case 'bossDefeat':
       return 'after';
-    default:
+    case 'gameOver':
+    case 'victory':
       return 'none';
   }
 }
@@ -78,6 +79,8 @@ export class LemnetPanel {
   constructor(options: LemnetPanelOptions) {
     this.#o = options;
     this.#count.setAttribute('aria-live', 'off');
+    // `say` reads out what stands on them.
+    for (const seen of [this.#card, this.#message]) seen.setAttribute('aria-hidden', 'true');
   }
 
   /** Once a frame. */

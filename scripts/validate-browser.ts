@@ -2204,6 +2204,11 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
       if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: the profile did not return to the intro after selecting ${style}`);
     }
     await startCampaign(page);
+    // The pictures below take minutes on a loaded computer; nobody may shoot the ship down meanwhile.
+    await page.evaluate(() => {
+      const { options } = (window as unknown as { __STAR_EATER_TEST__: { world: () => { options: { invincible?: boolean } } } }).__STAR_EATER_TEST__.world();
+      options.invincible = true;
+    });
     await page.waitForTimeout(1800);
 
     // The live background: its pictures are there, it is seen behind the arena, it
