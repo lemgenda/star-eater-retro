@@ -1265,6 +1265,7 @@ async function sandbox(browser: Browser): Promise<void> {
 
     await pressControl(page, 'resetPresetConfigBtn');
     await page.getByRole('button', { name: 'Yes', exact: true }).click();
+    await page.waitForFunction(() => document.querySelector('#presetConfigStatus')?.textContent === 'Saved configuration reset');
     check((await page.locator('#visualStyle').inputValue()) === '8bit', 'reset should restore the configured Retro default.');
     check((await page.locator('#chassisPreset').inputValue()) === 'hunter', 'reset should restore the Hunter chassis preset.');
     check((await page.evaluate(() => localStorage.getItem('star-eater-sandbox-preset-config-v1'))) === null, 'reset should clear saved configuration.');

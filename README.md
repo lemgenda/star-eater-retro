@@ -40,6 +40,41 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.129.0] - 2026-12-29
+
+#### Features & Architecture (v0.129.0)
+
+- **[FEAT] Data: Stronger Mini Bosses on Campaign Levels 7 and 11**
+  (`data/mini-bosses.json`)
+  - **Mechanism**: `hits` is 12 on level 7 (was 8) and 9 for each of the two
+    on level 11 (was 6). In 24 test flights each, level 7 takes 38 s (was 28)
+    and level 11 takes 48 s (was 35); the big boss of level 15 needs 20 bombs.
+  - **Control Planes**: campaign levels 7 and 11.
+  - **Invariants & Config**: attacks, rewards and points are unchanged. The
+    test pilot still wins all 24 flights; attacks of phase 2 made no
+    difference that could be measured, so they stay at phase 1.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.129.0)
+
+- **[PATHOLOGY-NEW] Long Names of Countries Were Cut in the Profile**
+  (`css/components/holo.css`)
+  - **Symptom / Recognition**: the browser gate found 48 names of English and
+    Croatian together cut in Retro, and 5 in Modern and Futuristic, such as
+    "South Georgia & South Sandwich Islands".
+  - **Root Cause**: `#profile-country` had the common width of a field, 188 px
+    for words; the longest name needs 380 px in Retro and 276 px elsewhere.
+  - **Remediation**: the box has a line of its own, and 8 px letters in Retro.
+  - **Verification**: `npm run validate:browser`, `cutChoices`.
+- **[PATHOLOGY-NEW] Browser Gate Read the Workbench Before Its Reset**
+  (`scripts/validate-browser.ts`)
+  - **Symptom / Recognition**: three "reset should" problems, although the reset
+    works.
+  - **Root Cause**: the answer of the question window arrives with its `close`
+    event, a moment after the press.
+  - **Remediation**: the gate waits for "Saved configuration reset".
+  - **Verification**: `npm run validate:browser`, the sandbox check.
+
 ### [v0.128.20] - 2026-12-29
 
 #### Pathologies & Remediations (v0.128.20)

@@ -412,6 +412,16 @@ body[data-style="retro"] :is(#report-kind, #staff-feedback-list, #staff-rank) {
   width: calc(320 * var(--px));
 }
 
+/* The names of countries are long: the box has a line of its own. */
+.holo #profile-country {
+  flex-basis: 100%;
+  width: 100%;
+}
+
+body[data-style="retro"] .holo #profile-country {
+  font-size: 8px;
+}
+
 .holo-row option {
   background: #032312;
 }

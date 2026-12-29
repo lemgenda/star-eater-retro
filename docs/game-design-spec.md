@@ -772,8 +772,8 @@ alone, the second as a pair.
 
 | Level | Mini boss          | Bombs | Points | The next level starts with  |
 | ----- | ------------------ | ----- | ------ | --------------------------- |
-| 7     | 1 Meteor Commander | 8     | 130    | Star Power 10 s             |
-| 11    | 2 Meteor Commander | 6     | 85     | 2 Purple Stars, 15 s apart  |
+| 7     | 1 Meteor Commander | 12    | 130    | Star Power 10 s             |
+| 11    | 2 Meteor Commander | 9     | 85     | 2 Purple Stars, 15 s apart  |
 | 22    | 1 Skull Reaper     | 12    | 280    | Star Power 10 s, Green Star |
 | 26    | 2 Skull Reaper     | 9     | 160    | Shield, that level only     |
 | 37    | 1 The Machine      | 14    | 430    | Star Power 15 s             |
