@@ -17,7 +17,7 @@ function attackOf(def: BossDef, skill: BossAttackId, phase: number): WeightedBos
 }
 
 /** The mini version of a boss for this level, with one skill. */
-export function miniBossDef(def: BossDef, rules: MiniBossRules, level: MiniBossLevel, skill: BossAttackId): BossDef {
+function miniBossDef(def: BossDef, rules: MiniBossRules, level: MiniBossLevel, skill: BossAttackId): BossDef {
   const { ownCooldown, ...attack } = attackOf(def, skill, level.phase);
   const [first, second, third] = def.phases;
   const { cooldownScale, telegraphScale } = level.phase === 1 ? first : level.phase === 2 ? second : third;
