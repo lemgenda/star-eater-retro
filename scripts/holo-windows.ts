@@ -61,3 +61,30 @@ export function tooWide(page: Page): Promise<string[]> {
     return found;
   });
 }
+
+/** Every choice of every select box whose words do not fit into the closed box. */
+export function cutChoices(page: Page): Promise<string[]> {
+  return page.evaluate(async () => {
+    await document.fonts.ready;
+    const pen = document.createElement('canvas').getContext('2d');
+    if (pen === null) return ['no canvas to measure words with'];
+    const found: string[] = [];
+    for (const select of document.querySelectorAll<HTMLSelectElement>('dialog.holo select')) {
+      const dialog = select.closest('dialog');
+      if (dialog === null) continue;
+      const wasOpen = dialog.open;
+      const hidden: HTMLElement[] = [];
+      for (let part: HTMLElement | null = select; part !== null && part !== dialog; part = part.parentElement) if (part.hidden) hidden.push(part);
+      for (const part of hidden) part.hidden = false;
+      if (!wasOpen) dialog.showModal();
+      const look = getComputedStyle(select);
+      const room = select.clientWidth - Number.parseFloat(look.paddingLeft) - Number.parseFloat(look.paddingRight);
+      pen.font = `${look.fontWeight} ${look.fontSize} ${look.fontFamily}`;
+      pen.letterSpacing = look.letterSpacing;
+      for (const { text } of select.options) if (pen.measureText(text).width > room + 1) found.push(`${select.id}: ${text}`);
+      if (!wasOpen) dialog.close();
+      for (const part of hidden) part.hidden = true;
+    }
+    return found;
+  });
+}

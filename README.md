@@ -40,6 +40,55 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.128.11] - 2026-12-29
+
+#### Features & Architecture (v0.128.11)
+
+- **[FEAT] Docs: One Checklist for the Final Audit**
+  (`docs/audits/checklist.md`,
+  `docs/audits/02-visuals-vfx-responsive-audit.md`,
+  `docs/audits/03-audio-sfx-music-audit.md`,
+  `docs/audits/05-test-coverage-qa-audit.md`)
+  - **Mechanism**: every task of the audit prompts and every finding of the
+    audits with its state, and the reports about looks, sound and tests.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: section 8 of `docs/implementation-plan.md` links
+    to it; a box is ticked only when the work is done and tested.
+  - **Status**: `ACTIVE`
+- **[FEAT] App: Tests for Five Modules Without Any**
+  (`tests/dom/tester-desk.test.ts`, `tests/dom/santa-door.test.ts`,
+  `tests/dom/scene-setup.test.ts`, `tests/dom/fatal-error.test.ts`,
+  `tests/unit/santa-api.test.ts`)
+  - **Mechanism**: the real clients talk to `FakeBackend`. `status` of
+    `SantaAdventure`, which nothing called, is gone.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: the clock of the Santa tests stands inside the
+    event (`SANTA_2026.startsAt`).
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.128.11)
+
+- **[PATHOLOGY-NEW] The Reason Why a Santa Run Stopped Was Lost**
+  (`js/modules/ui/santa-invitation.ts`)
+  - **Symptom / Recognition**: after another device took a run over, the
+    window said only "The server could not be reached".
+  - **Root Cause**: a failed request for the standing of the day replaced the
+    whole message, the reason included.
+  - **Remediation**: `reasoned` puts the reason before every text of the
+    window.
+  - **Verification**: `tests/dom/santa-door.test.ts`, "leaves the run and
+    keeps the reason on show, even when the server is gone next".
+- **[PATHOLOGY-NEW] Select Boxes of Retro Cut Their Words**
+  (`css/components/holo.css`, `scripts/holo-windows.ts`)
+  - **Symptom / Recognition**: "Something does no.." under "Report a
+    problem"; 10 choices in English and 8 in Croatian were cut in
+    `#report-kind`, `#staff-feedback-list` and `#staff-rank`.
+  - **Root Cause**: the boxes are 210 px wide in every style, and the
+    letters of Retro need up to 280 px.
+  - **Remediation**: these three are 320 px wide in Retro.
+  - **Verification**: `cutChoices` in the browser gate (`layoutFits`), which
+    counted 10 and 8 before the fix and none after it.
+
 ### [v0.128.10] - 2026-12-29
 
 #### Features & Architecture (v0.128.10)

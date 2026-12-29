@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import type { SantaAnswer, SantaReport, SantaStart, SantaStatus } from '../../shared/santa-contract.ts';
+import type { SantaAnswer, SantaReport, SantaStart } from '../../shared/santa-contract.ts';
 import { AccountsError } from '../../js/modules/accounts/api-transport.ts';
 import { GameSession } from '../../js/modules/app/game-session.ts';
 import { SantaAdventure } from '../../js/modules/app/santa-adventure.ts';
@@ -26,8 +26,6 @@ class FakeSanta {
   save: SantaStart['save'] = null;
   lives = 3;
   presents = 0;
-
-  status = (): Promise<SantaStatus> => Promise.reject(new AccountsError('offline'));
 
   start = (): Promise<SantaStart> =>
     Promise.resolve({

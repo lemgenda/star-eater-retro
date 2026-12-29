@@ -373,6 +373,12 @@ body[data-style="retro"] :is(.holo-tabs > button, .holo-link) {
   cursor: pointer;
 }
 
+/* The longest choices, whole also in the wide letters of Retro. */
+body[data-style="retro"] :is(#report-kind, #staff-feedback-list, #staff-rank) {
+  flex-basis: calc(320 * var(--px));
+  width: calc(320 * var(--px));
+}
+
 .holo-row option {
   background: #032312;
 }

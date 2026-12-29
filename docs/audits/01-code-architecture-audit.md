@@ -80,6 +80,10 @@ Worker had some (C8).
       `sandbox/starship-sandbox.html` is the only code that neither the type
       check nor ESLint reads. Move it into modules in small steps.
 
+- [ ] **C11. An old name misleads.** `isMiniBossLevel` and `miniBossFirst` mean
+      the levels of the big Survival bosses. Since v0.124.0 there are real mini
+      bosses beside them.
+
 ### Known limit
 
 - Statistics come from the player's own device. The Worker refuses what is

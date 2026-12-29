@@ -29,6 +29,9 @@ export interface SantaInvitationOptions {
   readonly status: () => Promise<SantaStatus>;
 }
 
+/** `text` after the reason why the player is here again. */
+const reasoned = (problem: StringKey | null, text: string): string => (problem === null ? text : `${t(problem)} ${text}`);
+
 export class SantaInvitation {
   readonly dialog = byId('dlg-santa', HTMLDialogElement);
   readonly #o: SantaInvitationOptions;
@@ -81,7 +84,7 @@ export class SantaInvitation {
     } catch (error) {
       if (!(error instanceof AccountsError)) throw error;
       logger.warning('santa.statusFailed', errorContext(error));
-      setText(this.#message, t('santa.offline'));
+      setText(this.#message, reasoned(problem, t('santa.offline')));
     }
   }
 
@@ -90,8 +93,7 @@ export class SantaInvitation {
     // The event ends with this day, so its boundary is already the next one.
     const lastDay = new Intl.DateTimeFormat(getLocale(), { dateStyle: 'short' }).format(status.endsAt - 1);
     const none = status.lives === 0;
-    const reason = problem === null ? '' : `${t(problem)} `;
-    setText(this.#message, `${reason}${t(none ? 'santa.noLives' : status.started ? 'santa.goOn' : 'santa.ready', { time: midnight })}`);
+    setText(this.#message, reasoned(problem, t(none ? 'santa.noLives' : status.started ? 'santa.goOn' : 'santa.ready', { time: midnight })));
     const facts: readonly (readonly [StringKey, string])[] = [
       ['santa.lives', status.lives.toString()],
       ['santa.skill', t('santa.skillValue', { level: status.skill })],
