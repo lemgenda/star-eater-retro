@@ -132,6 +132,10 @@ function miniBossIssues(miniBosses: MiniBossRules, bosses: ReadonlyMap<BossId, B
     const known = new Set(boss.phases.flatMap((phase) => phase.attacks.map((a) => a.attack)));
     for (const skill of miniBosses.skills[id]) if (!known.has(skill)) issues.push(`mini-bosses: ${skill} is no attack of ${id}`);
   }
+  for (const [id, threats] of Object.entries(miniBosses.survival.threat)) {
+    const rated = Object.keys(threats).sort().join();
+    if (rated !== [...miniBosses.skills[id as BossId]].sort().join()) issues.push(`mini-bosses: the threats of ${id} do not match its skills`);
+  }
   for (const { level, boss, count } of miniBosses.levels) {
     if (level >= (bosses.get(boss)?.level ?? 0)) issues.push(`mini-bosses: level ${level} is not before ${boss}`);
     if (count > miniBosses.skills[boss].length) issues.push(`mini-bosses: too few skills for level ${level}`);

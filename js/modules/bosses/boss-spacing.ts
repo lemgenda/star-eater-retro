@@ -1,4 +1,4 @@
-/** A pair of mini bosses passes around each other, so the marked one is always in sight. */
+/** Mini bosses pass around each other, so the marked one is always in sight. */
 import { clampToArena } from '../world/arena.ts';
 import type { BossState, World } from '../world/types.ts';
 
@@ -18,8 +18,11 @@ function makeWay(world: World, mover: BossState, other: BossState, dt: number): 
 }
 
 export function spaceMiniBosses(world: World, dt: number): void {
-  const [a, b] = world.bosses.filter((boss) => boss.skill !== null && !boss.dead);
-  if (a === undefined || b === undefined) return;
-  if (b.running === null) makeWay(world, b, a, dt);
-  else makeWay(world, a, b, dt);
+  const minis = world.bosses.filter((boss) => boss.skill !== null && !boss.dead);
+  minis.forEach((a, i) => {
+    for (const b of minis.slice(i + 1)) {
+      if (b.running === null) makeWay(world, b, a, dt);
+      else makeWay(world, a, b, dt);
+    }
+  });
 }

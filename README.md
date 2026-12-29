@@ -40,6 +40,40 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.124.0] - 2026-12-29
+
+#### Features & Architecture (v0.124.0)
+
+- **[FEAT] Endless: Mini Bosses in Survival**
+  (`js/modules/endless/mini-boss-levels.ts`,
+  `js/modules/endless/boss-choice.ts`, `js/modules/bosses/mini-boss.ts`)
+  - **Mechanism**: `isSurvivalMiniLevel` picks every fifth level without a big
+    boss, from 80. `chooseMiniBosses` groups the 17 pairs of boss and skill with
+    the same `chooseGroup` as `chooseBosses`: the score of the player sets the
+    wanted threat, and one of the three closest groups comes. `adaptPlan` writes
+    `bosses` and `skills` into the plan; `createMiniBosses` builds them.
+    `headStartAfter` gives the reward of both modes.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `survival` in `data/mini-bosses.json` (`every`,
+    `counts`, `threat`, `hull`, `pointsPerThreat`, `rewards`); a missing or
+    unknown skill in `threat` is a `ConfigError`. At most half of a group attacks
+    at once. `maxScore` allows their points. The observation of the AI player
+    shows an unmarked boss as 2 + health.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.124.0)
+
+- **[PATHOLOGY-NEW] A Small Boss Needed as Many Bombs as a Big One**
+  (`js/modules/combat/damage.ts`)
+  - **Symptom / Recognition**: in the first test flights a mini boss of Survival
+    took 24 to 27 s, as long as the big boss of the level.
+  - **Root Cause**: in Survival a bomb removes 10 % of the boss's own hull,
+    whatever its size.
+  - **Remediation**: for a mini boss the share is that of the big boss's hull, so
+    6 to 7 bombs beat it.
+  - **Verification**: `tests/unit/survival-mini-boss.test.ts`, "gives a mini boss
+    fewer bombs than a big one".
+
 ### [v0.123.0] - 2026-12-29
 
 #### Features & Architecture (v0.123.0)

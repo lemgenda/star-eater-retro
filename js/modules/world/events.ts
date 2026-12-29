@@ -8,7 +8,7 @@ import type {
   StrikeId,
 } from '../config/schemas.ts';
 import type { ComponentId, PerkId, PerkOfferReason } from '../config/endless-schema.ts';
-import type { MiniBossLevel } from '../config/mini-boss-schema.ts';
+import type { HeadStart } from '../config/mini-boss-schema.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import type { ChosenAttack, EntityId, FlowPhase, Mission, NoseBeamStatus, PowerStatus, ProjectileKind } from './types.ts';
 
@@ -26,7 +26,7 @@ export interface GameEvents {
   /** A wave was beaten and another follows after `seconds`. */
   'wave:cleared': { wave: number; goal: number; seconds: number };
   /** Play begins with what the mini bosses of the level before gave. */
-  'headStart:given': { rewards: MiniBossLevel['rewards'] };
+  'headStart:given': { rewards: HeadStart };
   'level:cleared': { level: number; bonus: number; noHit: boolean };
   /** A life lost, or in Endless Mode the hull destroyed (`hullDestroyed`). */
   'player:hit': { livesLeft: number; source: HitSource; hullDestroyed: boolean };

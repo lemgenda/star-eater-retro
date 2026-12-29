@@ -1150,10 +1150,10 @@ with the first three surveys (v0.112.0).
       campaign are fights with one or two small bosses with one random skill
       each, a target that moves between the two, and a reward at the start of
       the next level (`docs/game-design-spec.md`, Section 11.6).
-- [ ] 15. **Mini bosses in Survival?** (asked by the owner, 2026-12-29). Proposed
-      for after the start of the test: from about level 95 an ordinary level is
-      now and then a pair with the moving target, paid from the threat budget.
-      Needs a decision and test flights.
+- [x] 15. **Mini bosses in Survival** (v0.124.0, owner, 2026-12-29). Every fifth
+      level without a big boss, from 80. Each boss with each skill has its own
+      measured threat; the score of the player decides which and how many come
+      (`docs/game-design-spec.md`, Section 13.0).
 - [ ] 11. **Call for testers.** The owner posts it on Reddit and Discord.
 
 Steps 1 to 4 and the first survey come before the call; the rest can follow while

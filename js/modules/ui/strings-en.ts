@@ -324,6 +324,7 @@ export const stringsEn = {
   'boss.biohazardTitan': 'Biohazard Titan',
   'boss.cosmicHorror': 'Cosmic Horror',
   'boss.mini': 'Mini {boss}',
+  'boss.minis': 'Mini bosses: {bosses}',
   'announce.miniBoss': '{boss}: {skill}',
   'miniBoss.reward': 'Mini boss reward',
   'miniBoss.next': 'Next level: {rewards}',

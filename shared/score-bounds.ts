@@ -31,6 +31,15 @@ export const startLevelFor = (mode: GameModeWire): number => (mode === 'campaign
 const isMiniBossLevel = (level: number): boolean =>
   level >= endless.miniBossFirst && (level - endless.miniBossFirst) % endless.miniBossEvery === 0;
 
+/** The most points the mini bosses of a Survival level may give; 0 where none can come. */
+function survivalMinis(level: number): number {
+  const { every, counts, threat, pointsPerThreat } = miniBossesJson.survival;
+  if ((level - campaignEnd) % every !== 0) return 0;
+  const most = Math.max(...counts.filter((c) => level >= c.fromLevel).map((c) => c.max));
+  const dearest = Math.max(...Object.values(threat).flatMap((skills) => Object.values(skills)));
+  return Math.round(dearest * pointsPerThreat) * Math.max(1, most);
+}
+
 /** The most bosses an Endless boss level may have. */
 const mostBosses = (level: number): number =>
   Math.max(1, ...endless.bossCounts.filter((c) => level >= c.fromLevel).map((c) => c.max));
@@ -78,6 +87,7 @@ export function maxScore(facts: RunFacts): number {
     } else {
       const specials = s.greenStar * 2 + s.blueStar;
       total += (s.levelClearPerLevel + s.noHitPerLevel) * l + s.goldStar * rules.levelFlow.goal + specials + b.comboCapPerLevel;
+      if (l > campaignEnd) total += survivalMinis(l) * noHit;
     }
   }
   const pointsScale = facts.level > campaignEnd ? 1 + endless.scorePerLevel * (facts.level - campaignEnd) : 1;

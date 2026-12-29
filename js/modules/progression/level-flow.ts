@@ -241,8 +241,8 @@ function clearBossLevel(world: World, at: Vec2): void {
   recordLevel(world);
   dissolveEnemies(world);
   removeCollectables(world, (c) => c.kind === 'azureBomb');
-  // A reward drop, not a spawn-table appearance: the table's clock runs on. A mini boss rewards the next level.
-  if (world.run.plan.kind !== 'miniBoss') spawnCollectable(world, bossDrop(world), at, { resetsClock: false });
+  // A reward drop, not a spawn-table appearance: the table's clock runs on. A mini boss of the campaign rewards the next level only.
+  if (world.run.plan.kind !== 'miniBoss' || world.run.mode === 'endless') spawnCollectable(world, bossDrop(world), at, { resetsClock: false });
   setPhase(world, 'bossDefeat', world.config.rules.levelFlow.bossDefeat);
 }
 

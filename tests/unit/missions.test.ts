@@ -216,8 +216,8 @@ describe('a saved run', () => {
     });
 
   it('plays the same mission with the same target', () => {
-    const w = newWorld({ mode: 'endless', startLevel: 140 });
-    w.run.plan = planOf(140, 'hunt');
+    const w = newWorld({ mode: 'endless', startLevel: 141 });
+    w.run.plan = planOf(141, 'hunt');
     const restored = again(w);
     expect(restored.run.plan.mission).toEqual(w.run.plan.mission);
     expect(missionChoice(restored.run.plan.mission)).toEqual(missionChoice(w.run.plan.mission));

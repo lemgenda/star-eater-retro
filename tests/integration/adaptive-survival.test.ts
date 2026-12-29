@@ -97,7 +97,7 @@ describe('Survival that follows the player', () => {
   });
 
   it('never has more ships on the field than the cap', () => {
-    const w = nearlyWon(130);
+    const w = nearlyWon(131);
     let called = false;
     w.events.on('reinforcements:called', () => { called = true; });
     for (let i = 0; i < 60 * 15; i++) {

@@ -54,7 +54,7 @@ in use. Columns 0 to 3 are the place relative to the ship and the velocity.
 | Columns 4, 5 | What it is | Column 6 | Column 7 |
 | --- | --- | --- | --- |
 | 1, 0 | Enemy | Health, 0 to 1 | Seconds until it can attack |
-| 1, 0 | Boss | 1 + health | Seconds until it can attack |
+| 1, 0 | Boss | 1 + health, unmarked 2 + health | Seconds until it can attack |
 | 0, 1 | Shot | Seconds left | Size |
 | 0, 1 | Beam or danger zone | Seconds left | Minus the warning left, or 0 |
 | -1, 0 | Collectable | Gold Star 1, others 2 | Size |
@@ -167,6 +167,19 @@ node scripts/export-play.ts <recordings> <data> [role]
   round the last digits of a number in its own way and differ later.
 - Santa Adventure is not recorded. A recording ends at 30 minutes, at a jump to
   another level and where a lost run goes on.
+
+## Mini Bosses in Survival (v0.124.0)
+
+Levels 80, 85, 95, 100, 110, 115, 125 and so on, every fifth without a big boss,
+are fights with one to five mini bosses (`docs/game-design-spec.md`, Section
+13.0). The score of the pilot decides which and how many.
+
+- **One change in the observation:** column 6 of a boss is 2 + health while
+  damage does not reach it, because the target mark is on another one. The marked
+  boss, and any boss that is alone, stays at 1 + health. The same holds for the
+  pairs of the campaign. Shapes and names stay, so version 1 and 2 models load.
+- The way on is the Azure Bombs; they hit the marked boss.
+- Results for Survival from before v0.124.0 cannot be compared with later ones.
 
 ## Mini Bosses (v0.123.0)
 

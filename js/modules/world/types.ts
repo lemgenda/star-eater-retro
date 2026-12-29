@@ -412,6 +412,8 @@ export interface LevelPlan {
   readonly kind: 'normal' | 'boss' | 'miniBoss' | 'endlessBoss';
   readonly population: readonly LevelPopulation[];
   readonly bosses: readonly BossId[];
+  /** Mini bosses of Survival: the skill of each. Those of the campaign draw theirs in the run. */
+  readonly skills?: readonly BossAttackId[];
   readonly attackTokens: number;
   readonly scaling: LevelScaling;
   /** Endless Mode only. */

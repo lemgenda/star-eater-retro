@@ -138,15 +138,18 @@ function begin(world: World, boss: BossState, entry: WeightedBossAttack): void {
 const partnersOf = (world: World, boss: BossState): BossState[] =>
   boss.skill === null ? [] : world.bosses.filter((b) => b !== boss && b.skill !== null && !b.dead);
 
-/** A pair takes turns: one waits until the attack of the other is over and a moment has passed. */
-const waitsForPartner = (world: World, boss: BossState): boolean =>
-  partnersOf(world, boss).some((b) => b.running !== null || b.fightTime - b.lastAttack < world.config.miniBosses.attackGap);
+/** They take turns: at most half of them use their skills at once, and a moment passes between two starts. */
+function waitsForPartner(world: World, boss: BossState): boolean {
+  const partners = partnersOf(world, boss);
+  const busy = partners.filter((b) => b.running !== null).length;
+  return busy >= Math.ceil((partners.length + 1) / 2) || partners.some((b) => b.fightTime - b.lastAttack < world.config.miniBosses.attackGap);
+}
 
 /** Another of the boss's places, never the one where its partner stands. */
 function nextAnchor(world: World, boss: BossState, places: number): number {
   const taken = new Set(partnersOf(world, boss).map((b) => b.move.anchor));
   const free = Array.from({ length: places - 1 }, (_, i) => (boss.move.anchor + 1 + i) % places).filter((place) => !taken.has(place));
-  return world.rng.pick(free);
+  return free.length > 0 ? world.rng.pick(free) : boss.move.anchor;
 }
 
 function updateScheduler(world: World, boss: BossState, dt: number): void {

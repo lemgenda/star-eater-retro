@@ -326,6 +326,7 @@ export const stringsHr = {
   'boss.biohazardTitan': 'Biohazard titan',
   'boss.cosmicHorror': 'Kozmički užas',
   'boss.mini': 'Mini {boss}',
+  'boss.minis': 'Mini bossovi: {bosses}',
   'announce.miniBoss': '{boss}: {skill}',
   'miniBoss.reward': 'Nagrada za mini bossa',
   'miniBoss.next': 'Sljedeća razina: {rewards}',

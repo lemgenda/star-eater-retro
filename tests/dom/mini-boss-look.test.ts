@@ -30,9 +30,7 @@ afterEach(() => {
 function pair(): World {
   const world = newWorld({ startLevel: 11, invincible: true });
   runUntil(world, (w) => w.flow.phase === 'bossFight', 10);
-  world.bosses.forEach((boss, i) => {
-    boss.skill = i === 0 ? 'bigMeteor' : 'meteorSpread';
-  });
+  world.bosses = world.bosses.map((boss, i) => ({ ...boss, skill: i === 0 ? 'bigMeteor' : 'meteorSpread' }));
   return world;
 }
 

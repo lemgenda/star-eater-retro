@@ -9,6 +9,7 @@ import { shieldStats } from '../powerups/powerup-system.ts';
 import { beamEnd, isBeamLive, isHazardLive } from '../combat/spawn.ts';
 import type { CollectableKind } from '../config/schemas.ts';
 import { FIELD_MISSION_IDS } from '../config/endless-schema.ts';
+import { isTarget } from '../bosses/boss-target.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import { levelProgress } from '../endless/mission-flow.ts';
 import type { BeamState, BossState, CollectableState, EnemyState, HazardShape, HazardState, World } from '../world/types.ts';
@@ -125,8 +126,8 @@ function look(world: World, halfW: number, halfH: number): Pick<AgentObservation
   const p = world.player.pos;
   const field = new Field(p, halfW, halfH);
   for (const e of world.enemies) if (!e.dead) field.add(e.pos, e.vel, HOSTILE, share(e.hp, FULL_HP), soon(enemyWait(e)));
-  // The health of a boss lies above 1, which tells it from an enemy.
-  for (const b of world.bosses) if (!b.defeated) field.add(b.pos, b.vel, HOSTILE, 1 + share(b.hp, b.maxHp), soon(bossWait(b)));
+  // The health of a boss lies above 1, which tells it from an enemy; above 2, nothing hurts it until the mark moves.
+  for (const b of world.bosses) if (!b.defeated) field.add(b.pos, b.vel, HOSTILE, (isTarget(world, b) ? 1 : 2) + share(b.hp, b.maxHp), soon(bossWait(b)));
   for (const s of world.projectiles) if (!s.dead) field.add(s.pos, s.vel, DEADLY, soon(s.life), s.radius / halfW);
   for (const b of world.beams) {
     if (!b.dead && b.age < b.telegraph + b.active) field.zone(nearestOfBeam(b, p), b, isBeamLive(b));

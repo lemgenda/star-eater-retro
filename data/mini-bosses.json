@@ -21,5 +21,30 @@
     { "level": 56, "boss": "biohazardTitan", "count": 2, "phase": 2, "hits": 12, "score": 310, "rewards": [{ "kind": "trial", "power": "extendedPower" }] },
     { "level": 66, "boss": "cosmicHorror", "count": 1, "phase": 3, "hits": 20, "score": 720, "rewards": [{ "kind": "fullMagazine" }] },
     { "level": 71, "boss": "cosmicHorror", "count": 2, "phase": 3, "hits": 15, "score": 385, "rewards": [{ "kind": "item", "item": "redRocket", "after": 0 }, { "kind": "fullMagazine" }] }
-  ]
+  ],
+  "survival": {
+    "every": 5,
+    "phase": 2,
+    "hull": 0.6,
+    "counts": [
+      { "fromLevel": 80, "max": 1 },
+      { "fromLevel": 95, "max": 2 },
+      { "fromLevel": 140, "max": 3 },
+      { "fromLevel": 185, "max": 4 },
+      { "fromLevel": 230, "max": 5 }
+    ],
+    "pointsPerThreat": 100,
+    "rewards": [
+      [{ "kind": "starPower", "seconds": 10 }],
+      [{ "kind": "item", "item": "purpleStar", "after": 0 }, { "kind": "item", "item": "purpleStar", "after": 15 }],
+      [{ "kind": "fullMagazine" }]
+    ],
+    "threat": {
+      "meteorCommander": { "meteorSpread": 4.3, "orbitalStrike": 4.1, "bigMeteor": 4.7 },
+      "skullReaper": { "skullBarrage": 5.2, "reaperSweep": 6.4, "deathSpiral": 10.3 },
+      "theMachine": { "rotatingLasers": 4.9, "missileBarrage": 9.9, "laserGrid": 5.5 },
+      "biohazardTitan": { "summon": 4.3, "toxicClouds": 5.2, "acidRain": 2.4 },
+      "cosmicHorror": { "tentacleWhip": 4.8, "cosmicRay": 8.1, "voidBlast": 4.2, "meteorSpread": 5.8, "skullBarrage": 5.5 }
+    }
+  }
 }

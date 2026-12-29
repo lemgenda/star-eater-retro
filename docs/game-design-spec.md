@@ -988,6 +988,55 @@ Mini-bosses every 15 levels (90, 105, 120, ...):
   survives 10 enemy bullets up to sector 50, 7 at sector 100, and 3 boss
   contacts at sector 1 (the guards in `tests/unit/balance.test.ts`).
 
+### 13.0 Mini boss levels of Survival
+
+Every fifth level that has no big boss (80, 85, 95, 100, 110, 115, 125, ...) is
+"Who's the boss" with mini bosses (owner, 2026-12-29; v0.124.0). They are those
+of Section 11.6: 60 % of the size, one skill, no phases, no film, and only the
+marked one takes damage. Numbers: `survival` in `data/mini-bosses.json`.
+
+- **Which and how many** is chosen as for the big bosses of Section 13.4: the
+  score of the player places the wanted threat between the weakest and the
+  strongest possible group, and one of the three closest groups comes. A boss
+  can come twice with different skills. At most one until level 85, two from
+  95, three from 140, four from 185, five from 230 (`counts`).
+- **Threat** of each boss with each skill (`threat`), measured on level 90 in 28
+  fights each with a quick and a slow test pilot: 0.77 times the square root of
+  the mean damage taken, which also gives the ratings of the big bosses.
+
+| Boss             | Skill            | Threat |
+| ---------------- | ---------------- | ------ |
+| Meteor Commander | `meteorSpread`   | 4.3    |
+| Meteor Commander | `orbitalStrike`  | 4.1    |
+| Meteor Commander | `bigMeteor`      | 4.7    |
+| Skull Reaper     | `skullBarrage`   | 5.2    |
+| Skull Reaper     | `reaperSweep`    | 6.4    |
+| Skull Reaper     | `deathSpiral`    | 10.3   |
+| The Machine      | `rotatingLasers` | 4.9    |
+| The Machine      | `missileBarrage` | 9.9    |
+| The Machine      | `laserGrid`      | 5.5    |
+| Biohazard Titan  | `summon`         | 4.3    |
+| Biohazard Titan  | `toxicClouds`    | 5.2    |
+| Biohazard Titan  | `acidRain`       | 2.4    |
+| Cosmic Horror    | `tentacleWhip`   | 4.8    |
+| Cosmic Horror    | `cosmicRay`      | 8.1    |
+| Cosmic Horror    | `voidBlast`      | 4.2    |
+| Cosmic Horror    | `meteorSpread`   | 5.8    |
+| Cosmic Horror    | `skullBarrage`   | 5.5    |
+
+- **Hull:** 60 % of that of the big boss on a boss level, so an Azure Bomb, which
+  removes the same as there, beats one in 6 to 7.
+- **Taking turns:** at most half of them, rounded up, use their skills at once,
+  and 1.5 s pass between two starts.
+- **Escorts** come as on boss levels, from 165.
+- **Points:** 100 for each point of threat (`pointsPerThreat`), so 240 to 1030.
+  A Welding Set or a Bullet Pack is left as after a big boss.
+- **The next level starts with**, in turn: Star Power for 10 s, two Purple Stars
+  15 s apart, a full magazine (`rewards`).
+- No checkpoint and no perk; no boss victory for achievements and statistics.
+- Without levels that follow the player (`active` off) and in Santa Adventure
+  they do not come.
+
 ### 13.1 Survival checkpoints
 
 The campaign (levels 1 to 75) has no continues: Game Over ends the run.
@@ -1022,9 +1071,9 @@ Its goal grows with the level and has no upper limit
 | (its waves)       | Enemies in a wave        | 6        | 1 every 10 levels |
 | Who's the boss    | Every boss of the level  | -        | see above         |
 
-- Level 76 is always "Kill 'em all", and every boss level is "Who's the
-  boss". Other levels draw one of the first four, never the one of the level
-  before. No level ends by a time limit any more, except "Stayin' alive".
+- Level 76 is always "Kill 'em all", and every boss level, big or mini, is
+  "Who's the boss". Other levels draw one of the first four, never the one of
+  the level before. No level ends by a time limit any more, except "Stayin' alive".
 - "Hunt 'em down" fills 35 % of the enemy places with its target, and at least
   one; other kills give score but do not count.
 - "Keep 'em coming" sends the next wave when the last one is destroyed and a

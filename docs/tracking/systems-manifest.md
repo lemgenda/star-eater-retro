@@ -207,6 +207,11 @@ hazards apply these per second.
   E-06): score returns to the checkpoint score, the best score is kept,
   perks, mastery and upgrades are kept, shield and hull are refitted.
 
+- **Mini bosses** (`survival` in `data/mini-bosses.json`, v0.124.0) come every
+  fifth level without a big boss: 80, 85, 95, 100, ... One at first, up to two
+  from 95, three from 140, four from 185, five from 230, chosen by threat and
+  score. No checkpoint, no perk; the next level starts with a reward.
+
 ### 2.5 Hangar Profile
 
 `js/modules/profile/hangar-profile.ts`, local storage key `hangar`.

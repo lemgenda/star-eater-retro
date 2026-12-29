@@ -297,7 +297,8 @@ up to two come at once from 120, three from 165, four from 210 and five from
 255 (`bossCounts` in `data/progression.json`). The boss-level timers of
 Section 1.5 apply (Azure Bombs, Green and Blue Stars), and each defeat
 drops a `weldingSet` instead of a Red Rocket while the hull is damaged,
-otherwise a `bulletPack` (v0.33.0, audit finding E-05).
+otherwise a `bulletPack` (v0.33.0, audit finding E-05). Mini boss levels (80, 85,
+95, 100, ..., v0.124.0) follow the same rules, and one drop comes per level.
 
 ### 2.6 Santa Adventure
 
