@@ -28,6 +28,7 @@ export const DIFFICULTY_LIMITS = {
   'pilot.weights.kills': WEIGHT,
   'pilot.weights.accuracy': WEIGHT,
   'pilot.weights.hull': WEIGHT,
+  'pilot.weights.pickups': WEIGHT,
   'pilot.smoothing': { min: 0.1, max: 1, step: 0.05 },
   'bosses.choices': { min: 1, max: 6, step: 1 },
   'bosses.escorts.fromLevel': { min: 90, max: 300, step: 15 },
@@ -64,7 +65,11 @@ const sumOf = (numbers: DifficultyNumbers, group: string): number =>
   DIFFICULTY_KEYS.filter((key) => key.startsWith(group)).reduce((sum, key) => sum + numbers[key], 0);
 
 const numbersSchema = z
-  .strictObject(Object.fromEntries(DIFFICULTY_KEYS.map((key) => [key, within(DIFFICULTY_LIMITS[key])])) as Record<DifficultyKey, z.ZodNumber>)
+  .strictObject({
+    ...(Object.fromEntries(DIFFICULTY_KEYS.map((key) => [key, within(DIFFICULTY_LIMITS[key])])) as Record<DifficultyKey, z.ZodNumber>),
+    // Settings published before v0.125.0 did not count pickups, and stay as they were.
+    'pilot.weights.pickups': within(WEIGHT).default(0),
+  })
   .refine((n) => DIFFICULTY_PAIRS.every(([low, high]) => n[low] <= n[high]), 'a pair of numbers runs backwards')
   .refine((n) => sumOf(n, 'pilot.weights.') > 0 && sumOf(n, 'threat.weights.') > 0, 'every weight of a group is 0');
 

@@ -38,6 +38,17 @@ describe('hangar cards', () => {
     expect(card.percent).toBe(50);
   });
 
+  it('shows the first uses of a weapon instead of rounding them to nothing', () => {
+    const profile = defaultProfile();
+    const used = (blasterShots: number): HangarCard =>
+      find(cards('blasters', { ...profile, counters: { ...profile.counters, blasterShots } }), t('hangar.stat.range'));
+    expect(value(used(0), 'Progress')).toBe('0 / 15,000 (0%)');
+    expect(value(used(1), 'Progress')).toBe('1 / 15,000 (0.1%)');
+    expect(value(used(30), 'Progress')).toBe('30 / 15,000 (0.2%)');
+    expect(used(30).percent).toBe(0.2);
+    expect(value(used(150), 'Progress')).toBe('150 / 15,000 (1%)');
+  });
+
   it('marks a milestone earned at its rank and at a badge from an earlier run', () => {
     const ref = milestonesFor(cfg, 'beamEnergy').find((m) => m.milestone.badge !== undefined);
     if (ref?.milestone.badge === undefined) throw new Error('No milestone has a badge');

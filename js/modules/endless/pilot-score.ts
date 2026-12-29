@@ -50,12 +50,19 @@ function killsForDamage(rules: PilotRules, log: FlightLog): number | null {
   return log.kills + paid > 0 ? log.kills / (log.kills + paid) : null;
 }
 
+/** Share of the items the player could use that were picked up in time. */
+function usefulPickups(log: FlightLog): number | null {
+  const seen = log.picked + log.missed;
+  return seen > 0 ? log.picked / seen : null;
+}
+
 /** How one level went, from 0 to 1; null when it gave nothing to judge. */
 export function levelForm(rules: PilotRules, log: FlightLog): number | null {
   return mean([
     { weight: rules.weights.kills, value: killsForDamage(rules, log) },
     { weight: rules.weights.accuracy, value: accuracy(rules, log) },
     { weight: rules.weights.hull, value: Math.max(0, 1 - log.hullLost) },
+    { weight: rules.weights.pickups, value: usefulPickups(log) },
   ]);
 }
 
@@ -75,7 +82,7 @@ export function pilotScore(world: World): number {
   const score = mean([
     { weight: w.ship, value: shipStrength(world) },
     { weight: w.levels, value: cleared / (cleared + rules.levelsForHalf) },
-    { weight: w.kills + w.accuracy + w.hull, value: world.run.pilot.form },
+    { weight: w.kills + w.accuracy + w.hull + w.pickups, value: world.run.pilot.form },
   ]);
   return score ?? rules.start;
 }

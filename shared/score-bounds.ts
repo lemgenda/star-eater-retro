@@ -4,6 +4,7 @@
  */
 import bossesJson from '../data/bosses.json' with { type: 'json' };
 import gameJson from '../data/game.json' with { type: 'json' };
+import miniBossesJson from '../data/mini-bosses.json' with { type: 'json' };
 import progressionJson from '../data/progression.json' with { type: 'json' };
 import type { GameModeWire } from './leaderboard-contract.ts';
 
@@ -21,6 +22,7 @@ const rules = gameJson;
 const endless = progressionJson.endless;
 const campaignEnd = endless.startLevel - 1;
 const bossLevels = new Map(progressionJson.bossLevels.map((b) => [b.level, b.boss]));
+const miniBosses = new Map(miniBossesJson.levels.map((m) => [m.level, m.score * m.count]));
 const bossScores = new Map(bossesJson.bosses.map((b) => [b.id, b.score]));
 const maxBossScore = Math.max(...bossesJson.bosses.map((b) => b.score));
 
@@ -28,6 +30,15 @@ export const startLevelFor = (mode: GameModeWire): number => (mode === 'campaign
 
 const isMiniBossLevel = (level: number): boolean =>
   level >= endless.miniBossFirst && (level - endless.miniBossFirst) % endless.miniBossEvery === 0;
+
+/** The most points the mini bosses of a Survival level may give; 0 where none can come. */
+function survivalMinis(level: number): number {
+  const { every, counts, threat, pointsPerThreat } = miniBossesJson.survival;
+  if ((level - campaignEnd) % every !== 0) return 0;
+  const most = Math.max(...counts.filter((c) => level >= c.fromLevel).map((c) => c.max));
+  const dearest = Math.max(...Object.values(threat).flatMap((skills) => Object.values(skills)));
+  return Math.round(dearest * pointsPerThreat) * Math.max(1, most);
+}
 
 /** The most bosses an Endless boss level may have. */
 const mostBosses = (level: number): number =>
@@ -66,13 +77,17 @@ export function maxScore(facts: RunFacts): number {
   let total = 0;
   for (let l = 1; l <= facts.level; l++) {
     const boss = bossLevels.get(l);
+    const mini = miniBosses.get(l);
     if (boss !== undefined) {
       total += (bossScores.get(boss) ?? maxBossScore) * noHit + b.comboCapPerLevel;
+    } else if (mini !== undefined) {
+      total += mini * noHit + b.comboCapPerLevel;
     } else if (l > campaignEnd && isMiniBossLevel(l)) {
       total += maxBossScore * noHit * mostBosses(l) + b.comboCapPerLevel;
     } else {
       const specials = s.greenStar * 2 + s.blueStar;
       total += (s.levelClearPerLevel + s.noHitPerLevel) * l + s.goldStar * rules.levelFlow.goal + specials + b.comboCapPerLevel;
+      if (l > campaignEnd) total += survivalMinis(l) * noHit;
     }
   }
   const pointsScale = facts.level > campaignEnd ? 1 + endless.scorePerLevel * (facts.level - campaignEnd) : 1;

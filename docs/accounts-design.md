@@ -183,7 +183,8 @@ Notes:
 ### 6.1 Autosave
 
 - One autosave slot per mode (campaign, Survival) per account.
-- Pilot: the campaign autosaves after each completed boss level.
+- Pilot: the campaign autosaves after each completed boss level, the mini
+  bosses included (v0.123.0).
 - Ace: the campaign (re-runs) autosaves after each boss level, and
   Survival after each boss and mini-boss encounter.
 - Continuing from the autosave is free and unlimited, on any device.
@@ -221,9 +222,10 @@ Notes:
 - Since v0.42.0 a player has one Survival run (game design spec,
   Section 20.2). The `auto-endless` slot and the manual slots hold
   snapshots of that run; loading one replaces the run, and the next
-  level start stores it on the device too. The progress API is
-  unchanged: the hangar's counters and capacities are still read and
-  merged (never lowered), but the game no longer raises them.
+  level start stores it on the device too. Since
+  v0.120.0 upgrades are not part of it: the hangar profile in
+  `profiles.hangar_json` holds them all, component levels and the Alien
+  Laser included, for every signed-in player.
 - Since v0.43.0 snapshots are `format` 2: they add the run's ship
   component levels (spec Section 20.3). The game reads formats 1 and 2;
   a format 1 snapshot derives its levels from its hull and capacities.
@@ -703,7 +705,9 @@ entry, like the Survival evolution.
   the game and the Worker.
 - Import: the first sign-in on a device with local progress asks once
   whether to add it to the account. After a no, that device keeps its own
-  progress for the account and does not sync.
+  progress for the account and does not sync. Since v0.120.0 another account
+  on the device has progress of its own, and `GET /me` answers the `id` that
+  tells them apart.
 - Autosaves: one slot per mode (`auto-campaign` for Pilots and up,
   `auto-endless` for Aces), written when the level after a boss or
   mini-boss level starts (after the perk choice). The snapshot holds what
@@ -904,7 +908,18 @@ entry, like the Survival evolution.
 
 - `beta.html` and `beta-hr.html` hold the application; its choices and limits
   are `shared/beta-contract.ts`. On a phone the form is eight cards. Testers are
-  at least 18 years old.
+  at least 18 years old and agree to send screenshots or screen recordings of the
+  game when asked (v0.121.0).
+- **Pictures** (v0.121.0). Each survey wishes for a picture and a recording that
+  fit its stage (`js/modules/ui/picture-wishes.ts`); "Report a problem" shows the
+  wishes of the latest survey reached (`stage` in `GET /me/surveys`). They go to
+  a folder on Google Drive that an admin shares by hand and pastes on the page of
+  the tester (`POST /admin/testers/:id/uploads`, `users.uploads_url`, migration
+  0026). Only the address of a Drive folder is taken (`shared/uploads-url.ts`).
+- **Play recordings** (v0.122.0). `PlayRecorder` keeps the controls of the run of
+  a tester or a member of staff on the device, up to 30 minutes. The player saves
+  them as a file (`#pause-recording`, `#over-recording`). Nothing is sent to the
+  Worker. The surveys "bosses" and "staying" ask for one.
 - An application counts only after the link in the first email (24 hours). The
   answers of the page are the same whether or not an address has an account.
 - Admins read and decide in Staff tools, page Applications, after the second
@@ -942,6 +957,17 @@ entry, like the Survival evolution.
   surveys, reports, and the skill from 1 to 5 beside the one in the application.
   The skill is the `form` of the latest saved run of Survival in five steps, once
   three levels of Survival are cleared (`skillOf`).
+- **Test ships** (v0.121.0). In the hangar a tester sets every part and weapon
+  to a level from 1 to 10 (`#test-ship`, `js/modules/app/test-ship.ts`); admins
+  may too. They open after 6 hours of play as a tester (`TEST_SHIP_HOURS`):
+  `unlockTestShips` runs with each `POST /me/stats` and in the daily job, sets
+  `users.test_ships` (migration 0025) and sends one email on how to use them.
+  `testShips` in `GET /me` tells the game. The choice lasts while the page is
+  open. Survival then starts a practice run (`fitLentShip`) beside the tester's
+  own run. Of its statistics only the play time counts for the player.
+- `stats` keys `testShip.<level>.<count>` (`shared/test-ships.ts`) hold runs, play
+  time, levels, bosses and lost ships by level; 0 is the own ship. "Test ships"
+  on the page Feedback sums them and saves a table. `endTest` deletes them.
 - Reports, answers and reminders are part of "Download my data" and leave with
   the account.
 - "End the test" (`POST /admin/testers/end`, admins, after the second factor)

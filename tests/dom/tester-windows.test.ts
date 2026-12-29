@@ -2,13 +2,16 @@
  * @vitest-environment jsdom
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { surveyOf, type ReportPlace } from '../../shared/tester-contract.ts';
+import { surveyOf, SURVEYS, type ReportPlace } from '../../shared/tester-contract.ts';
 import { AccountsError } from '../../js/modules/accounts/api-transport.ts';
 import { StaffApi } from '../../js/modules/accounts/staff-api.ts';
 import { TesterApi } from '../../js/modules/accounts/tester-api.ts';
 import { byId } from '../../js/modules/ui/dom.ts';
 import { setLocale } from '../../js/modules/ui/i18n.ts';
 import { ModalController } from '../../js/modules/ui/modal-controller.ts';
+import { pictureWishes } from '../../js/modules/ui/picture-wishes.ts';
+import { stringsEn } from '../../js/modules/ui/strings-en.ts';
+import { stringsHr } from '../../js/modules/ui/strings-hr.ts';
 import { ReportWindow } from '../../js/modules/ui/report-window.ts';
 import { StaffPanel } from '../../js/modules/ui/staff-panel.ts';
 import { SurveyWindow } from '../../js/modules/ui/survey-window.ts';
@@ -16,6 +19,8 @@ import { installDialogs, loadIndexHtml } from '../helpers/dom-doubles.ts';
 import { FakeBackend, me } from '../helpers/fake-backend.ts';
 
 const PLACE: ReportPlace = { mode: 'endless', level: 90, score: 1200, playTimeS: 300, practice: true, style: 'retro', version: '0.112.0', screen: '1280x720', browser: 'Firefox' };
+
+const FOLDER = 'https://drive.google.com/drive/folders/1AbCdEfGhIjKlMnOp?usp=sharing';
 
 const text = (id: string): string => byId(id, HTMLElement).textContent;
 const click = (id: string): void => {
@@ -40,7 +45,7 @@ describe('Report a problem', () => {
   it('is there for testers only', () => {
     let tester = false;
     const api = { report: vi.fn(() => Promise.resolve()) };
-    const report = new ReportWindow({ modals: new ModalController(), api: () => (tester ? api : null), place: () => PLACE });
+    const report = new ReportWindow({ modals: new ModalController(), api: () => (tester ? api : null), place: () => PLACE, wishes: () => [] });
     report.sync();
     expect(byId('pause-report', HTMLButtonElement).hidden).toBe(true);
     tester = true;
@@ -50,7 +55,7 @@ describe('Report a problem', () => {
 
   it('sends the words with the place, and keeps them when that fails', async () => {
     const backend = new FakeBackend().fail('POST', '/me/reports', 'rateLimited', 429);
-    new ReportWindow({ modals: new ModalController(), api: () => new TesterApi(backend.api().transport), place: () => PLACE }).open();
+    new ReportWindow({ modals: new ModalController(), api: () => new TesterApi(backend.api().transport), place: () => PLACE, wishes: () => [] }).open();
     expect(text('report-where')).toContain('90');
     type('short');
     send();
@@ -73,7 +78,7 @@ describe('Report a problem', () => {
 describe('the survey', () => {
   const survey = surveyOf('first-flight');
   const windowWith = (answer: () => Promise<void>, dueSurvey = vi.fn(() => Promise.resolve(survey))): { window: SurveyWindow; dueSurvey: typeof dueSurvey } => ({
-    window: new SurveyWindow({ modals: new ModalController(), intro: byId('dlg-intro', HTMLDialogElement), api: () => ({ dueSurvey, answer }) }),
+    window: new SurveyWindow({ modals: new ModalController(), intro: byId('dlg-intro', HTMLDialogElement), api: () => ({ dueSurvey, answer }), folder: () => FOLDER }),
     dueSurvey,
   });
 
@@ -151,6 +156,24 @@ describe('the survey', () => {
   });
 });
 
+describe('the wished pictures', () => {
+  it('has a picture and a film for every survey in both languages, and the folder', () => {
+    for (const each of SURVEYS) {
+      const words = pictureWishes(each, FOLDER).map((part) => part.textContent).join(' ');
+      expect(words).toContain(stringsEn['pictures.folder']);
+      for (const kind of ['picture', 'film']) {
+        for (const table of [stringsEn, stringsHr] as Record<string, string>[]) expect(table[`survey.${each.id}.${kind}`]).toBeTruthy();
+      }
+    }
+  });
+
+  it('says so while there is no folder, and shows only the folder before the first survey', () => {
+    expect(pictureWishes(SURVEYS[0] ?? null, null).at(-1)?.textContent).toContain('not ready yet');
+    expect(pictureWishes(null, null)).toEqual([]);
+    expect(pictureWishes(null, FOLDER)[0]?.querySelector('a')?.href).toBe(FOLDER);
+  });
+});
+
 describe('Feedback in Staff tools', () => {
   const REPORT = { id: 'r1', nickname: 'Tess', kind: 'broken', text: 'The boss flew away', status: 'open', createdAt: Date.UTC(2026, 11, 28, 12), place: PLACE };
 
@@ -177,7 +200,7 @@ describe('Feedback in Staff tools', () => {
     });
     expect(backend.sent('POST', '/admin/reports/r1')[0]?.body).toEqual({ status: 'done' });
     const picker = byId('staff-feedback-list', HTMLSelectElement);
-    backend.on('GET', '/admin/testers', { testers: [{ nickname: 'Tess', since: 0, playedS: 7200, shots: 200, hits: 50, bestLevel: 80, surveys: 1, reports: 2, skill: 4, claimed: 5 }] });
+    backend.on('GET', '/admin/testers', { testers: [{ id: 'u1', nickname: 'Tess', since: 0, playedS: 7200, shots: 200, hits: 50, bestLevel: 80, surveys: 1, reports: 2, skill: 4, claimed: 5 }] });
     picker.value = 'team';
     picker.dispatchEvent(new Event('change'));
     await vi.waitFor(() => {
@@ -186,6 +209,20 @@ describe('Feedback in Staff tools', () => {
     rows.querySelector('button')?.click();
     expect(text('staff-tester-facts')).toContain('4 of 5');
     expect(text('staff-tester-facts')).toContain('25%');
+    const folder = byId('staff-folder-url', HTMLInputElement);
+    const saveFolder = (url: string): void => {
+      folder.value = url;
+      byId('staff-folder-form', HTMLFormElement).requestSubmit();
+    };
+    saveFolder('https://example.com/folders/1AbCdEfGhIjKlMnOp');
+    expect(text('staff-folder-status')).toContain('not the link');
+    backend.on('POST', '/admin/testers/u1/uploads', { ok: true });
+    saveFolder(FOLDER);
+    await vi.waitFor(() => {
+      expect(text('staff-folder-status')).toContain('Saved');
+    });
+    expect(backend.sent('POST', '/admin/testers/u1/uploads')[0]?.body).toEqual({ url: FOLDER });
+    expect(byId('staff-folder-open', HTMLAnchorElement).href).toBe(FOLDER);
     byId('staff-feedback-results', HTMLElement).querySelector('button')?.click();
     expect(byId('staff-end-page', HTMLElement).hidden).toBe(false);
     backend.on('POST', '/admin/testers/end', { ok: true }).on('GET', '/admin/testers', { testers: [] });
@@ -195,6 +232,18 @@ describe('Feedback in Staff tools', () => {
       expect(text('staff-feedback-error')).toBe('The test has ended.');
     });
     expect(rows.children).toHaveLength(0);
+    backend.on('GET', '/admin/testers', {
+      testers: ['Tess', 'Nova'].map((nickname) => ({
+        id: nickname, nickname, since: 0, playedS: 7200, shots: 0, hits: 0, bestLevel: 80, surveys: 0, reports: 0, skill: null, claimed: null,
+        ships: [{ level: 5, runs: 2, playedS: 1800, levels: 3, bosses: 1, losses: 2 }],
+      })),
+    });
+    picker.value = 'ships';
+    picker.dispatchEvent(new Event('change'));
+    await vi.waitFor(() => {
+      expect(text('staff-feedback-results')).toContain('Level 5');
+    });
+    expect(text('staff-feedback-results')).toContain('Levels cleared per run1.5');
     picker.value = 'first-flight';
     picker.dispatchEvent(new Event('change'));
     await vi.waitFor(() => {

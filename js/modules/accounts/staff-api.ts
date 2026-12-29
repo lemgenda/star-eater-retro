@@ -152,6 +152,10 @@ export class StaffApi {
     return this.#t.request('/admin/testers', testerTeamSchema);
   }
 
+  async setUploads(id: string, url: string | null): Promise<void> {
+    await this.#t.request(`/admin/testers/${encodeURIComponent(id)}/uploads`, okSchema, { url });
+  }
+
   async endTest(): Promise<void> {
     await this.#t.request('/admin/testers/end', okSchema, {});
   }

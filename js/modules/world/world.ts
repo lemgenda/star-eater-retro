@@ -49,6 +49,8 @@ export interface NewRunOptions {
   readonly tokens?: Partial<TokenPurse>;
   /** A Santa Adventure run: the values of the season and what the player has so far. */
   readonly santa?: SantaEntry;
+  /** A beta tester's Survival run with every part and weapon at this level. */
+  readonly testShip?: number;
 }
 
 /** How a run starts at a later level: with what the bosses and the unlock window before it would have given. */
@@ -78,6 +80,7 @@ function newArsenal(
   hasMagazine: boolean,
   stored = 0,
   storedEnergy: number | null = null,
+  alienLaser = false,
 ): ArsenalState {
   const m = config.arsenal.starBlaster.magazine;
   const base = armed || hasMagazine ? m.unlockCapacity : 0;
@@ -93,7 +96,7 @@ function newArsenal(
     fabricator: 0,
     energy,
     energyCapacity: energy,
-    alienLaser: false,
+    alienLaser,
     beam: { status: 'ready', timer: 0, dual: false, powerDown: 0, previousSegments: [] },
     unlockRolled: 0,
     unlockTimer: null,
@@ -155,7 +158,7 @@ function startingLives(config: GameConfig, assist: boolean): number {
 }
 
 /** An empty log of what the player did in a level. */
-export const newFlightLog = (): FlightLog => ({ shots: 0, hits: 0, beamTime: 0, beamOnTarget: 0, kills: 0, hullLost: 0 });
+export const newFlightLog = (): FlightLog => ({ shots: 0, hits: 0, beamTime: 0, beamOnTarget: 0, kills: 0, hullLost: 0, picked: 0, missed: 0 });
 
 export function createWorld(config: GameConfig, opts: NewRunOptions): World {
   const rng = new Rng(opts.seed);
@@ -198,10 +201,11 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
         unlocks.has('ammoStorage'),
         endless ? Math.max(hangar.magazineCapacity, valueAt(parts.ammoMagazine, components.ammoMagazine)) : 0,
         endless ? Math.max(hangar.energyCapacity, valueAt(parts.energyCell, components.energyCell)) : null,
+        endless && hangar.alienLaser,
       ),
       components,
       streak: 0,
-      pilot: { form: config.difficulty.pilot.start, log: newFlightLog() },
+      pilot: { form: endless && opts.bonusPerk === false ? config.difficulty.pilot.newcomerStart : config.difficulty.pilot.start, log: newFlightLog() },
       purpleDue: 0,
       sectorTime: 0,
       reinforcements: 0,
@@ -212,9 +216,13 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
       hangar,
       mastery: newMastery(hangar),
       bossesDefeated: endless ? config.bossOrder.length : 0,
+      miniSkills: {},
+      gifts: [],
+      trial: null,
       checkpoint,
       tokens: opts.tokens === undefined ? null : { ...opts.tokens },
       santa: null,
+      testShip: null,
       continues: 0,
       playTime: 0,
       levelKillPoints: 0,
@@ -247,6 +255,7 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
     purpleWaves: [],
     playerShots: [],
     bosses: [],
+    target: null,
     director: {
       maxTokens: 1,
       tokensInUse: 0,
@@ -274,6 +283,7 @@ export function clearArena(world: World): void {
   world.purpleWaves.length = 0;
   world.playerShots.length = 0;
   world.bosses.length = 0;
+  world.target = null;
   world.director.tokensInUse = 0;
   world.director.releases.length = 0;
   world.director.queue.length = 0;

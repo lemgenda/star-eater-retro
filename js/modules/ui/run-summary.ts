@@ -14,6 +14,7 @@ import type { World } from '../world/types.ts';
 import { getLocale, t } from './i18n.ts';
 import { duration } from './stats-panel.ts';
 import type { StringKey } from './strings-en.ts';
+import { onLevelWon } from '../progression/level-end.ts';
 
 /** Pickups that grow the ship or its weapons for good (the hangar keeps them). */
 const UPGRADES: ReadonlySet<CollectableKind> = new Set(['hullPlate', 'shieldUpgrade', 'ammoStorage', 'batteryBank']);
@@ -50,7 +51,7 @@ export class RunSummary {
     this.#kills = 0;
     this.#badges = [];
     const offs = [
-      events.on('level:cleared', () => {
+      onLevelWon(events, () => {
         this.#cleared += 1;
       }),
       events.on('enemy:killed', () => {

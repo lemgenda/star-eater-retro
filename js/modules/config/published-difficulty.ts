@@ -19,6 +19,7 @@ import { STORAGE_KEYS } from '../persistence/storage-keys.ts';
 import type { StoragePort } from '../persistence/storage-port.ts';
 import type { World } from '../world/types.ts';
 import { difficultyFileSchema, type DifficultyRules } from './difficulty-schema.ts';
+import { onLevelWon } from '../progression/level-end.ts';
 
 type Transport = Pick<ApiTransport, 'request'>;
 
@@ -104,7 +105,7 @@ export class PublishedDifficulty {
   /** Hand what is published to a run of Survival, before each of its next levels. */
   attach(world: World): () => void {
     if (world.run.santa !== null || world.config.difficulty === this.#tested) return () => undefined;
-    return world.events.on('level:cleared', () => {
+    return onLevelWon(world.events, () => {
       detach(this.#hand(world), 'difficulty.refreshRejected');
     });
   }

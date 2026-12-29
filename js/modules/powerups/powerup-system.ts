@@ -8,6 +8,7 @@ import { damageBoss, damageBossBy, damageEnemy } from '../combat/damage.ts';
 import { clampToArena } from '../world/arena.ts';
 import { grantEnergyStorage } from '../weapons/energy-cell.ts';
 import { grantMagazine } from '../weapons/magazine.ts';
+import type { TrialPower } from '../config/mini-boss-schema.ts';
 import type { GameRules } from '../config/schemas.ts';
 import type { PowerUpId } from '../world/events.ts';
 
@@ -160,4 +161,15 @@ export function grantReward(world: World, reward: Parameters<World['run']['unloc
   if (reward === 'ammoStorage') grantMagazine(world);
   if (reward === 'energyStorage') grantEnergyStorage(world);
   world.events.enqueue('powerup:unlocked', { id: reward });
+}
+
+/** Give a power for one level: ready at once, and not a reward of the run. */
+export function lendPower(world: World, power: TrialPower): void {
+  world.run.unlocks.add(power);
+  if (power !== 'extendedPower') setStatus(world, power, world.powers[power], 'ready', 0);
+}
+
+export function takeBackPower(world: World, power: TrialPower): void {
+  world.run.unlocks.delete(power);
+  if (power !== 'extendedPower') setStatus(world, power, world.powers[power], 'locked', 0);
 }

@@ -40,6 +40,301 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.125.1] - 2026-12-29
+
+#### Pathologies & Remediations (v0.125.1)
+
+- **[PATHOLOGY-NEW] A Cleared Boss Level Did Not Count as a Level**
+  (`js/modules/progression/level-end.ts`, `tooling/training-run.ts`)
+  - **Symptom / Recognition**: the training of the AI player paid 3 for a cleared
+    level of stars and nothing for one of bosses. In the game such a level was
+    missing in `levels.cleared`, `sectors.cleared` and the summary of a run, and
+    the upgrades went to the account only after the next level.
+  - **Root Cause**: all of them listened to `level:cleared`, which only
+    `clearLevel` raises; a boss level ends through `clearBossLevel`. With mini
+    bosses this became one level in five of Survival.
+  - **Remediation**: `onLevelWon` calls its listener for `level:cleared` and for
+    `boss:defeated` with `last`; the five places use it. `sectors.flawless`
+    stays with `level:cleared`. `docs/training-bridge.md` says what is paid, and
+    no longer says that only bombs harm the mini bosses of Survival.
+  - **Verification**: `tests/unit/training-run.test.ts`, "pays a boss level like
+    any cleared level, when its last boss falls"; `tests/unit/stats.test.ts`,
+    "counts a level of two mini bosses once, when the last one falls";
+    `tests/unit/endless-run.test.ts`, "tells the account after a boss level too,
+    once its last boss falls".
+
+### [v0.125.0] - 2026-12-29
+
+#### Features & Architecture (v0.125.0)
+
+- **[FEAT] Endless: Useful Items in the Score of the Player**
+  (`js/modules/endless/pilot-score.ts`,
+  `js/modules/collectables/collectable-effects.ts`)
+  - **Mechanism**: `judgePickup` counts an item the ship can use as `picked` or,
+    when it vanishes, as `missed` in the `FlightLog`. `levelForm` adds the share
+    picked up. `useful` in `PICKUP_EFFECTS` says whether the ship can use a kind
+    now; a refused component, an Azure Bomb and what a clear sweeps in do not
+    count.
+  - **Control Planes**: "Useful items picked up" in `sandbox/difficulty.html`.
+  - **Invariants & Config**: `pilot.weights.pickups` 0.3 in
+    `data/difficulty.json`, from 0 to 2 for admins. Settings published before
+    this version read as 0, so they play as they did.
+  - **Status**: `ACTIVE`
+
+### [v0.124.0] - 2026-12-29
+
+#### Features & Architecture (v0.124.0)
+
+- **[FEAT] Endless: Mini Bosses in Survival**
+  (`js/modules/endless/mini-boss-levels.ts`,
+  `js/modules/endless/boss-choice.ts`, `js/modules/bosses/mini-boss.ts`)
+  - **Mechanism**: `isSurvivalMiniLevel` picks every fifth level without a big
+    boss, from 80. `chooseMiniBosses` groups the 17 pairs of boss and skill with
+    the same `chooseGroup` as `chooseBosses`: the score of the player sets the
+    wanted threat, and one of the three closest groups comes. `adaptPlan` writes
+    `bosses` and `skills` into the plan; `createMiniBosses` builds them.
+    `headStartAfter` gives the reward of both modes.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `survival` in `data/mini-bosses.json` (`every`,
+    `counts`, `threat`, `hull`, `pointsPerThreat`, `rewards`); a missing or
+    unknown skill in `threat` is a `ConfigError`. At most half of a group attacks
+    at once. `maxScore` allows their points. The observation of the AI player
+    shows an unmarked boss as 2 + health.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.124.0)
+
+- **[PATHOLOGY-NEW] A Small Boss Needed as Many Bombs as a Big One**
+  (`js/modules/combat/damage.ts`)
+  - **Symptom / Recognition**: in the first test flights a mini boss of Survival
+    took 24 to 27 s, as long as the big boss of the level.
+  - **Root Cause**: in Survival a bomb removes 10 % of the boss's own hull,
+    whatever its size.
+  - **Remediation**: for a mini boss the share is that of the big boss's hull, so
+    6 to 7 bombs beat it.
+  - **Verification**: `tests/unit/survival-mini-boss.test.ts`, "gives a mini boss
+    fewer bombs than a big one".
+- **[PATHOLOGY-NEW] Threat of Mini Bosses Measured Without Shooting**
+  (`data/mini-bosses.json`)
+  - **Symptom / Recognition**: Biohazard Titan with `acidRain` was rated 2.4, the
+    weakest of all, although it has nine times the hull of a Meteor Commander.
+  - **Root Cause**: the test pilot of the first measurement chased Azure Bombs
+    and did not aim at the boss, so every boss fell after 6 to 7 bombs and its
+    hull did not count.
+  - **Remediation**: all 17 pairs measured again with pilots that shoot and take
+    bombs; ratings are now 4.0 to 9.8 (`survival.threat`).
+  - **Verification**: `tests/unit/survival-mini-boss.test.ts`, "rates a mini boss
+    with a big hull above one with a small hull".
+
+### [v0.123.0] - 2026-12-29
+
+#### Features & Architecture (v0.123.0)
+
+- **[FEAT] Bosses: Mini Bosses on Ten Campaign Levels**
+  (`js/modules/bosses/mini-boss.ts`, `js/modules/bosses/boss-target.ts`,
+  `js/modules/progression/head-start.ts`)
+  - **Mechanism**: `campaignMiniBoss` gives levels 7, 11, 22, 26, 37, 41, 52, 56,
+    66 and 71 the plan `miniBoss`. `createMiniBosses` builds one or two bosses at
+    60 % size with one drawn skill each (`drawSkills`). `bossTargetSystem` moves
+    the mark of a pair every 10 s; `damageBoss` gives an unmarked boss nothing.
+    `giveHeadStart` pays the reward when play starts on the next level, and
+    `endHeadStart` takes a lent power back.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `data/mini-bosses.json`, schema
+    `config/mini-boss-schema.ts`; a pair never attacks at the same time; the
+    eight tiers of Beam Shooters and Destroyers have three levels; `skill` in
+    `boss:intro` and `boss:defeated`, events `boss:targeted` and
+    `headStart:given`; optional `miniSkills` in a saved run. The scripted bot
+    beat all ten levels in 20 of 20 runs each.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.123.0)
+
+- **[BOUNDARY] Bosses: Mini Bosses Are No Boss Victories**
+  (`js/modules/stats/stat-tracker.ts`)
+  - **Limitation**: they count for no achievement or boss statistic, play no film
+    and drop no Red Rocket.
+  - **Enforcement**: listeners skip events whose `skill` is not null
+    (`tests/unit/mini-boss.test.ts`).
+
+### [v0.122.0] - 2026-12-28
+
+#### Features & Architecture (v0.122.0)
+
+- **[FEAT] Recording: Runs of Testers as Training Data**
+  (`js/modules/recording/`, `tooling/play-replay.ts`, `scripts/export-play.ts`)
+  - **Mechanism**: `PlayRecorder` writes down the start of a run, the rules of
+    its difficulty, every input with its number of steps, the perks picked, and
+    the place and score of the ship after every 60 steps. `replayPlay` builds the
+    same world (`worldOfPlay`), plays the inputs and gives one
+    `RecordedTransition` for each step; it stops at the first check that differs.
+  - **Control Planes**: `#pause-recording`, `#over-recording`,
+    `node scripts/export-play.ts <recordings> <data> [role]`.
+  - **Invariants & Config**: testers and staff only; 10 seconds to 30 minutes;
+    kept on the device until saved; no name in it; not for Santa Adventure. The
+    surveys `bosses` and `staying` ask for one. `js/modules/recording/**` is in
+    `simulationModules`.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.122.0)
+
+- **[BOUNDARY] Recording: Replays Need the Same Game Version**
+  (`tooling/play-replay.ts`)
+  - **Limitation**: changed rules give another run, and browsers may round a sine
+    differently, so an old or foreign recording may stop early.
+  - **Enforcement**: the script names both versions and writes only the steps up
+    to the last check that fitted.
+
+### [v0.121.0] - 2026-12-28
+
+#### Features & Architecture (v0.121.0)
+
+- **[FEAT] Hangar: Ship Level for Beta Testers**
+  (`js/modules/app/test-ship.ts`, `js/modules/endless/lent-ship.ts`)
+  - **Mechanism**: `TestShip` holds the level; `flyTestShip` fits every component
+    and `withLent` lends the same rank of every mastery track, as in Santa
+    Adventure, which now shares `fitLentShip`. The cards of the hangar show the
+    values of that level. Survival starts at once, beside the stored run.
+  - **Control Planes**: `#test-ship-own`, `#test-ship-less`, `#test-ship-more`.
+  - **Invariants & Config**: open after 6 hours of play as a tester
+    (`TEST_SHIP_HOURS`); levels 1 to `masteryRanks` (`data/arsenal.json`);
+    testers and admins only; a practice run: no score, save, badge or upgrade.
+    The level is forgotten when the page closes. Reports name it
+    (`place.testShip`).
+  - **Status**: `ACTIVE`
+- **[FEAT] Worker: Test Ships Open After Six Hours**
+  (`server/leaderboard/src/accounts/test-ship-unlock.ts`)
+  - **Mechanism**: `unlockTestShips` compares the play time since `tester_since`
+    with `TEST_SHIP_HOURS`, opens the test ships and sends one email in the
+    language of the player on how to use them. The daily job sends again what
+    failed. The game says so at once, from the answer to the report.
+  - **Control Planes**: `POST /me/stats`, `GET /me` (`testShips`), daily job.
+  - **Invariants & Config**: migration `0025_test_ships.sql`
+    (`users.test_ships`); a new start as a tester closes them again.
+  - **Status**: `ACTIVE`
+- **[FEAT] Beta Test: Applicants Agree to Send Screenshots and Recordings**
+  (`beta.html`, `beta-hr.html`, `shared/beta-contract.ts`)
+  - **Mechanism**: a fourth required tick on the application; the Worker refuses
+    an application without it. The privacy notice says what the pictures are for
+    and that they go when the test ends.
+  - **Control Planes**: `[name="recordings"]`, `POST /beta/applications`.
+  - **Invariants & Config**: `betaApplySchema.recordings` is `true`; like the
+    other ticks it is not stored, because no application exists without it.
+  - **Status**: `ACTIVE`
+- **[FEAT] Beta Test: Wished Pictures and a Folder for Each Tester**
+  (`js/modules/ui/picture-wishes.ts`, `js/modules/ui/staff-folder-form.ts`)
+  - **Mechanism**: each of the six surveys asks for one screenshot and one
+    recording that fit its stage. The pause window shows the latest wishes again
+    under "Report a problem", with the link to the tester's folder.
+  - **Control Planes**: `#staff-folder-form`, `#survey-pictures`,
+    `#report-pictures`, `POST /admin/testers/:id/uploads`, `GET /me` (`uploads`),
+    `GET /me/surveys` (`stage`).
+  - **Invariants & Config**: migration `0026_tester_uploads.sql`; only folders on
+    `drive.google.com` (`shared/uploads-url.ts`); the link goes with the role.
+  - **Status**: `ACTIVE`
+- **[FEAT] Worker: Statistics by Ship Level**
+  (`shared/test-ships.ts`, `server/leaderboard/src/accounts/tester-team.ts`)
+  - **Mechanism**: `StatTracker` counts runs, play time, cleared levels, bosses
+    and lost ships of a tester's Survival under `testShip.<level>.<count>`, with
+    0 for the own ship. Of a run with a test ship only the play time counts for
+    the player. `GET /admin/testers` answers them for each tester; Staff tools sum
+    them and save a table.
+  - **Control Planes**: `#staff-feedback-list` ("Test ships"), `POST /me/stats`,
+    `GET /admin/testers`.
+  - **Invariants & Config**: `endTest` deletes the keys.
+  - **Status**: `ACTIVE`
+
+### [v0.120.0] - 2026-12-28
+
+#### Features & Architecture (v0.120.0)
+
+- **[FEAT] Profile: Upgrades Last for Good**
+  (`js/modules/endless/endless-run.ts`, `js/modules/profile/hangar-profile.ts`)
+  - **Mechanism**: `recordRun` merges mastery, component levels, capacities,
+    hull and the Alien Laser of a run into the hangar profile, and every run
+    starts with the profile. Uses of the campaign and Survival count together;
+    the campaign keeps its starting values. The merge runs on a cleared level, a
+    boss, a badge, a pause (also of a hidden page), the end of a run and an
+    exit. `restoreRun` fits a saved level with the upgrades of today.
+    `adoptRunUpgrades` moves those of a run stored by an older version.
+  - **Control Planes**: `#intro-hangar`, `#intro-endless`, `#intro-start`.
+  - **Invariants & Config**: decision D-15 replaces D-03; `run.resetMastery` is
+    gone from `data/endless.json`. `components` and `alienLaser` join
+    `hangarProfileSchema` with defaults, so version 3 stays. Practice runs and
+    Santa Adventure count nothing.
+  - **Status**: `ACTIVE`
+- **[FEAT] Worker: Every Upgrade in the Account**
+  (`shared/progress-contract.ts`, `js/modules/accounts/cloud-sync.ts`)
+  - **Mechanism**: `hangarWireSchema` carries the component levels and the Alien
+    Laser. The session hook `progressKept` sends the profile after a cleared
+    level and at the end of a run, beside the start screen as before. The answer
+    is merged with what play gained meanwhile.
+  - **Control Planes**: `GET /me/progress`, `POST /me/progress`.
+  - **Invariants & Config**: levels are bounded by `steps` in
+    `data/endless.json`; no migration, as `profiles.hangar_json` holds JSON. A
+    save still needs its rights and tokens: the level is not part of this.
+  - **Status**: `ACTIVE`
+- **[FEAT] Accounts: Progress of Two Players on One Device Stays Apart**
+  (`js/modules/accounts/progress-owner.ts`)
+  - **Mechanism**: `claimProgress` puts hangar, campaign progress and Survival
+    run of the account before aside and brings back those of the account that
+    signs in.
+  - **Control Planes**: signing in.
+  - **Invariants & Config**: key `star-eater:v1:progress-owner`; `GET /me`
+    answers the `id` of the account, which a new nickname does not change.
+  - **Status**: `ACTIVE`
+- **[FEAT] UI: The Hangar Shows the First Uses**
+  (`js/modules/ui/hangar-numbers.ts`, `js/modules/ui/hangar-cards.ts`)
+  - **Mechanism**: shares below 1 % are written in tenths: 25 of 10,000 shots
+    read 0.2 %. Every card says that both modes count and practice does not.
+  - **Control Planes**: `#dlg-bay`, `#dlg-hangar`.
+  - **Invariants & Config**: string `hangar.counts`; `percentOf` rounds down and
+    shows at least 0.1 % after the first use.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.120.0)
+
+- **[PATHOLOGY-NEW] Score of a Continued Survival Run Was Refused**
+  (`server/leaderboard/src/services/run-tickets.ts`)
+  - **Symptom / Recognition**: a run resumed from the device reports its whole
+    play time, and `POST /scores` answers 422 `durationExceedsTicket`.
+  - **Root Cause**: resuming asks for a new ticket, whose time starts at zero;
+    only saves loaded from the account carried play time over.
+  - **Remediation**: `POST /runs` takes `playedS`, and `provenPlay` credits as
+    much of it as the player's earlier Survival tickets cover.
+  - **Verification**: `server/leaderboard/test/progress.test.ts`, "counts the
+    time of its earlier tickets, so its score is accepted".
+
+### [v0.119.0] - 2026-12-28
+
+#### Features & Architecture (v0.119.0)
+
+- **[FEAT] Endless: Easier Start Without the Campaign**
+  (`data/difficulty.json`, `js/modules/world/world.ts`)
+  - **Mechanism**: a new run of Survival by a player who has not finished the
+    campaign starts with the form `pilot.newcomerStart` in place of
+    `pilot.start`, so its first levels hold weaker enemies. From there the score
+    of the player follows the flying as for everybody.
+  - **Control Planes**: the button `#intro-endless`.
+  - **Invariants & Config**: `pilot.newcomerStart` is 0.25. The start level stays
+    76. A campaign that goes on into Survival, Santa Adventure and the training
+    keep `pilot.start`.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Shared: Boards for New Pilots**
+  (`shared/leaderboard-contract.ts`,
+  `server/leaderboard/src/routes/submit-score.ts`,
+  `js/modules/ui/high-score-modal.ts`)
+  - **Mechanism**: the Worker marks a Survival score when its player has not
+    finished the campaign, and lists it only on the boards `newcomer-endless`
+    and `weekly-newcomer`. Assist runs stay on the Assist board.
+  - **Control Planes**: `#tab-newcomer`, `GET /boards/newcomer-endless`,
+    `GET /boards/weekly-newcomer`.
+  - **Invariants & Config**: migration `0024_newcomer_scores.sql`; scores from
+    before stay on the Survival board. The answer to a score keeps `board` as
+    `endless` with `newcomer` beside it, so older versions of the game read it.
+  - **Status**: `ACTIVE`
+
 ### [v0.118.0] - 2026-12-28
 
 #### Features & Architecture (v0.118.0)

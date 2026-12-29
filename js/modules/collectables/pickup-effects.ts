@@ -4,15 +4,16 @@
  * the star combo. Adding a kind means adding an entry here; `collect` never
  * changes.
  */
+import { bombTarget } from '../bosses/boss-target.ts';
 import { TOKEN_MAX, type TokenKind } from '../../../shared/progress-contract.ts';
 import type { CollectableKind } from '../config/schemas.ts';
 import { damageBoss } from '../combat/damage.ts';
-import { repairHull, upgradeHull, upgradeShield } from '../combat/health-pool.ts';
+import { canRepairHull, canUpgradeHull, canUpgradeShield, repairHull, upgradeHull, upgradeShield } from '../combat/health-pool.ts';
 import { raiseComponent } from '../endless/components.ts';
 import type { ComponentId } from '../config/endless-schema.ts';
 import { cancelAttack } from '../enemies/attacks.ts';
-import { addEnergy, growEnergy } from '../weapons/energy-cell.ts';
-import { addBullets, equipBlaster, growMagazine } from '../weapons/magazine.ts';
+import { addEnergy, growEnergy, isEnergyFull } from '../weapons/energy-cell.ts';
+import { addBullets, equipBlaster, growMagazine, isMagazineFull } from '../weapons/magazine.ts';
 import { startPurpleWave } from './purple-wave.ts';
 import type { CollectableState, HealthPool, World } from '../world/types.ts';
 
@@ -21,6 +22,11 @@ export interface PickupEffect {
   apply(world: World, item: CollectableState): number;
   /** Whether the pickup counts toward the star combo. */
   readonly combo: boolean;
+  /**
+   * Whether the ship can use the item now; always, when left out. The score of the
+   * player counts only useful items (docs/game-design-spec.md, section 13.3).
+   */
+  readonly useful?: (world: World) => boolean;
 }
 
 function applyFreeze(world: World): void {
@@ -39,6 +45,12 @@ const scoring = (world: World) => world.config.rules.scoring;
 function withHealth(world: World, change: (pool: HealthPool) => void): void {
   if (world.player.health !== null) change(world.player.health);
 }
+
+/** Whether the health of the ship leaves room for the pickup. */
+const room = (test: (pool: HealthPool, world: World) => boolean) => (world: World): boolean =>
+  world.player.health !== null && test(world.player.health, world);
+
+const magazineHasRoom = (world: World): boolean => !isMagazineFull(world);
 
 /** A ship component pickup: one level more (refused at the maximum before it gets here). */
 function component(id: ComponentId): PickupEffect {
@@ -107,6 +119,7 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
   },
   redRocket: {
     combo: false,
+    useful: (world) => world.player.lives < world.config.rules.player.maxLives,
     apply: (world) => {
       const p = world.player;
       if (p.lives < world.config.rules.player.maxLives) {
@@ -118,14 +131,17 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
   },
   azureBomb: {
     combo: true,
+    // Not judged: shooting a boss is as good as bombing it.
+    useful: () => false,
     apply: (world) => {
-      const boss = world.bosses.find((b) => !b.dead);
+      const boss = bombTarget(world);
       if (boss !== undefined) damageBoss(world, boss, 'bomb');
       return scoring(world).azureBomb;
     },
   },
   starBlaster: {
     combo: false,
+    useful: (world) => !world.run.arsenal.blaster || magazineHasRoom(world),
     apply: (world) => {
       equipBlaster(world);
       return 0;
@@ -133,6 +149,7 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
   },
   bullet: {
     combo: false,
+    useful: magazineHasRoom,
     apply: (world) => {
       addBullets(world, world.config.rules.collectables.kinds.bullet.amount);
       return 0;
@@ -141,6 +158,7 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
   ammoStorage: capacity('ammoMagazine', growMagazine),
   bulletPack: {
     combo: false,
+    useful: magazineHasRoom,
     apply: (world) => {
       addBullets(world, world.config.rules.collectables.kinds.bulletPack.amount);
       return 0;
@@ -148,6 +166,7 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
   },
   batteryPack: {
     combo: false,
+    useful: (world) => !isEnergyFull(world),
     apply: (world) => {
       addEnergy(world, world.config.rules.collectables.kinds.batteryPack.amount);
       return 0;
@@ -156,6 +175,7 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
   batteryBank: capacity('energyCell', growEnergy),
   weldingSet: {
     combo: false,
+    useful: room(canRepairHull),
     apply: (world) => {
       withHealth(world, (pool) => {
         repairHull(pool, world.config.endless.hull.weldRepair);
@@ -165,6 +185,7 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
   },
   hullPlate: {
     combo: false,
+    useful: room((pool, world) => canUpgradeHull(pool, world.config.endless)),
     apply: (world) => {
       withHealth(world, (pool) => {
         upgradeHull(pool, world.config.endless);
@@ -174,6 +195,7 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
   },
   shieldUpgrade: {
     combo: false,
+    useful: room((pool, world) => canUpgradeShield(pool, world.config.endless)),
     apply: (world) => {
       withHealth(world, (pool) => {
         upgradeShield(pool, world.config.endless);
@@ -190,6 +212,7 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
   engineParts: component('maneuveringThrusters'),
   starEnergy: {
     combo: false,
+    useful: room((pool) => pool.shield < pool.shieldMax),
     apply: (world) => {
       withHealth(world, (pool) => {
         pool.shield = Math.min(pool.shieldMax, pool.shield + world.config.endless.shield.starEnergyRestore);
@@ -200,6 +223,7 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
   /** The Alien Laser: the Nose Beam can fire from now on, once a run (spec 20.5). */
   alienLaser: {
     combo: false,
+    useful: (world) => !world.run.arsenal.alienLaser,
     apply: (world) => {
       const a = world.run.arsenal;
       if (a.alienLaser) return 0;

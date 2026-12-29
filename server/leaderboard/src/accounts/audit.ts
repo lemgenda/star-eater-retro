@@ -21,6 +21,7 @@ export type AuditAction =
   | 'beta-waiting'
   | 'beta-rejected'
   | 'beta-ended'
+  | 'tester-uploads'
   | 'score-shown'
   | 'mfa-enrolled'
   | 'mfa-cleared'

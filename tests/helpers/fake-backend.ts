@@ -73,6 +73,8 @@ export const me = (over: Partial<Me> = {}): Me => ({
   locale: 'en',
   givenRank: null,
   testerNotice: false,
+  testShips: false,
+  uploads: null,
   ...over,
 });
 

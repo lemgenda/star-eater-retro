@@ -13,6 +13,7 @@ import { drawBossEye, drawBossSpiral } from './futuristic-boss-art.ts';
 import { dot, type DrawFrame, type Presenter } from './presenter.ts';
 import { withAlpha } from './ship-module-painter.ts';
 import type { SpriteCache } from './sprite-cache.ts';
+import { drawTargetMarks, targetMarks } from './target-mark.ts';
 import { bossesTurn, paintUnit } from './unit-painter.ts';
 
 /** Radians per second a boss's facing can turn toward its motion. */
@@ -144,6 +145,7 @@ export class BossPresenter implements Presenter {
       }
       ctx.restore();
     }
+    if (canvasEffects) drawTargetMarks(ctx, targetMarks(world, (b) => bossDrawPos(world, b, f.at(b), f.reducedMotion)));
   }
 
   #wrecks(f: DrawFrame, world: World): void {

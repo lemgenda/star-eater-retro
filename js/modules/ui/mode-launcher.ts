@@ -29,7 +29,7 @@ export interface ModeLauncherOptions {
   readonly phone: () => boolean;
   /** False while the pilot's name cannot be used; the start screen says why. */
   readonly ready: () => boolean;
-  /** Difficulty settings are under test: Survival starts at once and leaves the stored run alone. */
+  /** Difficulty settings or a ship are under test: Survival starts at once and leaves the stored run alone. */
   readonly testing: () => boolean;
 }
 

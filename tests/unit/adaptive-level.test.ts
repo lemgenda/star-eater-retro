@@ -26,7 +26,7 @@ describe('levels that follow the player', () => {
     expect(plan.mission).toEqual({ id: 'bosses', goal: plan.bosses.length });
   });
 
-  it.each([76, 95, 130])('keeps the number of ships on level %i and sends stronger ones to a better player', (level) => {
+  it.each([76, 96, 131])('keeps the number of ships on level %i and sends stronger ones to a better player', (level) => {
     const today = planLevel(config(), level, new Rng(4), { keep: { id: 'killAll', target: null } });
     const [weak, strong] = [adapted(level, 4, 0.1), adapted(level, 4, 0.8)];
     expect(count(weak)).toBe(count(today));
@@ -35,7 +35,7 @@ describe('levels that follow the player', () => {
   });
 
   it('keeps the target of a hunt', () => {
-    const plan = planLevel(config(), 95, new Rng(2), { keep: { id: 'hunt', target: 'shooter.blue' } });
+    const plan = planLevel(config(), 96, new Rng(2), { keep: { id: 'hunt', target: 'shooter.blue' } });
     const hunted = (p: LevelPlan): number | undefined => p.population.find((x) => x.type === 'shooter.blue')?.count;
     expect(hunted(adaptPlan(config(), plan, new Rng(1), 0.1))).toBeGreaterThanOrEqual(hunted(plan) ?? 1);
   });

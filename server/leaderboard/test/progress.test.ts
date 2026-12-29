@@ -49,6 +49,18 @@ describe('cloud progress', () => {
     expect(progressSchema.parse(await (await h.call('GET', '/me/progress')).json())).toEqual(merged);
   });
 
+  it('keeps the ship components and the Alien Laser, also beside a game that sends none', async () => {
+    const progress = emptyProgress();
+    progress.hangar.components.armourPlating = 3;
+    progress.hangar.alienLaser = true;
+    await h.call('POST', '/me/progress', progress);
+    const older = Object.fromEntries(Object.entries(emptyProgress().hangar).filter(([key]) => key !== 'components' && key !== 'alienLaser'));
+    const merged = progressSchema.parse(await (await h.call('POST', '/me/progress', { hangar: older, meta: emptyProgress().meta })).json());
+    expect(merged.hangar).toMatchObject({ alienLaser: true, components: { armourPlating: 3, energyCell: 0 } });
+    progress.hangar.components.armourPlating = 11;
+    expect((await h.call('POST', '/me/progress', progress)).status).toBe(400);
+  });
+
   it('makes the account an Ace once Endless is unlocked', async () => {
     const progress = emptyProgress();
     progress.meta.endlessUnlocked = true;
@@ -65,6 +77,29 @@ describe('cloud progress', () => {
   it('needs a signed-in account', async () => {
     h.cookie = '';
     expect((await h.call('GET', '/me/progress')).status).toBe(401);
+  });
+});
+
+describe('a Survival run that goes on from the device', () => {
+  const finished = (runId: string, durationS: number) =>
+    ({ runId, name: 'Pilot', score: 9_000, level: 80, mode: 'endless', bosses: 5, durationS, assist: false, continues: 1, victory: false });
+  const ticket = async (body: object): Promise<string> => runTicketSchema.parse(await (await h.call('POST', '/runs', body)).json()).runId;
+
+  it('counts the time of its earlier tickets, so its score is accepted', async () => {
+    await newRun('endless');
+    h.deps.clock += 600_000;
+    const plain = await ticket({ mode: 'endless' });
+    const credited = await ticket({ mode: 'endless', playedS: 500 });
+    h.deps.clock += 60_000;
+    expect(await errorOf(await h.call('POST', '/scores', finished(plain, 550)))).toBe('implausible');
+    expect((await h.call('POST', '/scores', finished(credited, 550))).status).toBe(201);
+  });
+
+  it('credits no more than the tickets prove', async () => {
+    await newRun('endless');
+    h.deps.clock += 100_000;
+    const id = await ticket({ mode: 'endless', playedS: 5_000 });
+    expect(one(`SELECT credit_s FROM runs WHERE id = '${id}'`)).toBe(100);
   });
 });
 

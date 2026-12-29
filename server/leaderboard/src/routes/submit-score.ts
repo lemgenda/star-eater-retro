@@ -1,6 +1,8 @@
 /** POST /v1/scores: validate and store a finished run. */
 import { SCORE_RULESET, boardsFor, runSubmissionSchema, type SubmitResult } from '../../../../shared/leaderboard-contract.ts';
 import { startLevelFor } from '../../../../shared/score-bounds.ts';
+import { campaignRewards } from '../../../../shared/pilot-rank.ts';
+import { getUser } from '../accounts/users.ts';
 import type { Deps } from '../env.ts';
 import { rankOf } from '../services/boards.ts';
 import { HttpError, json, readJson } from '../services/http.ts';
@@ -19,7 +21,9 @@ export async function submitScore(request: Request, deps: Deps, hash: string | n
   const ticket = await openTicket(deps, run.runId, run.mode);
   // Survival needs an account, also when a campaign run went on into it.
   const survival = run.mode === 'endless' || run.level >= startLevelFor('endless');
-  if (survival && ticket.user_id === null) await requireRight({ deps, request }, 'playEndless');
+  const signedIn = survival && ticket.user_id === null ? await requireRight({ deps, request }, 'playEndless') : null;
+  const player = signedIn?.user ?? (ticket.user_id === null ? null : await getUser(deps.db, ticket.user_id));
+  const newcomer = run.mode === 'endless' && player !== null && !campaignRewards(player.given_rank, player.endless_unlocked === 1);
   try {
     validateSubmission(run, elapsedSeconds(deps, ticket), ticket.loads);
   } catch (error) {
@@ -31,8 +35,8 @@ export async function submitScore(request: Request, deps: Deps, hash: string | n
   const results = await deps.db.batch([
     deps.db
       .prepare(
-        'INSERT INTO scores (run_id, name, score, level, mode, bosses, duration_s, assist, continues, created_at, ruleset, user_id) ' +
-          'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+        'INSERT INTO scores (run_id, name, score, level, mode, bosses, duration_s, assist, continues, created_at, ruleset, user_id, newcomer) ' +
+          'VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
       )
       .bind(
         run.runId,
@@ -48,17 +52,19 @@ export async function submitScore(request: Request, deps: Deps, hash: string | n
         SCORE_RULESET,
         // A run bound to an account (by a save) keeps that link, so bans can hide its score.
         ticket.user_id,
+        newcomer ? 1 : 0,
       ),
     deps.db.prepare("UPDATE runs SET status = 'submitted' WHERE id = ? AND status = 'open'").bind(run.runId),
   ]);
   log('info', 'score.accepted', { runId: run.runId, score: run.score, statements: results.length });
-  const boards = boardsFor(run.mode, run.assist);
+  const boards = boardsFor(run.mode, run.assist, newcomer);
   const result: SubmitResult = {
     accepted: true,
     name,
-    board: boards.main,
+    board: boardsFor(run.mode, run.assist).main,
     rank: await rankOf(deps.db, boards.main, run.score, now, now),
     weeklyRank: boards.weekly === null ? null : await rankOf(deps.db, boards.weekly, run.score, now, now),
+    ...(newcomer ? { newcomer } : {}),
   };
   return json(result, 201);
 }

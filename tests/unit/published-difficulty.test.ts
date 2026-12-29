@@ -31,6 +31,12 @@ describe('the published difficulty', () => {
     expect(own.budget.limits).toEqual([8, 60]);
   });
 
+  it('reads settings from before pickups counted, which then do not count', () => {
+    const { 'pilot.weights.pickups': pickups, ...numbers } = difficultySettings().numbers;
+    expect(pickups).toBeGreaterThan(0);
+    expect(difficultySettingsSchema.parse({ version: 1, numbers }).numbers['pilot.weights.pickups']).toBe(0);
+  });
+
   it('reaches a run under way from its next level, never within one', async () => {
     const difficulty = new PublishedDifficulty({ own, transport: answering(difficultySettings({ 'budget.start': 20 })).api().transport, storage: store(), test: false });
     const world = survival();

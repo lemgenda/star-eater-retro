@@ -352,6 +352,13 @@
   background: linear-gradient(var(--bay-blue), var(--bay-blue)) 0 0 / var(--bay-share, 0%) 100% no-repeat #1c2a36;
 }
 
+.bay-card-counts {
+  margin: calc(6 * var(--u)) 0 0;
+  color: var(--bay-dim, #a9bccb);
+  font-size: max(12px, calc(13 * var(--u)));
+  line-height: 1.3;
+}
+
 .bay-panel {
   position: absolute;
   top: calc(161 * var(--u));
@@ -838,6 +845,12 @@
     border-width: 10px;
     border-image-width: 16px;
     font-size: 12px;
+  }
+
+  /* The arrow of the next ship stands beside the last line of the card. */
+  .bay-card-counts {
+    padding-inline-end: 34px;
+    line-height: 1.2;
   }
 
   .hangar-bay .bay-card-turn {

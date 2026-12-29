@@ -46,9 +46,13 @@ export const userAgent = (request: Request): string | null => request.headers.ge
 export const tierOfUser = (user: UserRow): Me['tier'] =>
   tierOf({ role: user.role, endlessUnlocked: user.endless_unlocked === 1, givenRank: user.given_rank });
 
+/** Open from the hours of play on; they close with the role. */
+export const hasTestShips = (user: UserRow): boolean => user.role === 'tester' && user.test_ships > 0;
+
 export function meOf(user: UserRow): Me {
   const tier = tierOfUser(user);
   return {
+    id: user.id,
     nickname: user.nickname ?? '',
     role: user.role,
     tier,
@@ -56,6 +60,8 @@ export function meOf(user: UserRow): Me {
     locale: user.locale ?? 'en',
     givenRank: user.given_rank,
     testerNotice: user.tester_notice === 1,
+    testShips: hasTestShips(user),
+    uploads: user.role === 'tester' ? user.uploads_url : null,
   };
 }
 

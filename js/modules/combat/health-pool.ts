@@ -117,7 +117,7 @@ export const canUpgradeHull = (pool: HealthPool, rules: EndlessRules): boolean =
 export const canUpgradeShield = (pool: HealthPool, rules: EndlessRules): boolean =>
   pool.shieldMax < rules.shield.max || pool.shieldRegen < rules.shield.maxRegen;
 
-export const shipUpgradesOf = (pool: HealthPool): ShipUpgrades => ({
+export const shipUpgradesOf = (pool: Readonly<ShipUpgrades>): ShipUpgrades => ({
   shieldMax: pool.shieldMax,
   shieldRegen: pool.shieldRegen,
   hullMax: pool.hullMax,

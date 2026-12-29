@@ -117,7 +117,27 @@ npx wrangler deploy
 - **Off switch:** remove the three bindings from `wrangler.toml` and deploy;
   the game shows the pixel creature again.
 
-## 7. Legal texts (decision 9)
+## 7. Folders for the pictures of beta testers
+
+For each accepted tester, once:
+
+1. In Google Drive make a folder with the nickname of the tester inside one
+   folder for the whole test. Do not share that outer folder.
+2. Share the folder of the tester with their Google address as **Editor** and
+   leave "General access" on **Restricted**, so nobody else can open it. To put
+   files in, the tester needs a Google account. If the address of the game
+   account is not one, ask for it.
+3. Copy the link and paste it in Staff tools, page Feedback, "Beta team", on the
+   page of the tester. The tester sees it with the next survey and under "Report
+   a problem".
+
+Files named `star-eater-play-….json` are play recordings. Collect them in one
+folder and turn them into training data as in `docs/training-bridge.md`, soon
+after the version they were made with.
+
+When the test ends, delete the folders and empty the bin of Google Drive.
+
+## 8. Legal texts (decision 9)
 
 The Terms and the Privacy Notice are `legal.html` and `legal-hr.html`. Since
 v0.108.1 they name the owner and the contact address. Give them a new date with

@@ -17,12 +17,11 @@ Categories:
 
 Persistence: **run** lasts for the run; **hangar** is merged into the
 hangar profile (`js/modules/profile/hangar-profile.ts`, `recordRun`) at
-every level clear, boss defeat, badge, game over and victory, and never
-goes down. Practice runs (warp, invincible, Killer Ram, dev start level)
-never reach the hangar. Since v0.42.0, with `run.resetMastery` on
-(`data/endless.json`), **hangar** rows last for the one Survival run
-(`js/modules/endless/endless-run.ts`) and reset with a confirmed new
-run; only badges still reach the hangar profile (`recordBadges`).
+every level clear, boss defeat, badge, pause, game over, victory and exit,
+and never goes down. Practice runs (warp, invincible, Killer Ram, dev start level)
+never reach the hangar. The campaign and
+Survival count together, and signed-in players have the profile in their
+account (`POST /me/progress`).
 
 ## 1. Campaign
 
@@ -248,8 +247,8 @@ Built in v0.43.0: `js/modules/endless/components.ts`, numbers in
 `components` of `data/endless.json` (spec 20.3). Each eligible pickup
 raises its component one level; a component at its maximum stops
 spawning its pickup and refuses one already on the field. Capacity
-upgrades never refill. The levels are **run** state: they live in the
-Survival run snapshot (format 2) and reset with a new run.
+upgrades never refill. The levels are **hangar** state since v0.120.0; a run
+snapshot (format 2) carries them too.
 
 | Component id           | Value per level              | Steps | Rarity  |
 | ---------------------- | ---------------------------- | ----- | ------- |
@@ -302,7 +301,7 @@ the opening choice since v0.33.0 (audit findings E-01, E-02).
 
 Decided on 2026-12-13. The rules are in `docs/game-design-spec.md`, Section 20;
 numbers marked P-nn are proposals the owner approved. Components, capacities,
-unlocks and mastery are state of the one Survival run (D-02, D-03).
+the Alien Laser and mastery last for good (D-15).
 
 ### 3.1 Collectable Components (Built)
 

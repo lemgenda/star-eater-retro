@@ -66,15 +66,15 @@ describe('audio director', () => {
     connectAudio(events, audio, { endlessStartLevel: 76, rareCue: [] });
     events.emit('flow:phase', { phase: 'intro', level: 5 });
     events.emit('flow:phase', { phase: 'intro', level: 80 });
-    events.emit('boss:intro', { boss: 'theMachine', mini: false });
-    events.emit('boss:intro', { boss: 'cosmicHorror', mini: false });
+    events.emit('boss:intro', { boss: 'theMachine', mini: false, skill: null });
+    events.emit('boss:intro', { boss: 'cosmicHorror', mini: false, skill: null });
     events.emit('flow:phase', { phase: 'bossIntro', level: 80 });
     expect(audio.music).toEqual(['level', 'endless', 'boss.theMachine']);
     // The same level again, after a continue.
-    events.emit('boss:intro', { boss: 'theMachine', mini: false });
+    events.emit('boss:intro', { boss: 'theMachine', mini: false, skill: null });
     expect(audio.music.at(-1)).toBe('boss.theMachine');
     expect(audio.music).toHaveLength(4);
-    events.emit('boss:defeated', { boss: 'theMachine', reward: null, score: 1, pos: { x: 640, y: 360 }, size: 120, last: true });
+    events.emit('boss:defeated', { boss: 'theMachine', skill: null, reward: null, score: 1, pos: { x: 640, y: 360 }, size: 120, last: true });
     expect(audio.music.at(-1)).toBe('endless');
   });
 
@@ -89,8 +89,8 @@ describe('audio director', () => {
     }
     events.emit('player:died', { score: 1, level: 3 });
     expect(new Set(audio.music)).toEqual(new Set(['level']));
-    events.emit('boss:intro', { boss: 'skullReaper', mini: false });
-    events.emit('boss:defeated', { boss: 'skullReaper', reward: null, score: 1, pos: { x: 640, y: 360 }, size: 120, last: true });
+    events.emit('boss:intro', { boss: 'skullReaper', mini: false, skill: null });
+    events.emit('boss:defeated', { boss: 'skullReaper', skill: null, reward: null, score: 1, pos: { x: 640, y: 360 }, size: 120, last: true });
     expect(audio.music.slice(-2)).toEqual(['boss.skullReaper', 'level']);
   });
 
@@ -99,7 +99,7 @@ describe('audio director', () => {
     const events = new EventBus<GameEvents>();
     connectAudio(events, audio, { endlessStartLevel: 76, rareCue: [] });
     events.emit('flow:phase', { phase: 'intro', level: 80 });
-    events.emit('boss:intro', { boss: 'skullReaper', mini: true });
+    events.emit('boss:intro', { boss: 'skullReaper', mini: true, skill: null });
     events.emit('game:over', { score: 1, level: 80, canContinue: true });
     expect(audio.currentMusic).toBe('gameOver');
     expect(audio.sounds).toContain('ui-game-over');

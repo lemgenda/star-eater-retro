@@ -3,6 +3,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Profile, ProfileUpdate } from '../../shared/accounts-contract.ts';
+import { TestShip } from '../../js/modules/app/test-ship.ts';
 import { noComponents } from '../../js/modules/endless/components.ts';
 import { defaultProfile } from '../../js/modules/profile/hangar-profile.ts';
 import { byId } from '../../js/modules/ui/dom.ts';
@@ -36,7 +37,7 @@ function open(style: 'modern' | 'retro', over: Partial<Profile> = {}, calm = fal
     return Promise.resolve();
   });
   const bay = new HangarBay({
-    config: config(), progress: defaultProfile, levels: noComponents, profile: () => current, save, click: vi.fn(), calm: () => calm,
+    config: config(), progress: defaultProfile, levels: noComponents, testShip: new TestShip(() => false), profile: () => current, save, click: vi.fn(), calm: () => calm,
   });
   const show = (which = style): void => {
     bay.dialog.showModal();

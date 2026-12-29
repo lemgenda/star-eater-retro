@@ -48,7 +48,7 @@ function fill(): void {
     const field = document.getElementById(`beta-${name}`);
     if (field instanceof HTMLInputElement || field instanceof HTMLSelectElement) field.value = value;
   }
-  for (const box of document.querySelectorAll<HTMLInputElement>('[value="windows"], [value="touch"], [value="safari"], [name="age18"], [name="consent"], [name="privacy"]')) box.click();
+  for (const box of document.querySelectorAll<HTMLInputElement>('[value="windows"], [value="touch"], [value="safari"], [name="age18"], [name="consent"], [name="recordings"], [name="privacy"]')) box.click();
 }
 
 async function submit(id: string): Promise<void> {

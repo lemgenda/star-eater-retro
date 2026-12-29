@@ -18,6 +18,7 @@ import { isStaffRole, ROLES, type Role } from './roles.ts';
 import { passwordProofSchema, passwordSaltSchema } from './password-proof.ts';
 import { DEFAULT_VISUAL_STYLE, VISUAL_STYLE_IDS, type VisualStyleId } from './visual-styles.ts';
 import { CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS, FUTURISTIC_SHIP_DESIGN_IDS, MODERN_SHIP_DESIGN_IDS } from './ship-designs.ts';
+import { uploadsUrlSchema } from './uploads-url.ts';
 
 const MINUTE_MS = 60 * 1000;
 const DAY_MS = 24 * 60 * MINUTE_MS;
@@ -202,6 +203,8 @@ export const nextStepSchema = z.object({
 
 /** GET /me and the body of a successful sign-in. */
 export const meSchema = z.object({
+  /** Stays the same when the nickname changes. Absent from a Worker before v0.120.0. */
+  id: z.string().optional(),
   nickname: z.string(),
   role: roleSchema,
   tier: z.enum(TIERS),
@@ -210,6 +213,10 @@ export const meSchema = z.object({
   givenRank: givenRankSchema.default(null),
   /** The player became a beta tester and has not seen it in the game yet. */
   testerNotice: z.boolean().default(false),
+  /** A beta tester with enough hours of play may set the level of the ship (shared/test-ships.ts). */
+  testShips: z.boolean().default(false),
+  /** The folder of a beta tester for screenshots and recordings; null for everybody else. */
+  uploads: uploadsUrlSchema.nullable().default(null),
 });
 
 export type Me = z.infer<typeof meSchema>;

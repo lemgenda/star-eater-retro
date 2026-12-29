@@ -14,6 +14,8 @@ export interface ReportWindowOptions {
   readonly api: () => Pick<TesterApi, 'report'> | null;
   /** Where the paused run is; null without one. */
   readonly place: () => ReportPlace | null;
+  /** Which pictures help now, and where to put them. */
+  readonly wishes: () => readonly HTMLElement[];
 }
 
 export class ReportWindow {
@@ -49,6 +51,7 @@ export class ReportWindow {
     if (place === null) return;
     setText(this.#status, '');
     setText(this.#where, t('report.where', { level: place.level, version: place.version, screen: place.screen }));
+    byId('report-pictures', HTMLElement).replaceChildren(...this.#o.wishes());
     detach(this.#o.modals.open(this.#dialog, { dismissable: true }), 'reports.dialogRejected');
   }
 

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { arsenalFileSchema } from '../../js/modules/config/arsenal-schema.ts';
 import { endlessFileSchema } from '../../js/modules/config/endless-schema.ts';
 import { ConfigError, buildConfig, bundledRawConfig, enemyByIndex, enemyDef, bossDef } from '../../js/modules/config/game-config.ts';
+import { miniBossesFileSchema } from '../../js/modules/config/mini-boss-schema.ts';
 import { bossesFileSchema, enemiesFileSchema, progressionFileSchema } from '../../js/modules/config/schemas.ts';
 import { config } from '../helpers/world.ts';
 
@@ -14,6 +15,7 @@ function files() {
     enemies: enemiesFileSchema.parse(raw.enemies),
     bosses: bossesFileSchema.parse(raw.bosses),
     progression: progressionFileSchema.parse(raw.progression),
+    miniBosses: miniBossesFileSchema.parse(raw.miniBosses),
     arsenal: arsenalFileSchema.parse(raw.arsenal),
     endless: endlessFileSchema.parse(raw.endless),
     difficulty: raw.difficulty,
@@ -103,6 +105,16 @@ const CASES: readonly [name: string, change: (f: Files) => Files, issue: string]
       return withArsenal(f, { noseBeam: { ...b, unlock: { ...b.unlock, structuralIntegrityLevel: 999 } } });
     },
     'beam unlock level above',
+  ],
+  [
+    'a mini boss with a skill its boss does not have',
+    (f) => ({ ...f, miniBosses: { ...f.miniBosses, skills: { ...f.miniBosses.skills, meteorCommander: ['acidRain'] as const } } }),
+    'acidRain is no attack of meteorCommander',
+  ],
+  [
+    'a mini boss after its boss',
+    (f) => ({ ...f, miniBosses: { ...f.miniBosses, levels: [...f.miniBosses.levels, { ...first(f.miniBosses.levels), level: 16 }] } }),
+    'level 16 is not before meteorCommander',
   ],
   [
     'a milestone above the last rank',

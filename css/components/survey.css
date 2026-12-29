@@ -52,3 +52,37 @@
 #staff-feedback-results > h3 {
   margin-block-start: 14px;
 }
+
+/* The wished pictures, apart from the questions above them. */
+#survey-pictures,
+#report-pictures {
+  display: grid;
+  gap: 8px;
+  margin-block-start: 14px;
+}
+
+:is(#survey-pictures, #report-pictures) ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-inline-start: 18px;
+  list-style: disc;
+}
+
+/* The keys of a tester in the pause window: side by side, so that a phone shows every key at once. */
+.pause-tests {
+  display: flex;
+  gap: 8px;
+  margin-block: 8px;
+}
+
+.pause-tests button {
+  flex: 1;
+  min-height: 48px;
+  padding-inline: 6px;
+}
+
+/* The folder of a tester: room between the hint and its button. */
+#staff-folder-form button {
+  margin-block-start: 8px;
+}

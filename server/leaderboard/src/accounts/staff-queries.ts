@@ -101,7 +101,7 @@ export async function adminCount(db: SqlDatabase): Promise<number> {
 export async function setRole(db: SqlDatabase, userId: string, role: Role, now: number): Promise<void> {
   await db.batch([
     db
-      .prepare('UPDATE users SET role = ?, tester_since = ?, tester_notice = 0, updated_at = ? WHERE id = ?')
+      .prepare('UPDATE users SET role = ?, tester_since = ?, tester_notice = 0, test_ships = 0, uploads_url = NULL, updated_at = ? WHERE id = ?')
       .bind(role === 'tester' ? 'player' : role, role === 'tester' ? now : null, now, userId),
     // A privilege change ends every session, so the new rights start from a fresh sign-in.
     db.prepare('DELETE FROM sessions WHERE user_id = ?').bind(userId),

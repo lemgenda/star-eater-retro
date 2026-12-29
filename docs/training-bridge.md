@@ -54,7 +54,7 @@ in use. Columns 0 to 3 are the place relative to the ship and the velocity.
 | Columns 4, 5 | What it is | Column 6 | Column 7 |
 | --- | --- | --- | --- |
 | 1, 0 | Enemy | Health, 0 to 1 | Seconds until it can attack |
-| 1, 0 | Boss | 1 + health | Seconds until it can attack |
+| 1, 0 | Boss | 1 + health, unmarked 2 + health | Seconds until it can attack |
 | 0, 1 | Shot | Seconds left | Size |
 | 0, 1 | Beam or danger zone | Seconds left | Minus the warning left, or 0 |
 | -1, 0 | Collectable | Gold Star 1, others 2 | Size |
@@ -114,6 +114,8 @@ penalties of the owner's newer copy. Where the real game differs:
 - A lost life costs `dmg` x 1.5. Survival has hull and shield instead: losing
   all of both costs as much as three lives, less costs its share.
 - `hit` is paid once a step, also for hits on a boss; a beaten boss pays `kill`.
+- A cleared level pays 3. Since v0.125.1 a boss level does too, when its last
+  boss falls; before, it paid only `kill`.
 - `star` is paid for every collectable, times 1 for a Gold Star and 2 for the
   others.
 - `shieldUse` is paid when the Shield really goes up.
@@ -142,3 +144,56 @@ Numbers and formulas are in section 13.4 of `game-design-spec.md`.
   `data/difficulty.json`. To train on published numbers, put them into the file.
 - Compare models only on runs of the same rules: results from before v0.109.0 say
   nothing about Survival after it.
+
+## Recorded Play of People (v0.122.0)
+
+Beta testers and staff save their runs as small files: the seed, the start of
+the run and every control since (`js/modules/recording/`). The script plays them
+again on the real game and writes what the model would have seen:
+
+```sh
+node scripts/export-play.ts <recordings> <data> [role]
+```
+
+- Every `.json` file in the first folder gives a `.jsonl` file in the second.
+  Each line is one step of 1/60 s: `step`, `obs`, `action`, `reward`, `done`.
+  `obs` is the observation of the bridge before the step, `reward` that of the
+  role (`campaign` without one).
+- `action` is what the model would have to answer. It steers in eight
+  directions, so a stick is rounded to the nearest of them. The keyboard turns
+  the ship and starts the engine: with the engine on, `move_dir` is where the
+  ship points; without it, 0.
+- **Use the version that made the file.** The replay compares the place of the
+  ship and the score once a second and stops where they differ; it writes the
+  steps before that and says so. Other rules differ at once; another browser may
+  round the last digits of a number in its own way and differ later.
+- Santa Adventure is not recorded. A recording ends at 30 minutes, at a jump to
+  another level and where a lost run goes on.
+
+## Mini Bosses in Survival (v0.124.0)
+
+Levels 80, 85, 95, 100, 110, 115, 125 and so on, every fifth without a big boss,
+are fights with one to five mini bosses (`docs/game-design-spec.md`, Section
+13.0). The score of the pilot decides which and how many.
+
+- **One change in the observation:** column 6 of a boss is 2 + health while
+  damage does not reach it, because the target mark is on another one. The marked
+  boss, and any boss that is alone, stays at 1 + health. The same holds for the
+  pairs of the campaign. Shapes and names stay, so version 1 and 2 models load.
+- As every boss of Survival they take damage from the StarBlaster, the beam, the
+  Ion Pulse and Star Power. Azure Bombs are extra; they hit the marked boss.
+- Since v0.125.0 the useful items the pilot picks up count in its score, which
+  chooses the enemies of the next levels.
+- Results for Survival from before v0.125.0 cannot be compared with later ones.
+
+## Mini Bosses (v0.123.0)
+
+Levels 7, 11, 22, 26, 37, 41, 52, 56, 66 and 71 of the campaign are fights with
+one or two mini bosses (`docs/game-design-spec.md`, Section 11.6). The names and
+shapes of the observation stay the same.
+
+- There are no Gold Stars on these levels: the way on is the Azure Bombs. A model
+  that has only seen levels of stars has to learn it.
+- Levels 8 to 10 and 12 to 14 have 3, 6 and 10 enemies.
+- Finish a comparison of models on the old levels first. Results for levels 7 to
+  14 from before v0.123.0 say nothing about them after it.

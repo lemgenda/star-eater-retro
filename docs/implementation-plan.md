@@ -997,6 +997,10 @@ table before anything changes for players.
       specification and privacy text in both languages, and the switch of
       step 3. The rules for the training are in `docs/training-bridge.md`. The
       owner played levels 90, 165 and 200 and found them right (2026-12-28).
+- [x] 7. **Upgrades last for good** (v0.120.0, owner, 2026-12-28). Mastery,
+      ship components and the Alien Laser of the campaign and Survival count
+      together and are kept in the account after a cleared, lost or left level.
+      Levels are still kept by saves alone.
 
 **Points where the prompt gives way to a rule of the game:**
 
@@ -1052,6 +1056,12 @@ it. Then Survival. Version 1.0 follows after both. The open points of the owner
       then starts the final training (v0.109.0, `docs/training-bridge.md`).
 - [x] Tried by the owner (2026-12-28): the music display, Santa Adventure with
       an ordinary account, and saves, loading and high scores on GitHub Pages.
+
+- [x] **Easier start for players who skipped the campaign** (owner, 2026-12-28;
+      v0.119.0). Survival starts at level 76 for everybody, but their form
+      starts lower: at 0.25 in place of 0.5 (chosen by the owner after 72 test
+      flights). Their scores have a board of their own, "New pilots", also in
+      the week.
 
 ## 6. Beta Test
 
@@ -1116,16 +1126,37 @@ with the first three surveys (v0.112.0).
 - [x] 8. **Pilot portraits** (v0.118.0). With a tick in the profile, off by
       default, a new pilot takes age and sex from the profile in place of the
       lot. The privacy notice says so.
-- [ ] 9. **Ship level for testers** (owner). In the hangar a tester sets the ship
-      to a level from 1 to 10, and every part and weapon takes it, by the rule
-      of the Santa ship (`santa-ship.ts`). "Own ship" switches it off. Such a
-      run of Survival is a test: no high score, no saved game, no badges, no
-      mark for the skill, and the tester's own run stays as it is. Its play time
-      counts for the surveys, and a problem report names the level.
+- [x] 9. **Ship level for testers** (v0.121.0, owner). After 6 hours of play as
+      a tester, told by one email, a tester sets the ship in the hangar to a
+      level from 1 to 10, and every part and weapon takes it, by the rule of
+      the Santa ship (`santa-ship.ts`). "Own ship" switches it off. Such a run
+      of Survival is a test: no high score, no saved game, no badges, no mark
+      for the skill, and the tester's own run stays as it is. Its play time
+      counts for the surveys, and a problem report names the level. Staff tools
+      show how far each level comes, beside the testers' own ships.
 - [x] 10. **Profiles in Staff tools** (owner, 2026-12-28). On the page of a player
       "View profile" shows what other players see. "View full profile", for
       admins only, shows everything whatever the player chose; each look is in
       the staff log and the privacy notice says so.
+- [x] 12. **Pictures from testers** (v0.121.0, owner). Applicants agree to send
+      screenshots and recordings when asked. Each survey wishes for two, and each
+      tester has a folder on Google Drive, shared by the owner by hand.
+- [x] 13. **Play recordings for the AI player** (v0.122.0, owner). The surveys at
+      12 and 48 hours ask for 5 minutes or a few levels of play. A tester saves
+      them as a small file of the controls in the pause window or at the end of
+      a run; `scripts/export-play.ts` turns the files into training data
+      (`docs/training-bridge.md`). Staff can save their own play too.
+- [x] 14. **Mini bosses** (v0.123.0, owner, 2026-12-28). Ten levels of the
+      campaign are fights with one or two small bosses with one random skill
+      each, a target that moves between the two, and a reward at the start of
+      the next level (`docs/game-design-spec.md`, Section 11.6).
+- [x] 15. **Mini bosses in Survival** (v0.124.0, owner, 2026-12-29). Every fifth
+      level without a big boss, from 80. Each boss with each skill has its own
+      measured threat; the score of the player decides which and how many come
+      (`docs/game-design-spec.md`, Section 13.0).
+- [x] 16. **Useful items in the score of the player** (v0.125.0, owner,
+      2026-12-29). Weight 0.3; items the ship cannot use, Azure Bombs and what a
+      clear sweeps in do not count. A slider in the staff panel.
 - [ ] 11. **Call for testers.** The owner posts it on Reddit and Discord.
 
 Steps 1 to 4 and the first survey come before the call; the rest can follow while

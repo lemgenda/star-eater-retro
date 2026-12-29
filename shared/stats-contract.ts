@@ -7,6 +7,7 @@
 import * as z from 'zod';
 import achievementsJson from '../data/achievements.json' with { type: 'json' };
 import { gameModeSchema } from './leaderboard-contract.ts';
+import { TEST_SHIP_COUNTS, TEST_SHIPS, testShipKey } from './test-ships.ts';
 
 /** What can destroy an enemy; the single list for the game's kill events and the stat keys. */
 export const KILL_CAUSES = ['starPower', 'purpleStar', 'ionPulse', 'shield', 'starBlaster', 'noseBeam'] as const;
@@ -52,6 +53,8 @@ const STAT_FAMILIES: readonly StatFamily[] = [
     { key: `${mode}.removed`, rate: 10, named: true },
   ]),
   { key: 'endless.perks', rate: 1, named: true },
+  // Survival of beta testers by the level of their ship.
+  ...TEST_SHIPS.flatMap((level) => TEST_SHIP_COUNTS.map((count) => ({ key: testShipKey(level, count), rate: 1, named: false }))),
 ];
 
 /** The per-mode stat key of a collectable event (`spawns`, `pickups`, `expired` or `removed`). */
@@ -126,8 +129,9 @@ export type Streak = z.infer<typeof streakSchema>;
 const earnedSchema = z.object({ id: z.string(), earnedAt: z.int(), showcased: z.boolean() });
 export type Earned = z.infer<typeof earnedSchema>;
 
-/** POST /me/stats answers the achievements this report earned. */
-export const statsReportResultSchema = z.object({ earned: z.array(z.string()) });
+/** POST /me/stats answers the achievements this report earned, and whether the test ships of a tester are open. */
+export const statsReportResultSchema = z.object({ earned: z.array(z.string()), testShips: z.boolean().default(false) });
+export type StatsReportResult = z.infer<typeof statsReportResultSchema>;
 
 /** GET /me/stats: the account's own statistics page. */
 export const myStatsSchema = z.object({

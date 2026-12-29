@@ -250,7 +250,7 @@
           <button type="button" role="tab" id="start-tab-map" aria-controls="start-map" aria-selected="false" data-i18n="map.heading">Campaign map</button>
         </div>
         <div class="start-page" id="start-pilot" role="tabpanel" aria-labelledby="start-tab-pilot" tabindex="0">
-          <p itemprop="description" data-i18n="intro.body">Collect 10 Gold Stars to clear each level. Every 15th level is a boss. Beat a boss to unlock a power-up.</p>
+          <p itemprop="description" data-i18n="intro.body">Collect 10 Gold Stars to clear each level. Every 15th level is a boss, with mini bosses in between. Beat a boss to unlock a power-up.</p>
           <p class="start-name">
             <label for="intro-name" data-i18n="intro.name">Pilot name</label>
             <input id="intro-name" name="name" type="text" maxlength="12" autocomplete="off" aria-describedby="intro-name-hint" spellcheck="false">
@@ -412,7 +412,6 @@
               <button type="submit" class="holo-button is-main" value="resume" autofocus data-i18n="pause.resume">Resume</button>
               <button type="button" class="holo-button" id="pause-save" hidden><span data-i18n="slots.saveButton">Save game</span> <small id="pause-tokens"></small></button>
               <button type="button" class="holo-button" id="pause-settings" data-i18n="intro.settings">Settings</button>
-              <button type="button" class="holo-button" id="pause-report" hidden data-i18n="pause.report">Report a problem</button>
               <button type="submit" class="holo-button" value="quit" data-i18n="pause.quit">Quit to title</button>
             </div>
             <div class="holo-side">
@@ -422,6 +421,10 @@
                 <label for="pause-muted" data-i18n="settings.muted">Mute all sound</label>
                 <input id="pause-muted" name="muted" type="checkbox">
               </p>
+              <div class="pause-tests">
+                <button type="button" class="holo-button" id="pause-report" hidden data-i18n="pause.report">Report a problem</button>
+                <button type="button" class="holo-button" id="pause-recording" hidden data-i18n="recording.save">Save play recording</button>
+              </div>
               <p id="pause-saved" role="status"></p>
             </div>
           </div>
@@ -451,6 +454,7 @@
               <textarea id="report-text" name="text" rows="4" required aria-describedby="report-where"></textarea>
             </p>
             <p class="holo-note" id="report-where"></p>
+            <div id="report-pictures"></div>
             <p id="report-status" role="status"></p>
           </div>
           <div class="holo-foot">
@@ -487,6 +491,7 @@
           <div class="holo-body">
             <p data-i18n="survey.intro">You have played for a while as a beta tester. Your answers help us most now.</p>
             <div id="survey-questions"></div>
+            <div id="survey-pictures"></div>
             <p class="form-error" id="survey-status" role="alert"></p>
           </div>
           <div class="holo-foot">
@@ -545,6 +550,7 @@
             <dl class="holo-line" id="over-summary" hidden></dl>
           </div>
           <div class="holo-foot">
+            <button type="button" class="holo-button" id="over-recording" hidden data-i18n="recording.save">Save play recording</button>
             <button type="submit" class="holo-button" value="finish" id="over-finish" data-i18n="over.back">Back to the cockpit</button>
             <button type="submit" class="holo-button is-main" value="again" id="over-again" data-i18n="over.again">Play again</button>
             <button type="submit" value="continue" class="holo-button is-main" id="over-continue" hidden>Continue</button>
@@ -593,6 +599,7 @@
         <div class="holo-tabs" role="tablist" aria-orientation="vertical" aria-labelledby="scores-title">
           <button type="button" role="tab" id="tab-campaign" aria-controls="scores-panel" aria-selected="true" data-board="campaign" autofocus data-i18n="scores.campaign">Campaign</button>
           <button type="button" role="tab" id="tab-endless" aria-controls="scores-panel" aria-selected="false" tabindex="-1" data-board="endless" data-i18n="scores.endless">Survival</button>
+          <button type="button" role="tab" id="tab-newcomer" aria-controls="scores-panel" aria-selected="false" tabindex="-1" data-board="newcomer" data-i18n="scores.newcomer">New pilots</button>
           <button type="button" role="tab" id="tab-weekly" aria-controls="scores-panel" aria-selected="false" tabindex="-1" data-board="weekly" data-i18n="scores.weekly">Weekly</button>
           <button type="button" role="tab" id="tab-assist" aria-controls="scores-panel" aria-selected="false" tabindex="-1" data-board="assist" data-i18n="scores.assist">Assist</button>
           <button type="button" role="tab" id="tab-device" aria-controls="scores-panel" aria-selected="false" tabindex="-1" data-board="device" data-i18n="scores.device">This device</button>
@@ -625,7 +632,7 @@
             <div class="hangar-intro" data-entry>
               <p id="hangar-signin" data-i18n="ship.signIn">Sign in to choose the look of your ship and its weapons.</p>
               <h3 data-i18n="hangar.progress.heading">Weapon mastery</h3>
-              <p data-i18n="hangar.note">Weapons grow with use during your Survival run; a new run starts them over, and badges stay. The campaign always uses the starting values.</p>
+              <p data-i18n="hangar.note">Weapons grow with use in the campaign and in Survival together, and what they gain stays. Survival uses the grown values; the campaign always uses the starting values. Practice runs do not count.</p>
               <p id="hangar-summary"></p>
             </div>
             <div id="hangar-tables"></div>
@@ -650,6 +657,13 @@
           <button type="button" class="bay-arrow bay-arrow-left" id="bay-previous" aria-label="Previous ship" data-i18n-label="bay.previousShip"></button>
           <button type="button" class="bay-arrow bay-arrow-right" id="bay-next" aria-label="Next ship" data-i18n-label="bay.nextShip"></button>
           <span class="bay-mark" id="bay-mark" hidden></span>
+          <div class="test-ship" id="test-ship" role="group" aria-labelledby="test-ship-name" hidden>
+            <span class="test-ship-name" id="test-ship-name" data-i18n="testShip.name">Test ship</span>
+            <button type="button" class="test-ship-key" id="test-ship-own" aria-pressed="true" data-i18n="testShip.own">Own</button>
+            <button type="button" class="test-ship-key" id="test-ship-less" aria-label="Lower level" data-i18n-label="testShip.less">&minus;</button>
+            <output id="test-ship-level">Off</output>
+            <button type="button" class="test-ship-key" id="test-ship-more" aria-label="Higher level" data-i18n-label="testShip.more">+</button>
+          </div>
           <div class="music-display" data-size="film">
             <p class="music-label"><span class="music-name"></span><span class="music-tempo"></span></p>
             <canvas class="music-bars" aria-hidden="true"></canvas>
@@ -663,6 +677,7 @@
           </div>
           <dl class="bay-card-rows" id="bay-card-rows"></dl>
           <div class="bay-card-meter" id="bay-card-meter"></div>
+          <p class="bay-card-counts" data-i18n="hangar.counts">Campaign and Survival count together. Practice runs do not.</p>
         </div>
         <div class="bay-panel">
           <h3 class="bay-name"><span class="bay-emblem" aria-hidden="true"></span><span id="bay-ship-name">Hunter</span> <span class="bay-in-use" id="bay-in-use"></span></h3>
@@ -1147,6 +1162,7 @@
                 <option value="open" data-i18n="feedback.open">Open reports</option>
                 <option value="done" data-i18n="feedback.done">Finished reports</option>
                 <option value="team" data-i18n="team.heading">Beta team</option>
+                <option value="ships" data-i18n="testShip.results">Test ships</option>
                 <option value="first-flight" data-i18n="feedback.survey.first-flight">Survey after 1 hour</option>
                 <option value="weapons" data-i18n="feedback.survey.weapons">Survey after 6 hours</option>
                 <option value="bosses" data-i18n="feedback.survey.bosses">Survey after 12 hours</option>
@@ -1164,7 +1180,7 @@
           <form class="holo-form" id="staff-end-form">
           <div class="holo-body">
             <h3 id="staff-end-ask" data-i18n="team.endAsk">End the beta test?</h3>
-            <p data-i18n="team.endWhat">All testers become players again. They keep their rank and the badge Test Pilot. Reports and answers stay without names, and accepted applications are deleted. Download what you need first.</p>
+            <p data-i18n="team.endWhat">All testers become players again. They keep their rank and the badge Test Pilot. Reports and answers stay without names, and accepted applications are deleted. Download what you need first, and delete the folders of the testers in Google Drive afterwards.</p>
             <p class="holo-row">
               <label for="staff-end-confirm" data-i18n="team.endConfirm">End the test; this cannot be undone.</label>
               <input id="staff-end-confirm" name="confirm" type="checkbox" required>
@@ -1182,6 +1198,16 @@
             <h3 id="staff-tester-name">Player</h3>
             <p class="holo-note" id="staff-tester-since"></p>
             <dl class="holo-facts" id="staff-tester-facts"></dl>
+            <form id="staff-folder-form" novalidate>
+              <p class="holo-row">
+                <label for="staff-folder-url" data-i18n="team.folder">Google Drive folder for pictures</label>
+                <input id="staff-folder-url" name="folder" type="url" maxlength="300" autocomplete="off" spellcheck="false" aria-describedby="staff-folder-hint">
+              </p>
+              <p class="holo-note" id="staff-folder-hint" data-i18n="team.folderHint">Share a folder with this tester in Google Drive, then paste its link here. The tester sees it in the game.</p>
+              <p><button type="submit" class="holo-button" data-i18n="team.folderSave">Save the folder</button> <a id="staff-folder-open" data-i18n="team.folderOpen" hidden>Open the folder</a></p>
+              <p id="staff-folder-status" role="status"></p>
+              <p class="form-error" id="staff-folder-error" role="alert"></p>
+            </form>
           </div>
           <div class="holo-foot">
             <button type="button" class="holo-button" data-back="staff-feedback-page" data-i18n="holo.back">Back</button>

@@ -474,8 +474,8 @@ vision deficiency.
 | ------------ | ----- | ---------------------------- | --------------------- |
 | Rammer       | 1-3   | Telegraphed charge (contact) | `enemy-rammer-`       |
 | Shooter      | 4-6   | Burst volley                 | `enemy-shooter-`      |
-| Beam Shooter | 7-10  | Telegraphed beam             | `enemy-beam-shooter-` |
-| Destroyer    | 11-14 | Burst or beam (weighted)     | `enemy-destroyer-`    |
+| Beam Shooter | 8-10  | Telegraphed beam             | `enemy-beam-shooter-` |
+| Destroyer    | 12-14 | Burst or beam (weighted)     | `enemy-destroyer-`    |
 
 Each colour is one act of the campaign (Section 11.1) and introduces all
 four archetypes in the order above. A type's index (1 to 16) is its
@@ -543,8 +543,8 @@ hit removes 10 HP, so 10, 20 and 30 HP mean one, two and three hits.
 | ------- | ----- | --- | --- | ---- | --- | ------------------ | --------- |
 | Teal    | 1-3   | 10  | 90  | 45   | 10  | wander             | current   |
 | Silver  | 4-6   | 20  | 80  | 48   | 12  | alternatingPursuit | lead      |
-| Blue    | 7-10  | 10  | 120 | 45   | 15  | pressurePursuit    | intercept |
-| Pink    | 11-14 | 10  | 140 | 45   | 18  | flank              | intBiased |
+| Blue    | 8-10  | 10  | 120 | 45   | 15  | pressurePursuit    | intercept |
+| Pink    | 12-14 | 10  | 140 | 45   | 18  | flank              | intBiased |
 
 | Variant | Windup | Charge spd | Distance | Steer   | Cooldown |
 | ------- | ------ | ---------- | -------- | ------- | -------- |
@@ -562,8 +562,8 @@ line along the charge direction.
 | ------- | ----- | --- | --- | ---- | --- | ----------- | --------- |
 | Teal    | 16-18 | 10  | 90  | 45   | 25  | strafe      | current   |
 | Silver  | 19-21 | 20  | 75  | 48   | 28  | orbit       | lead      |
-| Blue    | 22-25 | 10  | 110 | 45   | 32  | figureEight | intercept |
-| Pink    | 26-29 | 10  | 130 | 45   | 35  | flank       | intBiased |
+| Blue    | 23-25 | 10  | 110 | 45   | 32  | figureEight | intercept |
+| Pink    | 27-29 | 10  | 130 | 45   | 35  | flank       | intBiased |
 
 | Variant | Band (px) | Shots | Spread | Proj spd | Windup | Cooldown |
 | ------- | --------- | ----- | ------ | -------- | ------ | -------- |
@@ -580,8 +580,8 @@ Projectile: `projectile-burst.svg`, radius 8 px, range 800 px.
 | ------- | ----- | --- | --- | ---- | --- | ----------------- | --------- |
 | Teal    | 31-33 | 10  | 70  | 45   | 40  | strafe            | current   |
 | Silver  | 34-36 | 20  | 60  | 48   | 45  | blindSpot         | lead      |
-| Blue    | 37-40 | 10  | 90  | 45   | 50  | interceptPosition | intercept |
-| Pink    | 41-44 | 10  | 110 | 45   | 55  | flank             | intBiased |
+| Blue    | 38-40 | 10  | 90  | 45   | 50  | interceptPosition | intercept |
+| Pink    | 42-44 | 10  | 110 | 45   | 55  | flank             | intBiased |
 
 | Variant | Band (px) | Telegraph | Active | Sweep  | Track  | Cooldown |
 | ------- | --------- | --------- | ------ | ------ | ------ | -------- |
@@ -600,8 +600,8 @@ others track the player at the listed angular speed (Section 15, F3).
 | ------- | ----- | --- | --- | ---- | --- | ----------------- | ------- |
 | Teal    | 46-48 | 20  | 50  | 53   | 60  | pressurePursuit   | 70      |
 | Silver  | 49-51 | 30  | 40  | 56   | 65  | blindSpot         | 60      |
-| Blue    | 52-55 | 20  | 65  | 53   | 70  | interceptPosition | 40      |
-| Pink    | 56-59 | 20  | 90  | 53   | 75  | flank             | 30      |
+| Blue    | 53-55 | 20  | 65  | 53   | 70  | interceptPosition | 40      |
+| Pink    | 57-59 | 20  | 90  | 53   | 75  | flank             | 30      |
 
 A Destroyer uses the burst and beam parameters of the Shooter and Beam
 Shooter of the same variant, with one shared cooldown: Teal 3.6 s, Silver
@@ -664,23 +664,23 @@ which the tiers leave a gap or overlap outside the boss levels (v0.32.0).
 | ------ | -------- | ---------------- | ---------------- | ------ | ---- |
 | 1-3    | 1 Teal   | Teal Rammer      | 3, 6, 10         | 2      |      |
 | 4-6    | 1 Teal   | Teal Shooter     | 3, 6, 10         | 2      |      |
-| 7-10   | 1 Teal   | Teal Beam        | 3, 4, 6, 10      | 2      |      |
-| 11-14  | 1 Teal   | Teal Destroyer   | 3, 4, 6, 10      | 3      |      |
+| 8-10   | 1 Teal   | Teal Beam        | 3, 6, 10         | 2      |      |
+| 12-14  | 1 Teal   | Teal Destroyer   | 3, 6, 10         | 3      |      |
 | 15     | Boss     | -                | -                | 1      | B1   |
 | 16-18  | 2 Silver | Silver Rammer    | 3, 6, 10         | 2      |      |
 | 19-21  | 2 Silver | Silver Shooter   | 3, 6, 10         | 3      |      |
-| 22-25  | 2 Silver | Silver Beam      | 3, 4, 6, 10      | 3      |      |
-| 26-29  | 2 Silver | Silver Destroyer | 3, 4, 6, 10      | 3      |      |
+| 23-25  | 2 Silver | Silver Beam      | 3, 6, 10         | 3      |      |
+| 27-29  | 2 Silver | Silver Destroyer | 3, 6, 10         | 3      |      |
 | 30     | Boss     | -                | -                | 1      | B2   |
 | 31-33  | 3 Blue   | Blue Rammer      | 3, 6, 10         | 3      |      |
 | 34-36  | 3 Blue   | Blue Shooter     | 3, 6, 10         | 3      |      |
-| 37-40  | 3 Blue   | Blue Beam        | 3, 4, 6, 10      | 3      |      |
-| 41-44  | 3 Blue   | Blue Destroyer   | 3, 4, 6, 10      | 4      |      |
+| 38-40  | 3 Blue   | Blue Beam        | 3, 6, 10         | 3      |      |
+| 42-44  | 3 Blue   | Blue Destroyer   | 3, 6, 10         | 4      |      |
 | 45     | Boss     | -                | -                | 1      | B3   |
 | 46-48  | 4 Pink   | Pink Rammer      | 3, 6, 10         | 3      |      |
 | 49-51  | 4 Pink   | Pink Shooter     | 3, 6, 10         | 4      |      |
-| 52-55  | 4 Pink   | Pink Beam        | 3, 4, 5, 7       | 3      |      |
-| 56-59  | 4 Pink   | Pink Destroyer   | 3, 4, 6, 8       | 3      |      |
+| 53-55  | 4 Pink   | Pink Beam        | 3, 5, 7          | 3      |      |
+| 57-59  | 4 Pink   | Pink Destroyer   | 3, 6, 8          | 3      |      |
 | 60     | Boss     | -                | -                | 1      | B4   |
 | 61-74  | Mixed    | Types 5-16       | See 11.3         | 4      |      |
 | 75     | Boss     | -                | -                | 1      | B5   |
@@ -701,7 +701,8 @@ of Teal Shooter, Teal Beam, Teal Destroyer or Silver Rammer.
 
 ### 11.3 Levels 61 to 74
 
-Counts: 6, 7, 8, 9, 10, 11, 12, 12, 13, 13, 14, 14, 15, 16.
+Counts: 6, 7, 8, 9, 10, 11, 12, 13, 14, 14, 15, 16
+(levels 66 and 71 are mini bosses).
 
 Type weights shift from lower to higher tiers across the band. For level
 `L`, let `t = (L - 61) / 13` (0 to 1). Weight per type `k` in 5..16
@@ -760,6 +761,50 @@ counts while the player has saved no settings. When it does not start within
 - "Cut scenes" in Settings (on at first) and Reduce motion switch them off. Then,
   and when a film does not start within 2.5 s, the short boss scenes of the
   phases above show as before.
+
+### 11.6 Mini bosses of the campaign
+
+Ten levels are small boss fights (owner, 2026-12-28; v0.123.0), so that every
+stretch of ordinary levels is three long. Numbers: `data/mini-bosses.json`
+(schema in `js/modules/config/mini-boss-schema.ts`). The first of a kind comes
+alone, the second as a pair.
+
+| Level | Mini boss          | Bombs | Points | The next level starts with  |
+| ----- | ------------------ | ----- | ------ | --------------------------- |
+| 7     | 1 Meteor Commander | 8     | 130    | Star Power 10 s             |
+| 11    | 2 Meteor Commander | 6     | 85     | 2 Purple Stars, 15 s apart  |
+| 22    | 1 Skull Reaper     | 12    | 280    | Star Power 10 s, Green Star |
+| 26    | 2 Skull Reaper     | 9     | 160    | Shield, that level only     |
+| 37    | 1 The Machine      | 14    | 430    | Star Power 15 s             |
+| 41    | 2 The Machine      | 10    | 235    | Ion Pulse, that level only  |
+| 52    | 1 Biohazard Titan  | 16    | 580    | Red Rocket                  |
+| 56    | 2 Biohazard Titan  | 12    | 310    | Extended Power, that level  |
+| 66    | 1 Cosmic Horror    | 20    | 720    | StarBlaster, full magazine  |
+| 71    | 2 Cosmic Horror    | 15    | 385    | Red Rocket, full magazine   |
+
+Bombs and points are for each boss.
+
+- **The fight** is that of Section 12: no Gold Stars, Azure Bombs do the damage.
+  A mini boss is 60 % of the size of its boss, has no phases, no weak moment and
+  no last stand, and there are no films. A short card names it and its skill.
+- **One skill each**, drawn at random with the seed of the run. A pair has two
+  different ones, and neither is the skill of the single mini boss before it.
+  Mini Cosmic Horrors do not get `realityWarp`, `blackHole` or `summon`. The
+  pace is that of phase 1 for the first two bosses, phase 2 for the next two
+  and phase 3 for the last (`phase`).
+- **Taking turns.** The two of a pair never use their skills at the same time,
+  and 1.5 s pass between them. When their ways cross, one flies around the
+  other.
+- **The target mark.** Of a pair only the marked one takes damage, from every
+  source. The mark is drawn again every 10 s and may stay where it is. A dashed
+  ring shows the next one for the last second. When one falls, the other keeps
+  the mark.
+- **Rewards** come when play starts on the next level. A power that is lent goes
+  away with that level; its boss still unlocks it for good. A saved run keeps
+  the reward of the level it starts on.
+- They do not count as boss victories for achievements and statistics, drop no
+  Red Rocket of their own, and give the points of the enemies they replace.
+- The campaign is saved after them as after a boss (`docs/accounts-design.md`).
 
 ## 12. Bosses
 
@@ -943,6 +988,58 @@ Mini-bosses every 15 levels (90, 105, 120, ...):
   survives 10 enemy bullets up to sector 50, 7 at sector 100, and 3 boss
   contacts at sector 1 (the guards in `tests/unit/balance.test.ts`).
 
+### 13.0 Mini boss levels of Survival
+
+Every fifth level that has no big boss (80, 85, 95, 100, 110, 115, 125, ...) is
+"Who's the boss" with mini bosses (owner, 2026-12-29; v0.124.0). They are those
+of Section 11.6: 60 % of the size, one skill, no phases, no film, and only the
+marked one takes damage. Numbers: `survival` in `data/mini-bosses.json`.
+
+- **Which and how many** is chosen as for the big bosses of Section 13.4: the
+  score of the player places the wanted threat between the weakest and the
+  strongest possible group, and one of the three closest groups comes. A boss
+  can come twice with different skills. At most one until level 85, two from
+  95, three from 140, four from 185, five from 230 (`counts`).
+- **Threat** of each boss with each skill (`threat`), measured on level 90 in 14
+  fights each with a quick and a slow (0.25 s) test pilot that shoot and take
+  bombs with a new ship, which has no beam yet: 0.375 times the square root of
+  the mean damage taken, the scale that fits the big bosses flown in the same
+  way.
+
+| Boss             | Skill            | Threat |
+| ---------------- | ---------------- | ------ |
+| Meteor Commander | `meteorSpread`   | 6.1    |
+| Meteor Commander | `orbitalStrike`  | 5.0    |
+| Meteor Commander | `bigMeteor`      | 4.0    |
+| Skull Reaper     | `skullBarrage`   | 7.1    |
+| Skull Reaper     | `reaperSweep`    | 6.9    |
+| Skull Reaper     | `deathSpiral`    | 9.8    |
+| The Machine      | `rotatingLasers` | 7.4    |
+| The Machine      | `missileBarrage` | 7.9    |
+| The Machine      | `laserGrid`      | 7.0    |
+| Biohazard Titan  | `summon`         | 9.0    |
+| Biohazard Titan  | `toxicClouds`    | 7.6    |
+| Biohazard Titan  | `acidRain`       | 8.1    |
+| Cosmic Horror    | `tentacleWhip`   | 7.1    |
+| Cosmic Horror    | `cosmicRay`      | 9.0    |
+| Cosmic Horror    | `voidBlast`      | 7.1    |
+| Cosmic Horror    | `meteorSpread`   | 7.7    |
+| Cosmic Horror    | `skullBarrage`   | 7.6    |
+
+- **Hull:** 60 % of that of the big boss on a boss level. StarBlaster, beam, Ion
+  Pulse and Star Power damage it, as they do every boss of Survival; an Azure
+  Bomb is extra and removes as much as from the big boss.
+- **Taking turns:** at most half of them, rounded up, use their skills at once,
+  and 1.5 s pass between two starts.
+- **Escorts** come as on boss levels, from 165.
+- **Points:** 100 for each point of threat (`pointsPerThreat`), so 400 to 980.
+  A Welding Set or a Bullet Pack is left as after a big boss.
+- **The next level starts with**, in turn: Star Power for 10 s, two Purple Stars
+  15 s apart, a full magazine (`rewards`).
+- No checkpoint and no perk; no boss victory for achievements and statistics.
+- Without levels that follow the player (`active` off) and in Santa Adventure
+  they do not come.
+
 ### 13.1 Survival checkpoints
 
 The campaign (levels 1 to 75) has no continues: Game Over ends the run.
@@ -977,9 +1074,9 @@ Its goal grows with the level and has no upper limit
 | (its waves)       | Enemies in a wave        | 6        | 1 every 10 levels |
 | Who's the boss    | Every boss of the level  | -        | see above         |
 
-- Level 76 is always "Kill 'em all", and every boss level is "Who's the
-  boss". Other levels draw one of the first four, never the one of the level
-  before. No level ends by a time limit any more, except "Stayin' alive".
+- Level 76 is always "Kill 'em all", and every boss level, big or mini, is
+  "Who's the boss". Other levels draw one of the first four, never the one of
+  the level before. No level ends by a time limit any more, except "Stayin' alive".
 - "Hunt 'em down" fills 35 % of the enemy places with its target, and at least
   one; other kills give score but do not count.
 - "Keep 'em coming" sends the next wave when the last one is destroyed and a
@@ -1002,8 +1099,14 @@ The numbers are `data/difficulty.json`.
   with each phase, so all their shares except the hull are set by hand.
 - **Score of the player** runs from 0 to 1: how far the ship is upgraded, the
   levels cleared, and the form. Each cleared level moves the form by 0.4 toward
-  its own mark, made of kills against hull lost, accuracy and hull kept. The
-  accuracy of a beam is the share of its time on a target.
+  its own mark, made of kills against hull lost, accuracy, hull kept and useful
+  items picked up. The accuracy of a beam is the share of its time on a target.
+- **Useful items** count little (weight 0.3; owner, 2026-12-29; v0.125.0): the
+  share picked up before they vanish. An item the ship cannot use at that
+  moment, such as a bullet with a full magazine, does not count; nor does an
+  Azure Bomb, as shooting a boss is as good, nor what a clear sweeps in.
+- A run starts with a form of 0.5. Before the player has finished the campaign
+  it starts at 0.25, so the first levels are easier (`pilot.newcomerStart`).
 - The form is saved with the run; an older save starts at 0.5. Campaign and
   Santa Adventure do not move it. A lost level counts too, once the player
   continues.
@@ -1065,7 +1168,8 @@ check scores with the game's own rules. The game talks to it only through
 | ----------- | ------------------------------------------ | ----------- |
 | Campaign    | Best runs, ranked by score                 | Top 100     |
 | Survival    | Survival runs, ranked by score             | Top 100     |
-| Weekly      | Campaign and Survival, Monday 00:00 UTC on | Top 10 each |
+| New pilots  | Survival before the campaign is finished   | Top 100     |
+| Weekly      | The three above, Monday 00:00 UTC on       | Top 10 each |
 | Assist      | Assist-mode runs, Campaign and Survival    | Top 100     |
 | This device | Local top 10, any mode                     | Top 10      |
 
@@ -1085,8 +1189,8 @@ the Assist boards and never compete with unassisted runs.
    launch while their ticket is valid (24 h).
 4. The top bar shows the global best score and, on the tag of their rank, its
    holder; the device best is the fallback when offline.
-5. The High scores window has a page each for: Campaign, Survival, Weekly,
-   Assist, This device.
+5. The High scores window has a page each for: Campaign, Survival, New
+   pilots, Weekly, Assist, This device.
 
 #### Fair play rules (server side)
 
@@ -1605,24 +1709,26 @@ requirement), **project** (a rule of `CLAUDE.md` or `.claude/rules/`) or
 Built in v0.42.0 (Stage 3) except the run components (Stage 4) and the
 Alien Laser (Stage 6): see the notes at the end of this section.
 
-- A player has at most one Survival run. It holds the run's components,
-  capacities, unlocks, perks, mastery counters and checkpoint, and lives
-  in the Survival autosave slot on the server (owner, D-02).
+- A player has at most one Survival run. It holds the level, score, perks
+  and checkpoint, and lives in the Survival autosave slot on the server
+  (owner, D-02). Upgrades belong to the player (D-15).
 - Continue and checkpoint continue resume it without limit, as today.
   Manual save slots hold snapshots of the same run; loading one replaces
   the run state and never creates a second run.
 - Starting a new run is a separate action behind a confirmation dialog
-  (EN and HR). It names what is reset (upgrades, capacities, unlocks,
-  perks, mastery) and what is kept (badges, achievements, statistics,
-  scores). Buttons "Start new run" and "Cancel"; Cancel has the focus.
-- Weapon mastery counters belong to the run and reset with it (owner,
-  D-03). Earned badges stay on the account. The hangar's persistent
-  counters, ship upgrades and capacities are retired, behind one data
-  switch so the owner can revert D-03.
+  (EN and HR). It names what is given up (level, score, perks) and what is
+  kept (upgrades, mastery, badges, achievements, statistics, scores).
+  Buttons "Start new run" and "Cancel"; Cancel has the focus.
+- Upgrades last for good (owner, 2026-12-28, D-15, in place of D-03): weapon
+  mastery, ship components, capacities, hull and the Alien Laser. Uses in the
+  campaign and in Survival count together. They are kept when a level is
+  cleared, lost or left, also halfway, so playing a level again to grow
+  stronger is a strategy the rules allow. The campaign counts uses but keeps
+  its starting values. Practice runs and Santa Adventure count nothing.
 - The campaign keeps lives and has no components. Its ship shows the
   base variation of every layer (owner, D-13, A-04).
 - The Alien Laser unlock (Section 20.5) counts Structural Integrity
-  levels of the current run (A-02, follows from D-02).
+  levels (A-02).
 
 Implementation notes (v0.42.0):
 
@@ -1631,15 +1737,17 @@ Implementation notes (v0.42.0):
   `auto-endless` slot for accounts that have it. Continuing it
   restores it as a new ranked run that counts one continue, as loading
   a save already did.
-- `run.resetMastery` in `data/endless.json` is the D-03 switch. While it
-  is on, every run (the campaign too) starts its counters, capacities
-  and ship upgrades from zero, with every badge earned so far, and only
-  badges reach the hangar profile. The profile keeps its older values
-  for compatibility: the cloud merge still reads them and never lowers
-  them.
-- The first Survival run on a device without a stored run starts from
-  the hangar's older values, so no player loses progress the day this
-  ships. A confirmed new run starts from zero.
+- Since v0.120.0 the hangar profile (`star-eater:v1:hangar`) holds every
+  upgrade: counters, badges, capacities, hull, component levels and the Alien
+  Laser. It takes the larger value at every cleared level, boss, badge, pause,
+  end of a run and exit, and `POST /me/progress` merges it into the account
+  after a cleared or lost level and on the start screen. A save restores its
+  level with the upgrades of today. Upgrades of a run stored before v0.120.0
+  join the profile when the game starts.
+- A device keeps the progress of each account apart
+  (`star-eater:v1:progress-owner`).
+- A stored run that goes on sends its play time with `POST /runs`; the server
+  credits as much as the player's earlier Survival tickets prove.
 - The save format is unchanged: a snapshot already holds capacities,
   ship pools, perks, unlocks and counters. Component levels join it,
   with a format bump and migration, in Stage 4.
@@ -1730,7 +1838,7 @@ Implementation notes (v0.43.0, Stage 4):
   data whose Ammo Magazine and Energy Cell maximums differ from
   `data/arsenal.json` or whose Structural Integrity range differs from
   the hull's start and maximum (`hull.max` is now 1,000). Levels are
-  `run.components`, run state of the one Survival run
+  `run.components`, kept in the hangar profile since v0.120.0
   (`js/modules/endless/components.ts`).
 - Decimal rarity: `rarityTiming` in `shared/rarity.ts`,
   with the P-10 fit as `collectables.rarityFit` in `data/game.json`.
@@ -2116,8 +2224,8 @@ rule; then it goes back to the owner.
 | Id   | Decision                                                      |
 | ---- | ------------------------------------------------------------- |
 | D-01 | Retro 8-bit pixel art is the default style                    |
-| D-02 | One Survival run per player; a new run resets everything      |
-| D-03 | Mastery belongs to that run and resets with it                |
+| D-02 | One Survival run per player; upgrades outlive it since D-15   |
+| D-03 | Replaced by D-15 (mastery belonged to the run)                |
 | D-04 | Keep the timed Shield power-up (Q)                            |
 | D-05 | "Armour Plating"; every hit costs at least 1                  |
 | D-06 | Fit today's rarity table and interpolate decimals             |
@@ -2129,5 +2237,6 @@ rule; then it goes back to the owner.
 | D-12 | Missing numbers proposed in Stage 1 for owner approval        |
 | D-13 | Campaign shows the base variation of every layer              |
 | D-14 | Style saved on the device and in the profile, checked by tier |
+| D-15 | Upgrades last for good; campaign and Survival count together  |
 | D-15 | Shots keep a fixed shape and a light core; glow in decal      |
 | D-16 | Art briefs written here; the owner supplies or licenses art   |

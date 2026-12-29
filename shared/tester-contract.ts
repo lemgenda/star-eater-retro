@@ -8,6 +8,8 @@ import bossesJson from '../data/bosses.json' with { type: 'json' };
 import progressionJson from '../data/progression.json' with { type: 'json' };
 import { BETA_SKILL_MAX } from './beta-contract.ts';
 import { gameModeSchema } from './leaderboard-contract.ts';
+import { uploadsUrlSchema } from './uploads-url.ts';
+import { OWN_SHIP, TEST_SHIP_COUNTS, TEST_SHIP_MAX, type TestShipCount } from './test-ships.ts';
 import { VISUAL_STYLE_IDS } from './visual-styles.ts';
 
 /** The answer to anything sent here. */
@@ -30,6 +32,8 @@ const reportPlaceSchema = z.object({
   score: z.int().min(0),
   playTimeS: z.int().min(0),
   practice: z.boolean(),
+  /** The level of a test ship; absent with the own ship. */
+  testShip: z.int().min(1).max(TEST_SHIP_MAX).optional(),
   style: z.enum(VISUAL_STYLE_IDS),
   version: z.string().min(1).max(20),
   screen: z.string().regex(/^\d{1,5}x\d{1,5}$/),
@@ -159,8 +163,8 @@ const answerSchema = z.object({ choice: z.string().max(40), text: z.string().tri
 export const surveyAnswersSchema = z.object({ answers: z.record(z.string().max(40), answerSchema) });
 export type SurveyAnswers = z.infer<typeof surveyAnswersSchema>['answers'];
 
-/** GET /me/surveys: the survey to ask now, or none. */
-export const surveyDueSchema = z.object({ due: z.string().nullable() });
+/** GET /me/surveys: the survey to ask now, or none, and the latest one reached, whose pictures are wished for. */
+export const surveyDueSchema = z.object({ due: z.string().nullable(), stage: z.string().nullable().default(null) });
 
 export const surveyOf = (id: string): Survey | null => SURVEYS.find((survey) => survey.id === id) ?? null;
 
@@ -179,6 +183,9 @@ export function fitsSurvey(survey: Survey, answers: SurveyAnswers): boolean {
 /** The first survey reached by the hours played and not yet answered. */
 export const dueSurvey = (playedS: number, answered: ReadonlySet<string>): Survey | null =>
   SURVEYS.find((survey) => playedS >= survey.hours * 3600 && !answered.has(survey.id)) ?? null;
+
+/** The latest survey reached by the hours played. */
+export const stageOf = (playedS: number): Survey | null => SURVEYS.findLast((survey) => playedS >= survey.hours * 3600) ?? null;
 
 /** GET /admin/surveys/:id: how often each choice was picked, and the lines, without names. */
 export const surveyResultsSchema = z.object({
@@ -211,10 +218,16 @@ export function skillOf(form: number | null, level: number | null): number | nul
   return Math.max(1, Math.ceil(form * BETA_SKILL_MAX));
 }
 
+/** POST /admin/testers/:id/uploads: the tester's shared folder; null takes it away. */
+export const testerUploadsSchema = z.object({ url: uploadsUrlSchema.nullable() });
+
+const shipCounts = Object.fromEntries(TEST_SHIP_COUNTS.map((count) => [count, z.int().min(0)])) as Record<TestShipCount, z.ZodInt>;
+
 /** GET /admin/testers: the team, most play time first. */
 export const testerTeamSchema = z.object({
   testers: z.array(
     z.object({
+      id: z.string(),
       nickname: z.string().nullable(),
       since: z.int(),
       playedS: z.int(),
@@ -226,6 +239,9 @@ export const testerTeamSchema = z.object({
       skill: z.int().min(1).max(BETA_SKILL_MAX).nullable(),
       /** What the tester said in the application. */
       claimed: z.int().min(1).max(BETA_SKILL_MAX).nullable(),
+      /** Survival by the ship flown, `OWN_SHIP` first; only ships that were flown. */
+      ships: z.array(z.object({ level: z.int().min(OWN_SHIP).max(TEST_SHIP_MAX), ...shipCounts })).default([]),
+      uploads: uploadsUrlSchema.nullable().default(null),
     }),
   ),
 });

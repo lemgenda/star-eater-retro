@@ -15,6 +15,10 @@ const defaultMeta = (): MetaProgress => ({ endlessUnlocked: false, bestLevel: 0,
 
 export const loadMeta = (storage: StoragePort): MetaProgress => storage.read(STORAGE_KEYS.meta, metaSchema) ?? defaultMeta();
 
+export const resetMeta = (storage: StoragePort): void => {
+  storage.write(STORAGE_KEYS.meta, defaultMeta());
+};
+
 export function updateMeta(storage: StoragePort, patch: { level: number; bosses: number; endless: boolean }): MetaProgress {
   const current = loadMeta(storage);
   const next: MetaProgress = {

@@ -11,8 +11,9 @@ import type { EnemyDef, EnemyTypeId } from '../config/schemas.ts';
 import type { Rng } from '../core/rng.ts';
 import { campaignEnd, endlessPopulation, enemyCount, mostBosses, planLevel, tally } from '../progression/level-planner.ts';
 import type { LevelPlan, LevelPopulation, World } from '../world/types.ts';
-import { chooseBosses, escortCount } from './boss-choice.ts';
+import { chooseBosses, chooseMiniBosses, escortCount } from './boss-choice.ts';
 import { followsPlayer } from './follows-player.ts';
+import { isSurvivalMiniLevel } from './mini-boss-levels.ts';
 import { missionChoice, type MissionRequest } from './missions.ts';
 import { pilotScore } from './pilot-score.ts';
 import { fitToBudget, groupThreat, levelBudget } from './threat-budget.ts';
@@ -27,17 +28,31 @@ function fitGroup(config: GameConfig, rng: Rng, group: readonly EnemyDef[], leve
   return [...fixed, ...fitToBudget(config, rng, group, budget)].map((e) => e.id);
 }
 
+/** The smaller ships beside the bosses of a level. */
+const escorts = (config: GameConfig, rng: Rng, level: number, score: number): LevelPopulation[] =>
+  tally(fitGroup(config, rng, defsOf(config, endlessPopulation(config, rng, escortCount(config, level))), level, score));
+
 export function adaptPlan(config: GameConfig, plan: LevelPlan, rng: Rng, score: number): LevelPlan {
   const { mission, level } = plan;
   if (mission === null) return plan;
+  if (isSurvivalMiniLevel(config, level)) {
+    const minis = chooseMiniBosses(config, rng, level, score);
+    return {
+      ...plan,
+      kind: 'miniBoss',
+      bosses: minis.map((m) => m.boss),
+      skills: minis.map((m) => m.skill),
+      population: escorts(config, rng, level, score),
+      mission: { id: 'bosses', goal: minis.length },
+    };
+  }
   if (plan.kind === 'endlessBoss') {
     // At first every boss comes once, alone and in the usual order.
     const { miniBossFirst, miniBossEvery } = config.progression.endless;
     const next = config.bossOrder[(level - miniBossFirst) / miniBossEvery];
     if (next !== undefined) return { ...plan, bosses: [next.id], mission: { id: 'bosses', goal: 1 } };
     const bosses = chooseBosses(config, rng, mostBosses(config, level), score).map((b) => b.id);
-    const escorts = defsOf(config, endlessPopulation(config, rng, escortCount(config, level)));
-    return { ...plan, bosses, population: tally(fitGroup(config, rng, escorts, level, score)), mission: { id: 'bosses', goal: bosses.length } };
+    return { ...plan, bosses, population: escorts(config, rng, level, score), mission: { id: 'bosses', goal: bosses.length } };
   }
   const drawn = defsOf(config, plan.population);
   const target = mission.id === 'hunt' ? mission.target : null;

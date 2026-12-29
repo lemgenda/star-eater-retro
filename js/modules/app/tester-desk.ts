@@ -5,6 +5,7 @@ import type { VisualStyleId } from '../../../shared/visual-styles.ts';
 import type { ApiTransport } from '../accounts/api-transport.ts';
 import { TesterApi } from '../accounts/tester-api.ts';
 import type { ModalController } from '../ui/modal-controller.ts';
+import { pictureWishes } from '../ui/picture-wishes.ts';
 import { ReportWindow } from '../ui/report-window.ts';
 import { SurveyWindow } from '../ui/survey-window.ts';
 import type { GameSession } from './game-session.ts';
@@ -30,8 +31,9 @@ export class TesterDesk {
   constructor(options: TesterDeskOptions) {
     const api = options.transport === null ? null : new TesterApi(options.transport);
     const shared = { modals: options.modals, api: () => (options.account()?.role === 'tester' ? api : null) };
-    this.#reports = new ReportWindow({ ...shared, place: () => placeOf(options) });
-    this.#surveys = new SurveyWindow({ ...shared, intro: options.intro });
+    const folder = (): string | null => options.account()?.uploads ?? null;
+    this.#reports = new ReportWindow({ ...shared, place: () => placeOf(options), wishes: () => pictureWishes(api?.stage ?? null, folder()) });
+    this.#surveys = new SurveyWindow({ ...shared, intro: options.intro, folder });
   }
 
   /** The pause window opens. */
@@ -55,6 +57,7 @@ function placeOf({ session, style, santa }: TesterDeskOptions): ReportPlace | nu
     score: Math.round(run.score),
     playTimeS: Math.floor(run.playTime),
     practice: session.practice,
+    ...(run.testShip === null ? {} : { testShip: run.testShip }),
     style: style(),
     version: GAME_VERSION,
     screen: `${String(window.innerWidth)}x${String(window.innerHeight)}`,

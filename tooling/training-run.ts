@@ -11,8 +11,9 @@ import type { GameConfig } from '../js/modules/config/game-config.ts';
 import { STEP } from '../js/modules/core/game-loop.ts';
 import { choosePerk } from '../js/modules/endless/perks.ts';
 import { startRun, stepWorld } from '../js/modules/simulation/simulation.ts';
-import type { GameMode, World } from '../js/modules/world/types.ts';
+import type { GameMode, InputSnapshot, World } from '../js/modules/world/types.ts';
 import { practiceStart } from '../js/modules/world/world.ts';
+import { onLevelWon } from '../js/modules/progression/level-end.ts';
 
 interface Rewards {
   readonly survive: number;
@@ -45,6 +46,12 @@ const JUMP = 0.1;
 /** Hugging a wall, pushing on into it, and steering away from it. */
 const WALL = { from: 0.85, near: -0.08, pushing: -0.02, leaving: 0.015 } as const;
 
+/** What one step earned. */
+interface Outcome {
+  readonly reward: number;
+  readonly terminated: boolean;
+}
+
 export interface EpisodeOptions {
   readonly seed: number;
   readonly role?: string | undefined;
@@ -54,9 +61,7 @@ export interface EpisodeOptions {
   readonly maxSteps?: number | undefined;
 }
 
-export interface StepResult extends AgentObservation {
-  readonly reward: number;
-  readonly terminated: boolean;
+export interface StepResult extends AgentObservation, Outcome {
   readonly truncated: boolean;
   readonly info: {
     readonly score: number;
@@ -100,11 +105,12 @@ export class TrainingRun {
   #over = false;
   #victory = false;
 
-  constructor(config: GameConfig, options: EpisodeOptions) {
+  /** `world` is a run that somebody else began, such as the recorded one of a player. */
+  constructor(config: GameConfig, options: EpisodeOptions, world?: World) {
     const role = roleOf(options.role);
     this.#rewards = ROLE_REWARDS[role];
     this.#maxSteps = options.maxSteps ?? EPISODE_TICKS;
-    this.#world = newWorld(config, role, options);
+    this.#world = world ?? newWorld(config, role, options);
     this.#listen();
   }
 
@@ -112,23 +118,28 @@ export class TrainingRun {
     return extractWorldObservation(this.#world);
   }
 
-  step(action: AgentAction): StepResult {
-    const world = this.#world;
+  /** One step with the controls of a player, whose `action` the model would call it; the player chooses the perks. */
+  play(input: InputSnapshot, action: AgentAction): Outcome {
     this.#reward = this.#rewards.survive;
     this.#hits = 0;
     if (!this.#over) {
       const before = this.#starDistance();
-      stepWorld(world, agentActionToSnapshot(action), STEP);
-      this.#choosePerk();
+      stepWorld(this.#world, input, STEP);
       if (this.#hits > 0) this.#reward += this.#rewards.hit;
       this.#reward += this.#position(action) + this.#approach(before);
     }
     this.#steps += 1;
+    return { reward: this.#reward, terminated: this.#over };
+  }
+
+  step(action: AgentAction): StepResult {
+    const world = this.#world;
+    const outcome = this.play(agentActionToSnapshot(action), action);
+    if (!outcome.terminated) this.#choosePerk();
     const { run } = world;
     return {
       ...this.observe(),
-      reward: this.#reward,
-      terminated: this.#over,
+      ...outcome,
       truncated: this.#steps >= this.#maxSteps,
       info: {
         score: run.score,
@@ -187,7 +198,7 @@ export class TrainingRun {
     events.on('powerup:changed', (e) => {
       if (e.id === 'shield' && e.status === 'active') this.#reward += rw.shieldUse;
     });
-    events.on('level:cleared', () => {
+    onLevelWon(events, () => {
       this.#reward += LEVEL_CLEARED;
     });
     events.on('wave:cleared', () => {

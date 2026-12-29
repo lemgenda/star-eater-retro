@@ -144,7 +144,7 @@ describe('stat tracker', () => {
     w.events.enqueue('player:damaged', { amount: 12.5, shield: 0, hull: 80, source: 'beam' });
     w.events.enqueue('player:hit', { livesLeft: 2, source: 'beam', hullDestroyed: false });
     w.events.enqueue('level:cleared', { level: 1, bonus: 0, noHit: true });
-    w.events.enqueue('boss:defeated', { boss: BOSS_IDS[0], reward: null, score: 0, pos: { x: 0, y: 0 }, size: 1, last: true });
+    w.events.enqueue('boss:defeated', { boss: BOSS_IDS[0], skill: null, reward: null, score: 0, pos: { x: 0, y: 0 }, size: 1, last: true });
     w.events.enqueue('game:victory', { score: 1 });
     w.events.flush();
     w.run.mastery.counters.starPowerSeconds += 3.9;
@@ -152,11 +152,25 @@ describe('stat tracker', () => {
       'skills.ionPulse': 1,
       'damage.taken': 12,
       deaths: 1,
-      'levels.cleared': 1,
+      // The level with a goal and the one of the boss.
+      'levels.cleared': 2,
       [`bosses.${BOSS_IDS[0]}`]: 1,
       'wins.campaign': 1,
       'skills.starPowerSeconds': 3,
     });
+  });
+
+  it('counts a level of two mini bosses once, when the last one falls', () => {
+    const { t } = tracker();
+    const w = newWorld({ mode: 'endless' });
+    t.attach(w);
+    const fallen = { boss: BOSS_IDS[0], skill: 'meteorSpread', reward: null, score: 0, pos: { x: 0, y: 0 }, size: 1 } as const;
+    w.events.enqueue('boss:defeated', { ...fallen, last: false });
+    w.events.flush();
+    expect(t.takeReport()?.deltas ?? {}).toEqual({});
+    w.events.enqueue('boss:defeated', { ...fallen, last: true });
+    w.events.flush();
+    expect(t.takeReport()?.deltas).toEqual({ 'levels.cleared': 1, 'sectors.cleared': 1 });
   });
 
   it('gives an Endless victory and a hit sector no campaign win or flawless sector', () => {

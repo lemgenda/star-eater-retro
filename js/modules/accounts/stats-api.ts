@@ -3,7 +3,7 @@
  * (docs/accounts-design.md, Section 8, phase G).
  */
 import * as z from 'zod';
-import { myStatsSchema, statsReportResultSchema, type MyStats, type StatsReport } from '../../../shared/stats-contract.ts';
+import { myStatsSchema, statsReportResultSchema, type MyStats, type StatsReport, type StatsReportResult } from '../../../shared/stats-contract.ts';
 import type { ApiTransport } from './api-transport.ts';
 
 const okSchema = z.object({ ok: z.literal(true) });
@@ -15,9 +15,9 @@ export class StatsApi {
     this.#t = transport;
   }
 
-  /** Add a report; answers the achievements it earned. */
-  async report(report: StatsReport, keepalive = false): Promise<string[]> {
-    return (await this.#t.request('/me/stats', statsReportResultSchema, report, 'POST', { keepalive })).earned;
+  /** Add a report; answers what it earned. */
+  report(report: StatsReport, keepalive = false): Promise<StatsReportResult> {
+    return this.#t.request('/me/stats', statsReportResultSchema, report, 'POST', { keepalive });
   }
 
   mine(): Promise<MyStats> {

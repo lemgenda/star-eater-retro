@@ -42,6 +42,14 @@ const shipUpgradesWireSchema = z.object({
   hullMax: z.number().min(0).max(hull.max),
 });
 
+/** The ship components and their highest levels (data/endless.json). */
+const COMPONENTS = Object.entries(endlessJson.components) as [keyof typeof endlessJson.components, { steps: number }][];
+type Components = Record<keyof typeof endlessJson.components, number>;
+const noLevels = (): Components => Object.fromEntries(COMPONENTS.map(([id]) => [id, 0])) as Components;
+const componentsWireSchema = z.object(
+  Object.fromEntries(COMPONENTS.map(([id, { steps }]) => [id, z.int().min(0).max(steps).default(0)])) as Record<keyof Components, z.ZodDefault<z.ZodInt>>,
+);
+
 const counterSchema = z.int().min(0).max(COUNTER_MAX);
 
 export const hangarWireSchema = z.object({
@@ -52,6 +60,9 @@ export const hangarWireSchema = z.object({
   magazineCapacity: z.int().min(0).max(MAGAZINE_MAX),
   energyCapacity: z.int().min(0).max(ENERGY_MAX),
   ship: shipUpgradesWireSchema,
+  /** Added in v0.120.0: a game or a stored profile from before has none. */
+  components: componentsWireSchema.default(noLevels),
+  alienLaser: z.boolean().default(false),
 });
 
 export const metaWireSchema = z.object({
@@ -83,6 +94,8 @@ export function mergeProgress(a: Progress, b: Progress): Progress {
       magazineCapacity: Math.max(a.hangar.magazineCapacity, b.hangar.magazineCapacity),
       energyCapacity: Math.max(a.hangar.energyCapacity, b.hangar.energyCapacity),
       ship: maxShip(a.hangar.ship, b.hangar.ship),
+      components: Object.fromEntries(COMPONENTS.map(([id]) => [id, Math.max(a.hangar.components[id], b.hangar.components[id])])) as Components,
+      alienLaser: a.hangar.alienLaser || b.hangar.alienLaser,
     },
     meta: {
       endlessUnlocked: a.meta.endlessUnlocked || b.meta.endlessUnlocked,
@@ -99,6 +112,8 @@ export const emptyProgress = (): Progress => ({
     magazineCapacity: 0,
     energyCapacity: 0,
     ship: { shieldMax: 0, shieldRegen: 0, hullMax: 0 },
+    components: noLevels(),
+    alienLaser: false,
   },
   meta: { endlessUnlocked: false, bestLevel: 0, bossesDefeated: 0 },
 });

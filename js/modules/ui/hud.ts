@@ -5,6 +5,7 @@ import { hasNoseBeam } from '../weapons/nose-beam.ts';
 import type { PowerState, World } from '../world/types.ts';
 import { byId, setText } from './dom.ts';
 import { t } from './i18n.ts';
+import { bossNames } from './mini-boss-words.ts';
 import { powerCharge } from './power-gauge.ts';
 import { beamView, powerText } from './power-view.ts';
 import type { StringKey } from './strings-en.ts';
@@ -220,7 +221,7 @@ export class Hud {
     const max = alive.reduce((s, b) => s + b.maxHp, 0);
     if (this.#bossId !== boss.def.id) {
       this.#bossId = boss.def.id;
-      setText(this.#bossName, alive.map((b) => t(`boss.${b.def.id}` as StringKey)).join(' + '));
+      setText(this.#bossName, boss.skill === null ? alive.map((b) => t(`boss.${b.def.id}` as StringKey)).join(' + ') : bossNames(world));
     }
     const percent = Math.round((hp / max) * 100);
     if (this.#bossBar.value !== percent) this.#bossBar.value = percent;

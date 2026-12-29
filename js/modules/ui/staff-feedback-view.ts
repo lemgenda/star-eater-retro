@@ -2,25 +2,25 @@
 import { surveyOf, type ReportListing, type ReportStatus, type Survey, type SurveyResults } from '../../../shared/tester-contract.ts';
 import { AccountsError } from '../accounts/api-transport.ts';
 import type { StaffApi } from '../accounts/staff-api.ts';
+import { csvOf } from './csv.ts';
 import { byId, make, setText } from './dom.ts';
 import type { HoloPages } from './holo/holo-pages.ts';
 import { getLocale, t } from './i18n.ts';
 import { saveFile } from './save-file.ts';
+import { StaffFolderForm } from './staff-folder-form.ts';
+import { shipResults } from './staff-ships-view.ts';
 import { teamRow } from './staff-team-view.ts';
 import { duration } from './stats-panel.ts';
 import { surveyWords } from './survey-window.ts';
 
 type Report = ReportListing['reports'][number];
-type Api = Pick<StaffApi, 'reports' | 'markReport' | 'surveyResults' | 'testers' | 'endTest'>;
+type Api = Pick<StaffApi, 'reports' | 'markReport' | 'surveyResults' | 'testers' | 'endTest' | 'setUploads'>;
 type Guard = (errorId: string, action: () => Promise<void>) => void;
 
 const write = (id: string, text: string): void => {
   setText(byId(id, HTMLElement), text);
 };
 const dateOf = (time: number): string => new Intl.DateTimeFormat(getLocale(), { dateStyle: 'medium' }).format(new Date(time));
-
-/** Quoted for a spreadsheet; a line that starts like a formula stays a text. */
-const cell = (text: string): string => `"${(/^[=+\-@\t\r]/u.test(text) ? `'${text}` : text).replaceAll('"', '""')}"`;
 
 /** The counts and the written lines, one row each. */
 function resultsTable(survey: Survey, results: SurveyResults): string {
@@ -31,8 +31,7 @@ function resultsTable(survey: Survey, results: SurveyResults): string {
       ...texts.map((text) => [question, text, '']),
     ];
   });
-  // The mark at the front tells a spreadsheet that the text is UTF-8.
-  return `\uFEFF${rows.map((row) => row.map(cell).join(',')).join('\r\n')}\r\n`;
+  return csvOf(rows);
 }
 
 export class StaffFeedbackView {
@@ -43,12 +42,14 @@ export class StaffFeedbackView {
   readonly #rows = byId('staff-feedback-rows', HTMLUListElement);
   readonly #results = byId('staff-feedback-results', HTMLElement);
   readonly #mark = byId('staff-report-mark', HTMLButtonElement);
+  readonly #folder: StaffFolderForm;
   #current: Report | null = null;
 
   constructor(api: Api, pages: Pick<HoloPages, 'enter' | 'leave'>, guard: Guard) {
     this.#api = api;
     this.#pages = pages;
     this.#guard = guard;
+    this.#folder = new StaffFolderForm(api, guard);
     this.#picker.addEventListener('change', () => {
       this.load();
     });
@@ -89,8 +90,17 @@ export class StaffFeedbackView {
       const { testers } = await this.#api.testers();
       if (this.#picker.value !== picked) return;
       this.#results.replaceChildren(...(testers.length === 0 ? [] : [this.#ender()]));
-      this.#rows.replaceChildren(...testers.map((tester) => teamRow(tester, this.#pages)));
+      this.#rows.replaceChildren(...testers.map((tester) => teamRow(tester, this.#pages, (picked) => { this.#folder.show(picked); })));
       this.#empty(testers.length === 0);
+      return;
+    }
+    if (picked === 'ships') {
+      const { testers } = await this.#api.testers();
+      if (this.#picker.value !== picked) return;
+      const parts = shipResults(testers);
+      this.#rows.replaceChildren();
+      this.#results.replaceChildren(...parts);
+      this.#empty(parts.length === 0);
       return;
     }
     const status: ReportStatus = picked === 'done' ? 'done' : 'open';
@@ -143,7 +153,8 @@ export class StaffFeedbackView {
     write('staff-report-kind', `${t(`report.kind.${report.kind}`)}, ${dateOf(report.createdAt)}`);
     write('staff-report-text', report.text);
     const where = t('feedback.place', { mode: t(`feedback.mode.${place.mode}`), level: place.level, score: place.score, time: duration(place.playTimeS), style: t(`settings.style.${place.style}`) });
-    write('staff-report-place', place.practice ? `${where} ${t('feedback.practice')}` : where);
+    const kind = place.testShip === undefined ? (place.practice ? t('feedback.practice') : '') : t('feedback.testShip', { level: place.testShip });
+    write('staff-report-place', `${where} ${kind}`.trimEnd());
     write('staff-report-device', t('feedback.device', { version: place.version, screen: place.screen, browser: place.browser }));
     write('staff-report-error', '');
     setText(this.#mark, t(report.status === 'open' ? 'feedback.finish' : 'feedback.reopen'));

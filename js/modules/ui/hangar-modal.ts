@@ -3,14 +3,14 @@
  * track with its campaign value, its current Endless value, its rank (1
  * to 10), its best value at the goal, progress with the uses still
  * needed, and the badge; then the milestones each rank unlocks. Read from
- * the current Endless run and the badges earned (spec 20.2).
+ * the hangar profile (spec 20.2).
  */
 import type { GameConfig } from '../config/game-config.ts';
-import { masteryFraction, masteryRank, masteryValue } from '../mastery/mastery-curve.ts';
+import { masteryRank, masteryValue } from '../mastery/mastery-curve.ts';
 import { masteryTracks, milestonesFor, type MasteryTrackRef, type MilestoneRef } from '../mastery/mastery-tracks.ts';
 import type { HangarSnapshot } from '../world/types.ts';
 import { byId, make, setText } from './dom.ts';
-import { dataLabel, formatNumber, statText } from './hangar-numbers.ts';
+import { dataLabel, formatNumber, progressText, statText } from './hangar-numbers.ts';
 import { t } from './i18n.ts';
 
 export class HangarModal {
@@ -86,7 +86,6 @@ export class HangarModal {
     const exponent = this.#config.arsenal.masteryExponent;
     for (const ref of refs) {
       const n = profile.counters[ref.counter];
-      const percent = Math.floor(masteryFraction(ref.track, n, 1) * 100);
       const badge = ref.track.badge;
       const earned = badge !== undefined && profile.badges.includes(badge);
       const card = make('article', undefined, 'hangar-track');
@@ -98,7 +97,7 @@ export class HangarModal {
         ['hangar.endless', statText(ref.stat, masteryValue(ref.track, n, exponent))],
         ['hangar.rank', this.#rank(ref, n)],
         ['hangar.best', statText(ref.stat, ref.track.best)],
-        ['hangar.progress', this.#progress(n, ref.track.milestone, percent)],
+        ['hangar.progress', this.#progress(n, ref.track.milestone)],
         ['hangar.badge', badge === undefined ? '-' : `${badge}: ${t(earned ? 'hangar.earned' : 'hangar.locked')}`, earned],
       ];
       for (const [label, value, highlighted] of values) {
@@ -124,8 +123,8 @@ export class HangarModal {
   }
 
   /** Uses toward the milestone, its share, and the uses still needed until it is reached. */
-  #progress(uses: number, milestone: number, percent: number): string {
-    const shown = `${formatNumber(Math.min(uses, milestone))} / ${formatNumber(milestone)} (${percent.toString()}%)`;
+  #progress(uses: number, milestone: number): string {
+    const shown = progressText(uses, milestone);
     const left = Math.ceil(milestone - uses);
     return left > 0 ? `${shown}, ${t('hangar.toGo', { uses: formatNumber(left) })}` : shown;
   }
@@ -137,14 +136,13 @@ export class HangarModal {
     const badge = ms.badge;
     const reached = masteryRank(ref.track, uses, ranks) >= ms.rank || (badge !== undefined && profile.badges.includes(badge));
     const goal = (ref.track.milestone * ms.rank) / ranks;
-    const percent = Math.floor(Math.min(1, uses / goal) * 100);
     const card = make('li', undefined, 'hangar-milestone');
     card.dataset['entry'] = '';
     const status = t(reached ? 'hangar.earned' : 'hangar.locked');
     card.append(
       make('h4', dataLabel(`hangar.milestone.${ms.id}`)),
       make('p', dataLabel('hangar.milestone.at', { track: dataLabel(`hangar.stat.${ms.track}`), rank: ms.rank.toString() }), 'hangar-milestone-rank'),
-      make('p', this.#progress(uses, goal, percent), 'hangar-milestone-progress'),
+      make('p', this.#progress(uses, goal), 'hangar-milestone-progress'),
       make('p', badge === undefined ? status : `${badge}: ${status}`, reached ? 'badge-earned' : 'hangar-milestone-status'),
     );
     return card;

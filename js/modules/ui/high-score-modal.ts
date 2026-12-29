@@ -1,4 +1,4 @@
-/** High score tabs (spec 14.1): Campaign, Endless, Weekly, Assist, Device, and Santa Adventure in its season. */
+/** High score tabs (spec 14.1): Campaign, Endless, New pilots, Weekly, Assist, Device, and Santa Adventure in its season. */
 import type { BoardEntry, BoardId } from '../../../shared/leaderboard-contract.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import type { SantaStatus } from '../../../shared/santa-contract.ts';
@@ -13,7 +13,7 @@ import { santaTable } from './santa-board.ts';
 import type { StringKey } from './strings-en.ts';
 import { detach } from '../core/detach.ts';
 
-type Tab = 'campaign' | 'endless' | 'weekly' | 'assist' | 'device' | 'santa';
+type Tab = 'campaign' | 'endless' | 'newcomer' | 'weekly' | 'assist' | 'device' | 'santa';
 
 /** The board of the event, for those who are invited. */
 export interface SantaBoardSource {
@@ -24,9 +24,11 @@ export interface SantaBoardSource {
 const TAB_BOARDS: Readonly<Record<Exclude<Tab, 'device' | 'santa'>, readonly { board: BoardId; caption: StringKey }[]>> = {
   campaign: [{ board: 'campaign', caption: 'scores.campaign' }],
   endless: [{ board: 'endless', caption: 'scores.endless' }],
+  newcomer: [{ board: 'newcomer-endless', caption: 'scores.newcomer' }],
   weekly: [
     { board: 'weekly-campaign', caption: 'scores.campaign' },
     { board: 'weekly-endless', caption: 'scores.endless' },
+    { board: 'weekly-newcomer', caption: 'scores.newcomer' },
   ],
   assist: [
     { board: 'assist-campaign', caption: 'scores.campaign' },
@@ -44,7 +46,7 @@ interface Row {
 }
 
 const isTab = (v: string | undefined): v is Tab =>
-  v === 'campaign' || v === 'endless' || v === 'weekly' || v === 'assist' || v === 'device' || v === 'santa';
+  v === 'campaign' || v === 'endless' || v === 'newcomer' || v === 'weekly' || v === 'assist' || v === 'device' || v === 'santa';
 
 export class HighScoreModal {
   readonly dialog = byId('dlg-scores', HTMLDialogElement);
@@ -99,7 +101,7 @@ export class HighScoreModal {
         TAB_BOARDS[name].map(async (b) => ({ caption: t(b.caption), entries: await this.#service.board(b.board, name === 'weekly' ? 10 : 100) })),
       );
       if (request !== this.#request) return;
-      setText(this.#status, '');
+      setText(this.#status, name === 'newcomer' ? t('scores.newcomerNote') : '');
       for (const r of results) this.#tables.append(this.#table(r.caption, r.entries.map(toRow), results.length === 1));
     } catch (error) {
       if (!(error instanceof LeaderboardError || error instanceof AccountsError)) throw error;

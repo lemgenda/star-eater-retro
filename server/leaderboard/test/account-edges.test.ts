@@ -1,7 +1,7 @@
 /** Refusals and rare states of the account, staff and score routes. */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { meSchema, mfaEnrolSchema, mfaStatusSchema, profileSchema, sessionListSchema, staffUserDetailSchema } from '../../../shared/accounts-contract.ts';
-import { errorResponseSchema, runTicketSchema } from '../../../shared/leaderboard-contract.ts';
+import { boardResponseSchema, errorResponseSchema, runTicketSchema } from '../../../shared/leaderboard-contract.ts';
 import { emptyProgress, progressSchema, saveListSchema } from '../../../shared/progress-contract.ts';
 import { validRun } from '../../../tests/helpers/runs.ts';
 import { EmailSendError, ResendSender } from '../src/accounts/email.ts';
@@ -289,6 +289,25 @@ describe('score submissions', () => {
       sql(`INSERT INTO scores (run_id, name, score, level, mode, bosses, duration_s, created_at) VALUES ('old-${String(i)}', 'Ace', 1, 1, 'campaign', 0, 1, ${String(now)})`);
     }
     expect(await errorOf(await h.call('POST', '/scores', validRun({ runId: await ticket() })))).toBe('rateLimited');
+  });
+
+  it('lists Survival on a board of its own until the campaign is finished', async () => {
+    const fly = async (score: number): Promise<unknown> => {
+      const { runId } = runTicketSchema.parse(await (await h.call('POST', '/runs', { mode: 'endless' })).json());
+      h.deps.clock += 3_600_000;
+      return (await h.call('POST', '/scores', validRun({ runId, mode: 'endless', level: 78, bosses: 5, score, durationS: 600 }))).json();
+    };
+    const scores = async (board: string): Promise<number[]> =>
+      boardResponseSchema.parse(await (await h.call('GET', `/boards/${board}`)).json()).entries.map((entry) => entry.score);
+    expect(await fly(500)).toMatchObject({ board: 'endless', newcomer: true, rank: 1, weeklyRank: 1 });
+    const finished = emptyProgress();
+    finished.meta.endlessUnlocked = true;
+    await h.call('POST', '/me/progress', finished);
+    const later = await fly(400);
+    expect(later).toMatchObject({ board: 'endless', rank: 1 });
+    expect(later).not.toHaveProperty('newcomer');
+    expect([await scores('newcomer-endless'), await scores('weekly-newcomer')]).toEqual([[500], [500]]);
+    expect([await scores('endless'), await scores('weekly-endless')]).toEqual([[400], [400]]);
   });
 
   it('accepts a victory only in the campaign', () => {

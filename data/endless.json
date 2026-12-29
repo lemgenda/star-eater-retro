@@ -1,5 +1,4 @@
 {
-  "run": { "resetMastery": true },
   "components": {
     "structuralIntegrity": { "base": 100, "max": 1000, "steps": 10, "rarity": [4, 12], "collectable": "structuralElement", "whole": true },
     "armourPlating": { "base": 0, "max": 9, "steps": 10, "rarity": [6, 15], "collectable": "armourPlate", "whole": false },

@@ -10,6 +10,8 @@ import { AccountsError } from '../accounts/api-transport.ts';
 import type { GameConfig } from '../config/game-config.ts';
 import { detach } from '../core/detach.ts';
 import { errorContext, logger } from '../core/logger.ts';
+import type { TestShip } from '../app/test-ship.ts';
+import { lentLevels } from '../endless/lent-ship.ts';
 import type { ComponentLevels } from '../endless/components.ts';
 import type { HangarSnapshot } from '../world/types.ts';
 import { authErrorText } from './auth-dialogs.ts';
@@ -18,13 +20,15 @@ import { placeBubble } from './hangar-bubble.ts';
 import { HANGAR_PARTS, hangarCards, type HangarCard, type HangarPart } from './hangar-cards.ts';
 import type { HangarOutfit, OutfitMaker } from './hangar-outfit.ts';
 import { t } from './i18n.ts';
+import { TestShipBar } from './test-ship-bar.ts';
 
 export interface HangarBayOptions {
   readonly config: GameConfig;
-  /** Mastery and badges of the current Survival run. */
+  /** Mastery and badges of the player. */
   readonly progress: () => HangarSnapshot;
-  /** Component levels of the current Survival run. */
+  /** Levels of the ship components the player has. */
   readonly levels: () => ComponentLevels;
+  readonly testShip: TestShip;
   readonly profile: () => Profile | null;
   readonly save: (update: ProfileUpdate) => Promise<void>;
   /** The metallic click of the ship arrows. */
@@ -49,9 +53,11 @@ export class HangarBay {
   #cards: readonly HangarCard[] = [];
   #card = 0;
   #saving = false;
+  readonly #testBar: TestShipBar;
 
   constructor(options: HangarBayOptions) {
     this.#o = options;
+    this.#testBar = new TestShipBar(options.testShip, () => { this.#fillCards(); });
     for (const part of HANGAR_PARTS) {
       const control = button(`bay-part-${part}`);
       this.#parts.set(part, control);
@@ -102,6 +108,7 @@ export class HangarBay {
     byId('bay-colours', HTMLElement).hidden = style === 'futuristic';
     this.#part = null;
     this.#say('', false);
+    this.#testBar.sync();
     outfit.open();
     this.#drawShip();
     outfit.turn();
@@ -129,7 +136,7 @@ export class HangarBay {
   #choosePart(part: HangarPart | null, card = 0): void {
     this.#part = part;
     this.#card = card;
-    this.#cards = part === null ? [] : hangarCards(this.#o.config, this.#o.progress(), this.#o.levels(), part);
+    this.#readCards();
     this.#drawPart();
     if (part === null) {
       this.#outfit?.turn();
@@ -140,6 +147,18 @@ export class HangarBay {
       this.#mark.hidden = false;
       this.#drawCard();
     });
+  }
+
+  #readCards(): void {
+    const { config, testShip } = this.#o;
+    const { level } = testShip;
+    this.#cards = this.#part === null ? [] : hangarCards(config, this.#o.progress(), level === null ? this.#o.levels() : lentLevels(config, level), this.#part, level);
+  }
+
+  /** The test ship has another level: the open card shows its values. */
+  #fillCards(): void {
+    this.#readCards();
+    this.#drawCard();
   }
 
   #turnCard(step: -1 | 1): void {

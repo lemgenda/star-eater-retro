@@ -1,5 +1,6 @@
 /** Simulation orchestrator: ordered systems, assist time scale, event flush. */
 import { bossSystem } from '../bosses/boss-system.ts';
+import { bossTargetSystem } from '../bosses/boss-target.ts';
 import { collectableSystem } from '../collectables/collectable-system.ts';
 import { collisionSystem } from '../combat/collision-system.ts';
 import { projectileSystem } from '../combat/projectile-system.ts';
@@ -18,6 +19,7 @@ import { levelFlowSystem, progressionSystem } from '../progression/level-flow.ts
 import type { GameConfig } from '../config/game-config.ts';
 import { startLevel } from '../progression/level-flow.ts';
 import { createWorld, sweepDead, type NewRunOptions } from '../world/world.ts';
+import { flyTestShip } from '../endless/lent-ship.ts';
 import { enterSanta } from '../santa/santa-ship.ts';
 import type { InputSnapshot, System, World } from '../world/types.ts';
 
@@ -39,6 +41,7 @@ const SYSTEMS: readonly System[] = [
   directorSystem,
   collectableSystem,
   enemySystem,
+  bossTargetSystem,
   bossSystem,
   projectileSystem,
   noseBeamSystem,
@@ -77,6 +80,7 @@ export function stepWorld(world: World, input: InputSnapshot, dt: number): void 
 export function startRun(config: GameConfig, options: NewRunOptions): World {
   const world = createWorld(config, options);
   if (options.santa !== undefined) enterSanta(world, options.santa);
+  if (options.testShip !== undefined) flyTestShip(world, options.testShip);
   planFirstLevel(world);
   startLevel(world);
   return world;

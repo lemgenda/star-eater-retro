@@ -138,8 +138,8 @@ describe('scene director', () => {
     expect(director.busy).toBe(false);
     // The next fight against it announces its last stand anew.
     world.events.emit('boss:critical', { boss: 'meteorCommander' });
-    world.events.emit('boss:intro', { boss: 'meteorCommander', mini: false });
-    world.events.emit('boss:defeated', { boss: 'meteorCommander', reward: null, score: 0, pos: { x: 0, y: 0 }, size: 1, last: true });
+    world.events.emit('boss:intro', { boss: 'meteorCommander', mini: false, skill: null });
+    world.events.emit('boss:defeated', { boss: 'meteorCommander', skill: null, reward: null, score: 0, pos: { x: 0, y: 0 }, size: 1, last: true });
     for (let scene = 0; scene < 4; scene++) {
       await settled();
       end();
@@ -153,7 +153,7 @@ describe('scene director', () => {
     const { director, player, played, end } = setup();
     const world = newWorld({ startLevel: 3 });
     const stop = director.attach(world);
-    for (const boss of ['skullReaper', 'theMachine', 'cosmicHorror'] as const) world.events.emit('boss:intro', { boss, mini: true });
+    for (const boss of ['skullReaper', 'theMachine', 'cosmicHorror'] as const) world.events.emit('boss:intro', { boss, mini: true, skill: null });
     await settled();
     expect(played).toEqual(['skullReaper-intro']);
     for (let scene = 0; scene < 3; scene++) {

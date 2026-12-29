@@ -3,7 +3,7 @@ import { createRunRequestSchema } from '../../../../shared/leaderboard-contract.
 import type { Deps } from '../env.ts';
 import { HttpError, json, readJson } from '../services/http.ts';
 import { checkTicketRate } from '../services/rate-limiter.ts';
-import { issueTicket } from '../services/run-tickets.ts';
+import { issueTicket, provenPlay } from '../services/run-tickets.ts';
 import { requireRight } from './account-context.ts';
 
 export async function createRun(request: Request, deps: Deps, hash: string | null): Promise<Response> {
@@ -11,6 +11,8 @@ export async function createRun(request: Request, deps: Deps, hash: string | nul
   if (!parsed.success) throw new HttpError(400, 'badRequest', 'Expected { mode }');
   await checkTicketRate(deps.db, hash, deps.now());
   const player = parsed.data.mode === 'endless' ? await requireRight({ deps, request }, 'playEndless') : null;
-  const ticket = await issueTicket(deps, parsed.data.mode, hash, player?.user.id ?? null);
+  const { mode, playedS = 0 } = parsed.data;
+  const credit = player === null || playedS === 0 ? 0 : await provenPlay(deps, player.user.id, playedS);
+  const ticket = await issueTicket(deps, mode, hash, player?.user.id ?? null, credit);
   return json(ticket, 201);
 }

@@ -55,7 +55,7 @@ describe('announcer', () => {
   it('names each change of the run', () => {
     const { events, heard } = announcer();
     events.enqueue('level:started', { level: 4, isBoss: false, mission: null });
-    events.enqueue('boss:intro', { boss: 'meteorCommander', mini: false });
+    events.enqueue('boss:intro', { boss: 'meteorCommander', mini: false, skill: null });
     events.enqueue('boss:phase', { boss: 'meteorCommander', phase: 2 });
     events.enqueue('player:lifeGained', { lives: 4 });
     events.enqueue('token:collected', { kind: 'save' });

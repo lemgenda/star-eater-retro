@@ -10,10 +10,11 @@ import * as z from 'zod';
 import { planFirstLevel } from '../endless/adaptive-level.ts';
 import { MASTERY_COUNTERS, type MasteryCounter, type TokenPurse } from '../../../shared/progress-contract.ts';
 import { COMPONENT_IDS, FIELD_MISSION_IDS, PERK_IDS } from '../config/endless-schema.ts';
-import { componentsFromValues, noComponents, type ComponentLevels } from '../endless/components.ts';
+import { componentsFromValues, fitComponents, noComponents, type ComponentLevels } from '../endless/components.ts';
 import { missionChoice, type MissionChoice } from '../endless/missions.ts';
+import { shipUpgradesOf } from '../combat/health-pool.ts';
 import type { GameConfig } from '../config/game-config.ts';
-import { collectableKindSchema, enemyTypeIdSchema, rewardIdSchema } from '../config/schemas.ts';
+import { bossAttackIdSchema, collectableKindSchema, enemyTypeIdSchema, rewardIdSchema } from '../config/schemas.ts';
 import { startLevel } from '../progression/level-flow.ts';
 import { planLevel } from '../progression/level-planner.ts';
 import type { SantaEntry } from '../santa/santa-season.ts';
@@ -47,6 +48,8 @@ export const runSnapshotSchema = z.object({
   score: z.int().min(0),
   bestScore: z.int().min(0),
   bossesDefeated: z.int().min(0).max(5),
+  /** The skills of the mini bosses met so far, by level. Absent before v0.123.0. */
+  miniSkills: z.record(z.string().regex(/^\d{1,2}$/), z.array(bossAttackIdSchema)).optional(),
   continues: z.int().min(0),
   playTime: count,
   unlocks: z.array(rewardIdSchema),
@@ -104,6 +107,7 @@ export function captureRun(world: World): RunSnapshot {
     score: run.score,
     bestScore: run.bestScore,
     bossesDefeated: run.bossesDefeated,
+    miniSkills: Object.fromEntries(Object.entries(run.miniSkills).map(([level, skills]) => [level, [...(skills ?? [])]])),
     continues: run.continues,
     playTime: run.playTime,
     unlocks: [...run.unlocks],
@@ -162,8 +166,19 @@ function migrateComponents(config: GameConfig, snap: RunSnapshot): World['run'][
 }
 
 /** The component levels a snapshot holds, for a look at the run without restoring it. */
-export const snapshotLevels = (config: GameConfig, snap: RunSnapshot): ComponentLevels =>
+const snapshotLevels = (config: GameConfig, snap: RunSnapshot): ComponentLevels =>
   snap.components === undefined ? migrateComponents(config, snap) : { ...noComponents(), ...clampLevels(config, snap.components) };
+
+/** The upgrades a snapshot holds, in the shape of the hangar profile. */
+export const snapshotUpgrades = (config: GameConfig, snap: RunSnapshot): HangarSnapshot => ({
+  counters: snap.mastery.counters,
+  badges: snap.mastery.badges,
+  magazineCapacity: snap.arsenal.capacity,
+  energyCapacity: snap.arsenal.energyCapacity,
+  ship: snap.player.health === null ? { shieldMax: 0, shieldRegen: 0, hullMax: 0 } : shipUpgradesOf(snap.player.health),
+  components: snapshotLevels(config, snap),
+  alienLaser: snap.arsenal.alienLaser ?? snap.arsenal.energyCapacity > 0,
+});
 
 export interface RestoreOptions {
   readonly seed: number;
@@ -200,6 +215,7 @@ export function restoreRun(config: GameConfig, snap: RunSnapshot, opts: RestoreO
   run.score = snap.score;
   run.bestScore = snap.bestScore;
   run.bossesDefeated = snap.bossesDefeated;
+  run.miniSkills = { ...snap.miniSkills };
   run.continues = snap.continues + 1;
   run.playTime = snap.playTime;
   run.unlocks = new Set(snap.unlocks);
@@ -230,13 +246,18 @@ export function restoreRun(config: GameConfig, snap: RunSnapshot, opts: RestoreO
     table.clocks[parsed.data] = { ...clock };
   }
   run.spawnTable = { ...table, turnTimer: snap.spawnTable.turnTimer };
-  run.mastery = { counters: { ...snap.mastery.counters }, badges: new Set(snap.mastery.badges) };
+  // Upgrades earned since the save stay (owner, 2026-12-28): a save holds the level, not the ship.
+  run.mastery = {
+    counters: Object.fromEntries(MASTERY_COUNTERS.map((c) => [c, Math.max(snap.mastery.counters[c], opts.hangar.counters[c])])) as Record<MasteryCounter, number>,
+    badges: new Set([...snap.mastery.badges, ...opts.hangar.badges]),
+  };
   world.player.lives = snap.player.lives;
   world.player.starPower = snap.player.starPower;
   const h = snap.player.health;
   world.player.health = h === null ? null : { ...h, contactGrace: 0 };
   world.powers.shield = newPower(run.unlocks.has('shield'));
   world.powers.ionPulse = newPower(run.unlocks.has('ionPulse'));
+  if (mode === 'endless' && opts.santa === undefined) fitComponents(world);
   if (opts.santa !== undefined) enterSanta(world, opts.santa);
   if (snap.mission !== undefined) run.plan = planLevel(config, snap.level, world.rng, { keep: snap.mission });
   planFirstLevel(world);

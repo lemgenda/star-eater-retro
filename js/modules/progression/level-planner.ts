@@ -1,5 +1,6 @@
 /** Builds the plan for a level (spec Sections 11 and 13). Pure and seeded. */
 import { enemyByIndex, type GameConfig } from '../config/game-config.ts';
+import type { MiniBossLevel } from '../config/mini-boss-schema.ts';
 import type { BossId, EnemyTypeId, TierDef } from '../config/schemas.ts';
 import type { Rng, WeightedEntry } from '../core/rng.ts';
 import { drawMission, type MissionRequest } from '../endless/missions.ts';
@@ -13,6 +14,10 @@ export const campaignEnd = (config: GameConfig): number =>
 export function bossForLevel(config: GameConfig, level: number): BossId | null {
   return config.progression.bossLevels.find((b) => b.level === level)?.boss ?? null;
 }
+
+/** The mini boss level of the campaign at `level`, if it is one. */
+export const campaignMiniBoss = (config: GameConfig, level: number): MiniBossLevel | null =>
+  config.miniBosses.levels.find((m) => m.level === level) ?? null;
 
 export function isMiniBossLevel(config: GameConfig, level: number): boolean {
   const e = config.progression.endless;
@@ -179,9 +184,15 @@ export function planLevel(config: GameConfig, level: number, rng: Rng, request: 
       mission,
     };
   }
+  const mini = campaignMiniBoss(config, level);
+  if (mini !== null) {
+    const bosses = Array.from({ length: mini.count }, () => mini.boss);
+    return { level, kind: 'miniBoss', population: [], bosses, attackTokens: 1, scaling: NO_SCALING, mission: null };
+  }
   const [from, to] = prog.mixed.levels;
   if (level >= from && level <= to) {
-    const count = prog.mixed.counts[level - from] ?? prog.mixed.counts.at(-1) ?? 1;
+    const minis = config.miniBosses.levels.filter((m) => m.level >= from && m.level < level).length;
+    const count = prog.mixed.counts[level - from - minis] ?? prog.mixed.counts.at(-1) ?? 1;
     const { typeMin, typeMax } = prog.mixed;
     return {
       level,

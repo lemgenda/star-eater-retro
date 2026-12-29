@@ -1,11 +1,12 @@
 /** Collectable spawners and lifetimes (spec 7.1 and 7.2). */
+import { updateGifts } from '../progression/head-start.ts';
 import type { CollectableKind } from '../config/schemas.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import { isHazardLive } from '../combat/spawn.ts';
 import { safePoint, type Keepout } from '../world/arena.ts';
 import { newSpawners } from '../world/world.ts';
 import type { System, World } from '../world/types.ts';
-import { collect, countOf, spawnCollectable } from './collectable-effects.ts';
+import { collect, countOf, judgePickup, spawnCollectable } from './collectable-effects.ts';
 import { updatePurpleWaves } from './purple-wave.ts';
 import { updateSpawnTable } from './spawn-table.ts';
 import { updateBlasterUnlock } from '../weapons/blaster-unlock.ts';
@@ -176,6 +177,7 @@ export const collectableSystem: System = {
       item.life -= dt;
       if (item.life <= 0) {
         item.dead = true;
+        judgePickup(world, item.kind, 'missed');
         world.events.enqueue('collectable:expired', { kind: item.kind });
       }
     }
@@ -185,6 +187,9 @@ export const collectableSystem: System = {
       if (world.run.plan.kind === 'normal') updateSpawnTable(world, dt, (kind) => {
           spawnAtSafePoint(world, kind);
         });
+      updateGifts(world, dt, (kind) => {
+        spawnAtSafePoint(world, kind);
+      });
       updateBlasterUnlock(world, dt, () => {
         spawnAtSafePoint(world, 'starBlaster');
       });

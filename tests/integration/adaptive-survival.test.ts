@@ -43,6 +43,18 @@ describe('Survival that follows the player', () => {
     expect(planned(strong)).toBeGreaterThan(planned(weak));
   });
 
+  it('begins easier for a player who has not finished the campaign', () => {
+    const first = (bonusPerk: boolean, mode: GameMode = 'endless'): World =>
+      startRun(active, { seed: 5, mode, assist: false, bonusPerk, options: { disableInversion: false, invincible: false, warp: false, killerRam: false } });
+    const { start: usual, newcomerStart } = active.difficulty.pilot;
+    expect(first(true).run.pilot.form).toBe(usual);
+    expect(first(false).run.pilot.form).toBe(newcomerStart);
+    expect(first(false).run.level).toBe(76);
+    expect(planned(first(false))).toBeLessThan(planned(first(true)));
+    // Who plays the campaign now enters Survival by finishing it.
+    expect(first(false, 'campaign').run.pilot.form).toBe(usual);
+  });
+
   it('leaves the campaign as it is', () => {
     expect(start(20, 3, active, 'campaign').run.plan).toEqual(start(20, 3, off, 'campaign').run.plan);
   });
@@ -85,7 +97,7 @@ describe('Survival that follows the player', () => {
   });
 
   it('never has more ships on the field than the cap', () => {
-    const w = nearlyWon(130);
+    const w = nearlyWon(131);
     let called = false;
     w.events.on('reinforcements:called', () => { called = true; });
     for (let i = 0; i < 60 * 15; i++) {

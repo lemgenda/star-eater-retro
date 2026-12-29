@@ -34,11 +34,13 @@ const threatSchema = z.object({
 const pilotSchema = z.object({
   /** The form of a new run, and of a run saved before the score existed. */
   start: fraction,
+  /** The form of a new run of Survival by somebody who has not finished the campaign: its first levels are easier. */
+  newcomerStart: fraction,
   /** How far one level moves the form toward itself. */
   smoothing: fraction,
   weights: z
-    .object({ ship: nonNegative, levels: nonNegative, kills: nonNegative, accuracy: nonNegative, hull: nonNegative })
-    .refine((w) => w.ship + w.levels + w.kills + w.accuracy + w.hull > 0, { error: 'every weight is 0' }),
+    .object({ ship: nonNegative, levels: nonNegative, kills: nonNegative, accuracy: nonNegative, hull: nonNegative, pickups: nonNegative })
+    .refine((w) => w.ship + w.levels + w.kills + w.accuracy + w.hull + w.pickups > 0, { error: 'every weight is 0' }),
   /** Cleared levels at which their share is one half. */
   levelsForHalf: positive,
   /** Kills for each whole hull lost that give one half. */

@@ -41,10 +41,18 @@ function refuses(world: World, kind: CollectableKind): boolean {
 export const countOf = (world: World, kind: CollectableKind): number =>
   world.collectables.reduce((n, c) => n + (c.kind === kind && !c.dead ? 1 : 0), 0);
 
+/** For the score of the player: an item the ship could use was picked up or left to vanish. */
+export function judgePickup(world: World, kind: CollectableKind, outcome: 'picked' | 'missed'): void {
+  if (refuses(world, kind) || PICKUP_EFFECTS[kind].useful?.(world) === false) return;
+  world.run.pilot.log[outcome] += 1;
+}
+
 /** Apply the pickup effect and scoring; marks the item dead. `swept` marks a clear's sweep. */
 export function collect(world: World, item: CollectableState, swept = false): void {
   if (item.dead) return;
   item.dead = true;
+  // What a clear sweeps in was not flown for.
+  if (!swept) judgePickup(world, item.kind, 'picked');
   if (refuses(world, item.kind)) {
     world.events.enqueue('collectable:refused', { kind: item.kind, pos: { ...item.pos } });
     return;

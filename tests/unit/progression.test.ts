@@ -3,6 +3,7 @@ import { Rng } from '../../js/modules/core/rng.ts';
 import {
   bossForLevel,
   campaignEnd,
+  campaignMiniBoss,
   endlessScaling,
   isMiniBossLevel,
   mixedWeight,
@@ -47,6 +48,9 @@ describe('level planner', () => {
       if (level % 15 === 0) {
         expect(plan.kind).toBe('boss');
         expect(plan.bosses).toHaveLength(1);
+      } else if (campaignMiniBoss(cfg, level) !== null) {
+        expect(plan.kind).toBe('miniBoss');
+        expect(populationSize(plan)).toBe(0);
       } else {
         expect(plan.kind).toBe('normal');
         expect(populationSize(plan)).toBeGreaterThan(0);
@@ -70,7 +74,7 @@ describe('level planner', () => {
   });
 
   it('introduces one family per showcase tier in colour acts', () => {
-    expect([1, 4, 7, 11].map((l) => cfg.progression.tiers.find((t) => t.levels[0] === l)?.newType)).toEqual([
+    expect([1, 4, 8, 12].map((l) => cfg.progression.tiers.find((t) => t.levels[0] === l)?.newType)).toEqual([
       'rammer.teal',
       'shooter.teal',
       'beamShooter.teal',

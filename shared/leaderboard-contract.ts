@@ -29,6 +29,9 @@ const BOARD_IDS = [
   'endless',
   'weekly-campaign',
   'weekly-endless',
+  // Survival by players who have not finished the campaign, whose first levels are easier.
+  'newcomer-endless',
+  'weekly-newcomer',
   'assist-campaign',
   'assist-endless',
 ] as const;
@@ -42,7 +45,11 @@ export const playerNameSchema = z
   .transform((s) => s.trim().replace(/\s+/g, ' '))
   .pipe(z.string().regex(NAME_PATTERN));
 
-export const createRunRequestSchema = z.object({ mode: gameModeSchema });
+export const createRunRequestSchema = z.object({
+  mode: gameModeSchema,
+  /** Seconds a Survival run kept on the device was played before; the server credits what earlier tickets prove. */
+  playedS: z.int().min(0).max(30 * 24 * 3600).optional(),
+});
 
 export const runTicketSchema = z.object({
   runId: z.uuid(),
@@ -71,6 +78,8 @@ export const submitResultSchema = z.object({
   board: boardIdSchema,
   rank: z.int().min(1).nullable(),
   weeklyRank: z.int().min(1).nullable(),
+  /** The ranks are those of the boards for newcomers; `board` stays `endless`, which every version of the game knows. */
+  newcomer: z.boolean().optional(),
 });
 
 const boardEntrySchema = z.object({
@@ -131,8 +140,9 @@ export type BoardResponse = z.infer<typeof boardResponseSchema>;
 export type ErrorCode = (typeof ERROR_CODES)[number];
 
 /** The all-time and weekly boards a submission appears on. */
-export function boardsFor(mode: GameModeWire, assist: boolean): { main: BoardId; weekly: BoardId | null } {
+export function boardsFor(mode: GameModeWire, assist: boolean, newcomer = false): { main: BoardId; weekly: BoardId | null } {
   if (assist) return { main: mode === 'campaign' ? 'assist-campaign' : 'assist-endless', weekly: null };
+  if (mode === 'endless' && newcomer) return { main: 'newcomer-endless', weekly: 'weekly-newcomer' };
   return mode === 'campaign'
     ? { main: 'campaign', weekly: 'weekly-campaign' }
     : { main: 'endless', weekly: 'weekly-endless' };

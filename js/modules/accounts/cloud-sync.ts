@@ -4,16 +4,18 @@
  * progress asks once whether to add it to the account; after a yes (or on
  * a device with no progress) every sync is a merge that never lowers a
  * value, and the merged result is written back locally. After a no this
- * device keeps its own progress for that account.
+ * device keeps its own progress for that account. Another account on the
+ * device has progress of its own (progress-owner.ts).
  */
 import * as z from 'zod';
 import type { Me } from '../../../shared/accounts-contract.ts';
-import { emptyProgress, progressSchema, type Progress } from '../../../shared/progress-contract.ts';
+import { emptyProgress, mergeProgress, progressSchema, type Progress } from '../../../shared/progress-contract.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import { loadMeta } from '../persistence/meta-progress.ts';
 import { STORAGE_KEYS } from '../persistence/storage-keys.ts';
 import type { StoragePort } from '../persistence/storage-port.ts';
-import { loadProfile, PROFILE_VERSION } from '../profile/hangar-profile.ts';
+import { loadProfile, PROFILE_VERSION, toSnapshot } from '../profile/hangar-profile.ts';
+import { claimProgress } from './progress-owner.ts';
 import type { ProgressApi } from './progress-api.ts';
 
 export type SyncChoice = 'sync' | 'local';
@@ -22,8 +24,7 @@ const choicesSchema = z.record(z.string(), z.enum(['sync', 'local']));
 /** This device's progress in the wire shape. */
 export function localProgress(storage: StoragePort): Progress {
   const p = loadProfile(storage);
-  const hangar = { counters: p.counters, badges: p.badges, magazineCapacity: p.magazineCapacity, energyCapacity: p.energyCapacity, ship: p.ship };
-  return progressSchema.parse({ hangar, meta: loadMeta(storage) });
+  return progressSchema.parse({ hangar: toSnapshot(p), meta: loadMeta(storage) });
 }
 
 function writeLocalProgress(storage: StoragePort, progress: Progress): void {
@@ -58,6 +59,7 @@ export class CloudSync {
     this.#account = null;
     if (me?.rights.includes('cloudProgress') !== true) return;
     const key = me.nickname.toLowerCase();
+    if (claimProgress(this.#o.storage, me.id ?? key)) this.#o.onMerged();
     let choice = this.#choices()[key];
     if (choice === undefined) {
       choice = !hasLocalProgress(this.#o.storage) || (await this.#o.askImport()) ? 'sync' : 'local';
@@ -73,7 +75,8 @@ export class CloudSync {
     if (this.#account === null) return;
     try {
       const merged = await this.#o.api.merge(localProgress(this.#o.storage));
-      writeLocalProgress(this.#o.storage, merged);
+      // Play may have gone on while the answer was under way.
+      writeLocalProgress(this.#o.storage, mergeProgress(merged, localProgress(this.#o.storage)));
       this.#o.onMerged();
     } catch (error) {
       logger.warning('cloudSync.failed', errorContext(error));

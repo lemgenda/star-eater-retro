@@ -37,6 +37,7 @@ const FORM = {
   reason: 'I like stars',
   age18: true,
   consent: true,
+  recordings: true,
   privacy: true,
 } as const;
 
@@ -111,7 +112,7 @@ describe('applying', () => {
   });
 
   it('refuses a form without a confirmation, with a choice twice or with a bad nickname', async () => {
-    for (const over of [{ age18: false }, { consent: false }, { privacy: false }, { devices: [] }, { devices: ['mac', 'mac'] }, { ageGroup: '16-17' }]) {
+    for (const over of [{ age18: false }, { consent: false }, { recordings: false }, { privacy: false }, { devices: [] }, { devices: ['mac', 'mac'] }, { ageGroup: '16-17' }]) {
       expect((await post('/beta/applications', { ...FORM, ...over })).status).toBe(400);
     }
     expect(await errorOf(await post('/beta/applications', { ...FORM, nickname: 'Hitler' }))).toBe('nicknameRejected');

@@ -22,25 +22,29 @@ Attack tokens limit how many enemies may attack at once.
 | -------------------- | ------ | -------- | --- | --- | --- | --- | --------- |
 | `rammer.teal`        | 1-3    | 3,6,10   | 2   | 10  | 90  | 10  | ram 5.0   |
 | `shooter.teal`       | 4-6    | 3,6,10   | 2   | 10  | 90  | 25  | burst 4.5 |
-| `beamShooter.teal`   | 7-10   | 3,4,6,10 | 2   | 10  | 70  | 40  | beam 4.2  |
-| `destroyer.teal`     | 11-14  | 3,4,6,10 | 3   | 20  | 50  | 60  | dual 3.6  |
+| `beamShooter.teal`   | 8-10   | 3,6,10   | 2   | 10  | 70  | 40  | beam 4.2  |
+| `destroyer.teal`     | 12-14  | 3,6,10   | 3   | 20  | 50  | 60  | dual 3.6  |
 | `rammer.silver`      | 16-18  | 3,6,10   | 2   | 20  | 80  | 12  | ram 6.0   |
 | `shooter.silver`     | 19-21  | 3,6,10   | 3   | 20  | 75  | 28  | burst 4.5 |
-| `beamShooter.silver` | 22-25  | 3,4,6,10 | 3   | 20  | 60  | 45  | beam 5.0  |
-| `destroyer.silver`   | 26-29  | 3,4,6,10 | 3   | 30  | 40  | 65  | dual 4.5  |
+| `beamShooter.silver` | 23-25  | 3,6,10   | 3   | 20  | 60  | 45  | beam 5.0  |
+| `destroyer.silver`   | 27-29  | 3,6,10   | 3   | 30  | 40  | 65  | dual 4.5  |
 | `rammer.blue`        | 31-33  | 3,6,10   | 3   | 10  | 120 | 15  | ram 3.5   |
 | `shooter.blue`       | 34-36  | 3,6,10   | 3   | 10  | 110 | 32  | burst 2.6 |
-| `beamShooter.blue`   | 37-40  | 3,4,6,10 | 3   | 10  | 90  | 50  | beam 3.0  |
-| `destroyer.blue`     | 41-44  | 3,4,6,10 | 4   | 20  | 65  | 70  | dual 2.6  |
+| `beamShooter.blue`   | 38-40  | 3,6,10   | 3   | 10  | 90  | 50  | beam 3.0  |
+| `destroyer.blue`     | 42-44  | 3,6,10   | 4   | 20  | 65  | 70  | dual 2.6  |
 | `rammer.pink`        | 46-48  | 3,6,10   | 3   | 10  | 140 | 18  | ram 2.0   |
 | `shooter.pink`       | 49-51  | 3,6,10   | 4   | 10  | 130 | 35  | burst 1.8 |
-| `beamShooter.pink`   | 52-55  | 3,4,5,7  | 3   | 10  | 110 | 55  | beam 2.2  |
-| `destroyer.pink`     | 56-59  | 3,4,6,8  | 3   | 20  | 90  | 75  | dual 1.8  |
+| `beamShooter.pink`   | 53-55  | 3,5,7    | 3   | 10  | 110 | 55  | beam 2.2  |
+| `destroyer.pink`     | 57-59  | 3,6,8    | 3   | 20  | 90  | 75  | dual 1.8  |
 
 **Tok** is the attack tokens, **Spd** the speed in px/s, **Pts** the kill
 points; the attack column is the attack kind and its cooldown in
 seconds.
 
+- **Levels 7, 11, 22, 26, 37, 41, 52, 56, 66 and 71** are mini bosses
+  (`data/mini-bosses.json`, v0.123.0): one, then a pair of the boss that
+  ends the act, each with one skill. What they give is in
+  `docs/game-design-spec.md`, Section 11.6.
 - **Levels 61 to 74 (mixed band):** 6 to 16 enemies drawn from types
   with index 5 to 16; the weight moves from the early types toward the
   late ones across the band (`mixedWeight`), 4 tokens.
@@ -203,6 +207,11 @@ hazards apply these per second.
   E-06): score returns to the checkpoint score, the best score is kept,
   perks, mastery and upgrades are kept, shield and hull are refitted.
 
+- **Mini bosses** (`survival` in `data/mini-bosses.json`, v0.124.0) come every
+  fifth level without a big boss: 80, 85, 95, 100, ... One at first, up to two
+  from 95, three from 140, four from 185, five from 230, chosen by threat and
+  score. No checkpoint, no perk; the next level starts with a reward.
+
 ### 2.5 Hangar Profile
 
 `js/modules/profile/hangar-profile.ts`, local storage key `hangar`.
@@ -265,7 +274,8 @@ kill causes, `shots.starBlaster`, `hits.starBlaster`, `energy.noseBeam`,
 Per mode (`campaign` or `endless`): `<mode>.spawns.<kind>`,
 `<mode>.pickups.<kind>`, `<mode>.expired.<kind>` and
 `<mode>.removed.<kind>` (taken off the field uncollected by a clear or a
-boss defeat), plus `endless.perks.<perk>` per pick. Each has a
+boss defeat), plus `endless.perks.<perk>` per pick. Survival of beta
+testers adds `testShip.<level>.<count>` (`shared/test-ships.ts`). Each has a
 per-second rate limit checked by the Worker; a report holds at most 160
 keys.
 
@@ -314,14 +324,13 @@ Shield power-up is active and regenerates during its cooldown (O-01).
 | Run perks       | as today                                       |
 
 The run lives in the `auto-endless` save slot. A new run is a confirmed
-action; the hangar's counters, ship upgrades and capacities (Section
-2.5) are retired behind one data switch.
+action. Since v0.120.0 components, mastery and the Alien Laser last for good
+in the hangar profile (Section 2.5) and only the rest ends with the run.
 
 Built in v0.42.0: `js/modules/endless/endless-run.ts` owns the run. Each
 Survival level start stores the run snapshot under the local key
 `endlessRun`; "Resume Survival run" restores it, and the confirmed "New
-Survival run" (`#dlg-new-run`) drops it. `run.resetMastery`
-(`data/endless.json`) is the D-03 switch. Built in v0.43.0: run
+Survival run" (`#dlg-new-run`) drops it. Built in v0.43.0: run
 components (`js/modules/endless/components.ts`), kept in the snapshot
 from format 2 on; a format 1 snapshot migrates its capacities to
 levels. Built in v0.45.0: the `alienLaser` unlock

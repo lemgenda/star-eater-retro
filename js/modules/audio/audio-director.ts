@@ -166,6 +166,9 @@ export function connectAudio(events: EventBus<GameEvents>, audio: AudioPort, mus
       bossMusic = true;
       audio.playMusic(`boss.${e.boss}`);
     }),
+    events.on('boss:targeted', () => {
+      audio.play('power-up-radar', { volume: 0.5 });
+    }),
     events.on('boss:damaged', () => {
       audio.play('boss-hit');
     }),

@@ -1,6 +1,6 @@
 /**
- * Collectable ship components (spec 20.3): six run-long levels, raised by
- * one per eligible pickup and reset with the Endless run. Values, steps,
+ * Collectable ship components (spec 20.3): six levels, raised by one per
+ * eligible pickup and kept in the hangar profile. Values, steps,
  * rarity ranges and collectables come from `components` in
  * data/endless.json; nothing here holds a tuning number.
  *
@@ -80,18 +80,23 @@ export function componentsFromValues(rules: EndlessRules, values: LegacyValues):
   };
 }
 
-/** Levels a new Endless run starts with: none, or what older hangar values already reached. */
-export const componentsFromHangar = (rules: EndlessRules, hangar: HangarSnapshot): ComponentLevels =>
-  componentsFromValues(rules, { hullMax: hangar.ship.hullMax, magazineCapacity: hangar.magazineCapacity, energyCapacity: hangar.energyCapacity });
+/** Levels an Endless run starts with: those collected so far, or what older hangar values already reached. */
+export function componentsFromHangar(rules: EndlessRules, hangar: HangarSnapshot): ComponentLevels {
+  const older = componentsFromValues(rules, { hullMax: hangar.ship.hullMax, magazineCapacity: hangar.magazineCapacity, energyCapacity: hangar.energyCapacity });
+  return Object.fromEntries(
+    COMPONENT_IDS.map((id) => [id, Math.min(rules.components[id].steps, Math.max(older[id], hangar.components[id]))]),
+  ) as ComponentLevels;
+}
 
 /**
- * Entering Endless Mode from the campaign: levels from the hangar (never
- * fewer than the run already has), then each value applied to the ship.
+ * Entering Endless Mode from the campaign or a save: levels from the hangar
+ * (never fewer than the run already has), then each value applied to the ship.
  */
 export function fitComponents(world: World): void {
   const fromHangar = componentsFromHangar(world.config.endless, world.run.hangar);
   for (const id of COMPONENT_IDS) world.run.components[id] = Math.max(world.run.components[id], fromHangar[id]);
   const a = world.run.arsenal;
+  a.alienLaser ||= world.run.hangar.alienLaser;
   a.capacity = Math.max(a.capacity, componentValue(world, 'ammoMagazine'));
   a.energyCapacity = Math.max(a.energyCapacity, componentValue(world, 'energyCell'));
   const pool = world.player.health;
