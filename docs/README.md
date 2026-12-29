@@ -24,6 +24,7 @@ is right; for values already in the game, `data/*.json` and the code are right.
 - **Upgrades, spawns and systems:** [tracking manifests](tracking/README.md),
   checked against the data by a test.
 - **Audits before version 1.0:**
+  [code](audits/01-code-architecture-audit.md),
   [logic and balance](audits/04-logic-mechanics-balance-audit.md).
 
 ## Seasonal events

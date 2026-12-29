@@ -40,6 +40,18 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.128.2] - 2026-12-29
+
+#### Features & Architecture (v0.128.2)
+
+- **[FEAT] Docs: First Report of the Code Audit**
+  (`docs/audits/01-code-architecture-audit.md`)
+  - **Mechanism**: seven findings (C1 to C7), one question for the owner (Q1),
+    what was cleared, the order of work and what is still open.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: no code changed.
+  - **Status**: `ACTIVE`
+
 ### [v0.128.1] - 2026-12-29
 
 #### Pathologies & Remediations (v0.128.1)
