@@ -25,6 +25,14 @@ body[data-style="futuristic"] {
   }
 
   .console-button[data-icon="lemnet"]::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/lemnet.webp");
+  }
+
+  .console-button[data-icon="lemnet"]:is(:hover, :focus-visible)::before {
+    background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/lemnet-hover.webp");
+  }
+
+  .console-button[data-icon="lemnet"][aria-disabled="true"]::before {
     background-image: url("../../assets/images/styles/futuristic/cockpit/buttons/lemnet-later.webp");
   }
 

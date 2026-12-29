@@ -1,6 +1,8 @@
 /**
  * @vitest-environment jsdom
  */
+import { newLemnet } from '../../js/modules/lemnet/lemnet-state.ts';
+import { RULE_ADMIRAL } from '../../js/modules/lemnet/rule-admiral.ts';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { BoardEntry } from '../../shared/leaderboard-contract.ts';
 import { presentSettings } from '../../js/modules/app/settings-presenter.ts';
@@ -121,6 +123,21 @@ describe('RunEndDialogs', () => {
     expect(session.quitToTitle).toHaveBeenCalledOnce();
     expect(again).toHaveBeenCalledWith('campaign');
     expect(backToTitle).not.toHaveBeenCalled();
+  });
+
+  it('counts the rounds of LemNet, records nothing and starts LemNet again', async () => {
+    const { modals, again, dialogs } = setup(() => Promise.resolve({ status: 'practice', localRank: null }));
+    const world = newWorld({ mode: 'endless', startLevel: 82 });
+    world.run.lemnet = newLemnet(RULE_ADMIRAL);
+    world.run.lemnet.round = 7;
+    const done = dialogs.gameOver(world, false);
+    await settle();
+    expect(text('over-tiles')).toContain('Round7');
+    expect(text('over-tiles')).not.toContain('Place on the board');
+    expect(text('over-status')).toBe('LemNet is still being tested: nothing is recorded.');
+    modals.close(byId('dlg-over', HTMLDialogElement), 'again');
+    await done;
+    expect(again).toHaveBeenCalledWith('lemnet');
   });
 
   it('ends the run from the game over dialog when the player finishes', async () => {

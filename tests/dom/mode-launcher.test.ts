@@ -52,7 +52,7 @@ function setup(o: Setup = {}) {
   const register = vi.fn();
   const gate = new SurvivalGate({ modals, isGuest: () => !account.signedIn, register, signIn: vi.fn() });
   const popup = new ChoicePopup(modals);
-  new ModeLauncher({
+  const launcher = new ModeLauncher({
     storage, modals, popup, intro, gate,
     config: config(),
     saves: () => o.saves ?? NOTHING,
@@ -60,8 +60,9 @@ function setup(o: Setup = {}) {
     phone: () => o.phone ?? false,
     ready: () => o.ready ?? true,
     testing: () => o.testing ?? false,
-  }).wire();
-  return { storage, intro, gate, popup, account, register };
+  });
+  launcher.wire();
+  return { launcher, storage, intro, gate, popup, account, register };
 }
 
 const press = async (id: 'intro-start' | 'intro-endless'): Promise<void> => {
@@ -85,6 +86,31 @@ beforeEach(() => {
   loadIndexHtml();
   installDialogs();
   setLocale('en');
+});
+
+describe('LemNet on the console', () => {
+  const button = (): HTMLButtonElement => byId('console-lemnet', HTMLButtonElement);
+
+  it('starts nothing while it is still coming', async () => {
+    const { intro } = setup();
+    button().click();
+    await settle();
+    expect(intro.open).toBe(true);
+    expect(button().textContent).toBe('LemNet, coming later');
+  });
+
+  it('starts at once for an admin and closes again without one', async () => {
+    const { launcher, intro } = setup();
+    launcher.openLemnet(true);
+    expect(button().hasAttribute('aria-disabled')).toBe(false);
+    expect(button().textContent).toBe('LemNet');
+    button().click();
+    await settle();
+    expect(intro.returnValue).toBe('lemnet');
+    launcher.openLemnet(false);
+    expect(button().getAttribute('aria-disabled')).toBe('true');
+    expect(button().textContent).toBe('LemNet, coming later');
+  });
 });
 
 describe('starting a game mode', () => {

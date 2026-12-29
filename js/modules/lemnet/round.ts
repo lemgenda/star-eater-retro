@@ -47,6 +47,6 @@ export function planRound(world: World, state: LemnetState, level: number): Leve
   const ships = shuffled(world.rng, fleet.ships);
   const held = Math.floor(ships.length * config.lemnet.strategies[strategy].heldBack);
   const first = ships.slice(held);
-  Object.assign(state, { round, strategy, reserve: ships.slice(0, held), damage: 0, health: 0, nextOrders: 0, tactic: null, clock: 0, damageBefore: 0 } satisfies Partial<LemnetState>);
+  Object.assign(state, { round, strategy, fleet, time: 0, reserve: ships.slice(0, held), damage: 0, health: 0, nextOrders: 0, tactic: null, clock: 0, damageBefore: 0 } satisfies Partial<LemnetState>);
   return planOf(config, level, fleet, first);
 }

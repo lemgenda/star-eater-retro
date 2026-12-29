@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "auditDate": "2026-12-23",
   "baselineCommit": "b92c8076ecf26c24ce4b8b7baa4bbdabc866822c",
-  "scopeCount": 502,
+  "scopeCount": 504,
   "methodology": {
     "hash": "SHA-256 of raw repository file bytes",
     "xml": "Python 3.12 standard-library ElementTree parse with comments retained",
@@ -20154,6 +20154,82 @@
       },
       "verificationDate": "2026-12-29",
       "creationClassification": "project cut-out of owner-supplied art"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/lemnet.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 3670,
+      "sha256": "b263d2cf291f052b4eb57cb66fc9ab897cef986ddf469f7c73464b699f9db2e8",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the game mode on 2026-12-28.",
+      "evidence": [
+        "Icon game-icons:mecha-head downloaded from the Iconify API on 2026-12-27",
+        "The page of the icon at Game-icons.net and its file in the repository game-icons/icons exist under the name of its author, checked on 2026-12-28; its license.txt names CC BY 3.0",
+        "The button was drawn in this project on 2026-12-29 around the outline of the icon, on the plate of survival.webp"
+      ],
+      "sourceUrl": "https://game-icons.net/1x1/delapouite/mecha-head.html",
+      "originalAssetName": "mecha-head",
+      "originalCreator": "Delapouite",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon mecha-head by Delapouite, game-icons.net, CC BY 3.0; drawn as the lit symbol of a button",
+      "sourceComparison": "Made from the source outline; the finished image was not compared with it again.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The licence was read from the source site; it was not checked by a lawyer."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-29",
+      "creationClassification": "project rendering of a third-party icon"
+    },
+    {
+      "path": "assets/images/styles/futuristic/cockpit/buttons/lemnet-hover.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 3962,
+      "sha256": "01607d0115480b17181b24e6da1537fd40c646dad864f6609242de4dc6c17fad",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the game mode on 2026-12-28.",
+      "evidence": [
+        "Icon game-icons:mecha-head downloaded from the Iconify API on 2026-12-27",
+        "The page of the icon at Game-icons.net and its file in the repository game-icons/icons exist under the name of its author, checked on 2026-12-28; its license.txt names CC BY 3.0",
+        "The button was drawn in this project on 2026-12-29 around the outline of the icon, on the plate of survival-hover.webp"
+      ],
+      "sourceUrl": "https://game-icons.net/1x1/delapouite/mecha-head.html",
+      "originalAssetName": "mecha-head",
+      "originalCreator": "Delapouite",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon mecha-head by Delapouite, game-icons.net, CC BY 3.0; drawn as the lit symbol of a button",
+      "sourceComparison": "Made from the source outline; the finished image was not compared with it again.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The licence was read from the source site; it was not checked by a lawyer."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-29",
+      "creationClassification": "project rendering of a third-party icon"
     }
   ],
   "providerTerms": {

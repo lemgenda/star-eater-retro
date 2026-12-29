@@ -51,11 +51,14 @@ describe('the turns of the Admiral', () => {
     expect(() => run.step({ choice: 15 })).toThrow(RangeError);
   });
 
-  it('leave a part to the fixed rules', () => {
+  it('leave the buying to the fixed rules', () => {
     const turns = new Set<string>();
     play({ seed: 2, buyer: 'rules', rounds: 1, ship: 3 }, 400, (r) => turns.add(r.turn));
     expect(turns).toEqual(new Set(['commander']));
-    turns.clear();
+  });
+
+  it('leave the orders to the fixed rules', () => {
+    const turns = new Set<string>();
     play({ seed: 2, commander: 'rules', rounds: 2, ship: 3 }, 400, (r) => turns.add(r.turn));
     expect(turns).toEqual(new Set(['buyer']));
   });

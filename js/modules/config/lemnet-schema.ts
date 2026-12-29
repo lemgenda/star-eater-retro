@@ -28,6 +28,8 @@ export const lemnetFileSchema = z.object({
   budget: z.object({ unit: enemyTypeIdSchema, start: positive, perRound: positive, most: positive }),
   /** What a boss costs, and a mini boss with one of its skills: from test flights against ships of a known price. */
   bossPrices: z.record(bossIdSchema, z.object({ whole: positive, skills: z.partialRecord(bossAttackIdSchema, positive) })),
+  /** Seconds the card of the strategy and the card of the result stay; nobody fights meanwhile. */
+  cards: z.object({ before: positive, after: positive }),
   /** Ships on the field at once; the others wait. */
   field: z.int().min(1),
   /** Ships that may attack at once. */

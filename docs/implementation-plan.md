@@ -1370,5 +1370,9 @@ can do none of this and is not trained any more.
       The inputs hold the movement and actions of the player over time, and the
       model has a memory, so it can learn a player during a run.
       Opponents are the test pilot and the trained player model.
-- [ ] Look of the mode, first as a mock-up.
-- [ ] The mode playable for admins, then for every player with the owner's word.
+- [x] Look of the mode: the owner approved the mock-up on 2026-12-29.
+- [x] The mode playable for admins (v0.132.0): cards before and after a round,
+      the fleet and the messages of the Admiral, in three styles.
+- [ ] The Admiral trained. It takes over only once it beats the fixed rules.
+- [ ] The mode for every player, with the owner's word: a board, statistics and
+      whether a round can be saved.

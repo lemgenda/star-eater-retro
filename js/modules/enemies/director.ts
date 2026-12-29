@@ -4,6 +4,7 @@ import type { EnemyTypeId } from '../config/schemas.ts';
 import { safePoint } from '../world/arena.ts';
 import type { EnemyState, System, World } from '../world/types.ts';
 import { createEnemy } from './enemy-factory.ts';
+import { cardWait } from '../lemnet/cards.ts';
 import { slotAngle, usesSlot } from './movement.ts';
 
 export function acquireToken(world: World, enemy: EnemyState): boolean {
@@ -74,11 +75,12 @@ export function queuePopulation(world: World): void {
   const { spawnStagger, intro } = world.config.rules.levelFlow;
   const { from, after } = world.config.progression.groups;
   const types = world.run.plan.population.flatMap((entry) => Array.from({ length: entry.count }, () => entry.type));
+  const wait = cardWait(world);
   const inGroups = world.run.mode === 'campaign' && types.length >= from;
   types.forEach((type, i) => {
     const second = inGroups && i % 2 === 1;
     const place = inGroups ? Math.floor(i / 2) : i;
-    world.director.queue.push({ type, delay: (second ? intro + after : 0) + place * spawnStagger });
+    world.director.queue.push({ type, delay: wait + (second ? intro + after : 0) + place * spawnStagger });
   });
 }
 

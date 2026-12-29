@@ -27,10 +27,11 @@ const note = (word: string) => (): void => {
 function starter(over: Partial<RunStarterOptions> = {}) {
   const start = vi.fn<RunStarterOptions['session']['start']>(() => Promise.resolve());
   const resumeFrom = vi.fn<RunStarterOptions['session']['resumeFrom']>();
+  const startLemnet = vi.fn<RunStarterOptions['session']['startLemnet']>();
   const runs = new RunStarter({
     dev: { invincible: false, startLevel: null },
     storage: new VersionedStorage(new MemoryStore()),
-    session: { start, resumeFrom },
+    session: { start, resumeFrom, startLemnet },
     settings: () => settings,
     changeSettings: (next) => {
       settings = next;
@@ -55,8 +56,20 @@ function starter(over: Partial<RunStarterOptions> = {}) {
     introduced: note('introduced'),
     ...over,
   });
-  return { runs, start, resumeFrom };
+  return { runs, start, resumeFrom, startLemnet };
 }
+
+describe('LemNet', () => {
+  it('starts without a saved game and without level jumps', async () => {
+    settings = { ...settings, adminPlay: { ...settings.adminPlay, warp: true, indestructible: true } };
+    const { runs, start, startLemnet } = starter({ admin: () => true });
+    await runs.play('lemnet');
+    expect(start).not.toHaveBeenCalled();
+    expect(warp.enabled).toBe(false);
+    expect(startLemnet.mock.calls[0]?.[0]).toMatchObject({ name: 'ACE', options: { invincible: true } });
+    expect(startLemnet.mock.calls[0]?.[0].options.warp).toBeUndefined();
+  });
+});
 
 describe('a new game', () => {
   it('takes the name and the help from the start screen and keeps them', async () => {

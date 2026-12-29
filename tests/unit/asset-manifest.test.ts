@@ -119,18 +119,18 @@ describe('asset manifest', () => {
     }
   });
 
-  it('audits all 502 registered assets with matching paths, sizes, hashes, and licence states', () => {
-    expect(provenance.records).toHaveLength(502);
-    expect(new Set(provenance.records.map((record) => record.path)).size).toBe(502);
+  it('audits all 504 registered assets with matching paths, sizes, hashes, and licence states', () => {
+    expect(provenance.records).toHaveLength(504);
+    expect(new Set(provenance.records.map((record) => record.path)).size).toBe(504);
     expect(Object.fromEntries(provenance.statusValues.map((status) => [
       status,
       provenance.records.filter((record) => record.verificationStatus === status).length,
-    ]))).toEqual({ 'verified': 32, 'owner-confirmed': 340, 'partially-verified': 130, 'unverified': 0, 'requires-replacement': 0 });
+    ]))).toEqual({ 'verified': 32, 'owner-confirmed': 340, 'partially-verified': 132, 'unverified': 0, 'requires-replacement': 0 });
     expect(Object.keys(provenance.statusDefinitions).sort()).toEqual([...provenance.statusValues].sort());
     expect(Object.fromEntries(['badges', 'futuristic', 'modern', 'retro', 'video'].map((category) => [
       category,
       provenance.records.filter((record) => record.category === category).length,
-    ]))).toEqual({ badges: 33, futuristic: 279, modern: 147, retro: 18, video: 25 });
+    ]))).toEqual({ badges: 33, futuristic: 281, modern: 147, retro: 18, video: 25 });
 
     for (const record of provenance.records) {
       const path = join(ROOT, record.path);
@@ -162,7 +162,7 @@ describe('asset manifest', () => {
     const made = provenance.records.filter((record) => record.license === 'CC-BY-3.0' && record.category !== 'badges');
     const files = (extension: string): string[] => ['bosses', 'hunt', 'kill-all', 'survive', 'waves'].map((name) => `mission-${name}.${extension}`);
     const modes = ['campaign', 'survival', 'lemnet', 'lemnet-home-team', 'lemnet-team'];
-    const buttons = ['campaign.webp', 'campaign-hover.webp', 'survival.webp', 'survival-hover.webp', ...modes.slice(2).map((name) => `${name}-later.webp`)];
+    const buttons = ['campaign.webp', 'campaign-hover.webp', 'survival.webp', 'survival-hover.webp', 'lemnet.webp', 'lemnet-hover.webp', ...modes.slice(2).map((name) => `${name}-later.webp`)];
     const calls = ['berserker', 'sentinel', 'pirate'].flatMap((role) => [`${role}_support.webp`, `collectable-${role}-support.svg`]);
     expect(made.map((record) => record.path.split('/').at(-1) ?? '').sort()).toEqual(
       [...files('webp'), ...files('svg'), ...buttons, ...calls, ...modes.flatMap((name) => [`${name}.svg`, `${name}-hud.svg`])].sort(),
@@ -194,7 +194,7 @@ describe('asset manifest', () => {
 
   it('records a source icon for all 30 pictures of the game modes', () => {
     const modes = provenance.records.filter((record) => /\/(?:campaign|survival|hotseat-coop|network-coop|lemnet[a-z-]*?)(?:-hud|-hover|-later)?\.(?:svg|webp)$/u.test(record.path));
-    expect(modes).toHaveLength(30);
+    expect(modes).toHaveLength(32);
     for (const record of modes) {
       expect(record.verificationStatus, record.path).toBe('partially-verified');
       expect(record.sourceUrl, record.path).toMatch(/^https:\/\/(?:game-icons\.net|github\.com\/Templarian)\//u);

@@ -25,11 +25,15 @@ export interface PauseWindowOptions {
   readonly backToTitle: () => Promise<void>;
 }
 
+/** The level, or the round of LemNet. */
+export const reached = ({ run }: World): readonly [string, string] =>
+  run.lemnet === null ? [t('hud.level'), formatNumber(run.level)] : [t('hud.round'), formatNumber(run.lemnet.round)];
+
 /** What the run has reached: Survival counts the hull, every other mode counts lives. */
 export function runFacts(world: World): readonly (readonly [string, string])[] {
   const { health, lives } = world.player;
   return [
-    [t('hud.level'), formatNumber(world.run.level)],
+    reached(world),
     [t('hud.score'), formatNumber(world.run.score)],
     health === null ? [t('hud.lives'), formatNumber(lives)] : [t('hud.hull'), `${formatNumber(Math.round((health.hull / health.hullMax) * 100))} %`],
     [t('pause.time'), duration(world.run.playTime)],
@@ -64,7 +68,7 @@ export class PauseWindow {
     const world = session.world;
     const testShip = world?.run.testShip ?? null;
     // Without this line the missing Save button looks like a fault.
-    setText(this.#saved, testShip !== null ? t('pause.testShip', { level: testShip }) : session.practice ? t('pause.practice') : '');
+    setText(this.#saved, testShip !== null ? t('pause.testShip', { level: testShip }) : session.world?.run.lemnet != null ? t('lemnet.practice') : session.practice ? t('pause.practice') : '');
     if (world !== null) this.#facts.replaceChildren(...runFacts(world).flatMap(([name, value]) => [make('dt', name), make('dd', value)]));
     session.pause();
     audio.setPaused(true);

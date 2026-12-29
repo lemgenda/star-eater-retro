@@ -40,6 +40,77 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.132.0] - 2026-12-29
+
+#### Features & Architecture (v0.132.0)
+
+- **[FEAT] LemNet: Rounds Against a Fleet of the Admiral**
+  (`js/modules/lemnet/`, `data/lemnet.json`)
+  - **Mechanism**: `planRound` lets an `Admiral` buy a fleet for one of seven
+    strategies; `lemnetSystem` gives every unit and boss its orders every
+    0.25 s. `player-watch.ts` keeps the habits of the player, and `RULE_ADMIRAL`
+    drops a tactic that takes nothing off the player for 6 s. `allowedFleet`
+    refuses a fleet that is not paid for.
+  - **Control Planes**: `#console-lemnet` on the start screen, for admins only.
+  - **Invariants & Config**: budget 3.4 in round 1, 1.13 more each round, at most
+    60; 10 ships on the field; one big boss or up to 5 mini bosses. Warnings,
+    cooldowns, speeds and damage of the units stay as they are.
+  - **Status**: `ACTIVE`
+- **[FEAT] UI: Cards, Fleet and Messages of LemNet**
+  (`js/modules/ui/lemnet/`, `css/components/lemnet.css`)
+  - **Mechanism**: `LemnetPanel` shows the strategy, the fleet and the budget
+    before a round, the units left and the present tactic in the fight, and the
+    result with the plainest habit of the player after it. The counters show the
+    round in place of the level, the end of a run too.
+  - **Control Planes**: `#lemnet-card`, `#lemnet-fleet`, `#lemnet-message`.
+  - **Invariants & Config**: `cards.before` 4 s until the first ship arrives,
+    `cards.after` 5 s; more than 10 units are grouped by kind. Three styles,
+    English and Croatian, spoken once for screen readers.
+  - **Status**: `ACTIVE`
+- **[FEAT] Agent: Training of the Admiral**
+  (`tooling/admiral-run.ts`, `js/modules/ai/admiral-view.ts`,
+  `scripts/training-bridge.ts`)
+  - **Mechanism**: the role `lemnet` of the bridge has two sides, a buyer once a
+    round and a commander several times a second, with inputs and rewards of their
+    own; either can be left to the fixed rules.
+  - **Control Planes**: `scripts/headless_bridge.mjs`, role `lemnet`
+    (`docs/training-bridge.md`).
+  - **Invariants & Config**: the ten roles that fly a ship keep their numbers and
+    tensors.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.132.0)
+
+- **[PATHOLOGY-NEW] Counters of the Last Run at a New Start**
+  (`js/modules/ui/hud.ts`)
+  - **Symptom / Recognition**: a film of an iPhone 17 Pro showed the score and
+    level of the run before while a new one started.
+  - **Root Cause**: `Hud.reset` hid the boss bar only; the row kept its text until
+    the first update of the new world.
+  - **Remediation**: `reset` marks the row `data-idle`, which hides it until
+    `update` runs.
+  - **Verification**: `tests/dom/run-cues.test.ts`, "shows nothing of the last run
+    until the new one has values".
+- **[PATHOLOGY-NEW] Bottom Frame and Boss Bar on Phones**
+  (`css/components/touch-landscape.css`)
+  - **Symptom / Recognition**: on the same films the lower line around the field
+    was cut off, and the boss bar stood left of the middle.
+  - **Root Cause**: the size of the field left no room for its outline, and the
+    boss bar was as wide as the screen less a margin on one side.
+  - **Remediation**: `--field-frame` keeps 3 px free, and the bar is as wide as
+    the field and centred, clear of the pause button.
+  - **Verification**: measured in Chrome at 874 × 380, 844 × 390, 740 × 360 and
+    915 × 412 in three styles; not yet on an iPhone.
+
+#### Boundaries & Negative Constraints (v0.132.0)
+
+- **[BOUNDARY] LemNet: A Test Without Saved Results**
+  (`js/modules/app/game-session.ts`)
+  - **Limitation**: a run has no board, no statistics, no checkpoint and no saved
+    game, and starts for admins only, until the owner opens the mode.
+  - **Enforcement**: `ModeLauncher.openLemnet`; `startLemnet` asks for no run
+    ticket and marks the run as practice.
+
 ### [v0.131.0] - 2026-12-29
 
 #### Features & Architecture (v0.131.0)

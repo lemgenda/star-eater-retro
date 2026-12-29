@@ -214,6 +214,9 @@ hazards apply these per second.
 - **Wingmen** (`data/wingmen.json`, v0.131.0) come with three collectables: two
   Berserkers or two Sentinels for 20 s, or one Pirate for 40 s. Their kills count
   for the mission, not for the score, the upgrades or the statistics.
+- **LemNet** (`data/lemnet.json`, v0.132.0) is a mode of its own on the ship of
+  Survival: rounds against a fleet that the Admiral buys. It has no missions,
+  waves, perks or checkpoints, and saves nothing while only admins test it.
 
 ### 2.5 Hangar Profile
 

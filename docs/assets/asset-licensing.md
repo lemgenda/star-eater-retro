@@ -3,7 +3,7 @@
 Audit date: 2026-12-22, updated 2026-12-25. Baseline:
 `b92c8076ecf26c24ce4b8b7baa4bbdabc866822c`.
 The file-level register at `docs/assets/asset-provenance.json` contains exactly
-502 records. It records SHA-256 of raw file bytes, source claims, evidence,
+504 records. It records SHA-256 of raw file bytes, source claims, evidence,
 verification status, and per-file uncertainty. The asset manifest remains the
 inventory authority; its source/licence fields are aligned with the register.
 The 2026-12-23 update replaced the galaxy-object atlases with single space
@@ -18,8 +18,8 @@ objects, renamed 49 files without changing their bytes and added 162 images.
     each compared with its original on 2026-12-26, and the flask of the beta
     testers, drawn in this project.
 - Group: Futuristic
-  - Files: 279
-  - File types: 279 WebP
+  - Files: 281
+  - File types: 281 WebP
   - Status and finding: 242 owner-confirmed as Gemini generation from the prompts
     of the owner; for those based on Iconify the source icon, set, licence and
     transformation remain unresolved. 31 partially verified: 22 made in this
@@ -27,9 +27,10 @@ objects, renamed 49 files without changing their bytes and added 162 images.
     pictures of the start screen and the logo, the four signs of the roles, and
     five mission icons rendered from Game Icons (CC BY 3.0). Added on
     2026-12-29, partially verified: three pickups that call wingmen, rendered
-    from Game Icons by Lorc (CC BY 3.0), and the three wingmen, cut from ship
-    sheets of the owner. Six of the 25 hangar images are stills of the films
-    below.
+    from Game Icons by Lorc (CC BY 3.0), the three wingmen, cut from ship sheets
+    of the owner, and the two lit buttons of LemNet, drawn around its icon
+    from Game Icons by Delapouite (CC BY 3.0). Six of the 25 hangar images are
+    stills of the films below.
 - Group: Films
   - Files: 25
   - File types: 25 MP4
@@ -64,7 +65,7 @@ objects, renamed 49 files without changing their bytes and added 162 images.
   - Status and finding: Added on 2026-12-23. Owner-confirmed on 2026-12-26:
     Gemini (Nano Banana 3), from the prompts of the owner.
 - Group: **Total**
-  - Files: **502**
+  - Files: **504**
 
 Register statuses: **340 owner-confirmed** (235 Futuristic, 63 Modern, 18 Retro,
 24 films), **130 partially-verified** (84 Modern, among them 13 HUD SVGs with an

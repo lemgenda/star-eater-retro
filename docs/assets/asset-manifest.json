@@ -17383,10 +17383,11 @@
       "source": "Iconify icon game-icons:mecha-head (Game Icons, by Delapouite), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
       "license": null,
       "attribution": "Icon mecha-head by Delapouite, game-icons.net, CC BY 3.0; rendered as metal",
-      "usageStatus": "unused",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/lemnet.css"
+      ],
       "gameModes": [
-        "campaign",
         "endless"
       ],
       "visualStyles": [
@@ -18857,10 +18858,11 @@
       "source": "Iconify icon game-icons:mecha-head (Game Icons, by Delapouite), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
       "license": "CC-BY-3.0",
       "attribution": "Icon mecha-head by Delapouite, game-icons.net, CC BY 3.0",
-      "usageStatus": "unused",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/lemnet.css"
+      ],
       "gameModes": [
-        "campaign",
         "endless"
       ],
       "visualStyles": [
@@ -26177,6 +26179,92 @@
       "animationState": "static",
       "replacementStatus": "needs-licence",
       "notes": "The owner approved the look on 2026-12-29. The questions about the source sheet stay open for it."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.lemnet",
+      "name": "lemnet",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/lemnet.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, lemnet",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 3670,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Iconify icon game-icons:mecha-head (Game Icons, by Delapouite), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon mecha-head by Delapouite, game-icons.net, CC BY 3.0; drawn as the lit symbol of a button",
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-28. The button was drawn in this project on 2026-12-29 on the plate of the Survival button, around the outline of the icon. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.lemnet-hover",
+      "name": "lemnet-hover",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/lemnet-hover.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, lemnet-hover",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 3962,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Iconify icon game-icons:mecha-head (Game Icons, by Delapouite), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon mecha-head by Delapouite, game-icons.net, CC BY 3.0; drawn as the lit symbol of a button",
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-28. The button was drawn in this project on 2026-12-29 on the plate of the Survival button, around the outline of the icon. See asset-provenance.json."
     }
   ]
 }

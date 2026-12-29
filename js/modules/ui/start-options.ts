@@ -10,6 +10,9 @@ import { getLocale, t } from './i18n.ts';
 /** The answers that are not a save slot. */
 export const RUN_CHOICES = { resume: 'resume', checkpoint: 'checkpoint', load: 'load', fresh: 'fresh' } as const;
 
+/** A run of LemNet: there is nothing to go on with yet. */
+export const LEMNET_CHOICE = 'lemnet';
+
 export interface StartState {
   /** The level of the Survival run kept on this device, or null. */
   readonly storedLevel: number | null;

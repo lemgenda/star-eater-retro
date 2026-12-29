@@ -6,6 +6,7 @@ import type { RunTicket } from '../../../shared/leaderboard-contract.ts';
 import type { TokenKind, TokenPurse } from '../../../shared/progress-contract.ts';
 import type { DifficultyRules } from '../config/difficulty-schema.ts';
 import type { GameConfig } from '../config/game-config.ts';
+import { randomSeed } from '../core/rng.ts';
 import { StateMachine } from '../core/state-machine.ts';
 import type { FinishedRun, LeaderboardService, SubmitOutcome } from '../leaderboard/leaderboard-service.ts';
 import { loadMeta, updateMeta } from '../persistence/meta-progress.ts';
@@ -19,6 +20,8 @@ import type { PlayRecorder } from '../recording/play-recorder.ts';
 import { worldOfPlay, type PlayStart } from '../recording/play-start.ts';
 import { applySantaSeason } from '../santa/santa-ship.ts';
 import type { SantaEntry, SantaSeason } from '../santa/santa-season.ts';
+import { newLemnet } from '../lemnet/lemnet-state.ts';
+import { RULE_ADMIRAL } from '../lemnet/rule-admiral.ts';
 import { startRun, stepWorld } from '../simulation/simulation.ts';
 import type { GameMode, InputSnapshot, SimulationOptions, World } from '../world/types.ts';
 import { practiceStart } from '../world/world.ts';
@@ -213,6 +216,26 @@ export class GameSession {
       ...(opts.tokens === undefined ? {} : { tokens: opts.tokens }),
     };
     this.#begin(opts.snapshot === null ? startRun(this.#config, { ...shared, mode: 'endless', assist: false }) : restoreRun(this.#config, opts.snapshot, shared));
+  }
+
+  /** LemNet: round after round against the fleets of the Admiral. It is still tested, so it is a practice run. */
+  startLemnet(opts: Pick<StartOptions, 'name' | 'options'>): void {
+    this.fsm.transition('starting');
+    this.#ticket = null;
+    this.#name = opts.name;
+    this.#detach?.();
+    this.#practice = true;
+    this.#recorder?.forget();
+    this.#recorder = null;
+    this.#begin(startRun(this.#runConfig(), {
+      seed: randomSeed(),
+      options: opts.options,
+      hangar: hangarForRun(this.#storage),
+      bonusPerk: false,
+      mode: 'endless',
+      assist: false,
+      lemnet: newLemnet(RULE_ADMIRAL),
+    }));
   }
 
   /** The server's values of the day, for the next level. */

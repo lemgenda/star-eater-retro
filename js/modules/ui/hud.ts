@@ -61,6 +61,7 @@ export class Hud {
   readonly #row = byId('hud-row', HTMLElement);
   readonly #scoreLabel = this.#row.querySelector<HTMLElement>('[data-hud="score"] > .hud-label');
   readonly #score = byId('hud-score', HTMLOutputElement);
+  readonly #levelLabel = this.#row.querySelector<HTMLElement>('[data-hud="level"] > .hud-label');
   readonly #level = byId('hud-level', HTMLOutputElement);
   readonly #lives = byId('hud-lives', HTMLOutputElement);
   readonly #livesItem = byId('hud-lives-item', HTMLElement);
@@ -107,7 +108,7 @@ export class Hud {
       setText(this.#scoreLabel, t(scoreKey));
     }
     setText(this.#score, run.score.toString());
-    setText(this.#level, run.level.toString());
+    this.#rounds(run.lemnet?.round ?? null, run.level);
     setText(this.#lives, world.player.lives.toString());
     this.#survival(world);
     this.#comboItem.hidden = run.combo < 2;
@@ -126,6 +127,20 @@ export class Hud {
     this.#powers.endless.item.hidden = !run.unlocks.has('endless');
     this.#touch.update(world);
     this.#boss(world);
+  }
+
+  /** LemNet counts rounds in place of levels. */
+  #rounds(round: number | null, level: number): void {
+    const on = String(round !== null);
+    if (this.#row.dataset['lemnet'] !== on) {
+      this.#row.dataset['lemnet'] = on;
+      const key = round === null ? 'hud.level' : 'hud.round';
+      if (this.#levelLabel !== null) {
+        this.#levelLabel.dataset['i18n'] = key;
+        setText(this.#levelLabel, t(key));
+      }
+    }
+    setText(this.#level, String(round ?? level));
   }
 
   /** Campaign: lives and Gold Stars. Endless: shield and hull; Santa Adventure has lives as well. */
@@ -164,7 +179,7 @@ export class Hud {
 
   /** Endless Mode: the level of the next big boss and how many levels away it is. */
   #showNextBoss(world: World): void {
-    const endless = world.run.mode === 'endless';
+    const endless = world.run.mode === 'endless' && world.run.lemnet === null;
     this.#nextBossItem.hidden = !endless;
     if (!endless) return;
     const level = world.run.level;

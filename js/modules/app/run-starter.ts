@@ -9,6 +9,7 @@ import { NO_ADMIN_PLAY, type AdminPlay, type Settings } from '../persistence/set
 import type { StoragePort } from '../persistence/storage-port.ts';
 import { isSaveSlot, type CloudProgressView } from '../ui/cloud-progress-view.ts';
 import { isSantaChoice } from '../ui/santa-invitation.ts';
+import { LEMNET_CHOICE } from '../ui/start-options.ts';
 import type { WarpPrompt } from '../ui/warp-prompt.ts';
 import type { DevOptions } from './dev-options.ts';
 import type { GameSession } from './game-session.ts';
@@ -27,7 +28,7 @@ export interface StartForm {
 export interface RunStarterOptions {
   readonly dev: Pick<DevOptions, 'invincible' | 'startLevel'>;
   readonly storage: StoragePort;
-  readonly session: Pick<GameSession, 'start' | 'resumeFrom'>;
+  readonly session: Pick<GameSession, 'start' | 'resumeFrom' | 'startLemnet'>;
   readonly settings: () => Settings;
   readonly changeSettings: (settings: Settings) => void;
   /** Whether the player may use the settings for admins. */
@@ -70,7 +71,7 @@ export class RunStarter {
     const warpAllowed = dev.invincible || admin.warp || testing;
     const name = this.#name();
     const options = (): { readonly disableInversion: boolean } => ({ disableInversion: this.#o.settings().disableInversion });
-    warp.enabled = warpAllowed && !isSaveSlot(choice) && !isSantaChoice(choice);
+    warp.enabled = warpAllowed && !isSaveSlot(choice) && !isSantaChoice(choice) && choice !== LEMNET_CHOICE;
     this.#o.ready(name);
     if (isSaveSlot(choice)) {
       const resumable = await this.#o.cloud()?.resume(choice);
@@ -81,6 +82,10 @@ export class RunStarter {
       }
       this.#o.problem('');
       session.resumeFrom({ name, options: options(), ...resumable });
+      return;
+    }
+    if (choice === LEMNET_CHOICE) {
+      session.startLemnet({ name, options: { ...options(), invincible: dev.invincible || admin.indestructible, killerRam: admin.killerRam } });
       return;
     }
     const tokens = this.#o.cloud()?.tokensForRun();

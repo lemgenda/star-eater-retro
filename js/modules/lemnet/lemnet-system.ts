@@ -42,6 +42,7 @@ export const lemnetSystem: System = {
   update(world, dt) {
     const state = world.run.lemnet;
     if (state === null || !inPlay(world)) return;
+    state.time += dt;
     countDamage(world, state);
     judgeBossAttacks(world, state);
     watchPlayer(world, state.watch, dt);

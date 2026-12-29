@@ -7,6 +7,7 @@
     "biohazardTitan": { "whole": 15.4, "skills": { "toxicClouds": 8.6, "summon": 6.3, "acidRain": 3.6 } },
     "cosmicHorror": { "whole": 44.6, "skills": { "tentacleWhip": 9.5, "voidBlast": 8.5, "cosmicRay": 29.4, "skullBarrage": 12.9, "meteorSpread": 11.7 } }
   },
+  "cards": { "before": 4, "after": 5 },
   "field": 10,
   "attackTokens": 5,
   "orderEvery": 0.25,

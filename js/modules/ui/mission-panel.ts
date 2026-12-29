@@ -68,7 +68,8 @@ export class MissionPanel {
   }
 
   update(world: World): void {
-    const mission = world.run.plan.mission;
+    // LemNet shows the fleet instead (ui/lemnet/lemnet-panel.ts).
+    const mission = world.run.lemnet === null ? world.run.plan.mission : null;
     this.#heading.hidden = mission === null;
     this.#row.hidden = mission === null;
     if (mission === null) return;

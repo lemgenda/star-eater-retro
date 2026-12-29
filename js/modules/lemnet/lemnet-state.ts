@@ -30,6 +30,10 @@ export interface Admiral {
 export interface LemnetState {
   round: number;
   strategy: StrategyId | null;
+  /** What it bought for this round. */
+  fleet: Fleet;
+  /** Seconds this round was fought. */
+  time: number;
   /** How well each strategy did in this run. */
   record: StrategyRecord;
   /** Ships that wait for the signal of the Admiral. */
@@ -58,6 +62,8 @@ export interface LemnetState {
 export const newLemnet = (admiral: Admiral): LemnetState => ({
   round: 0,
   strategy: null,
+  fleet: { ships: [], bosses: [] },
+  time: 0,
   record: {},
   reserve: [],
   damage: 0,

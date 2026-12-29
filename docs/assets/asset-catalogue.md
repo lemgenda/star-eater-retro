@@ -4,7 +4,7 @@
 
 Generated from `asset-manifest.json` (snapshot 2026-12-29). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
 
-**621 files · 32439.2 KiB total.**
+**623 files · 32446.7 KiB total.**
 
 ## Animation and Particle Definitions
 
@@ -454,7 +454,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-29). This catalogue is a 
 | `assets/images/styles/futuristic/hud/hud-icons/elite-icon.webp` | 256 × 253 | 18.1 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-icons/hotseat-coop-hud.webp` | 256 × 256 | 14.9 KiB | Not recorded | unused | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-icons/lemnet-home-team-hud.webp` | 256 × 256 | 15.5 KiB | Not recorded | unused | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-icons/lemnet-hud.webp` | 256 × 256 | 18.5 KiB | Not recorded | unused | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-icons/lemnet-hud.webp` | 256 × 256 | 18.5 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-icons/lemnet-team-hud.webp` | 256 × 256 | 18.3 KiB | Not recorded | unused | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-icons/mission-bosses.webp` | 256 × 256 | 23.6 KiB | CC-BY-3.0 | active | keep |
 | `assets/images/styles/futuristic/hud/hud-icons/mission-hunt.webp` | 256 × 256 | 25.5 KiB | CC-BY-3.0 | active | keep |
@@ -476,7 +476,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-29). This catalogue is a 
 | `assets/images/styles/modern/hud/hud-icons/campaign-hud.svg` | 512 × 512 | 0.8 KiB | CC-BY-3.0 | active | keep |
 | `assets/images/styles/modern/hud/hud-icons/hotseat-coop-hud.svg` | 24 × 24 | 0.4 KiB | Not recorded | unused | needs-licence |
 | `assets/images/styles/modern/hud/hud-icons/lemnet-home-team-hud.svg` | 512 × 512 | 1.6 KiB | CC-BY-3.0 | unused | keep |
-| `assets/images/styles/modern/hud/hud-icons/lemnet-hud.svg` | 512 × 512 | 1.0 KiB | CC-BY-3.0 | unused | keep |
+| `assets/images/styles/modern/hud/hud-icons/lemnet-hud.svg` | 512 × 512 | 1.0 KiB | CC-BY-3.0 | active | keep |
 | `assets/images/styles/modern/hud/hud-icons/lemnet-team-hud.svg` | 512 × 512 | 0.7 KiB | CC-BY-3.0 | unused | keep |
 | `assets/images/styles/modern/hud/hud-icons/mission-bosses.svg` | 512 × 512 | 1.9 KiB | CC-BY-3.0 | active | keep |
 | `assets/images/styles/modern/hud/hud-icons/mission-hunt.svg` | 512 × 512 | 0.6 KiB | CC-BY-3.0 | active | keep |
@@ -526,7 +526,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-29). This catalogue is a 
 
 ## Menus and Modals
 
-130 files · 15161.5 KiB.
+132 files · 15168.9 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
@@ -581,8 +581,10 @@ Generated from `asset-manifest.json` (snapshot 2026-12-29). This catalogue is a 
 | `assets/images/styles/futuristic/cockpit/buttons/high-scores.webp` | 192 × 192 | 3.0 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/cockpit/buttons/hotseat-coop-later.webp` | 192 × 192 | 2.2 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/cockpit/buttons/lemnet-home-team-later.webp` | 192 × 192 | 2.4 KiB | CC-BY-3.0 | active | keep |
+| `assets/images/styles/futuristic/cockpit/buttons/lemnet-hover.webp` | 192 × 192 | 3.9 KiB | CC-BY-3.0 | active | keep |
 | `assets/images/styles/futuristic/cockpit/buttons/lemnet-later.webp` | 192 × 192 | 2.8 KiB | CC-BY-3.0 | active | keep |
 | `assets/images/styles/futuristic/cockpit/buttons/lemnet-team-later.webp` | 192 × 192 | 2.7 KiB | CC-BY-3.0 | active | keep |
+| `assets/images/styles/futuristic/cockpit/buttons/lemnet.webp` | 192 × 192 | 3.6 KiB | CC-BY-3.0 | active | keep |
 | `assets/images/styles/futuristic/cockpit/buttons/log-in-hover.webp` | 192 × 192 | 3.8 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/cockpit/buttons/log-in.webp` | 192 × 192 | 3.1 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/cockpit/buttons/log-out-hover.webp` | 192 × 192 | 4.0 KiB | Not recorded | active | needs-licence |

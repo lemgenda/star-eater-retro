@@ -8,9 +8,11 @@ import { clampToArena } from '../world/arena.ts';
 import type { World } from '../world/types.ts';
 
 /** Seconds over which each habit is averaged. */
-const MEMORY = { velocity: 0.4, turn: 0.8, home: 12, retreat: 10 } as const;
+const MEMORY = { velocity: 0.4, turn: 0.8, home: 12, retreat: 10, side: 15 } as const;
 /** Slower than this the player has no course. */
 const MOVING = 20;
+/** Radians per second that count as a turn. */
+const TURNING = 0.3;
 const PLAYER_RADIUS = 24;
 const STEP = 0.25;
 
@@ -22,6 +24,8 @@ export interface PlayerWatch {
   home: Vec2;
   /** How it moves when a ship is near: 1 always away from it, -1 always at it. */
   retreat: number;
+  /** The side it turns to when it flees: 1 always right, -1 always left. */
+  side: number;
   course: number | null;
   /** Its last movements and actions, one row at every order, the newest last. */
   readonly track: number[][];
@@ -32,7 +36,7 @@ export const TRACK = ['x', 'y', 'velX', 'velY', 'noseX', 'noseY', 'shield', 'hul
 /** Four seconds at four orders a second. */
 export const TRACK_ROWS = 16;
 
-export const newWatch = (): PlayerWatch => ({ velocity: { x: 0, y: 0 }, turn: 0, home: { x: 640, y: 360 }, retreat: 0, course: null, track: [] });
+export const newWatch = (): PlayerWatch => ({ velocity: { x: 0, y: 0 }, turn: 0, home: { x: 640, y: 360 }, retreat: 0, side: 0, course: null, track: [] });
 
 const angleBetween = (from: number, to: number): number => Math.atan2(Math.sin(to - from), Math.cos(to - from));
 
@@ -49,7 +53,9 @@ export function watchPlayer(world: World, watch: PlayerWatch, dt: number): void 
   const ships = world.enemies.filter((enemy) => !enemy.dead);
   if (course === null || ships.length === 0) return;
   const nearest = ships.reduce((a, b) => (distance(a.pos, pos) <= distance(b.pos, pos) ? a : b));
-  watch.retreat = toward(watch.retreat, Math.cos(course - angleOf(sub(pos, nearest.pos))), dt, MEMORY.retreat);
+  const away = Math.cos(course - angleOf(sub(pos, nearest.pos)));
+  watch.retreat = toward(watch.retreat, away, dt, MEMORY.retreat);
+  if (away > 0 && Math.abs(turn) > TURNING) watch.side = toward(watch.side, Math.sign(turn), dt, MEMORY.side);
 }
 
 /** Writes down what the player does now. */

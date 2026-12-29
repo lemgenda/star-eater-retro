@@ -1192,8 +1192,14 @@ the rules until a model beats them and the owner decides to ship its runtime.
 
 Rounds against a fleet that the Admiral buys and commands (owner,
 2026-12-29). The numbers are in `data/lemnet.json`, the code is in
-`js/modules/lemnet/`. The mode is not yet on the start screen.
+`js/modules/lemnet/`. The screens are in `js/modules/ui/lemnet/`. The mode is
+still tested: only admins can start it, and nothing of a run is saved.
 
+- **Course of a round:** a card names the strategy, the fleet and the budget for
+  4 s before the first ship arrives. In the fight the fleet stands top right,
+  with destroyed units grey, and a message says what the Admiral does. After
+  the round a card shows the time, the damage taken and what the Admiral has
+  learned; the next round starts 5 s later.
 - **Player:** the ship of Survival with its pools and upgrades. There are no
   perks, no checkpoint and no continue. A round is won when the whole fleet
   is destroyed, or every boss of it.

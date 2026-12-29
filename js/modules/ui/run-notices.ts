@@ -149,7 +149,7 @@ export function connectRunNotices(events: EventBus<GameEvents>, world: World, o:
   };
   const offs = [
     events.on('level:started', (e) => {
-      const card = e.mission === null ? null : missionCard(e.mission);
+      const card = e.mission === null || world.run.lemnet !== null ? null : missionCard(e.mission);
       if (card !== null) tell(card);
     }),
     events.on('wave:cleared', (e) => {
@@ -159,6 +159,8 @@ export function connectRunNotices(events: EventBus<GameEvents>, world: World, o:
       o.say(t('mission.wave', { wave: e.wave }));
     }),
     events.on('reinforcements:called', (e) => {
+      // In LemNet the Admiral says it (ui/lemnet/lemnet-panel.ts).
+      if (world.run.lemnet !== null) return;
       tell({ title: t('mission.reinforcements'), text: t('mission.reinforcements.text', { count: e.count }) });
     }),
     events.on('powerup:unlocked', (e) => {

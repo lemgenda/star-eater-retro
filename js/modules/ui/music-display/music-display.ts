@@ -25,6 +25,8 @@ export interface MusicDisplayOptions {
   readonly music: MusicSource;
   readonly bpm: (piece: MusicId) => number;
   readonly style: () => VisualStyleId;
+  /** LemNet plays the music of Survival under its own name. */
+  readonly lemnet: () => boolean;
   readonly still: () => boolean;
   /** Whether a run can be seen, and with it the small display. */
   readonly running: () => boolean;
@@ -85,7 +87,7 @@ class MusicDisplay {
   #write(state: DisplayState): void {
     const [name, tempo] = this.#root.querySelectorAll<HTMLElement>('.music-label > span');
     if (this.#root.dataset['tone'] !== state.tone) this.#root.dataset['tone'] = state.tone;
-    if (name !== undefined) setText(name, t(state.name));
+    if (name !== undefined) setText(name, t(state.name === 'music.survival' && this.#options.lemnet() ? 'mode.lemnetOpen' : state.name));
     if (tempo !== undefined) setText(tempo, state.tempoOf === null ? '' : t('music.tempo', { bpm: this.#options.bpm(state.tempoOf) }));
   }
 
