@@ -40,6 +40,53 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.128.9] - 2026-12-29
+
+#### Pathologies & Remediations (v0.128.9)
+
+- **[PATHOLOGY-NEW] Sliders of the Sandbox Ignored the Arrow Keys**
+  (`sandbox/flight-keys.ts`, `sandbox/starship-sandbox.html`)
+  - **Symptom / Recognition**: the arrow keys flew the ship while a slider had
+    the focus, and Space did not tick a box.
+  - **Root Cause**: the page called `preventDefault` for these keys whatever had
+    the focus; only buttons were left out.
+  - **Remediation**: `connectFlightKeys` leaves each control the keys that work
+    it. All other keys still fly the ship.
+  - **Verification**: `tests/dom/sandbox-flight-keys.test.ts`, "the keyboard of
+    the sandbox".
+- **[PATHOLOGY-NEW] Held Keys Never Ended in the Sandbox**
+  (`sandbox/flight-keys.ts`)
+  - **Symptom / Recognition**: after a change of window with a key held, the
+    ship flew on by itself.
+  - **Root Cause**: the other window got the `keyup`.
+  - **Remediation**: `blur` lets go of every held key.
+  - **Verification**: `tests/dom/sandbox-flight-keys.test.ts`, "lets go of every
+    held key when the window loses the keyboard".
+- **[PATHOLOGY-NEW] An Older Style Could Replace a Newer One**
+  (`js/modules/render/sprite-cache.ts`, `sandbox/showroom.ts`)
+  - **Symptom / Recognition**: with two loads at once, the art that arrived last
+    was shown, not the art that was asked for last. In the game
+    `StylePresenter` loads one style after another, so only the sandbox could
+    show it.
+  - **Root Cause**: `SpriteCache.load` did not know of a newer call.
+  - **Remediation**: a load drops its art when a newer one was asked for.
+  - **Verification**: `tests/dom/presentation-styles.test.ts`, "ends on the
+    newer one, even when the older one arrives last".
+
+#### Features & Architecture (v0.128.9)
+
+- **[FEAT] Sandbox: Copies Replaced by One Source**
+  (`sandbox/weapon-numbers.ts`, `sandbox/saved-versions.ts`,
+  `sandbox/save-file.ts`)
+  - **Mechanism**: `beamTrackRanks` reads the milestones of the beam from the
+    data of the game; the workbench had them as numbers. The panels that publish
+    a setup and the difficulty share their words, and three downloads share
+    `saveFile`.
+  - **Control Planes**: the workbench and difficulty pages of the sandbox.
+  - **Invariants & Config**: `data/arsenal.json`. The unused text `touch.stick`
+    is gone from both languages.
+  - **Status**: `ACTIVE`
+
 ### [v0.128.8] - 2026-12-29
 
 #### Pathologies & Remediations (v0.128.8)

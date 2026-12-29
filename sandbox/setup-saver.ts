@@ -8,15 +8,12 @@ import type { SetupApi } from '../js/modules/config/saved-setup.ts';
 import { detach } from '../js/modules/core/detach.ts';
 import type { GameSetup } from '../shared/game-setup.ts';
 import type { SavedVersion } from '../shared/version-list.ts';
+import { refusal, savedBy, versionName } from './saved-versions.ts';
 
 const REFUSED: Partial<Record<AccountsError['code'], string>> = {
-  unauthorized: 'Sign in to the game as an admin first, then try again.',
   forbidden: 'Only admins can save for the game.',
-  mfaRequired: 'Open Staff tools in the game and enter your code first, then try again.',
   badRequest: 'The server refused this setup: a value is outside its limits.',
-  conflict: 'This version no longer fits the game.',
   notFound: 'The server cannot save setups yet.',
-  offline: 'The server cannot be reached.',
 };
 
 export interface SetupSaverOptions {
@@ -35,11 +32,6 @@ function button(text: string, act: () => void): HTMLButtonElement {
   made.addEventListener('click', act);
   return made;
 }
-
-const when = (ms: number): string => new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeStyle: 'short' }).format(new Date(ms));
-
-const nameOf = ({ id, original, restoredFrom }: SavedVersion): string =>
-  `Version ${String(id)}${original ? ", the game's own files" : ''}${restoredFrom === null ? '' : `, version ${String(restoredFrom)} again`}`;
 
 export class SetupSaver {
   readonly #o: SetupSaverOptions;
@@ -85,7 +77,7 @@ export class SetupSaver {
       this.#status.textContent = versions.length === 0 ? "Nothing saved yet: players have the game's own files." : done;
     } catch (error) {
       if (!(error instanceof Error)) throw error;
-      this.#status.textContent = error instanceof AccountsError ? REFUSED[error.code] ?? 'The server did not save it. Try again later.' : error.message;
+      this.#status.textContent = error instanceof AccountsError ? refusal(error, REFUSED, 'The server did not save it. Try again later.') : error.message;
     }
   }
 
@@ -93,7 +85,7 @@ export class SetupSaver {
     const { api } = this.#o;
     this.#versions.replaceChildren(...versions.map((version, at) => {
       const item = document.createElement('li');
-      item.append(`${nameOf(version)}. ${when(version.createdAt)}, ${version.by ?? 'a former admin'}. `);
+      item.append(`${versionName(version, "the game's own files")}. ${savedBy(version)}. `);
       if (at === 0) item.append('In use.');
       else if (api !== null) {
         item.append(button(`Use Version ${String(version.id)}`, () => {

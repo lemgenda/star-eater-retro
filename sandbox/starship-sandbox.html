@@ -645,11 +645,12 @@ import { drawBrakeJets, drawNozzle } from '../js/modules/render/ship-light-paint
 import { shipSheetUrl } from '../js/modules/render/futuristic-ship-sheets.ts';
 import { drawSheetCell } from '../js/modules/render/ship-sheet-rows.ts';
 import { drawShipParts, PREPARED_SHIP_HULL } from '../js/modules/render/ship-parts-painter.ts';
-import { beamNumbers, blasterNumbers, pulseNumbers } from './weapon-numbers.ts';
+import { beamNumbers, beamTrackRanks, blasterNumbers, pulseNumbers } from './weapon-numbers.ts';
 import { gamePartLayouts, PartEditor } from './part-editor.ts';
 import { SetupSaver } from './setup-saver.ts';
 import { SheetReader } from './sheet-reader.ts';
-import { flightKeyButtons } from './flight-keys.ts';
+import { connectFlightKeys, flightKeyButtons } from './flight-keys.ts';
+import { saveFile } from './save-file.ts';
 import { damageShip, newlyReached, rescaled } from './bot-combat.ts';
 import { appearanceFile, gameSettings, gameSheet, isSheetFile, MAPPER_BUCKETS, mirroredMount, mountSliders, ownSheet, parseWorkbenchFile, STYLE_OPTIONS, WORKBENCH_VERSION } from './workbench-config.ts';
 import { ENEMY_IDS, GameArena, SHIP_SIZE } from './game-arena.ts';
@@ -1229,28 +1230,11 @@ document.getElementById('useGameSheetsBtn').addEventListener('click', () => {
 
 document.getElementById('exportPresetConfigBtn').addEventListener('click', () => {
   saveVisibleAssetMapperSettings();
-  const blob = new Blob([JSON.stringify(buildPresetConfig(), null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'star-eater-preset-config.json';
-  link.click();
-  // Let the browser consume the Blob URL before revoking it; revoking
-  // synchronously after anchor.click() can cancel downloads in Chromium.
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  saveFile('star-eater-preset-config.json', buildPresetConfig());
 });
 
 document.getElementById('exportGameFlightConfigBtn').addEventListener('click', () => {
-  const gameConfig = { version: 1, flight: readFlightSettings() };
-  const blob = new Blob([JSON.stringify(gameConfig, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'ship-flight.json';
-  link.click();
-  // Let the browser consume the Blob URL before revoking it; revoking
-  // synchronously after anchor.click() can cancel downloads in Chromium.
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  saveFile('ship-flight.json', { version: 1, flight: readFlightSettings() });
   document.getElementById('presetConfigStatus').textContent = 'Game flight settings exported — replace data/ship-flight.json';
 });
 
@@ -1288,16 +1272,7 @@ new SetupSaver(document.getElementById('setupSaver'), {
 
 document.getElementById('exportGameAppearanceConfigBtn').addEventListener('click', () => {
   try {
-    const gameConfig = currentAppearance();
-    const blob = new Blob([JSON.stringify(gameConfig, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'ship-appearance.json';
-    link.click();
-    // Let the browser consume the Blob URL before revoking it; revoking
-  // synchronously after anchor.click() can cancel downloads in Chromium.
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    saveFile('ship-appearance.json', currentAppearance());
     document.getElementById('presetConfigStatus').textContent = 'Game appearance settings exported — replace data/ship-appearance.json';
   } catch (error) {
     document.getElementById('presetConfigStatus').textContent = error.message;
@@ -1492,13 +1467,7 @@ function pressKey(code) {
   keys[code] = true;
 }
 const releaseKey = code => { keys[code] = false; };
-window.addEventListener('keydown', e => {
-  // Space and Enter press a button that has the focus.
-  if (e.target instanceof HTMLButtonElement && ['Space', 'Enter'].includes(e.code)) return;
-  if (['AltLeft', 'Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
-  pressKey(e.code);
-});
-window.addEventListener('keyup', e => releaseKey(e.code));
+connectFlightKeys(window, { press: pressKey, release: releaseKey });
 flightKeyButtons(document.getElementById('flightKeys'), { press: pressKey, release: releaseKey });
 
 const projectiles = [], enemyProjs = [], pulses = [], drones = [], floaters = [], environmentalObstacles = [];
@@ -1720,21 +1689,10 @@ function loop(now) {
       range: state.projRange,
       bulletSpeed: state.projSpeed
     },
-    beamTracks: {
-      damagePerSecond: state.beamDmg,
-      width: state.beamWidth,
-      range: state.beamReach,
-      reachSpeed: state.beamSpeed,
-      // Match the production Endless mastery adapter: each beam stat advances
-      // against its own milestone using the shared beam-use counter.
-      energyUse: Math.min(10, Math.floor(10 * Math.ceil(27500 * state.beamDmg / 10) / 10500)),
-      cooldown: Math.min(10, Math.floor(10 * Math.ceil(27500 * state.beamDmg / 10) / 15750)),
-      overheatChance: Math.min(10, Math.floor(10 * Math.ceil(27500 * state.beamDmg / 10) / 13000)),
-      duration: Math.min(10, Math.floor(10 * Math.ceil(27500 * state.beamDmg / 10) / 19000))
-    },
-    innerWingBlasters: state.projDmg >= 3,
-    thirdNoseBlaster: state.projDmg === 10,
-    wingTipLasers: state.beamDmg >= 8
+    beamTracks: beamTrackRanks(state),
+    innerWingBlasters: blasterNumbers(state).wings,
+    thirdNoseBlaster: blasterNumbers(state).thirdNose,
+    wingTipLasers: beamNumbers(state).dual
   });
   if (new URLSearchParams(location.search).has('a1test')) window.__sandboxShipPresentation = shipPresentation;
   const presentationById = Object.fromEntries(shipPresentation.map(layer => [layer.id, layer]));

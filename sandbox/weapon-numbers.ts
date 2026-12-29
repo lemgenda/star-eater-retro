@@ -5,7 +5,7 @@
  */
 import type { MasteryTrack } from '../js/modules/config/arsenal-schema.ts';
 import { loadConfig } from '../js/modules/config/game-config.ts';
-import { masteryValue } from '../js/modules/mastery/mastery-curve.ts';
+import { masteryRank, masteryValue } from '../js/modules/mastery/mastery-curve.ts';
 
 /** The sliders the numbers depend on, 1 to 10 each. */
 export interface WeaponSliders {
@@ -63,6 +63,26 @@ export function beamNumbers(s: WeaponSliders): { readonly width: number; readonl
     reachSpeed: dual ? reachSpeed.best : valueAt(reachSpeed, s.beamSpeed),
     damagePerSecond: dual ? damagePerSecond.best : valueAt(damagePerSecond, s.beamDmg),
     dual,
+  };
+}
+
+/**
+ * The rank of every part of the beam. The sliders set four of them; the others
+ * follow the energy the beam has used by the time its damage has its step.
+ */
+export function beamTrackRanks(s: WeaponSliders): Readonly<Record<keyof typeof noseBeam.stats, number>> {
+  const { damagePerSecond, energyUse, cooldown, overheatChance, duration } = noseBeam.stats;
+  const energy = Math.ceil((damagePerSecond.milestone * s.beamDmg) / RANKS);
+  const rank = (track: MasteryTrack): number => masteryRank(track, energy, RANKS);
+  return {
+    damagePerSecond: s.beamDmg,
+    width: s.beamWidth,
+    range: s.beamReach,
+    reachSpeed: s.beamSpeed,
+    energyUse: rank(energyUse),
+    cooldown: rank(cooldown),
+    overheatChance: rank(overheatChance),
+    duration: rank(duration),
   };
 }
 

@@ -300,7 +300,6 @@ export const stringsEn = {
   'action.beam': 'Fire Nose Beam',
   'touch.shield': 'Activate shield',
   'touch.ion': 'Fire Ion Pulse',
-  'touch.stick': 'Movement stick',
   'touch.fire': 'Fire StarBlaster',
   'touch.beam': 'Fire Nose Beam',
   'arena.label': 'Game arena',

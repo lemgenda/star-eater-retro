@@ -158,6 +158,37 @@ describe('Futuristic sprite colour handling', () => {
   });
 });
 
+describe('two styles asked for at once', () => {
+  it('ends on the newer one, even when the older one arrives last', async () => {
+    const arrive = new Map<string, () => void>();
+    class SlowImage {
+      readonly naturalWidth = 10;
+      readonly naturalHeight = 10;
+      decoding = 'auto';
+      src = '';
+      decode(): Promise<void> {
+        return new Promise((resolve) => arrive.set(this.src, resolve));
+      }
+    }
+    vi.stubGlobal('Image', SlowImage);
+    const sprites = new SpriteCache(new AssetRegistry(
+      { 'design/ship.svg': 'base' },
+      { modern: () => Promise.resolve(new Map([['ship', 'modern-ship']])), futuristic: () => Promise.resolve(new Map([['ship', 'futuristic-ship']])) },
+    ));
+    const older = sprites.load('modern');
+    const newer = sprites.load('futuristic');
+    await vi.waitFor(() => {
+      expect(arrive.size).toBe(2);
+    });
+    arrive.get('futuristic-ship')?.();
+    await newer;
+    arrive.get('modern-ship')?.();
+    await older;
+    expect(sprites.style).toBe('futuristic');
+    expect(sprites.image('ship')?.src).toBe('futuristic-ship');
+  });
+});
+
 describe('art that did not load', () => {
   it('is asked for again after a wait, and shown once it is there', async () => {
     let broken = true;

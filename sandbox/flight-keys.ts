@@ -50,3 +50,38 @@ export function flightKeyButtons(host: HTMLElement, { press, release }: FlightKe
     host.append(button);
   }
 }
+
+/** Keys that work a control which has the focus; null when it needs all of them. */
+function ownKeys(target: EventTarget | null): readonly string[] | null {
+  if (target instanceof HTMLButtonElement) return ['Space', 'Enter'];
+  // A letter chooses in a list.
+  if (target instanceof HTMLSelectElement || target instanceof HTMLTextAreaElement) return null;
+  if (!(target instanceof HTMLInputElement)) return [];
+  if (target.type === 'range') return ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
+  return target.type === 'checkbox' || target.type === 'color' ? ['Space', 'Enter'] : null;
+}
+
+/** Keys that would scroll the page or open the menu of the browser. */
+const KEPT_FROM_PAGE = ['AltLeft', 'Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
+
+/** Flies the ship by keyboard, without taking the keys of a control in use. */
+export function connectFlightKeys(target: Window, { press, release }: FlightKeyOptions, signal?: AbortSignal): void {
+  const held = new Set<string>();
+  const options = signal === undefined ? {} : { signal };
+  target.addEventListener('keydown', (event) => {
+    const own = ownKeys(event.target);
+    if (own === null || own.includes(event.code)) return;
+    if (KEPT_FROM_PAGE.includes(event.code)) event.preventDefault();
+    held.add(event.code);
+    press(event.code);
+  }, options);
+  target.addEventListener('keyup', ({ code }) => {
+    held.delete(code);
+    release(code);
+  }, options);
+  // Another window gets the end of the press, so a held key would never end.
+  target.addEventListener('blur', () => {
+    for (const code of held) release(code);
+    held.clear();
+  }, options);
+}

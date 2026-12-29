@@ -13,8 +13,7 @@ decided and built, C2 to C6 and C8 fixed, C1 begun.**
 - Read: `js/main.ts`, screen loops, sound decks, pictures held in memory.
 - Read line by line: sign-in, sessions, saves, tokens, scores, staff, beta test
   and emails in the Worker.
-- Still open: time per frame, the sandbox, other double code than helpers with
-  one name, unused files, listeners one by one.
+- Still open: time per frame.
 
 ## Findings
 
@@ -67,6 +66,20 @@ Worker had some (C8).
       9. The daily job could stop at a deleted moderator who had banned a
          deleted player.
 
+- [x] **C9. Errors in the sandbox** (v0.128.9). Only staff use it; no player
+      was affected.
+      1. The arrow keys could not move a slider and Space could not tick a box:
+         the page kept these keys for the ship.
+      2. A key held while the window lost the keyboard stayed pressed, so the
+         ship flew on by itself.
+      3. With two quick changes of style the older one could arrive last and
+         stay. The game itself loads one style after another.
+      4. Numbers of the beam and the ranks of extra guns were copied from
+         `data/arsenal.json`.
+- [ ] **C10. The workbench has about 1,600 lines of script inside its page.**
+      `sandbox/starship-sandbox.html` is the only code that neither the type
+      check nor ESLint reads. Move it into modules in small steps.
+
 ### Known limit
 
 - Statistics come from the player's own device. The Worker refuses what is
@@ -83,6 +96,17 @@ Worker had some (C8).
       v0.128.3.
 
 ### Suspected and cleared
+
+- **Unused files:** 596 of the 609 files under `assets/` are loaded by the game.
+  The other 13 are the licence of a font, ten icons for the later game modes, and
+  the older Modern drawings of the present and the nickname token, which were
+  brought back on purpose. Nothing was deleted.
+- **Unused texts:** one of 1,116, `touch.stick`. Removed.
+- **Double code:** a search for six equal lines in a row in 534 source files
+  found nine places. Three are pixel pictures, the others lists of fields and
+  reads of a few lines. None holds a rule or a number of the game.
+- **Listeners:** all of them are added once, end with the element they belong
+  to, or are taken away again.
 
 - No circular imports, and the simulation never imports drawing, sound or
   windows.
@@ -114,3 +138,6 @@ Worker had some (C8).
 - v0.128.7: second step of C1. New: `js/modules/app/browser-fixtures.ts`, moved
   from `js/main.ts` word for word. The browser gate has not run on it yet.
 - v0.128.8: C8. New: `server/leaderboard/test/audit-worker.test.ts`.
+- v0.128.9: C9. New: `sandbox/saved-versions.ts` and `sandbox/save-file.ts`,
+  words and downloads that existed twice or more. The browser gate has not run
+  on it yet.

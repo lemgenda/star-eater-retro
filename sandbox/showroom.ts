@@ -155,6 +155,8 @@ function restart(): void {
 async function showStyle(): Promise<void> {
   const style = VISUAL_STYLE_IDS.find((id) => id === field('show-style').value) ?? 'retro';
   await Promise.all([sprites.load(style), renderer.prepare(style)]);
+  // Another style was chosen meanwhile, and its own load shows it.
+  if (field('show-style').value !== style) return;
   document.body.dataset['style'] = style;
   syncHudIcons(game, style);
   renderer.requestWeapons();

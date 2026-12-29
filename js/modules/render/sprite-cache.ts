@@ -56,6 +56,8 @@ export class SpriteCache {
   /** Art to be fetched when it is asked for: choices, and what failed to load. */
   #waiting = new Map<string, string>();
   #style: VisualStyleId = DEFAULT_VISUAL_STYLE;
+  /** Counts the styles asked for: only the newest one is shown. */
+  #asked = 0;
   readonly #retry: RetryWait;
 
   constructor(registry: AssetRegistry = assetRegistry, retry: RetryWait = new RetryWait()) {
@@ -71,9 +73,11 @@ export class SpriteCache {
   /**
    * Loads `style`'s art (falling back to the base art per sprite). The art on
    * show stays until all of it has arrived or failed, so a change of style never
-   * shows a hole; what failed is asked for again when it is drawn.
+   * shows a hole; what failed is asked for again when it is drawn. A load that
+   * arrives after a newer one was asked for is dropped.
    */
   async load(style: VisualStyleId = DEFAULT_VISUAL_STYLE): Promise<void> {
+    const asked = ++this.#asked;
     const urls = await this.#registry.resolve(style);
     const own = await this.#registry.own(style);
     const waiting = new Map(await this.#registry.choices(style));
@@ -88,6 +92,7 @@ export class SpriteCache {
       failed.push(name);
       waiting.set(name, url);
     }));
+    if (asked !== this.#asked) return;
     this.#images = images;
     this.#tinted.clear();
     this.#retry.clear();

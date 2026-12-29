@@ -5,6 +5,7 @@
  */
 import { DEFAULT_PART_LAYOUT, isDefaultLayout, MOVABLE_SHIP_PARTS, PART_LAYOUT_KEYS, PART_REACH, SHIP_PARTS, type PartLayout, type PartLayoutKey, type ShipPart } from '../shared/ship-part-layout.ts';
 import { partLayoutOf } from '../shared/ship-appearance.ts';
+import { element } from './elements.ts';
 
 const PART_NAMES: Readonly<Record<ShipPart, string>> = {
   engine: 'Engine', beamWeapon: 'Beam weapon', hull: 'Hull', projectileWeapon: 'Guns', ionCore: 'Ion core',
@@ -30,13 +31,6 @@ export function movedInOrder(layout: PartLayout, part: ShipPart, by: -1 | 1): Pa
   order[from + by] = part;
   order[from] = other;
   return { ...layout, order };
-}
-
-function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text = ''): HTMLElementTagNameMap[K] {
-  const made = document.createElement(tag);
-  made.className = className;
-  made.textContent = text;
-  return made;
 }
 
 export class PartEditor {
@@ -93,7 +87,7 @@ export class PartEditor {
 
   #slider(part: (typeof MOVABLE_SHIP_PARTS)[number], axis: 'x' | 'y', way: string): HTMLElement {
     const row = element('div', 'row');
-    const input = element('input', '');
+    const input = element('input');
     input.id = `part-${part}-${axis}`;
     Object.assign(input, { type: 'range', min: String(-PART_REACH), max: String(PART_REACH), step: String(STEP) });
     const label = element('label', '', `${PART_NAMES[part]} ${way}`);

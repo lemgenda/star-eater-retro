@@ -302,7 +302,6 @@ export const stringsHr = {
   'action.beam': 'Pucaj nosnom zrakom',
   'touch.shield': 'Uključi štit',
   'touch.ion': 'Ispali ionski puls',
-  'touch.stick': 'Palica za kretanje',
   'touch.fire': 'Pucaj StarBlasterom',
   'touch.beam': 'Pucaj nosnom zrakom',
   'arena.label': 'Arena igre',
