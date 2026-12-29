@@ -1816,6 +1816,9 @@ same curve and ranks as weapon tracks (Section 20.5).
   time" is time with the power-up active, and the shield regenerates
   only during its cooldown. The Capacitor sets the shield's HP, the
   Generators its absorption.
+- All three help in Survival only, but seconds of active shield and of
+  thrust count in the campaign too: gains of both modes count together
+  (owner, 2026-12-28; built in v0.128.20).
 - Rear Jets exist only in Survival, and the fairness suite (F1 to F11)
   must stay green with them (owner, D-11). See P-07. Their maximum was 3x
   until v0.128.0 (owner, 2026-12-29).

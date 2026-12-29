@@ -37,7 +37,12 @@ export const survivalSystem: System = {
   id: 'survival',
   update(world, dt) {
     const pool = world.player.health;
-    if (pool === null || world.run.mode !== 'endless' || !inPlay(world)) return;
+    if (!inPlay(world)) return;
+    if (pool === null || world.run.mode !== 'endless') {
+      // The campaign has no shield HP to refill, but its shield time counts too.
+      countShieldUse(world, dt, 0);
+      return;
+    }
     fitShieldMastery(world, pool);
     const before = pool.shield;
     regenPool(pool, dt, world.powers.shield.status === 'cooldown', 1 + perkBonus(world, 'plating'));

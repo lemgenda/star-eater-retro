@@ -17,7 +17,7 @@ import type { HangarSnapshot } from '../world/types.ts';
 import { authErrorText } from './auth-dialogs.ts';
 import { byId, make, setText } from './dom.ts';
 import { placeBubble } from './hangar-bubble.ts';
-import { HANGAR_PARTS, hangarCards, type HangarCard, type HangarPart } from './hangar-cards.ts';
+import { growthNote, HANGAR_PARTS, hangarCards, type HangarCard, type HangarPart } from './hangar-cards.ts';
 import type { HangarOutfit, OutfitMaker } from './hangar-outfit.ts';
 import { t } from './i18n.ts';
 import { TestShipBar } from './test-ship-bar.ts';
@@ -29,6 +29,8 @@ export interface HangarBayOptions {
   /** Levels of the ship components the player has. */
   readonly levels: () => ComponentLevels;
   readonly testShip: TestShip;
+  /** A test option of the staff makes every run a practice run. */
+  readonly testing: () => boolean;
   readonly profile: () => Profile | null;
   readonly save: (update: ProfileUpdate) => Promise<void>;
   /** The metallic click of the ship arrows. */
@@ -197,6 +199,7 @@ export class HangarBay {
         return line;
       }),
     );
+    setText(byId('bay-card-counts', HTMLElement), growthNote(this.#o.config, this.#o.progress(), this.#part, this.#o.testing()));
     byId('bay-card-meter', HTMLElement).style.setProperty('--bay-share', `${card.percent.toString()}%`);
     this.#place();
   }

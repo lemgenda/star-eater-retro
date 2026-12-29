@@ -37,7 +37,7 @@ import { sandboxSounds } from './sandbox-sounds.ts';
 import { reloadSandbox } from './sandbox-reload.ts';
 import { sandboxSite } from './sandbox-site.ts';
 import { serveGameSetup } from './serve-game-setup.ts';
-import { cutChoices, eachPage, misplaced, scrolling, tooWide } from './holo-windows.ts';
+import { cutChoices, eachPage, misplaced, scrolling, tooWide, turnTo } from './holo-windows.ts';
 import { deviceNotice } from './device-notice.ts';
 import { offlinePage } from './offline-page.ts';
 import { landscape } from './landscape.ts';
@@ -1437,6 +1437,7 @@ async function chooseStyle(page: Page, style: CheckedStyle): Promise<void> {
   await page.waitForSelector('#dlg-profile[open]');
   await page.waitForFunction((wanted) =>
     document.querySelector<HTMLOptionElement>(`#profile-style option[value="${wanted}"]`)?.disabled === false, style);
+  await turnTo(page, '#dlg-profile', '#profile-style');
   await page.selectOption('#profile-style', style);
   await page.waitForFunction((wanted) =>
     document.body.dataset['style'] === wanted && (window as unknown as StageWindow).__STAR_EATER_TEST__.activeStyle() === wanted, style);

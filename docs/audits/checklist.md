@@ -22,8 +22,7 @@ together; they last ran on v0.125.1 and wait for the end of the AI training.
 ## Open now, in short
 
 - [ ] After the AI training: test flights of campaign levels 1 to 15 (S4)
-- [ ] After the AI training: full checks of three branches, one pull request
-      each: the small one, balance, and code with looks, sound and tests
+- [ ] Full checks and one pull request for all audit changes
 - [ ] After the AI training: time per frame (S1)
 - [ ] Workbench page (C10), browser gate (C7)
 - [ ] Rest of the looks (S2)
@@ -199,8 +198,7 @@ Found:
 ## S6. Summary and Release
 
 - [ ] Summary with links to all reports, changed numbers and what was not tested
-- [ ] All gates passed on each branch, one pull request each, merged by the
-      owner
+- [ ] All gates passed, one pull request, merged by the owner
 - [ ] Look into the build: recorder of F8, AI code and fixtures of the browser
       gate are not in the published site
 - [ ] Live database, server settings, 10,000 neurons a day and the backup

@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import type { BrowserContext, Page } from 'playwright';
 import { PILOTS_PER_DAY, type PilotStatus } from '../shared/pilot-contract.ts';
 import { VISUAL_STYLE_IDS, type VisualStyleId } from '../shared/visual-styles.ts';
-import { misplaced } from './holo-windows.ts';
+import { misplaced, turnTo } from './holo-windows.ts';
 import type { StartScreenTools } from './start-screen.ts';
 
 const PICTURE = join(import.meta.dirname, '../assets/images/branding/favicon-192.webp');
@@ -48,6 +48,7 @@ export async function pilotPortrait(page: Page, painted: readonly VisualStyleId[
   const pilotTokens = await page.locator('#profile-locker [data-token="pilot"] .locker-count').textContent();
   check(pilotTokens?.startsWith('0') === true, `${label}: the new pilot took no token from the Footlocker: ${pilotTokens ?? ''}`);
   for (const style of VISUAL_STYLE_IDS) {
+    await turnTo(page, '#dlg-profile', '#profile-style');
     await page.selectOption('#profile-style', style);
     await page.waitForFunction((wanted) => document.body.dataset['style'] === wanted, style);
     await page.waitForFunction((px) => {
@@ -57,6 +58,7 @@ export async function pilotPortrait(page: Page, painted: readonly VisualStyleId[
     for (const [width, height] of [[1366, 768], [844, 390], [568, 320]] as const) {
       await page.setViewportSize({ width, height });
       await page.waitForTimeout(250);
+      await turnTo(page, '#dlg-profile', '#profile-avatar');
       const where = `${label} ${style} ${String(width)}`;
       const lost = await misplaced(page, '#dlg-profile');
       check(lost.length === 0, `${where}: outside the window: ${lost.join(', ')}`);

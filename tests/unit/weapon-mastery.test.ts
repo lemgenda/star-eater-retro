@@ -199,7 +199,7 @@ describe('ship components from use (spec 20.3)', () => {
     expect(pool.shield).toBeLessThan(shield + 1);
   });
 
-  it('speeds the ship up to 2x with the Rear Jets in Endless only, counting thrust while playing', () => {
+  it('speeds the ship up to 2x with the Rear Jets in Endless only', () => {
     const w = endlessWorld();
     expect(jetsMultiplier(w)).toBe(1);
     w.input = { ...NO_INPUT, moveX: 1 };
@@ -211,10 +211,22 @@ describe('ship components from use (spec 20.3)', () => {
     campaign.flow.phase = 'active';
     recordUse(campaign, 'thrustSeconds', 1e6);
     expect(jetsMultiplier(campaign)).toBe(1);
-    campaign.input = { ...NO_INPUT, moveX: 1 };
-    const before = campaign.run.mastery.counters.thrustSeconds;
-    playerSystem.update(campaign, 0.5);
-    expect(campaign.run.mastery.counters.thrustSeconds).toBe(before);
+  });
+
+  it('counts thrust and shield time of the campaign too', () => {
+    const w = newWorld({ startLevel: 70 });
+    w.flow.phase = 'active';
+    w.input = { ...NO_INPUT, moveX: 1 };
+    playerSystem.update(w, 0.5);
+    expect(w.run.mastery.counters.thrustSeconds).toBeCloseTo(0.5);
+    w.powers.shield.status = 'active';
+    survivalSystem.update(w, 2);
+    expect(w.run.mastery.counters).toMatchObject({ shieldSeconds: 2, shieldRegenerated: 0 });
+    w.flow.phase = 'intro';
+    survivalSystem.update(w, 2);
+    playerSystem.update(w, 0.5);
+    expect(w.run.mastery.counters).toMatchObject({ shieldSeconds: 2 });
+    expect(w.run.mastery.counters.thrustSeconds).toBeCloseTo(0.5);
   });
 });
 

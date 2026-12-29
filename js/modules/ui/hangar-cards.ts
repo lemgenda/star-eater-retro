@@ -50,6 +50,16 @@ const COMPONENT_TEXT: Readonly<Record<ComponentId, (value: number) => string>> =
   energyCell: (value) => formatNumber(value),
 };
 
+/** What makes the values of a part grow, or why they stand still. */
+export function growthNote(config: GameConfig, profile: HangarSnapshot, part: HangarPart, testing: boolean): string {
+  if (testing) return t('hangar.counts.testing');
+  if (part === 'lasers' && !profile.alienLaser) {
+    return t('hangar.counts.noLaser', { level: config.arsenal.noseBeam.unlock.structuralIntegrityLevel });
+  }
+  // The lasers and what is collected for the hull exist in Survival only.
+  return t(part === 'lasers' || part === 'hull' ? 'hangar.counts.survival' : 'hangar.counts');
+}
+
 const badgeState = (earned: boolean): string => t(earned ? 'hangar.earned' : 'hangar.locked');
 
 const usesOf = (config: GameConfig, profile: HangarSnapshot, ref: MasteryTrackRef | MilestoneRef, lent: number | null): number =>
