@@ -357,7 +357,7 @@ describe('the hangar button', () => {
   const door = (signedIn: boolean) => {
     return new HangarDoor({
       config: config(), modals: new ModalController(), progress: defaultProfile, levels: noComponents, testShip: new TestShip(() => false), profile: () => (signedIn ? profile({}) : null),
-      save: () => Promise.resolve(), click: vi.fn(), calm: () => false,
+      save: () => Promise.resolve(), click: vi.fn(), calm: () => false, testing: () => false,
     });
   };
 
