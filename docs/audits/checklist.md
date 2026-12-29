@@ -8,22 +8,20 @@ commit as in its report.
 
 This list is the only place that says what is done and what is open. A test
 compares its boxes with those of the reports. "Full checks" are all gates
-together; they last ran on v0.125.1 and wait for the end of the AI training.
+together; they last ran on v0.130.0.
 
 | Stage      | Report                                | State              |
 | ---------- | ------------------------------------- | ------------------ |
 | S1 Code    | `01-code-architecture-audit.md`       | Mostly done        |
 | S2 Looks   | `02-visuals-vfx-responsive-audit.md`  | Mostly done        |
 | S3 Sound   | `03-audio-sfx-music-audit.md`         | Read, not listened |
-| S4 Balance | `04-logic-mechanics-balance-audit.md` | One step left      |
-| S5 Tests   | `05-test-coverage-qa-audit.md`        | Full run left      |
-| S6 Summary | `00-pre-release-summary.md`           | Not begun          |
+| S4 Balance | `04-logic-mechanics-balance-audit.md` | Levels 1-15 flown  |
+| S5 Tests   | `05-test-coverage-qa-audit.md`        | Done               |
+| S6 Summary | `00-pre-release-summary.md`           | Written            |
 
 ## Open now, in short
 
-- [ ] After the AI training: test flights of campaign levels 1 to 15 (S4)
-- [ ] After the AI training: full checks of three branches, one pull request
-      each: the small one, balance, and code with looks, sound and tests
+- [ ] Full checks and one pull request for all audit changes
 - [ ] After the AI training: time per frame (S1)
 - [ ] Workbench page (C10), browser gate (C7)
 - [ ] Rest of the looks (S2)
@@ -160,7 +158,9 @@ Tasks:
 - [x] Dead ends, hits, times without damage, state left from the last run
 - [x] The Word document about the upgrades compared with the game
 - [x] Table of numbers with reasons, shown to the owner
-- [ ] Test flights of campaign levels 1 to 15, with more seeds
+- [x] Test flights of campaign levels 1 to 15, 12 seeds each: every level can
+      be cleared, none got stuck, same results as v0.125.1. Hardest for the
+      test pilot: levels 3, 9 and 14 (1 of 12), level 10 (2 of 12)
 - [ ] Test flights with the approved numbers
 
 Found:
@@ -189,7 +189,7 @@ Tasks:
 - [x] Risk check: sign-in, portrait limits, published difficulty
 - [x] Tests for tester desk, door and client of Santa Adventure, scenes, fatal
       error and the start of a run
-- [ ] Whole suite with coverage, build and browser gate
+- [x] Whole suite with coverage, build and browser gate
 
 Found:
 
@@ -198,18 +198,22 @@ Found:
 
 ## S6. Summary and Release
 
-- [ ] Summary with links to all reports, changed numbers and what was not tested
-- [ ] All gates passed on each branch, one pull request each, merged by the
-      owner
-- [ ] Look into the build: recorder of F8, AI code and fixtures of the browser
+- [x] Summary with links to all reports, changed numbers and what was not tested
+- [ ] All gates passed, one pull request, merged by the owner
+- [x] Look into the build: recorder of F8, AI code and fixtures of the browser
       gate are not in the published site
-- [ ] Live database, server settings, 10,000 neurons a day and the backup
+- [x] Live database, server settings, 10,000 neurons a day and the backup
       checked by reading only
 - [ ] Findings of the beta test fixed
 - [ ] Owner on the live site: new account with its first portrait, change of
       style, new portrait with a token and the refusal without one, sound, a
       Survival run past a boss, phone, tablet and computer
 - [ ] Version 1.0, merge, cPanel
+
+Found:
+
+- [x] **R1.** Thrust and active shield did not count in the campaign
+- [x] **R2.** The hangar did not say why a value stood still
 
 ## Asked for in the prompts, but not done on purpose
 

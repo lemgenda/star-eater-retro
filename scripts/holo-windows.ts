@@ -15,6 +15,12 @@ export async function eachPage(page: Page, dialog: string, look: (name: string) 
   if (tabs.length === 0) await look(dialog.slice(1));
 }
 
+/** Turns the cards of the open window, as a player does, until `part` is on show. */
+export async function turnTo(page: Page, dialog: string, part: string): Promise<void> {
+  const next = page.locator(`${dialog} .holo-cards [data-turn="next"]`);
+  for (let turns = 0; turns < 8 && !(await page.locator(part).isVisible()) && await next.isVisible(); turns++) await next.click();
+}
+
 /** What of the open window is cut off or stands outside it. */
 export function misplaced(page: Page, dialog: string): Promise<string[]> {
   return page.evaluate((selector) => {

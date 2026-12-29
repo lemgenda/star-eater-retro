@@ -37,7 +37,7 @@ import { sandboxSounds } from './sandbox-sounds.ts';
 import { reloadSandbox } from './sandbox-reload.ts';
 import { sandboxSite } from './sandbox-site.ts';
 import { serveGameSetup } from './serve-game-setup.ts';
-import { cutChoices, eachPage, misplaced, scrolling, tooWide } from './holo-windows.ts';
+import { cutChoices, eachPage, misplaced, scrolling, tooWide, turnTo } from './holo-windows.ts';
 import { deviceNotice } from './device-notice.ts';
 import { offlinePage } from './offline-page.ts';
 import { landscape } from './landscape.ts';
@@ -1265,6 +1265,7 @@ async function sandbox(browser: Browser): Promise<void> {
 
     await pressControl(page, 'resetPresetConfigBtn');
     await page.getByRole('button', { name: 'Yes', exact: true }).click();
+    await page.waitForFunction(() => document.querySelector('#presetConfigStatus')?.textContent === 'Saved configuration reset');
     check((await page.locator('#visualStyle').inputValue()) === '8bit', 'reset should restore the configured Retro default.');
     check((await page.locator('#chassisPreset').inputValue()) === 'hunter', 'reset should restore the Hunter chassis preset.');
     check((await page.evaluate(() => localStorage.getItem('star-eater-sandbox-preset-config-v1'))) === null, 'reset should clear saved configuration.');
@@ -1437,6 +1438,7 @@ async function chooseStyle(page: Page, style: CheckedStyle): Promise<void> {
   await page.waitForSelector('#dlg-profile[open]');
   await page.waitForFunction((wanted) =>
     document.querySelector<HTMLOptionElement>(`#profile-style option[value="${wanted}"]`)?.disabled === false, style);
+  await turnTo(page, '#dlg-profile', '#profile-style');
   await page.selectOption('#profile-style', style);
   await page.waitForFunction((wanted) =>
     document.body.dataset['style'] === wanted && (window as unknown as StageWindow).__STAR_EATER_TEST__.activeStyle() === wanted, style);

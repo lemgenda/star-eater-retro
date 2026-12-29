@@ -700,6 +700,11 @@ introduced just before it, whatever their archetype:
 Example, level 20 (Silver Shooter tier, count 6): 5 Silver Shooters and 1
 of Teal Shooter, Teal Beam, Teal Destroyer or Silver Rammer.
 
+**Two groups** (owner, 2026-12-29; v0.130.0): a campaign level of 5 enemies or
+more sends half of them at the start and the other half after 20 seconds of
+play, in the same mix (`groups` in `data/progression.json`). Of 10 enemies, 5
+come at once. Levels of 3 enemies, Survival and Santa Adventure are unchanged.
+
 ### 11.3 Levels 61 to 74
 
 Counts: 6, 7, 8, 9, 10, 11, 12, 13, 14, 14, 15, 16
@@ -772,8 +777,8 @@ alone, the second as a pair.
 
 | Level | Mini boss          | Bombs | Points | The next level starts with  |
 | ----- | ------------------ | ----- | ------ | --------------------------- |
-| 7     | 1 Meteor Commander | 8     | 130    | Star Power 10 s             |
-| 11    | 2 Meteor Commander | 6     | 85     | 2 Purple Stars, 15 s apart  |
+| 7     | 1 Meteor Commander | 12    | 130    | Star Power 10 s             |
+| 11    | 2 Meteor Commander | 9     | 85     | 2 Purple Stars, 15 s apart  |
 | 22    | 1 Skull Reaper     | 12    | 280    | Star Power 10 s, Green Star |
 | 26    | 2 Skull Reaper     | 9     | 160    | Shield, that level only     |
 | 37    | 1 The Machine      | 14    | 430    | Star Power 15 s             |
@@ -1816,6 +1821,9 @@ same curve and ranks as weapon tracks (Section 20.5).
   time" is time with the power-up active, and the shield regenerates
   only during its cooldown. The Capacitor sets the shield's HP, the
   Generators its absorption.
+- All three help in Survival only, but seconds of active shield and of
+  thrust count in the campaign too: gains of both modes count together
+  (owner, 2026-12-28; built in v0.128.20).
 - Rear Jets exist only in Survival, and the fairness suite (F1 to F11)
   must stay green with them (owner, D-11). See P-07. Their maximum was 3x
   until v0.128.0 (owner, 2026-12-29).

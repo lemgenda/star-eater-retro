@@ -40,6 +40,93 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.130.0] - 2026-12-29
+
+#### Features & Architecture (v0.130.0)
+
+- **[FEAT] Enemies: Large Campaign Levels Come in Two Groups**
+  (`js/modules/enemies/director.ts`, `data/progression.json`)
+  - **Mechanism**: `queuePopulation` lets every second enemy of a campaign level
+    enter `groups.after` seconds into play. In 24 test flights each, level 3 is
+    cleared 13 times (was 5), level 6 15 times (was 3), level 9 10 times (was 2)
+    and level 14 4 times (was 1).
+  - **Control Planes**: campaign levels.
+  - **Invariants & Config**: `groups` `{ "from": 5, "after": 20 }`. Levels of
+    fewer enemies, Survival and Santa Adventure are unchanged.
+  - **Status**: `ACTIVE`
+
+### [v0.129.0] - 2026-12-29
+
+#### Features & Architecture (v0.129.0)
+
+- **[FEAT] Data: Stronger Mini Bosses on Campaign Levels 7 and 11**
+  (`data/mini-bosses.json`)
+  - **Mechanism**: `hits` is 12 on level 7 (was 8) and 9 for each of the two
+    on level 11 (was 6). In 24 test flights each, level 7 takes 38 s (was 28)
+    and level 11 takes 48 s (was 35); the big boss of level 15 needs 20 bombs.
+  - **Control Planes**: campaign levels 7 and 11.
+  - **Invariants & Config**: attacks, rewards and points are unchanged. The
+    test pilot still wins all 24 flights; attacks of phase 2 made no
+    difference that could be measured, so they stay at phase 1.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.129.0)
+
+- **[PATHOLOGY-NEW] Long Names of Countries Were Cut in the Profile**
+  (`css/components/holo.css`)
+  - **Symptom / Recognition**: the browser gate found 48 names of English and
+    Croatian together cut in Retro, and 5 in Modern and Futuristic, such as
+    "South Georgia & South Sandwich Islands".
+  - **Root Cause**: `#profile-country` had the common width of a field, 188 px
+    for words; the longest name needs 380 px in Retro and 276 px elsewhere.
+  - **Remediation**: the box has a line of its own, and 8 px letters in Retro.
+  - **Verification**: `npm run validate:browser`, `cutChoices`.
+- **[PATHOLOGY-NEW] Browser Gate Read the Workbench Before Its Reset**
+  (`scripts/validate-browser.ts`)
+  - **Symptom / Recognition**: three "reset should" problems, although the reset
+    works.
+  - **Root Cause**: the answer of the question window arrives with its `close`
+    event, a moment after the press.
+  - **Remediation**: the gate waits for "Saved configuration reset".
+  - **Verification**: `npm run validate:browser`, the sandbox check.
+
+### [v0.128.20] - 2026-12-29
+
+#### Pathologies & Remediations (v0.128.20)
+
+- **[PATHOLOGY-NEW] Engine and Shield Time of the Campaign Was Not Counted**
+  (`js/modules/endless/ship-mastery.ts`, `js/modules/endless/survival.ts`)
+  - **Symptom / Recognition**: a player with hours of campaign had 0 of
+    18,000 seconds of thrust and 0 of 3,600 seconds of shield.
+  - **Root Cause**: `countThrust` and `survivalSystem` returned early outside
+    Survival, from the time when upgrades belonged to a Survival run. Since
+    v0.120.0 both modes count together.
+  - **Remediation**: both count in every mode during play. The campaign
+    still flies at base speed (`jetsMultiplier` is 1).
+  - **Verification**: `tests/unit/weapon-mastery.test.ts`, "counts thrust and
+    shield time of the campaign too".
+- **[PATHOLOGY-NEW] Hangar Did Not Say Why Progress Stood Still**
+  (`js/modules/ui/hangar-cards.ts`, `js/modules/ui/hangar-bay.ts`)
+  - **Symptom / Recognition**: the cards of the hangar stayed at 0 and said
+    "Campaign and Survival count together" for every part.
+  - **Root Cause**: two reasons for a standing value were not shown. A test
+    option of the staff (`adminPlay` in the settings) makes every run a
+    practice run, which is never counted; and hull and lasers grow in
+    Survival only, the lasers not before the Alien Laser.
+  - **Remediation**: `growthNote` writes what holds for the open part and
+    for this player on the card (`#bay-card-counts`). Counting is unchanged.
+  - **Verification**: `tests/dom/hangar-bay.test.ts`, "says why the values
+    of a part stand still"; a run in the browser with an account counted 3
+    shots, and 0 with the test option on.
+- **[PATHOLOGY-NEW] Browser Gate Looked for the Style on the Wrong Card**
+  (`scripts/pilot-portrait.ts`, `scripts/holo-windows.ts`)
+  - **Symptom / Recognition**: `npm run validate:browser` stopped after 30 s
+    at `#profile-style`, which was not visible.
+  - **Root Cause**: since v0.128.18 a Profile with a portrait is two cards
+    high at 1366 by 768; the gate never turned them.
+  - **Remediation**: `turnTo` presses the arrow until the field is on show.
+  - **Verification**: `scripts/validate-browser.ts`, step "pilot".
+
 ### [v0.128.19] - 2026-12-29
 
 #### Features & Architecture (v0.128.19)

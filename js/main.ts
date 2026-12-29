@@ -653,6 +653,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     modals,
     progress: () => hangarForRun(storage),
     testShip,
+    testing: () => adminAvailable && Object.values(settings.adminPlay).some(Boolean),
     levels: () => componentsFromHangar(config.endless, hangarForRun(storage)),
     profile: () => accountBar?.profile ?? null,
     save: (update) => accountBar?.saveProfile(update) ?? Promise.resolve(),

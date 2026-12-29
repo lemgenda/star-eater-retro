@@ -18,6 +18,7 @@
     { "newType": "destroyer.pink", "counts": [3, 6, 8], "tokens": 3 }
   ],
   "composition": { "newTypeShare": 0.7, "recentTypes": 4 },
+  "groups": { "from": 5, "after": 20 },
   "bossLevels": [
     { "level": 15, "boss": "meteorCommander" },
     { "level": 30, "boss": "skullReaper" },

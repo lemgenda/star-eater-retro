@@ -1,5 +1,5 @@
 /**
- * Ship components that grow with use, in Endless only (spec 20.3): the
+ * Ship components that grow with use and work in Endless (spec 20.3): the
  * Shield Integrity Capacitor (shield HP, from seconds of active shield),
  * the Shield Regulator (shield HP per second, from shield HP regenerated)
  * and the Rear Jets (speed, from seconds of thrust). They share the weapon
@@ -47,8 +47,7 @@ export function countShieldUse(world: World, dt: number, regenerated: number): v
   recordUse(world, 'shieldRegenerated', regenerated);
 }
 
-/** Count a tick of thrust toward the Rear Jets, in Endless only. */
+/** Count a tick of thrust toward the Rear Jets. The campaign counts too (owner, 2026-12-28), though its ship flies at base speed. */
 export function countThrust(world: World, dt: number): void {
-  const playing = inPlay(world);
-  if (playing && world.run.mode === 'endless' && world.player.thrust > 0) recordUse(world, 'thrustSeconds', dt);
+  if (inPlay(world) && world.player.thrust > 0) recordUse(world, 'thrustSeconds', dt);
 }

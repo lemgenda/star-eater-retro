@@ -117,6 +117,9 @@ Counters (`shared/progress-contract.ts`, `MASTERY_COUNTERS`):
 | `shieldRegenerated` | one shield HP regenerated   | `ship-mastery.ts`    |
 | `thrustSeconds`     | one second of thrust        | `ship-mastery.ts`    |
 
+Campaign and Survival count together. Shield HP regenerated and beam
+energy exist in Survival only.
+
 Only real use counts: a shot that leaves, energy actually drawn, a
 pulse the player fires. Invalid fire, pickups and the secondary pulse
 never count.
