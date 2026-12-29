@@ -114,6 +114,18 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
     the campaign to the upgrade of Survival, on top of what the hangar holds"
     and "counts Ammo Storage in a loaded campaign save from what the hangar
     holds now".
+- **[PATHOLOGY-NEW] High Scores Could Not Be Scrolled With the Keyboard**
+  (`index.html`)
+  - **Symptom / Recognition**: the browser gate on GitHub found
+    `scrollable-region-focusable` in `#scores-panel > .holo-body`, on the weekly
+    boards in Croatian and Retro. The same commit passed on Windows.
+  - **Root Cause**: the body of the window scrolls when its text is taller than
+    the window, but nothing inside it takes the focus and the body did not
+    either.
+  - **Remediation**: the body is a named group with `tabindex="0"`, as in the
+    Footlocker and in Santa Adventure.
+  - **Verification**: `tests/dom/dialogs.test.ts`, "lets the keyboard scroll a
+    board that is longer than the window".
 
 #### Boundaries & Negative Constraints (v0.131.0)
 

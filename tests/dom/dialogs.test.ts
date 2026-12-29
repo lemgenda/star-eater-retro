@@ -233,6 +233,12 @@ describe('HighScoreModal', () => {
     expect(byId('scores-panel', HTMLElement).getAttribute('aria-labelledby')).toBe('tab-device');
   });
 
+  it('lets the keyboard scroll a board that is longer than the window', () => {
+    const body = byId('scores-tables', HTMLElement).closest<HTMLElement>('.holo-body');
+    expect(body?.tabIndex).toBe(0);
+    expect([body?.getAttribute('role'), body?.getAttribute('aria-labelledby')]).toEqual(['group', 'scores-title']);
+  });
+
   it('says whose runs the board for new pilots lists', async () => {
     const { modal, port } = setup();
     await modal.select(byId('tab-newcomer', HTMLButtonElement));
