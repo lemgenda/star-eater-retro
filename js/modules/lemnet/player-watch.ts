@@ -23,9 +23,16 @@ export interface PlayerWatch {
   /** How it moves when a ship is near: 1 always away from it, -1 always at it. */
   retreat: number;
   course: number | null;
+  /** Its last movements and actions, one row at every order, the newest last. */
+  readonly track: number[][];
 }
 
-export const newWatch = (): PlayerWatch => ({ velocity: { x: 0, y: 0 }, turn: 0, home: { x: 640, y: 360 }, retreat: 0, course: null });
+/** The columns of a row of the track, -1 to 1 each. */
+export const TRACK = ['x', 'y', 'velX', 'velY', 'noseX', 'noseY', 'shield', 'hull', 'shieldActive', 'ionPulse', 'laser', 'starPower'] as const;
+/** Four seconds at four orders a second. */
+export const TRACK_ROWS = 16;
+
+export const newWatch = (): PlayerWatch => ({ velocity: { x: 0, y: 0 }, turn: 0, home: { x: 640, y: 360 }, retreat: 0, course: null, track: [] });
 
 const angleBetween = (from: number, to: number): number => Math.atan2(Math.sin(to - from), Math.cos(to - from));
 
@@ -43,6 +50,21 @@ export function watchPlayer(world: World, watch: PlayerWatch, dt: number): void 
   if (course === null || ships.length === 0) return;
   const nearest = ships.reduce((a, b) => (distance(a.pos, pos) <= distance(b.pos, pos) ? a : b));
   watch.retreat = toward(watch.retreat, Math.cos(course - angleOf(sub(pos, nearest.pos))), dt, MEMORY.retreat);
+}
+
+/** Writes down what the player does now. */
+export function trackPlayer(world: World, watch: PlayerWatch): void {
+  const { player, powers, run, config } = world;
+  const { width, height } = config.rules.arena;
+  const pool = player.health;
+  const yes = (value: boolean): number => (value ? 1 : 0);
+  watch.track.push([
+    player.pos.x / (width / 2) - 1, player.pos.y / (height / 2) - 1, player.vel.x / (width / 2), player.vel.y / (height / 2),
+    Math.cos(player.facing), Math.sin(player.facing),
+    pool === null || pool.shieldMax === 0 ? 0 : pool.shield / pool.shieldMax, pool === null ? 0 : pool.hull / pool.hullMax,
+    yes(powers.shield.status === 'active'), yes(powers.ring !== null), yes(run.arsenal.beam.status === 'firing'), yes(player.starPower > 0),
+  ]);
+  if (watch.track.length > TRACK_ROWS) watch.track.shift();
 }
 
 /** Where the player will be in `seconds` if it goes on as it does. */

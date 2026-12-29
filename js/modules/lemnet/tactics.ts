@@ -24,6 +24,8 @@ const TURN = Math.PI * 2;
 export const FREE: UnitOrder = { goal: null, hold: false };
 /** Rammers have no range of their own. */
 const RAM_DISTANCE = 150;
+/** This far from a player with Star Power a ship is safe. */
+const SAFE_DISTANCE = 300;
 const reach = (ship: EnemyState): number => (ship.def.rangeBand === null ? RAM_DISTANCE : (ship.def.rangeBand[0] + ship.def.rangeBand[1]) / 2);
 const inside = (world: World, ship: EnemyState, pos: Vec2): Vec2 => clampToArena(world.config.rules, pos, ship.def.size / 2).pos;
 const orderTo = (world: World, ship: EnemyState, pos: Vec2, hold = false): UnitOrder => ({ goal: inside(world, ship, pos), hold });
@@ -68,8 +70,8 @@ const guard: Tactic = ({ world, ships }) => {
   return orders;
 };
 
-/** Away from a player that nothing can hurt, without firing. */
+/** Away from a player that nothing can hurt, without firing; from afar a ship goes on fighting, so no round stands still. */
 export const withdraw: Tactic = ({ world, ships }) =>
-  ships.map((ship) => orderTo(world, ship, add(ship.pos, fromAngle(angleOf(sub(ship.pos, world.player.pos)), 200)), true));
+  ships.map((ship) => distance(ship.pos, world.player.pos) > SAFE_DISTANCE ? FREE : orderTo(world, ship, add(ship.pos, fromAngle(angleOf(sub(ship.pos, world.player.pos)), 200)), true));
 
 export const TACTICS: Readonly<Record<TacticId, Tactic>> = { free: ({ ships }) => ships.map(() => FREE), surround, pincer, guard };

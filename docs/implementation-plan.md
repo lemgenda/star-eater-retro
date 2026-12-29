@@ -1365,7 +1365,7 @@ can do none of this and is not trained any more.
 - [x] Orders for units and bosses instead of their own movement.
 - [x] An Admiral by fixed rules, as the first opponent and as the bar that a
       model must beat.
-- [ ] A bridge for the training with two parts, the buyer (once a round) and the
+- [x] A bridge for the training with two parts, the buyer (once a round) and the
       commander (several times a second), with inputs and rewards of their own.
       The inputs hold the movement and actions of the player over time, and the
       model has a memory, so it can learn a player during a run.

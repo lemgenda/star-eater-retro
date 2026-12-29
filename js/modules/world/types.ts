@@ -20,7 +20,7 @@ import type { WingmanRole } from '../config/wingmen-schema.ts';
 import type { EventBus } from '../core/event-bus.ts';
 import type { Rng } from '../core/rng.ts';
 import type { Vec2 } from '../core/vec2.ts';
-import type { LemnetState } from '../lemnet/round.ts';
+import type { LemnetState } from '../lemnet/lemnet-state.ts';
 import type { SantaSeason } from '../santa/santa-season.ts';
 import type { GameEvents } from './events.ts';
 

@@ -2,9 +2,8 @@
 import { queueReinforcements } from '../enemies/director.ts';
 import { inPlay } from '../world/in-play.ts';
 import type { System, World } from '../world/types.ts';
-import { watchPlayer } from './player-watch.ts';
-import { commandByRules } from './rule-commander.ts';
-import type { LemnetState } from './round.ts';
+import { trackPlayer, watchPlayer } from './player-watch.ts';
+import type { LemnetState } from './lemnet-state.ts';
 
 /** What the player lost since the last tick counts; what grows back does not count against it. */
 function countDamage(world: World, state: LemnetState): void {
@@ -48,10 +47,11 @@ export const lemnetSystem: System = {
     watchPlayer(world, state.watch, dt);
     state.clock += dt;
     state.nextOrders -= dt;
-    if (!state.rulesCommand || state.nextOrders > 0) return;
+    if (state.nextOrders > 0) return;
     state.nextOrders = world.config.lemnet.orderEvery;
-    const { orders, bosses, callReserve } = commandByRules(world, state);
-    for (const enemy of world.enemies) enemy.order = orders.get(enemy.id) ?? null;
+    trackPlayer(world, state.watch);
+    const { ships, bosses, callReserve } = state.admiral.command(world, state);
+    for (const enemy of world.enemies) enemy.order = ships.get(enemy.id) ?? null;
     for (const boss of world.bosses) boss.order = bosses.get(boss.id) ?? null;
     if (callReserve) sendReserve(world, state);
   },

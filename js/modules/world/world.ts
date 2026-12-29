@@ -9,7 +9,7 @@ import { newHealthPool } from '../combat/health-pool.ts';
 import { componentsFromHangar, noComponents, valueAt } from '../endless/components.ts';
 import { EMPTY_HANGAR, newMastery } from '../mastery/mastery-tracker.ts';
 import { planLevel } from '../progression/level-planner.ts';
-import type { LemnetState } from '../lemnet/round.ts';
+import type { LemnetState } from '../lemnet/lemnet-state.ts';
 import type { SantaEntry } from '../santa/santa-season.ts';
 import type { GameEvents } from './events.ts';
 import {

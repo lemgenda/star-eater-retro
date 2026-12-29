@@ -5,8 +5,8 @@
  */
 import type { StrategyId } from '../config/lemnet-schema.ts';
 import type { BossAttackId } from '../config/schemas.ts';
-import type { BossOrder, BossState, UnitOrder, World } from '../world/types.ts';
-import type { LemnetState } from './round.ts';
+import type { BossOrder, BossState, World } from '../world/types.ts';
+import type { LemnetState, Orders } from './lemnet-state.ts';
 import { whereSoon } from './player-watch.ts';
 import { FREE, TACTICS, withdraw, type TacticId } from './tactics.ts';
 
@@ -20,12 +20,6 @@ const PLAYBOOK: Readonly<Record<StrategyId, readonly TacticId[]>> = {
   ambush: ['pincer', 'free'],
   flagship: ['guard', 'free', 'surround'],
 };
-
-export interface Orders {
-  readonly orders: ReadonlyMap<number, UnitOrder>;
-  readonly bosses: ReadonlyMap<number, BossOrder>;
-  readonly callReserve: boolean;
-}
 
 /** The tactic of the strategy that took most off this player so far; one that was not tried yet comes first. */
 function bestTactic(state: LemnetState): TacticId {
@@ -72,5 +66,5 @@ export function commandByRules(world: World, state: LemnetState): Orders {
   const now = { world, ships, watch: state.watch };
   // Nothing hurts a player with Star Power, and its touch destroys ships.
   const orders = world.player.starPower > 0 ? withdraw(now) : TACTICS[chooseTactic(world, state)](now);
-  return { orders: new Map(ships.map((ship, i) => [ship.id, orders[i] ?? FREE])), bosses: new Map(world.bosses.filter((boss) => !boss.dead).map((boss) => [boss.id, orderBoss(world, state, boss)])), callReserve: callsReserve(world) };
+  return { ships: new Map(ships.map((ship, i) => [ship.id, orders[i] ?? FREE])), bosses: new Map(world.bosses.filter((boss) => !boss.dead).map((boss) => [boss.id, orderBoss(world, state, boss)])), callReserve: callsReserve(world) };
 }

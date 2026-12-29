@@ -284,3 +284,92 @@ the usual values.
 
 The target of a Berserker is a boss, then the ship with the most hull; that of a
 Sentinel the ship nearest to the player.
+
+## The Admiral of LemNet
+
+The role `lemnet` is the enemy: an Admiral that buys a fleet for every round and
+commands it against the player (`docs/implementation-plan.md`, section 10). It
+needs a model of its own: its inputs and actions have nothing in common with the
+roles above. The old role `admiral` flies the ship of the player and is not it.
+
+### Its Reset
+
+| Field | Values | Without it |
+| --- | --- | --- |
+| `role` | `lemnet` | |
+| `seed` | a whole number | 42 |
+| `buyer`, `commander` | `model` or `rules` | `model` |
+| `opponent` | `bot` (the test pilot) or `model` | `bot` |
+| `round` | the first round, 1 and up | the seed draws 1 to 40 |
+| `rounds` | rounds of the episode | 10 |
+| `ship` | parts of the player, 0 (bare) to 10 | the seed draws 0 to 6 |
+
+The test pilot reacts 8 to 24 steps late, as the seed draws. With `rules` the
+fixed rules of the game take that part: the bar a model has to beat.
+
+### Whose Turn It Is
+
+Every answer names in `turn` who decides next and holds the inputs of that side
+only; the others are `null`. The next step answers for that side, in `admiral`:
+
+| `turn` | Inputs | The step sends |
+| --- | --- | --- |
+| `buyer` | `buyer` | `{"choice": n}` |
+| `commander` | `commander` | `{"units": [...], "reserve": 0 or 1}` |
+| `player` | `player`, as for `campaign` | `{"player": {...}}`, a usual action |
+| `over` | none | reset |
+
+- The buyer chooses a strategy first, then one good after another, until it
+  chooses to stop (the last choice) or nothing fits the budget. `mask` says what
+  is allowed; anything else is an error. So a purchase is always legal.
+- The commander decides every 0.25 seconds of the fight. `player` comes up only
+  with `opponent: "model"`, once every step in between.
+- `terminated`: the player is destroyed, the Admiral has won. `truncated`: all
+  rounds are over.
+
+### What the Admiral Sees
+
+Both sides get `track`: 16 rows of 12 values, what the player did in the last
+four seconds of the fight, the newest last. Rows not flown yet are 0. Beside it
+`state` holds habits seen since the run began: how it turns, the middle of where
+it flies, and whether it flees from ships. A memory in the model (GRU) can learn
+more about one player over the rounds.
+
+| Side | Input | Shape | Holds |
+| --- | --- | --- | --- |
+| Buyer | `state` | 31 | Round, budgets, ship and habits, choices |
+| Buyer | `basket` | 38 | Pieces of each good bought so far |
+| Buyer | `mask` | 7, then 39 | Allowed choices |
+| Commander | `state` | 34 | Round, defences, habits, strategy, waiting ships |
+| Commander | `units` | 15 x 17 | 10 rows for ships, then 5 for bosses |
+| Commander | `unit_mask` | 15 | 1 where there is a unit |
+| Commander | `attack_mask` | 15 x n | Own choice, then the attacks of bosses |
+
+`describe` lists under `admiral` the names of the strategies, goods with their
+prices, attacks and columns of the track.
+
+### What the Commander Orders
+
+One entry for every row of `units`; rows without a unit are ignored:
+
+| Field | Meaning |
+| --- | --- |
+| `go` | 0: fly as it always does; 1: fly to `x`, `y` |
+| `x`, `y` | The place, measured from the player: 1 is 500 pixels |
+| `hold` | 1: start no attack (ships only) |
+| `attack` | Bosses: 0 its own choice, else the place in the list of attacks |
+
+`reserve: 1` sends the ships an Ambush holds back. Speeds, warnings, cooldowns
+and damage stay those of the game; a boss flies only where its own movement
+allows.
+
+### Rewards of the Admiral
+
+`rewards` has one number for each side.
+
+| Paid for | Commander | Buyer |
+| --- | --- | --- |
+| The player's whole shield and hull | 4, at once | 4, when the round ends |
+| The player destroyed | 5 | 5 |
+| Its whole fleet lost | -1, by price | 0 |
+| Budget left over | 0 | up to a quarter more of the above |

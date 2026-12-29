@@ -8,7 +8,8 @@ import { distance } from '../../js/modules/core/vec2.ts';
 import { sectorOf } from '../../js/modules/endless/endless-damage.ts';
 import { newWatch, watchPlayer, whereSoon } from '../../js/modules/lemnet/player-watch.ts';
 import type { Fleet } from '../../js/modules/lemnet/prices.ts';
-import { newLemnet, type Buyer, type LemnetState } from '../../js/modules/lemnet/round.ts';
+import { newLemnet, type Admiral, type LemnetState } from '../../js/modules/lemnet/lemnet-state.ts';
+import { RULE_ADMIRAL } from '../../js/modules/lemnet/rule-admiral.ts';
 import { EMPTY_HANGAR } from '../../js/modules/mastery/mastery-tracker.ts';
 import { canContinue } from '../../js/modules/progression/level-flow.ts';
 import { startRun } from '../../js/modules/simulation/simulation.ts';
@@ -17,11 +18,11 @@ import { config, run, runUntil } from '../helpers/world.ts';
 
 const c = config();
 
-const buys = (strategy: StrategyId, fleet: Fleet): Buyer => () => ({ strategy, fleet });
+const buys = (strategy: StrategyId, fleet: Fleet): Admiral => ({ ...RULE_ADMIRAL, buy: () => ({ strategy, fleet }) });
 const RAMMERS: Fleet = { ships: ['rammer.teal', 'rammer.teal', 'rammer.teal'], bosses: [] };
 
-function lemnetRun(buyer?: Buyer, round = 1): { world: World; state: LemnetState } {
-  const state = newLemnet(buyer);
+function lemnetRun(admiral = RULE_ADMIRAL, round = 1): { world: World; state: LemnetState } {
+  const state = newLemnet(admiral);
   const world = startRun(c, { seed: 11, mode: 'endless', assist: false, startLevel: 75 + round, hangar: EMPTY_HANGAR, options: { disableInversion: false, invincible: true, warp: false, killerRam: false }, lemnet: state });
   return { world, state };
 }
@@ -157,10 +158,24 @@ describe('the orders', () => {
     runUntil(world, (w) => w.enemies.length === 3 && w.enemies.every((e) => e.spawning <= 0), 20);
     world.player.starPower = 8;
     run(world, 0.5);
-    const before = world.enemies.map((e) => distance(e.pos, world.player.pos));
-    for (const enemy of world.enemies) expect(enemy.order?.hold).toBe(true);
-    run(world, 1);
-    world.enemies.forEach((e, i) => { expect(distance(e.pos, world.player.pos)).toBeGreaterThan(before[i] ?? 0); });
+    // One ship is near the player, the others are out of reach and go on fighting.
+    const near = world.enemies[0];
+    if (near === undefined) throw new Error('no ship on the field');
+    near.pos = { x: world.player.pos.x + 200, y: world.player.pos.y };
+    run(world, 0.3);
+    expect(near.order?.hold).toBe(true);
+    const before = distance(near.pos, world.player.pos);
+    run(world, 0.7);
+    expect(distance(near.pos, world.player.pos)).toBeGreaterThan(before);
+  });
+
+  it('let a ship fight on that is far from a player with Star Power, so the round can end', () => {
+    const { world } = lemnetRun(buys('swarm', RAMMERS));
+    runUntil(world, (w) => w.enemies.length === 3 && w.enemies.every((e) => e.spawning <= 0), 20);
+    world.player.starPower = 8;
+    for (const enemy of world.enemies) enemy.pos = { x: world.player.pos.x + 400, y: world.player.pos.y };
+    run(world, 0.3);
+    for (const enemy of world.enemies) expect(enemy.order?.hold ?? false).toBe(false);
   });
 
   it('are given only in LemNet', () => {

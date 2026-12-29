@@ -15,6 +15,7 @@ import { ionPulseStats } from '../../js/modules/powerups/power-stats.ts';
 import { powerupSystem } from '../../js/modules/powerups/powerup-system.ts';
 import { campaignEnd } from '../../js/modules/progression/level-planner.ts';
 import { createEnemy } from '../../js/modules/enemies/enemy-factory.ts';
+import { equipBlaster } from '../../js/modules/weapons/magazine.ts';
 import { starBlasterSystem } from '../../js/modules/weapons/star-blaster.ts';
 import { NO_INPUT, type World } from '../../js/modules/world/types.ts';
 import { config, newWorld } from '../helpers/world.ts';
@@ -227,6 +228,17 @@ describe('ship components from use (spec 20.3)', () => {
     playerSystem.update(w, 0.5);
     expect(w.run.mastery.counters).toMatchObject({ shieldSeconds: 2 });
     expect(w.run.mastery.counters.thrustSeconds).toBeCloseTo(0.5);
+  });
+
+  it('counts shots and Ion Pulses of the campaign too', () => {
+    const w = newWorld({ startLevel: 62 });
+    w.flow.phase = 'active';
+    equipBlaster(w);
+    w.powers.ionPulse.status = 'ready';
+    w.input = { ...NO_INPUT, fireHeld: true, ionPressed: true };
+    starBlasterSystem.update(w, 1 / 60);
+    powerupSystem.update(w, 1 / 60);
+    expect(w.run.mastery.counters).toMatchObject({ blasterShots: 1, ionPulses: 1 });
   });
 });
 
