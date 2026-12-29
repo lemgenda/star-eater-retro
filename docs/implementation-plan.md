@@ -1177,6 +1177,9 @@ before each step.
 
 ### 7.1 With version 1.0: the site in the store
 
+Set aside by the owner on 2026-12-29 until the developer account (D1) can be
+opened. D4 and D5 wait for it.
+
 - [ ] **D1. Developer account** (owner). An account of a person made after
       13 November 2023 needs a closed test with at least 12 testers who stay in
       it for 14 days in a row before the app can be public. So the account
