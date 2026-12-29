@@ -45,8 +45,8 @@ const componentDef = z
 
 export const PERK_IDS = ['salvager', 'capacitor', 'plating', 'magnet', 'quartermaster'] as const;
 export type PerkId = (typeof PERK_IDS)[number];
-/** Why a perk choice is offered: at the start of Endless Mode or after a mini-boss. */
-export type PerkOfferReason = 'endlessStart' | 'miniBoss';
+/** Why a perk choice is offered: at the start of Endless Mode or after a big boss. */
+export type PerkOfferReason = 'endlessStart' | 'boss';
 
 /**
  * An Endless collectable: its rarity and whether it is a consumable (the

@@ -6,7 +6,7 @@ and the order; the reports beside this file hold the reasons. A box is ticked
 only when the work is done and tested. A new finding is added here in the same
 commit as in its report.
 
-State on 2026-12-29 (v0.128.13). "Full checks" are all gates together; they
+State on 2026-12-29 (v0.128.14). "Full checks" are all gates together; they
 have not run since v0.125.1 and wait for the end of the AI training.
 
 | Stage      | Report                                | State              |
@@ -25,7 +25,7 @@ have not run since v0.125.1 and wait for the end of the AI training.
       each: the small one (v0.125.3), balance (v0.128.1), code, looks, sound
       and tests (v0.128.13)
 - [ ] After the AI training: time per frame (S1)
-- [ ] Rest of `main.ts` (C1), workbench page (C10), browser gate (C7)
+- [ ] Workbench page (C10), browser gate (C7)
 - [ ] Most of the looks (S2)
 - [ ] Owner: listen on the live site after the merges
 - [ ] Summary and release (S6)
@@ -44,8 +44,7 @@ Tasks:
 
 Found:
 
-- [ ] **C1.** `js/main.ts` does too much: 1,075 lines, now 882. The ranks and
-      the sound switches are left
+- [x] **C1.** `js/main.ts` did too much: 1,075 lines, now 861, only wiring
 - [x] **C2.** The rule about rights to save existed twice
 - [x] **C3.** Level rules existed twice
 - [x] **C4.** "Is the fight on" existed nine times
@@ -70,8 +69,8 @@ Found:
   - [x] Numbers of the beam and the extra guns were copies
 - [ ] **C10.** About 1,600 lines of script inside the workbench page, read by no
       check; move them into modules in small steps
-- [ ] **C11.** `isMiniBossLevel` means the levels of the big Survival bosses; an
-      old name that misleads since there are real mini bosses
+- [x] **C11.** "Mini-boss" meant the big Survival bosses, in the code, the HUD,
+      the perk window and the manual
 - [x] **Q1.** F8 recorded for every player; now only on the development server
 - Known limit: small false statistics add up, but reach only the own badges
 

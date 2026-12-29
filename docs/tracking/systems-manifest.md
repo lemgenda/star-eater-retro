@@ -191,18 +191,18 @@ hazards apply these per second.
 | Boss shot    | 20       |                              |
 | Boss contact | 50       |                              |
 
-### 2.4 Mini-Bosses and Checkpoints
+### 2.4 Big Bosses and Checkpoints
 
-- Mini-boss levels: 90, then every 15 (105, 120, ...). Up to 105 the
+- Big boss levels: 90, then every 15 (105, 120, ...). Up to 105 the
   bosses come in campaign order; from 106 at random; from 120 a second
   boss joins with chance 0.2.
-- Mini-boss HP: 30 % of the campaign boss at level 90; after it, HP
+- Big boss HP: 30 % of the campaign boss at level 90; after it, HP
   grows by the regular enemy HP multiplier and attack cooldowns (divided
   by 1.5 at level 90) shrink by the regular cooldown multiplier, both
   relative to level 90; HP is rounded up to whole bombs. An Azure Bomb
   removes 10 % of max HP, so a bomb kill still takes 10 bombs (v0.32.0
   and v0.33.0, audit finding E-07).
-- A beaten mini-boss sets a checkpoint and offers a perk. A game over
+- A beaten big boss sets a checkpoint and offers a perk. A game over
   can continue from the last checkpoint without limit (audit finding
   E-06): score returns to the checkpoint score, the best score is kept,
   perks, mastery and upgrades are kept, shield and hull are refitted.

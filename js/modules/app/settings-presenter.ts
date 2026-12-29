@@ -1,16 +1,14 @@
 /**
  * Applies saved settings to the page: language, audio levels, motion and
- * font preferences, and the HUD mute button.
+ * font preferences, and the sound switches.
  */
 import type { AudioPort } from '../audio/audio-port.ts';
 import type { Settings } from '../persistence/settings.ts';
 import { applyStaticText } from '../ui/dom.ts';
-import { browserHints, pickLocale, setLocale, t } from '../ui/i18n.ts';
-import { setHudIcon } from '../ui/modern-hud-icons.ts';
+import { browserHints, pickLocale, setLocale } from '../ui/i18n.ts';
+import type { MuteButtons } from '../ui/mute-buttons.ts';
 import type { Locale } from '../../../shared/locales.ts';
 import type { VisualStyleId } from '../../../shared/visual-styles.ts';
-
-// Literal paths, so Vite rewrites them to the hashed build assets.
 
 export interface SettingsTargets {
   /** The language of the account, for a device without a choice of its own. */
@@ -18,10 +16,7 @@ export interface SettingsTargets {
   readonly audio: Pick<AudioPort, 'setVolume' | 'setMuted'>;
   /** Everything that animates and honours the reduced-motion option. */
   readonly motion: readonly { reducedMotion: boolean }[];
-  readonly muteButton: HTMLButtonElement;
-  readonly muteIcon: HTMLImageElement;
-  /** The two sound buttons on the console of the start screen. */
-  readonly consoleMutes: { readonly music: HTMLButtonElement; readonly all: HTMLButtonElement };
+  readonly mutes: Pick<MuteButtons, 'show'>;
   /** Views with text of their own, redrawn after a language change. */
   readonly relocalise: () => void;
 }
@@ -39,10 +34,6 @@ export function presentSettings(settings: Settings, targets: SettingsTargets): v
   for (const target of targets.motion) target.reducedMotion = settings.reducedMotion;
   document.body.classList.toggle('readable-font', settings.readableFont);
   document.body.classList.toggle('reduced-motion', settings.reducedMotion);
-  targets.muteButton.setAttribute('aria-pressed', String(settings.muted));
-  targets.consoleMutes.music.setAttribute('aria-pressed', String(settings.musicMuted));
-  targets.consoleMutes.all.setAttribute('aria-pressed', String(settings.muted));
-  targets.muteButton.setAttribute('aria-label', t(settings.muted ? 'hud.unmute' : 'hud.mute'));
   const style = (document.body.dataset['style'] as VisualStyleId | undefined) ?? settings.visualStyle;
-  setHudIcon(targets.muteIcon, settings.muted ? 'hud-controls-sound-off.svg' : 'hud-controls-sound-on.svg', style);
+  targets.mutes.show(settings, style);
 }

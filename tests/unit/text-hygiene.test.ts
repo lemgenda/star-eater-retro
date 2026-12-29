@@ -45,4 +45,11 @@ describe('text hygiene', () => {
   it('has no emoji or broken encoding in any tracked text file', () => {
     expect(files.flatMap(findProblems)).toEqual([]);
   }, 30_000);
+
+  it('calls the big bosses of Survival no mini bosses: only they give a perk and a checkpoint', () => {
+    // The old name was written with a hyphen; the file names of the real mini bosses are not meant.
+    const old = /mini-boss(?!es\.json|-)/iu;
+    const pages = ['manual.html', 'manual-hr.html', 'src/docs/game-spec.html', 'src/docs/game-spec-hr.html', 'js/modules/ui/strings-en.ts', 'js/modules/ui/strings-hr.ts', 'docs/game-design-spec.md'];
+    expect(pages.filter((page) => readFileSync(join(root, page), 'utf8').split('\n').some((line) => old.test(line)))).toEqual([]);
+  });
 });

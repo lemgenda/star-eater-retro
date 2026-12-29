@@ -42,10 +42,8 @@ import { FrozenThrottle } from './modules/render/frozen-throttle.ts';
 import { SpriteCache } from './modules/render/sprite-cache.ts';
 import { wireAdminTestRun } from './modules/ui/admin-test-run.ts';
 import { Announcer } from './modules/ui/announcer.ts';
-import { loadProfile } from './modules/profile/hangar-profile.ts';
-import { showPilotTag, showProfileRank, type Standing } from './modules/ui/pilot-tag.ts';
-import { isStaffRole } from '../shared/roles.ts';
-import { campaignRewards, ELITE_BADGE, pilotRank, type PilotRank } from '../shared/pilot-rank.ts';
+import { OwnStanding } from './modules/app/own-standing.ts';
+import { showPilotTag, showProfileRank } from './modules/ui/pilot-tag.ts';
 import { BestScoreBadge } from './modules/ui/best-score-badge.ts';
 import { RunEndDialogs } from './modules/ui/run-end-dialogs.ts';
 import { WarpPrompt } from './modules/ui/warp-prompt.ts';
@@ -62,6 +60,7 @@ import { SurvivalGate } from './modules/ui/survival-gate.ts';
 import { ChoicePopup } from './modules/ui/choice-popup.ts';
 import { ModeLauncher } from './modules/ui/mode-launcher.ts';
 import { connectMusicDisplays } from './modules/ui/music-display/music-display.ts';
+import { MuteButtons } from './modules/ui/mute-buttons.ts';
 import { listenToMuted, showMuted } from './modules/ui/mute-choice.ts';
 import { showLamps } from './modules/ui/cockpit/console-lamps.ts';
 import type { StartWindow } from './modules/ui/cockpit/start-window.ts';
@@ -178,10 +177,14 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     register: () => accountBar?.openSignUp(),
     signIn: () => accountBar?.openSignIn(),
   });
-  /** Whether the player gets what a finished campaign gives: earned, or by the rank staff gave. */
-  const hasCampaignRewards = (): boolean => campaignRewards(accountBar?.account?.givenRank ?? null, loadMeta(storage).endlessUnlocked);
+  const own = new OwnStanding({
+    storage,
+    account: () => accountBar?.account ?? null,
+    profile: () => accountBar?.profile ?? null,
+    now: () => Date.now(),
+  });
   const greet = (): void => {
-    startWindow.greet({ name: byId('intro-name', HTMLInputElement).value.trim(), rank: ownRank(), bestLevel: loadMeta(storage).bestLevel });
+    startWindow.greet({ name: byId('intro-name', HTMLInputElement).value.trim(), rank: own.rank, bestLevel: loadMeta(storage).bestLevel });
   };
   // The first answer about the account is still to come: no lamp before it.
   let accountKnown = url === '';
@@ -225,7 +228,6 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
   let cloud: CloudProgressView | null = null;
   let introName: IntroName | null = null;
   let santa: SantaDoor | null = null;
-  let joinedAt: number | null = null;
   const accountBar =
     url === ''
       ? null
@@ -247,8 +249,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
               const username = document.getElementById(id);
               if (username instanceof HTMLInputElement) username.value = profile?.email ?? '';
             }
-            joinedAt = profile?.joinedAt ?? null;
-            showProfileRank(ownStanding());
+            showProfileRank(own.now);
             greet();
             detach(accountBar?.syncEmailLocale(settings.locale), 'accounts.emailLocaleRejected');
             if (saveAccountLocale(storage, profile?.locale ?? null)) applySettings();
@@ -295,17 +296,19 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     board: () => santa?.board() ?? Promise.resolve([]),
   });
 
-  const consoleMusic = byId('console-mute-music', HTMLButtonElement);
-  const consoleSound = byId('console-mute-all', HTMLButtonElement);
+  const mutes = new MuteButtons({
+    get: () => settings,
+    change: (next) => {
+      changeSettings({ ...settings, ...next });
+    },
+  });
   const applySettings = (): void => {
     applyTouchLayout(document.documentElement, settings);
     presentSettings(settings, {
       accountLocale: loadAccountLocale(storage),
       audio,
       motion: [renderer, effects],
-      muteButton: byId('btn-mute', HTMLButtonElement),
-      muteIcon: byId('mute-icon', HTMLImageElement),
-      consoleMutes: { music: consoleMusic, all: consoleSound },
+      mutes,
       relocalise: () => {
         levelMap.render(loadMeta(storage));
         accountBar?.render();
@@ -397,7 +400,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
         session.choosePerk(id);
       }), 'perk.chooseRejected');
     },
-    bonusPerk: hasCampaignRewards,
+    bonusPerk: () => own.campaignRewards,
     autosave(point) {
       detach(cloud?.writer.autosave(point), 'cloud.autosaveRejected');
     },
@@ -520,9 +523,6 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     turnPrompt.sync();
     if (!settings.landscapeLock) detach(landscape.release(), 'play.releaseRejected');
   };
-  const toggleMute = (): void => {
-    changeSettings({ ...settings, muted: !settings.muted });
-  };
 
   const keyboard = new KeyboardInput(window, {
     // The warp key is an admin tool: for everyone else it stays unbound.
@@ -530,7 +530,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     enabled: () => session.state === 'playing' && !modals.anyOpen,
     onAction: (action) => {
       if (action === 'pause') togglePause();
-      if (action === 'mute' && settings.singleKeyShortcuts) toggleMute();
+      if (action === 'mute' && settings.singleKeyShortcuts) mutes.toggle();
       if (action === 'warp') detach(warp.open(), 'warp.openRejected');
     },
   });
@@ -554,11 +554,6 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
   const pad = new GamepadInput();
 
   byId('btn-pause', HTMLButtonElement).addEventListener('click', togglePause);
-  byId('btn-mute', HTMLButtonElement).addEventListener('click', toggleMute);
-  consoleSound.addEventListener('click', toggleMute);
-  consoleMusic.addEventListener('click', () => {
-    changeSettings({ ...settings, musicMuted: !settings.musicMuted });
-  });
   document.addEventListener('visibilitychange', () => {
     audio.setHidden(document.hidden);
     if (document.hidden) {
@@ -573,23 +568,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     togglePause();
   });
 
-  /** The rank of whoever plays on this device. */
-  const ownRank = (): PilotRank => {
-    const account = accountBar?.account ?? null;
-    return pilotRank(
-      {
-        registered: account !== null,
-        // Staff tiers do not say whether the campaign is done; this device's synced progress does.
-        campaignCompleted: account?.tier === 'ace' || (account !== null && isStaffRole(account.role) && loadMeta(storage).endlessUnlocked),
-        fullyUpgraded: loadProfile(storage).badges.includes(ELITE_BADGE),
-        joinedAt,
-        given: account?.givenRank ?? null,
-      },
-      Date.now(),
-    );
-  };
-  const ownStanding = (): Standing => ({ rank: ownRank(), role: accountBar?.account?.role ?? null });
-  const best = new BestScoreBadge(byId('global-best', HTMLElement), byId('global-best-number', HTMLElement), leaderboard, () => deviceBest(storage), (name) => (name === accountBar?.account?.nickname ? ownStanding() : { rank: 'rookie', role: null }), (reached) => {
+  const best = new BestScoreBadge(byId('global-best', HTMLElement), byId('global-best-number', HTMLElement), leaderboard, () => deviceBest(storage), (name) => own.of(name), (reached) => {
     serverAnswers = reached;
     lightLamps();
   });
@@ -652,7 +631,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     intro,
     gate: survivalGate,
     saves: () => cloud?.saves ?? NO_SAVES,
-    campaignFinished: hasCampaignRewards,
+    campaignFinished: () => own.campaignRewards,
     phone: () => intro.dataset['view'] !== 'desk',
     ready: usableName,
     testing: () => testedDifficulty() !== null || testShip.level !== null,
@@ -768,7 +747,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     form: () => ({ name: nameInput.value, locked: introNameField.locked, assist: assistInput.checked }),
     fallbackName,
     ready: (name) => {
-      showPilotTag(name, ownStanding());
+      showPilotTag(name, own.now);
       keyboard.reset();
       byId('game', HTMLElement).focus();
     },

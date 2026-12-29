@@ -19,13 +19,13 @@ export function bossForLevel(config: GameConfig, level: number): BossId | null {
 export const campaignMiniBoss = (config: GameConfig, level: number): MiniBossLevel | null =>
   config.miniBosses.levels.find((m) => m.level === level) ?? null;
 
-export const isMiniBossLevel = (config: GameConfig, level: number): boolean => isSurvivalBossLevel(config.progression.endless, level);
+export const isEndlessBossLevel = (config: GameConfig, level: number): boolean => isSurvivalBossLevel(config.progression.endless, level);
 
-/** The first mini-boss level at or after `level` (Endless cadence, HUD milestone). */
-export function nextMiniBossLevel(config: GameConfig, level: number): number {
+/** The first big boss level at or after `level` (Endless cadence, HUD milestone). */
+export function nextEndlessBossLevel(config: GameConfig, level: number): number {
   const e = config.progression.endless;
-  if (level <= e.miniBossFirst) return e.miniBossFirst;
-  return e.miniBossFirst + Math.ceil((level - e.miniBossFirst) / e.miniBossEvery) * e.miniBossEvery;
+  if (level <= e.bossFirst) return e.bossFirst;
+  return e.bossFirst + Math.ceil((level - e.bossFirst) / e.bossEvery) * e.bossEvery;
 }
 
 /**
@@ -111,8 +111,8 @@ export const mostBosses = (config: GameConfig, level: number): number => mostSur
 function endlessBosses(config: GameConfig, level: number, rng: Rng): BossId[] {
   const e = config.progression.endless;
   const order = config.bossOrder.map((b) => b.id);
-  const index = (level - e.miniBossFirst) / e.miniBossEvery;
-  if (level < e.miniBossRandomFrom) {
+  const index = (level - e.bossFirst) / e.bossEvery;
+  if (level < e.bossRandomFrom) {
     const id = order[index % order.length];
     return id === undefined ? [] : [id];
   }
@@ -152,7 +152,7 @@ export function planLevel(config: GameConfig, level: number, rng: Rng, request: 
     const e = prog.endless;
     const scaling = endlessScaling(config, level);
     const tokens = level >= e.tokensLateFrom ? e.tokensLate : e.tokens;
-    if (isMiniBossLevel(config, level)) {
+    if (isEndlessBossLevel(config, level)) {
       const bosses = endlessBosses(config, level, rng);
       return {
         level,

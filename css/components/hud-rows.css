@@ -1,6 +1,6 @@
 /*
  * The rows above the play area, in every style: the counters, then the gauges
- * with the Endless mission at their right. The next mini-boss is shown only
+ * with the Endless mission at their right. The next big boss is shown only
  * where that row has room for it.
  */
 .game {
@@ -27,7 +27,7 @@
 }
 
 @media (width < 72rem) {
-  #hud-miniboss-item {
+  #hud-next-boss-item {
     display: none;
   }
 }

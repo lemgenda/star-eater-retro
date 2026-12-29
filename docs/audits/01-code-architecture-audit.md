@@ -22,11 +22,12 @@ Worker had some (C8).
 
 ### To fix
 
-- [ ] **C1. `js/main.ts` does too much.** 1,075 lines, nearly all in `boot`.
+- [x] **C1. `js/main.ts` does too much.** 1,075 lines, nearly all in `boot`.
       The rule says it only builds services and wires them. The
       recording for the AI training (v0.128.3), the fixtures of the browser gate
-      (v0.128.7) and the start of a run (v0.128.10) have moved out: 882 lines are
-      left, now mostly wiring. Next: the ranks and the sound switches.
+      (v0.128.7) and the start of a run (v0.128.10) have moved out,
+      then the ranks and the sound switches (v0.128.14). The 861 lines left wire
+      things together; no rule of the game stands there any more.
 - [x] **C2. A rule about rights exists twice.** `rightOfSlot` says which right a
       save needs, once in `js/modules/saves/save-writer.ts` and once in
       `server/leaderboard/src/routes/progress.ts`. It belongs in `shared/`.
@@ -80,9 +81,10 @@ Worker had some (C8).
       `sandbox/starship-sandbox.html` is the only code that neither the type
       check nor ESLint reads. Move it into modules in small steps.
 
-- [ ] **C11. An old name misleads.** `isMiniBossLevel` and `miniBossFirst` mean
+- [x] **C11. An old name misled.** `isMiniBossLevel` and `miniBossFirst` meant
       the levels of the big Survival bosses. Since v0.124.0 there are real mini
-      bosses beside them.
+      bosses beside them. The player read it too: the HUD, the choice of a perk
+      and the manual said "mini-boss". Corrected in v0.128.14.
 
 ### Known limit
 
@@ -147,3 +149,5 @@ Worker had some (C8).
   on it yet.
 - v0.128.10: third step of C1. New: `js/modules/app/run-starter.ts` and
   `tests/unit/run-starter.test.ts`.
+- v0.128.14: C11 and the last step of C1. New: `js/modules/app/own-standing.ts`,
+  `js/modules/ui/mute-buttons.ts` and `tests/unit/own-standing.test.ts`.

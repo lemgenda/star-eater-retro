@@ -79,7 +79,7 @@ describe('PerkModal', () => {
     const [first, second] = ids();
     if (first === undefined || second === undefined) throw new Error('Config has too few perks');
     const modal = new PerkModal(cfg, new ModalController());
-    const picked = modal.choose(ids(), { [second]: 2 }, 'miniBoss');
+    const picked = modal.choose(ids(), { [second]: 2 }, 'boss');
     const buttons = byId('perk-choices', HTMLElement).querySelectorAll('button');
     expect(buttons).toHaveLength(3);
     expect(buttons[1]?.querySelector('small')?.textContent).toMatch(/^Picked 2 of/u);
@@ -98,7 +98,7 @@ describe('PerkModal', () => {
     expect(note.textContent).toBe(t('perk.noteStart'));
     modal.dialog.close('not-a-perk');
     await atStart;
-    const after = modal.choose(ids(), {}, 'miniBoss');
+    const after = modal.choose(ids(), {}, 'boss');
     expect(note.textContent).toBe(t('perk.note'));
     modal.dialog.close('not-a-perk');
     await after;
@@ -106,14 +106,14 @@ describe('PerkModal', () => {
 
   it('falls back to the first offer when the dialog closes without a pick', async () => {
     const modal = new PerkModal(cfg, new ModalController());
-    const picked = modal.choose(ids(), {}, 'miniBoss');
+    const picked = modal.choose(ids(), {}, 'boss');
     modal.dialog.close('not-a-perk');
     expect(await picked).toBe(ids()[0]);
   });
 
   it('fails loudly when nothing was offered', async () => {
     const modal = new PerkModal(cfg, new ModalController());
-    const picked = modal.choose([], {}, 'miniBoss');
+    const picked = modal.choose([], {}, 'boss');
     await vi.waitFor(() => {
       expect(modal.dialog.open).toBe(true);
     });

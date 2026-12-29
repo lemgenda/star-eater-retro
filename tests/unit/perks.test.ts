@@ -12,7 +12,7 @@ import { OfflineLeaderboard } from '../../js/modules/leaderboard/http-leaderboar
 import { LeaderboardService } from '../../js/modules/leaderboard/leaderboard-service.ts';
 import { MemoryStore, VersionedStorage } from '../../js/modules/persistence/storage-port.ts';
 import { advanceLevel } from '../../js/modules/progression/level-flow.ts';
-import { campaignEnd, isMiniBossLevel } from '../../js/modules/progression/level-planner.ts';
+import { campaignEnd, isEndlessBossLevel } from '../../js/modules/progression/level-planner.ts';
 import { collisionSystem } from '../../js/modules/combat/collision-system.ts';
 import { spawnCollectable } from '../../js/modules/collectables/collectable-effects.ts';
 import { runReactor } from '../../js/modules/weapons/energy-cell.ts';
@@ -22,8 +22,8 @@ import { config, newWorld } from '../helpers/world.ts';
 const cfg = config();
 const ENDLESS_START = campaignEnd(cfg) + 1;
 const firstMiniBoss = (): number => {
-  for (let level = ENDLESS_START; level < ENDLESS_START + 100; level++) if (isMiniBossLevel(cfg, level)) return level;
-  throw new Error('no mini-boss level');
+  for (let level = ENDLESS_START; level < ENDLESS_START + 100; level++) if (isEndlessBossLevel(cfg, level)) return level;
+  throw new Error('no big boss level');
 };
 
 function endlessWorld(): World {
@@ -35,7 +35,7 @@ function endlessWorld(): World {
 }
 
 describe('run perks (design Section 8)', () => {
-  it('offers distinct perks after a mini-boss sector, and only then', () => {
+  it('offers distinct perks after a big boss sector, and only then', () => {
     const w = endlessWorld();
     w.run.level = firstMiniBoss() - 1;
     advanceLevel(w);
@@ -61,8 +61,8 @@ describe('run perks (design Section 8)', () => {
   it('draws the offer from the seeded generator, so runs replay', () => {
     const a = endlessWorld();
     const b = endlessWorld();
-    offerPerks(a, 'miniBoss');
-    offerPerks(b, 'miniBoss');
+    offerPerks(a, 'boss');
+    offerPerks(b, 'boss');
     expect(a.run.perkOffer).toEqual(b.run.perkOffer);
   });
 

@@ -6,7 +6,7 @@
  */
 import { BOSS_IDS, type BossId } from '../config/schemas.ts';
 import { detach } from '../core/detach.ts';
-import { bossForLevel, campaignEnd, isMiniBossLevel } from '../progression/level-planner.ts';
+import { bossForLevel, campaignEnd, isEndlessBossLevel } from '../progression/level-planner.ts';
 import { sceneFor, sceneText, type Scene } from '../ui/cutscene.ts';
 import { t } from '../ui/i18n.ts';
 import type { World } from '../world/types.ts';
@@ -33,7 +33,7 @@ export function filmsAhead(world: World): SceneId[] {
     const boss = bossForLevel(config, next);
     if (boss !== null) scenes.push(bossScene(boss, 'intro'));
     if (run.level >= campaignEnd(config)) scenes.push('victory');
-  } else if (isMiniBossLevel(config, next)) {
+  } else if (isEndlessBossLevel(config, next)) {
     // Survival draws its bosses when the level starts.
     scenes.push(...BOSS_IDS.map((boss) => bossScene(boss, 'intro')));
   }

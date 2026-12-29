@@ -5,7 +5,7 @@ import {
   campaignEnd,
   campaignMiniBoss,
   endlessScaling,
-  isMiniBossLevel,
+  isEndlessBossLevel,
   mixedWeight,
   planLevel,
   populationSize,
@@ -99,11 +99,11 @@ describe('level planner', () => {
     expect(endlessScaling(cfg, 76).points).toBeGreaterThan(1);
   });
 
-  it('puts Endless mini-bosses every 15 levels from 90', () => {
-    expect(isMiniBossLevel(cfg, 90)).toBe(true);
-    expect(isMiniBossLevel(cfg, 105)).toBe(true);
-    expect(isMiniBossLevel(cfg, 91)).toBe(false);
-    expect(isMiniBossLevel(cfg, 75)).toBe(false);
+  it('puts Endless big bosses every 15 levels from 90', () => {
+    expect(isEndlessBossLevel(cfg, 90)).toBe(true);
+    expect(isEndlessBossLevel(cfg, 105)).toBe(true);
+    expect(isEndlessBossLevel(cfg, 91)).toBe(false);
+    expect(isEndlessBossLevel(cfg, 75)).toBe(false);
     const plan = planLevel(cfg, 90, new Rng(1));
     expect(plan.kind).toBe('endlessBoss');
     expect(plan.bosses).toEqual(['meteorCommander']);
@@ -176,7 +176,7 @@ describe('level flow and checkpoints', () => {
     expect(canContinue(w)).toBe(true);
   });
 
-  it('sets a checkpoint after a cleared mini-boss level and continues from it', () => {
+  it('sets a checkpoint after a cleared big boss level and continues from it', () => {
     const w = newWorld({ mode: 'endless', startLevel: 90 });
     addScore(w, 5000);
     advanceLevel(w);

@@ -11,7 +11,7 @@ import { loadMeta } from '../../js/modules/persistence/meta-progress.ts';
 import { STORAGE_KEYS } from '../../js/modules/persistence/storage-keys.ts';
 import { MemoryStore, VersionedStorage } from '../../js/modules/persistence/storage-port.ts';
 import { advanceLevel } from '../../js/modules/progression/level-flow.ts';
-import { campaignEnd, isMiniBossLevel } from '../../js/modules/progression/level-planner.ts';
+import { campaignEnd, isEndlessBossLevel } from '../../js/modules/progression/level-planner.ts';
 import { loadEndlessRun, saveEndlessRun } from '../../js/modules/endless/endless-run.ts';
 import { recordRun } from '../../js/modules/profile/hangar-profile.ts';
 import { captureRun, restoreRun, runSnapshotSchema, type RunSnapshot } from '../../js/modules/saves/run-snapshot.ts';
@@ -88,12 +88,12 @@ describe('autosave moments', () => {
     expect(saves[0]?.level).toBe(16);
   });
 
-  it('waits for the perk choice after an Endless mini-boss', () => {
+  it('waits for the perk choice after an Endless big boss', () => {
     const saves: RunSnapshot[] = [];
     const s = sessionWith(saves);
-    let miniBoss = campaignEnd(cfg) + 1;
-    while (!isMiniBossLevel(cfg, miniBoss)) miniBoss++;
-    const w = resumeAt(s, 'endless', miniBoss);
+    let bossLevel = campaignEnd(cfg) + 1;
+    while (!isEndlessBossLevel(cfg, bossLevel)) bossLevel++;
+    const w = resumeAt(s, 'endless', bossLevel);
     advanceLevel(w);
     s.step(NO_INPUT, 1 / 60);
     expect(s.state).toBe('choosing');

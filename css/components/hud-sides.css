@@ -163,8 +163,8 @@ html:not([data-play="touch"]) body[data-style]:has(> .topbar) {
       margin-inline-end: calc(var(--hud-bar) * 0.08);
     }
 
-    /* The next mini-boss: its words on lines of their own. */
-    #hud-miniboss-item {
+    /* The next big boss: its words on lines of their own. */
+    #hud-next-boss-item {
       flex-wrap: wrap;
       justify-content: center;
       width: 100%;
@@ -172,7 +172,7 @@ html:not([data-play="touch"]) body[data-style]:has(> .topbar) {
       text-align: center;
     }
 
-    #hud-miniboss {
+    #hud-next-boss {
       min-width: 0;
       white-space: normal;
     }
@@ -210,7 +210,7 @@ html:not([data-play="touch"]) body[data-style]:has(> .topbar) {
       font-size: max(8px, var(--hud-bar) * 0.24);
     }
 
-    #hud-miniboss-item {
+    #hud-next-boss-item {
       height: calc(var(--hud-text) * 5.5);
     }
   }

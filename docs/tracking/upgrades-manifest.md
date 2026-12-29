@@ -13,7 +13,7 @@ Categories:
   modes).
 - **Ship:** shield and hull capacity (Survival only).
 - **Capacity:** magazine and energy cell size.
-- **Perk:** a run bonus chosen after a Survival mini-boss.
+- **Perk:** a run bonus chosen after a Survival big boss.
 
 Persistence: **run** lasts for the run; **hangar** is merged into the
 hangar profile (`js/modules/profile/hangar-profile.ts`, `recordRun`) at
@@ -276,7 +276,7 @@ snapshot (format 2) carries them too.
 
 In the intro of level 76 (once the campaign is finished and while no
 perk is held, `perks.atStart` and `run.bonusPerk`) and
-after each beaten mini-boss (levels 90, 105, 120, ...) the game offers up
+after each beaten big boss (levels 90, 105, 120, ...) the game offers up
 to 3 different perks at random, only perks below their `maxPicks`; the
 pick lasts for the run, continues included, and stacks: the bonus is
 `value x picks` (`js/modules/endless/perks.ts`, `perkBonus`). Caps and

@@ -14,6 +14,7 @@ import { setLocale } from '../../js/modules/ui/i18n.ts';
 import { ModalController } from '../../js/modules/ui/modal-controller.ts';
 import type { Standing } from '../../js/modules/ui/pilot-tag.ts';
 import { overStatus, RunEndDialogs, type RunEndSession } from '../../js/modules/ui/run-end-dialogs.ts';
+import { MuteButtons } from '../../js/modules/ui/mute-buttons.ts';
 import { WarpPrompt } from '../../js/modules/ui/warp-prompt.ts';
 import { installDialogs, loadIndexHtml } from '../helpers/dom-doubles.ts';
 import { newWorld } from '../helpers/world.ts';
@@ -290,9 +291,10 @@ describe('presentSettings', () => {
     const muteButton = byId('btn-mute', HTMLButtonElement);
     const muteIcon = byId('mute-icon', HTMLImageElement);
     const settings = { ...defaultSettings(), locale: 'hr' as const, muted: true, reducedMotion: true, readableFont: true };
+    const mutes = new MuteButtons({ get: defaultSettings, change: vi.fn() });
     const consoleMutes = { music: byId('console-mute-music', HTMLButtonElement), all: byId('console-mute-all', HTMLButtonElement) };
     const pressed = (): (string | null)[] => [consoleMutes.music, consoleMutes.all].map((button) => button.getAttribute('aria-pressed'));
-    presentSettings(settings, { accountLocale: 'en', audio, motion, muteButton, muteIcon, consoleMutes, relocalise });
+    presentSettings(settings, { accountLocale: 'en', audio, motion, mutes, relocalise });
     expect(pressed()).toEqual(['false', 'true']);
     expect(document.documentElement.lang).toBe('hr');
     expect(document.title).toBe('Star Eater Retro: retro arkadna svemirska igra preživljavanja');
@@ -306,7 +308,7 @@ describe('presentSettings', () => {
     expect(muteButton.getAttribute('aria-pressed')).toBe('true');
     expect(muteIcon.src).toContain('sound-off');
 
-    presentSettings({ ...defaultSettings(), locale: null, musicMuted: true }, { accountLocale: 'en', audio, motion, muteButton, muteIcon, consoleMutes, relocalise });
+    presentSettings({ ...defaultSettings(), locale: null, musicMuted: true }, { accountLocale: 'en', audio, motion, mutes, relocalise });
     expect(pressed()).toEqual(['true', 'false']);
     expect(audio.setVolume).toHaveBeenLastCalledWith('sfx', settings.sfxVolume);
     expect(audio.setVolume).toHaveBeenCalledWith('music', 0);
@@ -314,5 +316,20 @@ describe('presentSettings', () => {
     expect(document.title).toBe('Star Eater Retro: retro arcade space survival game');
     expect(muteButton.getAttribute('aria-pressed')).toBe('false');
     expect(muteIcon.src).toContain('sound-on');
+  });
+});
+
+describe('MuteButtons', () => {
+  it('switches all sound from the HUD, the console and by key, and the music on its own', () => {
+    let state = { muted: false, musicMuted: true };
+    const change = vi.fn((next: Partial<typeof state>) => {
+      state = { ...state, ...next };
+    });
+    const mutes = new MuteButtons({ get: () => state, change });
+    byId('btn-mute', HTMLButtonElement).click();
+    byId('console-mute-all', HTMLButtonElement).click();
+    byId('console-mute-music', HTMLButtonElement).click();
+    mutes.toggle();
+    expect(change.mock.calls).toEqual([[{ muted: true }], [{ muted: false }], [{ musicMuted: false }], [{ muted: true }]]);
   });
 });

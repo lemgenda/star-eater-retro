@@ -186,7 +186,7 @@ Notes:
 - Pilot: the campaign autosaves after each completed boss level, the mini
   bosses included (v0.123.0).
 - Ace: the campaign (re-runs) autosaves after each boss level, and
-  Survival after each boss and mini-boss encounter.
+  Survival after each big boss.
 - Continuing from the autosave is free and unlimited, on any device.
 - A continued run is a new leaderboard run that records the continue,
   like Survival continues do today (Decision 4).
@@ -709,8 +709,8 @@ entry, like the Survival evolution.
   on the device has progress of its own, and `GET /me` answers the `id` that
   tells them apart.
 - Autosaves: one slot per mode (`auto-campaign` for Pilots and up,
-  `auto-endless` for Aces), written when the level after a boss or
-  mini-boss level starts (after the perk choice). The snapshot holds what
+  `auto-endless` for Aces), written when the level after a boss
+  level starts (after the perk choice). The snapshot holds what
   carries between levels: score, rewards, arsenal, ship pools, perks,
   mastery and spawn clocks. Every write is checked like a finished run so
   far against the run ticket and names the revision it replaces (409 on

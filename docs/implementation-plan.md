@@ -70,7 +70,7 @@ The owner wants the same HUD work as in Futuristic, for Campaign and Survival.
 - [x] Look at both at 1920, 1280, 768, 390 and 320 px and in phone landscape.
 - [x] Show the owner pictures of both before the work is finished.
 - [x] Name tag of the record holder before the best score, in every style.
-- [x] Survival mission in the gauge row; the next mini-boss hides if it does not
+- [x] Survival mission in the gauge row; the next big boss hides if it does not
       fit.
 - [x] Phones and tablets: a run plays in landscape on the whole screen.
 - [x] Admin accounts can always start every mode (v0.63.2).
@@ -1257,7 +1257,7 @@ Every single task and its state: [checklist](audits/checklist.md).
       listeners, timers and sound nodes that stay alive, time per frame.
       2026-12-29: report written; double rules, small copies, nine errors in
       the Worker and four in the sandbox fixed (v0.128.3 to v0.128.10). Open:
-      the rest of `main.ts`, the workbench page, the browser gate, frame time.
+      the workbench page, the browser gate, frame time.
 - [ ] **S2. Looks and screens** (`02-visuals-vfx-responsive-audit.md`). Every
       window and the game in three styles and two languages, sideways at 667 x
       375, 844 x 390, 1024 x 768, 1280 x 800, 1366 x 768, 1920 x 1080 and

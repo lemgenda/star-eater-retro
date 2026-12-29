@@ -15,7 +15,7 @@ describe('rules the game and the server share', () => {
   });
 
   it('knows the end of the campaign and the boss levels of Survival', () => {
-    const rules = { startLevel: 11, miniBossFirst: 20, miniBossEvery: 5, bossCounts: [{ fromLevel: 20, max: 1 }, { fromLevel: 30, max: 2 }] };
+    const rules = { startLevel: 11, bossFirst: 20, bossEvery: 5, bossCounts: [{ fromLevel: 20, max: 1 }, { fromLevel: 30, max: 2 }] };
     expect(lastCampaignLevel(rules)).toBe(10);
     expect([15, 20, 21, 25].map((level) => isSurvivalBossLevel(rules, level))).toEqual([false, true, false, true]);
     expect([10, 20, 30].map((level) => mostSurvivalBosses(rules, level))).toEqual([1, 1, 2]);

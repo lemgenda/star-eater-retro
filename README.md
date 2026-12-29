@@ -40,6 +40,40 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.128.14] - 2026-12-29
+
+#### Features & Architecture (v0.128.14)
+
+- **[FEAT] App: Ranks and Sound Switches Have Their Own Modules**
+  (`js/modules/app/own-standing.ts`, `js/modules/ui/mute-buttons.ts`,
+  `js/main.ts`)
+  - **Mechanism**: `OwnStanding` tells the rank and role of whoever plays on
+    this device and whether the rewards of the campaign are theirs.
+    `MuteButtons` wires and shows the three sound buttons. `js/main.ts` went
+    from 882 to 861 lines.
+  - **Control Planes**: `#btn-mute`, `#console-mute-all`,
+    `#console-mute-music`; the key of `mute`.
+  - **Invariants & Config**: no change to the game. Tests:
+    `tests/unit/own-standing.test.ts`, `tests/dom/app-views.test.ts`.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.128.14)
+
+- **[PATHOLOGY-NEW] The Big Bosses of Survival Were Called Mini-Bosses**
+  (`js/modules/ui/strings-en.ts`, `js/modules/ui/strings-hr.ts`,
+  `manual.html`, `manual-hr.html`, `shared/survival-levels.ts`)
+  - **Symptom / Recognition**: the HUD named the next "Mini-boss" at level 90,
+    although mini bosses come at 80 and 85; the perk window and the manual did
+    the same, and the manual promised a checkpoint after "each mini-boss".
+  - **Root Cause**: the name is older than the real mini bosses (v0.123.0,
+    v0.124.0) and stayed in code, data and texts.
+  - **Remediation**: the HUD says "Next boss" ("Idući boss"), the texts "big
+    boss". Renamed: `isEndlessBossLevel`, `bossFirst`, `bossEvery`,
+    `bossRandomFrom`, `bossHpScale`, `bossCooldownDivisor` in
+    `data/progression.json`. No number changed.
+  - **Verification**: `tests/unit/text-hygiene.test.ts`, "calls the big bosses
+    of Survival no mini bosses: only they give a perk and a checkpoint".
+
 ### [v0.128.13] - 2026-12-29
 
 #### Features & Architecture (v0.128.13)

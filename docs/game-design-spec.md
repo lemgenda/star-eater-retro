@@ -961,20 +961,20 @@ Reality Warp (weight 0.5, never twice within 30 s).
 | Attack tokens       | 5, then 6 from level 100                        |
 | Kill score          | `points * (1 + 0.02 * e)`                       |
 
-Mini-bosses every 15 levels (90, 105, 120, ...):
+Big bosses every 15 levels (90, 105, 120, ...):
 
 - Order Boss 1 to Boss 5, then random from level 106.
 - HP 30% of normal at level 90; after it, HP grows by the enemy HP
   multiplier above and attack cooldowns (divided by 1.5 at level 90)
   shrink by the cooldown multiplier, both relative to level 90. Rounded up
   to whole bomb hits.
-- One mini-boss up to level 150; up to three at once from level 165, four from
+- One big boss up to level 150; up to three at once from level 165, four from
   210 and five from 255 (`bossCounts` in `data/progression.json`). Section 13.4
   chooses them, and no two are of the same kind. Each gives its score when it falls;
   the level ends after the last (v0.62.0).
-- Mini-bosses grant score and a perk choice (below); no rewards.
+- Big bosses grant score and a perk choice (below); no rewards.
 - **Perks.** The intro of level 76 (the bonus perk: only once the
-  campaign is finished, while no perk is held) and every beaten mini-boss
+  campaign is finished, while no perk is held) and every beaten big boss
   offer up to 3 perks below their `maxPicks` in `data/endless.json`
   (Salvager 5, Quartermaster 6, the others 4); with every perk at its cap,
   nothing is offered (v0.33.0).
@@ -1046,7 +1046,7 @@ marked one takes damage. Numbers: `survival` in `data/mini-bosses.json`.
 The campaign (levels 1 to 75) has no continues: Game Over ends the run.
 Once a run reaches Survival Mode, checkpoints apply:
 
-- Checkpoints: level 76, and the level after each cleared mini-boss level
+- Checkpoints: level 76, and the level after each cleared big boss level
   (91, 106, 121, ...). A Survival run started from the intro starts at the
   level 76 checkpoint.
 - On Game Over in Survival, the modal offers "Continue from level N" or
@@ -1458,7 +1458,7 @@ recording (since v0.89.2). The music is the same in every style.
   Game Over switches to `gameOver` while its dialog is open; continuing
   starts the checkpoint level, whose intro brings back its theme (or the
   boss's), and leaving returns to the menu theme.
-  Mini-bosses in Survival use their boss's variant.
+  Big bosses in Survival use their boss's variant.
 - **Menus:** the start screen and its dialogs play `main`, starting at the
   first click or key press, since browsers block audio until a gesture. High
   scores plays the `victory` (winner) theme while open, then returns to the
@@ -1644,7 +1644,7 @@ requirement), **project** (a rule of `CLAUDE.md` or `.claude/rules/`) or
   has the gauges; the Nose Beam ring empties while it fires and fills as it
   cools. The third row is the mission (Section 13.2): its icon in a golden slot,
   a red frame twice as high with the enemy to hunt or the remaining bosses in
-  turn, and the progress or a countdown. The next mini-boss stands at its end.
+  turn, and the progress or a countdown. The next big boss stands at its end.
 - Built in v0.63.0 (owner, 2026-12-24): Modern and Retro have the same HUD for
   Campaign and Survival, with the same rows, gauges and star countdowns. Modern
   is SVG and CSS in solid colours: plates with a coloured edge, icon slots for
@@ -1658,7 +1658,7 @@ requirement), **project** (a rule of `CLAUDE.md` or `.claude/rules/`) or
   above the play area. It is larger then and still 1280 x 720 units, so nothing
   of the game changes. Squarer windows keep the rows above it.
 - Also in v0.63.0 (owner, 2026-12-24), in every style: the mission stands at the
-  right of the gauges, not in a third row, and the next mini-boss is hidden
+  right of the gauges, not in a third row, and the next big boss is hidden
   where it does not fit. The touch stick looks the same in every style.
 - Since v0.90.0 (owner, 2026-12-26) phones and tablets show the whole game in
   landscape and on the full screen, its windows too, from the first tap on. An

@@ -22,7 +22,7 @@ import { equipBlaster, restoreStoredMagazine } from '../weapons/magazine.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import { clearArena, newPower, newSpawnTable } from '../world/world.ts';
 import type { BossState, CollectableState, FlowPhase, System, World } from '../world/types.ts';
-import { campaignEnd, isMiniBossLevel } from './level-planner.ts';
+import { campaignEnd, isEndlessBossLevel } from './level-planner.ts';
 import { endHeadStart, giveHeadStart } from './head-start.ts';
 import { addScore, levelClearBonus, paid, updateCombo } from './scoring.ts';
 import { inPlay } from '../world/in-play.ts';
@@ -86,14 +86,14 @@ function setCheckpoint(world: World): void {
 
 export function advanceLevel(world: World): void {
   const run = world.run;
-  const wasMiniBoss = run.mode === 'endless' && isMiniBossLevel(world.config, run.level);
+  const wasBossLevel = run.mode === 'endless' && isEndlessBossLevel(world.config, run.level);
   run.level += 1;
   run.maxLevel = Math.max(run.maxLevel, run.level);
   run.plan = planFor(world, run.level, { avoid: run.plan.mission?.id });
-  if (wasMiniBoss) {
+  if (wasBossLevel) {
     setCheckpoint(world);
-    // A beaten mini-boss earns a run perk; the session holds play until one is chosen.
-    offerPerks(world, 'miniBoss');
+    // A beaten big boss earns a run perk; the session holds play until one is chosen.
+    offerPerks(world, 'boss');
   }
   startLevel(world);
 }

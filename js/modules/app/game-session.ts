@@ -45,7 +45,7 @@ export interface SessionHooks {
   attach(world: World): () => void;
   gameOver(world: World, canContinue: boolean): void;
   victory(world: World): void;
-  /** A mini-boss fell: show the offered run perks; play waits for `choosePerk`. */
+  /** A big boss fell: show the offered run perks; play waits for `choosePerk`. */
   perkOffer(world: World, choices: readonly PerkId[], reason: PerkOfferReason): void;
   /** Whether a run starts with the bonus perk of a finished campaign; left out, the progress on this device decides. */
   bonusPerk?(): boolean;

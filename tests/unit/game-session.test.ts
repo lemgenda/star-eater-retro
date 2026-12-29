@@ -148,7 +148,7 @@ describe('session states', () => {
     await s.start(START);
     s.pause();
     const { events } = worldOf(s);
-    events.enqueue('perk:offered', { choices: ['magnet'], reason: 'miniBoss' });
+    events.enqueue('perk:offered', { choices: ['magnet'], reason: 'boss' });
     events.enqueue('game:victory', { score: 1 });
     gameOver(s);
     expect(s.state).toBe('paused');
@@ -161,7 +161,7 @@ describe('session states', () => {
     await s.start(START);
     const world = worldOf(s);
     world.run.perkOffer = ['magnet'];
-    world.events.enqueue('perk:offered', { choices: ['magnet'], reason: 'miniBoss' });
+    world.events.enqueue('perk:offered', { choices: ['magnet'], reason: 'boss' });
     world.events.flush();
     expect(s.state).toBe('choosing');
     s.choosePerk('plating');

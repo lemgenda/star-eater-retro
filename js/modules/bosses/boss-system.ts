@@ -21,24 +21,24 @@ export function bossHp(def: BossDef, mini: boolean, scaleHp: number): number {
 }
 
 /**
- * How a mini-boss at `level` compares with the first one (level
- * `miniBossFirst`, as tuned): it grows tougher and attacks faster by the
+ * How a big boss at `level` compares with the first one (level
+ * `bossFirst`, as tuned): it grows tougher and attacks faster by the
  * same curves as regular Endless enemies (`endlessScaling`).
  */
-function miniBossScaling(world: World, level: number): { readonly hp: number; readonly cooldownDivisor: number } {
+function endlessBossScaling(world: World, level: number): { readonly hp: number; readonly cooldownDivisor: number } {
   const e = world.config.progression.endless;
-  const first = endlessScaling(world.config, e.miniBossFirst);
-  const now = endlessScaling(world.config, Math.max(level, e.miniBossFirst));
+  const first = endlessScaling(world.config, e.bossFirst);
+  const now = endlessScaling(world.config, Math.max(level, e.bossFirst));
   return {
-    hp: e.miniBossHpScale * (now.hpScale / first.hpScale),
-    cooldownDivisor: e.miniBossCooldownDivisor * (first.cooldown / now.cooldown),
+    hp: e.bossHpScale * (now.hpScale / first.hpScale),
+    cooldownDivisor: e.bossCooldownDivisor * (first.cooldown / now.cooldown),
   };
 }
 
 export function createBoss(world: World, def: BossDef, mini: boolean, slot: number, of: number, skill: BossAttackId | null = null): BossState {
   const { width, height } = world.config.rules.arena;
   const pos = { x: (width * (slot + 1)) / (of + 1), y: height * 0.2 };
-  const scaling = miniBossScaling(world, world.run.level);
+  const scaling = endlessBossScaling(world, world.run.level);
   const hp = bossHp(def, mini, scaling.hp);
   const boss: BossState = {
     id: allocateId(world),
