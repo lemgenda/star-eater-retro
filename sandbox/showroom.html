@@ -6,76 +6,64 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
-<title>Boss and enemy showroom</title>
-  <script type="module" crossorigin src="../js/showroom-Cl7MSGkG.js"></script>
-  <link rel="modulepreload" crossorigin href="../js/modules/modulepreload-polyfill-P2Xu9kJm.js">
+<title>Bosses and enemies - Star Eater Sandbox</title>
+  <script type="module" crossorigin src="../js/showroom-DRXDmURn.js"></script>
+  <link rel="modulepreload" crossorigin href="../js/modules/dom-BkXLiLzk.js">
   <link rel="modulepreload" crossorigin href="../js/modules/zod-Bp0KNYDc.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/ship-appearance-RZaVJF4h.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/game-config-si8YhPV_.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/math-BZ7InMLO.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/adaptive-level-CtZocEbP.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/dom-Di3cRXVI.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/durations-BuKTE3eb.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/game-config-ByjRUMjd.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/math-CJChcXcp.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/adaptive-level-CIW7HyCD.js">
   <link rel="modulepreload" crossorigin href="../js/modules/star_blaster-C3Zh1TmV.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/game-markup-BdIbHqMh.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/storage-keys-BhHuRQsL.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/game-markup-DnY0-6NO.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/cards-C-_U_Pl2.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/storage-keys-BOXO7xVT.js">
   <link rel="modulepreload" crossorigin href="../js/modules/ship-mount-geometry-CMAs-ITD.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/ship-look-Q1gDcCnj.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/storage-port-Gh5jcBCk.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/nose-beam-DaBHsG8P.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/ship-look-DAQ-ZCwL.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/storage-port-t1GKTZW5.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/nose-beam-CQe2JL8e.js">
   <link rel="modulepreload" crossorigin href="../js/modules/asset-id-Bma4MT-y.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/simulation-CTeLyCdD.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/boss-presenter-CfZMbF1g.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/modern-effects-layer-B7XSxWk8.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/fire-presenter-CY8ZoL85.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/ship-mounts-DZX5_STb.js">
-  <link rel="stylesheet" crossorigin href="../css/game-markup-D-gGjcBv.css">
-  <link rel="stylesheet" crossorigin href="../css/showroom-6sotZ1C9.css">
+  <link rel="modulepreload" crossorigin href="../js/modules/simulation-D7hFpCRa.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/boss-presenter-898wK_I9.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/modern-effects-layer-CqGIkj-P.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/fire-presenter-BFaXjCE5.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/ship-mounts-HLICxHd6.js">
+  <link rel="stylesheet" crossorigin href="../css/game-markup-Dy7EheTe.css">
+  <link rel="stylesheet" crossorigin href="../css/cards-DOBS1QMQ.css">
+  <link rel="stylesheet" crossorigin href="../css/showroom-DpwYcZlG.css">
 </head>
-<body>
+<body class="sb-page">
+<header class="sb-head sb">
+  <strong>Star Eater Sandbox</strong>
+  <nav class="sb-nav" aria-label="Sandbox">
+    <a href="./starship-sandbox.html">Ship</a>
+    <a href="./showroom.html" aria-current="page">Bosses and enemies</a>
+    <a href="./difficulty.html">Survival difficulty</a>
+    <a href="./sounds.html">Sounds</a>
+  </nav>
+</header>
 <main class="showroom">
-  <form class="showroom-panel" id="showroom-form">
-    <h1>Boss and enemy showroom</h1>
-    <p>Everything here moves and attacks by the rules of the game.</p>
-    <label for="show-style">Style</label>
-    <select id="show-style">
-      <option value="retro">Retro</option>
-      <option value="modern">Modern</option>
-      <option value="futuristic">Futuristic</option>
-    </select>
-    <label for="show-who">On show</label>
-    <select id="show-who"></select>
-    <label for="show-phase">Phase</label>
-    <select id="show-phase">
-      <option value="1">1: from full health</option>
-      <option value="2">2</option>
-      <option value="3">3</option>
-    </select>
-    <label for="show-count">How many</label>
-    <input id="show-count" type="number" min="1" max="6" value="1">
-    <label for="show-attack">Attack</label>
-    <select id="show-attack"></select>
-    <label for="show-enraged">Enraged</label>
-    <input id="show-enraged" type="checkbox">
-    <label for="show-path">The ship</label>
-    <select id="show-path">
-      <option value="circle">Flies in a circle</option>
-      <option value="still">Stays below</option>
-      <option value="pointer">Follows the pointer</option>
-    </select>
-    <label for="show-speed">Speed</label>
-    <select id="show-speed">
-      <option value="1">As in the game</option>
-      <option value="0.5">Half</option>
-      <option value="0.2">One fifth</option>
-      <option value="0">Paused</option>
-    </select>
-    <div class="showroom-buttons">
-      <button type="button" class="button" id="show-attack-now">Attack now</button>
-      <button type="button" class="button" id="show-restart">Start again</button>
-    </div>
-    <h2>Its numbers</h2>
-    <dl id="show-numbers"></dl>
-    <p><a href="./starship-sandbox.html">Back to the ship sandbox</a></p>
+  <form class="showroom-panel sb sb-cards" id="showroom-form">
+    <h1 class="sb-unseen">Bosses and enemies</h1>
+    <section class="sb-group" aria-labelledby="show-group-who">
+    <h2 id="show-group-who">On show</h2>
+    <div class="row"><label for="show-style">Style</label><select id="show-style"><option value="retro">Retro</option><option value="modern">Modern</option><option value="futuristic">Futuristic</option></select></div>
+    <div class="row"><label for="show-who">Who</label><select id="show-who"></select></div>
+    <div class="row"><label for="show-phase">Phase</label><select id="show-phase"><option value="1">1: from full health</option><option value="2">2</option><option value="3">3</option></select></div>
+    <div class="row"><label for="show-count">How many</label><input id="show-count" type="number" min="1" max="6" value="1"></div>
+    <div class="row"><label for="show-attack">Attack</label><select id="show-attack"></select></div>
+    <div class="row"><label for="show-enraged">Enraged</label><input id="show-enraged" type="checkbox"></div>
+    <div class="sb-buttons"><button type="submit" class="is-main" id="show-attack-now">Attack now</button><button type="button" id="show-restart">Start again</button></div>
+    </section>
+    <section class="sb-group" aria-labelledby="show-group-ship">
+    <h2 id="show-group-ship">Your ship and time</h2>
+    <div class="row"><label for="show-path">Ship</label><select id="show-path"><option value="circle">Flies in a circle</option><option value="still">Stays below</option><option value="pointer">Follows the pointer</option></select></div>
+    <div class="row"><label for="show-speed">Speed</label><select id="show-speed"><option value="1">As in the game</option><option value="0.5">Half</option><option value="0.2">One fifth</option><option value="0">Paused</option></select></div>
+    </section>
+    <section class="sb-group" aria-labelledby="show-group-numbers">
+    <h2 id="show-group-numbers">Its numbers</h2>
+    <dl id="show-numbers" data-rows></dl>
+    </section>
   </form>
   <div class="showroom-stage" id="showroom-stage"></div>
 </main>

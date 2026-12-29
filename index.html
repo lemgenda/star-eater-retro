@@ -28,11 +28,11 @@
     <link rel="icon" href="./assets/images/design/favicon-192-CQu2RnM6.webp" type="image/webp" sizes="192x192">
     <link rel="apple-touch-icon" href="./assets/images/branding/apple-touch-icon-BvpNrpV1.webp">
     <link rel="preload" href="./assets/fonts/press-start-2p-400-latin-_wFEWmAB.woff2" as="font" type="font/woff2" crossorigin>
-    <script type="module" crossorigin src="./js/main-WRc-DJ_5.js"></script>
-    <link rel="modulepreload" crossorigin href="./js/modules/zod-DJdZfjhT.js">
+    <script type="module" crossorigin src="./js/main-C0gB7QY0.js"></script>
+    <link rel="modulepreload" crossorigin href="./js/modules/zod-CzDdJKWg.js">
     <link rel="modulepreload" crossorigin href="./js/modules/logger-B-fmZ0nG.js">
-    <link rel="modulepreload" crossorigin href="./js/modules/locales-DMCiyXgn.js">
-    <link rel="stylesheet" crossorigin href="./css/main-B0Zu2lzJ.css">
+    <link rel="modulepreload" crossorigin href="./js/modules/locales-aueuKJ6V.js">
+    <link rel="stylesheet" crossorigin href="./css/main-Bfb0-Pmu.css">
   </head>
   <body>
     <a class="skip-link" href="#game" data-i18n="nav.skip">Skip to the game</a>
@@ -180,9 +180,9 @@
           <span class="hud-label" id="mission-progress-label"></span>
           <output id="mission-progress" class="hud-value" aria-live="off"></output>
         </li>
-        <li class="hud-item" id="hud-miniboss-item" hidden>
-          <span class="hud-label" data-i18n="hud.miniBoss">Mini-boss</span>
-          <output id="hud-miniboss" class="hud-value" aria-live="off"></output>
+        <li class="hud-item" id="hud-next-boss-item" hidden>
+          <span class="hud-label" data-i18n="hud.nextBoss">Next boss</span>
+          <output id="hud-next-boss" class="hud-value" aria-live="off"></output>
         </li>
       </ul>
       <div class="boss-bar" id="boss-bar-wrap" hidden>
@@ -682,7 +682,7 @@
           </div>
           <dl class="bay-card-rows" id="bay-card-rows"></dl>
           <div class="bay-card-meter" id="bay-card-meter"></div>
-          <p class="bay-card-counts" data-i18n="hangar.counts">Campaign and Survival count together. Practice runs do not.</p>
+          <p class="bay-card-counts" id="bay-card-counts" data-i18n="hangar.counts">Campaign and Survival count together. Practice runs do not.</p>
         </div>
         <div class="bay-panel">
           <h3 class="bay-name"><span class="bay-emblem" aria-hidden="true"></span><span id="bay-ship-name">Hunter</span> <span class="bay-in-use" id="bay-in-use"></span></h3>
@@ -1528,7 +1528,7 @@
       <div class="holo-main is-solo">
         <div class="holo-page">
           <div class="holo-body">
-            <p class="holo-note" id="perk-note" data-i18n="perk.note">The mini-boss is down. Pick one perk for the rest of this run.</p>
+            <p class="holo-note" id="perk-note" data-i18n="perk.note">The boss is down. Pick one perk for the rest of this run.</p>
             <div id="perk-choices" class="perk-choices"></div>
           </div>
         </div>
