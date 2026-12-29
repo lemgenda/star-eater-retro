@@ -28,9 +28,10 @@
     <link rel="icon" href="./assets/images/design/favicon-192-CQu2RnM6.webp" type="image/webp" sizes="192x192">
     <link rel="apple-touch-icon" href="./assets/images/branding/apple-touch-icon-BvpNrpV1.webp">
     <link rel="preload" href="./assets/fonts/press-start-2p-400-latin-_wFEWmAB.woff2" as="font" type="font/woff2" crossorigin>
-    <script type="module" crossorigin src="./js/main-C6E4cuTZ.js"></script>
+    <script type="module" crossorigin src="./js/main-Cys739nL.js"></script>
     <link rel="modulepreload" crossorigin href="./js/modules/zod-DJdZfjhT.js">
-    <link rel="modulepreload" crossorigin href="./js/modules/locales-BwXLxGH-.js">
+    <link rel="modulepreload" crossorigin href="./js/modules/logger-B-fmZ0nG.js">
+    <link rel="modulepreload" crossorigin href="./js/modules/locales-LWp1TpPF.js">
     <link rel="stylesheet" crossorigin href="./css/main-B0Zu2lzJ.css">
   </head>
   <body>
@@ -416,6 +417,7 @@
               <button type="submit" class="holo-button is-main" value="resume" autofocus data-i18n="pause.resume">Resume</button>
               <button type="button" class="holo-button" id="pause-save" hidden><span data-i18n="slots.saveButton">Save game</span> <small id="pause-tokens"></small></button>
               <button type="button" class="holo-button" id="pause-settings" data-i18n="intro.settings">Settings</button>
+              <button type="button" class="holo-button" id="pause-report" hidden data-i18n="pause.report">Report a problem</button>
               <button type="submit" class="holo-button" value="quit" data-i18n="pause.quit">Quit to title</button>
             </div>
             <div class="holo-side">
@@ -427,6 +429,74 @@
               </p>
               <p id="pause-saved" role="status"></p>
             </div>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dlg-report" class="holo" aria-labelledby="report-title">
+      <div class="holo-head">
+        <h2 id="report-title" data-i18n="report.heading">Report a problem</h2>
+        <button type="button" class="holo-close" aria-label="Close" data-i18n-label="settings.close"></button>
+      </div>
+      <form class="holo-main is-solo" id="report-form">
+        <div class="holo-page">
+          <div class="holo-body">
+            <p class="holo-row">
+              <label for="report-kind" data-i18n="report.kind">What is it about?</label>
+              <select id="report-kind" name="kind" autocomplete="off">
+                <option value="broken" data-i18n="report.kind.broken">Something does not work</option>
+                <option value="unfair" data-i18n="report.kind.unfair">Something is unfair</option>
+                <option value="text" data-i18n="report.kind.text">A text or a picture is wrong</option>
+                <option value="idea" data-i18n="report.kind.idea">I have an idea</option>
+              </select>
+            </p>
+            <p class="holo-row">
+              <label for="report-text" data-i18n="report.text">What happened, and what did you expect?</label>
+              <textarea id="report-text" name="text" rows="4" required aria-describedby="report-where"></textarea>
+            </p>
+            <p class="holo-note" id="report-where"></p>
+            <p id="report-status" role="status"></p>
+          </div>
+          <div class="holo-foot">
+            <button type="submit" class="holo-button is-main" id="report-send" data-i18n="report.send">Send</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="dlg-install" class="holo" aria-labelledby="install-title" aria-describedby="install-text" data-small>
+      <div class="holo-head">
+        <h2 id="install-title" data-i18n="install.heading">Install the game</h2>
+        <button type="button" class="holo-close" aria-label="Close" data-i18n-label="settings.close"></button>
+      </div>
+      <form method="dialog" class="holo-main is-solo">
+        <div class="holo-page">
+          <div class="holo-body">
+            <p id="install-text" data-i18n="install.text">Keep Star Eater Retro on your home screen. It then opens like an app, on the full screen and without the bars of the browser.</p>
+            <p id="install-steps" hidden data-i18n="install.steps">In the menu of your browser choose Share, then Add to Home Screen.</p>
+          </div>
+          <div class="holo-foot">
+            <button type="submit" class="holo-button" value="later" data-i18n="install.later">Not now</button>
+            <button type="submit" class="holo-button is-main" value="install" id="install-go" hidden data-i18n="install.go">Install</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="dlg-survey" class="holo" aria-labelledby="survey-title">
+      <div class="holo-head">
+        <h2 id="survey-title" data-i18n="survey.heading">Two minutes for the game?</h2>
+        <button type="button" class="holo-close" aria-label="Later" data-i18n-label="survey.later"></button>
+      </div>
+      <form class="holo-main is-solo" id="survey-form">
+        <div class="holo-page">
+          <div class="holo-body">
+            <p data-i18n="survey.intro">You have played for a while as a beta tester. Your answers help us most now.</p>
+            <div id="survey-questions"></div>
+            <p class="form-error" id="survey-status" role="alert"></p>
+          </div>
+          <div class="holo-foot">
+            <button type="button" class="holo-button" id="survey-later" data-i18n="survey.later">Later</button>
+            <button type="submit" class="holo-button is-main" id="survey-send" data-i18n="survey.send">Send</button>
           </div>
         </div>
       </form>
@@ -808,6 +878,24 @@
             <label for="profile-public" data-i18n="setup.public">Show my profile to other players</label>
             <input id="profile-public" name="public" type="checkbox">
           </p>
+          <p class="holo-row">
+            <label for="profile-age" data-i18n="profile.age">Age group</label>
+            <select id="profile-age" name="ageGroup" autocomplete="off" aria-describedby="profile-about-hint"></select>
+          </p>
+          <p class="holo-row">
+            <label for="profile-gender" data-i18n="profile.gender">Gender</label>
+            <select id="profile-gender" name="gender" autocomplete="off" aria-describedby="profile-about-hint"></select>
+            <small id="profile-about-hint" data-i18n="profile.aboutHint">Both are optional, for players of at least 18.</small>
+          </p>
+          <p class="holo-row">
+            <label for="profile-show-about" data-i18n="profile.showAbout">Show age group and gender on my public profile</label>
+            <input id="profile-show-about" name="showAbout" type="checkbox">
+          </p>
+          <p class="holo-row">
+            <label for="profile-portrait-about" data-i18n="profile.portraitAbout">Draw my new pilot with my age group and gender</label>
+            <input id="profile-portrait-about" name="portraitAbout" type="checkbox" aria-describedby="profile-portrait-hint">
+            <small id="profile-portrait-hint" data-i18n="profile.portraitHint">It counts from your next new pilot. Without it, or with one of the two missing, your pilot is mostly a robot or an alien.</small>
+          </p>
           </div>
           <div class="holo-foot">
             <p class="form-error" id="profile-error" role="alert"></p>
@@ -976,6 +1064,7 @@
             <button type="button" role="tab" id="staff-tab-players" aria-controls="staff-search-page" aria-selected="true" autofocus data-i18n="staff.users">Players</button>
             <button type="button" role="tab" id="staff-tab-scores" aria-controls="staff-scores-page" aria-selected="false" tabindex="-1" data-i18n="staff.tab.scores">Scores</button>
             <button type="button" role="tab" id="staff-tab-beta" aria-controls="staff-beta-page" aria-selected="false" tabindex="-1" data-admin data-i18n="staff.tab.beta">Applications</button>
+            <button type="button" role="tab" id="staff-tab-feedback" aria-controls="staff-feedback-page" aria-selected="false" tabindex="-1" data-admin data-i18n="staff.tab.feedback">Feedback</button>
             <button type="button" role="tab" id="staff-tab-audit" aria-controls="staff-audit-page" aria-selected="false" tabindex="-1" data-admin data-i18n="staff.audit">Audit log</button>
             <button type="button" role="tab" id="staff-tab-tools" aria-controls="staff-tools" aria-selected="false" tabindex="-1" data-i18n="staff.tab.tools">Test tools</button>
             <button type="button" role="tab" id="staff-tab-security" aria-controls="staff-security" aria-selected="false" tabindex="-1" data-i18n="staff.tab.security">Security</button>
@@ -1054,6 +1143,68 @@
             <button type="submit" class="holo-button is-main" data-i18n="staff.sendInvite">Send invitation</button>
           </div>
           </form>
+        </div>
+        <div class="holo-page" id="staff-feedback-page" role="tabpanel" aria-labelledby="staff-tab-feedback" data-title="staff.tab.feedback" hidden>
+          <div class="holo-body">
+            <p class="holo-row">
+              <label for="staff-feedback-list" data-i18n="feedback.show">Show</label>
+              <select id="staff-feedback-list" name="feedback" autocomplete="off">
+                <option value="open" data-i18n="feedback.open">Open reports</option>
+                <option value="done" data-i18n="feedback.done">Finished reports</option>
+                <option value="team" data-i18n="team.heading">Beta team</option>
+                <option value="first-flight" data-i18n="feedback.survey.first-flight">Survey after 1 hour</option>
+                <option value="weapons" data-i18n="feedback.survey.weapons">Survey after 6 hours</option>
+                <option value="bosses" data-i18n="feedback.survey.bosses">Survey after 12 hours</option>
+                <option value="survival" data-i18n="feedback.survey.survival">Survey after 24 hours</option>
+                <option value="staying" data-i18n="feedback.survey.staying">Survey after 48 hours</option>
+                <option value="last-word" data-i18n="feedback.survey.last-word">Survey after 100 hours</option>
+              </select>
+            </p>
+            <p class="form-error" id="staff-feedback-error" role="alert"></p>
+            <ul class="holo-list" id="staff-feedback-rows"></ul>
+            <div id="staff-feedback-results"></div>
+          </div>
+        </div>
+        <div class="holo-page" id="staff-end-page" role="group" aria-labelledby="staff-end-ask" data-of="staff-tab-feedback" data-title="staff.tab.feedback" hidden>
+          <form class="holo-form" id="staff-end-form">
+          <div class="holo-body">
+            <h3 id="staff-end-ask" data-i18n="team.endAsk">End the beta test?</h3>
+            <p data-i18n="team.endWhat">All testers become players again. They keep their rank and the badge Test Pilot. Reports and answers stay without names, and accepted applications are deleted. Download what you need first.</p>
+            <p class="holo-row">
+              <label for="staff-end-confirm" data-i18n="team.endConfirm">End the test; this cannot be undone.</label>
+              <input id="staff-end-confirm" name="confirm" type="checkbox" required>
+            </p>
+            <p class="form-error" id="staff-end-error" role="alert"></p>
+          </div>
+          <div class="holo-foot">
+            <button type="button" class="holo-button" data-back="staff-feedback-page" data-i18n="holo.back">Back</button>
+            <button type="submit" class="holo-button is-danger" data-i18n="team.end">End the test</button>
+          </div>
+          </form>
+        </div>
+        <div class="holo-page" id="staff-tester-page" role="group" aria-labelledby="staff-tester-name" data-of="staff-tab-feedback" data-title="staff.tab.feedback" hidden>
+          <div class="holo-body">
+            <h3 id="staff-tester-name">Player</h3>
+            <p class="holo-note" id="staff-tester-since"></p>
+            <dl class="holo-facts" id="staff-tester-facts"></dl>
+          </div>
+          <div class="holo-foot">
+            <button type="button" class="holo-button" data-back="staff-feedback-page" data-i18n="holo.back">Back</button>
+          </div>
+        </div>
+        <div class="holo-page" id="staff-report-page" role="group" aria-labelledby="staff-report-name" data-of="staff-tab-feedback" data-title="staff.tab.feedback" hidden>
+          <div class="holo-body">
+            <h3 id="staff-report-name">Player</h3>
+            <p class="holo-note" id="staff-report-kind"></p>
+            <p id="staff-report-text"></p>
+            <p id="staff-report-place"></p>
+            <p class="holo-note" id="staff-report-device"></p>
+            <p class="form-error" id="staff-report-error" role="alert"></p>
+          </div>
+          <div class="holo-foot">
+            <button type="button" class="holo-button" data-back="staff-feedback-page" data-i18n="holo.back">Back</button>
+            <button type="button" class="holo-button is-main" id="staff-report-mark" data-i18n="feedback.finish">Mark as finished</button>
+          </div>
         </div>
         <div class="holo-page" id="staff-audit-page" role="tabpanel" aria-labelledby="staff-tab-audit" hidden>
           <div class="holo-body">
@@ -1489,6 +1640,9 @@
           <p class="holo-row">
             <label for="set-single" data-i18n="settings.singleKey">Single-key shortcuts</label>
             <input id="set-single" name="single" type="checkbox">
+          </p>
+          <p id="set-install" hidden>
+            <button type="button" class="holo-button" id="set-install-open" data-i18n="install.heading">Install the game</button>
           </p>
           </div>
         </div>

@@ -18,6 +18,11 @@ Options -Indexes
     Header always set Expires "0"
   </FilesMatch>
 
+  # The service worker has no hash in its name: always ask for the newest.
+  <Files "service-worker.js">
+    Header always set Cache-Control "no-cache"
+  </Files>
+
   # Sounds and music carry a hash in their name, so a changed sound is a new
   # file. The site keeps them for an hour only; keep them as long as the pictures.
   <FilesMatch "-[A-Za-z0-9_-]{8}\.(m4a|mp3|opus)$">
