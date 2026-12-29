@@ -28,9 +28,9 @@
     <link rel="icon" href="./assets/images/design/favicon-192-CQu2RnM6.webp" type="image/webp" sizes="192x192">
     <link rel="apple-touch-icon" href="./assets/images/branding/apple-touch-icon-BvpNrpV1.webp">
     <link rel="preload" href="./assets/fonts/press-start-2p-400-latin-_wFEWmAB.woff2" as="font" type="font/woff2" crossorigin>
-    <script type="module" crossorigin src="./js/main-BjvbWLri.js"></script>
+    <script type="module" crossorigin src="./js/main-C6E4cuTZ.js"></script>
     <link rel="modulepreload" crossorigin href="./js/modules/zod-DJdZfjhT.js">
-    <link rel="modulepreload" crossorigin href="./js/modules/locales-Ds7yLpdG.js">
+    <link rel="modulepreload" crossorigin href="./js/modules/locales-BwXLxGH-.js">
     <link rel="stylesheet" crossorigin href="./css/main-B0Zu2lzJ.css">
   </head>
   <body>
@@ -1133,6 +1133,8 @@
             <p class="holo-note" id="staff-detail-meta"></p>
             <p id="staff-detail-ban"></p>
             <div class="holo-choices">
+              <button type="button" class="holo-button" id="staff-profile-open" data-i18n="staff.viewProfile">View profile</button>
+              <button type="button" class="holo-button" id="staff-profile-full" data-admin data-i18n="staff.viewFull">View full profile</button>
               <button type="button" class="holo-button" id="staff-rank-open" data-step="staff-rank-page" data-i18n="staff.rank">Rank</button>
               <button type="button" class="holo-button" id="staff-gift-open" data-step="staff-gift-page" data-admin data-i18n="staff.gift">Gift a token</button>
               <button type="button" class="holo-button" id="staff-role-open" data-step="staff-role-page" data-admin data-i18n="staff.role">Role</button>
@@ -1179,6 +1181,18 @@
             <button type="submit" class="holo-button is-main" id="staff-beta-send">Accept and send</button>
           </div>
           </form>
+        </div>
+        <div class="holo-page" id="staff-profile-page" role="group" aria-labelledby="staff-profile-name" data-of="staff-tab-players" data-title="staff.player" hidden>
+          <div class="holo-body">
+            <h3 id="staff-profile-name">Player</h3>
+            <p class="holo-note" id="staff-profile-note"></p>
+            <div class="staff-portraits" id="staff-profile-portrait"></div>
+            <dl class="holo-facts" id="staff-profile-facts"></dl>
+            <p id="staff-profile-badges"></p>
+          </div>
+          <div class="holo-foot">
+            <button type="button" class="holo-button" data-back="staff-detail" data-i18n="holo.back">Back</button>
+          </div>
         </div>
         <div class="holo-page" id="staff-rank-page" role="group" aria-labelledby="staff-title" data-of="staff-tab-players" data-title="staff.rank" hidden>
           <form class="holo-form" id="staff-rank-form">
