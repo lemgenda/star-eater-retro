@@ -11,6 +11,7 @@ import { masteryValue } from '../mastery/mastery-curve.ts';
 import { recordUse } from '../mastery/mastery-tracker.ts';
 import type { HealthPool, World } from '../world/types.ts';
 import type { MasteryCounter } from '../../../shared/progress-contract.ts';
+import { inPlay } from '../world/in-play.ts';
 
 const value = (world: World, track: MasteryTrack, counter: MasteryCounter): number =>
   masteryValue(track, withLent(world, track, world.run.mastery.counters[counter]), world.config.arsenal.masteryExponent);
@@ -48,6 +49,6 @@ export function countShieldUse(world: World, dt: number, regenerated: number): v
 
 /** Count a tick of thrust toward the Rear Jets, in Endless only. */
 export function countThrust(world: World, dt: number): void {
-  const playing = world.flow.phase === 'active' || world.flow.phase === 'bossFight';
+  const playing = inPlay(world);
   if (playing && world.run.mode === 'endless' && world.player.thrust > 0) recordUse(world, 'thrustSeconds', dt);
 }

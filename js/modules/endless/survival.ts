@@ -8,6 +8,7 @@ import { addBullets, isMagazineFull } from '../weapons/magazine.ts';
 import { perkBonus } from './perks.ts';
 import { countShieldUse, fitShieldMastery } from './ship-mastery.ts';
 import type { ShipUpgrades, System, World } from '../world/types.ts';
+import { inPlay } from '../world/in-play.ts';
 
 const best = (a: ShipUpgrades, b: ShipUpgrades): ShipUpgrades => ({
   shieldMax: Math.max(a.shieldMax, b.shieldMax),
@@ -26,8 +27,6 @@ export function fitHull(world: World): void {
   p.lives = 1;
 }
 
-const playing = (world: World): boolean => world.flow.phase === 'active' || world.flow.phase === 'bossFight';
-
 /**
  * Per-tick Endless bookkeeping during play: the Capacitor and Regulator
  * fitted and fed (spec 20.3), shield regeneration, the sector
@@ -38,7 +37,7 @@ export const survivalSystem: System = {
   id: 'survival',
   update(world, dt) {
     const pool = world.player.health;
-    if (pool === null || world.run.mode !== 'endless' || !playing(world)) return;
+    if (pool === null || world.run.mode !== 'endless' || !inPlay(world)) return;
     fitShieldMastery(world, pool);
     const before = pool.shield;
     regenPool(pool, dt, world.powers.shield.status === 'cooldown', 1 + perkBonus(world, 'plating'));

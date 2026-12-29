@@ -20,6 +20,7 @@ import type { Vec2 } from '../core/vec2.ts';
 import type { HazardShape, NoseBeamSegmentState, NoseBeamState, NoseBeamStatus, System, World } from '../world/types.ts';
 import { drawEnergy, runReactor } from './energy-cell.ts';
 import { beamStats, wingBeamStats, type BeamStats } from './weapon-stats.ts';
+import { inPlay } from '../world/in-play.ts';
 
 /** One beam this tick: where it starts and ends, how wide and how hard it burns. */
 export interface BeamSegment {
@@ -31,8 +32,6 @@ export interface BeamSegment {
   /** Render-only opacity for the post-fire power-down sweep. */
   readonly opacity?: number;
 }
-
-const playing = (world: World): boolean => world.flow.phase === 'active' || world.flow.phase === 'bossFight';
 
 /** Whether this run can fire the beam at all: Endless Mode, the Alien Laser and an energy cell. */
 export const hasNoseBeam = (world: World): boolean =>
@@ -287,18 +286,18 @@ export const noseBeamSystem: System = {
     }
     if (!hasNoseBeam(world)) return;
     // The reactor charges between sweeps, so an empty cell ends a sweep.
-    if (playing(world) && beam.status !== 'firing') runReactor(world, dt);
+    if (inPlay(world) && beam.status !== 'firing') runReactor(world, dt);
     if (beam.status === 'cooldown' || beam.status === 'locked') {
       beam.timer -= dt;
       if (beam.timer <= 0) setStatus(world, 'ready', 0);
       return;
     }
     if (beam.status === 'ready') {
-      if (world.input.beamHeld && playing(world) && a.energy > 0) startSweep(world);
+      if (world.input.beamHeld && inPlay(world) && a.energy > 0) startSweep(world);
       else return;
     }
     const duration = beam.dual ? wingBeamStats(world).duration : beamStats(world).duration;
-    if (!world.input.beamHeld || !playing(world) || a.energy <= 0 || beam.timer >= duration) {
+    if (!world.input.beamHeld || !inPlay(world) || a.energy <= 0 || beam.timer >= duration) {
       endSweep(world);
       return;
     }

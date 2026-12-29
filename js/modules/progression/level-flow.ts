@@ -25,6 +25,7 @@ import type { BossState, CollectableState, FlowPhase, System, World } from '../w
 import { campaignEnd, isMiniBossLevel } from './level-planner.ts';
 import { endHeadStart, giveHeadStart } from './head-start.ts';
 import { addScore, levelClearBonus, paid, updateCombo } from './scoring.ts';
+import { inPlay } from '../world/in-play.ts';
 
 const PLAY_PHASES: ReadonlySet<FlowPhase> = new Set(['intro', 'active', 'clear', 'bossIntro', 'bossFight', 'bossDefeat']);
 
@@ -268,7 +269,7 @@ export const levelFlowSystem: System = {
     if (awaitsOpeningPerk(world)) offerPerks(world, 'endlessStart');
     world.run.playTime += dt;
     // The combo window runs only in play: a level change never breaks a chain.
-    if (world.flow.phase === 'active' || world.flow.phase === 'bossFight') updateCombo(world, dt);
+    if (inPlay(world)) updateCombo(world, dt);
     world.flow.timer -= dt;
     if (world.flow.timer > 0) return;
     switch (world.flow.phase) {

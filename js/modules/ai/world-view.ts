@@ -13,6 +13,7 @@ import { isTarget } from '../bosses/boss-target.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import { levelProgress } from '../endless/mission-flow.ts';
 import type { BeamState, BossState, CollectableState, EnemyState, HazardShape, HazardState, World } from '../world/types.ts';
+import { inPlay } from '../world/in-play.ts';
 
 export interface AgentObservation {
   ego: number[];
@@ -162,7 +163,7 @@ export const STATUS = [
 type StatusKey = (typeof STATUS)[number];
 
 function statusOf(world: World): number[] {
-  const { powers, player, run, config, flow } = world;
+  const { powers, player, run, config } = world;
   const { arsenal } = run;
   const rules = config.rules;
   const yes = (value: boolean): number => (value ? 1 : 0);
@@ -178,7 +179,7 @@ function statusOf(world: World): number[] {
     beamFiring: yes(arsenal.beam.status === 'firing'),
     beamEnergy: share(arsenal.energy, arsenal.energyCapacity),
     levelDone: levelProgress(world) ?? 0,
-    inPlay: yes(flow.phase === 'active' || flow.phase === 'bossFight'),
+    inPlay: yes(inPlay(world)),
     boss: yes(world.bosses.some((b) => !b.defeated)),
     warped: yes(player.warped > 0),
     combo: share(run.combo, LEVELS),

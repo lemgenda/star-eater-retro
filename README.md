@@ -40,6 +40,23 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.128.4] - 2026-12-29
+
+#### Features & Architecture (v0.128.4)
+
+- **[FEAT] Shared: One Home for Rules That Existed Twice**
+  (`shared/survival-levels.ts`, `shared/save-rights.ts`,
+  `js/modules/world/in-play.ts`)
+  - **Mechanism**: the end of the campaign, the boss levels of Survival and
+    the most bosses of a level were written in `level-planner.ts` and again in
+    `shared/score-bounds.ts`; the right of a save slot in the game and in the
+    Worker; the check whether the fight is on in nine modules. Each has one
+    function now.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: no rule and no number changed.
+    `tests/unit/shared-rules.test.ts`.
+  - **Status**: `ACTIVE`
+
 ### [v0.128.3] - 2026-12-29
 
 #### Features & Architecture (v0.128.3)

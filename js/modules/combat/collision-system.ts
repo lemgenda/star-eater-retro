@@ -10,6 +10,7 @@ import { damageBoss, isShielded, killEnemy, knockPlayer, ramBoss, resolvePlayerH
 import { hitProjectile } from './projectile-hit.ts';
 import { hitDamage, projectileDamageKind } from '../endless/endless-damage.ts';
 import { perkBonus } from '../endless/perks.ts';
+import { inPlay } from '../world/in-play.ts';
 
 export function shapeHits(shape: HazardShape, x: number, y: number, r: number): boolean {
   switch (shape.type) {
@@ -27,8 +28,6 @@ export function shapeHits(shape: HazardShape, x: number, y: number, r: number): 
     }
   }
 }
-
-const playing = (world: World): boolean => world.flow.phase === 'active' || world.flow.phase === 'bossFight';
 
 function contactRadius(world: World): number {
   const rules = world.config.rules;
@@ -298,7 +297,7 @@ export const collisionSystem: System = {
   update(world, dt) {
     // A boss drops its Red Rocket during the defeat phase; it stays collectable.
     if (world.flow.phase === 'bossDefeat') pickups(world);
-    if (!playing(world)) return;
+    if (!inPlay(world)) return;
     enemyContacts(world);
     projectileContacts(world);
     beamAndHazardContacts(world, dt);

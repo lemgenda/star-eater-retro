@@ -7,6 +7,7 @@ import gameJson from '../data/game.json' with { type: 'json' };
 import miniBossesJson from '../data/mini-bosses.json' with { type: 'json' };
 import progressionJson from '../data/progression.json' with { type: 'json' };
 import type { GameModeWire } from './leaderboard-contract.ts';
+import { isSurvivalBossLevel, lastCampaignLevel, mostSurvivalBosses } from './survival-levels.ts';
 
 export interface RunFacts {
   readonly mode: GameModeWire;
@@ -20,16 +21,13 @@ export type RejectReason = 'bossesMismatch' | 'tooFast' | 'scoreTooHigh';
 
 const rules = gameJson;
 const endless = progressionJson.endless;
-const campaignEnd = endless.startLevel - 1;
+const campaignEnd = lastCampaignLevel(endless);
 const bossLevels = new Map(progressionJson.bossLevels.map((b) => [b.level, b.boss]));
 const miniBosses = new Map(miniBossesJson.levels.map((m) => [m.level, m.score * m.count]));
 const bossScores = new Map(bossesJson.bosses.map((b) => [b.id, b.score]));
 const maxBossScore = Math.max(...bossesJson.bosses.map((b) => b.score));
 
 export const startLevelFor = (mode: GameModeWire): number => (mode === 'campaign' ? 1 : endless.startLevel);
-
-const isMiniBossLevel = (level: number): boolean =>
-  level >= endless.miniBossFirst && (level - endless.miniBossFirst) % endless.miniBossEvery === 0;
 
 /** The most points the mini bosses of a Survival level may give; 0 where none can come. */
 function survivalMinis(level: number): number {
@@ -39,10 +37,6 @@ function survivalMinis(level: number): number {
   const dearest = Math.max(...Object.values(threat).flatMap((skills) => Object.values(skills)));
   return Math.round(dearest * pointsPerThreat) * Math.max(1, most);
 }
-
-/** The most bosses an Endless boss level may have. */
-const mostBosses = (level: number): number =>
-  Math.max(1, ...endless.bossCounts.filter((c) => level >= c.fromLevel).map((c) => c.max));
 
 /** Campaign bosses defeated is fixed by the level reached. */
 export function bossesRange(mode: GameModeWire, level: number, victory: boolean): readonly [number, number] {
@@ -58,7 +52,7 @@ export function minDuration(mode: GameModeWire, level: number, victory: boolean)
   let total = 0;
   const last = victory ? level : level - 1;
   for (let l = startLevelFor(mode); l <= last; l++) {
-    total += bossLevels.has(l) || (l > campaignEnd && isMiniBossLevel(l)) ? b.minSecondsPerBoss : b.minSecondsPerLevel;
+    total += bossLevels.has(l) || (l > campaignEnd && isSurvivalBossLevel(endless, l)) ? b.minSecondsPerBoss : b.minSecondsPerLevel;
   }
   return total;
 }
@@ -82,8 +76,8 @@ export function maxScore(facts: RunFacts): number {
       total += (bossScores.get(boss) ?? maxBossScore) * noHit + b.comboCapPerLevel;
     } else if (mini !== undefined) {
       total += mini * noHit + b.comboCapPerLevel;
-    } else if (l > campaignEnd && isMiniBossLevel(l)) {
-      total += maxBossScore * noHit * mostBosses(l) + b.comboCapPerLevel;
+    } else if (l > campaignEnd && isSurvivalBossLevel(endless, l)) {
+      total += maxBossScore * noHit * mostSurvivalBosses(endless, l) + b.comboCapPerLevel;
     } else {
       const specials = s.greenStar * 2 + s.blueStar;
       total += (s.levelClearPerLevel + s.noHitPerLevel) * l + s.goldStar * rules.levelFlow.goal + specials + b.comboCapPerLevel;

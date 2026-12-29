@@ -2,7 +2,7 @@
 
 Final audit before version 1.0, [plan](../implementation-plan.md) section 8.
 Started on 2026-12-29 on v0.128.1. **Status: first reading done, Q1
-decided and built, C1 begun.**
+decided and built, C2 to C4 fixed, C1 begun.**
 
 ## What was checked
 
@@ -24,14 +24,14 @@ No error that a player would notice was found so far.
       The rule says it only builds services and wires them. The fixtures of the
       browser gate and the start of a run belong in modules of their own. The
       recording for the AI training has moved out (v0.128.3).
-- [ ] **C2. A rule about rights exists twice.** `rightOfSlot` says which right a
+- [x] **C2. A rule about rights exists twice.** `rightOfSlot` says which right a
       save needs, once in `js/modules/saves/save-writer.ts` and once in
       `server/leaderboard/src/routes/progress.ts`. It belongs in `shared/`.
-- [ ] **C3. Level rules exist twice.** `campaignEnd`, `isMiniBossLevel` and
+- [x] **C3. Level rules exist twice.** `campaignEnd`, `isMiniBossLevel` and
       `mostBosses` are in `js/modules/progression/level-planner.ts` and again in
       `shared/score-bounds.ts`. If only one changes, the server could refuse
       honest scores.
-- [ ] **C4. "Is the fight on" exists four times.** `playing` in
+- [x] **C4. "Is the fight on" existed nine times.** Among others in
       `collision-system.ts`, `survival.ts`, `star-power-aura.ts` and
       `nose-beam.ts`.
 - [ ] **C5. Dates and names of countries are written by copies.** The same
@@ -66,8 +66,8 @@ No error that a player would notice was found so far.
 
 ## Order of work
 
-1. C2 and C3, the rules that exist twice.
-2. C4 to C6, small copies.
+1. C2 and C3, the rules that existed twice (done).
+2. C4 (done), C5 and C6, small copies.
 3. C1, in several small steps, each with all tests.
 4. C7, last, because it is the tool that checks the others.
 5. The parts that are still open.
@@ -76,3 +76,6 @@ No error that a player would notice was found so far.
 
 - v0.128.3: Q1 and the first step of C1. New: `js/modules/app/training-tools.ts`
   and `tests/unit/training-tools.test.ts`; `js/main.ts` lost 38 lines.
+- v0.128.4: C2 to C4, without a change to the game. New:
+  `shared/save-rights.ts`, `shared/survival-levels.ts`,
+  `js/modules/world/in-play.ts` and `tests/unit/shared-rules.test.ts`.

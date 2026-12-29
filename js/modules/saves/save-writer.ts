@@ -17,6 +17,7 @@ import {
   type TokenKind,
   type TokenPurse,
 } from '../../../shared/progress-contract.ts';
+import { rightOfSlot } from '../../../shared/save-rights.ts';
 import { AccountsError } from '../accounts/api-transport.ts';
 import type { ProgressApi } from '../accounts/progress-api.ts';
 import type { SavePoint } from '../app/game-session.ts';
@@ -30,11 +31,6 @@ export interface SaveState {
   readonly saves: readonly SaveSummary[];
   readonly tokens: TokenPurse;
 }
-
-const rightOfSlot = (slot: SaveSlot): Right => {
-  if (isManualSlot(slot)) return 'saveTokens';
-  return slot === 'auto-campaign' ? 'campaignAutosave' : 'endlessAutosave';
-};
 
 /** The write body for a save point: what the server checks, and the snapshot. */
 export function saveBody(point: SavePoint): Omit<SaveWrite, 'revision'> {

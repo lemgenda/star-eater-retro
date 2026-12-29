@@ -15,6 +15,7 @@ import type { PowerUpId } from '../world/events.ts';
 import type { PowerState, System, World } from '../world/types.ts';
 import { recordUse } from '../mastery/mastery-tracker.ts';
 import { ionPulseStats } from './power-stats.ts';
+import { inPlay } from '../world/in-play.ts';
 
 type ShieldStats = GameRules['powerups']['shield']['base'];
 
@@ -44,7 +45,7 @@ function tick(world: World, id: 'shield' | 'ionPulse', state: PowerState, presse
       if (state.remaining <= 0) setStatus(world, id, state, 'ready', 0);
       return false;
     case 'ready': {
-      const playing = world.flow.phase === 'active' || world.flow.phase === 'bossFight';
+      const playing = inPlay(world);
       if (state.buffered <= 0 || !playing) return false;
       state.buffered = 0;
       const duration = id === 'shield' ? shieldStats(world).duration : ionPulseStats(world).expandTime;
