@@ -1246,8 +1246,10 @@ a question to the owner, not a fix.
       `tests/helpers/` and a table of all numbers: value now, effect, proposal,
       reason. The Word document about the upgrades is compared with the game.
       Bugs are fixed at once; numbers wait for the owner.
-      2026-12-29: report written, one bug fixed (v0.125.4), proposals N1 to N5
-      wait for the owner; campaign flights wait for the AI training.
+      2026-12-29: report written, one bug fixed (v0.125.4), N2 to N4
+      approved and built (v0.126.0), N1 changed by the owner (start from the latest
+      checkpoint or any save, upgrades never set back), N5 (Rear Jets) open;
+      campaign flights wait for the AI training.
 - [ ] **S1. Code** (`01-code-architecture-audit.md`). Double and unused code,
       two sources for one fact, modules with two jobs (the longest first),
       listeners, timers and sound nodes that stay alive, time per frame.

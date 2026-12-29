@@ -8,6 +8,10 @@ import * as z from 'zod';
 import { fraction, nonNegative, positive, rarityLevel } from './schema-primitives.ts';
 import { collectableKindSchema } from './schemas.ts';
 
+/** Supplies that give at least a share of what a Survival ship can hold. */
+const SUPPLY_IDS = ['weldingSet', 'bulletPack', 'batteryPack'] as const;
+export type SupplyId = (typeof SUPPLY_IDS)[number];
+
 /** Collectable components of the ship (spec 20.3), in display order. */
 export const COMPONENT_IDS = [
   'structuralIntegrity',
@@ -79,6 +83,8 @@ export const endlessFileSchema = z.object({
   hull: z
     .object({ start: positive, max: positive, plateStep: positive, weldRepair: positive })
     .refine((h) => h.max >= h.start, { error: 'max below start' }),
+  /** The least a supply gives, as a share of the hull, magazine or energy cell. */
+  supplyShares: z.record(z.enum(SUPPLY_IDS), fraction),
   damage: z
     .object({
       contact: positive,

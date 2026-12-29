@@ -240,6 +240,8 @@ Refills that are not upgrades, listed for completeness: Ammo Fabricator
 (1 bullet per 2 s while the magazine has room), kill scrap, `bullet`
 (+1), `bulletPack` (+5), reactor (2 energy per second while the beam is
 not firing) and `batteryPack` (+50).
+In Survival `weldingSet`, `bulletPack` and `batteryPack` give at least a
+share of the maximum (`supplyShares`: 10 %, 5 % and 5 %).
 
 ### 2.6 Ship Components (Component)
 

@@ -1,8 +1,9 @@
 # Audit 4: Logic, Mechanics and Balance
 
 Final audit before version 1.0, [plan](../implementation-plan.md) section 8.
-Started on 2026-12-29 on v0.125.3. **Status: read and measured in part; no
-number has been changed. The owner decides on N1 to N5.**
+Started on 2026-12-29 on v0.125.3. **Status: read and measured in part. The
+owner approved N2 to N4 (built in v0.126.0) and N1 in another form, see
+below. N5 is open.**
 
 ## What was checked
 
@@ -122,7 +123,11 @@ nothing.
 
 ## Next steps
 
-- [ ] The owner decides on N1 to N5.
+- [x] The owner decided on N1 to N4 on 2026-12-29: N2 to N4 yes. N1
+      only from the latest checkpoint or from any save, and going on from
+      either never sets the upgrades back.
+- [ ] Build N1 in that form.
+- [ ] The owner decides on N5 after trying full jets.
 - [ ] After the training: flights of the campaign, levels 1 to 15 first, with
       more seeds, and flights with the approved numbers.
 - [ ] Read the open parts listed above.
@@ -130,3 +135,4 @@ nothing.
 ## Completed changes
 
 - v0.125.4: L1 and L2.
+- v0.126.0: N2 to N4, in Survival only.

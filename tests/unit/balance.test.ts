@@ -61,13 +61,16 @@ describe('economy: milestone hours (design Sections 2.1 and 2.2)', () => {
   });
 
   // P-20 made Bullets and Ammo Boxes commoner: 6.5 percent measured in Stage 4 (spec 20.8).
-  it('pickups alone stay top-ups: under 10 percent of the fabricator income', () => {
+  // Since v0.126.0 a Bullet Pack holds at least 5 percent of the magazine (owner, 2026-12-29).
+  it('pickups alone stay top-ups: under 10 percent of the fabricator income on a new ship, half on a full one', () => {
     const c = cfg.rules.collectables.kinds;
-    const pickupsPerHour =
+    const { base, max } = cfg.endless.components.ammoMagazine;
+    const pickupsPerHour = (magazine: number): number =>
       (c.bullet.amount * HOUR) / appearanceInterval(item('bullet')) +
-      (c.bulletPack.amount * HOUR) / appearanceInterval(item('bulletPack'));
-    expect(pickupsPerHour).toBeGreaterThan(0);
-    expect(pickupsPerHour / fabricatorPerHour).toBeLessThan(0.1);
+      (Math.max(c.bulletPack.amount, cfg.endless.supplyShares.bulletPack * magazine) * HOUR) / appearanceInterval(item('bulletPack'));
+    expect(pickupsPerHour(base)).toBeGreaterThan(0);
+    expect(pickupsPerHour(base) / fabricatorPerHour).toBeLessThan(0.1);
+    expect(pickupsPerHour(max) / fabricatorPerHour).toBeLessThan(0.5);
   });
 });
 

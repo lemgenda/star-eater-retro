@@ -318,7 +318,8 @@ value and the measured intervals. Revised again in v0.32.0: an item gives
 only its rarity and first level; its cooldown and recovery come from the
 one rarity table, `collectables.rarities`, which the Survival table uses
 too. The amounts of the Bullet, Bullet Pack and Battery Pack live in
-`collectables.kinds` of the same file, for both modes.
+`collectables.kinds` of the same file, for both modes; in Survival section 20.3
+adds a least share.
 
 The Pilot Change Token (owner, 2026-12-27) stands in the table of every mode at
 rarity 9 (`collectables.everyMode`), for signed-in players who hold none. Its
@@ -1816,6 +1817,13 @@ damage only), Star Energy (rarity 4, recharges existing shield HP),
 Bullet (rarity 2, +1), Ammo Box (rarity 5, +5; today's Bullet Pack) and
 Battery Pack (rarity 5, +50). The amounts of Welding Tools and Star
 Energy are set by P-09.
+
+In Survival three supplies give at least a share of what the ship can hold
+(owner, 2026-12-29; `supplyShares` in `endless.json`): Welding Tools 10 % of
+the maximum hull, an Ammo Box 5 % of the magazine, a Battery Pack 5 % of the
+energy cell. The fixed amount counts while it is higher, so a new ship gets
+what it always got; a full ship gets 100 hull, 50 bullets and 250 energy. The
+campaign and Santa Adventure keep the fixed amounts.
 
 Rarity of the `k`-th upgrade of a component with `N` upgrades (owner):
 

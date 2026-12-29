@@ -10,6 +10,7 @@ import type { CollectableKind } from '../config/schemas.ts';
 import { damageBoss } from '../combat/damage.ts';
 import { canRepairHull, canUpgradeHull, canUpgradeShield, repairHull, upgradeHull, upgradeShield } from '../combat/health-pool.ts';
 import { raiseComponent } from '../endless/components.ts';
+import { supplyAmount } from '../endless/supplies.ts';
 import type { ComponentId } from '../config/endless-schema.ts';
 import { cancelAttack } from '../enemies/attacks.ts';
 import { addEnergy, growEnergy, isEnergyFull } from '../weapons/energy-cell.ts';
@@ -160,7 +161,8 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
     combo: false,
     useful: magazineHasRoom,
     apply: (world) => {
-      addBullets(world, world.config.rules.collectables.kinds.bulletPack.amount);
+      const { amount } = world.config.rules.collectables.kinds.bulletPack;
+      addBullets(world, supplyAmount(world, 'bulletPack', amount, world.run.arsenal.capacity));
       return 0;
     },
   },
@@ -168,7 +170,8 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
     combo: false,
     useful: (world) => !isEnergyFull(world),
     apply: (world) => {
-      addEnergy(world, world.config.rules.collectables.kinds.batteryPack.amount);
+      const { amount } = world.config.rules.collectables.kinds.batteryPack;
+      addEnergy(world, supplyAmount(world, 'batteryPack', amount, world.run.arsenal.energyCapacity));
       return 0;
     },
   },
@@ -178,7 +181,7 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
     useful: room(canRepairHull),
     apply: (world) => {
       withHealth(world, (pool) => {
-        repairHull(pool, world.config.endless.hull.weldRepair);
+        repairHull(pool, supplyAmount(world, 'weldingSet', world.config.endless.hull.weldRepair, pool.hullMax));
       });
       return 0;
     },

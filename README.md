@@ -40,6 +40,22 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.126.0] - 2026-12-29
+
+#### Features & Architecture (v0.126.0)
+
+- **[FEAT] Collectables: Supplies That Grow With the Ship in Survival**
+  (`js/modules/endless/supplies.ts`,
+  `js/modules/collectables/pickup-effects.ts`)
+  - **Mechanism**: `supplyAmount` returns the fixed amount or a share of the
+    maximum, whichever is higher. A full ship gets 100 hull, 50 bullets and 250
+    energy instead of 30, 5 and 50; a new ship gets what it got before.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `supplyShares` in `data/endless.json`
+    (`weldingSet` 0.1, `bulletPack` 0.05, `batteryPack` 0.05). The campaign and
+    Santa Adventure keep the fixed amounts.
+  - **Status**: `ACTIVE`
+
 ### [v0.125.4] - 2026-12-29
 
 #### Pathologies & Remediations (v0.125.4)
