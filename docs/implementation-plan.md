@@ -1189,10 +1189,9 @@ before each step.
 - [ ] **D4. Proof that the site belongs to the app:** the file
       `.well-known/assetlinks.json` in the build, with the key the store signs
       with. It needs the game at the root of its address.
-      Names that start with a dot answer 403 (measured 2026-12-29), most likely
-      because the folder does not exist yet: the server then takes `.well-known`
-      for a file, and the `.htaccess` of the main site refuses files that start
-      with a dot. A test file in the folder has to prove it.
+      The host serves it (tested 2026-12-29 with a file in that folder: 200,
+      `application/json`, no redirect). While the folder is missing, the address
+      answers 403, because the main site refuses files that start with a dot.
 - [ ] **D5. The app itself**, made from the web manifest, with its signing key
       kept by the owner outside the repository. A check on the owner's phone:
       sideways, full screen, sound, sign-in, saves.
