@@ -76,6 +76,8 @@
 
 .cutscene-sub {
   color: var(--accent);
+  max-inline-size: 64%;
+  margin-inline: auto;
   font-size: clamp(0.625rem, 1.6vw, 0.9rem);
   text-shadow: 0 0 12px rgb(255 215 0 / 70%);
 }

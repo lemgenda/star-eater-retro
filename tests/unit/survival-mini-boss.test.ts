@@ -135,10 +135,10 @@ describe('the fight with mini bosses of Survival', () => {
     const w = world(80);
     w.run.plan = { ...w.run.plan, bosses: ['theMachine', 'theMachine', 'skullReaper'], skills: ['laserGrid', 'missileBarrage', 'deathSpiral'] };
     setLocale('en');
-    expect(bossNames(w)).toBe('Mini bosses: 2 x The Machine + Skull Reaper');
+    expect(bossNames(w)).toBe('Mini bosses: 3');
     expect(miniBossReward(w)).toMatch(/^Next level: /);
     setLocale('hr');
-    expect(bossNames(w)).toMatch(/^Mini bossovi: 2 x /);
+    expect(bossNames(w)).toBe('Mini bossovi: 3');
     setLocale('en');
   });
 });

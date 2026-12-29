@@ -31,8 +31,7 @@ export function sceneText(world: World, scene: Exclude<Scene, 'none'>): SceneTex
   const names = bossNames(world);
   const mini = world.run.plan.kind === 'miniBoss';
   if (scene === 'intro') {
-    const skills = world.bosses.flatMap((b) => b.skill ?? []);
-    return { kicker: t('scene.warning'), title: names, sub: mini ? skillNames(skills) : t('scene.approach') };
+    return { kicker: t('scene.warning'), title: names, sub: mini ? skillNames(world) : t('scene.approach') };
   }
   if (mini) return { kicker: t('scene.destroyed'), title: names, sub: miniBossReward(world) };
   const rewards = world.bosses
