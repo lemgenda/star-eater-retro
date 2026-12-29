@@ -56,13 +56,12 @@ Campaign levels of 5 enemies or more send every second one 20 seconds later
 ## Test flights of the campaign
 
 Levels 1 to 15, 12 flights each, test pilot with a delay of 0.15 s: every level
-can be cleared, no flight got stuck, and the results of v0.128.20 equal those
-of v0.125.1.
-Hardest for the test pilot were levels 3, 9 and 14 (1 of 12) and level 10 (2 of
-12). With two groups of enemies it wins, of 24 flights each: level 3 13 times
-(before 5), level 6 15 (3), level 9 10 (2), level 14 4 (1). From about level 40
-it loses within 13 s, so its flights say nothing about late levels. The test pilot is weaker than a player, so this is no proof that they are
-too hard.
+can be cleared, no flight got stuck, and the results of v0.128.20 equal those of
+v0.125.1. Hardest for the test pilot were levels 3, 9 and 14 (1 of 12) and level
+10 (2 of 12). With two groups of enemies it wins, of 24 flights each: level 3 13
+times (before 5), level 6 15 (3), level 9 10 (2), level 14 4 (1). From about
+level 40 it loses within 13 s, so its flights say nothing about late levels. The
+test pilot is weaker than a player, so this is no proof that they are too hard.
 
 ## Not tested
 
