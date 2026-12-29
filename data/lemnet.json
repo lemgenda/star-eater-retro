@@ -1,0 +1,60 @@
+{
+  "budget": { "unit": "rammer.teal", "start": 3, "perRound": 1, "most": 60 },
+  "field": 10,
+  "attackTokens": 5,
+  "orderEvery": 0.25,
+  "strategies": {
+    "swarm": {
+      "ships": { "start": 3, "perRound": 1, "most": 24 },
+      "kinds": { "ram": 5, "burst": 1, "beam": 0, "dual": 0 },
+      "needs": [],
+      "heldBack": 0,
+      "boss": false
+    },
+    "crossfire": {
+      "ships": { "start": 2, "perRound": 0.5, "most": 20 },
+      "kinds": { "ram": 0, "burst": 4, "beam": 0, "dual": 1 },
+      "needs": [],
+      "heldBack": 0,
+      "boss": false
+    },
+    "hammer": {
+      "ships": { "start": 2, "perRound": 0.6, "most": 20 },
+      "kinds": { "ram": 3, "burst": 0, "beam": 3, "dual": 0 },
+      "needs": ["ram", "beam"],
+      "heldBack": 0,
+      "boss": false
+    },
+    "siege": {
+      "ships": { "start": 2, "perRound": 0.5, "most": 20 },
+      "kinds": { "ram": 0, "burst": 3, "beam": 2, "dual": 0 },
+      "needs": [],
+      "heldBack": 0,
+      "boss": false
+    },
+    "elite": {
+      "ships": { "start": 1, "perRound": 0.34, "most": 16 },
+      "kinds": { "ram": 1, "burst": 2, "beam": 2, "dual": 3 },
+      "needs": [],
+      "heldBack": 0,
+      "boss": false
+    },
+    "ambush": {
+      "ships": { "start": 2, "perRound": 0.7, "most": 22 },
+      "kinds": { "ram": 2, "burst": 2, "beam": 1, "dual": 1 },
+      "needs": [],
+      "heldBack": 0.5,
+      "boss": false
+    },
+    "flagship": {
+      "ships": { "start": 1, "perRound": 0.4, "most": 16 },
+      "kinds": { "ram": 1, "burst": 2, "beam": 1, "dual": 1 },
+      "needs": [],
+      "heldBack": 0,
+      "boss": true
+    }
+  },
+  "flagship": { "bossShare": 0.7, "mostMinis": 5 },
+  "ambush": { "waitAtMost": 25 },
+  "choice": { "successWeight": 2 }
+}

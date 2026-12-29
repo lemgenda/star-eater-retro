@@ -18,6 +18,7 @@ const simulationModules = [
   'js/modules/endless/**',
   'js/modules/weapons/**',
   'js/modules/wingmen/**',
+  'js/modules/lemnet/**',
   'js/modules/mastery/**',
   'js/modules/santa/**',
   'js/modules/recording/**',
