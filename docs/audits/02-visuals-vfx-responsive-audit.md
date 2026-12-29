@@ -72,6 +72,12 @@ open stands only in the [checklist](checklist.md).
       page loads again; 74 of 123 controls are lower than 24 px; white on blue
       has too little contrast on the main button; lists show inner names
       (`rammer.teal`); questions open windows of the browser.
+- [x] **V12. Windows had to be scrolled on phones.** With a full account 13
+      pages at 667 x 375 were higher than their window, the feedback list almost
+      five times, and the tabs of High scores and Staff tools did not fit
+      either. The owner wants cards to swipe instead. Fixed in v0.128.18: such
+      pages turn cards, a finger turns cards, lists and tabs, and all tabs fit.
+      Manual, legal pages and specification still scroll, as documents do.
 
 Suspected and cleared:
 

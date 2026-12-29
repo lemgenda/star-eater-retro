@@ -36,7 +36,7 @@ import { sandboxSounds } from './sandbox-sounds.ts';
 import { reloadSandbox } from './sandbox-reload.ts';
 import { sandboxSite } from './sandbox-site.ts';
 import { serveGameSetup } from './serve-game-setup.ts';
-import { cutChoices, eachPage, misplaced, tooWide } from './holo-windows.ts';
+import { cutChoices, eachPage, misplaced, scrolling, tooWide } from './holo-windows.ts';
 import { deviceNotice } from './device-notice.ts';
 import { offlinePage } from './offline-page.ts';
 import { landscape } from './landscape.ts';
@@ -1965,6 +1965,9 @@ async function layoutFits(page: Page, label: string, style: CheckedStyle): Promi
   await gaugesFit(page, `${label} ${style}`);
   const cut = await cutChoices(page);
   if (cut.length > 0) problems.push(`${label}: ${style} select boxes cut their words: ${cut.join(', ')}`);
+  await page.setViewportSize({ width: 667, height: 375 });
+  const scrolled = await scrolling(page);
+  if (scrolled.length > 0) problems.push(`${label}: ${style} windows scroll on a phone: ${scrolled.join(', ')}`);
   await page.setViewportSize({ width: 320, height: 568 });
   const outside = await tooWide(page);
   if (await page.locator('#stats-list > *').count() === 0) outside.push('no statistics');

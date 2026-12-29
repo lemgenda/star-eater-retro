@@ -517,7 +517,8 @@ body:not([data-style="retro"]) .button-lamp {
 }
 
 .start-page .level-tier-range {
-  width: 6.8em;
+  min-width: 6.8em;
+  white-space: nowrap;
 }
 
 .start-page .level-tier-boss {
@@ -552,7 +553,9 @@ body:not([data-style="retro"]) .button-lamp {
 }
 
 .cockpit[data-view="phone"] .start-tabs > button {
-  flex: none;
+  flex: 0 1 44px;
+  min-height: 32px;
+  padding-block: 0;
 }
 
 .cockpit[data-view="phone"] .start-page {
@@ -561,6 +564,11 @@ body:not([data-style="retro"]) .button-lamp {
 
 .cockpit[data-view="phone"] .start-page > p {
   margin-block-end: 2px;
+  line-height: 1.15;
+}
+
+.cockpit[data-view="phone"] :is(.start-name, .start-check, .start-name > input) {
+  min-height: 32px;
 }
 
 .cockpit[data-view="phone"] .start-page > .start-note {
@@ -599,10 +607,6 @@ body:not([data-style="retro"]) .button-lamp {
 
   .cockpit[data-view="phone"] .start-page > .start-note {
     line-height: 1.05;
-  }
-
-  .cockpit[data-view="phone"] .start-check {
-    min-height: 40px;
   }
 }
 

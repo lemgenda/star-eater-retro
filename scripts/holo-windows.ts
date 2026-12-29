@@ -62,6 +62,36 @@ export function tooWide(page: Page): Promise<string[]> {
   });
 }
 
+/** Opens every page of every window; returns those that scroll. On a sideways phone they turn cards instead (ui/holo/holo-cards.ts). */
+export function scrolling(page: Page): Promise<string[]> {
+  return page.evaluate(async () => {
+    // Cards are cut in the frame after a change.
+    const cutAnew = async (): Promise<void> => {
+      for (let frame = 0; frame < 3; frame++) {
+        await new Promise((done) => {
+          requestAnimationFrame(done);
+        });
+      }
+    };
+    const found: string[] = [];
+    for (const dialog of document.querySelectorAll<HTMLDialogElement>('dialog.holo')) {
+      const pages = [...dialog.querySelectorAll<HTMLElement>('.holo-page')];
+      const before = pages.map((part) => part.hidden);
+      dialog.showModal();
+      for (const shown of pages) {
+        for (const part of pages) part.hidden = part !== shown;
+        await cutAnew();
+        for (const part of dialog.querySelectorAll<HTMLElement>('.holo-body, .holo-tabs, .holo-side')) {
+          if (part.clientHeight > 0 && part.scrollHeight > part.clientHeight + 1) found.push(`${dialog.id} ${shown.id} ${part.className} (${String(part.scrollHeight)} in ${String(part.clientHeight)} px)`);
+        }
+      }
+      for (const [i, part] of pages.entries()) part.hidden = before[i] ?? true;
+      dialog.close();
+    }
+    return found;
+  });
+}
+
 /** Every choice of every select box whose words do not fit into the closed box. */
 export function cutChoices(page: Page): Promise<string[]> {
   return page.evaluate(async () => {

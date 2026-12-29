@@ -114,6 +114,7 @@ Found:
 - [ ] **V9.** Controls without effect in the style on show
 - [ ] **V10.** Start points of shots do not follow the style
 - [ ] **V11.** Small faults: missing numbers, forgotten settings, small targets
+- [x] **V12.** Windows had to be scrolled on phones; now cards to swipe
 
 ### Sandbox (owner, 2026-12-29)
 
@@ -126,7 +127,7 @@ The four pages: workbench, showroom, Survival difficulty, sounds.
       lists, buttons, files, notes and messages
 - [ ] One look for the whole sandbox: head with links between the four pages,
       colours, fonts, spacing, panels, phone and tablet, from one stylesheet
-- [ ] Pictures of the new design shown to the owner before it is built
+- [x] Pictures of the new design shown to the owner before it is built
 - [ ] Every control tested before and after; saved sessions and files still open
 - [ ] Together with C10: each group moves into a module of its own
 

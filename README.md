@@ -40,6 +40,48 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.128.18] - 2026-12-29
+
+#### Features & Architecture (v0.128.18)
+
+- **[FEAT] UI: Windows Turn Cards Instead of Scrolling**
+  (`js/modules/ui/holo/holo-cards.ts`, `js/modules/ui/holo/holo-swipe.ts`)
+  - **Mechanism**: `HoloCards` cuts a page that is higher than its window with
+    `pageStarts` and marks the parts out of sight with `data-off-card`. A
+    heading stays with its text, a message stands on every card, and a field
+    that is missing brings its card. `wipe` turns the cards or the list on show,
+    at their end the next tab.
+  - **Control Planes**: arrows in the head of every `dialog.holo`; a finger
+    sideways on a touch screen.
+  - **Invariants & Config**: a wipe goes 50 px or more, and twice as far sideways
+    as up or down; sliders, lists and text fields keep their own. Computers get
+    the arrows too. No slide with `body.reduced-motion`. Upright sheets keep
+    growing with their content.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.128.18)
+
+- **[PATHOLOGY-NEW] Start Window Cut Its Last Lines on Phones**
+  (`css/components/cockpit.css`, `css/components/cockpit-retro.css`)
+  - **Symptom / Recognition**: the note about public names was out of sight, by
+    up to 22 px in Modern; the campaign map of Retro was 26 px too high.
+  - **Root Cause**: rows of 44 px in a page of about 160 px, and level numbers
+    that broke into two lines in Retro.
+  - **Remediation**: rows of 32 px on phones, level numbers on one line.
+  - **Verification**: measured at 667 x 375, 740 x 360 and 844 x 390, in three
+    styles and two languages: nothing left to scroll.
+
+- **[PATHOLOGY-NEW] Tabs of Large Windows Did Not Fit**
+  (`css/components/holo.css`, `css/components/cockpit.css`)
+  - **Symptom / Recognition**: at 667 x 375 the column of High scores and Staff
+    tools was 352 px high in 313 px, so its last tab was cut.
+  - **Root Cause**: seven tabs of 44 px with their gaps are higher than a low
+    window, and the tabs could not shrink.
+  - **Remediation**: tabs shrink to 32 px at least when the column is full.
+  - **Verification**: `scripts/holo-windows.ts`, `scrolling`, opens every page of
+    every window at 667 x 375 in the browser gate;
+    `tests/dom/holo-cards.test.ts` covers cards and wipes.
+
 ### [v0.128.17] - 2026-12-29
 
 #### Features & Architecture (v0.128.17)

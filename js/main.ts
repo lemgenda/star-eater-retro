@@ -52,6 +52,7 @@ import { Notice } from './modules/ui/notice.ts';
 import { connectRunNotices } from './modules/ui/run-notices.ts';
 import { RunSummary } from './modules/ui/run-summary.ts';
 import { wirePagers } from './modules/ui/holo/holo-pager.ts';
+import { wireCards } from './modules/ui/holo/holo-swipe.ts';
 import { LevelMap } from './modules/ui/level-map.ts';
 import { applyTouchLayout } from './modules/ui/touch-layout.ts';
 import { byId } from './modules/ui/dom.ts';
@@ -166,7 +167,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     text: byId('notice-text', HTMLElement),
   });
   const runSummary = new RunSummary();
-  wirePagers();
+  wireCards(wirePagers());
   const levelMap = new LevelMap(config, byId('level-map', HTMLOListElement), byId('level-map-best', HTMLElement));
   const parallax = new Parallax(byId('starfield', HTMLElement));
   const modals = new ModalController();

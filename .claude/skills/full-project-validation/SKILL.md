@@ -101,7 +101,8 @@ Do these by hand before a release and note the result in the changelog:
   and get focus back after each dialog closes.
 - A screen reader (NVDA or VoiceOver): the live region announces level,
   boss, life and power-up events; dialogs read their headings.
-- A phone and a tablet: touch controls, layout at 320 px width, zoom to
+- A phone and a tablet: touch controls, no window that scrolls on a
+  sideways phone, layout at 320 px width, zoom to
   200 %.
 - Reduced motion is opt-in and off by default; motion is part of the
   game. Check that turning it on calms motion and that leaving it off

@@ -23,6 +23,9 @@
   font-size: calc(15 * var(--px));
   line-height: 1.25;
   scrollbar-color: var(--holo-line) transparent;
+
+  /* A finger sideways turns the page (ui/holo/holo-swipe.ts), so the browser leaves it to us. */
+  touch-action: pan-y pinch-zoom;
 }
 
 .holo[open] {
@@ -313,6 +316,20 @@ body[data-style="retro"] :is(.holo-tabs > button, .holo-link) {
   visibility: hidden;
 }
 
+/* A page as cards: its arrows in the head, its other rows out of sight. While
+   the player types, holo[data-typing] says what shows. */
+.holo-cards {
+  flex: none;
+  gap: 0;
+  margin-inline: auto 12px;
+}
+
+.holo-cards[hidden],
+.holo[data-typing] .holo-cards,
+.holo:not([data-typing]) [data-off-card] {
+  display: none;
+}
+
 .holo-turn {
   padding: 0;
 }
@@ -320,6 +337,10 @@ body[data-style="retro"] :is(.holo-tabs > button, .holo-link) {
 .holo-count {
   min-width: 5em;
   text-align: center;
+}
+
+.holo-cards > .holo-count {
+  padding-inline: 8px;
 }
 
 /* A setting or a field: its name at the left, its control at the right */
@@ -474,6 +495,14 @@ body[data-style="retro"] :is(#report-kind, #staff-feedback-list, #staff-rank) {
   background: #13693a;
 }
 
+/* All tabs stand in the column; there is nothing to scroll. */
+.holo[data-view="screen"] :is(.holo-tabs > button, .holo-link) {
+  flex: 0 1 44px;
+  min-height: 32px;
+  padding-block: 0;
+  line-height: 1.15;
+}
+
 /* A low window: the head gives its room to the page. */
 @media (height < 32rem) {
   .holo-head {
@@ -525,6 +554,11 @@ body[data-style="retro"] :is(#report-kind, #staff-feedback-list, #staff-rank) {
 
 .holo[data-view="sheet"] .holo-side > .holo-tabs {
   padding: 0;
+}
+
+.holo[data-view="screen"] .holo-side > .holo-tabs {
+  flex: 0 1 auto;
+  min-height: 0;
 }
 
 .holo[data-view="sheet"] .holo-link {
