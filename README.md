@@ -40,6 +40,20 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.128.12] - 2026-12-29
+
+#### Features & Architecture (v0.128.12)
+
+- **[FEAT] UI: An Arrow in the Select Boxes**
+  (`css/components/holo.css`)
+  - **Mechanism**: two triangles make the arrow in Modern and Futuristic, three
+    lines of 10, 6 and 2 px the stepped one of Retro. It replaces a line of
+    10 x 2 px that did not say that a list opens.
+  - **Control Planes**: every `.holo-row > select`, such as `#report-kind`.
+  - **Invariants & Config**: colour `--holo-line`; no picture is loaded. Chosen
+    by the owner on 2026-12-29.
+  - **Status**: `ACTIVE`
+
 ### [v0.128.11] - 2026-12-29
 
 #### Features & Architecture (v0.128.11)

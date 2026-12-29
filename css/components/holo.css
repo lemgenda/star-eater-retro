@@ -369,8 +369,20 @@ body[data-style="retro"] :is(.holo-tabs > button, .holo-link) {
   padding-inline-end: 26px;
   appearance: none;
   text-overflow: ellipsis;
-  background: linear-gradient(var(--holo-line), var(--holo-line)) right 10px center / 10px 2px no-repeat #032312;
+  background:
+    linear-gradient(45deg, transparent 50%, var(--holo-line) 50%) right 15px center / 5px 5px no-repeat,
+    linear-gradient(-45deg, transparent 50%, var(--holo-line) 50%) right 10px center / 5px 5px no-repeat,
+    #032312;
   cursor: pointer;
+}
+
+/* The same arrow in steps of two pixels. */
+body[data-style="retro"] .holo-row > select {
+  background:
+    linear-gradient(var(--holo-line), var(--holo-line)) right 10px top calc(50% - 2px) / 10px 2px no-repeat,
+    linear-gradient(var(--holo-line), var(--holo-line)) right 12px center / 6px 2px no-repeat,
+    linear-gradient(var(--holo-line), var(--holo-line)) right 14px top calc(50% + 2px) / 2px 2px no-repeat,
+    #032312;
 }
 
 /* The longest choices, whole also in the wide letters of Retro. */

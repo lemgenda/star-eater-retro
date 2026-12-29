@@ -6,7 +6,7 @@ and the order; the reports beside this file hold the reasons. A box is ticked
 only when the work is done and tested. A new finding is added here in the same
 commit as in its report.
 
-State on 2026-12-29 (v0.128.11). "Full checks" are all gates together; they
+State on 2026-12-29 (v0.128.12). "Full checks" are all gates together; they
 have not run since v0.125.1 and wait for the end of the AI training.
 
 | Stage      | Report                                | State              |
@@ -23,12 +23,11 @@ have not run since v0.125.1 and wait for the end of the AI training.
 - [ ] After the AI training: test flights of campaign levels 1 to 15 (S4)
 - [ ] After the AI training: full checks of three branches, one pull request
       each: the small one (v0.125.3), balance (v0.128.1), code, looks, sound
-      and tests (v0.128.11)
+      and tests (v0.128.12)
 - [ ] After the AI training: time per frame (S1)
 - [ ] Rest of `main.ts` (C1), workbench page (C10), browser gate (C7)
 - [ ] Most of the looks (S2)
-- [ ] Owner: music of the mini bosses (S3, Q1), mark of the select boxes (S2,
-      V2); listen on the live site
+- [ ] Owner: music of the mini bosses (S3, Q1); listen on the live site
 - [ ] Summary and release (S6)
 
 ## S1. Code
@@ -100,7 +99,7 @@ Tasks:
 Found:
 
 - [x] **V1.** Words cut off in three select boxes of Retro
-- [ ] **V2.** The mark of a select box is a thin line, not an arrow (owner)
+- [x] **V2.** The mark of a select box was a thin line, now an arrow
 
 ## S3. Sound
 

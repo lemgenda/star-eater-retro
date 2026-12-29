@@ -1264,8 +1264,9 @@ Every single task and its state: [checklist](audits/checklist.md).
       2560 x 1440, plus the turn notice upright. This includes the windows not
       seen on screen yet: report window, later surveys, Beta team, "End the
       test", install window, page without a connection, reward of a mini boss.
-      2026-12-29: all windows measured, one error fixed (v0.128.11), one
-      question to the owner; the game itself and real contents are open.
+      2026-12-29: all windows measured, one error fixed (v0.128.11), select
+      boxes with an arrow (owner, v0.128.12); the game itself and real contents
+      are open.
 - [ ] **S3. Sound** (`03-audio-sfx-music-audit.md`). Every change of theme,
       loops, 20 % and 50 % for new players, 5 % in the pause, first press,
       a sound for each weapon, boss attack and button, no sound left hanging.

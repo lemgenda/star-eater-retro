@@ -26,9 +26,9 @@ still open.**
       report, the list of surveys and the rank of a player were too narrow for
       10 choices in English and 8 in Croatian. Fixed in v0.128.11 (`holo.css`).
       The browser gate now measures every choice (`cutChoices`).
-- [ ] **V2. The mark of a select box is a thin line, not an arrow** (owner). It
-      is part of the approved windows (v0.85.0), but does not say that a list
-      opens.
+- [x] **V2. The mark of a select box was a thin line, not an arrow.** It was
+      part of the approved windows (v0.85.0), but did not say that a list opens.
+      The owner chose an arrow on 2026-12-29. Built in v0.128.12.
 
 Suspected and cleared:
 
