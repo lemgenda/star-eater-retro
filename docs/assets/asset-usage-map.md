@@ -45,7 +45,7 @@ The registry loads style-owned sprites only for the active visual style:
   part buttons in the drawn hangars; the game loads the solid ones in
   `modern/collectables/solid/` and the shots in `modern/projectiles/`
   (`js/modules/render/modern-sprites.ts`).
-- **Futuristic: 53.** Five boss, 16 enemy and 26 collectable WebP sprites are
+- **Futuristic: 56.** Five boss, 16 enemy and 29 collectable WebP sprites are
   mapped from nested paths to the logical IDs in `data/*.json`, and four boss
   projectiles to projectile IDs. `futuristic-projectile-art.ts` lays the solid
   body of each projectile image on its hit circle. Two explosion strips are
@@ -105,14 +105,14 @@ of the game itself.
 
 ## Futuristic images that the game does not show
 
-`assets/images/styles/futuristic/` holds 273 files. The game loads the six
+`assets/images/styles/futuristic/` holds 279 files. The game loads the six
 chassis sheets, the 21 boss and enemy sprites, the 18 space objects, the 25
-background tiles, 26 collectables, 12 projectile sheets, eight enemy beams, four
-player beams, six ion bursts, two explosion strips, 13 boss effects, 48 HUD
-elements, four role icons, two mode icons, five mission icons, 25 hangar images,
-the 40 pictures of the cockpit (the background, 37 button images and two
-switches), the two shapes of the logo and the popup frame: 268 files. The other
-five are icons of later game modes.
+background tiles, 29 collectables, three wingmen, 12 projectile sheets, eight
+enemy beams, four player beams, six ion bursts, two explosion strips, 13 boss
+effects, 48 HUD elements, four role icons, two mode icons, five mission icons,
+25 hangar images, the 40 pictures of the cockpit (the background, 37 button
+images and two switches), the two shapes of the logo and the popup frame: 274
+files. The other five are icons of later game modes.
 
 Files that nothing used were deleted on 2026-12-26 at the request of the owner,
 who has a copy. The git history keeps them too.
@@ -144,7 +144,7 @@ The tentacle whip has no prepared art and keeps its drawn shape.
 
 Each needs a provenance and licence review before it can be considered
 production-ready. The manifest records the
-measured dimensions and transparency of all 283 files, and the frame counts of
+measured dimensions and transparency of all 279 files, and the frame counts of
 the VFX files, but no licence for any of them. The VFX sheets were inspected
 at source resolution on 2026-12-24: strips have six square frames, beam sheets
 ten rows of 128 px, and no sheet has an opaque background. Exact duplicates stay

@@ -325,6 +325,8 @@ export const stringsEn = {
   'announce.gameOver': 'Game over',
   'announce.victory': 'Victory',
   'announce.warp': 'Controls invert in {seconds} seconds',
+  'announce.wingmanLost': 'A wingman was shot down.',
+  'announce.wingmenLeft': 'Your wingmen fly off.',
   'announce.checkpoint': 'Checkpoint: level {level}',
   'boss.meteorCommander': 'Meteor Commander',
   'boss.skullReaper': 'Skull Reaper',

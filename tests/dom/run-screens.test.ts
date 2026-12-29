@@ -82,6 +82,15 @@ describe('run summary', () => {
     expect(summary.lines()[0]?.value).toBe('2');
   });
 
+  it('counts the enemies of the player, not those of the wingmen', () => {
+    const summary = new RunSummary();
+    const events = new EventBus<GameEvents>();
+    summary.attach(newWorld({ mode: 'endless' }), events);
+    events.emit('enemy:killed', { id: 1, type: 'shooter.teal', points: 0, cause: 'wingman', pos });
+    events.emit('enemy:killed', { id: 2, type: 'shooter.teal', points: 1, cause: 'starBlaster', pos });
+    expect(summary.tiles()[1]?.value).toBe('1');
+  });
+
   it('shows only what was gained; the tiles hold time, enemies and bosses', () => {
     const summary = new RunSummary();
     summary.attach(newWorld(), new EventBus<GameEvents>());

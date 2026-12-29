@@ -121,6 +121,16 @@ describe('run notices', () => {
     return { world, cards, said };
   }
 
+  it('names the wingmen that come, and says when one is lost and when they leave', () => {
+    const { world, cards, said } = notices('endless');
+    world.events.enqueue('wingmen:arrived', { role: 'pirate', count: 1, seconds: 40 });
+    world.events.enqueue('wingman:destroyed', { role: 'pirate', pos: { x: 0, y: 0 } });
+    world.events.enqueue('wingmen:left', { role: 'pirate' });
+    world.events.flush();
+    expect(cards).toEqual([{ title: 'Pirate support', text: t('item.pirateSupport.text') }]);
+    expect(said).toEqual([`Pirate support. ${t('item.pirateSupport.text')}`, 'A wingman was shot down.', 'Your wingmen fly off.']);
+  });
+
   it('shows how to use a new weapon and says it', () => {
     const { world, cards, said } = notices('campaign');
     world.events.enqueue('weapon:unlocked', { weapon: 'starBlaster' });

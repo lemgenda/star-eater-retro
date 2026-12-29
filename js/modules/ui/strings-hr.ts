@@ -327,6 +327,8 @@ export const stringsHr = {
   'announce.gameOver': 'Kraj igre',
   'announce.victory': 'Pobjeda',
   'announce.warp': 'Kontrole se obrću za {seconds} s',
+  'announce.wingmanLost': 'Pratitelj je oboren.',
+  'announce.wingmenLeft': 'Tvoji pratitelji odlaze.',
   'announce.checkpoint': 'Kontrolna točka: razina {level}',
   'boss.meteorCommander': 'Zapovjednik meteora',
   'boss.skullReaper': 'Kosac lubanja',

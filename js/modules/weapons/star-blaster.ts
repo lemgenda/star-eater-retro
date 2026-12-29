@@ -85,7 +85,7 @@ function outside(world: World, shot: PlayerShot): boolean {
 
 function reportHit(world: World, shot: PlayerShot, target: GameEvents['shot:hit']['target']): void {
   if (shot.wingman === undefined) world.run.pilot.log.hits += 1;
-  world.events.enqueue('shot:hit', { target, pos: { ...shot.pos }, heading: Math.atan2(shot.vel.y, shot.vel.x) });
+  world.events.enqueue('shot:hit', { target, pos: { ...shot.pos }, heading: Math.atan2(shot.vel.y, shot.vel.x), wingman: shot.wingman !== undefined });
 }
 
 function strike(world: World, shot: PlayerShot, target: Target): void {

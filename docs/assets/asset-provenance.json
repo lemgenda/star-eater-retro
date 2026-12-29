@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "auditDate": "2026-12-23",
   "baselineCommit": "b92c8076ecf26c24ce4b8b7baa4bbdabc866822c",
-  "scopeCount": 493,
+  "scopeCount": 502,
   "methodology": {
     "hash": "SHA-256 of raw repository file bytes",
     "xml": "Python 3.12 standard-library ElementTree parse with comments retained",
@@ -19767,6 +19767,393 @@
         "generatorMetadata": [],
         "embeddedNotices": []
       }
+    },
+    {
+      "path": "assets/images/styles/modern/collectables/solid/collectable-berserker-support.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 1222,
+      "sha256": "b4e00976203f6c88b67f5a8a717d9853340f5635eed423dfe6ddf8f788b5131f",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the pickup on 2026-12-29.",
+      "evidence": [
+        "Icon game-icons:battle-axe downloaded from the Iconify API on 2026-12-29",
+        "The file of the icon exists in the folder of its author in the repository game-icons/icons, checked on 2026-12-29; its license.txt names CC BY 3.0"
+      ],
+      "sourceUrl": "https://game-icons.net/1x1/lorc/battle-axe.html",
+      "originalAssetName": "battle-axe",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon battle-axe by Lorc, game-icons.net, CC BY 3.0",
+      "sourceComparison": "The path data is the downloaded file, unchanged.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence was read from the source site; it was not checked by a lawyer."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 512 512",
+        "width": "512",
+        "height": "512",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 1104,
+        "fillStrokeValues": [
+          "#fff"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-29",
+      "creationClassification": "third-party icon, unchanged"
+    },
+    {
+      "path": "assets/images/styles/futuristic/collectables/berserker_support.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 17370,
+      "sha256": "3e618a2e88d546c1e08da1531e0526cb2b95e65c47cdb37ed2b075104eb4efff",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the pickup and approved the picture on 2026-12-29.",
+      "evidence": [
+        "Rendered in this project on 2026-12-29 from the Iconify icon game-icons:battle-axe",
+        "The file of the icon exists in the folder of its author in the repository game-icons/icons, checked on 2026-12-29"
+      ],
+      "sourceUrl": "https://game-icons.net/1x1/lorc/battle-axe.html",
+      "originalAssetName": "battle-axe",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon battle-axe by Lorc, game-icons.net, CC BY 3.0; rendered as metal",
+      "sourceComparison": "Made from the source outline; the finished image was not compared with it again.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The licence was read from the source site; it was not checked by a lawyer."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-29",
+      "creationClassification": "project rendering of a third-party icon"
+    },
+    {
+      "path": "assets/images/styles/futuristic/ships/wingmen/berserker.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 9544,
+      "sha256": "f96416509799e46f0bc4a0c177fa85cc6395af575a8bcdd2c6686a2ee67649f5",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
+      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "evidence": [
+        "Cut in this project on 2026-12-29 from assets/images/styles/futuristic/ships/player/comet_topdown.webp, whose record holds the statements of the owner",
+        "The owner approved the look on 2026-12-29"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Made from the sheet named above; the origin of that sheet rests on the statement of the owner.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "Underlying Iconify collection and icon are unknown.",
+        "Applicable source-set licence and required attribution are unknown.",
+        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-29",
+      "creationClassification": "project cut-out of owner-supplied art"
+    },
+    {
+      "path": "assets/images/styles/modern/collectables/solid/collectable-sentinel-support.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 1252,
+      "sha256": "21dce1a746b638f6eac1640df3962777c5b4138192f90308c9c1cc709dd56a43",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the pickup on 2026-12-29.",
+      "evidence": [
+        "Icon game-icons:winged-shield downloaded from the Iconify API on 2026-12-29",
+        "The file of the icon exists in the folder of its author in the repository game-icons/icons, checked on 2026-12-29; its license.txt names CC BY 3.0"
+      ],
+      "sourceUrl": "https://game-icons.net/1x1/lorc/winged-shield.html",
+      "originalAssetName": "winged-shield",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon winged-shield by Lorc, game-icons.net, CC BY 3.0; core of the shield filled",
+      "sourceComparison": "The path of the icon is the downloaded one; a second path that fills the core of the shield was added in this project.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The licence was read from the source site; it was not checked by a lawyer."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 512 512",
+        "width": "512",
+        "height": "512",
+        "elementCounts": {
+          "path": 2,
+          "svg": 1
+        },
+        "pathCount": 2,
+        "pathDataCharacterCount": 1096,
+        "fillStrokeValues": [
+          "#fff"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-29",
+      "creationClassification": "third-party icon, with one path added"
+    },
+    {
+      "path": "assets/images/styles/futuristic/collectables/sentinel_support.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 16724,
+      "sha256": "dbedc521283fb31b51434bc048560f682dc0dbde05afefe0ad32322b2ad4b677",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the pickup and approved the picture on 2026-12-29.",
+      "evidence": [
+        "Rendered in this project on 2026-12-29 from the Iconify icon game-icons:winged-shield",
+        "The file of the icon exists in the folder of its author in the repository game-icons/icons, checked on 2026-12-29"
+      ],
+      "sourceUrl": "https://game-icons.net/1x1/lorc/winged-shield.html",
+      "originalAssetName": "winged-shield",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon winged-shield by Lorc, game-icons.net, CC BY 3.0; rendered as metal",
+      "sourceComparison": "Made from the source outline; the finished image was not compared with it again.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The licence was read from the source site; it was not checked by a lawyer."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-29",
+      "creationClassification": "project rendering of a third-party icon"
+    },
+    {
+      "path": "assets/images/styles/futuristic/ships/wingmen/sentinel.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 9914,
+      "sha256": "3eb348e7cfdd7a8b19c7fec19108eb72d3cd8802302b9f24d063e90c7ea6fcbc",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
+      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "evidence": [
+        "Cut in this project on 2026-12-29 from assets/images/styles/futuristic/ships/player/thunder_topdown.webp, whose record holds the statements of the owner",
+        "The owner approved the look on 2026-12-29"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Made from the sheet named above; the origin of that sheet rests on the statement of the owner.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "Underlying Iconify collection and icon are unknown.",
+        "Applicable source-set licence and required attribution are unknown.",
+        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-29",
+      "creationClassification": "project cut-out of owner-supplied art"
+    },
+    {
+      "path": "assets/images/styles/modern/collectables/solid/collectable-pirate-support.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 1836,
+      "sha256": "47da72f70ab1617250d4958bbf854ff81b98f74e50e228cc850495bbac8eb0ab",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the pickup on 2026-12-29.",
+      "evidence": [
+        "Icon game-icons:pirate-skull downloaded from the Iconify API on 2026-12-29",
+        "The file of the icon exists in the folder of its author in the repository game-icons/icons, checked on 2026-12-29; its license.txt names CC BY 3.0"
+      ],
+      "sourceUrl": "https://game-icons.net/1x1/lorc/pirate-skull.html",
+      "originalAssetName": "pirate-skull",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon pirate-skull by Lorc, game-icons.net, CC BY 3.0",
+      "sourceComparison": "The path data is the downloaded file, unchanged.",
+      "matchClassification": "exact-geometry",
+      "modifiedFromSource": false,
+      "uncertainty": [
+        "The licence was read from the source site; it was not checked by a lawyer."
+      ],
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 512 512",
+        "width": "512",
+        "height": "512",
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 1718,
+        "fillStrokeValues": [
+          "#fff"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      },
+      "verificationDate": "2026-12-29",
+      "creationClassification": "third-party icon, unchanged"
+    },
+    {
+      "path": "assets/images/styles/futuristic/collectables/pirate_support.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 15112,
+      "sha256": "4dbc7b3a2813d9764464342b2956647f8fee3d433d10ba8b7bccbaaac9c450d2",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Game-icons.net, through the Iconify collection game-icons",
+      "ownerProvenanceStatement": "The owner chose this icon for the pickup and approved the picture on 2026-12-29.",
+      "evidence": [
+        "Rendered in this project on 2026-12-29 from the Iconify icon game-icons:pirate-skull",
+        "The file of the icon exists in the folder of its author in the repository game-icons/icons, checked on 2026-12-29"
+      ],
+      "sourceUrl": "https://game-icons.net/1x1/lorc/pirate-skull.html",
+      "originalAssetName": "pirate-skull",
+      "originalCreator": "Lorc",
+      "iconSet": "Game Icons",
+      "collectionPrefix": "game-icons",
+      "license": "CC-BY-3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "requiredAttribution": "Icon pirate-skull by Lorc, game-icons.net, CC BY 3.0; rendered as metal",
+      "sourceComparison": "Made from the source outline; the finished image was not compared with it again.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "The licence was read from the source site; it was not checked by a lawyer."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 256,
+        "height": 256,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-29",
+      "creationClassification": "project rendering of a third-party icon"
+    },
+    {
+      "path": "assets/images/styles/futuristic/ships/wingmen/pirate.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 8440,
+      "sha256": "10fc8d8510d5922f7003832b304d20d1b4fa399abb06d8ac7f2c9fcc8a806aa7",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Gemini agent and Iconify (owner-confirmed set-level source)",
+      "ownerProvenanceStatement": "Owner confirms Gemini-agent generation based on free Iconify icons. Individual source icon, collection, licence, and degree of transformation are not established for this file.",
+      "evidence": [
+        "Cut in this project on 2026-12-29 from assets/images/styles/futuristic/ships/player/shadow_topdown.webp, whose record holds the statements of the owner",
+        "The owner approved the look on 2026-12-29"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Made from the sheet named above; the origin of that sheet rests on the statement of the owner.",
+      "matchClassification": "derived",
+      "modifiedFromSource": true,
+      "uncertainty": [
+        "Underlying Iconify collection and icon are unknown.",
+        "Applicable source-set licence and required attribution are unknown.",
+        "Direct copy, adaptation, and materially transformed generation cannot be distinguished without prompt/source evidence and visual comparison."
+      ],
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 192,
+        "height": 192,
+        "mode": "RGBA",
+        "frames": 1
+      },
+      "verificationDate": "2026-12-29",
+      "creationClassification": "project cut-out of owner-supplied art"
     }
   ],
   "providerTerms": {

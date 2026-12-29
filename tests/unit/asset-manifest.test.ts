@@ -119,18 +119,18 @@ describe('asset manifest', () => {
     }
   });
 
-  it('audits all 493 registered assets with matching paths, sizes, hashes, and licence states', () => {
-    expect(provenance.records).toHaveLength(493);
-    expect(new Set(provenance.records.map((record) => record.path)).size).toBe(493);
+  it('audits all 502 registered assets with matching paths, sizes, hashes, and licence states', () => {
+    expect(provenance.records).toHaveLength(502);
+    expect(new Set(provenance.records.map((record) => record.path)).size).toBe(502);
     expect(Object.fromEntries(provenance.statusValues.map((status) => [
       status,
       provenance.records.filter((record) => record.verificationStatus === status).length,
-    ]))).toEqual({ 'verified': 32, 'owner-confirmed': 340, 'partially-verified': 121, 'unverified': 0, 'requires-replacement': 0 });
+    ]))).toEqual({ 'verified': 32, 'owner-confirmed': 340, 'partially-verified': 130, 'unverified': 0, 'requires-replacement': 0 });
     expect(Object.keys(provenance.statusDefinitions).sort()).toEqual([...provenance.statusValues].sort());
     expect(Object.fromEntries(['badges', 'futuristic', 'modern', 'retro', 'video'].map((category) => [
       category,
       provenance.records.filter((record) => record.category === category).length,
-    ]))).toEqual({ badges: 33, futuristic: 273, modern: 144, retro: 18, video: 25 });
+    ]))).toEqual({ badges: 33, futuristic: 279, modern: 147, retro: 18, video: 25 });
 
     for (const record of provenance.records) {
       const path = join(ROOT, record.path);
@@ -158,13 +158,14 @@ describe('asset manifest', () => {
     }
   });
 
-  it('records author, source and licence of the mission and game mode icons of Futuristic and Modern, made from Game Icons', () => {
+  it('records author, source and licence of the mission, game mode and wingman icons of Futuristic and Modern, made from Game Icons', () => {
     const made = provenance.records.filter((record) => record.license === 'CC-BY-3.0' && record.category !== 'badges');
     const files = (extension: string): string[] => ['bosses', 'hunt', 'kill-all', 'survive', 'waves'].map((name) => `mission-${name}.${extension}`);
     const modes = ['campaign', 'survival', 'lemnet', 'lemnet-home-team', 'lemnet-team'];
     const buttons = ['campaign.webp', 'campaign-hover.webp', 'survival.webp', 'survival-hover.webp', ...modes.slice(2).map((name) => `${name}-later.webp`)];
+    const calls = ['berserker', 'sentinel', 'pirate'].flatMap((role) => [`${role}_support.webp`, `collectable-${role}-support.svg`]);
     expect(made.map((record) => record.path.split('/').at(-1) ?? '').sort()).toEqual(
-      [...files('webp'), ...files('svg'), ...buttons, ...modes.flatMap((name) => [`${name}.svg`, `${name}-hud.svg`])].sort(),
+      [...files('webp'), ...files('svg'), ...buttons, ...calls, ...modes.flatMap((name) => [`${name}.svg`, `${name}-hud.svg`])].sort(),
     );
     for (const record of made) {
       expect(record.verificationStatus, record.path).toBe('partially-verified');
@@ -206,12 +207,12 @@ describe('asset manifest', () => {
     for (const sheet of sheets) expect(sheet.dimensions, sheet.path).toMatchObject({ width: 10 * 256, height: 6 * 256 });
   });
 
-  it('accounts for every Modern file type and validates all 102 Modern SVGs', () => {
+  it('accounts for every Modern file type and validates all 105 Modern SVGs', () => {
     const modern = provenance.records.filter((record) => record.category === 'modern');
     expect(Object.fromEntries(['svg', 'webp', 'css', 'scss'].map((fileType) => [
       fileType,
       modern.filter((record) => record.fileType === fileType).length,
-    ]))).toEqual({ svg: 102, webp: 42, css: 0, scss: 0 });
-    expect(modern.filter((record) => record.fileType === 'svg' && record.svgMetadata?.xmlWellFormed)).toHaveLength(102);
+    ]))).toEqual({ svg: 105, webp: 42, css: 0, scss: 0 });
+    expect(modern.filter((record) => record.fileType === 'svg' && record.svgMetadata?.xmlWellFormed)).toHaveLength(105);
   });
 });

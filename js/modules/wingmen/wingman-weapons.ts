@@ -60,7 +60,7 @@ function fireBlaster(world: World, w: WingmanState): void {
     wingman: w.id,
     dead: false,
   });
-  world.events.enqueue('wingman:fired', { pos: { ...w.pos }, angle: w.facing });
+  world.events.enqueue('wingman:fired', { role: w.role, pos: { ...w.pos }, angle: w.facing });
 }
 
 /** How far along the line from `from` a ship stops the laser; null when it passes. */
@@ -103,7 +103,7 @@ function pulse(world: World, w: WingmanState): void {
   for (const shot of world.projectiles) {
     if (!shot.dead && distance(shot.pos, w.pos) <= radius + shot.radius) hitProjectile(world, shot);
   }
-  world.events.enqueue('wingman:pulse', { pos: { ...w.pos }, radius });
+  world.events.enqueue('wingman:pulse', { role: w.role, pos: { ...w.pos }, radius });
 }
 
 /** Fires what this wingman carries as its controls say. A Berserker on the run holds fire. */

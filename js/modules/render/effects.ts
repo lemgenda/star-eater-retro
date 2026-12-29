@@ -10,6 +10,7 @@ import type { GameEvents } from '../world/events.ts';
 import { COLLECTABLE_COLORS } from './collectable-painter.ts';
 import { artTurn, hitSize, projectileArt, type ProjectileArt } from './futuristic-projectile-art.ts';
 import { playerShotArt, SHOT_BODY } from './player-fire-art.ts';
+import { wingmanColour } from './wingman-look.ts';
 
 export interface Particle {
   x: number;
@@ -301,7 +302,18 @@ export class Effects {
         const purple = e.cause === 'purpleStar';
         this.burst(e.pos, purple ? '#e0aaff' : '#ff8844', 18, 180);
         this.blast(e.pos, purple ? 'plasma' : 'fire', KILL_BLAST.size, KILL_BLAST.time);
-        this.popup(e.pos, `+${e.points}`);
+        // What a wingman destroys pays nothing.
+        if (e.points > 0) this.popup(e.pos, `+${e.points}`);
+      }),
+      events.on('wingman:fired', (e) => {
+        this.burst(e.pos, wingmanColour(e.role), 2, 80, 2);
+      }),
+      events.on('wingman:pulse', (e) => {
+        this.ring(e.pos, wingmanColour(e.role), 8, e.radius, 0.45, 6);
+      }),
+      events.on('wingman:destroyed', (e) => {
+        this.burst(e.pos, wingmanColour(e.role), 18, 180);
+        this.blast(e.pos, 'fire', KILL_BLAST.size, KILL_BLAST.time);
       }),
       events.on('player:hit', () => {
         this.shake = 0.3;

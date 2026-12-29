@@ -179,6 +179,15 @@ export function connectRunNotices(events: EventBus<GameEvents>, world: World, o:
       if (!isUpgrade(e.kind) || isComponentPickup(world, e.kind)) return;
       tell(upgradeCard(world, e.kind, o.kept()));
     }),
+    events.on('wingmen:arrived', (e) => {
+      tell({ title: t(`item.${e.role}Support`), text: t(`item.${e.role}Support.text`) });
+    }),
+    events.on('wingman:destroyed', () => {
+      o.say(t('announce.wingmanLost'));
+    }),
+    events.on('wingmen:left', () => {
+      o.say(t('announce.wingmenLeft'));
+    }),
     events.on('player:hit', (e) => {
       if (world.run.santa === null || e.livesLeft === 0) return;
       // The announcer has said that the life is lost.

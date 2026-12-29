@@ -55,8 +55,8 @@ export class RunSummary {
       onLevelWon(events, () => {
         this.#cleared += 1;
       }),
-      events.on('enemy:killed', () => {
-        this.#kills += 1;
+      events.on('enemy:killed', (e) => {
+        if (e.cause !== 'wingman') this.#kills += 1;
       }),
       events.on('collectable:collected', (e) => {
         if (UPGRADES.has(e.kind)) this.#upgrades += 1;

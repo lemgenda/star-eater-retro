@@ -59,14 +59,16 @@ export class StatTracker {
     const e = world.events;
     const offs = [
       e.on('enemy:killed', (ev) => {
+        // What a wingman destroys is not the player's.
+        if (ev.cause === 'wingman') return;
         this.add('kills.total');
         this.add(`kills.${ev.cause}`);
       }),
       e.on('weapon:fired', (ev) => {
         if (ev.weapon === 'starBlaster') this.add('shots.starBlaster');
       }),
-      e.on('shot:hit', () => {
-        this.add('hits.starBlaster');
+      e.on('shot:hit', (ev) => {
+        if (ev.wingman !== true) this.add('hits.starBlaster');
       }),
       e.on('ion:fired', (ev) => {
         // Secondary pulses are not the player's (spec 20.5).

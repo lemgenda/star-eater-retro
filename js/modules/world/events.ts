@@ -71,7 +71,8 @@ export interface GameEvents {
   'weapon:fired': { weapon: 'starBlaster' | 'noseBeam'; pos: Vec2; angle: number };
   'shot:deflected': { pos: Vec2 };
   /** A StarBlaster shot hit something (accuracy statistics, hit effect). */
-  'shot:hit': { target: 'enemy' | 'projectile' | 'boss'; pos: Vec2; heading: number };
+  /** `wingman` marks a shot that is not the player's. */
+  'shot:hit': { target: 'enemy' | 'projectile' | 'boss'; pos: Vec2; heading: number; wingman?: boolean };
   /** An enemy projectile hit the ship or its shield, or was shot down (presentation only). */
   'projectile:hit': { kind: ProjectileKind; skin: string | null; radius: number; pos: Vec2; heading: number };
   'mastery:badge': { track: string; badge: string };
@@ -100,8 +101,8 @@ export interface GameEvents {
   'boss:defeated': { boss: BossId; skill: BossAttackId | null; reward: RewardId | null; score: number; pos: Vec2; size: number; last: boolean };
   'wingmen:arrived': { role: WingmanRole; count: number; seconds: number };
   'wingmen:left': { role: WingmanRole };
-  'wingman:fired': { pos: Vec2; angle: number };
-  'wingman:pulse': { pos: Vec2; radius: number };
+  'wingman:fired': { role: WingmanRole; pos: Vec2; angle: number };
+  'wingman:pulse': { role: WingmanRole; pos: Vec2; radius: number };
   'wingman:destroyed': { role: WingmanRole; pos: Vec2 };
   'warp:countdown': { seconds: number };
   'score:changed': { score: number; delta: number };

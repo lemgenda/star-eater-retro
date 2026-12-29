@@ -1283,38 +1283,20 @@ Every single task and its state stand only in the
 
 ## 9. Wingmen
 
-Asked for by the owner on 2026-12-29: three roles of the AI model for friendly
-wingmen. Nothing is built. The game has no wingmen yet, and every role of the
-model flies the player's own ship.
+Asked for by the owner on 2026-12-29: friendly wingmen in Survival, called by
+three collectables, and three roles of the AI model that can fly them, ready for
+the training before version 1.0. Rules and numbers:
+`docs/game-design-spec.md`, section 13.5.
 
-- **Berserker**, aggressive: attacks the strongest enemy on the screen with all
-  weapons and full shields. When the laser is overheated or empty and the Ion
-  Pulse is on cooldown, or the shield is under 10 %, it runs away to recharge
-  before the next attack.
-- **Sentinel support**, neutral: stays close to the player, places itself
-  between the player and enemy fire, and fires at the enemies closest to the
-  player.
-- **Pirate**, defensive: hunts collectables, avoids enemy fire and shoots only
-  to defend itself.
-
-For the owner:
-
-- [x] After version 1.0 (owner, 2026-12-29).
-- [ ] Rules. Proposal: Survival only, one wingman chosen by the player; it can
-      be shot down and returns at the next level; what it collects goes to the
-      player; its kills count for the mission, but give no points and no
-      progress of upgrades.
-- [ ] Flown on the website by the model or by fixed rules. The model needs its
-      runtime in the site (about 29 MB) and a wider security policy.
-
-Order of work:
-
-- [ ] 1. Wingmen in the game, flown by fixed rules, with test flights.
-- [ ] 2. The observation shows friends, the player and the strength of an enemy.
-      Today a friend has no row, and in Survival nearly all enemies show full
-      health. This changes what models see: agree on it with the trainer first.
-- [ ] 3. Three roles after `admiral` in `SHOOTER_ROLES`, so the numbers of the
-      present ones stay, each with its own rewards. The trainer adds three rows
-      to its table of roles; until then it takes a new number for `admiral`.
-- [ ] 4. Training from the closest roles: `hunter` or `assassin`, `shepherd` and
-      `ant`.
+- [x] Pickups Berserker support, Sentinel support and Pirate support in three
+      styles (look approved 2026-12-29).
+- [x] The wingmen in the game, flown by fixed rules (v0.131.0; look approved
+      2026-12-29).
+- [x] What a model sees of a wingman and three roles after `admiral` in
+      `SHOOTER_ROLES`: 7 Berserker, 8 Sentinel, 9 Pirate, with rewards of their
+      own (`docs/training-bridge.md`, "Wingmen of Survival").
+- [ ] The trainer adds three rows to its table of roles and trains them, after
+      the training of the campaign levels.
+- [ ] Owner: flown on the website by the model or by the fixed rules. The model
+      needs its runtime in the site (about 29 MB) and a wider security policy.
+      Until then the rules fly.

@@ -12,6 +12,9 @@ import { safeStep } from './danger.ts';
 import { chosenTarget, nearest, targets, type Target } from './targets.ts';
 import { blasterReaches, laserReaches, pulseReaches } from './wingman-weapons.ts';
 
+/** Two wingmen keep this far apart: their rings just touch. */
+const SPACING = 54;
+
 interface Orders {
   /** Where to fly. */
   readonly goal: Vec2;
@@ -78,9 +81,9 @@ const sentinel: Pilot = (world, w, place) => {
   if (place === 0) return { goal: beside(pos, first, away), target };
   // The second one takes the next threat from another side, or widens the wall.
   const angle = (at: Vec2): number => Math.atan2(at.y - pos.y, at.x - pos.x);
-  const other = list.find((at) => Math.cos(angle(at) - angle(first)) < 0.7);
+  const other = list.find((at) => Math.cos(angle(at) - angle(first)) < 0.58);
   if (other !== undefined) return { goal: beside(pos, other, away), target };
-  const wide = angle(first) + 0.6;
+  const wide = angle(first) + 0.95;
   return { goal: add(pos, { x: Math.cos(wide) * away, y: Math.sin(wide) * away }), target };
 };
 
@@ -96,6 +99,16 @@ const pirate: Pilot = (world, w, place) => {
 
 const PILOTS: Readonly<Record<WingmanRole, Pilot>> = { berserker, sentinel, pirate };
 
+/** `goal`, moved away from the other wingman where the two would touch. */
+function apart(world: World, w: WingmanState, goal: Vec2, place: number): Vec2 {
+  const other = world.wingmen.find((one) => one !== w && !one.dead && one.leaving === 0);
+  if (other === undefined) return goal;
+  const gap = distance(w.pos, other.pos);
+  if (gap >= SPACING) return goal;
+  const way = gap > 0 ? normalize(sub(w.pos, other.pos)) : { x: place % 2 === 0 ? 1 : -1, y: 0 };
+  return add(goal, scale(way, SPACING - gap));
+}
+
 /** Full speed toward `to`, slower for the last pixels; 1 is the top speed. */
 export function headFor(world: World, w: WingmanState, to: Vec2): Vec2 {
   const { speed } = world.config.wingmen.ship;
@@ -108,7 +121,7 @@ export function rulePilot(world: World, w: WingmanState, place: number): Wingman
   const { goal, target } = PILOTS[w.role](world, w, place);
   // On the run even a Berserker looks where it flies.
   const caution = w.retreating ? 1 : wingmen.roles[w.role].caution;
-  const next = safeStep(world, w.pos, clampToArena(rules, goal, radius).pos, caution, radius);
+  const next = safeStep(world, w.pos, clampToArena(rules, apart(world, w, goal, place), radius).pos, caution, radius);
   return {
     move: headFor(world, w, next),
     look: target !== null ? sub(target.pos, w.pos) : Math.hypot(w.vel.x, w.vel.y) > DRIFT ? w.vel : null,

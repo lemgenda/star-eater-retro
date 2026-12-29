@@ -3,7 +3,7 @@
 Audit date: 2026-12-22, updated 2026-12-25. Baseline:
 `b92c8076ecf26c24ce4b8b7baa4bbdabc866822c`.
 The file-level register at `docs/assets/asset-provenance.json` contains exactly
-493 records. It records SHA-256 of raw file bytes, source claims, evidence,
+502 records. It records SHA-256 of raw file bytes, source claims, evidence,
 verification status, and per-file uncertainty. The asset manifest remains the
 inventory authority; its source/licence fields are aligned with the register.
 The 2026-12-23 update replaced the galaxy-object atlases with single space
@@ -18,15 +18,18 @@ objects, renamed 49 files without changing their bytes and added 162 images.
     each compared with its original on 2026-12-26, and the flask of the beta
     testers, drawn in this project.
 - Group: Futuristic
-  - Files: 273
-  - File types: 273 WebP
+  - Files: 279
+  - File types: 279 WebP
   - Status and finding: 242 owner-confirmed as Gemini generation from the prompts
     of the owner; for those based on Iconify the source icon, set, licence and
     transformation remain unresolved. 31 partially verified: 22 made in this
     project from art of the owner or from Material Design Icons, such as the
     pictures of the start screen and the logo, the four signs of the roles, and
-    five mission icons rendered from Game Icons (CC BY 3.0). Six of the 25
-    hangar images are stills of the films below.
+    five mission icons rendered from Game Icons (CC BY 3.0). Added on
+    2026-12-29, partially verified: three pickups that call wingmen, rendered
+    from Game Icons by Lorc (CC BY 3.0), and the three wingmen, cut from ship
+    sheets of the owner. Six of the 25 hangar images are stills of the films
+    below.
 - Group: Films
   - Files: 25
   - File types: 25 MP4
@@ -39,8 +42,8 @@ objects, renamed 49 files without changing their bytes and added 162 images.
     verified. The owner stated on 2026-12-27 that the picture was made with
     Gemini.
 - Group: Modern
-  - Files: 144
-  - File types: 102 SVG, 42 WebP
+  - Files: 147
+  - File types: 105 SVG, 42 WebP
   - Status and finding: 45 images owner-confirmed as an Iconify source group,
     except Santa (Gemini); 13 HUD SVGs partially verified through embedded Font
     Awesome Free notices; 18 space objects owner-confirmed on 2026-12-26
@@ -50,8 +53,9 @@ objects, renamed 49 files without changing their bytes and added 162 images.
     from Ant Design Icons, partially verified. 30 icons of projectiles and
     collectables from Phosphor, Material Design Icons, Font Awesome 6, Fluent
     UI, Game Icons and Emoji One, partially verified. Five mission icons from
-    Game Icons (CC BY 3.0), partially verified. The four signs of the roles are
-    drawn in this project. The Retro bitmaps in
+    Game Icons (CC BY 3.0), partially verified, and so are the three pickups that
+    call wingmen, by Lorc; one of them has its core filled. The four signs of the
+    roles are drawn in this project. The Retro bitmaps in
     `js/modules/render/retro-collectables.ts` and `retro-projectiles.ts` show
     the same subjects and share their open questions.
 - Group: Retro space objects
@@ -60,14 +64,14 @@ objects, renamed 49 files without changing their bytes and added 162 images.
   - Status and finding: Added on 2026-12-23. Owner-confirmed on 2026-12-26:
     Gemini (Nano Banana 3), from the prompts of the owner.
 - Group: **Total**
-  - Files: **493**
+  - Files: **502**
 
 Register statuses: **340 owner-confirmed** (235 Futuristic, 63 Modern, 18 Retro,
-24 films), **121 partially-verified** (81 Modern, among them 13 HUD SVGs with an
-embedded Font Awesome Free 7.1.0 notice, 38 Futuristic, the flask of the testers
+24 films), **130 partially-verified** (84 Modern, among them 13 HUD SVGs with an
+embedded Font Awesome Free 7.1.0 notice, 44 Futuristic, the flask of the testers
 and the opening film) and **32 verified** (the other badge icons). None is
-unverified. In the asset manifest, 421 of these files keep `license: null` and
-`needs-licence`; the 13 Font Awesome files record `CC-BY-4.0`, and 59 files from
+unverified. In the asset manifest, 424 of these files keep `license: null` and
+`needs-licence`; the 13 Font Awesome files record `CC-BY-4.0`, and 65 files from
 Game Icons record `CC-BY-3.0`. No Iconify set or other Game-icons icon is marked
 verified because source-asset comparison was unavailable. No file is treated as
 licensed without a recorded licence, and none is recorded as legally cleared.

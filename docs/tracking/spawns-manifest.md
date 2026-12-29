@@ -213,8 +213,11 @@ for the rarity shown.
 | `batteryPack`       | 5      | 190  | 2.8   | 29    | 190 | 641   | -    |
 | `bulletPack`        | 5      | 190  | 2.8   | 29    | 190 | 641   | -    |
 | `shieldGenerator`   | 5      | 190  | 2.8   | 29    | 190 | 641   | 15   |
+| `pirateSupport`     | 5      | 190  | 2.8   | 29    | 190 | 641   | -    |
 | `armourPlate`       | 6      | 265  | 2     | 40    | 265 | 881   | 15   |
 | `engineParts`       | 6      | 265  | 2     | 40    | 265 | 881   | 15   |
+| `sentinelSupport`   | 6      | 265  | 2     | 40    | 265 | 881   | -    |
+| `berserkerSupport`  | 7      | 350  | 1.7   | 48    | 350 | 1,086 | -    |
 | `alienLaser`        | 8      | 450  | 1.2   | 67    | 450 | 1,471 | -    |
 | `pilotToken`        | 9      | 554  | 1     | 83    | 554 | 1,811 | -    |
 
@@ -242,6 +245,9 @@ from Structural Integrity level 5 until it is picked up, once a run.
 | `saveToken`         | +1 save token, up to 5            | signed in, below 5 |
 | `loadToken`         | +1 load token, up to 5            | signed in, below 5 |
 | `pilotToken`        | +1 Pilot Change Token, up to 1    | signed in, none    |
+| `berserkerSupport`  | 2 Berserkers for 20 s of play     | no team, no call   |
+| `sentinelSupport`   | 2 Sentinels for 20 s of play      | no team, no call   |
+| `pirateSupport`     | 1 Pirate for 40 s of play         | no team, no call   |
 | `batteryPack`       | +50 energy                        | beam, room in cell |
 | `bulletPack`        | +5 bullets                        | magazine not full  |
 | `structuralElement` | Structural Integrity +1, hull +90 | below level 10     |
@@ -251,6 +257,11 @@ from Structural Integrity level 5 until it is picked up, once a run.
 | `ammoStorage`       | Ammo Magazine +1, about +47.5     | below level 20     |
 | `batteryBank`       | Energy Cell +1, about +49.5       | below level 100    |
 | `alienLaser`        | Unlocks the Nose Beam             | SI 5, not yet held |
+
+The three calls of wingmen (v0.131.0) appear in Survival only, while no team
+flies and no other call is on the field. Measured in eight runs of a bot with a
+ship of level 3 from level 76: 0.51 calls a minute, a team on the field for 27 %
+of the time, and 1.27 levels a minute instead of 1.08.
 
 A component pickup that reaches the field and finds its component at
 the maximum is refused: it disappears with no effect and the event

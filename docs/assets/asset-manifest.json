@@ -1,7 +1,7 @@
 {
   "$schema": "tooling/asset-manifest.ts",
   "version": 1,
-  "generated": "2026-12-28",
+  "generated": "2026-12-29",
   "assets": [
     {
       "id": "audio.silence",
@@ -25682,6 +25682,501 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "A coloured copy; origin and licence are those of the source file."
+    },
+    {
+      "id": "images.design.collectable-berserker-support",
+      "name": "collectable berserker support",
+      "path": "assets/images/design/collectable-berserker-support.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": "berserker-support",
+      "description": "Collectable sprite: Berserker support",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "unit": "viewBox"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 1222,
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Iconify icon game-icons:battle-axe (Game Icons, by Lorc), downloaded from the Iconify API on 2026-12-29. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon battle-axe by Lorc, game-icons.net, CC BY 3.0",
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/sprite-cache.ts"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": "static",
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-29. Geometry unchanged. Same file as in Modern; tinted at run time."
+    },
+    {
+      "id": "images.styles.modern.collectables.solid.collectable-berserker-support",
+      "name": "collectable-berserker-support",
+      "path": "assets/images/styles/modern/collectables/solid/collectable-berserker-support.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Modern collectable icon: Berserker support",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 1222,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon game-icons:battle-axe (Game Icons, by Lorc), downloaded from the Iconify API on 2026-12-29. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon battle-axe by Lorc, game-icons.net, CC BY 3.0",
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-29. Geometry unchanged. See asset-provenance.json."
+    },
+    {
+      "id": "asset.images-styles-futuristic-collectables-berserker-support-webp",
+      "name": "Berserker support",
+      "path": "assets/images/styles/futuristic/collectables/berserker_support.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "collectibles",
+      "subcategory": "collectables",
+      "description": "Futuristic collectable: Berserker support",
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 17370,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-29 as a metal rendering of the icon battle-axe by Lorc from Game-icons.net. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon battle-axe by Lorc, game-icons.net, CC BY 3.0; rendered as metal",
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/futuristic-sprites.ts"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon and approved the picture on 2026-12-29. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.ships.wingmen.berserker",
+      "name": "wingman berserker",
+      "path": "assets/images/styles/futuristic/ships/wingmen/berserker.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "player-ship",
+      "subcategory": "ships/wingmen",
+      "description": "The Berserker, a wingman of Survival, in Futuristic",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 9544,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-29 from the hull of comet_topdown.webp: step 6 cut out, turned nose up and made smaller. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/wingman-sprites.ts"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "ship",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": "static",
+      "replacementStatus": "needs-licence",
+      "notes": "The owner approved the look on 2026-12-29. The questions about the source sheet stay open for it."
+    },
+    {
+      "id": "images.design.collectable-sentinel-support",
+      "name": "collectable sentinel support",
+      "path": "assets/images/design/collectable-sentinel-support.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": "sentinel-support",
+      "description": "Collectable sprite: Sentinel support",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "unit": "viewBox"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 1252,
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Iconify icon game-icons:winged-shield (Game Icons, by Lorc), downloaded from the Iconify API on 2026-12-29. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon winged-shield by Lorc, game-icons.net, CC BY 3.0; core of the shield filled",
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/sprite-cache.ts"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": "static",
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-29. The core of the shield is filled with a second path. Same file as in Modern; tinted at run time."
+    },
+    {
+      "id": "images.styles.modern.collectables.solid.collectable-sentinel-support",
+      "name": "collectable-sentinel-support",
+      "path": "assets/images/styles/modern/collectables/solid/collectable-sentinel-support.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Modern collectable icon: Sentinel support",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 1252,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon game-icons:winged-shield (Game Icons, by Lorc), downloaded from the Iconify API on 2026-12-29. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon winged-shield by Lorc, game-icons.net, CC BY 3.0; core of the shield filled",
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-29. The core of the shield is filled with a second path. See asset-provenance.json."
+    },
+    {
+      "id": "asset.images-styles-futuristic-collectables-sentinel-support-webp",
+      "name": "Sentinel support",
+      "path": "assets/images/styles/futuristic/collectables/sentinel_support.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "collectibles",
+      "subcategory": "collectables",
+      "description": "Futuristic collectable: Sentinel support",
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 16724,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-29 as a metal rendering of the icon winged-shield by Lorc from Game-icons.net. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon winged-shield by Lorc, game-icons.net, CC BY 3.0; rendered as metal",
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/futuristic-sprites.ts"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon and approved the picture on 2026-12-29. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.ships.wingmen.sentinel",
+      "name": "wingman sentinel",
+      "path": "assets/images/styles/futuristic/ships/wingmen/sentinel.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "player-ship",
+      "subcategory": "ships/wingmen",
+      "description": "The Sentinel, a wingman of Survival, in Futuristic",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 9914,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-29 from the hull of thunder_topdown.webp: step 6 cut out, turned nose up and made smaller. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/wingman-sprites.ts"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "ship",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": "static",
+      "replacementStatus": "needs-licence",
+      "notes": "The owner approved the look on 2026-12-29. The questions about the source sheet stay open for it."
+    },
+    {
+      "id": "images.design.collectable-pirate-support",
+      "name": "collectable pirate support",
+      "path": "assets/images/design/collectable-pirate-support.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": "pirate-support",
+      "description": "Collectable sprite: Pirate support",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "unit": "viewBox"
+      },
+      "frameCount": 1,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 1836,
+      "transparency": true,
+      "colourSpace": "sRGB",
+      "source": "Iconify icon game-icons:pirate-skull (Game Icons, by Lorc), downloaded from the Iconify API on 2026-12-29. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon pirate-skull by Lorc, game-icons.net, CC BY 3.0",
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "js/modules/render/sprite-cache.ts"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": "static",
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-29. Geometry unchanged. Same file as in Modern; tinted at run time."
+    },
+    {
+      "id": "images.styles.modern.collectables.solid.collectable-pirate-support",
+      "name": "collectable-pirate-support",
+      "path": "assets/images/styles/modern/collectables/solid/collectable-pirate-support.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": null,
+      "description": "Modern collectable icon: Pirate support",
+      "dimensions": {
+        "width": 512,
+        "height": 512,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 1836,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Iconify icon game-icons:pirate-skull (Game Icons, by Lorc), downloaded from the Iconify API on 2026-12-29. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon pirate-skull by Lorc, game-icons.net, CC BY 3.0",
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/modern-sprites.ts"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-29. Geometry unchanged. See asset-provenance.json."
+    },
+    {
+      "id": "asset.images-styles-futuristic-collectables-pirate-support-webp",
+      "name": "Pirate support",
+      "path": "assets/images/styles/futuristic/collectables/pirate_support.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "collectibles",
+      "subcategory": "collectables",
+      "description": "Futuristic collectable: Pirate support",
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 15112,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-29 as a metal rendering of the icon pirate-skull by Lorc from Game-icons.net. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon pirate-skull by Lorc, game-icons.net, CC BY 3.0; rendered as metal",
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/futuristic-sprites.ts"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "collectable",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon and approved the picture on 2026-12-29. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.ships.wingmen.pirate",
+      "name": "wingman pirate",
+      "path": "assets/images/styles/futuristic/ships/wingmen/pirate.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "player-ship",
+      "subcategory": "ships/wingmen",
+      "description": "The Pirate, a wingman of Survival, in Futuristic",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 8440,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Made in this project on 2026-12-29 from the hull of shadow_topdown.webp: step 6 cut out, turned nose up and made smaller. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "js/modules/render/wingman-sprites.ts"
+      ],
+      "gameModes": [
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "ship",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": "static",
+      "replacementStatus": "needs-licence",
+      "notes": "The owner approved the look on 2026-12-29. The questions about the source sheet stay open for it."
     }
   ]
 }
