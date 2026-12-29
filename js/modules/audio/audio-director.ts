@@ -36,6 +36,9 @@ const COLLECT_SOUND: Readonly<Record<CollectableKind, SoundId>> = {
   alienLaser: 'weapon-unlocked',
   present: 'player-collect-star',
   nickToken: 'token-pickup',
+  berserkerSupport: 'weapon-unlocked',
+  sentinelSupport: 'weapon-unlocked',
+  pirateSupport: 'weapon-unlocked',
 };
 
 /** A combo chime plays each time the combo reaches a multiple of this. */

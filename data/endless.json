@@ -57,7 +57,10 @@
     "starEnergy": { "rarity": 4, "consumable": true },
     "saveToken": { "rarity": 5 },
     "loadToken": { "rarity": 5 },
-    "alienLaser": { "rarity": 8 }
+    "alienLaser": { "rarity": 8 },
+    "berserkerSupport": { "rarity": 7 },
+    "sentinelSupport": { "rarity": 6 },
+    "pirateSupport": { "rarity": 5 }
   },
   "perks": {
     "choices": 3,

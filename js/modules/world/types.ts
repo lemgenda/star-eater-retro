@@ -16,6 +16,7 @@ import type {
   WeightedBossAttack,
 } from '../config/schemas.ts';
 import type { ComponentId, PerkId } from '../config/endless-schema.ts';
+import type { WingmanRole } from '../config/wingmen-schema.ts';
 import type { EventBus } from '../core/event-bus.ts';
 import type { Rng } from '../core/rng.ts';
 import type { Vec2 } from '../core/vec2.ts';
@@ -225,6 +226,29 @@ export interface PlayerShot {
   readonly vel: Vec2;
   life: number;
   readonly damage: number;
+  /** Fired by a wingman: it earns the player nothing. */
+  readonly wingman?: true;
+  dead: boolean;
+}
+
+/** A friendly ship of Survival, called by a pickup for a few seconds. */
+export interface WingmanState extends Body {
+  readonly id: EntityId;
+  readonly role: WingmanRole;
+  facing: number;
+  /** Seconds of play left. */
+  left: number;
+  /** Seconds until it is out of sight; 0 while it is on duty. */
+  leaving: number;
+  readonly health: HealthPool;
+  /** Charge of the laser, 0 to 1. */
+  energy: number;
+  /** Seconds the laser stays locked. */
+  overheated: number;
+  shotCooldown: number;
+  ionCooldown: number;
+  retreating: boolean;
+  laser: NoseBeamSegmentState | null;
   dead: boolean;
 }
 
@@ -636,6 +660,7 @@ export interface World {
   purpleWaves: PurpleWave[];
   playerShots: PlayerShot[];
   bosses: BossState[];
+  wingmen: WingmanState[];
   /** Which of a pair of mini bosses takes the damage; null without a pair. */
   target: BossTarget | null;
   director: DirectorState;

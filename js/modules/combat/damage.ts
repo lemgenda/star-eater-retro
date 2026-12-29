@@ -3,7 +3,7 @@ import { fromAngle, normalize, sub, add, scale, type Vec2 } from '../core/vec2.t
 import { takeDamage } from '../endless/endless-damage.ts';
 import { enemyPoints } from '../endless/kill-points.ts';
 import { onEndlessKill } from '../endless/endless-kills.ts';
-import { enemiesReturn } from '../endless/mission-flow.ts';
+import { countMissionKill, enemiesReturn } from '../endless/mission-flow.ts';
 import { addScore, breakCombo, paid } from '../progression/scoring.ts';
 import { isTarget } from '../bosses/boss-target.ts';
 import { clampToArena } from '../world/arena.ts';
@@ -51,23 +51,27 @@ function knockEnemy(world: World, enemy: EnemyState, from: Vec2, dist: number): 
   enemy.pos = clampToArena(world.config.rules, add(enemy.pos, scale(dir, dist)), enemy.def.size / 2).pos;
 }
 
-export function killEnemy(world: World, enemy: EnemyState, cause: KillCause): void {
+export function killEnemy(world: World, enemy: EnemyState, cause: KillCause | 'wingman'): void {
   if (enemy.dead) return;
   enemy.dead = true;
+  const own = cause !== 'wingman';
   const s = world.config.rules.scoring;
   const base = Math.round(enemyPoints(world, enemy.def) * enemy.pointsScale);
-  const points = paid(world, base + (cause === 'starPower' ? s.starPowerKillBonus : 0));
+  const points = !own ? 0 : paid(world, base + (cause === 'starPower' ? s.starPowerKillBonus : 0));
   addScore(world, points);
   world.run.levelKillPoints += points;
   world.events.enqueue('enemy:killed', { id: enemy.id, type: enemy.def.id, points, cause, pos: { ...enemy.pos } });
-  if (world.run.mode === 'endless') onEndlessKill(world, enemy);
+  if (world.run.mode === 'endless') {
+    if (own) onEndlessKill(world, enemy);
+    else countMissionKill(world, enemy);
+  }
   if (enemy.returns && enemiesReturn(world)) {
     world.director.queue.push({ type: enemy.def.id, delay: world.config.rules.levelFlow.respawnDelay });
   }
 }
 
 /** Apply `hits` damage to an enemy; returns true when it dies. */
-export function damageEnemy(world: World, enemy: EnemyState, hits: number, cause: KillCause): boolean {
+export function damageEnemy(world: World, enemy: EnemyState, hits: number, cause: KillCause | 'wingman'): boolean {
   enemy.hp -= hits;
   if (enemy.hp <= 0) {
     killEnemy(world, enemy, cause);

@@ -12,6 +12,7 @@ import type { HeadStart } from '../config/mini-boss-schema.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import type { ChosenAttack, EntityId, FlowPhase, Mission, NoseBeamStatus, PowerStatus, ProjectileKind } from './types.ts';
 
+import type { WingmanRole } from '../config/wingmen-schema.ts';
 import type { KillCause } from '../../../shared/stats-contract.ts';
 export type PowerUpId = 'shield' | 'ionPulse' | 'starPower' | 'radar';
 export type HitSource = 'contact' | 'projectile' | 'beam' | 'hazard' | 'boss';
@@ -40,7 +41,8 @@ export interface GameEvents {
     id: EntityId;
     type: EnemyTypeId;
     points: number;
-    cause: KillCause;
+    /** `wingman`: it counts for the mission, not for the player. */
+    cause: KillCause | 'wingman';
     pos: Vec2;
   };
   'enemy:attackStarted': { id: EntityId; kind: ChosenAttack };
@@ -96,6 +98,11 @@ export interface GameEvents {
   'boss:vulnerable': { boss: BossId; duration: number };
   /** `last`: no other boss of the level is left. */
   'boss:defeated': { boss: BossId; skill: BossAttackId | null; reward: RewardId | null; score: number; pos: Vec2; size: number; last: boolean };
+  'wingmen:arrived': { role: WingmanRole; count: number; seconds: number };
+  'wingmen:left': { role: WingmanRole };
+  'wingman:fired': { pos: Vec2; angle: number };
+  'wingman:pulse': { pos: Vec2; radius: number };
+  'wingman:destroyed': { role: WingmanRole; pos: Vec2 };
   'warp:countdown': { seconds: number };
   'score:changed': { score: number; delta: number };
   'combo:changed': { combo: number };

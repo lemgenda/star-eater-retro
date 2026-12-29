@@ -64,7 +64,7 @@ function fire(world: World): void {
 /** Whether a shot may leave this tick. */
 function canFire(world: World): boolean {
   const a = world.run.arsenal;
-  const live = world.playerShots.reduce((n, s) => n + (s.dead ? 0 : 1), 0);
+  const live = world.playerShots.reduce((n, s) => n + (s.dead || s.wingman === true ? 0 : 1), 0);
   const volleySize = firingMounts(world).length;
   return (
     a.blaster &&
@@ -82,7 +82,7 @@ function outside(world: World, shot: PlayerShot): boolean {
 }
 
 function reportHit(world: World, shot: PlayerShot, target: GameEvents['shot:hit']['target']): void {
-  world.run.pilot.log.hits += 1;
+  if (shot.wingman !== true) world.run.pilot.log.hits += 1;
   world.events.enqueue('shot:hit', { target, pos: { ...shot.pos }, heading: Math.atan2(shot.vel.y, shot.vel.x) });
 }
 
@@ -92,7 +92,7 @@ function hit(world: World, shot: PlayerShot): void {
   for (const enemy of world.enemies) {
     if (enemy.dead || enemy.spawning > 0) continue;
     if (distance(enemy.pos, shot.pos) > r + enemy.def.size * 0.4) continue;
-    damageEnemy(world, enemy, shot.damage, 'starBlaster');
+    damageEnemy(world, enemy, shot.damage, shot.wingman === true ? 'wingman' : 'starBlaster');
     shot.dead = true;
     reportHit(world, shot, 'enemy');
     return;

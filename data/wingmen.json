@@ -1,0 +1,15 @@
+{
+  "roles": {
+    "berserker": { "count": 2, "seconds": 20, "allWeapons": true, "caution": 0.25 },
+    "sentinel": { "count": 2, "seconds": 20, "allWeapons": false, "caution": 0 },
+    "pirate": { "count": 1, "seconds": 40, "allWeapons": false, "caution": 1 }
+  },
+  "ship": { "healthShare": 0.5, "speed": 320, "steering": 7, "leaveSeconds": 1.2 },
+  "blaster": { "damageShare": 0.5, "intervalFactor": 1.5, "arc": 0.2 },
+  "laser": { "damageShare": 0.5, "seconds": 3, "rechargeSeconds": 4, "overheatChance": 0.3, "overheatSeconds": 6 },
+  "ionPulse": { "damageShare": 0.5, "radiusShare": 0.6, "cooldown": 10 },
+  "retreat": { "belowShield": 0.1, "shieldPerSecond": 0.2, "distance": 340 },
+  "guard": { "distance": 62, "watch": 420 },
+  "escort": { "distance": 110 },
+  "defend": { "range": 230 }
+}

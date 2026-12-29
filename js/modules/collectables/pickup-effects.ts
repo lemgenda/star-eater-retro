@@ -16,6 +16,8 @@ import { cancelAttack } from '../enemies/attacks.ts';
 import { addEnergy, growEnergy, isEnergyFull } from '../weapons/energy-cell.ts';
 import { addBullets, equipBlaster, growMagazine, isMagazineFull } from '../weapons/magazine.ts';
 import { startPurpleWave } from './purple-wave.ts';
+import type { WingmanRole } from '../config/wingmen-schema.ts';
+import { callWingmen } from '../wingmen/call-wingmen.ts';
 import type { CollectableState, HealthPool, World } from '../world/types.ts';
 
 export interface PickupEffect {
@@ -74,6 +76,17 @@ function capacity(id: 'ammoMagazine' | 'energyCell', campaign: (world: World) =>
     apply: (world) => {
       if (world.run.mode === 'endless') raiseComponent(world, id);
       else campaign(world);
+      return 0;
+    },
+  };
+}
+
+/** Calls wingmen; the spawn rules let one team fly at a time. */
+function wingmen(role: WingmanRole): PickupEffect {
+  return {
+    combo: false,
+    apply: (world) => {
+      callWingmen(world, role);
       return 0;
     },
   };
@@ -235,6 +248,9 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
       return 0;
     },
   },
+  berserkerSupport: wingmen('berserker'),
+  sentinelSupport: wingmen('sentinel'),
+  pirateSupport: wingmen('pirate'),
   /** The score of Santa Adventure: one point each. */
   present: { combo: false, apply: () => 1 },
   /** One a run: the account holds a single nickname token. */

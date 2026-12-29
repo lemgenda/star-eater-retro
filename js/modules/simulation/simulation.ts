@@ -1,4 +1,5 @@
 /** Simulation orchestrator: ordered systems, assist time scale, event flush. */
+import { wingmanSystem } from '../wingmen/wingman-system.ts';
 import { bossSystem } from '../bosses/boss-system.ts';
 import { bossTargetSystem } from '../bosses/boss-target.ts';
 import { collectableSystem } from '../collectables/collectable-system.ts';
@@ -45,6 +46,7 @@ const SYSTEMS: readonly System[] = [
   bossSystem,
   projectileSystem,
   noseBeamSystem,
+  wingmanSystem,
   // Pulse interactions must resolve after enemy/projectile motion and before contacts.
   powerupSystem,
   collisionSystem,

@@ -255,6 +255,7 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
     purpleWaves: [],
     playerShots: [],
     bosses: [],
+    wingmen: [],
     target: null,
     director: {
       maxTokens: 1,
@@ -311,5 +312,6 @@ export function sweepDead(world: World): void {
   compact(world.eyes);
   compact(world.playerShots);
   compact(world.bosses);
+  compact(world.wingmen);
 }
 

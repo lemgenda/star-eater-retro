@@ -138,6 +138,10 @@ export const endlessFileSchema = z.object({
     loadToken: endlessItem,
     /** The beam's one-time unlock (spec 20.5); eligible from its Structural Integrity level. */
     alienLaser: endlessItem,
+    /** Wingmen (data/wingmen.json). */
+    berserkerSupport: endlessItem,
+    sentinelSupport: endlessItem,
+    pirateSupport: endlessItem,
   }),
   perks: z.object({
     choices: z.int().min(1),

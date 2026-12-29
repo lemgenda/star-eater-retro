@@ -1,7 +1,7 @@
 /** Scripted test bot (fairness invariant F11): collects stars, dodges threats. */
 import { distPointSegment, distance, type Vec2 } from '../../js/modules/core/vec2.ts';
 import { beamEnd, isBeamLive, isHazardLive } from '../../js/modules/combat/spawn.ts';
-import { shapeHits } from '../../js/modules/combat/collision-system.ts';
+import { shapeHits } from '../../js/modules/combat/shape-hits.ts';
 import { beamStats } from '../../js/modules/weapons/weapon-stats.ts';
 import { clamp, wrapAngle } from '../../js/modules/core/math.ts';
 import type { BeamState, BossState, HazardShape, InputSnapshot, World } from '../../js/modules/world/types.ts';
