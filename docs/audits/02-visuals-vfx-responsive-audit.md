@@ -25,6 +25,9 @@ open stands only in the [checklist](checklist.md).
 - The game at 1280 x 720 in three styles: a scene with one of everything, the
   levels 5, 11, 15, 30, 45 and 60. The right column at seven sizes.
 - The turn notice at 390 x 844 in three styles, with contrast.
+- The four sandbox pages at 1366 x 900 and 844 x 390: every group in a picture,
+  sizes, contrast. All 84 settings of the workbench worked by a script: each one
+  answers, 13 buttons do too, no page error.
 
 ## Found
 
@@ -49,6 +52,26 @@ open stands only in the [checklist](checklist.md).
 - [x] **V6. "Play sideways" could not be read in Futuristic:** dark words on a
       dark plate, contrast 1.53. The button "Continue" for untested devices had
       the same fault. Fixed in v0.128.16; the gate checks both notices.
+- [ ] **V7. The sandbox looks like four programs.** Four pages with four
+      stylesheets, six heights of buttons (17 to 48 px), text sizes
+      from 10 px and only one page that links to all the others. The difficulty
+      and sound pages have no way back.
+- [ ] **V8. Workbench: groups by history, not by task.** Eleven groups. "Ship,
+      Colours & Flight" mixes looks and physics, "Showcase & Bots" holds 23
+      controls and the links to the other pages, the 15 upgrades stand at the
+      very end. Two groups are open at the start, later only one can be. "Reset
+      above" points to another group.
+- [ ] **V9. Controls without effect stay on show.** The source of the shield and
+      the settings of the ship sheet work in Futuristic only; rank, score, lives
+      and mission only while the HUD is on, and lives only in the campaign.
+- [ ] **V10. Start points do not follow the style.** The list "Mount geometry
+      style" stands apart from "Visual Style", so the ship can fire from the
+      points of another style. No harm today: all three have the same points.
+- [ ] **V11. Small faults of the workbench.** Score, lives and stars show no
+      number; the 24 settings of bots, obstacles and HUD are forgotten when the
+      page loads again; 74 of 123 controls are lower than 24 px; white on blue
+      has too little contrast on the main button; lists show inner names
+      (`rammer.teal`); questions open windows of the browser.
 
 Suspected and cleared:
 

@@ -109,12 +109,17 @@ Found:
 - [x] **V4.** The gauges stood 70 px too high, on the record of the best player
 - [x] **V5.** A record holder with twelve letters left the screen in Retro
 - [x] **V6.** Dark words on a dark button in the two notices of Futuristic
+- [ ] **V7.** The sandbox looks like four programs, without links between them
+- [ ] **V8.** Workbench: eleven groups by history, not by task
+- [ ] **V9.** Controls without effect in the style on show
+- [ ] **V10.** Start points of shots do not follow the style
+- [ ] **V11.** Small faults: missing numbers, forgotten settings, small targets
 
 ### Sandbox (owner, 2026-12-29)
 
 The four pages: workbench, showroom, Survival difficulty, sounds.
 
-- [ ] Audit of every tab and every control: what it does, whether it works,
+- [x] Audit of every tab and every control: what it does, whether it works,
       double or useless ones, names, order, keyboard, contrast
 - [ ] Tabs grouped in a sensible order, on every page the same way
 - [ ] One design for all controls: sliders with their number, switches, colours,

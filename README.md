@@ -40,6 +40,19 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.128.17] - 2026-12-29
+
+#### Features & Architecture (v0.128.17)
+
+- **[FEAT] Docs: Audit of the Sandbox Pages**
+  (`docs/audits/02-visuals-vfx-responsive-audit.md`)
+  - **Mechanism**: all four pages measured and photographed at two sizes; a
+    script worked the 84 settings and 13 buttons of the workbench.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: five findings, V7 to V11, open until the owner
+    approves the new design.
+  - **Status**: `ACTIVE`
+
 ### [v0.128.16] - 2026-12-29
 
 #### Features & Architecture (v0.128.16)
