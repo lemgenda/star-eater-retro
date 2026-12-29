@@ -1189,11 +1189,10 @@ before each step.
 - [ ] **D4. Proof that the site belongs to the app:** the file
       `.well-known/assetlinks.json` in the build, with the key the store signs
       with. It needs the game at the root of its address.
-      **Blocked by the host** (measured 2026-12-29): the server answers 403 for
-      every name that starts with a dot, except `.well-known/acme-challenge` and
-      `.well-known/pki-validation`. The rule is not in our `.htaccess`. The host
-      has to free `/.well-known/assetlinks.json` before the app is published;
-      without it the app shows the bar of the browser.
+      Names that start with a dot answer 403 (measured 2026-12-29), most likely
+      because the folder does not exist yet: the server then takes `.well-known`
+      for a file, and the `.htaccess` of the main site refuses files that start
+      with a dot. A test file in the folder has to prove it.
 - [ ] **D5. The app itself**, made from the web manifest, with its signing key
       kept by the owner outside the repository. A check on the owner's phone:
       sideways, full screen, sound, sign-in, saves.
