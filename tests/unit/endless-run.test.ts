@@ -156,7 +156,9 @@ describe('what a run starts with', () => {
     expect(blasterStats(next).range).toBeGreaterThan(blasterStats(newWorld({ mode: 'endless' })).range);
     // The campaign counts the uses but flies the ship everybody has.
     const again = newWorld({ mode: 'campaign', hangar: hangarForRun(s) });
-    expect(again.run.components).toEqual(noComponents());
+    // It carries the level of the magazine only to count on from it.
+    expect(again.run.components).toEqual({ ...noComponents(), ammoMagazine: survival.run.components.ammoMagazine });
+    expect(again.run.arsenal.capacity).toBe(0);
     expect(again.run.arsenal.alienLaser).toBe(false);
     expect(blasterStats(again).range).toBe(blasterStats(newWorld({ mode: 'campaign' })).range);
   });
