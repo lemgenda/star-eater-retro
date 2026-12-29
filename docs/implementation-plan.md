@@ -1270,7 +1270,8 @@ Every single task and its state: [checklist](audits/checklist.md).
 - [ ] **S3. Sound** (`03-audio-sfx-music-audit.md`). Every change of theme,
       loops, 20 % and 50 % for new players, 5 % in the pause, first press,
       a sound for each weapon, boss attack and button, no sound left hanging.
-      2026-12-29: all read, no error found, one question to the owner.
+      2026-12-29: all read, no error found; the music of mini bosses builds
+      up now (owner, v0.128.13).
 - [ ] **S5. Tests** (`05-test-coverage-qa-audit.md`). Coverage is 94.2 % of
       lines. Files without unit tests run only in the browser gate or not at
       all (`tester-desk.ts`, `tester-api.ts`, `santa-door.ts`, `santa-api.ts`,

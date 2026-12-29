@@ -42,12 +42,12 @@ after a lost run, `victory` after the last level and with the high scores.
   `tests/dom/feedback-map.test.ts`, which refuses any other.
 - **Hidden page:** the whole sound engine stops, so nothing goes on alone.
 
-## Question to the owner
+## Decided by the owner
 
-- **Q1. Mini bosses play the calmest layer of the boss music.** The music grows
-  with the phase of a boss, and mini bosses have no phases. It could grow as
-  their hull shrinks or as they fall. Nothing is wrong today, so nothing was
-  changed.
+- [x] **Q1. Mini bosses played only the calmest layer of the boss music.** It
+      grows with the phase of a boss, and mini bosses have no phases. Decided on
+      2026-12-29: it builds up as they lose their hull together. Built in
+      v0.128.13.
 
 ## Still open
 

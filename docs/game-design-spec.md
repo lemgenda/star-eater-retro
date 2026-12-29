@@ -1442,6 +1442,8 @@ recording (since v0.89.2). The music is the same in every style.
   Campaign level, or the kills, waves or seconds of a mission. Every level
   starts calm.
 - **Boss phases do the same:** phase 2 adds layer 2 and phase 3 adds layer 3.
+- **Mini bosses have no phases** (owner, 2026-12-29): the layers join when they
+  have lost 30 % and 65 % of their hull together (`buildUp`).
 - **Changes are smooth** (owner, 2026-12-28): from one piece to another, the
   new one starts on the next beat while the last one plays on for 1.2 s and
   fades (`crossfade`). So it is between start screen, level, boss, pause, high
@@ -1449,7 +1451,7 @@ recording (since v0.89.2). The music is the same in every style.
 - **Several bosses take turns** (owner, 2026-12-28): the first one named opens;
   the next theme follows after 30 s (`bossTurn`), or when the boss of the theme
   falls, and waits for a new bar. Each theme is as intense as the phase of its
-  own boss.
+  own boss, or for mini bosses as the hull lost by all.
 - New layers come in at the next bar, so they fall on the beat.
 - The level or Survival theme loops without stopping, across levels and
   deaths, until a boss arrives, and returns after the boss is defeated.

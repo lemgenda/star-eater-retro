@@ -40,6 +40,23 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.128.13] - 2026-12-29
+
+#### Features & Architecture (v0.128.13)
+
+- **[FEAT] Audio: The Music of Mini Bosses Builds Up**
+  (`js/modules/audio/level-music.ts`)
+  - **Mechanism**: mini bosses have no phases, so their theme stayed on its
+    calmest layer. `LevelMusic` now passes the share of hull they have lost
+    together to `levelIntensity`. The hull of a fallen one counts as lost.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: the steps are those of a level, 30 % and 65 %
+    (`buildUp` in `data/music.json`), in Campaign and Survival. Big bosses
+    still follow their phases. Test: `tests/unit/level-music.test.ts`,
+    "builds up as mini bosses lose their hull together, for they have no
+    phases".
+  - **Status**: `ACTIVE`
+
 ### [v0.128.12] - 2026-12-29
 
 #### Features & Architecture (v0.128.12)

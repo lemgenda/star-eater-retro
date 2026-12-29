@@ -1,13 +1,16 @@
 /**
  * The music follows the level while it is played. A level without bosses
  * builds up: layers join as its goal comes closer. Against bosses the phase
- * of a boss sets the intensity of its theme, and several bosses take turns:
- * the next theme comes in smoothly after a while, or when a boss falls.
+ * of a boss sets the intensity of its theme; mini bosses have no phases, so
+ * the hull they have lost together does. Several bosses take turns: the next
+ * theme comes in smoothly after a while, or when a boss falls.
  */
 import { levelProgress } from '../endless/mission-flow.ts';
 import type { BossState, World } from '../world/types.ts';
 import type { AudioPort } from './audio-port.ts';
 import { bossTurn, levelIntensity } from './music/score.ts';
+
+const hullOf = (bosses: readonly BossState[]): number => bosses.reduce((sum, boss) => sum + Math.max(0, boss.hp), 0);
 
 type Music = Pick<AudioPort, 'playMusic' | 'setMusicIntensity'>;
 
@@ -19,6 +22,8 @@ export class LevelMusic {
   /** The boss whose theme plays, and since when (world time). */
   #lead: BossState | null = null;
   #since = 0;
+  /** The hull of all bosses of the level at its start. */
+  #hull = 0;
 
   constructor(audio: Music) {
     this.#audio = audio;
@@ -47,6 +52,7 @@ export class LevelMusic {
     // The opening theme comes with the arrival (audio-director.ts).
     this.#lead = world.bosses[0] ?? null;
     this.#since = world.time;
+    this.#hull = world.bosses.reduce((sum, boss) => sum + boss.maxHp, 0);
   }
 
   #bosses(world: World): void {
@@ -59,7 +65,8 @@ export class LevelMusic {
       const next = [...world.bosses.slice(place + 1), ...world.bosses.slice(0, place)].find((boss) => !boss.defeated);
       if (next !== undefined) this.#turn(next, world.time);
     }
-    this.#say((this.#lead ?? lead).phase - 1);
+    const now = this.#lead ?? lead;
+    this.#say(now.skill === null ? now.phase - 1 : levelIntensity(1 - hullOf(world.bosses) / this.#hull));
   }
 
   #turn(boss: BossState, time: number): void {
