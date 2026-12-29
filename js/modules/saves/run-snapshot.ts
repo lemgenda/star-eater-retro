@@ -10,7 +10,7 @@ import * as z from 'zod';
 import { planFirstLevel } from '../endless/adaptive-level.ts';
 import { MASTERY_COUNTERS, type MasteryCounter, type TokenPurse } from '../../../shared/progress-contract.ts';
 import { COMPONENT_IDS, FIELD_MISSION_IDS, PERK_IDS } from '../config/endless-schema.ts';
-import { componentsFromValues, fitComponents, noComponents, type ComponentLevels } from '../endless/components.ts';
+import { componentsFromHangar, componentsFromValues, fitComponents, noComponents, type ComponentLevels } from '../endless/components.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import { missionChoice, type MissionChoice } from '../endless/missions.ts';
 import { shipUpgradesOf } from '../combat/health-pool.ts';
@@ -257,6 +257,7 @@ export function restoreRun(config: GameConfig, snap: RunSnapshot, opts: RestoreO
   run.unlocks = new Set(snap.unlocks);
   run.perks = { ...snap.perks };
   run.components = snap.components === undefined ? migrateComponents(config, snap) : { ...run.components, ...clampLevels(config, snap.components) };
+  if (mode === 'campaign') run.components.ammoMagazine = Math.max(run.components.ammoMagazine, componentsFromHangar(config.endless, opts.hangar).ammoMagazine);
   run.streak = snap.streak;
   run.pilot.form = snap.form ?? config.difficulty.pilot.start;
   run.purpleDue = snap.purpleDue;

@@ -9,7 +9,7 @@ import { TOKEN_MAX, type TokenKind } from '../../../shared/progress-contract.ts'
 import type { CollectableKind } from '../config/schemas.ts';
 import { damageBoss } from '../combat/damage.ts';
 import { canRepairHull, canUpgradeHull, canUpgradeShield, repairHull, upgradeHull, upgradeShield } from '../combat/health-pool.ts';
-import { raiseComponent } from '../endless/components.ts';
+import { countCampaignMagazine, raiseComponent } from '../endless/components.ts';
 import { supplyAmount } from '../endless/supplies.ts';
 import type { ComponentId } from '../config/endless-schema.ts';
 import { cancelAttack } from '../enemies/attacks.ts';
@@ -169,7 +169,10 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
       return 0;
     },
   },
-  ammoStorage: capacity('ammoMagazine', growMagazine),
+  ammoStorage: capacity('ammoMagazine', (world) => {
+    growMagazine(world);
+    countCampaignMagazine(world);
+  }),
   bulletPack: {
     combo: false,
     useful: magazineHasRoom,
