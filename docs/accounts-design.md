@@ -866,7 +866,10 @@ entry, like the Survival evolution.
   `shared/pilot-contract.ts`. A new pilot is drawn from
   `data/pilot-traits.json` and kept as words (`pilots.words`), so it stays the
   same person in every style; one a day (UTC). The player sends only the
-  style, which must be within the tier.
+  style, which must be within the tier. With `profiles.portrait_about` at 1
+  (v0.118.0, off by default) the age group and gender of the profile take the
+  place of the drawn ones, and the pilot is a human, a cyborg or an alien. While
+  one of them is missing, three in four pilots are robots or aliens (`race`).
   - One claim per player (`busy_until`, 60 s) lets one picture be made at a
     time. The day's neurons are taken off before the model is asked and are not
     given back; the try is counted only when the picture is stored.

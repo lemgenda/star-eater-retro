@@ -7,7 +7,7 @@
 import { canUseStyle } from '../../../../shared/accounts-contract.ts';
 import { PORTRAIT_PX, portraitRequestSchema, type PilotStatus } from '../../../../shared/pilot-contract.ts';
 import type { VisualStyleId } from '../../../../shared/visual-styles.ts';
-import { drawPilot, portraitPrompt } from '../accounts/pilot-words.ts';
+import { drawPilot, portraitPrompt, type PilotAbout } from '../accounts/pilot-words.ts';
 import {
   claimStudio,
   getPilot,
@@ -20,6 +20,7 @@ import {
   storePilot,
   type Pilot,
 } from '../accounts/pilots.ts';
+import { getProfileRow } from '../accounts/profiles.ts';
 import { tokensOf } from '../accounts/tokens.ts';
 import type { PilotStudio } from '../env.ts';
 import { HttpError, json } from '../services/http.ts';
@@ -62,7 +63,7 @@ async function clearOld(studio: PilotStudio, userId: string, pictureId: string):
 
 interface Order {
   /** The pilot to paint; throws when the player may not have it. */
-  readonly choose: (record: Awaited<ReturnType<typeof getPilot>>, style: VisualStyleId) => Pilot | null;
+  readonly choose: (record: Awaited<ReturnType<typeof getPilot>>, style: VisualStyleId, userId: string) => Pilot | null | Promise<Pilot | null>;
   readonly isNew: boolean;
 }
 
@@ -77,7 +78,7 @@ async function order(ctx: AuthContext, { choose, isNew }: Order): Promise<Respon
   const claim = await claimStudio(db, user.id, now);
   if (claim === null) throw new HttpError(409, 'conflict', 'A picture is being made');
   try {
-    const pilot = choose(await getPilot(db, user.id, now), style);
+    const pilot = await choose(await getPilot(db, user.id, now), style, user.id);
     if (pilot !== null) {
       if (!(await spendNeurons(db, now))) throw new HttpError(503, 'unavailable', 'No pictures left today', secondsToNextDay(now));
       const pictureId = ctx.deps.uuid();
@@ -97,13 +98,19 @@ async function order(ctx: AuthContext, { choose, isNew }: Order): Promise<Respon
   return json(await statusOf(ctx, user.id));
 }
 
+/** Age group and gender for the picture, only while the player wants them in it. */
+async function aboutOf(ctx: AuthContext, userId: string): Promise<PilotAbout | undefined> {
+  const row = await getProfileRow(ctx.deps.db, userId);
+  return row?.portrait_about === 1 ? { ageGroup: row.age_group, gender: row.gender } : undefined;
+}
+
 /** POST /me/avatar: a new pilot, drawn by lot, in the style on show, for a Pilot Change Token. */
 export function newPilot(ctx: AuthContext): Promise<Response> {
   return order(ctx, {
     isNew: true,
-    choose: ({ left }) => {
+    choose: async ({ left }, _style, userId) => {
       if (left === 0) throw new HttpError(429, 'rateLimited', 'No new pilots left today', secondsToNextDay(ctx.deps.now()));
-      return { id: ctx.deps.uuid(), words: drawPilot(ctx.deps.seed()) };
+      return { id: ctx.deps.uuid(), words: drawPilot(ctx.deps.seed(), await aboutOf(ctx, userId)) };
     },
   });
 }

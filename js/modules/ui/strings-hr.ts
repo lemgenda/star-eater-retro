@@ -840,6 +840,8 @@ export const stringsHr = {
   'profile.notGiven': 'Nije navedeno',
   'profile.aboutHint': 'Oboje je neobavezno, za igrače od najmanje 18 godina.',
   'profile.showAbout': 'Prikaži dobnu skupinu i rod na mom javnom profilu',
+  'profile.portraitAbout': 'Nacrtaj mog novog pilota prema mojoj dobnoj skupini i rodu',
+  'profile.portraitHint': 'Vrijedi od sljedećeg novog pilota. Bez toga, ili ako jedno od toga nedostaje, tvoj je pilot većinom robot ili izvanzemaljac.',
   'profile.save': 'Spremi profil',
   'profile.saved': 'Profil je spremljen.',
   'profile.meta': '{tier}, igra od {date}',

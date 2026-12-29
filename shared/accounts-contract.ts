@@ -271,6 +271,8 @@ export const profileSchema = z.object({
   ageGroup: ageGroupSchema.default(null),
   gender: genderSchema.default(null),
   showAbout: z.boolean().default(false),
+  /** Whether a new pilot portrait takes them. */
+  portraitAbout: z.boolean().default(false),
 });
 
 /** PATCH /me/profile: any subset of the editable fields. */
@@ -295,6 +297,7 @@ export const profileUpdateSchema = z
     ageGroup: ageGroupSchema,
     gender: genderSchema,
     showAbout: z.boolean(),
+    portraitAbout: z.boolean(),
   })
   .partial()
   .refine((v) => Object.keys(v).length > 0, 'Nothing to change');

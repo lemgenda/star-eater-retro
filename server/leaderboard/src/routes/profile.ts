@@ -83,6 +83,7 @@ export async function getProfile(ctx: AuthContext): Promise<Response> {
     ageGroup: row.age_group,
     gender: row.gender,
     showAbout: row.show_about === 1,
+    portraitAbout: row.portrait_about === 1,
   };
   return json(profile);
 }

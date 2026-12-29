@@ -329,11 +329,13 @@ describe('ProfileDialog', () => {
     expect([age.value, gender.value, byId('profile-show-about', HTMLInputElement).checked]).toEqual(['', '', false]);
     age.value = '35-44';
     gender.value = 'non-binary';
+    expect(byId('profile-portrait-about', HTMLInputElement).checked).toBe(false);
+    byId('profile-portrait-about', HTMLInputElement).checked = true;
     submit('profile-form');
     await vi.waitFor(() => {
       expect(byId('profile-error', HTMLElement).dataset['ok']).toBe('true');
     });
-    expect(backend.sent('PATCH', '/me/profile')[0]?.body).toMatchObject({ ageGroup: '35-44', gender: 'non-binary', showAbout: false });
+    expect(backend.sent('PATCH', '/me/profile')[0]?.body).toMatchObject({ ageGroup: '35-44', gender: 'non-binary', showAbout: false, portraitAbout: true });
     expect([age.value, gender.value]).toEqual(['35-44', 'non-binary']);
   });
 
