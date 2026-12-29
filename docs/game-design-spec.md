@@ -1188,6 +1188,36 @@ Fixed rules fly them (`js/modules/wingmen/wingman-pilots.ts`). A model can hold
 the same controls in the training (`docs/training-bridge.md`); the website keeps
 the rules until a model beats them and the owner decides to ship its runtime.
 
+### 13.6 LemNet
+
+Rounds against a fleet that the Admiral buys and commands (owner,
+2026-12-29). The numbers are in `data/lemnet.json`, the code is in
+`js/modules/lemnet/`. The mode is not yet on the start screen.
+
+- **Player:** the ship of Survival with its pools and upgrades. There are no
+  perks, no checkpoint and no continue. A round is won when the whole fleet
+  is destroyed, or every boss of it.
+- **Units** are as strong in every round as at the start of Survival, and
+  destroyed ships do not come back, so a price stays true. Only the budget
+  grows.
+- **Budget:** three teal Rammers (3.4) in round 1, one more (1.13) each round,
+  at most 60. What is left over is lost. An enemy costs its threat (13.3); the
+  price of a boss was measured in test flights against ships of known price.
+- **Limits:** 10 ships on the field at once, the others follow; 5 attack
+  at the same time. One big boss, or up to 5 different mini bosses, a round.
+- **Strategies:** Swarm, Crossfire, Hammer and anvil, Siege, Elite strike,
+  Ambush and Flagship. The Admiral prefers those that took the most off this
+  player. Ambush holds half of its ships back until the player has used the
+  Shield, or for 25 s.
+- **In the fight** the Admiral gives orders every 0.25 s: where each unit flies
+  and whether it holds fire, and which attack a boss uses next. It watches
+  course, turns, favourite area and flight of the player, and gives up a
+  tactic that takes nothing off it for 6 s. Near a player with Star Power
+  ships fall back without firing; from 300 px on they go on fighting.
+- **Fairness:** warnings, cooldowns, speeds and damage stay those of the unit.
+  A boss flies only where its own movement allows and never uses an attack a
+  third time in a row (section 15).
+
 ## 14. Meta progression and persistence
 
 | Data          | Scope   | Contents                                       |
