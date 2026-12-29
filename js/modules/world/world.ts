@@ -158,7 +158,7 @@ function startingLives(config: GameConfig, assist: boolean): number {
 }
 
 /** An empty log of what the player did in a level. */
-export const newFlightLog = (): FlightLog => ({ shots: 0, hits: 0, beamTime: 0, beamOnTarget: 0, kills: 0, hullLost: 0 });
+export const newFlightLog = (): FlightLog => ({ shots: 0, hits: 0, beamTime: 0, beamOnTarget: 0, kills: 0, hullLost: 0, picked: 0, missed: 0 });
 
 export function createWorld(config: GameConfig, opts: NewRunOptions): World {
   const rng = new Rng(opts.seed);

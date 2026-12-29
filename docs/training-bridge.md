@@ -179,7 +179,9 @@ are fights with one to five mini bosses (`docs/game-design-spec.md`, Section
   boss, and any boss that is alone, stays at 1 + health. The same holds for the
   pairs of the campaign. Shapes and names stay, so version 1 and 2 models load.
 - The way on is the Azure Bombs; they hit the marked boss.
-- Results for Survival from before v0.124.0 cannot be compared with later ones.
+- Since v0.125.0 the useful items the pilot picks up count in its score, which
+  chooses the enemies of the next levels.
+- Results for Survival from before v0.125.0 cannot be compared with later ones.
 
 ## Mini Bosses (v0.123.0)
 

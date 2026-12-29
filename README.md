@@ -40,6 +40,24 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.125.0] - 2026-12-29
+
+#### Features & Architecture (v0.125.0)
+
+- **[FEAT] Endless: Useful Items in the Score of the Player**
+  (`js/modules/endless/pilot-score.ts`,
+  `js/modules/collectables/collectable-effects.ts`)
+  - **Mechanism**: `judgePickup` counts an item the ship can use as `picked` or,
+    when it vanishes, as `missed` in the `FlightLog`. `levelForm` adds the share
+    picked up. `useful` in `PICKUP_EFFECTS` says whether the ship can use a kind
+    now; a refused component, an Azure Bomb and what a clear sweeps in do not
+    count.
+  - **Control Planes**: "Useful items picked up" in `sandbox/difficulty.html`.
+  - **Invariants & Config**: `pilot.weights.pickups` 0.3 in
+    `data/difficulty.json`, from 0 to 2 for admins. Settings published before
+    this version read as 0, so they play as they did.
+  - **Status**: `ACTIVE`
+
 ### [v0.124.0] - 2026-12-29
 
 #### Features & Architecture (v0.124.0)

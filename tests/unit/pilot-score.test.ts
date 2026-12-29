@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { collect, spawnCollectable } from '../../js/modules/collectables/collectable-effects.ts';
+import { collectableSystem } from '../../js/modules/collectables/collectable-system.ts';
+import type { CollectableKind } from '../../js/modules/config/schemas.ts';
 import { levelForm, pilotScore, recordLevel } from '../../js/modules/endless/pilot-score.ts';
 import { takeDamage } from '../../js/modules/endless/endless-damage.ts';
 import { captureRun, restoreRun, runSnapshotSchema } from '../../js/modules/saves/run-snapshot.ts';
@@ -69,6 +72,41 @@ describe('score of the player', () => {
     expect(a.run.pilot).toEqual(b.run.pilot);
     expect(a.run.pilot.log.shots + (a.run.pilot.form === rules.start ? 0 : 1)).toBeGreaterThan(0);
     expect(a.run.pilot.log.hits).toBeLessThanOrEqual(a.run.pilot.log.shots);
+  });
+
+  it('counts the useful items picked up a little', () => {
+    const all = levelForm(rules, { ...GOOD, picked: 4 }) ?? 0;
+    const none = levelForm(rules, { ...GOOD, missed: 4 }) ?? 0;
+    expect(all).toBeCloseTo(1);
+    expect(all - none).toBeGreaterThan(0.1);
+    expect(all - none).toBeLessThan(0.2);
+  });
+
+  it('judges only items the ship can use', () => {
+    const world = newWorld({ mode: 'endless', invincible: true });
+    const pickedAndMissed = (kind: CollectableKind): [number, number] => {
+      world.run.pilot.log = newFlightLog();
+      collect(world, spawnCollectable(world, kind, world.player.pos));
+      const picked = world.run.pilot.log.picked;
+      spawnCollectable(world, kind, { x: 20, y: 20 }, { life: 0.01 });
+      collectableSystem.update(world, 0.02);
+      return [picked, world.run.pilot.log.missed];
+    };
+    world.run.arsenal.bullets = world.run.arsenal.capacity;
+    expect(pickedAndMissed('bullet')).toEqual([0, 0]);
+    expect(pickedAndMissed('weldingSet')).toEqual([0, 0]);
+    expect(pickedAndMissed('azureBomb')).toEqual([0, 0]);
+    world.run.arsenal.bullets = 0;
+    expect(pickedAndMissed('bullet')).toEqual([1, 1]);
+    expect(pickedAndMissed('greenStar')).toEqual([1, 1]);
+    world.run.components.armourPlating = config().endless.components.armourPlating.steps;
+    expect(pickedAndMissed('armourPlate')).toEqual([0, 0]);
+  });
+
+  it('does not count what the end of a level sweeps in', () => {
+    const world = newWorld({ mode: 'endless' });
+    collect(world, spawnCollectable(world, 'greenStar', world.player.pos), true);
+    expect(world.run.pilot.log.picked).toBe(0);
   });
 
   it('is not judged in the campaign', () => {

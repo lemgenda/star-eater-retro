@@ -455,6 +455,9 @@ export interface FlightLog {
   kills: number;
   /** Hull lost, in whole hulls. */
   hullLost: number;
+  /** Items the player could use: picked up, and vanished before that. */
+  picked: number;
+  missed: number;
 }
 
 interface PilotState {

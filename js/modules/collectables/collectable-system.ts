@@ -6,7 +6,7 @@ import { isHazardLive } from '../combat/spawn.ts';
 import { safePoint, type Keepout } from '../world/arena.ts';
 import { newSpawners } from '../world/world.ts';
 import type { System, World } from '../world/types.ts';
-import { collect, countOf, spawnCollectable } from './collectable-effects.ts';
+import { collect, countOf, judgePickup, spawnCollectable } from './collectable-effects.ts';
 import { updatePurpleWaves } from './purple-wave.ts';
 import { updateSpawnTable } from './spawn-table.ts';
 import { updateBlasterUnlock } from '../weapons/blaster-unlock.ts';
@@ -177,6 +177,7 @@ export const collectableSystem: System = {
       item.life -= dt;
       if (item.life <= 0) {
         item.dead = true;
+        judgePickup(world, item.kind, 'missed');
         world.events.enqueue('collectable:expired', { kind: item.kind });
       }
     }

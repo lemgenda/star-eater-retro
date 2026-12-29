@@ -1002,8 +1002,9 @@ marked one takes damage. Numbers: `survival` in `data/mini-bosses.json`.
   95, three from 140, four from 185, five from 230 (`counts`).
 - **Threat** of each boss with each skill (`threat`), measured on level 90 in 14
   fights each with a quick and a slow (0.25 s) test pilot that shoot and take
-  bombs with a new ship, which has no beam yet: 0.375 times the square root of the mean
-  damage taken, the scale that fits the big bosses flown in the same way.
+  bombs with a new ship, which has no beam yet: 0.375 times the square root of
+  the mean damage taken, the scale that fits the big bosses flown in the same
+  way.
 
 | Boss             | Skill            | Threat |
 | ---------------- | ---------------- | ------ |
@@ -1098,8 +1099,12 @@ The numbers are `data/difficulty.json`.
   with each phase, so all their shares except the hull are set by hand.
 - **Score of the player** runs from 0 to 1: how far the ship is upgraded, the
   levels cleared, and the form. Each cleared level moves the form by 0.4 toward
-  its own mark, made of kills against hull lost, accuracy and hull kept. The
-  accuracy of a beam is the share of its time on a target.
+  its own mark, made of kills against hull lost, accuracy, hull kept and useful
+  items picked up. The accuracy of a beam is the share of its time on a target.
+- **Useful items** count little (weight 0.3; owner, 2026-12-29; v0.125.0): the
+  share picked up before they vanish. An item the ship cannot use at that
+  moment, such as a bullet with a full magazine, does not count; nor does an
+  Azure Bomb, as shooting a boss is as good, nor what a clear sweeps in.
 - A run starts with a form of 0.5. Before the player has finished the campaign
   it starts at 0.25, so the first levels are easier (`pilot.newcomerStart`).
 - The form is saved with the run; an older save starts at 0.5. Campaign and

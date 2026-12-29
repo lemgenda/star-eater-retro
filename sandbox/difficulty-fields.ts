@@ -37,6 +37,7 @@ export const FIELD_GROUPS: readonly FieldGroup[] = [
       { key: 'pilot.weights.kills', label: 'Kills against damage taken' },
       { key: 'pilot.weights.accuracy', label: 'Accuracy' },
       { key: 'pilot.weights.hull', label: 'Hull kept' },
+      { key: 'pilot.weights.pickups', label: 'Useful items picked up', help: 'Items the ship cannot use, and bombs, do not count.' },
       { key: 'pilot.smoothing', label: 'How fast it follows the last level', help: 'Higher: one good or bad level counts for more.', percent: true },
     ],
   },
