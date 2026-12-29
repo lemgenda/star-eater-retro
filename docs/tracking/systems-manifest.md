@@ -211,6 +211,9 @@ hazards apply these per second.
   fifth level without a big boss: 80, 85, 95, 100, ... One at first, up to two
   from 95, three from 140, four from 185, five from 230, chosen by threat and
   score. No checkpoint, no perk; the next level starts with a reward.
+- **Wingmen** (`data/wingmen.json`, v0.131.0) come with three collectables: two
+  Berserkers or two Sentinels for 20 s, or one Pirate for 40 s. Their kills count
+  for the mission, not for the score, the upgrades or the statistics.
 
 ### 2.5 Hangar Profile
 
