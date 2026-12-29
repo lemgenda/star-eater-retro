@@ -52,7 +52,7 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
     room from the buttons, whose words could break anywhere.
   - **Remediation**: the slim scrollbar has a place of its own and the colour of
     the window, the column is at least as wide as its longest word, and words
-    stay whole.
+    stay whole. The pages of every window get the same scrollbar.
   - **Verification**: measured in Chromium with visible scrollbars, in the three
     styles, in English and Croatian: no word is cut or broken.
 

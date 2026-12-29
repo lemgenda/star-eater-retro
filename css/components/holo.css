@@ -154,6 +154,7 @@ body.readable-font .holo :is(p, li, label) {
   min-height: 0;
   padding: 10px 14px 4px;
   overflow: hidden auto;
+  scrollbar-width: thin;
   overflow-wrap: break-word;
 }
 
