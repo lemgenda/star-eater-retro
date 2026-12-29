@@ -72,6 +72,12 @@ describe('applications in Staff tools', () => {
     expect(hidden('staff-beta-mail')).toBe(true);
   });
 
+  it('writes the date once in Croatian, whose dates end with a full stop', async () => {
+    setLocale('hr');
+    await opened(new FakeBackend());
+    expect(text('staff-beta-from')).toBe('Prijava: 28. prosinca 2026. Hrvatska, emailovi: hrvatski.');
+  });
+
   it('accepts only after the question, and then shows age group and the email', async () => {
     const backend = new FakeBackend().on('POST', '/admin/beta/a1/decision', detail({ status: 'accepted', ageGroup: '25-34', gender: 'woman', mailed: true }));
     await opened(backend);

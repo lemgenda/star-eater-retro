@@ -3,13 +3,13 @@ import type { TesterTeam } from '../../../shared/tester-contract.ts';
 import { byId, make, setText } from './dom.ts';
 import type { HoloPages } from './holo/holo-pages.ts';
 import { getLocale, t } from './i18n.ts';
+import { formatNumber } from './numbers.ts';
 import { flownBy } from './staff-ships-view.ts';
 import { duration } from './stats-panel.ts';
 import { dateText } from './dates.ts';
 
 type Tester = TesterTeam['testers'][number];
 
-const count = (value: number): string => new Intl.NumberFormat(getLocale()).format(value);
 const mark = (skill: number | null): string => (skill === null ? t('team.unknown') : t('team.mark', { skill }));
 
 function facts(tester: Tester): readonly (readonly [string, string])[] {
@@ -19,9 +19,9 @@ function facts(tester: Tester): readonly (readonly [string, string])[] {
     [t('team.skill'), mark(tester.skill)],
     [t('team.claimed'), mark(tester.claimed)],
     [t('team.accuracy'), shots === 0 ? t('team.unknown') : new Intl.NumberFormat(getLocale(), { style: 'percent' }).format(Math.min(1, hits / shots))],
-    [t('team.bestLevel'), count(tester.bestLevel)],
-    [t('team.surveys'), count(tester.surveys)],
-    [t('team.reports'), count(tester.reports)],
+    [t('team.bestLevel'), formatNumber(tester.bestLevel)],
+    [t('team.surveys'), formatNumber(tester.surveys)],
+    [t('team.reports'), formatNumber(tester.reports)],
     [t('testShip.flownHeading'), flownBy(tester)],
   ];
 }

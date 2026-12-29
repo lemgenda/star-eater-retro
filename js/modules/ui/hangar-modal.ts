@@ -10,7 +10,8 @@ import { masteryRank, masteryValue } from '../mastery/mastery-curve.ts';
 import { masteryTracks, milestonesFor, type MasteryTrackRef, type MilestoneRef } from '../mastery/mastery-tracks.ts';
 import type { HangarSnapshot } from '../world/types.ts';
 import { byId, make, setText } from './dom.ts';
-import { dataLabel, formatNumber, progressText, statText } from './hangar-numbers.ts';
+import { dataLabel, progressText, statText } from './hangar-numbers.ts';
+import { formatNumber } from './numbers.ts';
 import { t } from './i18n.ts';
 
 export class HangarModal {

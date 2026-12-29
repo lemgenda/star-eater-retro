@@ -3,7 +3,7 @@ import { OWN_SHIP, TEST_SHIP_COUNTS, TEST_SHIPS } from '../../../shared/test-shi
 import type { TesterTeam } from '../../../shared/tester-contract.ts';
 import { csvOf } from './csv.ts';
 import { make } from './dom.ts';
-import { formatNumber } from './hangar-numbers.ts';
+import { formatNumber } from './numbers.ts';
 import { t } from './i18n.ts';
 import { saveFile } from './save-file.ts';
 import { duration } from './stats-panel.ts';

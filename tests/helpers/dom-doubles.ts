@@ -8,6 +8,8 @@ import type { MusicId, SoundId } from '../../js/modules/config/schemas.ts';
 
 /** Load the real index.html body into the jsdom document. */
 export function loadIndexHtml(): void {
+  // jsdom has no layout, so nothing scrolls.
+  Object.defineProperty(Element.prototype, 'scrollIntoView', { configurable: true, writable: true, value: () => undefined });
   // Vitest runs from the project root; jsdom gives modules an http: import.meta.url.
   const html = readFileSync(join(process.cwd(), 'index.html'), 'utf8');
   document.documentElement.innerHTML = new DOMParser().parseFromString(html, 'text/html').documentElement.innerHTML;

@@ -40,6 +40,49 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.128.15] - 2026-12-29
+
+#### Pathologies & Remediations (v0.128.15)
+
+- **[PATHOLOGY-NEW] The Page of a Tester Squeezed "Ships in Survival"**
+  (`css/components/holo-parts.css`)
+  - **Symptom / Recognition**: with five ships flown, the name of the line
+    stood with one letter under the other, in all styles and at 1280 x 720 as
+    well as 667 x 375. Seen in pictures of the windows with long content.
+  - **Root Cause**: the second column of `.holo-facts` was `auto`, so a long
+    value took the whole width.
+  - **Remediation**: the name keeps at least 34 % and the value wraps.
+  - **Verification**: pictures of the page in Futuristic and Retro, before and
+    after; jsdom has no layout to test it with.
+- **[PATHOLOGY-NEW] A List That Failed to Load Kept the Rows of the Old One**
+  (`js/modules/ui/staff-feedback-view.ts`)
+  - **Symptom / Recognition**: "Beta team" was chosen, the server did not
+    answer, and the reports still stood under the error.
+  - **Root Cause**: the rows were replaced only after an answer.
+  - **Remediation**: a failure empties the list; the error stays.
+  - **Verification**: `tests/dom/tester-windows.test.ts`, "lists reports, marks
+    one as finished and counts a survey".
+- **[PATHOLOGY-NEW] A Tab Half out of Sight Stayed There When Pressed**
+  (`js/modules/ui/holo/holo-pages.ts`)
+  - **Symptom / Recognition**: at 667 x 375 the last tabs of High scores and
+    Staff tools are cut by the edge of the window, also when chosen.
+  - **Root Cause**: only the arrow keys moved the focus, which scrolls.
+  - **Remediation**: a chosen tab scrolls into view.
+  - **Verification**: `tests/dom/holo.test.ts`, "brings a tab that is half out
+    of sight into view".
+- **[PATHOLOGY-NEW] Long Numbers Without Separators, and Two Full Stops**
+  (`js/modules/ui/numbers.ts`, `js/modules/ui/strings-hr.ts`)
+  - **Symptom / Recognition**: the statistics, the score lists of Staff tools
+    and the best score of the start screen showed `1234567`, while High scores
+    showed `1,234,567`. An application read "28. prosinca 2026.." in Croatian.
+  - **Root Cause**: six places formatted numbers on their own and four did not;
+    a Croatian date brings its own full stop.
+  - **Remediation**: `formatNumber` moved to `js/modules/ui/numbers.ts`, and
+    all of them use it. The text has no full stop after the date.
+  - **Verification**: `tests/dom/stats-panel.test.ts`, "shows the numbers, masks
+    hidden badges and limits the showcase"; `tests/dom/staff-beta.test.ts`,
+    "writes the date once in Croatian, whose dates end with a full stop".
+
 ### [v0.128.14] - 2026-12-29
 
 #### Features & Architecture (v0.128.14)

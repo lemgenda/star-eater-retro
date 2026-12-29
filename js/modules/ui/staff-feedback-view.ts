@@ -6,6 +6,7 @@ import { csvOf } from './csv.ts';
 import { byId, make, setText } from './dom.ts';
 import type { HoloPages } from './holo/holo-pages.ts';
 import { t } from './i18n.ts';
+import { formatNumber } from './numbers.ts';
 import { saveFile } from './save-file.ts';
 import { StaffFolderForm } from './staff-folder-form.ts';
 import { shipResults } from './staff-ships-view.ts';
@@ -75,7 +76,16 @@ export class StaffFeedbackView {
   }
 
   load(): void {
-    this.#guard('staff-feedback-error', () => this.#load());
+    this.#guard('staff-feedback-error', async () => {
+      try {
+        await this.#load();
+      } catch (error) {
+        // The guard says what went wrong; the rows of another list would look like the answer.
+        this.#rows.replaceChildren();
+        this.#results.replaceChildren();
+        throw error;
+      }
+    });
   }
 
   async #load(): Promise<void> {
@@ -152,7 +162,7 @@ export class StaffFeedbackView {
     write('staff-report-name', report.nickname ?? t('feedback.gone'));
     write('staff-report-kind', `${t(`report.kind.${report.kind}`)}, ${dateText(report.createdAt)}`);
     write('staff-report-text', report.text);
-    const where = t('feedback.place', { mode: t(`feedback.mode.${place.mode}`), level: place.level, score: place.score, time: duration(place.playTimeS), style: t(`settings.style.${place.style}`) });
+    const where = t('feedback.place', { mode: t(`feedback.mode.${place.mode}`), level: place.level, score: formatNumber(place.score), time: duration(place.playTimeS), style: t(`settings.style.${place.style}`) });
     const kind = place.testShip === undefined ? (place.practice ? t('feedback.practice') : '') : t('feedback.testShip', { level: place.testShip });
     write('staff-report-place', `${where} ${kind}`.trimEnd());
     write('staff-report-device', t('feedback.device', { version: place.version, screen: place.screen, browser: place.browser }));

@@ -7,7 +7,8 @@ import type { GameSession } from '../app/game-session.ts';
 import type { SubmitOutcome } from '../leaderboard/leaderboard-service.ts';
 import type { GameMode, World } from '../world/types.ts';
 import { byId, make, setText } from './dom.ts';
-import { getLocale, t } from './i18n.ts';
+import { t } from './i18n.ts';
+import { formatNumber } from './numbers.ts';
 import type { ModalController } from './modal-controller.ts';
 import type { SurvivalGate } from './survival-gate.ts';
 import type { SummaryLine } from './run-summary.ts';
@@ -146,8 +147,7 @@ export class RunEndDialogs {
   }
 
   #showTiles(tiles: HTMLElement, points: string, score: number, level: number, place: string | null = null): void {
-    const count = new Intl.NumberFormat(getLocale());
-    const lines = [{ label: points, value: count.format(score) }, { label: t('hud.level'), value: count.format(level) }, ...this.#o.tiles()];
+    const lines = [{ label: points, value: formatNumber(score) }, { label: t('hud.level'), value: formatNumber(level) }, ...this.#o.tiles()];
     if (place !== null) lines.push({ label: t('over.place'), value: place });
     tiles.replaceChildren(...lines.map(pair));
   }

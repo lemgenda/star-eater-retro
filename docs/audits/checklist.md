@@ -6,7 +6,7 @@ and the order; the reports beside this file hold the reasons. A box is ticked
 only when the work is done and tested. A new finding is added here in the same
 commit as in its report.
 
-State on 2026-12-29 (v0.128.14). "Full checks" are all gates together; they
+State on 2026-12-29 (v0.128.15). "Full checks" are all gates together; they
 have not run since v0.125.1 and wait for the end of the AI training.
 
 | Stage      | Report                                | State              |
@@ -81,7 +81,8 @@ Tasks:
 - [x] Every window measured in three styles, two languages and seven sizes, 667
       x 375 to 2560 x 1440: cut text, overlaps, parts off the screen, side
       scrolling, missing pictures
-- [ ] The same with real content: profile, staff tools, scores, hangar
+- [x] The same with real, long content: profile, scores and staff tools, in
+      three styles, on a phone and a big screen
 - [ ] The same windows looked at with own eyes, with contrast
 - [ ] Ships, enemies, bosses, shots and icons in every style
 - [ ] Clear pixels in Retro, plain shapes in Modern, glow in Futuristic

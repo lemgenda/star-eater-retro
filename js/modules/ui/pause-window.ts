@@ -4,7 +4,8 @@ import type { AudioPort } from '../audio/audio-port.ts';
 import { detach } from '../core/detach.ts';
 import type { World } from '../world/types.ts';
 import { byId, make, setText } from './dom.ts';
-import { getLocale, t } from './i18n.ts';
+import { t } from './i18n.ts';
+import { formatNumber } from './numbers.ts';
 import type { ModalController } from './modal-controller.ts';
 import { slotNumber, type SaveSlotsView } from './save-slots-view.ts';
 import { duration } from './stats-panel.ts';
@@ -26,12 +27,11 @@ export interface PauseWindowOptions {
 
 /** What the run has reached: Survival counts the hull, every other mode counts lives. */
 export function runFacts(world: World): readonly (readonly [string, string])[] {
-  const count = new Intl.NumberFormat(getLocale());
   const { health, lives } = world.player;
   return [
-    [t('hud.level'), count.format(world.run.level)],
-    [t('hud.score'), count.format(world.run.score)],
-    health === null ? [t('hud.lives'), count.format(lives)] : [t('hud.hull'), `${count.format(Math.round((health.hull / health.hullMax) * 100))} %`],
+    [t('hud.level'), formatNumber(world.run.level)],
+    [t('hud.score'), formatNumber(world.run.score)],
+    health === null ? [t('hud.lives'), formatNumber(lives)] : [t('hud.hull'), `${formatNumber(Math.round((health.hull / health.hullMax) * 100))} %`],
     [t('pause.time'), duration(world.run.playTime)],
   ];
 }

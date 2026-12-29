@@ -10,7 +10,8 @@ import { masteryRank, masteryValue } from '../mastery/mastery-curve.ts';
 import { milestonesFor, tracksFor, type MasteryTrackRef, type MilestoneRef } from '../mastery/mastery-tracks.ts';
 import type { MasteryCounter } from '../../../shared/progress-contract.ts';
 import type { HangarSnapshot } from '../world/types.ts';
-import { dataLabel, formatNumber, percentOf, progressText, statText } from './hangar-numbers.ts';
+import { dataLabel, percentOf, progressText, statText } from './hangar-numbers.ts';
+import { formatNumber } from './numbers.ts';
 import { t } from './i18n.ts';
 
 export const HANGAR_PARTS = ['hull', 'shield', 'engines', 'blasters', 'lasers', 'ion'] as const;

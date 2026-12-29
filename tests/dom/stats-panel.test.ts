@@ -12,7 +12,7 @@ import { duration, StatsPanel } from '../../js/modules/ui/stats-panel.ts';
 import { loadIndexHtml } from '../helpers/dom-doubles.ts';
 
 const MINE: MyStats = {
-  stats: { 'kills.total': 42, 'time.active': 3720, 'shots.starBlaster': 10, 'hits.starBlaster': 9, 'bosses.skullReaper': 2 },
+  stats: { 'kills.total': 1234567, 'time.active': 3720, 'shots.starBlaster': 10, 'hits.starBlaster': 9, 'bosses.skullReaper': 2 },
   streak: { current: 3, best: 5 },
   longestSessionS: 1800,
   achievements: [{ id: 'firstBlood', earnedAt: 1, showcased: true }],
@@ -32,6 +32,7 @@ describe('stats panel', () => {
     expect(duration(3720)).toBe('1 h 2 min');
     expect(byId('stats-streak', HTMLElement).textContent).toBe('Daily streak: 3 days (best 5)');
     expect(byId('stats-list', HTMLElement).textContent).toContain('90% of 10 shots');
+    expect(byId('stats-list', HTMLElement).textContent).toContain('1,234,567');
     const badges = byId('stats-badges', HTMLUListElement);
     const badge = (id: string): HTMLButtonElement => {
       const button = badges.querySelector<HTMLButtonElement>(`button[value=${id}]`);

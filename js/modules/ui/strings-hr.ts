@@ -754,7 +754,7 @@ export const stringsHr = {
   'beta.list.rejected': 'Odbijene',
   'beta.none': 'Ovdje nema prijava.',
   'beta.row': '{devices}, vještina {skill}, {hours}\u00a0h',
-  'beta.applied': 'Prijava: {date}. {country}, emailovi: {language}.',
+  'beta.applied': 'Prijava: {date} {country}, emailovi: {language}.',
   'beta.device.windows': 'Windows',
   'beta.device.mac': 'Mac',
   'beta.device.linux': 'Linux',

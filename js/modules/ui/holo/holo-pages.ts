@@ -65,6 +65,8 @@ export class HoloPages {
 
   select(tab: HTMLButtonElement): void {
     this.turnTo(tab);
+    // On a phone the column of tabs is longer than the window.
+    tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
     this.#selected(tab);
   }
 

@@ -44,6 +44,13 @@ describe('HoloPages', () => {
     return { dialog, pages, selected };
   };
 
+  it('brings a tab that is half out of sight into view', () => {
+    setup();
+    const seen = vi.spyOn(button('profile-tab-account'), 'scrollIntoView');
+    button('profile-tab-account').click();
+    expect(seen).toHaveBeenCalledWith({ block: 'nearest', inline: 'nearest' });
+  });
+
   it('shows one page at a time and walks through the tabs with the arrow keys', () => {
     const { dialog, selected } = setup();
     expect(shown(dialog)).toEqual(['profile-page']);

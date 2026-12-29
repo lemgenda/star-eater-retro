@@ -221,7 +221,7 @@ describe('BestScoreBadge', () => {
     const answers: boolean[] = [];
     const badge = (board: BestScoreBoard): BestScoreBadge => new BestScoreBadge(node(), number(), board, () => null, rookie, (reached) => answers.push(reached));
     await badge({ online: true, board: () => Promise.resolve([{ ...entry, pilotRank: 'ace' }]) }).update();
-    expect(byId('cockpit-best', HTMLElement).textContent).toBe('Best score: 9000');
+    expect(byId('cockpit-best', HTMLElement).textContent).toBe('Best score: 9,000');
     expect(byId('cockpit-holder', HTMLElement).textContent).toBe('Ace NOVA');
     await badge({ online: true, board: () => Promise.reject(new LeaderboardError('offline', 'down')) }).update();
     await badge({ online: true, board: () => Promise.reject(new LeaderboardError('rejected', 'no')) }).update();

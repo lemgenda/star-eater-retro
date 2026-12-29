@@ -16,6 +16,7 @@ import { authErrorText } from './auth-dialogs.ts';
 import { byId, make, setText } from './dom.ts';
 import { HoloPages } from './holo/holo-pages.ts';
 import { getLocale, t } from './i18n.ts';
+import { formatNumber } from './numbers.ts';
 import type { ItemPictures } from './item-pictures.ts';
 import type { ModalController } from './modal-controller.ts';
 import { standingName } from './standing-name.ts';
@@ -244,7 +245,7 @@ export class StaffPanel {
     const item = document.createElement('li');
     const label = document.createElement('span');
     const state = score.hidden === 0 ? '' : ` (${t(score.hidden === 2 ? 'staff.hiddenByBan' : 'staff.hidden')})`;
-    setText(label, `${String(score.score)}, ${t(`staff.mode.${score.mode}`)}, ${t('staff.level', { level: score.level })}, ${dateText(score.createdAt)}${state}`);
+    setText(label, `${formatNumber(score.score)}, ${t(`staff.mode.${score.mode}`)}, ${t('staff.level', { level: score.level })}, ${dateText(score.createdAt)}${state}`);
     item.append(label);
     if (score.hidden !== 2) {
       const toggle = document.createElement('button');

@@ -8,7 +8,8 @@ import type { LeaderboardService } from '../leaderboard/leaderboard-service.ts';
 import type { LocalScore } from '../persistence/high-scores.ts';
 import { byId, make, setText } from './dom.ts';
 import { HoloPages } from './holo/holo-pages.ts';
-import { getLocale, t } from './i18n.ts';
+import { t } from './i18n.ts';
+import { formatNumber } from './numbers.ts';
 import { santaTable } from './santa-board.ts';
 import type { StringKey } from './strings-en.ts';
 import { detach } from '../core/detach.ts';
@@ -124,7 +125,6 @@ export class HighScoreModal {
     table.append(make('thead'), make('tbody'));
     table.tHead?.append(head);
     const body = table.tBodies[0];
-    const count = new Intl.NumberFormat(getLocale());
     for (const row of rows) {
       const tr = make('tr');
       const name = make('td', row.name);
@@ -133,7 +133,7 @@ export class HighScoreModal {
       tr.append(
         make('td', row.rank.toString(), 'num'),
         name,
-        make('td', count.format(row.score), 'num'),
+        make('td', formatNumber(row.score), 'num'),
         make('td', row.level.toString(), 'num'),
       );
       body?.append(tr);

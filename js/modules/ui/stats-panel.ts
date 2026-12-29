@@ -11,6 +11,7 @@ import { errorContext, logger } from '../core/logger.ts';
 import { achievementDesc, achievementName } from './achievement-text.ts';
 import { byId, make, setText } from './dom.ts';
 import { t } from './i18n.ts';
+import { formatNumber } from './numbers.ts';
 import { detach } from '../core/detach.ts';
 
 const badgeUrls = import.meta.glob<string>('../../../assets/images/badge-icons/*.svg', {
@@ -39,13 +40,13 @@ export function statRows(mine: MyStats): [string, string][] {
     .filter(([k]) => k.startsWith('bosses.'))
     .reduce((sum, [, v]) => sum + v, 0);
   return [
-    [t('stats.kills'), String(s['kills.total'] ?? 0)],
+    [t('stats.kills'), formatNumber(s['kills.total'] ?? 0)],
     [t('stats.time'), duration(s['time.active'] ?? 0)],
     [t('stats.longest'), duration(mine.longestSessionS)],
-    [t('stats.accuracy'), shots === 0 ? t('stats.none') : t('stats.accuracyValue', { percent: Math.round((hits / shots) * 100), shots })],
-    [t('stats.bosses'), String(bosses)],
-    [t('stats.deaths'), String(s['deaths'] ?? 0)],
-    [t('stats.sectors'), String(s['sectors.cleared'] ?? 0)],
+    [t('stats.accuracy'), shots === 0 ? t('stats.none') : t('stats.accuracyValue', { percent: Math.round((hits / shots) * 100), shots: formatNumber(shots) })],
+    [t('stats.bosses'), formatNumber(bosses)],
+    [t('stats.deaths'), formatNumber(s['deaths'] ?? 0)],
+    [t('stats.sectors'), formatNumber(s['sectors.cleared'] ?? 0)],
   ];
 }
 
