@@ -40,6 +40,21 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.128.10] - 2026-12-29
+
+#### Features & Architecture (v0.128.10)
+
+- **[FEAT] App: The Start of a Run Has Its Own Module**
+  (`js/modules/app/run-starter.ts`, `js/main.ts`)
+  - **Mechanism**: `RunStarter.play` takes what the start screen answered and
+    begins a mode, a saved game or Santa Adventure. It was a function in
+    `js/main.ts`, which went from 905 to 882 lines. The game plays as before.
+  - **Control Planes**: `#dlg-intro`, and "Play again" at the end of a run.
+  - **Invariants & Config**: options for admins count only for accounts with the
+    right; a lent ship and numbers on test leave the stored Survival run alone.
+    `tests/unit/run-starter.test.ts` has nine tests; there were none before.
+  - **Status**: `ACTIVE`
+
 ### [v0.128.9] - 2026-12-29
 
 #### Pathologies & Remediations (v0.128.9)

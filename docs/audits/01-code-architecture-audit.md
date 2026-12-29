@@ -24,9 +24,9 @@ Worker had some (C8).
 
 - [ ] **C1. `js/main.ts` does too much.** 1,075 lines, nearly all in `boot`.
       The rule says it only builds services and wires them. The
-      recording for the AI training (v0.128.3) and the fixtures of the browser
-      gate (v0.128.7) have moved out: 905 lines are left. Next: the start of a
-      run.
+      recording for the AI training (v0.128.3), the fixtures of the browser gate
+      (v0.128.7) and the start of a run (v0.128.10) have moved out: 882 lines are
+      left, now mostly wiring. Next: the ranks and the sound switches.
 - [x] **C2. A rule about rights exists twice.** `rightOfSlot` says which right a
       save needs, once in `js/modules/saves/save-writer.ts` and once in
       `server/leaderboard/src/routes/progress.ts`. It belongs in `shared/`.
@@ -141,3 +141,5 @@ Worker had some (C8).
 - v0.128.9: C9. New: `sandbox/saved-versions.ts` and `sandbox/save-file.ts`,
   words and downloads that existed twice or more. The browser gate has not run
   on it yet.
+- v0.128.10: third step of C1. New: `js/modules/app/run-starter.ts` and
+  `tests/unit/run-starter.test.ts`.

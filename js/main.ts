@@ -34,7 +34,7 @@ import { HttpLeaderboard, OfflineLeaderboard } from './modules/leaderboard/http-
 import { LeaderboardService } from './modules/leaderboard/leaderboard-service.ts';
 import { deviceBest, loadHighScores } from './modules/persistence/high-scores.ts';
 import { loadMeta } from './modules/persistence/meta-progress.ts';
-import { NO_ADMIN_PLAY, loadSettings, saveSettings, type Settings } from './modules/persistence/settings.ts';
+import { loadSettings, saveSettings, type Settings } from './modules/persistence/settings.ts';
 import { browserStorage } from './modules/persistence/storage-port.ts';
 import { Effects } from './modules/render/effects.ts';
 import { Renderer } from './modules/render/renderer.ts';
@@ -66,14 +66,14 @@ import { listenToMuted, showMuted } from './modules/ui/mute-choice.ts';
 import { showLamps } from './modules/ui/cockpit/console-lamps.ts';
 import type { StartWindow } from './modules/ui/cockpit/start-window.ts';
 import { componentsFromHangar } from './modules/endless/components.ts';
-import { adoptRunUpgrades, hangarForRun, loadEndlessRun } from './modules/endless/endless-run.ts';
+import { adoptRunUpgrades, hangarForRun } from './modules/endless/endless-run.ts';
 import { HighScoreModal } from './modules/ui/high-score-modal.ts';
 import { Hud } from './modules/ui/hud.ts';
 import { MissionPanel } from './modules/ui/mission-panel.ts';
 import { browserScreen, LandscapePlay, onChosenRun } from './modules/app/landscape-play.ts';
 import { AccountBar } from './modules/ui/account-bar.ts';
 import { IntroName } from './modules/ui/intro-name.ts';
-import { CloudProgressView, isSaveSlot, NO_SAVES } from './modules/ui/cloud-progress-view.ts';
+import { CloudProgressView, NO_SAVES } from './modules/ui/cloud-progress-view.ts';
 import { StatsApi } from './modules/accounts/stats-api.ts';
 import { loadAccountLocale, saveAccountLocale } from './modules/accounts/account-locale.ts';
 import { drawnWeapons, loadShipLook, saveShipLook, type ShipLook } from './modules/accounts/ship-look.ts';
@@ -93,7 +93,7 @@ import { PauseWindow } from './modules/ui/pause-window.ts';
 import { StylePicker } from './modules/ui/style-picker.ts';
 import { chooseRun } from './modules/ui/start-menu.ts';
 import { TurnPrompt } from './modules/ui/turn-prompt.ts';
-import { isSantaChoice } from './modules/ui/santa-invitation.ts';
+import { RunStarter } from './modules/app/run-starter.ts';
 import { DifficultyTrial, trialLevel } from './modules/app/difficulty-trial.ts';
 import type { InstallSource } from './modules/app/install-source.ts';
 import { InstallOffer } from './modules/ui/install-offer.ts';
@@ -609,7 +609,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     backToTitle,
     again: (mode) => {
       beginPlay();
-      return play(mode);
+      return runStarter.play(mode);
     },
     summary: () => runSummary.lines(),
     tiles: () => runSummary.tiles(),
@@ -753,65 +753,42 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     scenes.prepareIntro();
     // A finished or abandoned run may have grown the hangar: merge it into the account.
     detach(cloud?.sync.push(), 'cloud.pushRejected');
-    await play(await chooseRun(waitForIntro));
+    await runStarter.play(await chooseRun(waitForIntro));
   };
 
-  /** Start what the start screen answered: a mode, a saved game or Santa Adventure. */
-  const play = async (choice: string): Promise<void> => {
-    const admin = adminAvailable ? settings.adminPlay : NO_ADMIN_PLAY;
-    const invincible = dev.invincible || admin.indestructible;
-    // The dev ?invincible run has always allowed level jumps.
-    const testing = choice === 'endless' && testedDifficulty() !== null;
-    const warpAllowed = dev.invincible || admin.warp || testing;
-    warp.enabled = warpAllowed;
-    const startLevel = dev.startLevel;
-    const parsed = playerNameSchema.safeParse(nameInput.value);
-    const name = parsed.success ? parsed.data : fallbackName();
-    // The nickname is not a guest name: keep the saved one for when the player signs out.
-    const playerName = introNameField.locked ? settings.playerName : parsed.success ? parsed.data : '';
-    changeSettings({ ...settings, playerName, assist: assistInput.checked });
-    showPilotTag(name, ownStanding());
-    keyboard.reset();
-    byId('game', HTMLElement).focus();
-    if (isSaveSlot(choice)) {
-      const resumable = await cloud?.resume(choice);
-      if (resumable === undefined || resumable === null) {
-        startWindow.problem(t('saves.resumeFailed'));
-        await showIntro();
-        return;
-      }
-      startWindow.problem('');
-      warp.enabled = false;
-      session.resumeFrom({ name, options: { disableInversion: settings.disableInversion }, ...resumable });
-      return;
-    }
-    const tokens = cloud?.tokensForRun();
-    if (isSantaChoice(choice)) {
-      warp.enabled = false;
-      const started = await santaDoor.start(choice, { name, options: { disableInversion: settings.disableInversion }, ...(tokens === undefined ? {} : { tokens }) });
-      if (started) return;
-      const title = showIntro();
-      santaDoor.refused();
-      await title;
-      return;
-    }
-    const shipLevel = choice === 'endless' ? testShip.level : null;
-    const stored = choice === 'endless' && !testing && shipLevel === null ? loadEndlessRun(storage) : null;
-    const introduced = stored === null && !testing && shipLevel === null && await scenes.show('main-intro');
-    await session.start({
-      mode: choice === 'endless' ? 'endless' : 'campaign',
-      assist: assistInput.checked,
-      name,
-      options: { disableInversion: settings.disableInversion, invincible, warp: warpAllowed, killerRam: admin.killerRam },
-      ...(startLevel === null || choice === 'endless' ? {} : { startLevel }),
-      ...(shipLevel === null ? {} : { testShip: shipLevel }),
-      ...(tokens === undefined ? {} : { tokens }),
-      ...(stored === null ? {} : { resume: stored }),
-    });
-    if (testing) trial.flying();
-    // The player looked away during the scene: the run waits.
-    if (introduced && !document.hasFocus()) togglePause();
-  };
+  const runStarter = new RunStarter({
+    dev,
+    storage,
+    session,
+    settings: () => settings,
+    changeSettings,
+    admin: () => adminAvailable,
+    testsDifficulty: () => testedDifficulty() !== null,
+    testShip,
+    form: () => ({ name: nameInput.value, locked: introNameField.locked, assist: assistInput.checked }),
+    fallbackName,
+    ready: (name) => {
+      showPilotTag(name, ownStanding());
+      keyboard.reset();
+      byId('game', HTMLElement).focus();
+    },
+    warp,
+    cloud: () => cloud,
+    santa: santaDoor,
+    scenes,
+    problem: (message) => {
+      startWindow.problem(message);
+    },
+    resumeFailed: () => t('saves.resumeFailed'),
+    backToStart: showIntro,
+    trialFlying: () => {
+      trial.flying();
+    },
+    introduced: () => {
+      // The player looked away during the scene: the run waits.
+      if (!document.hasFocus()) togglePause();
+    },
+  });
 
   applySettings();
   listenToMuted((muted) => {
