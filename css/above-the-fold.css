@@ -277,6 +277,11 @@
     gap: 0.5rem 1.5rem;
   }
 
+  /* Between two runs (ui/hud.ts): no numbers of the last one. */
+  .hud[data-idle] {
+    visibility: hidden;
+  }
+
   .hud-item {
     display: flex;
     align-items: center;

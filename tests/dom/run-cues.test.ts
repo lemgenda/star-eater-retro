@@ -27,6 +27,16 @@ beforeEach(() => {
 });
 
 describe('HUD cues', () => {
+  it('shows nothing of the last run until the new one has values', () => {
+    const hud = new Hud();
+    const row = byId('hud-row', HTMLElement);
+    expect(row.dataset['idle']).toBe('true');
+    hud.update(newWorld());
+    expect(row.dataset['idle']).toBeUndefined();
+    hud.reset();
+    expect(row.dataset['idle']).toBe('true');
+  });
+
   it('shows the combo progress to the next Purple Star from its first level', () => {
     const hud = new Hud();
     const early = newWorld();

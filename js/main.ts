@@ -383,6 +383,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
         difficulty.attach(world),
       ];
       return () => {
+        hud.reset();
         for (const off of offs) off();
       };
     },

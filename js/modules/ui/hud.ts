@@ -93,8 +93,13 @@ export class Hud {
   };
   #bossId: BossId | null = null;
 
+  constructor() {
+    this.reset();
+  }
+
   update(world: World): void {
     const run = world.run;
+    delete this.#row.dataset['idle'];
     if (this.#row.dataset['mode'] !== run.mode) this.#row.dataset['mode'] = run.mode;
     const scoreKey = run.santa === null ? 'hud.score' : 'santa.presents';
     if (this.#scoreLabel !== null && this.#scoreLabel.dataset['i18n'] !== scoreKey) {
@@ -229,7 +234,9 @@ export class Hud {
     this.#bossWrap.dataset['vulnerable'] = alive.some((b) => b.vulnerable > 0) ? 'true' : 'false';
   }
 
+  /** Between two runs: the counters stay out of sight until the new run has values. */
   reset(): void {
+    this.#row.dataset['idle'] = 'true';
     this.#bossWrap.hidden = true;
     this.#bossId = null;
   }

@@ -34,8 +34,11 @@
       --hud-text: max(11px, var(--hud-bar) * 0.42);
       --hud-dial: min(56px, 11dvh);
       --hud-target: var(--hud-dial);
+
+      /* The line around the field, which stands outside it: also seen at the bottom of the screen. */
+      --field-frame: 3px;
       --field-top: calc(var(--hud-bar) + var(--hud-dial) + 16px + var(--boss-room, 0px));
-      --field-width: min(100vw, (100dvh - var(--field-top)) * 16 / 9);
+      --field-width: min(100vw, (100dvh - var(--field-top) - var(--field-frame)) * 16 / 9);
     }
 
     .game:has(> .boss-bar:not([hidden])) {
@@ -187,7 +190,7 @@
     .game:has(> .hud[data-mode]) {
       --field-top: calc(var(--hud-bar) + 8px + var(--boss-room, 0px));
       --beside-gauges: calc(var(--edge-start) + var(--hud-bar) * 2.7 + 8px);
-      --field-width: min(100vw, (100dvh - var(--field-top)) * 16 / 9);
+      --field-width: min(100vw, (100dvh - var(--field-top) - var(--field-frame)) * 16 / 9);
     }
 
     .game > .powers {
@@ -204,8 +207,10 @@
     }
 
     .game > .boss-bar {
-      grid-area: 2 / 2 / 3 / -1;
-      margin-inline-end: 100px;
+      /* As wide as the field and above its middle, clear of the pause button. */
+      grid-area: 2 / 1 / 3 / -1;
+      justify-self: center;
+      width: min(var(--field-width), 100vw - 2 * var(--beside-boss, 116px));
     }
 
     #hud-next-boss-item {
@@ -215,7 +220,7 @@
   }
 
   html[data-play="touch"] body[data-style="futuristic"] .game > .boss-bar {
-    margin-inline-end: 150px;
+    --beside-boss: 150px;
   }
 
   html[data-play="touch"] body[data-style="futuristic"] .game > .mission {
