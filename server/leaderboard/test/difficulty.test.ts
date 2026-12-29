@@ -21,6 +21,11 @@ const inUse = async (): Promise<DifficultySettings | null> => currentDifficultyS
 const save = (settings: unknown): Promise<Response> => h.call('POST', '/admin/difficulty', { settings });
 const versions = async (res: Response): Promise<SavedVersion[]> => versionListSchema.parse(await res.json()).versions;
 
+/** Every weight of a group at 0, whichever weights the group has. */
+const noWeight = (group: string) => Object.fromEntries(
+  Object.keys(DIFFICULTY_LIMITS).filter((key) => key.startsWith(group)).map((key) => [key, 0]),
+);
+
 describe('the published difficulty of Survival', () => {
   beforeEach(async () => {
     h = await harness();
@@ -47,7 +52,8 @@ describe('the published difficulty of Survival', () => {
       { 'points.perThreat': min - 1 },
       { 'bosses.choices': 1.5 },
       { 'reinforcements.extra.0': 0.5, 'reinforcements.extra.1': 0.2 },
-      { 'pilot.weights.ship': 0, 'pilot.weights.levels': 0, 'pilot.weights.kills': 0, 'pilot.weights.accuracy': 0, 'pilot.weights.hull': 0 },
+      noWeight('pilot.weights.'),
+      noWeight('threat.weights.'),
     ]) expect((await save(difficultySettings(wrong))).status).toBe(400);
     const strange = difficultySettings();
     expect((await save({ ...strange, numbers: { ...strange.numbers, active: 1 } })).status).toBe(400);
