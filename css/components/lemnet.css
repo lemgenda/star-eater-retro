@@ -59,11 +59,13 @@ body[data-style="retro"] .lemnet-small {
 }
 
 .lemnet-face {
+  --shape: url("../../assets/images/styles/modern/hud/hud-icons/lemnet-hud.svg");
+
   display: block;
   width: 5em;
   height: 5em;
   background: var(--ad-line);
-  mask: url("../../assets/images/styles/modern/hud/hud-icons/lemnet-hud.svg") 50% 50% / contain no-repeat;
+  mask: var(--shape) 50% 50% / contain no-repeat;
 }
 
 .lemnet-message > .lemnet-face {

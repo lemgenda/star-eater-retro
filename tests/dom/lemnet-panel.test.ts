@@ -53,6 +53,7 @@ describe('the card before a round', () => {
     panel.update(world);
     panel.update(world);
     const card = node('lemnet-card');
+    expect(card.getAttribute('aria-hidden')).toBe('true');
     expect(card.hidden).toBe(false);
     expect(card.textContent).toContain('Swarm');
     expect(card.textContent).toContain('3x');
