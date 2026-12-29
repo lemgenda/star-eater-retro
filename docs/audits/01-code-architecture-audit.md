@@ -21,9 +21,10 @@ No error that a player would notice was found so far.
 ### To fix
 
 - [ ] **C1. `js/main.ts` does too much.** 1,075 lines, nearly all in `boot`.
-      The rule says it only builds services and wires them. The fixtures of the
-      browser gate and the start of a run belong in modules of their own. The
-      recording for the AI training has moved out (v0.128.3).
+      The rule says it only builds services and wires them. The
+      recording for the AI training (v0.128.3) and the fixtures of the browser
+      gate (v0.128.7) have moved out: 905 lines are left. Next: the start of a
+      run.
 - [x] **C2. A rule about rights exists twice.** `rightOfSlot` says which right a
       save needs, once in `js/modules/saves/save-writer.ts` and once in
       `server/leaderboard/src/routes/progress.ts`. It belongs in `shared/`.
@@ -82,3 +83,5 @@ No error that a player would notice was found so far.
 - v0.128.6: C5 and C6, without a change to the game. New:
   `shared/durations.ts`, `js/modules/ui/dates.ts`,
   `js/modules/scenes/film-rules.ts` and `tests/unit/film-rules.test.ts`.
+- v0.128.7: second step of C1. New: `js/modules/app/browser-fixtures.ts`, moved
+  from `js/main.ts` word for word. The browser gate has not run on it yet.

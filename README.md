@@ -40,6 +40,19 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.128.7] - 2026-12-29
+
+#### Features & Architecture (v0.128.7)
+
+- **[FEAT] App: Fixtures of the Browser Gate in Their Own Module**
+  (`js/modules/app/browser-fixtures.ts`, `js/main.ts`)
+  - **Mechanism**: `installBrowserFixtures` takes over what `boot` did itself,
+    word for word. `js/main.ts` has 905 lines instead of 1,037.
+  - **Control Planes**: `window.__STAR_EATER_TEST__`, only in the browser-test
+    build.
+  - **Invariants & Config**: the published site has no such hook.
+  - **Status**: `ACTIVE`
+
 ### [v0.128.6] - 2026-12-29
 
 #### Features & Architecture (v0.128.6)
