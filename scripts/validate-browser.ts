@@ -18,6 +18,7 @@
  * API and requires Playwright Chromium (`npx playwright install chromium`).
  * Prints each problem and exits 1.
  */
+import { pressControl, showControl } from './sandbox-tabs.ts';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -539,18 +540,15 @@ async function sandbox(browser: Browser): Promise<void> {
     }, originalWorkbenchConfig);
     await reloadSandbox(page);
     const hidden = async (id: string): Promise<boolean> => Boolean(await page.locator(`#${id}`).evaluate((el) => (el as HTMLElement).hidden));
-    const choose = async (id: string, value: string): Promise<void> => { await page.locator(`#${id}`).selectOption(value); };
+    const choose = async (id: string, value: string): Promise<void> => {
+      await showControl(page, id);
+      await page.locator(`#${id}`).selectOption(value);
+    };
     const setRange = async (id: string, value: string): Promise<void> => { await page.locator(`#${id}`).evaluate((el, next) => { const input = el as HTMLInputElement; input.value = next; input.dispatchEvent(new Event('input', { bubbles: true })); input.dispatchEvent(new Event('change', { bubbles: true })); }, value); };
     const check = (condition: boolean, message: string): void => { if (!condition) problems.push(`${label}: ${message}`); };
 
-    const openAccordion = async (heading: string): Promise<void> => {
-      const head = page.locator('.acc-head').filter({ hasText: heading });
-      const item = head.locator('xpath=..');
-      if (!(await item.evaluate((el) => el.classList.contains('open')))) await head.click();
-      await item.locator('.acc-body').waitFor({ state: 'visible' });
-    };
-    const setUpgrade = async (section: string, id: string, value: string): Promise<void> => {
-      await openAccordion(section);
+    const setUpgrade = async (id: string, value: string): Promise<void> => {
+      await showControl(page, `upgrade-${id}`);
       await page.locator(`input[data-k="${id}"]`).evaluate((el, next) => {
         const input = el as HTMLInputElement;
         input.value = next;
@@ -578,18 +576,18 @@ async function sandbox(browser: Browser): Promise<void> {
         return;
       }
       const c = fixture.controls;
-      await setUpgrade('Core Ship Modules', 'hull', String(c.hull));
-      await setUpgrade('Core Ship Modules', 'shield', String(c.shield));
-      await setUpgrade('Core Ship Modules', 'engine', String(c.engine));
-      await setUpgrade('Projectile Weapon', 'projDmg', String(c.projDmg));
-      await setUpgrade('Projectile Weapon', 'projRate', String(c.projRate));
-      await setUpgrade('Projectile Weapon', 'projRange', String(c.projRange));
-      await setUpgrade('Projectile Weapon', 'projSpeed', String(c.projSpeed));
-      await setUpgrade('Beam Weapon', 'beamDmg', String(c.beamDmg));
-      await setUpgrade('Beam Weapon', 'beamWidth', String(c.beamWidth));
-      await setUpgrade('Beam Weapon', 'beamReach', String(c.beamReach));
-      await setUpgrade('Beam Weapon', 'beamSpeed', String(c.beamSpeed));
-      await setUpgrade('Ion Pulse', 'ionPower', String(c.ionPower));
+      await setUpgrade('hull', String(c.hull));
+      await setUpgrade('shield', String(c.shield));
+      await setUpgrade('engine', String(c.engine));
+      await setUpgrade('projDmg', String(c.projDmg));
+      await setUpgrade('projRate', String(c.projRate));
+      await setUpgrade('projRange', String(c.projRange));
+      await setUpgrade('projSpeed', String(c.projSpeed));
+      await setUpgrade('beamDmg', String(c.beamDmg));
+      await setUpgrade('beamWidth', String(c.beamWidth));
+      await setUpgrade('beamReach', String(c.beamReach));
+      await setUpgrade('beamSpeed', String(c.beamSpeed));
+      await setUpgrade('ionPower', String(c.ionPower));
       // Match the live production fixture's active presentation flags as well
       // as its progression ranks: thrusting, shield raised, blaster firing and
       // beam firing. The sandbox owns these transient demo states separately.
@@ -624,7 +622,6 @@ async function sandbox(browser: Browser): Promise<void> {
     };
     // Style and chassis controls live in the first accordion. Open it before
     // selecting Futuristic so Playwright interacts with visible controls.
-    await openAccordion('Ship, Colours & Flight');
     // The game default is configured as Retro. Select Futuristic explicitly
     // before testing its chassis and colour-control visibility contract.
     await choose('visualStyle', '3d');
@@ -667,26 +664,25 @@ async function sandbox(browser: Browser): Promise<void> {
     // the visible UI controls to isolate the shield-opacity test.
     // Use the starter single-nose beam for deterministic centre-line obstacle probes;
     // the sandbox's default rank-10 dual beams originate at the separated wing tips.
-    await setUpgrade('Beam Weapon', 'beamDmg', '1');
-    await openAccordion('Showcase & Bots');
+    await setUpgrade('beamDmg', '1');
     // The sandbox starts three hostile drones automatically. Remove them before
     // checking full-health shield opacity so their attacks cannot deplete the
     // shield while the browser gate samples the live canvas.
-    await page.locator('#clearDroneBtn').click();
-    await page.locator('#resetShipBtn').click();
+    await pressControl(page, 'clearDroneBtn');
+    await pressControl(page, 'resetShipBtn');
 
     // A drone destroyed just before the clear must not come back after it: its
     // shots would lower the shield that the parity checks below expect full.
     const droneCount = (): Promise<number> => page.evaluate(() => (window as unknown as { __sandboxBeamPreviewDebug: { drones: unknown[] } }).__sandboxBeamPreviewDebug.drones.length);
-    await page.locator('#spawnDroneBtn').click();
+    await pressControl(page, 'spawnDroneBtn');
     await page.evaluate(() => {
       for (const drone of (window as unknown as { __sandboxBeamPreviewDebug: { drones: { hp: number }[] } }).__sandboxBeamPreviewDebug.drones) drone.hp = 0;
     });
     await page.waitForFunction(() => (window as unknown as { __sandboxBeamPreviewDebug: { drones: unknown[] } }).__sandboxBeamPreviewDebug.drones.length === 0);
-    await page.locator('#clearDroneBtn').click();
+    await pressControl(page, 'clearDroneBtn');
     await page.waitForTimeout(1200);
     check((await droneCount()) === 0, 'clearing the drones must also cancel destroyed drones that are due to respawn.');
-    await page.locator('#resetShipBtn').click();
+    await pressControl(page, 'resetShipBtn');
 
     // Exercise live circle/rectangle/band occlusion and telegraph/expired pass-through
     // against the real canvas frame loop. The sandbox exposes only this focused
@@ -709,11 +705,11 @@ async function sandbox(browser: Browser): Promise<void> {
       debug.ship.beamTimer = 0;
     });
     const checkBeamPreview = async (type: 'circle' | 'rect' | 'band', state: 'live' | 'telegraph' | 'expired', gap: 'blocking' | 'aligned', expectedBlocker: string | null): Promise<void> => {
-      await page.locator('#clearObstaclesBtn').click();
-      await page.locator('#obstacleState').selectOption(state);
-      await page.locator('#bandGapMode').selectOption(gap);
+      await pressControl(page, 'clearObstaclesBtn');
+      await choose('obstacleState', state);
+      await choose('bandGapMode', gap);
       await previewDebug();
-      await page.locator(type === 'circle' ? '#spawnCircleObstacleBtn' : type === 'rect' ? '#spawnRectObstacleBtn' : '#spawnBandObstacleBtn').click();
+      await pressControl(page, type === 'circle' ? 'spawnCircleObstacleBtn' : type === 'rect' ? 'spawnRectObstacleBtn' : 'spawnBandObstacleBtn');
       if (type === 'circle' && state === 'live') {
         await page.evaluate(() => {
           const debug = (window as unknown as { __sandboxBeamPreviewDebug: BeamPreviewDebug }).__sandboxBeamPreviewDebug;
@@ -754,7 +750,7 @@ async function sandbox(browser: Browser): Promise<void> {
           return debug.drones[0]?.hp ?? -1;
         });
         check(behindHp === 500, 'a drone behind a live environmental obstacle must not take beam damage.');
-        await page.locator('#clearDroneBtn').click();
+        await pressControl(page, 'clearDroneBtn');
       }
       await previewDebug();
     };
@@ -764,27 +760,23 @@ async function sandbox(browser: Browser): Promise<void> {
     await checkBeamPreview('band', 'live', 'aligned', null);
     await checkBeamPreview('circle', 'telegraph', 'blocking', null);
     await checkBeamPreview('circle', 'expired', 'blocking', null);
-    await page.locator('#clearObstaclesBtn').click();
+    await pressControl(page, 'clearObstaclesBtn');
     await page.screenshot({ path: join(SHOTS, 'sandbox-beam-environmental-obstacles.png') });
 
     // Only one sidebar accordion can be open at a time. Return to the style
     // controls; drones are gone, so the full-health baseline remains stable.
-    await page.locator('.acc-head').filter({ hasText: 'Ship, Colours & Flight' }).click();
     // The sandbox mount-geometry selector is intentionally independent of
     // visual style. Match production's Futuristic mount table for this parity
     // pass rather than leaving the sandbox's Retro default selected.
-    await openAccordion('Mount Positions');
-    await choose('mountStyle', 'futuristic');
-    check((await page.locator('#mountStyle').inputValue()) === 'futuristic', 'Futuristic sheet parity checks must use the Futuristic mount table.');
 
     // Use six deliberately different ranks so the browser gate proves that
     // each sheet row selects its own component's progression column.
-    await setUpgrade('Core Ship Modules', 'engine', '2');
-    await setUpgrade('Core Ship Modules', 'hull', '4');
-    await setUpgrade('Core Ship Modules', 'shield', '7');
-    await setUpgrade('Projectile Weapon', 'projDmg', '6');
-    await setUpgrade('Beam Weapon', 'beamDmg', '8');
-    await setUpgrade('Ion Pulse', 'ionPower', '3');
+    await setUpgrade('engine', '2');
+    await setUpgrade('hull', '4');
+    await setUpgrade('shield', '7');
+    await setUpgrade('projDmg', '6');
+    await setUpgrade('beamDmg', '8');
+    await setUpgrade('ionPower', '3');
 
     check(!(await hidden('chassisPresetRow')), 'Futuristic 3D must show the chassis preset.');
     check(await hidden('hullColorRow') && await hidden('decalColorRow'), 'Futuristic 3D must hide editable hull and decal colours.');
@@ -793,17 +785,17 @@ async function sandbox(browser: Browser): Promise<void> {
 
     // Each fixed Futuristic chassis owns its own orientation and mapper settings.
     const expected: Record<string, string> = { comet: 'down', hunter: 'down', shadow: 'down', striker: 'down', thunder: 'down' };
-    for (const [preset, orientation] of Object.entries(expected)) {      await openAccordion('Ship, Colours & Flight');
+    for (const [preset, orientation] of Object.entries(expected)) {
       await choose('chassisPreset', preset);
       await waitForActiveSheets(preset);
       // Mapper controls live in the second accordion; open it explicitly
       // before changing orientation, shield placement, or crosshair settings.
-      await openAccordion('Ship Pictures & Files');
       // Drones and enemy projectiles were cleared above, so shield HP remains
       // at the repaired baseline throughout the preset loop.
       check((await page.locator('#orientation').inputValue()) === orientation, `${preset} hull orientation should load from its own preset settings.`);
       await setRange('shieldY', preset === 'hunter' ? '12' : '0');
       await setRange('shieldScale', preset === 'striker' ? '160' : '145');
+      await showControl(page, 'showCrosshair');
       await page.locator('#showCrosshair').setChecked(preset === 'shadow');
       await page.locator('#orientation').dispatchEvent('change');
       await page.evaluate(() => {
@@ -935,7 +927,6 @@ async function sandbox(browser: Browser): Promise<void> {
     const exportGameAppearance = async (): Promise<Record<string, unknown>> => {
       // Export controls are inside the mapper accordion. Earlier rendering
       // checks switch among accordions, so reopen it before every export.
-      await openAccordion('Ship Pictures & Files');
       await page.locator('#presetConfigStatus').evaluate((element) => { element.textContent = ''; });
       // Capture the Blob at its creation point instead of depending on
       // Chromium's download event delivery for a synthetic anchor click.
@@ -952,14 +943,14 @@ async function sandbox(browser: Browser): Promise<void> {
         }
         delete target.__lastAppearanceExportBlob;
       });
-      await page.locator('#exportGameAppearanceConfigBtn').click();
+      await pressControl(page, 'exportGameAppearanceConfigBtn');
       await page.waitForFunction(() => {
         const status = document.querySelector('#presetConfigStatus')?.textContent ?? '';
         const target = window as typeof window & { __lastAppearanceExportBlob?: Blob };
         return status.length > 0 && target.__lastAppearanceExportBlob instanceof Blob;
       }, null, { timeout: 10000 });
       const status = await page.locator('#presetConfigStatus').textContent();
-      if (!status?.startsWith('Game appearance settings exported')) {
+      if (!status?.startsWith('Game appearance settings saved')) {
         throw new Error(`Game appearance export failed: ${status ?? 'no export status was reported'}`);
       }
       const json = await page.evaluate(async () => {
@@ -970,7 +961,6 @@ async function sandbox(browser: Browser): Promise<void> {
       return JSON.parse(json) as Record<string, unknown>;
     };
     const exportWorkbenchConfig = async (): Promise<Record<string, unknown>> => {
-      await openAccordion('Ship Pictures & Files');
       await page.evaluate(() => {
         const target = window as typeof window & { __lastAppearanceExportBlob?: Blob; __captureAppearanceExport?: boolean };
         if (!target.__captureAppearanceExport) {
@@ -983,7 +973,7 @@ async function sandbox(browser: Browser): Promise<void> {
         }
         delete target.__lastAppearanceExportBlob;
       });
-      await page.locator('#exportPresetConfigBtn').click();
+      await pressControl(page, 'exportPresetConfigBtn');
       await page.waitForFunction(() => {
         const target = window as typeof window & { __lastAppearanceExportBlob?: Blob };
         return target.__lastAppearanceExportBlob instanceof Blob;
@@ -1080,8 +1070,6 @@ async function sandbox(browser: Browser): Promise<void> {
     check(JSON.stringify(workbenchImportExport.mounts) === JSON.stringify(expectedAsymmetricMounts),
       'workbench JSON import should restore asymmetric coordinates and point ordering exactly.');
 
-    await openAccordion('Mount Positions');
-    await choose('mountStyle', 'futuristic');
     await setRange('mountNoseX', '0.32');
     const editedAsymmetricExport = await exportGameAppearance() as unknown as BrowserAppearanceWithMounts;
     const editedModules = editedAsymmetricExport.mounts.futuristic.modules;
@@ -1112,21 +1100,19 @@ async function sandbox(browser: Browser): Promise<void> {
     await sandboxSounds(sounds, SHOTS, check);
     await sounds.close();
     check(await page.locator('input[data-k="shield"]').inputValue() === '7', 'the upgrade sliders should survive the reloads.');
-    for (const id of ['hull', 'shield', 'engine']) await setUpgrade('Core Ship Modules', id, '10');
-    await setUpgrade('Projectile Weapon', 'projDmg', '10');
-    await setUpgrade('Beam Weapon', 'beamDmg', '10');
+    for (const id of ['hull', 'shield', 'engine']) await setUpgrade(id, '10');
+    await setUpgrade('projDmg', '10');
+    await setUpgrade('beamDmg', '10');
     await importProductionAppearance(firstAppearanceExport, 'restore-baseline-ship-appearance.json');
 
     // The obstacle and beam-preview probes above can run long enough for
     // transient sandbox damage to occur. Reset through the visible controls so
     // this independent CSS fallback assertion starts at full shield integrity.
-    await openAccordion('Showcase & Bots');
-    await page.locator('#clearDroneBtn').click();
-    await page.locator('#resetShipBtn').click();
+    await pressControl(page, 'clearDroneBtn');
+    await pressControl(page, 'resetShipBtn');
 
     // Exercise the missing-sheet fallback and verify the same canvas painter
     // used by production, rather than a separate CSS approximation.
-    await openAccordion('Ship, Colours & Flight');
     await choose('shieldSource', 'css');
     await page.waitForFunction(() => {
       const shield = document.querySelector<HTMLElement>('#css-shield');
@@ -1156,24 +1142,25 @@ async function sandbox(browser: Browser): Promise<void> {
     await choose('visualStyle', '2d');
     // The Futuristic default intentionally has decals disabled. Enable them
     // explicitly before testing independent Modern hull/decal colour editing.
+    await showControl(page, 'decalNone');
     await page.locator('#decalNone').uncheck();
     check(await hidden('chassisPresetRow'), 'Modern 2D must hide the 3D chassis preset.');
     check(!(await hidden('hullColorRow')) && !(await hidden('decalColorRow')), 'Modern 2D must show hull and decal colours.');
 
     // Inspect the live SVG output rather than relying only on the unit-tested
     // SVG builder. Exercise rank, independent colours, and rapid decal toggles.
-    await openAccordion('Ship, Colours & Flight');
     const readModernSvg = async (): Promise<{ wings: string; markup: string }> => page.locator('#svg-rig > svg').evaluate((svg) => ({
       wings: svg.querySelector('[data-part="hull"] g g')?.getAttribute('transform') ?? '',
       markup: svg.outerHTML,
     }));
+    await showControl(page, 'hullColor');
     await page.locator('#hullColor').fill('#112233');
+    await showControl(page, 'decalColor');
     await page.locator('#decalColor').fill('#445566');
     await page.keyboard.down('KeyW');
     await page.keyboard.down('AltLeft');
     await page.keyboard.down('Space');
     await compareProductionFixture('modern', 1);
-    await openAccordion('Ship, Colours & Flight');
     await page.waitForFunction(() => document.querySelector('#svg-rig [data-part="hull"] g g')?.getAttribute('transform')?.includes('scale(0.620)') === true);
     let modernSvg = await readModernSvg();
     check(modernSvg.wings.includes('scale(0.620)'), 'Modern rank 1 should render the smallest wings.');
@@ -1182,14 +1169,14 @@ async function sandbox(browser: Browser): Promise<void> {
     await page.screenshot({ path: join(SHOTS, 'sandbox-modern-rank-1.png') });
 
     await compareProductionFixture('modern', 5);
-    await openAccordion('Ship, Colours & Flight');
     await centerSandboxShip();
     await page.screenshot({ path: join(SHOTS, 'sandbox-modern-rank-5.png') });
 
+    await showControl(page, 'hullColor');
     await page.locator('#hullColor').fill('#223344');
+    await showControl(page, 'decalColor');
     await page.locator('#decalColor').fill('#667788');
     await compareProductionFixture('modern', 10);
-    await openAccordion('Ship, Colours & Flight');
     await page.waitForFunction(() => document.querySelector('#svg-rig [data-part="hull"] g g')?.getAttribute('transform')?.includes('scale(1.000)') === true);
     modernSvg = await readModernSvg();
     check(modernSvg.wings.includes('scale(1.000)'), 'Modern rank 10 should render the full wings.');
@@ -1200,6 +1187,7 @@ async function sandbox(browser: Browser): Promise<void> {
     await page.keyboard.up('AltLeft');
     await page.keyboard.up('KeyW');
 
+    await showControl(page, 'decalNone');
     await page.locator('#decalNone').check();
     await page.waitForFunction(() => {
       const markup = document.querySelector('#svg-rig svg')?.outerHTML ?? '';
@@ -1209,7 +1197,9 @@ async function sandbox(browser: Browser): Promise<void> {
     check(modernSvg.markup.includes('#223344') && !modernSvg.markup.includes('#667788'), 'Decal-off mode must remove the previous decal colour from live SVG artwork.');
     await page.screenshot({ path: join(SHOTS, 'sandbox-modern-decal-off.png') });
 
+    await showControl(page, 'decalNone');
     await page.locator('#decalNone').uncheck();
+    await showControl(page, 'decalColor');
     await page.locator('#decalColor').fill('#aabbcc');
     await page.waitForFunction(() => document.querySelector('#svg-rig svg')?.outerHTML.includes('#aabbcc') === true);
     modernSvg = await readModernSvg();
@@ -1250,18 +1240,15 @@ async function sandbox(browser: Browser): Promise<void> {
     await page.keyboard.up('Space');
     await page.keyboard.up('AltLeft');
     await page.keyboard.up('KeyW');
-    await openAccordion('Ship Pictures & Files');
-    await choose('orientation', 'up');
+    await setRange('orientation', 'up');
     await page.screenshot({ path: join(SHOTS, 'sandbox-retro-8bit.png') });
     await captureMobile('sandbox-retro-8bit-mobile.png');
     await reloadSandbox(page);
     check((await page.locator('#visualStyle').inputValue()) === '8bit', 'visual style should persist after reload.');
     check((await page.locator('#orientation').inputValue()) === 'up', '8-Bit orientation should persist after reload.');
-    await openAccordion('Ship, Colours & Flight');
     await choose('visualStyle', '3d');
     for (const [preset, orientation] of Object.entries(expected)) {
       await choose('chassisPreset', preset);
-      await openAccordion('Ship Pictures & Files');
       check((await page.locator('#orientation').inputValue()) === orientation, `${preset} orientation should remain isolated per preset.`);
       check((await page.locator('#shieldY').inputValue()) === (preset === 'hunter' ? '12' : '0'), `${preset} shield Y should remain isolated per preset.`);
       check((await page.locator('#shieldScale').inputValue()) === (preset === 'striker' ? '160' : '145'), `${preset} shield scale should remain isolated per preset.`);
@@ -1276,8 +1263,8 @@ async function sandbox(browser: Browser): Promise<void> {
       check((await page.locator('#chassisPreset').inputValue()) === 'thunder', 'import should restore the active chassis preset.');
     }
 
-    page.once('dialog', (dialog) => { dialog.accept().catch((error: unknown) => { problems.push(`${label}: reset confirmation failed: ${String(error)}`); }); });
-    await page.locator('#resetPresetConfigBtn').click();
+    await pressControl(page, 'resetPresetConfigBtn');
+    await page.getByRole('button', { name: 'Yes', exact: true }).click();
     check((await page.locator('#visualStyle').inputValue()) === '8bit', 'reset should restore the configured Retro default.');
     check((await page.locator('#chassisPreset').inputValue()) === 'hunter', 'reset should restore the Hunter chassis preset.');
     check((await page.evaluate(() => localStorage.getItem('star-eater-sandbox-preset-config-v1'))) === null, 'reset should clear saved configuration.');

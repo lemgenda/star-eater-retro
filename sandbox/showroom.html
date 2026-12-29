@@ -6,56 +6,44 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
-<title>Boss and enemy showroom</title>
+<title>Bosses and enemies - Star Eater Sandbox</title>
 <link rel="stylesheet" href="../css/above-the-fold.css">
+<link rel="stylesheet" href="./sandbox.css">
 <link rel="stylesheet" href="./showroom.css">
 <script type="module" src="./showroom.ts"></script>
 </head>
-<body>
+<body class="sb-page">
+<header class="sb-head sb">
+  <strong>Star Eater Sandbox</strong>
+  <nav class="sb-nav" aria-label="Sandbox">
+    <a href="./starship-sandbox.html">Ship</a>
+    <a href="./showroom.html" aria-current="page">Bosses and enemies</a>
+    <a href="./difficulty.html">Survival difficulty</a>
+    <a href="./sounds.html">Sounds</a>
+  </nav>
+</header>
 <main class="showroom">
-  <form class="showroom-panel" id="showroom-form">
-    <h1>Boss and enemy showroom</h1>
-    <p>Everything here moves and attacks by the rules of the game.</p>
-    <label for="show-style">Style</label>
-    <select id="show-style">
-      <option value="retro">Retro</option>
-      <option value="modern">Modern</option>
-      <option value="futuristic">Futuristic</option>
-    </select>
-    <label for="show-who">On show</label>
-    <select id="show-who"></select>
-    <label for="show-phase">Phase</label>
-    <select id="show-phase">
-      <option value="1">1: from full health</option>
-      <option value="2">2</option>
-      <option value="3">3</option>
-    </select>
-    <label for="show-count">How many</label>
-    <input id="show-count" type="number" min="1" max="6" value="1">
-    <label for="show-attack">Attack</label>
-    <select id="show-attack"></select>
-    <label for="show-enraged">Enraged</label>
-    <input id="show-enraged" type="checkbox">
-    <label for="show-path">The ship</label>
-    <select id="show-path">
-      <option value="circle">Flies in a circle</option>
-      <option value="still">Stays below</option>
-      <option value="pointer">Follows the pointer</option>
-    </select>
-    <label for="show-speed">Speed</label>
-    <select id="show-speed">
-      <option value="1">As in the game</option>
-      <option value="0.5">Half</option>
-      <option value="0.2">One fifth</option>
-      <option value="0">Paused</option>
-    </select>
-    <div class="showroom-buttons">
-      <button type="button" class="button" id="show-attack-now">Attack now</button>
-      <button type="button" class="button" id="show-restart">Start again</button>
-    </div>
-    <h2>Its numbers</h2>
-    <dl id="show-numbers"></dl>
-    <p><a href="./starship-sandbox.html">Back to the ship sandbox</a></p>
+  <form class="showroom-panel sb sb-cards" id="showroom-form">
+    <h1 class="sb-unseen">Bosses and enemies</h1>
+    <section class="sb-group" aria-labelledby="show-group-who">
+    <h2 id="show-group-who">On show</h2>
+    <div class="row"><label for="show-style">Style</label><select id="show-style"><option value="retro">Retro</option><option value="modern">Modern</option><option value="futuristic">Futuristic</option></select></div>
+    <div class="row"><label for="show-who">Who</label><select id="show-who"></select></div>
+    <div class="row"><label for="show-phase">Phase</label><select id="show-phase"><option value="1">1: from full health</option><option value="2">2</option><option value="3">3</option></select></div>
+    <div class="row"><label for="show-count">How many</label><input id="show-count" type="number" min="1" max="6" value="1"></div>
+    <div class="row"><label for="show-attack">Attack</label><select id="show-attack"></select></div>
+    <div class="row"><label for="show-enraged">Enraged</label><input id="show-enraged" type="checkbox"></div>
+    <div class="sb-buttons"><button type="submit" class="is-main" id="show-attack-now">Attack now</button><button type="button" id="show-restart">Start again</button></div>
+    </section>
+    <section class="sb-group" aria-labelledby="show-group-ship">
+    <h2 id="show-group-ship">Your ship and time</h2>
+    <div class="row"><label for="show-path">Ship</label><select id="show-path"><option value="circle">Flies in a circle</option><option value="still">Stays below</option><option value="pointer">Follows the pointer</option></select></div>
+    <div class="row"><label for="show-speed">Speed</label><select id="show-speed"><option value="1">As in the game</option><option value="0.5">Half</option><option value="0.2">One fifth</option><option value="0">Paused</option></select></div>
+    </section>
+    <section class="sb-group" aria-labelledby="show-group-numbers">
+    <h2 id="show-group-numbers">Its numbers</h2>
+    <dl id="show-numbers" data-rows></dl>
+    </section>
   </form>
   <div class="showroom-stage" id="showroom-stage"></div>
 </main>

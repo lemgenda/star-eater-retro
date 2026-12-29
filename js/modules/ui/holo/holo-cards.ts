@@ -10,7 +10,7 @@
  */
 import { make, setText } from '../dom.ts';
 import { t } from '../i18n.ts';
-import { pageStarts } from './holo-pager.ts';
+import { pageStarts } from './page-starts.ts';
 
 const OFF = 'data-off-card';
 /** Boxes that only hold others: one that would leave half a card empty is opened. */

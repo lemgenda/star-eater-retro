@@ -21,4 +21,5 @@ export async function sandboxSounds(page: Page, shots: string, check: Check): Pr
   await page.setViewportSize({ width: 390, height: 844 });
   const wide = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
   check(wide <= 0, `the listening page should not scroll sideways on a phone, but is ${String(wide)} px too wide.`);
+  await page.setViewportSize({ width: 1280, height: 720 });
 }

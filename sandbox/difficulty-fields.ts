@@ -101,11 +101,11 @@ export class DifficultyFields {
   constructor(host: HTMLElement, change: (key: DifficultyKey, value: number | undefined) => void) {
     FIELD_GROUPS.forEach((group, i) => {
       const count = element('span', 'difficulty-count');
-      const box = element('details', 'difficulty-card');
+      const box = element('details', 'sb-group');
       box.open = i === 0;
       const title = element('summary');
       title.append(element('span', '', group.title), count);
-      box.append(title, element('p', 'difficulty-hint', group.text), ...group.fields.map((field) => this.#row(field, change)));
+      box.append(title, element('p', 'sb-hint', group.text), ...group.fields.map((field) => this.#row(field, change)));
       this.#draw.push((numbers, published) => {
         const n = group.fields.filter(({ key }) => numbers[key] !== published[key]).length;
         count.textContent = n === 0 ? '' : `${String(n)} changed`;

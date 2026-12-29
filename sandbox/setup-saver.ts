@@ -21,13 +21,13 @@ export interface SetupSaverOptions {
   readonly api: SetupApi | null;
   /** The setup on show; throws an Error with a sentence for the user when the game cannot use it. */
   readonly current: () => GameSetup;
-  readonly confirm: (question: string) => boolean;
+  /** Resolves to true when the user agrees. */
+  readonly confirm: (question: string, text: string) => Promise<boolean>;
 }
 
 function button(text: string, act: () => void): HTMLButtonElement {
   const made = document.createElement('button');
   made.type = 'button';
-  made.className = 'btn sec';
   made.textContent = text;
   made.addEventListener('click', act);
   return made;
@@ -43,8 +43,9 @@ export class SetupSaver {
     this.#o = options;
     this.#status.setAttribute('role', 'status');
     this.#versions.className = 'setup-versions';
+    this.#versions.dataset['rows'] = '';
     this.#buttons = document.createElement('div');
-    this.#buttons.className = 'btn-row';
+    this.#buttons.className = 'sb-buttons';
     host.append(this.#buttons, this.#status, this.#versions);
     const { api } = options;
     if (api === null) {
@@ -52,21 +53,22 @@ export class SetupSaver {
       return;
     }
     this.#buttons.append(
-      button('Save for the Game', () => {
-        this.#run('Every player gets the setup on show. Save it for the game?', () => api.save(this.#o.current()), 'Saved. Players get it when they next open the game.');
+      button('Save for the game', () => {
+        this.#ask('Save for the game?', 'Every player gets the setup on show.', () => api.save(this.#o.current()), 'Saved. Players get it when they next open the game.');
       }),
-      button("Use the Game's Own Files", () => {
-        this.#run("Every player goes back to the setup in the game's own files. Continue?", () => api.save(null), "Players get the game's own setup when they next open the game.");
+      button("Use the game's own files", () => {
+        this.#ask("Use the game's own files?", 'Every player goes back to the setup of the game.', () => api.save(null), "Players get the game's own setup when they next open the game.");
       }),
-      button('Show Versions', () => {
-        this.#run(null, () => api.versions(), '');
+      button('Show versions', () => {
+        detach(this.#guard(() => api.versions(), ''), 'sandbox.setupRejected');
       }),
     );
   }
 
-  #run(question: string | null, act: () => Promise<SavedVersion[]>, done: string): void {
-    if (question !== null && !this.#o.confirm(question)) return;
-    detach(this.#guard(act, done), 'sandbox.setupRejected');
+  #ask(question: string, text: string, act: () => Promise<SavedVersion[]>, done: string): void {
+    detach(this.#o.confirm(question, text).then(async (yes) => {
+      if (yes) await this.#guard(act, done);
+    }), 'sandbox.setupRejected');
   }
 
   async #guard(act: () => Promise<SavedVersion[]>, done: string): Promise<void> {
@@ -88,8 +90,8 @@ export class SetupSaver {
       item.append(`${versionName(version, "the game's own files")}. ${savedBy(version)}. `);
       if (at === 0) item.append('In use.');
       else if (api !== null) {
-        item.append(button(`Use Version ${String(version.id)}`, () => {
-          this.#run(`Every player gets version ${String(version.id)} again. Continue?`, () => api.restore(version.id), `Version ${String(version.id)} is back.`);
+        item.append(button(`Use version ${String(version.id)}`, () => {
+          this.#ask(`Use version ${String(version.id)}?`, 'Every player gets this version again.', () => api.restore(version.id), `Version ${String(version.id)} is back.`);
         }));
       }
       return item;

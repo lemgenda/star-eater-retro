@@ -18,7 +18,7 @@ const press = (text: string): void => {
 };
 
 function saver(backend: FakeBackend | null, over: Partial<SetupSaverOptions> = {}): void {
-  new SetupSaver(document.body, { api: backend === null ? null : new SetupApi(backend.api().transport), current: () => gameSetup({ maxSpeed: 420 }), confirm: () => true, ...over });
+  new SetupSaver(document.body, { api: backend === null ? null : new SetupApi(backend.api().transport), current: () => gameSetup({ maxSpeed: 420 }), confirm: () => Promise.resolve(true), ...over });
 }
 
 beforeEach(() => {
@@ -31,7 +31,7 @@ describe('Save for the Game in the sandbox', () => {
       .on('POST', ROUTE, { versions: [version(3), version(2, { original: true }), version(1, { by: null })] })
       .on('POST', `${ROUTE}/1/restore`, { versions: [version(4, { restoredFrom: 1 }), version(3)] });
     saver(backend);
-    press('Save for the Game');
+    press('Save for the game');
     await vi.waitFor(() => {
       expect(status()).toContain('Saved.');
     });
@@ -40,28 +40,29 @@ describe('Save for the Game in the sandbox', () => {
     expect(items[0]).toContain('In use.');
     expect(items[1]).toContain("the game's own files");
     expect(items[2]).toContain('a former admin');
-    press('Use Version 1');
+    press('Use version 1');
     await vi.waitFor(() => {
       expect(document.querySelector('li')?.textContent).toContain('version 1 again');
     });
   });
 
-  it('asks before it changes the game for every player', () => {
+  it('asks before it changes the game for every player', async () => {
     const backend = new FakeBackend();
-    saver(backend, { confirm: () => false });
-    press('Save for the Game');
-    press("Use the Game's Own Files");
+    saver(backend, { confirm: () => Promise.resolve(false) });
+    press('Save for the game');
+    press("Use the game's own files");
+    await Promise.resolve();
     expect(backend.sent('POST', ROUTE)).toHaveLength(0);
   });
 
   it('says what is missing', async () => {
     const backend = new FakeBackend().fail('POST', ROUTE, 'mfaRequired', 401).on('GET', ROUTE, { versions: [] });
     saver(backend);
-    press('Save for the Game');
+    press('Save for the game');
     await vi.waitFor(() => {
       expect(status()).toContain('Staff tools');
     });
-    press('Show Versions');
+    press('Show versions');
     await vi.waitFor(() => {
       expect(status()).toContain('Nothing saved yet');
     });
@@ -74,7 +75,7 @@ describe('Save for the Game in the sandbox', () => {
         throw new Error('The picture of comet is your own.');
       },
     });
-    press('Save for the Game');
+    press('Save for the game');
     await vi.waitFor(() => {
       expect(status()).toBe('The picture of comet is your own.');
     });

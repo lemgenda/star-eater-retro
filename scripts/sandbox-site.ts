@@ -28,11 +28,6 @@ export async function sandboxSite(page: Page, origin: string, shots: string, che
     saved.push(route.request().postDataJSON());
     await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ versions: [{ id: 1, by: 'BROWSERTEST', createdAt: Date.now(), restoredFrom: null, original: false }] }) });
   });
-  page.on('dialog', (dialog) => {
-    dialog.accept().catch((error: unknown) => {
-      check(false, `the question before saving should be answered: ${String(error)}`);
-    });
-  });
   await page.goto(new URL('sandbox/starship-sandbox.html', origin).href, { waitUntil: 'networkidle' });
   await page.locator('#visualStyle').selectOption('3d');
   await page.waitForFunction(() => document.getElementById('telemetry')?.textContent.includes('_topdown.webp') === true);
@@ -43,18 +38,21 @@ export async function sandboxSite(page: Page, origin: string, shots: string, che
   check(await hud.count() === 1, 'the built sandbox should hold the HUD of the game.');
   await page.screenshot({ path: join(shots, 'site-sandbox.png') });
   check(await page.locator('#flightMaxSpeed').inputValue() === '420', 'the built sandbox should open with the setup saved on the server.');
-  await page.locator('.acc-head', { hasText: 'Save for the Game' }).click();
-  await page.locator('#setupSaver button', { hasText: 'Save for the Game' }).click();
+  await page.getByRole('tab', { name: 'Save' }).click();
+  await page.getByRole('button', { name: 'Save for the game' }).click();
+  await page.getByRole('button', { name: 'Yes', exact: true }).click();
   await page.locator('.setup-versions li').waitFor();
   const [sent] = saved as [{ setup: { flight: { maxSpeed: number } } }?];
   check(sent?.setup.flight.maxSpeed === 420, 'the built sandbox should save the setup on show for the game.');
   await page.screenshot({ path: join(shots, 'site-sandbox-saver.png') });
 
-  // A phone, upright and on its side: the arena keeps its room, and the ship flies by touch.
-  for (const [name, width, height] of [['upright', 390, 844], ['side', 844, 390]] as const) {
+  // A phone, upright and on its side: the arena keeps its room, and the ship flies by touch. On its side
+  // the bar with the tools takes 44 px of the height.
+  for (const [name, width, height, room] of [['upright', 390, 844, 380], ['side', 844, 390, 340]] as const) {
     await page.setViewportSize({ width, height });
     const arena = await page.locator('#arena').boundingBox();
-    check(arena !== null && arena.width >= 380 && arena.height >= 380, `the arena should have room on a phone (${name}): ${JSON.stringify(arena)}.`);
+    check(arena !== null && arena.width >= 380 && arena.height >= room, `the arena should have room on a phone (${name}): ${JSON.stringify(arena)}.`);
+    check(await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight), `the sandbox should turn cards on a phone, not scroll (${name}).`);
     const thrust = await page.locator('.flight-key', { hasText: 'Thrust' }).boundingBox();
     if (thrust === null) throw new Error('The thrust button of the sandbox is missing.');
     await page.mouse.move(thrust.x + thrust.width / 2, thrust.y + thrust.height / 2);

@@ -52,26 +52,31 @@ open stands only in the [checklist](checklist.md).
 - [x] **V6. "Play sideways" could not be read in Futuristic:** dark words on a
       dark plate, contrast 1.53. The button "Continue" for untested devices had
       the same fault. Fixed in v0.128.16; the gate checks both notices.
-- [ ] **V7. The sandbox looks like four programs.** Four pages with four
+- [x] **V7. The sandbox looks like four programs.** Four pages with four
       stylesheets, six heights of buttons (17 to 48 px), text sizes
       from 10 px and only one page that links to all the others. The difficulty
-      and sound pages have no way back.
-- [ ] **V8. Workbench: groups by history, not by task.** Eleven groups. "Ship,
+      and sound pages have no way back. Since v0.128.19 all four share
+      `sandbox/sandbox.css` and a head with links to each other.
+- [x] **V8. Workbench: groups by history, not by task.** Eleven groups. "Ship,
       Colours & Flight" mixes looks and physics, "Showcase & Bots" holds 23
       controls and the links to the other pages, the 15 upgrades stand at the
       very end. Two groups are open at the start, later only one can be. "Reset
-      above" points to another group.
-- [ ] **V9. Controls without effect stay on show.** The source of the shield and
+      above" points to another group. Now six tabs: Ship, Upgrades, Flight, Parts,
+      Test, Save (v0.128.19).
+- [x] **V9. Controls without effect stay on show.** The source of the shield and
       the settings of the ship sheet work in Futuristic only; rank, score, lives
       and mission only while the HUD is on, and lives only in the campaign.
-- [ ] **V10. Start points do not follow the style.** The list "Mount geometry
+      Now such rows are there only while they do something (v0.128.19).
+- [x] **V10. Start points do not follow the style.** The list "Mount geometry
       style" stands apart from "Visual Style", so the ship can fire from the
       points of another style. No harm today: all three have the same points.
-- [ ] **V11. Small faults of the workbench.** Score, lives and stars show no
+      The list is gone; the sliders follow the style on show (v0.128.19).
+- [x] **V11. Small faults of the workbench.** Score, lives and stars show no
       number; the 24 settings of bots, obstacles and HUD are forgotten when the
       page loads again; 74 of 123 controls are lower than 24 px; white on blue
       has too little contrast on the main button; lists show inner names
-      (`rammer.teal`); questions open windows of the browser.
+      (`rammer.teal`); questions open windows of the browser. All corrected in
+      v0.128.19.
 - [x] **V12. Windows had to be scrolled on phones.** With a full account 13
       pages at 667 x 375 were higher than their window, the feedback list almost
       five times, and the tabs of High scores and Staff tools did not fit

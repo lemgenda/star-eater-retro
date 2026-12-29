@@ -8,7 +8,8 @@ import { byId } from '../../js/modules/ui/dom.ts';
 import { cardUnits, HoloCards } from '../../js/modules/ui/holo/holo-cards.ts';
 import { wirePagers } from '../../js/modules/ui/holo/holo-pager.ts';
 import { HoloPages } from '../../js/modules/ui/holo/holo-pages.ts';
-import { wipe, wireCards } from '../../js/modules/ui/holo/holo-swipe.ts';
+import { wireCards } from '../../js/modules/ui/holo/holo-swipe.ts';
+import { wipe } from '../../js/modules/ui/holo/wipe.ts';
 import { setLocale } from '../../js/modules/ui/i18n.ts';
 import { installDialogs, loadIndexHtml } from '../helpers/dom-doubles.ts';
 

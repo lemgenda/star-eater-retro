@@ -26,7 +26,6 @@ together; they last ran on v0.125.1 and wait for the end of the AI training.
       each: the small one, balance, and code with looks, sound and tests
 - [ ] After the AI training: time per frame (S1)
 - [ ] Workbench page (C10), browser gate (C7)
-- [ ] Sandbox: one design, tabs in sensible groups (S2)
 - [ ] Rest of the looks (S2)
 - [ ] Owner: listen on the live site after the merges
 - [ ] Summary and release (S6)
@@ -68,8 +67,8 @@ Found:
   - [x] A held key stayed pressed when the window lost the keyboard
   - [x] With two quick changes the older style could stay
   - [x] Numbers of the beam and the extra guns were copies
-- [ ] **C10.** About 1,450 lines of script inside the workbench page, read by no
-      check; four parts moved into modules in v0.128.16, more to follow
+- [ ] **C10.** About 1,380 lines of script inside the workbench page, read by no
+      check; four parts moved into modules in v0.128.16, five in v0.128.19
 - [x] **C11.** "Mini-boss" meant the big Survival bosses, in the code, the HUD,
       the perk window and the manual
 - [x] **Q1.** F8 recorded for every player; now only on the development server
@@ -109,11 +108,11 @@ Found:
 - [x] **V4.** The gauges stood 70 px too high, on the record of the best player
 - [x] **V5.** A record holder with twelve letters left the screen in Retro
 - [x] **V6.** Dark words on a dark button in the two notices of Futuristic
-- [ ] **V7.** The sandbox looks like four programs, without links between them
-- [ ] **V8.** Workbench: eleven groups by history, not by task
-- [ ] **V9.** Controls without effect in the style on show
-- [ ] **V10.** Start points of shots do not follow the style
-- [ ] **V11.** Small faults: missing numbers, forgotten settings, small targets
+- [x] **V7.** The sandbox looks like four programs, without links between them
+- [x] **V8.** Workbench: eleven groups by history, not by task
+- [x] **V9.** Controls without effect in the style on show
+- [x] **V10.** Start points of shots do not follow the style
+- [x] **V11.** Small faults: missing numbers, forgotten settings, small targets
 - [x] **V12.** Windows had to be scrolled on phones; now cards to swipe
 
 ### Sandbox (owner, 2026-12-29)
@@ -122,14 +121,15 @@ The four pages: workbench, showroom, Survival difficulty, sounds.
 
 - [x] Audit of every tab and every control: what it does, whether it works,
       double or useless ones, names, order, keyboard, contrast
-- [ ] Tabs grouped in a sensible order, on every page the same way
-- [ ] One design for all controls: sliders with their number, switches, colours,
+- [x] Tabs grouped in a sensible order, on every page the same way
+- [x] One design for all controls: sliders with their number, switches, colours,
       lists, buttons, files, notes and messages
-- [ ] One look for the whole sandbox: head with links between the four pages,
+- [x] One look for the whole sandbox: head with links between the four pages,
       colours, fonts, spacing, panels, phone and tablet, from one stylesheet
 - [x] Pictures of the new design shown to the owner before it is built
-- [ ] Every control tested before and after; saved sessions and files still open
-- [ ] Together with C10: each group moves into a module of its own
+- [x] Every control tested before and after; saved sessions and files still open
+- [x] On a phone cards to swipe in place of long pages
+- The rest of the page script moves into modules under C10
 
 ## S3. Sound
 

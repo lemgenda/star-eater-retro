@@ -127,7 +127,7 @@ describe('the sandbox page', () => {
   it('shows the beam of the player in Modern as the lines of the game', () => {
     expect(page).toContain("new ModernBeamLines(document.getElementById('modern-beams'), 'over')");
     expect(page).toContain('beamStrokes.push(...playerBeamStrokes(beamSegment, beamLook.colour))');
-    expect(page).toContain('.modern-beams-over line { mix-blend-mode: screen; }');
+    expect(readFileSync(join(process.cwd(), 'sandbox', 'workbench.css'), 'utf8')).toMatch(/\.modern-beams-over line \{\s*mix-blend-mode: screen;/u);
   });
 
   it('shows the background of the game under its canvas and the HUD over it', () => {

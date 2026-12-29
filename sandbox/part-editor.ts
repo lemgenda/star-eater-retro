@@ -8,13 +8,13 @@ import { partLayoutOf } from '../shared/ship-appearance.ts';
 import { element } from './elements.ts';
 
 const PART_NAMES: Readonly<Record<ShipPart, string>> = {
-  engine: 'Engine', beamWeapon: 'Beam weapon', hull: 'Hull', projectileWeapon: 'Guns', ionCore: 'Ion core',
+  engine: 'Engine', beamWeapon: 'Nose Beam', hull: 'Hull', projectileWeapon: 'Guns', ionCore: 'Ion core',
 };
 const SHIP_NAMES: Readonly<Record<PartLayoutKey, string>> = {
   retro: 'all ships of Retro', modern: 'all ships of Modern',
   comet: 'Comet', hunter: 'Hunter', shadow: 'Shadow', striker: 'Striker', thunder: 'Thunder', santa: 'Santa',
 };
-const AXES = [['x', 'to the nose'], ['y', 'to the right']] as const;
+const AXES = [['x', 'forward'], ['y', 'sideways']] as const;
 const STEP = 0.01;
 
 export type PartLayouts = Record<PartLayoutKey, PartLayout>;
@@ -43,7 +43,8 @@ export class PartEditor {
 
   constructor(host: HTMLElement, changed: () => void) {
     this.#changed = changed;
-    const reset = element('button', 'btn sec', 'Reset the Parts of This Ship');
+    this.#order.dataset['rows'] = '';
+    const reset = element('button', '', 'Reset the parts of this ship');
     reset.type = 'button';
     reset.id = 'resetPartsBtn';
     reset.addEventListener('click', () => { this.#set(DEFAULT_PART_LAYOUT); });
@@ -90,7 +91,7 @@ export class PartEditor {
     const input = element('input');
     input.id = `part-${part}-${axis}`;
     Object.assign(input, { type: 'range', min: String(-PART_REACH), max: String(PART_REACH), step: String(STEP) });
-    const label = element('label', '', `${PART_NAMES[part]} ${way}`);
+    const label = element('label', '', `${PART_NAMES[part]}, ${way}`);
     label.htmlFor = input.id;
     const value = element('span', 'val');
     input.addEventListener('input', () => {
@@ -117,7 +118,7 @@ export class PartEditor {
     this.#order.replaceChildren(...current.order.map((part, at) => {
       const row = element('li', 'row');
       const move = (by: -1 | 1, sign: string, way: string): HTMLButtonElement => {
-        const button = element('button', 'mini-btn', sign);
+        const button = element('button', '', sign);
         button.type = 'button';
         button.id = `part-${part}-${by === 1 ? 'front' : 'back'}`;
         button.setAttribute('aria-label', `${PART_NAMES[part]} further to the ${way}`);

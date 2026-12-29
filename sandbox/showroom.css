@@ -1,74 +1,48 @@
+/* The page of the bosses and enemies: the panel, and the arena of the game. */
 .showroom {
   display: grid;
-  grid-template-columns: minmax(16rem, 20rem) minmax(0, 1fr);
-  gap: 1rem;
-  height: 100dvh;
-  padding: 1rem;
+  flex: 1;
+  grid-template-columns: 372px minmax(0, 1fr);
+  gap: 12px;
+  height: calc(100dvh - var(--sb-head));
+  padding: 12px;
 }
 
 .showroom-panel {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 0.6rem 0.8rem;
+  gap: 10px;
   align-content: start;
-  align-items: center;
   overflow-y: auto;
-  font-size: 0.9rem;
 }
 
-/* The controls look the same in every style; only the arena changes. */
-.showroom-panel,
-.showroom-panel :is(h1, h2, select, input, button) {
-  font-family: system-ui, sans-serif;
+.showroom-panel .row {
+  grid-template-columns: minmax(0, 1fr) 210px;
 }
 
-.showroom-panel > :is(h1, h2, p, dl, .showroom-buttons) {
-  grid-column: 1 / -1;
-  margin: 0;
+.showroom-panel .row :is(select, input[type="number"]) {
+  grid-column: 2;
 }
 
-.showroom-panel h1 {
-  font-size: 1.2rem;
+.showroom-panel .row input[type="checkbox"] {
+  grid-column: 2;
 }
 
-.showroom-panel h2 {
-  font-size: 1rem;
-}
-
-.showroom-panel :is(select, input[type="number"]) {
-  min-width: 0;
-  min-height: 2rem;
-}
-
-.showroom-panel input[type="checkbox"] {
-  justify-self: start;
-  width: 1.5rem;
-  height: 1.5rem;
-}
-
-.showroom-panel [hidden] {
-  display: none;
-}
-
-.showroom-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.showroom-panel dl {
+.showroom-panel dl > div {
   display: grid;
-  grid-template-columns: minmax(0, 7rem) minmax(0, 1fr);
-  gap: 0.2rem 0.8rem;
-  font-size: 0.8rem;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 10px;
+  padding: 2px 0;
+}
+
+.showroom-panel dt {
+  color: var(--sb-soft);
 }
 
 .showroom-panel dd {
-  margin: 0;
   overflow-wrap: anywhere;
 }
 
-/* The arena of the game without the rows above it. */
+/* The arena of the game without the rows above it and the thumb controls below it. */
 .showroom-stage .game {
   max-width: none;
   padding: 0;
@@ -80,17 +54,43 @@
 }
 
 .showroom-stage .game > .arena {
-  width: min(100%, (100dvh - 2rem) * 16 / 9);
+  width: min(100%, (100dvh - var(--sb-head) - 24px) * 16 / 9);
   max-height: none;
+  margin-block-end: 0;
+  overflow: hidden;
 }
 
-@media (width <= 50rem) {
+/* A phone on its side: the arena beside the cards. */
+@media (width <= 900px) {
   .showroom {
-    grid-template-columns: minmax(0, 1fr);
-    height: auto;
+    grid-template: minmax(0, 1fr) auto / 344px minmax(0, 1fr);
+    gap: 0 8px;
+    min-height: 0;
+    padding: 0 8px 0 0;
   }
 
   .showroom-stage {
-    order: -1;
+    grid-area: 1 / 2 / 3;
+    align-self: center;
+  }
+
+  .showroom-panel {
+    display: block;
+  }
+
+  .showroom-panel .row {
+    grid-template-columns: minmax(0, 1fr) 200px;
+  }
+}
+
+/* A phone upright: the arena above them. */
+@media (width <= 700px) and (orientation: portrait) {
+  .showroom {
+    grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+    padding: 0;
+  }
+
+  .showroom-stage {
+    grid-area: 1 / 1;
   }
 }

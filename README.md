@@ -40,6 +40,73 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.128.19] - 2026-12-29
+
+#### Features & Architecture (v0.128.19)
+
+- **[FEAT] Sandbox: One Design for All Four Pages**
+  (`sandbox/sandbox.css`, `sandbox/workbench.css`,
+  `sandbox/starship-sandbox.html`, `sandbox/showroom.html`,
+  `sandbox/difficulty.html`, `sandbox/sounds.html`)
+  - **Mechanism**: one stylesheet with one kind of slider, switch, list, button
+    and group; every page has the same head with links to the others. The ship
+    page has six tabs in place of eleven groups (`sandbox/tabs.ts`), with the
+    flight keys in a bar under the arena. A setting without effect now is not
+    shown (`sandbox/fitting-rows.ts`).
+  - **Control Planes**: `#tab-ship`, `#tab-upgrades`, `#tab-flight`,
+    `#tab-parts`, `#tab-test`, `#tab-save`.
+  - **Invariants & Config**: saved sessions, exported files and the setup for
+    all players keep their form; a file no longer names a mount style, and one
+    that does still opens. axe finds nothing on the four pages at 1366 x 900,
+    844 x 390 and 390 x 844.
+  - **Status**: `ACTIVE`
+- **[FEAT] Sandbox: Cards to Swipe on Phones**
+  (`sandbox/cards.ts`, `js/modules/ui/holo/wipe.ts`,
+  `js/modules/ui/holo/page-starts.ts`)
+  - **Mechanism**: `Cards` puts the rows of the groups on cards that fit the
+    screen. The wipe and the cut into cards are those of the game windows, moved
+    out of `holo-swipe.ts` and `holo-pager.ts`.
+  - **Control Planes**: a wipe, or the arrows of `.sb-turn`.
+  - **Invariants & Config**: only where the stylesheet hides what is too high
+    (900 px wide and less); a hint stays with its row.
+  - **Status**: `ACTIVE`
+- **[FEAT] Sandbox: Five More Parts of the Workbench Are Typed Modules**
+  (`sandbox/mount-editor.ts`, `sandbox/flight-settings.ts`,
+  `sandbox/test-settings.ts`, `sandbox/questions.ts`, `sandbox/tabs.ts`)
+  - **Mechanism**: mount points, flight, test settings, questions and tabs left
+    the script of the page, which has about 1,380 lines now.
+  - **Control Planes**: `sandbox/starship-sandbox.html`.
+  - **Invariants & Config**: `npm run lint:css` and `npm run validate:html` now
+    read the sandbox too.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.128.19)
+
+- **[PATHOLOGY-NEW] The Workbench Forgot Its Test Settings**
+  (`sandbox/starship-sandbox.html`)
+  - **Symptom / Recognition**: 24 settings of bots, obstacles, HUD and scene
+    were back at their defaults after a reload.
+  - **Root Cause**: only the exported configuration was written to the browser.
+  - **Remediation**: `TestSettings` keeps them under a key of its own; "Reset to
+    the game" clears them.
+  - **Verification**: `tests/dom/sandbox-page-parts.test.ts`, "are there again
+    after the page is opened anew".
+- **[PATHOLOGY-NEW] Shots Could Start at the Points of Another Style**
+  (`sandbox/starship-sandbox.html`)
+  - **Symptom / Recognition**: the list "Mount geometry style" stood apart from
+    the style on show.
+  - **Root Cause**: two controls held one fact.
+  - **Remediation**: the list is gone; `MountEditor.show` follows the style.
+  - **Verification**: `tests/dom/sandbox-mount-geometry.test.ts`.
+
+#### Boundaries & Negative Constraints (v0.128.19)
+
+- **[BOUNDARY] Sandbox: Lower Arena on a Sideways Phone**
+  (`scripts/sandbox-site.ts`)
+  - **Limitation**: at 844 x 390 the arena is 346 px high; the new head with the
+    links takes 44 px.
+  - **Enforcement**: the browser gate asks for 340 px there, 380 px upright.
+
 ### [v0.128.18] - 2026-12-29
 
 #### Features & Architecture (v0.128.18)

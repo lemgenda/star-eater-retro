@@ -1,4 +1,4 @@
-/** The upgrades of the workbench: one slider from 1 to 10 for each, in groups that open one at a time. */
+/** The upgrades of the workbench: one slider from 1 to 10 for each, in a group for each weapon. */
 import { byId, make } from '../js/modules/ui/dom.ts';
 import type { WeaponSliders } from './weapon-numbers.ts';
 
@@ -6,19 +6,10 @@ export type UpgradeSteps = WeaponSliders & { readonly hull: number; readonly shi
 type UpgradeId = keyof UpgradeSteps;
 
 const GROUPS: readonly { readonly title: string; readonly sliders: readonly (readonly [UpgradeId, string])[] }[] = [
-  { title: 'Core Ship Modules', sliders: [['hull', 'Structural Integrity (Hull)'], ['shield', 'Shield Capacitor'], ['engine', 'Rear Jets (Engines)']] },
-  {
-    title: 'Projectile Weapon',
-    sliders: [['projDmg', 'Customized Projectiles (Tier)'], ['projRate', 'Loading Belt (Fire Rate)'], ['projRange', 'Targeting Sensor (Range)'], ['projSpeed', 'Blaster Barrel (Speed)']],
-  },
-  {
-    title: 'Beam Weapon',
-    sliders: [['beamDmg', 'Laser Amplifier (Tier/DPS)'], ['beamWidth', 'Laser Regulator (Width)'], ['beamReach', 'Focus Adjuster (Reach)'], ['beamSpeed', 'Collider (Sweep Speed)']],
-  },
-  {
-    title: 'Ion Pulse',
-    sliders: [['ionRadius', 'Pulse Generator (Radius)'], ['ionSpeed', 'Frequency Modulator (Speed)'], ['ionPower', 'Ionizer (Damage/Echo)'], ['ionCool', 'Coolant Plasma (Cooldown)']],
-  },
+  { title: 'Ship', sliders: [['hull', 'Structural Integrity'], ['shield', 'Shield Capacitor'], ['engine', 'Rear Jets']] },
+  { title: 'StarBlaster', sliders: [['projDmg', 'Customized Projectiles'], ['projRate', 'Loading Belt'], ['projRange', 'Targeting Sensor'], ['projSpeed', 'Blaster Barrel']] },
+  { title: 'Nose Beam', sliders: [['beamDmg', 'Laser Amplifier'], ['beamWidth', 'Laser Regulator'], ['beamReach', 'Focus Adjuster'], ['beamSpeed', 'Collider']] },
+  { title: 'Ion Pulse', sliders: [['ionRadius', 'Pulse Generator'], ['ionSpeed', 'Frequency Modulator'], ['ionPower', 'Ionizer'], ['ionCool', 'Coolant Plasma']] },
 ];
 
 /** What the page opens with. */
@@ -36,7 +27,7 @@ export class UpgradeSliders {
   readonly steps: Record<UpgradeId, number> = { ...UPGRADE_DEFAULTS };
 
   constructor(root: HTMLElement, changed: () => void) {
-    root.append(...GROUPS.map((group) => this.#group(group)));
+    root.append(...GROUPS.map((group, at) => this.#group(group, at)));
     root.addEventListener('input', ({ target }) => {
       if (!(target instanceof HTMLInputElement)) return;
       const id = target.dataset['k'] ?? '';
@@ -60,18 +51,13 @@ export class UpgradeSliders {
     byId(`val-${id}`, HTMLElement).textContent = String(step);
   }
 
-  #group({ title, sliders }: (typeof GROUPS)[number]): HTMLElement {
-    const head = make('button', undefined, 'acc-head');
-    head.type = 'button';
-    head.setAttribute('aria-expanded', 'false');
-    const arrow = make('span', '\u25BC');
-    arrow.setAttribute('aria-hidden', 'true');
-    head.append(make('span', title), arrow);
-    const body = make('div', undefined, 'acc-body');
-    body.append(...sliders.map(([id, name]) => this.#row(id, name)));
-    const item = make('div', undefined, 'acc-item');
-    item.append(head, body);
-    return item;
+  #group({ title, sliders }: (typeof GROUPS)[number], at: number): HTMLElement {
+    const heading = make('h2', title);
+    heading.id = `g-upgrades-${String(at)}`;
+    const group = make('section', undefined, 'sb-group');
+    group.setAttribute('aria-labelledby', heading.id);
+    group.append(heading, ...sliders.map(([id, name]) => this.#row(id, name)));
+    return group;
   }
 
   #row(id: UpgradeId, name: string): HTMLElement {

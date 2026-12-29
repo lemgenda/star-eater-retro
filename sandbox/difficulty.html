@@ -6,28 +6,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
-<title>Survival difficulty</title>
+<title>Survival difficulty - Star Eater Sandbox</title>
+<link rel="stylesheet" href="./sandbox.css">
 <link rel="stylesheet" href="./difficulty.css">
 <script type="module" src="./difficulty.ts"></script>
 </head>
-<body class="difficulty">
-<header class="difficulty-head">
+<body class="sb-page">
+<header class="sb-head sb">
+  <strong>Star Eater Sandbox</strong>
+  <nav class="sb-nav" aria-label="Sandbox">
+    <a href="./starship-sandbox.html">Ship</a>
+    <a href="./showroom.html">Bosses and enemies</a>
+    <a href="./difficulty.html" aria-current="page">Survival difficulty</a>
+    <a href="./sounds.html">Sounds</a>
+  </nav>
+</header>
+<main class="difficulty sb">
+<div class="difficulty-head">
   <h1>Survival difficulty</h1>
   <p id="difficulty-status" role="status"></p>
-  <div class="difficulty-bar">
+  <div class="sb-buttons">
     <label class="difficulty-start">Start at level <input id="difficulty-start" type="number" min="76" max="300" value="90"></label>
     <button type="button" id="difficulty-test">Test here</button>
     <button type="button" id="difficulty-discard">Discard changes</button>
     <button type="button" id="difficulty-publish" class="is-main">Publish</button>
   </div>
-</header>
-<main class="difficulty-main">
-  <p id="difficulty-off" class="difficulty-card difficulty-wide" hidden>The new levels are not switched on yet: players still have the levels of today, whatever is published here. "Test here" already plays the new ones.</p>
+</div>
+<div class="difficulty-main sb-cards" id="difficulty-cards">
+  <p id="difficulty-off" class="sb-hint difficulty-wide" hidden>The new levels are not switched on yet: players still have the levels of today, whatever is published here. "Test here" already plays the new ones.</p>
   <div id="difficulty-fields" class="difficulty-column"></div>
   <div class="difficulty-column">
-    <section class="difficulty-card" aria-labelledby="chart-title">
+    <section class="sb-group" aria-labelledby="chart-title">
       <h2 id="chart-title">How hard the levels get</h2>
-      <p class="difficulty-hint">Total threat of the enemies, by level and kind of player. The dashed line is the game as it is today.</p>
+      <p class="sb-hint">Total threat of the enemies, by level and kind of player. The dashed line is the game as it is today.</p>
       <ul class="difficulty-legend">
         <li class="is-strong">Strong</li>
         <li class="is-average">Average</li>
@@ -35,10 +46,10 @@
         <li class="is-today">Today</li>
       </ul>
       <div id="difficulty-chart" class="difficulty-scroll" tabindex="0" role="group" aria-label="Chart"></div>
-      <p id="difficulty-read" class="difficulty-hint">Move over or touch the chart to read a level.</p>
+      <p id="difficulty-read" class="sb-hint">Move over or touch the chart to read a level.</p>
       <details>
         <summary>Show as a table</summary>
-        <div class="difficulty-scroll" tabindex="0" role="group" aria-label="Threat by level">
+        <div data-rows class="difficulty-scroll" tabindex="0" role="group" aria-label="Threat by level">
           <table>
             <thead><tr><th scope="col">Level</th><th scope="col">Strong</th><th scope="col">Average</th><th scope="col">Weak</th><th scope="col">Today</th></tr></thead>
             <tbody id="difficulty-chart-rows"></tbody>
@@ -46,9 +57,9 @@
         </div>
       </details>
     </section>
-    <section class="difficulty-card" aria-labelledby="levels-title">
+    <section class="sb-group" aria-labelledby="levels-title">
       <h2 id="levels-title">Simulate the next five levels</h2>
-      <div class="difficulty-pick">
+      <div class="sb-buttons difficulty-pick">
         <label for="difficulty-player">Player</label>
         <select id="difficulty-player">
           <option value="weak">Weak</option>
@@ -59,49 +70,40 @@
         <input id="difficulty-from" type="number" min="76" max="300" value="87">
         <button type="button" id="difficulty-again">Draw again</button>
       </div>
-      <div class="difficulty-scroll" tabindex="0" role="group" aria-label="Next five levels">
+      <div data-rows class="difficulty-scroll" tabindex="0" role="group" aria-label="Next five levels">
         <table>
           <thead><tr><th scope="col">Level</th><th scope="col">Mission</th><th scope="col">Enemies on the field</th><th scope="col">Threat</th><th scope="col">Reinforcements</th></tr></thead>
           <tbody id="difficulty-levels"></tbody>
         </table>
       </div>
-      <p class="difficulty-hint">The threat of a boss has its own scale and cannot be compared with that of a normal level.</p>
+      <p class="sb-hint">The threat of a boss has its own scale and cannot be compared with that of a normal level.</p>
     </section>
-    <section class="difficulty-card" aria-labelledby="enemies-title">
+    <section class="sb-group" aria-labelledby="enemies-title">
       <h2 id="enemies-title">Enemies by threat</h2>
-      <div class="difficulty-scroll" tabindex="0" role="group" aria-label="Enemies by threat">
+      <div data-rows class="difficulty-scroll" tabindex="0" role="group" aria-label="Enemies by threat">
         <table>
           <thead><tr><th scope="col">Enemy</th><th scope="col">Threat</th><th scope="col">Points today</th><th scope="col">Points new</th></tr></thead>
           <tbody id="difficulty-enemies"></tbody>
         </table>
       </div>
     </section>
-    <section class="difficulty-card" aria-labelledby="versions-title">
+    <section class="sb-group" aria-labelledby="versions-title">
       <h2 id="versions-title">Published versions</h2>
-      <p class="difficulty-hint">Bringing one back publishes it again; nothing is ever deleted. Without any, players have the factory numbers.</p>
-      <ol id="difficulty-versions" class="difficulty-versions"></ol>
+      <p class="sb-hint">Bringing one back publishes it again; nothing is ever deleted. Without any, players have the factory numbers.</p>
+      <ol id="difficulty-versions" class="difficulty-versions" data-rows></ol>
       <button type="button" id="difficulty-factory">Factory numbers for all</button>
     </section>
-    <section class="difficulty-card" aria-labelledby="text-title">
+    <section class="sb-group" aria-labelledby="text-title">
       <h2 id="text-title">Copy and import</h2>
       <label for="difficulty-text">Numbers as text</label>
       <textarea id="difficulty-text" rows="4" spellcheck="false"></textarea>
-      <div class="difficulty-bar">
+      <div class="sb-buttons">
         <button type="button" id="difficulty-copy">Copy numbers</button>
         <button type="button" id="difficulty-import">Import numbers</button>
       </div>
     </section>
   </div>
+</div>
 </main>
-<dialog id="difficulty-ask" aria-labelledby="difficulty-ask-title">
-  <form method="dialog">
-    <h2 id="difficulty-ask-title">Publish for all players?</h2>
-    <p id="difficulty-ask-text"></p>
-    <div class="difficulty-bar">
-      <button type="submit" value="yes" class="is-main">Yes</button>
-      <button type="submit" value="no">Not yet</button>
-    </div>
-  </form>
-</dialog>
 </body>
 </html>
