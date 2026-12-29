@@ -11,35 +11,14 @@
 <link rel="stylesheet" href="./workbench.css">
 </head>
 <body class="sb-page bench">
-<header class="sb-head sb">
-  <strong>Star Eater Sandbox</strong>
-  <nav class="sb-nav" aria-label="Sandbox">
-    <a href="./starship-sandbox.html" aria-current="page">Ship</a>
-    <a href="./showroom.html">Bosses and enemies</a>
-    <a href="./difficulty.html">Survival difficulty</a>
-    <a href="./sounds.html">Sounds</a>
-  </nav>
-  <span class="sb-state">Kept in this browser</span>
-</header>
 <div class="bench-work">
-<aside id="sidebar" class="sb" aria-label="Settings">
-  <div id="missingSheets" class="missing-sheets" role="status" hidden>
-    <p id="missingSheetsText"></p>
-    <div class="sb-buttons">
-      <button type="button" class="is-main" id="giveSheetsBtn">Choose pictures</button>
-      <button type="button" id="useGameSheetsBtn">Use the game's pictures</button>
-    </div>
-  </div>
-  <div class="bench-tabs" id="benchTabs" role="tablist" aria-label="Settings">
-      <button type="button" role="tab" id="tab-ship" aria-controls="panel-ship" aria-selected="true">Ship</button>
-      <button type="button" role="tab" id="tab-upgrades" aria-controls="panel-upgrades" aria-selected="false">Upgrades</button>
-      <button type="button" role="tab" id="tab-flight" aria-controls="panel-flight" aria-selected="false">Flight</button>
-      <button type="button" role="tab" id="tab-parts" aria-controls="panel-parts" aria-selected="false">Parts</button>
-      <button type="button" role="tab" id="tab-test" aria-controls="panel-test" aria-selected="false">Test</button>
-      <button type="button" role="tab" id="tab-save" aria-controls="panel-save" aria-selected="false">Save</button>
-  </div>
+<aside id="sidebar" class="sb sb-panel" aria-labelledby="part-title" hidden>
+  <header class="sb-title">
+    <h2 id="part-title" tabindex="-1">Settings</h2>
+    <h1>Ship workbench</h1>
+  </header>
   <div class="bench-panels sb-cards" id="benchPanels">
-    <div class="bench-panel" id="panel-ship" role="tabpanel" aria-labelledby="tab-ship">
+    <div class="bench-panel" id="panel-ship" data-part="ship" hidden>
       <section class="sb-group" aria-labelledby="g-look">
         <h2 id="g-look">Ship</h2>
         <div class="row"><label for="visualStyle">Style</label><select id="visualStyle"><option value="3d">Futuristic</option><option value="2d">Modern</option><option value="8bit">Retro</option></select></div>
@@ -65,9 +44,9 @@
         <div class="row"><label for="showCollectables">Collectables</label><input type="checkbox" id="showCollectables"></div>
       </section>
     </div>
-    <div class="bench-panel" id="panel-upgrades" role="tabpanel" aria-labelledby="tab-upgrades" hidden>
+    <div class="bench-panel" id="panel-upgrades" data-part="upgrades" hidden>
     </div>
-    <div class="bench-panel" id="panel-flight" role="tabpanel" aria-labelledby="tab-flight" hidden>
+    <div class="bench-panel" id="panel-flight" data-part="flight" hidden>
       <section class="sb-group" aria-labelledby="g-speed">
         <h2 id="g-speed">Speed</h2>
         <div class="row"><label for="flightAcceleration">Acceleration</label><input type="range" id="flightAcceleration" min="100" max="2000" step="10" value="1500"><span class="val" id="val-flightAcceleration">1500</span></div>
@@ -85,7 +64,7 @@
         <div class="row" data-when="zeroG=on"><label for="driftPct">Drift, %</label><input type="range" id="driftPct" min="0" max="98" step="0.1" value="57.9"><span class="val" id="val-driftPct">57.9</span></div>
       </section>
     </div>
-    <div class="bench-panel" id="panel-parts" role="tabpanel" aria-labelledby="tab-parts" hidden>
+    <div class="bench-panel" id="panel-parts" data-part="parts" hidden>
       <section class="sb-group" aria-labelledby="g-mounts">
         <h2 id="g-mounts">Where shots, beam and flames start</h2>
         <p class="sb-hint">For the style on show. Mirrored points stay symmetric.</p>
@@ -116,7 +95,7 @@
         <div class="row"><label for="showCrosshair">Cross in the middle</label><input type="checkbox" id="showCrosshair"></div>
       </section>
     </div>
-    <div class="bench-panel" id="panel-test" role="tabpanel" aria-labelledby="tab-test" hidden>
+    <div class="bench-panel" id="panel-test" data-part="test" hidden>
       <section class="sb-group" aria-labelledby="g-bots">
         <h2 id="g-bots">Bots</h2>
         <div class="sb-buttons"><button type="button" id="spawnDroneBtn">Add a bot</button><button type="button" id="clearDroneBtn">Remove all</button></div>
@@ -154,7 +133,7 @@
         <div class="row" data-when="hudMode=campaign|endless"><label for="hudBoss">Boss bar</label><input type="checkbox" id="hudBoss"></div>
       </section>
     </div>
-    <div class="bench-panel" id="panel-save" role="tabpanel" aria-labelledby="tab-save" hidden>
+    <div class="bench-panel" id="panel-save" data-part="save" hidden>
       <section class="sb-group" aria-labelledby="g-game">
         <h2 id="g-game">For all players (admins)</h2>
         <p class="sb-hint">Ships, start points, parts and flight. Colours and the style on show stay out of it.</p>
@@ -177,7 +156,13 @@
 </aside>
 
 <main class="bench-stage">
-<h1 class="sb-unseen">Ship workbench</h1>
+  <div id="missingSheets" class="missing-sheets sb" role="status" hidden>
+    <p id="missingSheetsText"></p>
+    <div class="sb-buttons">
+      <button type="button" class="is-main" id="giveSheetsBtn">Choose pictures</button>
+      <button type="button" id="useGameSheetsBtn">Use the game's pictures</button>
+    </div>
+  </div>
 <div id="arena" tabindex="0" role="application" aria-label="Arena with the ship">
   <iframe class="game-stage" id="stage-background" title="Background of the game" tabindex="-1" src="./game-stage.html?part=background" hidden></iframe>
   <div id="modern-glow"></div>
@@ -245,12 +230,11 @@ import { ExactValues } from './exact-values.ts';
 import { UPGRADE_DEFAULTS, UpgradeSliders } from './upgrade-sliders.ts';
 import { WeaponChoice } from './weapon-choice.ts';
 import { damageShip, newlyReached, rescaled } from './bot-combat.ts';
-import { Cards } from './cards.ts';
 import { FittingRows } from './fitting-rows.ts';
 import { FlightSettings } from './flight-settings.ts';
 import { MountEditor } from './mount-editor.ts';
 import { Questions } from './questions.ts';
-import { Tabs } from './tabs.ts';
+import { SandboxPage } from './sandbox-page.ts';
 import { TestSettings } from './test-settings.ts';
 import { appearanceFile, gameSettings, gameSheet, isSheetFile, MAPPER_BUCKETS, ownSheet, parseWorkbenchFile, STYLE_OPTIONS, WORKBENCH_VERSION } from './workbench-config.ts';
 import { detach } from '../js/modules/core/detach.ts';
@@ -268,14 +252,9 @@ if (server !== null) await useSavedSetup(server, browserStorage());
 const upgrades = new UpgradeSliders(document.getElementById('panel-upgrades'), () => persistPresetConfig());
 const state = upgrades.steps;
 
-const panels = document.getElementById('benchPanels');
-const tabs = new Tabs(document.getElementById('benchTabs'), () => cards.open());
-/** On a phone: after the last card of a tab comes the first one of the next tab. */
-const cards = new Cards(panels, (by, act) => {
-  const there = tabs.step(by, act);
-  if (there && act) cards.open(by === 1 ? 'first' : 'last');
-  return there;
-});
+/** The styles of the game by the choice of this page. */
+const LOOK_OF = Object.fromEntries(Object.entries(STYLE_OPTIONS).map(([style, option]) => [option, style]));
+const page = new SandboxPage('ship', document.getElementById('benchPanels'), true);
 const questions = new Questions(document.body);
 
 // The settings of a test come back before anything reads them.
@@ -672,10 +651,9 @@ function currentAppearance() {
   saveVisibleAssetMapperSettings();
   const [missing] = designsWithoutSheet();
   if (missing !== undefined) throw new Error('Missing top-down sheet for ' + missing + ': choose the picture first.');
-  const styleOf = Object.fromEntries(Object.entries(STYLE_OPTIONS).map(([style, option]) => [option, style]));
   return appearanceFile(
     {
-      visualStyle: styleOf[document.getElementById('visualStyle').value],
+      visualStyle: LOOK_OF[document.getElementById('visualStyle').value],
       futuristicDesign: document.getElementById('chassisPreset').value,
       hullColor: document.getElementById('hullColor').value,
       decalColor: document.getElementById('decalNone').checked ? null : document.getElementById('decalColor').value
@@ -784,6 +762,7 @@ function updateChassisPresetVisibility() {
   for (const row of document.querySelectorAll('[data-weapon="effect"]')) row.hidden = !isFuturistic;
   document.getElementById('weaponGroup').hidden = fixedLoadout || style === '8bit';
   fittingRows.update();
+  page.show(LOOK_OF[style]);
 }
 
 document.getElementById('visualStyle').addEventListener('change', () => {
@@ -835,8 +814,11 @@ const telem = document.getElementById('telemetry');
 
 let W = 800, H = 600;
 function resize() {
+  const [wide, high] = [arena.clientWidth / W, arena.clientHeight / H];
   W = arena.clientWidth;
   H = arena.clientHeight;
+  // Everybody keeps their place in the arena when the panel beside it opens.
+  if (gameArena !== null) for (const one of [ship, ...drones]) Object.assign(one, { x: one.x * wide, y: one.y * high });
   // Retro draws on its pixel grid, as in the game.
   canvasGrid = gameArena?.grid ?? 1;
   canvas.width = Math.round(W / canvasGrid);
@@ -844,8 +826,9 @@ function resize() {
 }
 let gameArena = null;
 let canvasGrid = 1;
-window.addEventListener('resize', resize);
 resize();
+// Also when the panel beside it opens; without a size there is nothing to draw on.
+new ResizeObserver(() => { if (arena.clientHeight > 0) resize(); }).observe(arena);
 
 gameArena = new GameArena(ctx, gameSprites, document.getElementById('modern-effects'), currentLook);
 

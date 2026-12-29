@@ -11,10 +11,26 @@ files of the game stay the same with or without them.
 ## One design for four pages
 
 Ship workbench, showroom ("Bosses and enemies"), Survival difficulty and sounds
-share `sandbox/sandbox.css` and a head with links to each other. The ship page
-adds `sandbox/workbench.css` and has six tabs (`sandbox/tabs.ts`):
+share `sandbox/sandbox.css`, the class `SandboxPage` (`sandbox/sandbox-page.ts`)
+and one round menu (`sandbox/menu/`), approved by the owner on 2026-12-29:
 
-| Tab      | What it holds                                                |
+- A hub in the corner is all there is at first, and the arena has the whole
+  screen. A press opens a ring with the four pages; a page opens a fan with its
+  parts; a part opens its panel at the left, and the menu shrinks into the
+  corner, 30 % transparent. A press there opens it again; Escape, the hub or a
+  press beside it shrinks it.
+- An icon makes room for its curved name under the pointer or with the keyboard.
+  On a touch screen the first tap on a part names it, the second opens it.
+- The menu wears the style on show: prepared plates in Futuristic, solid shapes
+  in Modern, pixels in Retro. The pages without a style take the last one.
+- `sandbox/menu/menu-pages.ts` lists the pages and their parts. A part has its
+  address (`difficulty.html#simulate`), and the elements of the page name their
+  part in `data-part`. The chart also stands beside the sliders of the
+  difficulty page (`data-beside`), except on phones.
+
+The parts of the ship page:
+
+| Part     | What it holds                                                |
 | -------- | ------------------------------------------------------------ |
 | Ship     | Style, design, colours, weapon looks, ship picture, scene    |
 | Upgrades | The fifteen upgrades, by part of the ship                    |
@@ -27,7 +43,7 @@ adds `sandbox/workbench.css` and has six tabs (`sandbox/tabs.ts`):
   `sandbox/fitting-rows.ts`).
 - On a phone the pages do not scroll. `sandbox/cards.ts` puts the rows on cards
   that fit the screen, turned by a wipe or the arrows under them; after the last
-  card of a tab comes the next tab. The stylesheet decides when: a host with
+  card of a part comes the next part. The stylesheet decides when: a host with
   `overflow-y: hidden` turns cards, any other scrolls.
 - Questions stand in a window of the page (`sandbox/questions.ts`).
 
@@ -38,7 +54,7 @@ The sandbox draws with the modules of the game and keeps only its controls:
 - `sandbox/game-arena.ts` puts the bots and obstacles into a game world and lets
   the game draw enemies, beams, hazards, explosions, exhaust and score popups.
 - `sandbox/game-stage.html` shows the HUD or the background of the game in a
-  frame over and under the canvas. The controls are in the tabs Test and
+  frame over and under the canvas. The controls are in the parts Test and
   Ship; they are not part of an exported configuration.
 - `sandbox/weapon-numbers.ts` reads the upgrade sliders from the mastery tracks
   in `data/arsenal.json`.

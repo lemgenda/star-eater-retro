@@ -4,7 +4,7 @@
 
 Generated from `asset-manifest.json` (snapshot 2026-12-29). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
 
-**623 files · 32446.7 KiB total.**
+**639 files · 32545.5 KiB total.**
 
 ## Animation and Particle Definitions
 
@@ -526,7 +526,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-29). This catalogue is a 
 
 ## Menus and Modals
 
-132 files · 15168.9 KiB.
+148 files · 15267.8 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
@@ -630,6 +630,17 @@ Generated from `asset-manifest.json` (snapshot 2026-12-29). This catalogue is a 
 | `assets/images/styles/futuristic/hud/hangar/still-striker.webp` | 960 × 540 | 52.5 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hangar/still-thunder.webp` | 960 × 540 | 55.9 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hangar/title-icon.webp` | 133 × 128 | 2.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/sandbox/fan-31-hover.webp` | 920 × 920 | 7.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/sandbox/fan-31-lit.webp` | 920 × 920 | 7.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/sandbox/fan-31.webp` | 920 × 920 | 7.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/sandbox/fan-34-hover.webp` | 920 × 920 | 8.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/sandbox/fan-34-lit.webp` | 920 × 920 | 8.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/sandbox/fan-34.webp` | 920 × 920 | 7.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/sandbox/hub-lit.webp` | 920 × 920 | 10.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/sandbox/hub.webp` | 920 × 920 | 10.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/sandbox/ring-hover.webp` | 920 × 920 | 10.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/sandbox/ring-lit.webp` | 920 × 920 | 10.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/sandbox/ring.webp` | 920 × 920 | 9.4 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/cockpit/button-blue-lit.svg` | 64 × 64 | 0.2 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/cockpit/button-blue.svg` | 64 × 64 | 0.2 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/cockpit/button-gold-lit.svg` | 64 × 64 | 0.2 KiB | Not recorded | active | needs-licence |
@@ -637,6 +648,11 @@ Generated from `asset-manifest.json` (snapshot 2026-12-29). This catalogue is a 
 | `assets/images/styles/modern/cockpit/button-later.svg` | 64 × 64 | 0.2 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/cockpit/switch-off.svg` | 60 × 60 | 0.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/cockpit/switch-on.svg` | 60 × 60 | 0.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/sandbox/bars.svg` | 24 × 24 | 0.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/sandbox/chart.svg` | 24 × 24 | 0.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/sandbox/copy.svg` | 24 × 24 | 0.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/sandbox/list.svg` | 24 × 24 | 0.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/sandbox/save.svg` | 24 × 24 | 0.2 KiB | Not recorded | active | needs-licence |
 | `assets/video/hangar/comet.mp4` | 960 × 540 | 790.5 KiB | Not recorded | active | needs-licence |
 | `assets/video/hangar/hunter.mp4` | 960 × 540 | 860.5 KiB | Not recorded | active | needs-licence |
 | `assets/video/hangar/santa.mp4` | 960 × 540 | 1232.3 KiB | Not recorded | active | needs-licence |

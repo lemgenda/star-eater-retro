@@ -8,13 +8,13 @@ import { browserStorage } from '../js/modules/persistence/storage-port.ts';
 import { STORAGE_KEYS } from '../js/modules/persistence/storage-keys.ts';
 import { byId } from '../js/modules/ui/dom.ts';
 import { difficultySettingsSchema, type DifficultyNumbers } from '../shared/difficulty-settings.ts';
-import { Cards } from './cards.ts';
 import { DifficultyChart, LINES } from './difficulty-chart.ts';
 import { changedKeys, DifficultyFields, withNumber } from './difficulty-fields.ts';
 import { enemiesByThreat, nextLevels, PLAYERS, threatByLevel } from './difficulty-forecast.ts';
 import { DifficultyPublisher } from './difficulty-publisher.ts';
 import { element, tableRow } from './elements.ts';
 import { Questions } from './questions.ts';
+import { SandboxPage } from './sandbox-page.ts';
 
 /** The forecast waits this long after the last move of a slider. */
 const PAUSE_MS = 60;
@@ -175,5 +175,5 @@ function parsed(json: string): unknown {
 
 byId('difficulty-off', HTMLElement).hidden = config.difficulty.active;
 show();
-new Cards(byId('difficulty-cards', HTMLElement));
+new SandboxPage('difficulty', byId('difficulty-cards', HTMLElement), false);
 if (publisher !== null) detach(publisher.load(), 'sandbox.difficultyRejected');

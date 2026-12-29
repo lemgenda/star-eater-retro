@@ -1,6 +1,7 @@
 /** The sliders of the difficulty panel: their names, their groups, and what they show. */
 import { DIFFICULTY_LIMITS, DIFFICULTY_PAIRS, type DifficultyKey, type DifficultyNumbers } from '../shared/difficulty-settings.ts';
 import { element } from './elements.ts';
+import type { PartId } from './menu/menu-pages.ts';
 
 interface Field {
   readonly key: DifficultyKey;
@@ -10,14 +11,14 @@ interface Field {
 }
 
 interface FieldGroup {
-  readonly title: string;
+  readonly part: PartId<'difficulty'>;
   readonly text: string;
   readonly fields: readonly Field[];
 }
 
 export const FIELD_GROUPS: readonly FieldGroup[] = [
   {
-    title: 'Strength of a level',
+    part: 'strength',
     text: 'How much threat a level may hold. This changes the difficulty most.',
     fields: [
       { key: 'budget.start', label: 'At the start', help: 'Everybody gets this much from level 76.' },
@@ -29,7 +30,7 @@ export const FIELD_GROUPS: readonly FieldGroup[] = [
     ],
   },
   {
-    title: 'Score of the player',
+    part: 'score',
     text: 'What counts when the game judges a player. The chart shows three fixed kinds of player, so these sliders do not move it: try them with "Test here".',
     fields: [
       { key: 'pilot.weights.ship', label: 'Upgrades of the ship' },
@@ -42,7 +43,7 @@ export const FIELD_GROUPS: readonly FieldGroup[] = [
     ],
   },
   {
-    title: 'Bosses and escorts',
+    part: 'bosses',
     text: 'The first five bosses always come alone and in order.',
     fields: [
       { key: 'bosses.choices', label: 'Groups to draw from', help: 'Higher: more surprise, less exact.' },
@@ -53,7 +54,7 @@ export const FIELD_GROUPS: readonly FieldGroup[] = [
     ],
   },
   {
-    title: 'Reinforcements',
+    part: 'backup',
     text: 'Only in "Kill \'em all" and "Keep \'em coming".',
     fields: [
       { key: 'reinforcements.threatDown.0', label: 'First when this much is beaten', percent: true },
@@ -65,7 +66,7 @@ export const FIELD_GROUPS: readonly FieldGroup[] = [
     ],
   },
   {
-    title: 'Threat of the enemies',
+    part: 'threat',
     text: 'What makes an enemy dangerous. Changes the table of enemies and the points.',
     fields: [
       { key: 'threat.weights.hull', label: 'Hull' },
@@ -99,19 +100,20 @@ export class DifficultyFields {
 
   /** `change` gets the number the user sets; undefined goes back to what is published. */
   constructor(host: HTMLElement, change: (key: DifficultyKey, value: number | undefined) => void) {
-    FIELD_GROUPS.forEach((group, i) => {
+    for (const group of FIELD_GROUPS) {
       const count = element('span', 'difficulty-count');
-      const box = element('details', 'sb-group');
-      box.open = i === 0;
-      const title = element('summary');
-      title.append(element('span', '', group.title), count);
-      box.append(title, element('p', 'sb-hint', group.text), ...group.fields.map((field) => this.#row(field, change)));
+      const box = element('section', 'sb-group');
+      box.dataset['part'] = group.part;
+      box.hidden = true;
+      const hint = element('p', 'sb-hint', group.text);
+      hint.append(count);
+      box.append(hint, ...group.fields.map((field) => this.#row(field, change)));
       this.#draw.push((numbers, published) => {
         const n = group.fields.filter(({ key }) => numbers[key] !== published[key]).length;
         count.textContent = n === 0 ? '' : `${String(n)} changed`;
       });
       host.append(box);
-    });
+    }
   }
 
   show(numbers: DifficultyNumbers, published: DifficultyNumbers): void {

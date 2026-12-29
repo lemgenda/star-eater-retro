@@ -18,7 +18,7 @@
  * API and requires Playwright Chromium (`npx playwright install chromium`).
  * Prints each problem and exits 1.
  */
-import { pressControl, showControl } from './sandbox-tabs.ts';
+import { pressControl, showControl } from './sandbox-parts.ts';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -763,8 +763,7 @@ async function sandbox(browser: Browser): Promise<void> {
     await pressControl(page, 'clearObstaclesBtn');
     await page.screenshot({ path: join(SHOTS, 'sandbox-beam-environmental-obstacles.png') });
 
-    // Only one sidebar accordion can be open at a time. Return to the style
-    // controls; drones are gone, so the full-health baseline remains stable.
+    // Drones are gone, so the full-health baseline remains stable.
     // The sandbox mount-geometry selector is intentionally independent of
     // visual style. Match production's Futuristic mount table for this parity
     // pass rather than leaving the sandbox's Retro default selected.

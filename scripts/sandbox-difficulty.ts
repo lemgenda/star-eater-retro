@@ -2,6 +2,7 @@
 import { join } from 'node:path';
 import type { Page } from 'playwright';
 import { difficultySettingsSchema } from '../shared/difficulty-settings.ts';
+import { throughMenu } from './sandbox-parts.ts';
 
 type Check = (condition: boolean, message: string) => void;
 
@@ -32,6 +33,7 @@ export async function sandboxDifficulty(page: Page, origin: string, shots: strin
   await page.locator('#difficulty-publish').click();
   await page.screenshot({ path: join(shots, 'sandbox-difficulty-ask.png') });
   await page.getByRole('button', { name: 'Yes' }).click();
+  await throughMenu(page, 'Survival difficulty', 'Versions');
   await page.locator('#difficulty-versions li').waitFor();
   const sent = difficultySettingsSchema.safeParse(settings);
   check(sent.success && sent.data.numbers['budget.perScore'] === 45, 'the difficulty panel should publish the number of its slider.');

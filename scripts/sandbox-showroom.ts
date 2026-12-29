@@ -15,7 +15,7 @@ async function pick(page: Page, id: string, value: string): Promise<void> {
 }
 
 export async function sandboxShowroom(page: Page, origin: string, shots: string, check: Check): Promise<void> {
-  await page.goto(`${origin}/sandbox/showroom.html`, { waitUntil: 'load' });
+  await page.goto(`${origin}/sandbox/showroom.html#who`, { waitUntil: 'load' });
   await page.waitForFunction(() => 'showroom' in window);
   const who = await page.locator('#show-who option').evaluateAll((options) => options.map((option) => (option as HTMLOptionElement).value));
   check(who.length === 21, `the showroom should offer 5 bosses and 16 enemies, not ${String(who.length)}.`);

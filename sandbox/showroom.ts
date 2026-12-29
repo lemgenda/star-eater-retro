@@ -19,8 +19,8 @@ import { syncHudIcons } from '../js/modules/ui/modern-hud-icons.ts';
 import { Parallax } from '../js/modules/ui/parallax.ts';
 import type { ChosenAttack } from '../js/modules/world/types.ts';
 import { VISUAL_STYLE_IDS } from '../shared/visual-styles.ts';
-import { Cards } from './cards.ts';
 import { gameMarkup } from './game-markup.ts';
+import { SandboxPage } from './sandbox-page.ts';
 import { attacksOf, choicesOf, SHIP_PATHS, SHOWN_BOSSES, SHOWN_ENEMIES, ShowroomWorld, type Act, type Phase } from './showroom-world.ts';
 
 declare global {
@@ -160,6 +160,7 @@ async function showStyle(): Promise<void> {
   // Another style was chosen meanwhile, and its own load shows it.
   if (field('show-style').value !== style) return;
   document.body.dataset['style'] = style;
+  page.show(style);
   syncHudIcons(game, style);
   renderer.requestWeapons();
 }
@@ -185,7 +186,8 @@ canvas.addEventListener('pointermove', (event) => {
   show.pointer = pointer;
 });
 
-new Cards(byId('showroom-form', HTMLElement));
+const page = new SandboxPage('bosses', byId('showroom-form', HTMLElement), true);
+field('show-style').value = page.look;
 syncControls();
 showNumbers();
 restart();

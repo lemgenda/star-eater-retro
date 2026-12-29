@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "auditDate": "2026-12-23",
   "baselineCommit": "b92c8076ecf26c24ce4b8b7baa4bbdabc866822c",
-  "scopeCount": 504,
+  "scopeCount": 520,
   "methodology": {
     "hash": "SHA-256 of raw repository file bytes",
     "xml": "Python 3.12 standard-library ElementTree parse with comments retained",
@@ -20230,6 +20230,662 @@
       },
       "verificationDate": "2026-12-29",
       "creationClassification": "project rendering of a third-party icon"
+    },
+    {
+      "path": "assets/images/styles/futuristic/sandbox/fan-31-hover.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 7968,
+      "sha256": "0c29d307fc72d2e692d0741210e7d4b9f52111a1a90ebae2e41339721bdde374",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Computed in this project on 2026-12-29 as a plate of the round menu of the sandbox; the owner approved it in the mock-up of that day"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Own geometry; no source to compare with.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "verificationDate": "2026-12-29",
+      "creationClassification": "drawn in this project",
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 920,
+        "height": 920,
+        "mode": "RGBA",
+        "frames": 1
+      }
+    },
+    {
+      "path": "assets/images/styles/futuristic/sandbox/fan-31-lit.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 8024,
+      "sha256": "403347b84fc0f2ac4e6a39142e64df6b9e4911e6181046961212a71374a89a5f",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Computed in this project on 2026-12-29 as a plate of the round menu of the sandbox; the owner approved it in the mock-up of that day"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Own geometry; no source to compare with.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "verificationDate": "2026-12-29",
+      "creationClassification": "drawn in this project",
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 920,
+        "height": 920,
+        "mode": "RGBA",
+        "frames": 1
+      }
+    },
+    {
+      "path": "assets/images/styles/futuristic/sandbox/fan-31.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 7390,
+      "sha256": "25135362954cf5fcf7129b5f2f54f4a6d354bc246a7a713a0bbcdbef82748daf",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Computed in this project on 2026-12-29 as a plate of the round menu of the sandbox; the owner approved it in the mock-up of that day"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Own geometry; no source to compare with.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "verificationDate": "2026-12-29",
+      "creationClassification": "drawn in this project",
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 920,
+        "height": 920,
+        "mode": "RGBA",
+        "frames": 1
+      }
+    },
+    {
+      "path": "assets/images/styles/futuristic/sandbox/fan-34-hover.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 8400,
+      "sha256": "ddd79b2b48e9ed6436908458edeb8e89825c2f4eef996de29c5b5759bc9d2682",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Computed in this project on 2026-12-29 as a plate of the round menu of the sandbox; the owner approved it in the mock-up of that day"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Own geometry; no source to compare with.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "verificationDate": "2026-12-29",
+      "creationClassification": "drawn in this project",
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 920,
+        "height": 920,
+        "mode": "RGBA",
+        "frames": 1
+      }
+    },
+    {
+      "path": "assets/images/styles/futuristic/sandbox/fan-34-lit.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 8494,
+      "sha256": "641b58c6252a2fb5c34d0a4ee1c276915c0f2e27b962a10b43820725083b126f",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Computed in this project on 2026-12-29 as a plate of the round menu of the sandbox; the owner approved it in the mock-up of that day"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Own geometry; no source to compare with.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "verificationDate": "2026-12-29",
+      "creationClassification": "drawn in this project",
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 920,
+        "height": 920,
+        "mode": "RGBA",
+        "frames": 1
+      }
+    },
+    {
+      "path": "assets/images/styles/futuristic/sandbox/fan-34.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 7756,
+      "sha256": "2cdd804959d57025ca7d589298e37d1ebe191bb6f9b66d0ec561025daefe6bb5",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Computed in this project on 2026-12-29 as a plate of the round menu of the sandbox; the owner approved it in the mock-up of that day"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Own geometry; no source to compare with.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "verificationDate": "2026-12-29",
+      "creationClassification": "drawn in this project",
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 920,
+        "height": 920,
+        "mode": "RGBA",
+        "frames": 1
+      }
+    },
+    {
+      "path": "assets/images/styles/futuristic/sandbox/hub-lit.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 10524,
+      "sha256": "85aa0110dfed1798691472cb70523f9a916108801821238de0a8d0bab0a966fd",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Computed in this project on 2026-12-29 as a plate of the round menu of the sandbox; the owner approved it in the mock-up of that day"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Own geometry; no source to compare with.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "verificationDate": "2026-12-29",
+      "creationClassification": "drawn in this project",
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 920,
+        "height": 920,
+        "mode": "RGBA",
+        "frames": 1
+      }
+    },
+    {
+      "path": "assets/images/styles/futuristic/sandbox/hub.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 10578,
+      "sha256": "af3e6138b544dfc00a9d9b080dfb34486423d5a10a0d1c88dd41d5edb54824c3",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Computed in this project on 2026-12-29 as a plate of the round menu of the sandbox; the owner approved it in the mock-up of that day"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Own geometry; no source to compare with.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "verificationDate": "2026-12-29",
+      "creationClassification": "drawn in this project",
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 920,
+        "height": 920,
+        "mode": "RGBA",
+        "frames": 1
+      }
+    },
+    {
+      "path": "assets/images/styles/futuristic/sandbox/ring-hover.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 10794,
+      "sha256": "0200b89d6210f438d87e1f6d53a9d7e2d31d5e24bc170592516fa32cc629518c",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Computed in this project on 2026-12-29 as a plate of the round menu of the sandbox; the owner approved it in the mock-up of that day"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Own geometry; no source to compare with.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "verificationDate": "2026-12-29",
+      "creationClassification": "drawn in this project",
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 920,
+        "height": 920,
+        "mode": "RGBA",
+        "frames": 1
+      }
+    },
+    {
+      "path": "assets/images/styles/futuristic/sandbox/ring-lit.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 10924,
+      "sha256": "f247afbdfdd98d4b2590a297773c957401718d6f910ce28c698834841b0cfefe",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Computed in this project on 2026-12-29 as a plate of the round menu of the sandbox; the owner approved it in the mock-up of that day"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Own geometry; no source to compare with.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "verificationDate": "2026-12-29",
+      "creationClassification": "drawn in this project",
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 920,
+        "height": 920,
+        "mode": "RGBA",
+        "frames": 1
+      }
+    },
+    {
+      "path": "assets/images/styles/futuristic/sandbox/ring.webp",
+      "category": "futuristic",
+      "fileType": "webp",
+      "fileSize": 9600,
+      "sha256": "c36623c709b26d303ac94e4557df805dff1fe6045b31736108a32d1caf9678bf",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Computed in this project on 2026-12-29 as a plate of the round menu of the sandbox; the owner approved it in the mock-up of that day"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Own geometry; no source to compare with.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "verificationDate": "2026-12-29",
+      "creationClassification": "drawn in this project",
+      "rasterMetadata": {
+        "format": "WEBP",
+        "width": 920,
+        "height": 920,
+        "mode": "RGBA",
+        "frames": 1
+      }
+    },
+    {
+      "path": "assets/images/styles/modern/sandbox/bars.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 139,
+      "sha256": "6fb1001428d6a0ec05abcca86f6c78c6799351df500f8fa85fbbe77345283bd7",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-29 as an icon of the round menu of the sandbox; the owner approved it in the mock-up of that day"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Own geometry; no source to compare with.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "verificationDate": "2026-12-29",
+      "creationClassification": "drawn in this project",
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 24 24",
+        "width": null,
+        "height": null,
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 40,
+        "fillStrokeValues": [
+          "currentColor"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      }
+    },
+    {
+      "path": "assets/images/styles/modern/sandbox/chart.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 150,
+      "sha256": "eb61a9cbf1ff22e13888234f9f13621da066ec055f075bb7f73593c8684689e5",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-29 as an icon of the round menu of the sandbox; the owner approved it in the mock-up of that day"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Own geometry; no source to compare with.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "verificationDate": "2026-12-29",
+      "creationClassification": "drawn in this project",
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 24 24",
+        "width": null,
+        "height": null,
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 51,
+        "fillStrokeValues": [
+          "currentColor"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      }
+    },
+    {
+      "path": "assets/images/styles/modern/sandbox/copy.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 129,
+      "sha256": "e2339ba79a8b861f95e840440b152ffd7601372a5f54e22327fceffdb35f989f",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-29 as an icon of the round menu of the sandbox; the owner approved it in the mock-up of that day"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Own geometry; no source to compare with.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "verificationDate": "2026-12-29",
+      "creationClassification": "drawn in this project",
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 24 24",
+        "width": null,
+        "height": null,
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 30,
+        "fillStrokeValues": [
+          "currentColor"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      }
+    },
+    {
+      "path": "assets/images/styles/modern/sandbox/list.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 172,
+      "sha256": "271e0c1303095aabaeb7e31da9735d80c313412472a7e9674fd5338a09061b7c",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-29 as an icon of the round menu of the sandbox; the owner approved it in the mock-up of that day"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Own geometry; no source to compare with.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "verificationDate": "2026-12-29",
+      "creationClassification": "drawn in this project",
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 24 24",
+        "width": null,
+        "height": null,
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 73,
+        "fillStrokeValues": [
+          "currentColor"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      }
+    },
+    {
+      "path": "assets/images/styles/modern/sandbox/save.svg",
+      "category": "modern",
+      "fileType": "svg",
+      "fileSize": 161,
+      "sha256": "02e2941ebae78c3a1900a449d832509804602710146530feb67523ea46d77ccb",
+      "verificationStatus": "partially-verified",
+      "sourceProvider": "Star Eater Retro project",
+      "ownerProvenanceStatement": null,
+      "evidence": [
+        "Drawn in this project on 2026-12-29 as an icon of the round menu of the sandbox; the owner approved it in the mock-up of that day"
+      ],
+      "sourceUrl": null,
+      "originalAssetName": null,
+      "originalCreator": null,
+      "iconSet": null,
+      "collectionPrefix": null,
+      "license": null,
+      "licenseUrl": null,
+      "requiredAttribution": null,
+      "sourceComparison": "Own geometry; no source to compare with.",
+      "matchClassification": "no-match",
+      "modifiedFromSource": null,
+      "uncertainty": [
+        "No licence is recorded for the original work of this project."
+      ],
+      "verificationDate": "2026-12-29",
+      "creationClassification": "drawn in this project",
+      "svgMetadata": {
+        "xmlWellFormed": true,
+        "rootElement": "svg",
+        "viewBox": "0 0 24 24",
+        "width": null,
+        "height": null,
+        "elementCounts": {
+          "path": 1,
+          "svg": 1
+        },
+        "pathCount": 1,
+        "pathDataCharacterCount": 42,
+        "fillStrokeValues": [
+          "currentColor"
+        ],
+        "transformCount": 0,
+        "transforms": [],
+        "groupCount": 0,
+        "clipPathCount": 0,
+        "comments": [],
+        "generatorMetadata": [],
+        "embeddedNotices": []
+      }
     }
   ],
   "providerTerms": {

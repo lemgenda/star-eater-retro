@@ -56,7 +56,7 @@ open stands only in the [checklist](checklist.md).
       stylesheets, six heights of buttons (17 to 48 px), text sizes
       from 10 px and only one page that links to all the others. The difficulty
       and sound pages have no way back. Since v0.128.19 all four share
-      `sandbox/sandbox.css` and a head with links to each other.
+      `sandbox/sandbox.css`; since v0.133.0 one round menu leads to every part.
 - [x] **V8. Workbench: groups by history, not by task.** Eleven groups. "Ship,
       Colours & Flight" mixes looks and physics, "Showcase & Bots" holds 23
       controls and the links to the other pages, the 15 upgrades stand at the

@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import type { Page, Request } from 'playwright';
 import { gameSetup } from '../tests/helpers/game-setup.ts';
 import { sandboxDifficulty } from './sandbox-difficulty.ts';
+import { throughMenu } from './sandbox-parts.ts';
 import { sandboxSounds } from './sandbox-sounds.ts';
 import { VISUAL_STYLE_IDS } from '../shared/visual-styles.ts';
 import { serveGameSetup } from './serve-game-setup.ts';
@@ -29,6 +30,17 @@ export async function sandboxSite(page: Page, origin: string, shots: string, che
     await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ versions: [{ id: 1, by: 'BROWSERTEST', createdAt: Date.now(), restoredFrom: null, original: false }] }) });
   });
   await page.goto(new URL('sandbox/starship-sandbox.html', origin).href, { waitUntil: 'networkidle' });
+  check(await page.locator('#sidebar').isHidden(), 'the ship page should start with its arena alone.');
+  await page.screenshot({ path: join(shots, 'site-sandbox-closed.png') });
+  const shipAt = (): Promise<number> => page.evaluate(() => {
+    const { ship } = (window as unknown as { __sandboxBeamPreviewDebug: { ship: { x: number } } }).__sandboxBeamPreviewDebug;
+    return ship.x / (document.getElementById('arena')?.clientWidth ?? 1);
+  });
+  const before = await shipAt();
+  await throughMenu(page, 'Ship', 'Ship');
+  await page.locator('#visualStyle').waitFor();
+  const after = await shipAt();
+  check(Math.abs(after - before) < 0.1, `the ship should keep its place in the arena when the panel opens: ${before.toFixed(2)}, then ${after.toFixed(2)}.`);
   await page.locator('#visualStyle').selectOption('3d');
   await page.waitForFunction(() => document.getElementById('telemetry')?.textContent.includes('_topdown.webp') === true);
   const sheets = await page.evaluate(() => performance.getEntriesByType('resource').filter(({ name }) => /_topdown-[\w-]+\.webp$/u.test(name)).length);
@@ -38,7 +50,7 @@ export async function sandboxSite(page: Page, origin: string, shots: string, che
   check(await hud.count() === 1, 'the built sandbox should hold the HUD of the game.');
   await page.screenshot({ path: join(shots, 'site-sandbox.png') });
   check(await page.locator('#flightMaxSpeed').inputValue() === '420', 'the built sandbox should open with the setup saved on the server.');
-  await page.getByRole('tab', { name: 'Save' }).click();
+  await throughMenu(page, 'Ship', 'Save');
   await page.getByRole('button', { name: 'Save for the game' }).click();
   await page.getByRole('button', { name: 'Yes', exact: true }).click();
   await page.locator('.setup-versions li').waitFor();
@@ -46,8 +58,7 @@ export async function sandboxSite(page: Page, origin: string, shots: string, che
   check(sent?.setup.flight.maxSpeed === 420, 'the built sandbox should save the setup on show for the game.');
   await page.screenshot({ path: join(shots, 'site-sandbox-saver.png') });
 
-  // A phone, upright and on its side: the arena keeps its room, and the ship flies by touch. On its side
-  // the bar with the tools takes 44 px of the height.
+  // A phone, upright and on its side: the arena keeps its room, and the ship flies by touch.
   for (const [name, width, height, room] of [['upright', 390, 844, 380], ['side', 844, 390, 340]] as const) {
     // From the middle, because a ship at the edge cannot speed up; a phone does not show the button for it.
     await page.setViewportSize({ width: 1280, height: 720 });
@@ -66,7 +77,7 @@ export async function sandboxSite(page: Page, origin: string, shots: string, che
   await page.setViewportSize({ width: 1280, height: 720 });
 
   await loaded();
-  await page.locator('a[href="./showroom.html"]').evaluate((link) => { (link as HTMLAnchorElement).click(); });
+  await throughMenu(page, 'Bosses and enemies', 'On show');
   await page.waitForFunction(() => 'showroom' in window);
   for (const style of VISUAL_STYLE_IDS) {
     await page.locator('#show-style').selectOption(style);
@@ -77,8 +88,7 @@ export async function sandboxSite(page: Page, origin: string, shots: string, che
   check(await page.locator('#show-who option').count() === 21, 'the built showroom should offer every boss and enemy.');
 
   await loaded();
-  await page.goBack({ waitUntil: 'load' });
-  await page.locator('a[href="./sounds.html"]').evaluate((link) => { (link as HTMLAnchorElement).click(); });
+  await throughMenu(page, 'Sounds', 'Weapons');
   await sandboxSounds(page, shots, check);
   await sandboxDifficulty(page, origin, shots, check);
 }

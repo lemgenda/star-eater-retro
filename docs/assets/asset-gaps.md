@@ -1,11 +1,11 @@
 # Asset Gaps
 
-Genuine gaps, duplicates and owner decisions, checked on 2026-12-29 against 623
+Genuine gaps, duplicates and owner decisions, checked on 2026-12-29 against 639
 files under `assets/`. The manifest is the file-level source of truth.
 
 ## Broken or Missing Today
 
-- The manifest matches all 623 files exactly once, with exact sizes.
+- The manifest matches all 639 files exactly once, with exact sizes.
   `tests/unit/asset-manifest.test.ts` checks file presence, size, duplicate
   paths and ids, and references from game data. No referenced file is missing.
 - The 33 achievement badge icons are present and loaded by the statistics panel.
@@ -14,8 +14,8 @@ files under `assets/`. The manifest is the file-level source of truth.
 - The six player and Xmas chassis sheets are loaded from
   `assets/images/styles/futuristic/ships/{player,xmas}/` by production and
   sandbox.
-- The Futuristic folder holds 281 files, 14.40 MiB:
-  - 277 have the manifest status `active`; `asset-usage-map.md` lists them by
+- The Futuristic folder holds 292 files, 14.49 MiB:
+  - 288 have the manifest status `active`; `asset-usage-map.md` lists them by
     kind.
   - 4 have the status `unused`: icons of later game modes.
 - Modern keeps two older line icons of the present and the nickname token; Santa
@@ -23,7 +23,7 @@ files under `assets/`. The manifest is the file-level source of truth.
 - 96 files that nothing loaded, 5.71 MiB, were deleted on 2026-12-26 at the
   request of the owner. The 26 images of icon buttons of v0.89.0 (0.45 MiB) and
   38 more pictures of v0.89.1 (0.68 MiB) followed on the same day.
-- The active Futuristic files without the cockpit total 14.12 MiB of the 15 MiB
+- The active Futuristic files without the cockpit total 14.22 MiB of the 15 MiB
   that the owner set on 2026-12-24.
 - The pictures of the cockpit have a budget of their own of 2 MiB (owner,
   2026-12-26). They take 0.22 MiB, both styles together.

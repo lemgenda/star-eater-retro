@@ -8,7 +8,7 @@ import { LoopPlayer } from '../js/modules/audio/sfx/loop-player.ts';
 import { gameSounds, SoundLibrary } from '../js/modules/audio/sfx/sound-library.ts';
 import type { LoopId, SoundId } from '../js/modules/config/schemas.ts';
 import { byId } from '../js/modules/ui/dom.ts';
-import { Cards } from './cards.ts';
+import { SandboxPage } from './sandbox-page.ts';
 import { isLoop, soundGroups, type SoundEntry } from './sound-names.ts';
 
 const volume = byId('sounds-volume', HTMLInputElement);
@@ -87,18 +87,15 @@ function row({ id, name }: SoundEntry): HTMLLIElement {
   return item;
 }
 
-byId('sounds-groups', HTMLElement).append(...soundGroups().map(({ title, sounds }, i) => {
+byId('sounds-groups', HTMLElement).append(...soundGroups().map(({ part, sounds }) => {
   const section = document.createElement('section');
   section.className = 'sb-group';
-  const heading = document.createElement('h2');
-  heading.id = `sounds-group-${String(i)}`;
-  heading.textContent = title;
-  section.setAttribute('aria-labelledby', heading.id);
+  section.dataset['part'] = part;
   const list = document.createElement('ul');
   list.className = 'sounds-list';
   list.dataset['rows'] = '';
   list.append(...sounds.map(row));
-  section.append(heading, list);
+  section.append(list);
   return section;
 }));
 volume.addEventListener('input', () => {
@@ -109,4 +106,4 @@ byId('sounds-stop', HTMLButtonElement).addEventListener('click', () => {
   for (const button of loops.values()) button.setAttribute('aria-pressed', 'false');
   player?.loops();
 });
-new Cards(byId('sounds-cards', HTMLElement));
+new SandboxPage('sounds', byId('sounds-cards', HTMLElement), false);

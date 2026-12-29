@@ -7,7 +7,7 @@ type Check = (condition: boolean, message: string) => void;
 
 export async function sandboxSounds(page: Page, shots: string, check: Check): Promise<void> {
   const names = page.locator('[data-sound]');
-  await names.first().waitFor();
+  await names.first().waitFor({ state: 'attached' });
   const all = SOUND_IDS.length + LOOP_IDS.length;
   check(await names.count() === all, `the listening page should offer all ${String(all)} sounds.`);
   // A sound that cannot be computed or played throws, which the watch on the page reports.
@@ -16,6 +16,7 @@ export async function sandboxSounds(page: Page, shots: string, check: Check): Pr
   await page.screenshot({ path: join(shots, 'sandbox-sounds.png'), fullPage: true });
   await page.locator('#sounds-stop').click();
   check(await page.locator('[aria-pressed="true"]').count() === 0, 'Stop all should end every sound that goes on.');
+  await page.evaluate(() => { window.location.hash = 'weapons'; });
   await page.getByRole('checkbox', { name: 'Change: StarBlaster shot' }).check();
   check((await page.locator('#sounds-wishes').inputValue()).includes('player-blaster'), 'a marked sound should stand in the list.');
   await page.setViewportSize({ width: 390, height: 844 });

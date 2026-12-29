@@ -129,6 +129,8 @@ The four pages: workbench, showroom, Survival difficulty, sounds.
 - [x] Pictures of the new design shown to the owner before it is built
 - [x] Every control tested before and after; saved sessions and files still open
 - [x] On a phone cards to swipe in place of long pages
+- [x] A round menu in place of the head and the tabs, in the look of each style
+      (mock-up approved by the owner on 2026-12-29)
 - The rest of the page script moves into modules under C10
 
 ## S3. Sound

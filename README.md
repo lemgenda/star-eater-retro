@@ -40,6 +40,48 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.133.0] - 2026-12-29
+
+#### Features & Architecture (v0.133.0)
+
+- **[FEAT] Sandbox: Round Menu in Three Looks**
+  (`sandbox/menu/`, `sandbox/sandbox-page.ts`)
+  - **Mechanism**: `RoundMenu` is a hub in the corner that opens a ring with the
+    four pages; a page opens a fan with its parts (`fanSegments`), and a part on
+    show shrinks the menu into the corner. `MenuBand` draws a ring as prepared
+    plates (Futuristic), solid shapes (Modern) or pixels (Retro, `pixelColour`).
+    It replaces the head with links and the tabs of the ship page.
+  - **Control Planes**: the hub, Escape, the arrow keys, and an address with a
+    part such as `sandbox/difficulty.html#simulate`.
+  - **Invariants & Config**: `MENU_PAGES` in `sandbox/menu/menu-pages.ts` lists
+    4 pages and 30 parts; `data-part` in a page names the part an element belongs
+    to. The last look is kept in `star-eater-sandbox-look-v1`. On a touch screen
+    the first tap on a part tells its name, the second opens it. Eleven WebP
+    plates and five SVG icons, 95 kB together.
+  - **Status**: `ACTIVE`
+- **[FEAT] Sandbox: One Part at a Time**
+  (`sandbox/part-view.ts`)
+  - **Mechanism**: `PartView` shows the elements of one part and names it over
+    the panel. The arena has the whole screen until a part opens. On a phone the
+    cards of a part go on with the next part, on all four pages.
+  - **Control Planes**: the round menu; the arrows and wipes of the cards.
+  - **Invariants & Config**: `data-beside` keeps the chart of the difficulty page
+    beside its sliders on screens wider than 900 px.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.133.0)
+
+- **[PATHOLOGY-NEW] Ship Left Behind When the Arena Changes Size**
+  (`sandbox/starship-sandbox.html`)
+  - **Symptom / Recognition**: with a panel opened on an upright phone of 390 x
+    844, the ship stood at the upper edge of the arena, half out of sight.
+  - **Root Cause**: `resize` changed the arena only, and only with the window, so
+    the ship and the bots kept places of the old size.
+  - **Remediation**: a `ResizeObserver` watches the arena, and `resize` moves the
+    ship and the bots with it.
+  - **Verification**: `scripts/sandbox-site.ts`, "the ship should keep its place
+    in the arena".
+
 ### [v0.132.0] - 2026-12-29
 
 #### Features & Architecture (v0.132.0)
