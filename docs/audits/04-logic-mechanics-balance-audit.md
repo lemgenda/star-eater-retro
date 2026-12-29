@@ -97,16 +97,16 @@ Files are those of `data/`.
 
 ## Numbers that stay
 
-| Number                  | File: line       | Value       | Why it stays              |
-| ----------------------- | ---------------- | ----------- | ------------------------- |
-| Damage growth           | `endless:28`     | 1 %         | Ends a full ship by 300   |
-| Enemy hull growth       | `endless:30`     | 4 %         | As above                  |
-| Hull of Survival bosses | `progression:51` | 30 %        | Levels feel right         |
-| Bomb on a Survival boss | `endless:32`     | 10 %        | Ten bombs, 20 s or more   |
-| Hull of campaign bosses | `bosses:6` on    | 200 to 5000 | See below                 |
-| Shots in the air        | `arsenal:8`      | 24          | Slows only missed shots   |
-| Armour, generators      | `endless:4`      | 9, 10       | Fade by level 200         |
-| Energy cell levels      | `endless:8`      | 100         | The long goal, about 20 h |
+| Number              | File: line       | Value       | Why it stays          |
+| ------------------- | ---------------- | ----------- | --------------------- |
+| Damage growth       | `endless:28`     | 1 %         | Full ship ends by 300 |
+| Enemy hull growth   | `endless:30`     | 4 %         | As above              |
+| Survival boss hull  | `progression:51` | 30 %        | Levels feel right     |
+| Survival boss, bomb | `endless:32`     | 10 %        | Ten bombs, 20 s       |
+| Campaign boss hull  | `bosses:6` on    | 200 to 5000 | See below             |
+| Shots in the air    | `arsenal:8`      | 24          | Slows only misses     |
+| Armour, generators  | `endless:4`      | 9, 10       | Fade by level 200     |
+| Energy cell levels  | `endless:8`      | 100         | Long goal, about 20 h |
 
 Campaign bosses need 20, 50, 50, 67 and 100 bombs without other help. Three
 bombs come every 5 s, so the shortest times are about 33, 83, 83, 112 and 167 s.
