@@ -19,15 +19,16 @@ one JSON answer per line comes out; messages of the game go to standard error.
   this is optional:
   - `seed`: the same seed and actions give the same episode.
   - `role`: `campaign`, `autopilot`, `shepherd`, `ant`, `hunter`, `assassin` or
-    `admiral`. An unknown one counts as `campaign`.
+    `admiral`; `berserker`, `sentinel` and `pirate` fly a wingman (see below). An
+    unknown one counts as `campaign`.
   - `mode`: `campaign` or `endless` (Survival). Without it the role `campaign`
     plays the campaign and every other role Survival.
   - `level`: 1 to 75 in the campaign, 76 or more in Survival.
   - `max_steps`: 3600 without it, one minute of the game.
 - `{"cmd":"step","action":{...}}` moves the game by 1/60 of a second and answers
   with the observation, `reward`, `terminated`, `truncated` and `info`.
-- `{"cmd":"describe"}` answers with the names of the `status` values in their
-  order and the number of campaign levels.
+- `{"cmd":"describe"}` answers with the names of the `status` values and of
+  the roles in their order, and the number of campaign levels.
 - A mistake is answered with `{"error":"..."}`; the bridge goes on.
 
 ## Action
@@ -200,3 +201,86 @@ shapes of the observation stay the same.
 - Levels 8 to 10 and 12 to 14 have 3, 6 and 10 enemies.
 - Finish a comparison of models on the old levels first. Results for levels 7 to
   14 from before v0.123.0 say nothing about them after it.
+
+## Wingmen of Survival
+
+The roles `berserker`, `sentinel` and `pirate` fly a wingman: a friendly ship
+that a pickup calls for 20, 20 and 40 seconds (`docs/game-design-spec.md`,
+Section 13.5). Names and shapes of the observation, the action and the model
+files stay as in version 2. Only the table of roles grows from 7 to 10 rows:
+`role_id` 7 is `berserker`, 8 `sentinel` and 9 `pirate`. The first seven rows
+and all other weights of an older checkpoint stay as they are.
+
+### An Episode
+
+- One call. It ends (`terminated`) when the time is over or the wingman is shot
+  down. `level` is 76 or more; the campaign is refused.
+- The model flies the first ship. The rules of the game fly the second one of a
+  Berserker or Sentinel pair, and a scripted pilot flies the player.
+- `ship`, 1 to 10, sets the level of the player's parts, on which the strength
+  of the wingmen depends. Without it the seed draws one. The seed also draws the
+  moment of the call, within the first ten seconds of the fight.
+- `"pilot":"rules"` lets the rules of the game fly the first ship as well, and
+  `action` is ignored. `info.action` then says what the rules did in the words
+  of the model: a teacher for a first round of imitation, and the mark a trained
+  model has to beat.
+- Three things differ from the game, for the training only. The player is made
+  whole below 35 % of its shield and hull, so a call lasts its time. In the role
+  `pirate` the player leaves the collectables alone, and at least two useful
+  ones are on the field; Survival itself drops two or three a minute.
+- Between two levels the bridge steps on by itself until the fight goes on.
+
+### What Differs in the Observation
+
+The wingman stands in the place of the ship. Friends are rows of a new kind,
+-1, -1 in columns 4 and 5, and always come first:
+
+| Friend | Column 6 | Column 7 |
+| --- | --- | --- |
+| The player, always row 0 | 1 + hull | Shield |
+| Another wingman | Shield and hull together | 0 |
+
+| Value | For a wingman |
+| --- | --- |
+| `ego` 6 and 7 | Its own hull and shield |
+| `ego` 9 | 1 while a Berserker recharges |
+| `ego` 11 | Always 1: it has no magazine |
+| `ego` 13 | Share of its time that is over |
+| `shieldReady`, `gun` | 0 while a Berserker recharges |
+| `ionReady`, `beamReady` | Berserker only; always 0 for the others |
+| `beamEnergy` | Charge of its laser |
+| `lives` | Hull of the player |
+| `starPower`, `warped`, `combo` | Always 0 |
+
+What the pilot of the player sees does not change: the wingmen are not in it.
+
+### What Differs in the Action
+
+- `aim_x` and `aim_y` turn the nose at any time, also in flight and without
+  `fire`. A length below 0.1 leaves it where it is.
+- `dash` does nothing. `ion` and `beam` work for a Berserker only.
+- A Berserker below 10 % of its shield, or with nothing left to fire, holds its
+  fire and recharges until the shield is full. The rules decide this, not the
+  model; the model has to fly it out of reach.
+
+### Rewards of the Wingmen
+
+`info` has `damage`, `blocked`, `collected`, `destroyed` and `playerHull` beside
+the usual values.
+
+| Paid for | Berserker | Sentinel | Pirate |
+| --- | ---: | ---: | ---: |
+| Damage of one blaster shot | 0.1 | 0.02 | 0.02 |
+| The same on the target of its role, extra | 0.2 | 0.08 | 0 |
+| A ship destroyed | 1 | 0.2 | 0.1 |
+| A shot caught that was bound for the player | 0 | 1 | 0 |
+| A collectable | 0 | 0 | 2 |
+| Coming nearer to one, per half arena | 0 | 0 | 0.8 |
+| Its own shield and hull, all of it | -1 | -0.5 | -2 |
+| The player's shield and hull, all of it | -0.5 | -4 | -0.5 |
+| A step beside the player | 0 | 0.005 | 0 |
+| A step out of reach while recharging | 0.01 | 0 | 0 |
+| Being shot down | -2 | -2 | -2 |
+
+The target of a Berserker is a boss, then the ship with the most hull; that of a
+Sentinel the ship nearest to the player.

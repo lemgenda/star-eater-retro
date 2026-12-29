@@ -32,7 +32,7 @@ mastery sources, the perk list, the stats contract or the hangar
 profile. Values the test cannot check (benefits, measured means,
 formulas) are reviewed by hand in the same commit.
 
-The measured columns come from the scripted bot (`tests/helpers/bot.ts`)
+The measured columns come from the scripted bot (`tooling/bot-pilot.ts`)
 with the `invincible` option over three seeds; the
 next section describes the method. Re-measure them when a change moves
 spawn timing or level pacing.

@@ -9,7 +9,7 @@ import { campaignMiniBoss } from '../../js/modules/progression/level-planner.ts'
 import { captureRun, restoreRun, runSnapshotSchema } from '../../js/modules/saves/run-snapshot.ts';
 import type { BossState, World } from '../../js/modules/world/types.ts';
 import { checkRun, maxScore } from '../../shared/score-bounds.ts';
-import { botInput } from '../helpers/bot.ts';
+import { botInput } from '../../tooling/bot-pilot.ts';
 import { config, newWorld, run, runUntil } from '../helpers/world.ts';
 
 const cfg = config();

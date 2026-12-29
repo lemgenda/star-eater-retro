@@ -5,12 +5,11 @@
  */
 import { collect } from '../collectables/collectable-effects.ts';
 import { wrapAngle } from '../core/math.ts';
-import { add, distance, normalize, scale, sub, type Vec2 } from '../core/vec2.ts';
+import { add, distance, scale, sub, type Vec2 } from '../core/vec2.ts';
 import { clampToArena } from '../world/arena.ts';
 import { inPlay } from '../world/in-play.ts';
 import type { System, WingmanState, World } from '../world/types.ts';
-import { safeStep } from './danger.ts';
-import { PILOTS } from './wingman-pilots.ts';
+import { escort, headFor, rulePilot } from './wingman-pilots.ts';
 import { takeHits } from './wingman-damage.ts';
 import { useWeapons } from './wingman-weapons.ts';
 
@@ -29,46 +28,43 @@ function updateRetreat(world: World, w: WingmanState, dt: number): void {
   if (health.shield >= health.shieldMax && w.energy >= 1 && w.overheated === 0) w.retreating = false;
 }
 
-function steer(world: World, w: WingmanState, to: Vec2, look: number, dt: number): void {
+function steer(world: World, w: WingmanState, move: Vec2, look: Vec2 | null, dt: number): void {
   const { speed, steering } = world.config.wingmen.ship;
-  const away = distance(w.pos, to);
-  const wanted = scale(normalize(sub(to, w.pos)), Math.min(speed, away * 6));
-  const share = Math.min(1, steering * dt);
-  w.vel = add(w.vel, scale(sub(wanted, w.vel), share));
+  const wanted = scale(move, speed / Math.max(1, Math.hypot(move.x, move.y)));
+  w.vel = add(w.vel, scale(sub(wanted, w.vel), Math.min(1, steering * dt)));
   w.pos = add(w.pos, scale(w.vel, dt));
-  const turn = wrapAngle(look - w.facing);
+  if (look === null || Math.hypot(look.x, look.y) === 0) return;
+  const turn = wrapAngle(Math.atan2(look.y, look.x) - w.facing);
   w.facing = wrapAngle(w.facing + Math.sign(turn) * Math.min(Math.abs(turn), TURN * dt));
 }
 
 function pickUp(world: World, w: WingmanState): void {
   const { kinds } = world.config.rules.collectables;
   for (const item of world.collectables) {
-    if (item.dead || item.fadeIn > 0) continue;
-    if (distance(item.pos, w.pos) <= world.config.rules.player.pickupRadius + kinds[item.kind].radius) collect(world, item, true);
+    if (item.dead || item.fadeIn > 0 || distance(item.pos, w.pos) > world.config.rules.player.pickupRadius + kinds[item.kind].radius) continue;
+    collect(world, item, true);
+    w.tally.collected += 1;
   }
 }
 
-function fly(world: World, w: WingmanState, place: number, dt: number): void {
-  const { roles } = world.config.wingmen;
-  const radius = world.config.rules.player.hurtRadius;
+/** Returns whether it was shot down. */
+function fly(world: World, w: WingmanState, place: number, dt: number): boolean {
   updateRetreat(world, w, dt);
-  const orders = PILOTS[w.role](world, w, place);
-  const goal = clampToArena(world.config.rules, orders.goal, radius).pos;
-  // On the run even a Berserker looks where it flies.
-  const next = safeStep(world, w.pos, goal, w.retreating ? 1 : roles[w.role].caution, radius);
-  const at = orders.target?.pos ?? (Math.hypot(w.vel.x, w.vel.y) > 40 ? add(w.pos, w.vel) : null);
-  steer(world, w, next, at === null ? w.facing : Math.atan2(at.y - w.pos.y, at.x - w.pos.x), dt);
-  w.pos = clampToArena(world.config.rules, w.pos, radius).pos;
-  useWeapons(world, w, orders.target, dt);
+  const controls = w.controls ?? rulePilot(world, w, place);
+  steer(world, w, controls.move, controls.look, dt);
+  w.pos = clampToArena(world.config.rules, w.pos, world.config.rules.player.hurtRadius).pos;
+  useWeapons(world, w, controls, dt);
   if (w.role === 'pirate') pickUp(world, w);
   takeHits(world, w, dt);
+  return w.dead;
 }
 
 /** Out over the nearer side of the arena, with the engines full on. */
 function leave(world: World, w: WingmanState, dt: number): void {
   const side = w.pos.x < world.config.rules.arena.width / 2 ? -1 : 1;
   w.laser = null;
-  steer(world, w, add(w.pos, { x: side * 400, y: -200 }), side < 0 ? -2.7 : -0.45, dt);
+  const out = { x: side, y: -0.5 };
+  steer(world, w, out, out, dt);
   w.leaving -= dt;
   if (w.leaving <= 0) w.dead = true;
 }
@@ -86,12 +82,12 @@ export const wingmanSystem: System = {
       }
       if (!fighting) {
         w.laser = null;
-        steer(world, w, add(world.player.pos, { x: place % 2 === 0 ? 90 : -90, y: 30 }), w.facing, dt);
+        steer(world, w, headFor(world, w, escort(world, place)), null, dt);
         return;
       }
-      fly(world, w, place, dt);
+      if (fly(world, w, place, dt)) return;
       w.left -= dt;
-      if (!w.dead && w.left <= 0) {
+      if (w.left <= 0) {
         w.leaving = world.config.wingmen.ship.leaveSeconds;
         if (world.wingmen.every((o) => o.dead || o.leaving > 0)) world.events.enqueue('wingmen:left', { role: w.role });
       }

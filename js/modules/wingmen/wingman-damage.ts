@@ -6,14 +6,22 @@ import { beamEnd, isBeamLive, isHazardLive } from '../combat/spawn.ts';
 import { distPointSegment, distance } from '../core/vec2.ts';
 import { hitDamage, projectileDamageKind } from '../endless/endless-damage.ts';
 import { isEnemyHarmful } from '../enemies/enemy-system.ts';
-import type { WingmanState, World } from '../world/types.ts';
+import type { ProjectileState, WingmanState, World } from '../world/types.ts';
 
 function hurt(world: World, w: WingmanState, amount: number, scale = 1): void {
   if (w.dead) return;
-  resolveDamage(w.health, amount, { shieldActive: true, absorption: 0, repair: 0, armour: 0, scale });
+  const { shieldLost, hullLost } = resolveDamage(w.health, amount, { shieldActive: true, absorption: 0, repair: 0, armour: 0, scale });
+  w.tally.lost += (shieldLost + hullLost) / (w.health.shieldMax + w.health.hullMax);
   if (!isDestroyed(w.health)) return;
   w.dead = true;
   world.events.enqueue('wingman:destroyed', { role: w.role, pos: { ...w.pos } });
+}
+
+/** Whether the shot would have passed through the player's shield. */
+function boundForPlayer(world: World, shot: ProjectileState): boolean {
+  const { pos } = world.player;
+  const end = { x: shot.pos.x + shot.vel.x * shot.life, y: shot.pos.y + shot.vel.y * shot.life };
+  return distPointSegment(pos, shot.pos, end) <= world.config.rules.powerups.shield.radius + shot.radius;
 }
 
 export function takeHits(world: World, w: WingmanState, dt: number): void {
@@ -22,6 +30,7 @@ export function takeHits(world: World, w: WingmanState, dt: number): void {
   const radius = w.health.shield > 0 ? world.config.rules.powerups.shield.radius : bare;
   for (const shot of world.projectiles) {
     if (shot.dead || distPointSegment(w.pos, shot.prev, shot.pos) > radius + shot.radius) continue;
+    if (boundForPlayer(world, shot)) w.tally.blocked += 1;
     hitProjectile(world, shot);
     hurt(world, w, hitDamage(world, projectileDamageKind(shot), 0));
   }

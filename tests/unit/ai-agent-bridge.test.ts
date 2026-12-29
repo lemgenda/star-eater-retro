@@ -181,7 +181,7 @@ describe('model runner', () => {
   });
 
   it('numbers the roles as the training does', () => {
-    expect(SHOOTER_ROLES).toEqual(['campaign', 'autopilot', 'shepherd', 'ant', 'hunter', 'assassin', 'admiral']);
+    expect(SHOOTER_ROLES).toEqual(['campaign', 'autopilot', 'shepherd', 'ant', 'hunter', 'assassin', 'admiral', 'berserker', 'sentinel', 'pirate']);
   });
 
   it('refuses a model that asks for something unknown', async () => {

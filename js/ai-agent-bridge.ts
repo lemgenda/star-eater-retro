@@ -12,10 +12,13 @@
  */
 
 import type { AgentObservation } from './modules/ai/world-view.ts';
-import type { InputSnapshot } from './modules/world/types.ts';
+import { WINGMAN_ROLES } from './modules/config/wingmen-schema.ts';
+import type { InputSnapshot, WingmanControls } from './modules/world/types.ts';
 
-/** The place of a role in this list is its number in a model of version 2 (`role_id`). */
-export const SHOOTER_ROLES = ['campaign', 'autopilot', 'shepherd', 'ant', 'hunter', 'assassin', 'admiral'] as const;
+export const SHIP_ROLES = ['campaign', 'autopilot', 'shepherd', 'ant', 'hunter', 'assassin', 'admiral'] as const;
+export type ShipRole = (typeof SHIP_ROLES)[number];
+/** The place of a role in this list is its number in a model of version 2 (`role_id`): the roles of the player's ship, then those of the wingmen: 7 Berserker, 8 Sentinel, 9 Pirate. */
+export const SHOOTER_ROLES = [...SHIP_ROLES, ...WINGMAN_ROLES] as const;
 export type ShooterRole = (typeof SHOOTER_ROLES)[number];
 
 export interface AgentAction {
@@ -269,3 +272,22 @@ export function agentActionToSnapshot(action: AgentAction): InputSnapshot {
   };
 }
 
+
+/** A wingman turns on its own, so it can fly one way and aim another; it has no Shield to switch on. */
+export function agentActionToWingman(action: AgentAction): WingmanControls {
+  const [x, y] = MOVE_VECTORS[Math.max(0, Math.min(8, action.move_dir))] ?? [0, 0];
+  return {
+    move: { x, y },
+    look: Math.hypot(action.aim_x, action.aim_y) > 0.1 ? { x: action.aim_x, y: action.aim_y } : null,
+    fire: action.fire > 0,
+    ion: (action.ion ?? 0) > 0,
+    beam: (action.beam ?? 0) > 0,
+  };
+}
+
+/** What a model would have to answer to fly as these controls do; `facing` is where the ship looks. */
+export function wingmanToAgentAction(controls: WingmanControls, facing: number): AgentAction {
+  const { move, look, fire, ion, beam } = controls;
+  const angle = look === null ? facing : Math.atan2(look.y, look.x);
+  return snapshotToAgentAction({ moveX: move.x, moveY: move.y, shieldPressed: false, ionPressed: ion, fireHeld: fire, beamHeld: beam }, angle);
+}

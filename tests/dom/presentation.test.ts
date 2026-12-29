@@ -15,7 +15,7 @@ import { SpriteCache, spriteNames } from '../../js/modules/render/sprite-cache.t
 import { byId } from '../../js/modules/ui/dom.ts';
 import type { GameEvents } from '../../js/modules/world/events.ts';
 import type { World } from '../../js/modules/world/types.ts';
-import { botInput } from '../helpers/bot.ts';
+import { botInput } from '../../tooling/bot-pilot.ts';
 import { installCanvas, loadIndexHtml, RecordingAudio } from '../helpers/dom-doubles.ts';
 import { newWorld, run } from '../helpers/world.ts';
 import { logRecords } from '../setup.ts';

@@ -11,7 +11,7 @@ import { Rng } from '../../js/modules/core/rng.ts';
 import { stepWorld } from '../../js/modules/simulation/simulation.ts';
 import type { GameEvents } from '../../js/modules/world/events.ts';
 import type { InputSnapshot, World } from '../../js/modules/world/types.ts';
-import { botInput, idleTime, RAY_RING, rayCaster } from './bot.ts';
+import { botInput, idleTime, RAY_RING, rayCaster } from '../../tooling/bot-pilot.ts';
 
 /** Content shared with the config, read only: copied by reference. */
 const SHARED = new Set(['config', 'def', 'entry']);

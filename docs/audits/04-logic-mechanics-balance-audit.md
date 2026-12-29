@@ -12,7 +12,7 @@ open stands only in the [checklist](checklist.md).
   perks, score limits of the server.
 - Calculated from `data/*.json`: strength of the gun, hull and damage of
   enemies by level, bosses in Survival.
-- Flown: the test pilot of `tests/helpers/bot.ts` with a delay of 0.2 s,
+- Flown: the test pilot of `tooling/bot-pilot.ts` with a delay of 0.2 s,
   shooting all the time and using Shield and Ion Pulse.
 - Read later the same day: attacks and movement of enemies, all boss attacks,
   planning of levels, Santa Adventure, saving and loading.

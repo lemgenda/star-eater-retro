@@ -4,7 +4,7 @@ import { filmName } from '../../js/modules/scenes/film-shelf.ts';
 import { SCENE_IDS, type SceneId } from '../../js/modules/scenes/scene-ids.ts';
 import { t } from '../../js/modules/ui/i18n.ts';
 import { damageBossBy } from '../../js/modules/combat/damage.ts';
-import { botInput } from '../helpers/bot.ts';
+import { botInput } from '../../tooling/bot-pilot.ts';
 import { newWorld, run } from '../helpers/world.ts';
 
 function setup(enabled = true, filmed = true) {

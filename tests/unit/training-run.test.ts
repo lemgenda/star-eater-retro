@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SHOOTER_ROLES, snapshotToAgentAction, type AgentAction } from '../../js/ai-agent-bridge.ts';
+import { SHIP_ROLES, snapshotToAgentAction, type AgentAction } from '../../js/ai-agent-bridge.ts';
 import { TrainingRun, type EpisodeOptions, type StepResult } from '../../tooling/training-run.ts';
 import { NO_INPUT } from '../../js/modules/world/types.ts';
 import { config, newWorld, runUntil } from '../helpers/world.ts';
@@ -28,7 +28,7 @@ describe('training on the real game', () => {
   });
 
   it('gives every role finite numbers of a fixed shape, in both modes', () => {
-    for (const role of SHOOTER_ROLES) {
+    for (const role of SHIP_ROLES) {
       for (const [mode, level] of [['campaign', 30], ['endless', SURVIVAL + 14]] as const) {
         for (const r of play(start({ role, mode, level }), 400)) {
           expect([r.ego.length, r.entities.length, r.entity_mask.length, r.status.length]).toEqual([16, 32, 32, 21]);

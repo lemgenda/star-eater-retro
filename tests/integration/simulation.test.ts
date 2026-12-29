@@ -16,7 +16,7 @@ import { projectileSystem } from '../../js/modules/combat/projectile-system.ts';
 import { spawnEnemyOfType } from '../../js/modules/enemies/director.ts';
 import { isRunning } from '../../js/modules/progression/level-flow.ts';
 import type { World } from '../../js/modules/world/types.ts';
-import { botInput } from '../helpers/bot.ts';
+import { botInput } from '../../tooling/bot-pilot.ts';
 import { plannedBotInput } from '../helpers/planner-bot.ts';
 import { config, newWorld, run, runUntil } from '../helpers/world.ts';
 

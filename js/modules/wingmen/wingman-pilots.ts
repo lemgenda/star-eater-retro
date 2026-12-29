@@ -1,15 +1,18 @@
 /**
- * What each kind of wingman does (docs/game-design-spec.md, section 13.5). A
- * pilot only decides; `wingman-system.ts` flies the ship and fires.
+ * What each kind of wingman does without a model (docs/game-design-spec.md,
+ * section 13.5). A pilot only holds the controls; `wingman-system.ts` flies
+ * the ship. A trained model holds the same controls.
  */
 import { PICKUP_EFFECTS } from '../collectables/pickup-effects.ts';
 import type { WingmanRole } from '../config/wingmen-schema.ts';
 import { add, distance, normalize, scale, sub, type Vec2 } from '../core/vec2.ts';
-import type { BossState, EnemyState, WingmanState, World } from '../world/types.ts';
+import { clampToArena } from '../world/arena.ts';
+import type { WingmanControls, WingmanState, World } from '../world/types.ts';
+import { safeStep } from './danger.ts';
+import { chosenTarget, nearest, targets, type Target } from './targets.ts';
+import { blasterReaches, laserReaches, pulseReaches } from './wingman-weapons.ts';
 
-export type Target = EnemyState | BossState;
-
-export interface Orders {
+interface Orders {
   /** Where to fly. */
   readonly goal: Vec2;
   /** Whom to fire at; null holds fire. */
@@ -18,25 +21,10 @@ export interface Orders {
 
 type Pilot = (world: World, wingman: WingmanState, place: number) => Orders;
 
-const bosses = (world: World): BossState[] => world.bosses.filter((b) => !b.dead && b.move.fade <= 0 && b.transition <= 0);
-const targets = (world: World): Target[] => [...bosses(world), ...world.enemies.filter((e) => !e.dead && e.spawning <= 0)];
-
-function nearest<T extends { readonly pos: Vec2 }>(list: readonly T[], to: Vec2): T | null {
-  let found: T | null = null;
-  for (const one of list) if (found === null || distance(one.pos, to) < distance(found.pos, to)) found = one;
-  return found;
-}
-
-/** A boss before any ship, then the ship with the most hull left; of equals the nearer one. */
-function strongest(world: World, from: Vec2): Target | null {
-  const boss = nearest(bosses(world), from);
-  if (boss !== null) return boss;
-  let found: Target | null = null;
-  for (const one of targets(world)) {
-    if (found === null || one.hp > found.hp || (one.hp === found.hp && distance(one.pos, from) < distance(found.pos, from))) found = one;
-  }
-  return found;
-}
+/** Speed a second for every pixel left, so a ship does not overshoot its place. */
+const APPROACH = 6;
+/** Slower than this a ship keeps looking where it looks. */
+const DRIFT = 40;
 
 /** A place `away` from `from`, on the side `toward` lies. */
 const beside = (from: Vec2, toward: Vec2, away: number): Vec2 => {
@@ -45,21 +33,20 @@ const beside = (from: Vec2, toward: Vec2, away: number): Vec2 => {
 };
 
 /** The places beside the player when there is nothing to do. */
-function escort(world: World, place: number): Vec2 {
+export function escort(world: World, place: number): Vec2 {
   const side = place % 2 === 0 ? 1 : -1;
   return add(world.player.pos, { x: side * world.config.wingmen.escort.distance, y: 30 });
 }
 
 const berserker: Pilot = (world, w, place) => {
-  const target = strongest(world, w.pos);
+  const target = chosenTarget(world, 'berserker', w.pos);
   if (target === null) return { goal: escort(world, place), target: null };
   if (w.retreating) {
     const foe = nearest(targets(world), w.pos) ?? target;
     return { goal: beside(foe.pos, w.pos, world.config.wingmen.retreat.distance), target: null };
   }
-  // The two attack from different sides, so they do not cover each other.
-  const spread = (place % 2 === 0 ? 1 : -1) * 0.6;
-  const angle = Math.atan2(w.pos.y - target.pos.y, w.pos.x - target.pos.x) + spread * 0.1;
+  // The two circle their target in opposite ways, so they do not cover each other.
+  const angle = Math.atan2(w.pos.y - target.pos.y, w.pos.x - target.pos.x) + (place % 2 === 0 ? 0.06 : -0.06);
   const reach = target.def.size / 2 + 110;
   return { goal: add(target.pos, { x: Math.cos(angle) * reach, y: Math.sin(angle) * reach }), target };
 };
@@ -81,12 +68,12 @@ function threats(world: World): Vec2[] {
   return list.sort((a, b) => a.urgency - b.urgency).map(({ at }) => at);
 }
 
-const sentinel: Pilot = (world, _w, place) => {
+const sentinel: Pilot = (world, w, place) => {
   const { pos } = world.player;
   const { distance: away } = world.config.wingmen.guard;
   const list = threats(world);
   const first = list[0];
-  const target = nearest(targets(world), pos);
+  const target = chosenTarget(world, 'sentinel', w.pos);
   if (first === undefined) return { goal: escort(world, place), target };
   if (place === 0) return { goal: beside(pos, first, away), target };
   // The second one takes the next threat from another side, or widens the wall.
@@ -97,11 +84,36 @@ const sentinel: Pilot = (world, _w, place) => {
   return { goal: add(pos, { x: Math.cos(wide) * away, y: Math.sin(wide) * away }), target };
 };
 
+/** The nearest collectable the player has a use for. */
+export const nearestUseful = (world: World, from: Vec2): Vec2 | null =>
+  nearest(world.collectables.filter((c) => !c.dead && c.fadeIn <= 0 && PICKUP_EFFECTS[c.kind].useful?.(world) !== false), from)?.pos ?? null;
+
 const pirate: Pilot = (world, w, place) => {
-  const useful = world.collectables.filter((c) => !c.dead && c.fadeIn <= 0 && PICKUP_EFFECTS[c.kind].useful?.(world) !== false);
-  const foe = nearest(targets(world), w.pos);
+  const foe = chosenTarget(world, 'pirate', w.pos);
   const near = foe !== null && distance(foe.pos, w.pos) - foe.def.size / 2 < world.config.wingmen.defend.range;
-  return { goal: nearest(useful, w.pos)?.pos ?? escort(world, place), target: near ? foe : null };
+  return { goal: nearestUseful(world, w.pos) ?? escort(world, place), target: near ? foe : null };
 };
 
-export const PILOTS: Readonly<Record<WingmanRole, Pilot>> = { berserker, sentinel, pirate };
+const PILOTS: Readonly<Record<WingmanRole, Pilot>> = { berserker, sentinel, pirate };
+
+/** Full speed toward `to`, slower for the last pixels; 1 is the top speed. */
+export function headFor(world: World, w: WingmanState, to: Vec2): Vec2 {
+  const { speed } = world.config.wingmen.ship;
+  return scale(normalize(sub(to, w.pos)), Math.min(1, distance(w.pos, to) * APPROACH / speed));
+}
+
+export function rulePilot(world: World, w: WingmanState, place: number): WingmanControls {
+  const { rules, wingmen } = world.config;
+  const radius = rules.player.hurtRadius;
+  const { goal, target } = PILOTS[w.role](world, w, place);
+  // On the run even a Berserker looks where it flies.
+  const caution = w.retreating ? 1 : wingmen.roles[w.role].caution;
+  const next = safeStep(world, w.pos, clampToArena(rules, goal, radius).pos, caution, radius);
+  return {
+    move: headFor(world, w, next),
+    look: target !== null ? sub(target.pos, w.pos) : Math.hypot(w.vel.x, w.vel.y) > DRIFT ? w.vel : null,
+    fire: target !== null && blasterReaches(world, w, target),
+    ion: target !== null && pulseReaches(world, w),
+    beam: target !== null && laserReaches(world, w, target),
+  };
+}

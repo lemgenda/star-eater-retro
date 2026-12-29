@@ -227,8 +227,32 @@ export interface PlayerShot {
   life: number;
   readonly damage: number;
   /** Fired by a wingman: it earns the player nothing. */
-  readonly wingman?: true;
+  readonly wingman?: EntityId;
   dead: boolean;
+}
+
+/** What a pilot, by rules or a trained model, does with a wingman in one step. */
+export interface WingmanControls {
+  /** Where to fly; a length of 1 is the top speed. */
+  readonly move: Vec2;
+  /** Where to point the nose; null leaves it. */
+  readonly look: Vec2 | null;
+  readonly fire: boolean;
+  readonly ion: boolean;
+  readonly beam: boolean;
+}
+
+/** What a wingman did on this call. */
+export interface WingmanTally {
+  /** Hull taken off enemies and bosses, and the part of it on the target its role goes for. */
+  damage: number;
+  chosenDamage: number;
+  kills: number;
+  /** Shots caught that would have reached the player. */
+  blocked: number;
+  collected: number;
+  /** Shares of its own shield and hull lost. */
+  lost: number;
 }
 
 /** A friendly ship of Survival, called by a pickup for a few seconds. */
@@ -248,6 +272,9 @@ export interface WingmanState extends Body {
   shotCooldown: number;
   ionCooldown: number;
   retreating: boolean;
+  /** Set by whoever flies it from outside, such as a model; null leaves it to the rules. */
+  controls: WingmanControls | null;
+  readonly tally: WingmanTally;
   laser: NoseBeamSegmentState | null;
   dead: boolean;
 }

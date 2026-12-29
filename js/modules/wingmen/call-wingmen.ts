@@ -27,6 +27,8 @@ export function callWingmen(world: World, role: WingmanRole): void {
       shotCooldown: 0,
       ionCooldown: 0,
       retreating: false,
+      controls: null,
+      tally: { damage: 0, chosenDamage: 0, kills: 0, blocked: 0, collected: 0, lost: 0 },
       laser: null,
       dead: false,
     });
