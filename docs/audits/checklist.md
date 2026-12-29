@@ -8,7 +8,7 @@ commit as in its report.
 
 This list is the only place that says what is done and what is open. A test
 compares its boxes with those of the reports. "Full checks" are all gates
-together; they last ran on v0.129.0.
+together; they last ran on v0.130.0.
 
 | Stage      | Report                                | State              |
 | ---------- | ------------------------------------- | ------------------ |

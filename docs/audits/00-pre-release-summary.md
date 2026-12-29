@@ -1,7 +1,7 @@
 # Audit Summary Before Version 1.0
 
 Final audit, [plan](../implementation-plan.md) section 8, versions v0.125.2 to
-v0.129.0. What is done and what is open stands only in the
+v0.130.0. What is done and what is open stands only in the
 [checklist](checklist.md).
 
 ## Reports
@@ -31,6 +31,9 @@ of the two on level 11 takes 9 (was 6), as the owner asked on 2026-12-29. The
 test pilot won all flights on both levels before and after; the fights last
 about 10 s longer.
 
+Campaign levels of 5 enemies or more send every second one 20 seconds later
+(v0.130.0, owner, 2026-12-29).
+
 ## Found at the end
 
 - [x] **R1.** Seconds of thrust and of active shield did not count in the
@@ -55,8 +58,10 @@ about 10 s longer.
 Levels 1 to 15, 12 flights each, test pilot with a delay of 0.15 s: every level
 can be cleared, no flight got stuck, and the results of v0.128.20 equal those
 of v0.125.1.
-Hardest for the test pilot are levels 3, 9 and 14 (1 of 12) and level 10 (2 of
-12). The test pilot is weaker than a player, so this is no proof that they are
+Hardest for the test pilot were levels 3, 9 and 14 (1 of 12) and level 10 (2 of
+12). With two groups of enemies it wins, of 24 flights each: level 3 13 times
+(before 5), level 6 15 (3), level 9 10 (2), level 14 4 (1). From about level 40
+it loses within 13 s, so its flights say nothing about late levels. The test pilot is weaker than a player, so this is no proof that they are
 too hard.
 
 ## Not tested

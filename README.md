@@ -48,10 +48,10 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
   (`js/modules/enemies/director.ts`, `data/progression.json`)
   - **Mechanism**: `queuePopulation` lets every second enemy of a campaign level
     enter `groups.after` seconds into play. In 24 test flights each, level 3 is
-    cleared 15 times (was 5), level 6 17 times (was 3), level 9 11 times (was 2)
-    and level 14 9 times (was 1).
+    cleared 13 times (was 5), level 6 15 times (was 3), level 9 10 times (was 2)
+    and level 14 4 times (was 1).
   - **Control Planes**: campaign levels.
-  - **Invariants & Config**: `groups` `{ "from": 5, "after": 30 }`. Levels of
+  - **Invariants & Config**: `groups` `{ "from": 5, "after": 20 }`. Levels of
     fewer enemies, Survival and Santa Adventure are unchanged.
   - **Status**: `ACTIVE`
 
