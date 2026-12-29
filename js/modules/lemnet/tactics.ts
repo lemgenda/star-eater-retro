@@ -9,10 +9,10 @@ import { clampToArena } from '../world/arena.ts';
 import type { EnemyState, UnitOrder, World } from '../world/types.ts';
 import { whereSoon, type PlayerWatch } from './player-watch.ts';
 
-export const TACTIC_IDS = ['free', 'surround', 'pincer', 'guard'] as const;
-export type TacticId = (typeof TACTIC_IDS)[number];
 
-export interface Situation {
+export type TacticId = 'free' | 'surround' | 'pincer' | 'guard';
+
+interface Situation {
   readonly world: World;
   readonly ships: readonly EnemyState[];
   readonly watch: PlayerWatch;

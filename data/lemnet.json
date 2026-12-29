@@ -1,5 +1,12 @@
 {
   "budget": { "unit": "rammer.teal", "start": 3, "perRound": 1, "most": 60 },
+  "bossPrices": {
+    "meteorCommander": { "whole": 5.9, "skills": { "meteorSpread": 7.2, "bigMeteor": 8.1, "orbitalStrike": 3 } },
+    "skullReaper": { "whole": 24.5, "skills": { "reaperSweep": 14.4, "skullBarrage": 18.2, "deathSpiral": 29.7 } },
+    "theMachine": { "whole": 17.7, "skills": { "rotatingLasers": 4, "laserGrid": 6.7, "missileBarrage": 14.4 } },
+    "biohazardTitan": { "whole": 15.4, "skills": { "toxicClouds": 8.6, "summon": 6.3, "acidRain": 3.6 } },
+    "cosmicHorror": { "whole": 44.6, "skills": { "tentacleWhip": 9.5, "voidBlast": 8.5, "cosmicRay": 29.4, "skullBarrage": 12.9, "meteorSpread": 11.7 } }
+  },
   "field": 10,
   "attackTokens": 5,
   "orderEvery": 0.25,

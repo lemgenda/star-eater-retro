@@ -19,6 +19,13 @@ describe('the budget of a round', () => {
     expect(roundBudget(c, 52)).toBe(60);
   });
 
+  it('prices bosses by what they take off a pilot: the big one of the last level is the dearest, but not beyond the limit', () => {
+    const big = bossPrices(c).filter(({ skill }) => skill === null).sort((a, b) => b.price - a.price);
+    expect(big[0]?.boss).toBe('cosmicHorror');
+    expect(big[0]?.price).toBeLessThan(c.lemnet.budget.most);
+    expect(big.at(-1)?.boss).toBe('meteorCommander');
+  });
+
   it('gives every ship and boss a price', () => {
     expect(shipPrices(c)).toHaveLength(16);
     expect(bossPrices(c)).toHaveLength(5 + 17);

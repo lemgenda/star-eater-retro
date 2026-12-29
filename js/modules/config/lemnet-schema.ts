@@ -1,6 +1,6 @@
 /** LemNet (data/lemnet.json): the budget of the Admiral and what each strategy buys. */
 import * as z from 'zod';
-import { enemyTypeIdSchema } from './schemas.ts';
+import { bossAttackIdSchema, bossIdSchema, enemyTypeIdSchema } from './schemas.ts';
 
 export const STRATEGY_IDS = ['swarm', 'crossfire', 'hammer', 'siege', 'elite', 'ambush', 'flagship'] as const;
 export type StrategyId = (typeof STRATEGY_IDS)[number];
@@ -26,6 +26,8 @@ const strategySchema = z.object({
 export const lemnetFileSchema = z.object({
   /** Counted in the price of one ship: `start` of them in round 1, `perRound` more each round, up to a price of `most`. */
   budget: z.object({ unit: enemyTypeIdSchema, start: positive, perRound: positive, most: positive }),
+  /** What a boss costs, and a mini boss with one of its skills: from test flights against ships of a known price. */
+  bossPrices: z.record(bossIdSchema, z.object({ whole: positive, skills: z.partialRecord(bossAttackIdSchema, positive) })),
   /** Ships on the field at once; the others wait. */
   field: z.int().min(1),
   /** Ships that may attack at once. */

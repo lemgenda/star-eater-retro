@@ -15,7 +15,7 @@ import { newWatch, type PlayerWatch } from './player-watch.ts';
 import { buyFleet, chooseStrategy, type StrategyRecord } from './rule-buyer.ts';
 import type { TacticId } from './tactics.ts';
 
-export interface Purchase {
+interface Purchase {
   readonly strategy: StrategyId;
   readonly fleet: Fleet;
 }
@@ -53,7 +53,7 @@ export interface LemnetState {
   readonly rulesCommand: boolean;
 }
 
-export const rulesBuy: Buyer = (world, round) => {
+const rulesBuy: Buyer = (world, round) => {
   const { lemnet } = world.run;
   const strategy = chooseStrategy(world.config, world.rng, round, lemnet?.record ?? {}, lemnet?.strategy ?? null);
   return { strategy, fleet: buyFleet(world.config, world.rng, round, strategy) };

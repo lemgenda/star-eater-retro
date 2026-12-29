@@ -190,6 +190,10 @@ export function buildConfig(raw: RawConfig): GameConfig {
     issues.push('progression: mixed counts length mismatch');
   }
   issues.push(...miniBossIssues(miniBosses, bosses));
+  for (const { id } of bossList) {
+    const priced = Object.keys(lemnet.bossPrices[id].skills).sort().join();
+    if (priced !== [...miniBosses.skills[id]].sort().join()) issues.push(`lemnet: the prices of ${id} do not match its skills`);
+  }
   const unlock = arsenal.starBlaster.unlock;
   if (unlock.toLevel >= progression.endless.startLevel - 1) {
     issues.push('arsenal: StarBlaster unlock must end before the final boss level');

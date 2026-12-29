@@ -1328,7 +1328,18 @@ can do none of this and is not trained any more.
   when it wants. At most one big boss a round.
 - **One scale for bosses:** mini bosses were rated by flights and big ones by a
   formula, so a mini Meteor Commander costs up to 6.1 and the big one 4.8. All
-  are rated by flights before they get a price.
+  are rated by flights before they get a price. Done on 2026-12-29: 16 fights
+  each with a plain ship and with one at level 4, by a pilot that reacts late,
+  against ships of a known price. The prices are in `data/lemnet.json`:
+
+| Boss              | Big one | Mini ones, by skill |
+| ----------------- | ------: | ------------------: |
+| Meteor Commander  |     5.9 |          3.0 to 8.1 |
+| Biohazard Titan   |    15.4 |          3.6 to 8.6 |
+| The Machine       |    17.7 |         4.0 to 14.4 |
+| Skull Reaper      |    24.5 |        14.4 to 29.7 |
+| Cosmic Horror     |    44.6 |         8.5 to 29.4 |
+
 - **Strategies:**
 
 | Strategy          | What the Admiral does                                  |
@@ -1349,10 +1360,10 @@ can do none of this and is not trained any more.
 - [x] Owner: strategies, budget and limits approved.
 - [x] One price list for all units, computed from the data.
 - [x] The round in the simulation: buy, fight, next round.
-- [ ] The Admiral watches the player: course, turns, favourite area, fleeing,
+- [x] The Admiral watches the player: course, turns, favourite area, fleeing,
       Shield and Star Power; it gives up a tactic that takes nothing off it.
-- [ ] Orders for units and bosses instead of their own movement.
-- [ ] An Admiral by fixed rules, as the first opponent and as the bar that a
+- [x] Orders for units and bosses instead of their own movement.
+- [x] An Admiral by fixed rules, as the first opponent and as the bar that a
       model must beat.
 - [ ] A bridge for the training with two parts, the buyer (once a round) and the
       commander (several times a second), with inputs and rewards of their own.

@@ -1,12 +1,12 @@
 /**
  * What every unit costs the Admiral of LemNet, and the budget of a round
- * (docs/implementation-plan.md, section 10). A price is the threat of the unit
- * in Survival, so it follows the data. Pure.
+ * (docs/implementation-plan.md, section 10). A ship costs its threat in
+ * Survival. Bosses have prices of their own on the same scale, because their
+ * threat in Survival is not measured the same way for big and mini ones. Pure.
  */
 import { enemyDef, type GameConfig } from '../config/game-config.ts';
 import type { BossAttackId, BossId, EnemyTypeId } from '../config/schemas.ts';
-import { survivalMiniBosses } from '../endless/mini-boss-levels.ts';
-import { bossThreat, enemyThreat } from '../endless/threat.ts';
+import { enemyThreat } from '../endless/threat.ts';
 
 export interface PricedShip {
   readonly type: EnemyTypeId;
@@ -30,8 +30,8 @@ export const shipPrices = (config: GameConfig): PricedShip[] =>
   config.enemiesByIndex.map((def) => ({ type: def.id, price: enemyThreat(config, def).total }));
 
 export const bossPrices = (config: GameConfig): PricedBoss[] => [
-  ...config.bossOrder.map((def) => ({ boss: def.id, skill: null, price: bossThreat(config, def).total })),
-  ...survivalMiniBosses(config).map(({ boss, skill, threat }) => ({ boss, skill, price: threat })),
+  ...config.bossOrder.map(({ id }) => ({ boss: id, skill: null, price: config.lemnet.bossPrices[id].whole })),
+  ...config.bossOrder.flatMap(({ id }) => config.miniBosses.skills[id].map((skill) => ({ boss: id, skill, price: config.lemnet.bossPrices[id].skills[skill] ?? Infinity }))),
 ];
 
 /** What the Admiral may spend in `round`, which counts from 1. */

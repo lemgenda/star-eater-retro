@@ -131,6 +131,14 @@ const CASES: readonly [name: string, change: (f: Files) => Files, issue: string]
     },
     'duplicate milestone id',
   ],
+  [
+    'a boss without a price for one of its skills',
+    (f) => {
+      const { bossPrices } = f.lemnet as { bossPrices: Record<string, { whole: number; skills: object }> };
+      return { ...f, lemnet: { ...(f.lemnet as object), bossPrices: { ...bossPrices, theMachine: { whole: 5, skills: {} } } } };
+    },
+    'the prices of theMachine do not match its skills',
+  ],
 ];
 
 describe('config cross references', () => {

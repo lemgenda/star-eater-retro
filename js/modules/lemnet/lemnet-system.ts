@@ -31,7 +31,7 @@ function judgeBossAttacks(world: World, state: LemnetState): void {
 }
 
 /** The ships held back enter the field. */
-export function sendReserve(world: World, state: LemnetState): void {
+function sendReserve(world: World, state: LemnetState): void {
   if (state.reserve.length === 0) return;
   queueReinforcements(world, state.reserve);
   world.events.enqueue('reinforcements:called', { count: state.reserve.length });

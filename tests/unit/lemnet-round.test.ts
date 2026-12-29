@@ -173,7 +173,7 @@ describe('the orders', () => {
 
 describe('the orders for a boss', () => {
   function bossFight(boss: 'skullReaper' | 'cosmicHorror'): { world: World; state: LemnetState } {
-    const { world, state } = lemnetRun(buys('flagship', { ships: ['rammer.teal'], bosses: [{ boss, skill: null }] }), 20);
+    const { world, state } = lemnetRun(buys('flagship', { ships: ['rammer.teal'], bosses: [{ boss, skill: null }] }), 45);
     runUntil(world, (w) => w.flow.phase === 'bossFight', 20);
     return { world, state };
   }
