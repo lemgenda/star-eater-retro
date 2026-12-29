@@ -1146,6 +1146,14 @@ with the first three surveys (v0.112.0).
       them as a small file of the controls in the pause window or at the end of
       a run; `scripts/export-play.ts` turns the files into training data
       (`docs/training-bridge.md`). Staff can save their own play too.
+- [x] 14. **Mini bosses** (v0.123.0, owner, 2026-12-28). Ten levels of the
+      campaign are fights with one or two small bosses with one random skill
+      each, a target that moves between the two, and a reward at the start of
+      the next level (`docs/game-design-spec.md`, Section 11.6).
+- [ ] 15. **Mini bosses in Survival?** (asked by the owner, 2026-12-29). Proposed
+      for after the start of the test: from about level 95 an ordinary level is
+      now and then a pair with the moving target, paid from the threat budget.
+      Needs a decision and test flights.
 - [ ] 11. **Call for testers.** The owner posts it on Reddit and Discord.
 
 Steps 1 to 4 and the first survey come before the call; the rest can follow while

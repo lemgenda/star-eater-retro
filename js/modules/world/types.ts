@@ -4,6 +4,7 @@
  */
 import type { DifficultyRules } from '../config/difficulty-schema.ts';
 import type { GameConfig } from '../config/game-config.ts';
+import type { TrialPower } from '../config/mini-boss-schema.ts';
 import type {
   BossAttackId,
   BossDef,
@@ -340,6 +341,8 @@ export interface BossState extends Body {
   readonly id: EntityId;
   readonly def: BossDef;
   readonly mini: boolean;
+  /** A mini boss of the campaign: its only attack; null for every other boss. */
+  readonly skill: BossAttackId | null;
   readonly cooldownDivisor: number;
   hp: number;
   readonly maxHp: number;
@@ -349,6 +352,8 @@ export interface BossState extends Body {
   transition: number;
   cooldown: number;
   history: BossAttackId[];
+  /** `fightTime` when its last attack began. */
+  lastAttack: number;
   ownCooldowns: Partial<Record<BossAttackId, number>>;
   vulnerable: number;
   fightTime: number;
@@ -404,7 +409,7 @@ export type MissionId = Mission['id'];
 
 export interface LevelPlan {
   readonly level: number;
-  readonly kind: 'normal' | 'boss' | 'endlessBoss';
+  readonly kind: 'normal' | 'boss' | 'miniBoss' | 'endlessBoss';
   readonly population: readonly LevelPopulation[];
   readonly bosses: readonly BossId[];
   readonly attackTokens: number;
@@ -456,6 +461,19 @@ interface PilotState {
   log: FlightLog;
 }
 
+interface Gift {
+  readonly kind: CollectableKind;
+  in: number;
+}
+
+/** The mark on a pair of mini bosses (bosses/boss-target.ts). */
+interface BossTarget {
+  boss: EntityId;
+  /** The next marked boss, known shortly before the change. */
+  next: EntityId | null;
+  timer: number;
+}
+
 interface RunState {
   mode: GameMode;
   readonly startMode: GameMode;
@@ -496,6 +514,12 @@ interface RunState {
   components: Record<ComponentId, number>;
   mastery: MasteryState;
   bossesDefeated: number;
+  /** Campaign: the skills of the mini bosses met so far, by level. */
+  miniSkills: Partial<Record<number, readonly BossAttackId[]>>;
+  /** Pickups a beaten mini boss left for this level, each with its seconds to go. */
+  gifts: Gift[];
+  /** A power lent for this level only. */
+  trial: TrialPower | null;
   checkpoint: Checkpoint | null;
   /**
    * Save and Load Tokens the account holds, counting pickups this run
@@ -607,6 +631,8 @@ export interface World {
   purpleWaves: PurpleWave[];
   playerShots: PlayerShot[];
   bosses: BossState[];
+  /** Which of a pair of mini bosses takes the damage; null without a pair. */
+  target: BossTarget | null;
   director: DirectorState;
   spawners: SpawnerState;
   freeze: number;

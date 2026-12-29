@@ -7,7 +7,7 @@ canonical one below and delete the other in the same change.
 
 ## Canonical Homes
 
-- **Game content** (enemies, bosses, levels, arsenal, endless, sounds,
+- **Game content** (enemies, bosses, mini bosses, levels, arsenal, endless, sounds,
   music, achievements, ship colours): `data/*.json`.
 - **Threat of enemies and bosses, score of the player:**
   `data/difficulty.json` (schema in

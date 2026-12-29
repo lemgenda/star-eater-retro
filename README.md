@@ -40,6 +40,37 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.123.0] - 2026-12-29
+
+#### Features & Architecture (v0.123.0)
+
+- **[FEAT] Bosses: Mini Bosses on Ten Campaign Levels**
+  (`js/modules/bosses/mini-boss.ts`, `js/modules/bosses/boss-target.ts`,
+  `js/modules/progression/head-start.ts`)
+  - **Mechanism**: `campaignMiniBoss` gives levels 7, 11, 22, 26, 37, 41, 52, 56,
+    66 and 71 the plan `miniBoss`. `createMiniBosses` builds one or two bosses at
+    60 % size with one drawn skill each (`drawSkills`). `bossTargetSystem` moves
+    the mark of a pair every 10 s; `damageBoss` gives an unmarked boss nothing.
+    `giveHeadStart` pays the reward when play starts on the next level, and
+    `endHeadStart` takes a lent power back.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `data/mini-bosses.json`, schema
+    `config/mini-boss-schema.ts`; a pair never attacks at the same time; the
+    eight tiers of Beam Shooters and Destroyers have three levels; `skill` in
+    `boss:intro` and `boss:defeated`, events `boss:targeted` and
+    `headStart:given`; optional `miniSkills` in a saved run. The scripted bot
+    beat all ten levels in 20 of 20 runs each.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.123.0)
+
+- **[BOUNDARY] Bosses: Mini Bosses Are No Boss Victories**
+  (`js/modules/stats/stat-tracker.ts`)
+  - **Limitation**: they count for no achievement or boss statistic, play no film
+    and drop no Red Rocket.
+  - **Enforcement**: listeners skip events whose `skill` is not null
+    (`tests/unit/mini-boss.test.ts`).
+
 ### [v0.122.0] - 2026-12-28
 
 #### Features & Architecture (v0.122.0)

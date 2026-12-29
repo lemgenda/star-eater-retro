@@ -43,7 +43,9 @@ export class Announcer {
         if (!e.isBoss) this.say(t('announce.level', { level: e.level }));
       }),
       events.on('boss:intro', (e) => {
-        this.say(t('announce.boss', { boss: t(`boss.${e.boss}` as StringKey) }));
+        const boss = t(`boss.${e.boss}` as StringKey);
+        if (e.skill === null) this.say(t('announce.boss', { boss }));
+        else this.say(t('announce.miniBoss', { boss: t('boss.mini', { boss }), skill: t(`skill.${e.skill}`) }));
       }),
       events.on('boss:phase', (e) => {
         this.say(t('announce.phase', { phase: e.phase }));

@@ -5,6 +5,7 @@ import difficultyJson from '../../../data/difficulty.json' with { type: 'json' }
 import endlessJson from '../../../data/endless.json' with { type: 'json' };
 import enemiesJson from '../../../data/enemies.json' with { type: 'json' };
 import gameJson from '../../../data/game.json' with { type: 'json' };
+import miniBossesJson from '../../../data/mini-bosses.json' with { type: 'json' };
 import progressionJson from '../../../data/progression.json' with { type: 'json' };
 import {
   bossesFileSchema,
@@ -23,6 +24,7 @@ import {
 import { arsenalFileSchema, type ArsenalRules } from './arsenal-schema.ts';
 import { difficultyFileSchema, type DifficultyRules } from './difficulty-schema.ts';
 import { endlessFileSchema, type EndlessRules } from './endless-schema.ts';
+import { miniBossesFileSchema, type MiniBossRules } from './mini-boss-schema.ts';
 import { buildSpawnTables, type SpawnTables } from './spawn-tables.ts';
 
 export class ConfigError extends Error {
@@ -42,6 +44,8 @@ export interface GameConfig {
   readonly bosses: ReadonlyMap<BossId, BossDef>;
   readonly bossOrder: readonly BossDef[];
   readonly progression: ProgressionDef;
+  /** Mini bosses of the campaign (data/mini-bosses.json). */
+  readonly miniBosses: MiniBossRules;
   /** Weapons and mastery tracks (data/arsenal.json). */
   readonly arsenal: ArsenalRules;
   /** Endless Mode survival rules (data/endless.json). */
@@ -57,6 +61,7 @@ export interface RawConfig {
   enemies: unknown;
   bosses: unknown;
   progression: unknown;
+  miniBosses: unknown;
   arsenal: unknown;
   endless: unknown;
   difficulty: unknown;
@@ -67,6 +72,7 @@ export const bundledRawConfig = (): RawConfig => ({
   enemies: enemiesJson,
   bosses: bossesJson,
   progression: progressionJson,
+  miniBosses: miniBossesJson,
   arsenal: arsenalJson,
   endless: endlessJson,
   difficulty: difficultyJson,
@@ -86,15 +92,16 @@ function parse<T>(file: string, schema: z.ZodType<T>, value: unknown): T {
 /**
  * The showcase tiers with the levels their new type owns in enemies.json,
  * checked against the tier data: tiers follow the introduction order, and
- * each starts where the one before ended (past a boss level between
- * them), up to the mixed band.
+ * each starts where the one before ended (past a boss or mini boss level
+ * between them), up to the mixed band.
  */
 function resolveTiers(
   progression: ProgressionFile,
   enemies: ReadonlyMap<EnemyTypeId, EnemyDef>,
+  miniBosses: MiniBossRules,
   issues: string[],
 ): TierDef[] {
-  const bossLevels = new Set(progression.bossLevels.map((b) => b.level));
+  const bossLevels = new Set([...progression.bossLevels, ...miniBosses.levels].map((b) => b.level));
   let next = 1;
   const tiers = progression.tiers.flatMap((tier, i) => {
     const def = enemies.get(tier.newType);
@@ -118,12 +125,27 @@ function resolveTiers(
   return tiers;
 }
 
+/** Every mini boss level must lie before its boss, and every skill must be one of that boss. */
+function miniBossIssues(miniBosses: MiniBossRules, bosses: ReadonlyMap<BossId, BossDef>): string[] {
+  const issues: string[] = [];
+  for (const [id, boss] of bosses) {
+    const known = new Set(boss.phases.flatMap((phase) => phase.attacks.map((a) => a.attack)));
+    for (const skill of miniBosses.skills[id]) if (!known.has(skill)) issues.push(`mini-bosses: ${skill} is no attack of ${id}`);
+  }
+  for (const { level, boss, count } of miniBosses.levels) {
+    if (level >= (bosses.get(boss)?.level ?? 0)) issues.push(`mini-bosses: level ${level} is not before ${boss}`);
+    if (count > miniBosses.skills[boss].length) issues.push(`mini-bosses: too few skills for level ${level}`);
+  }
+  return issues;
+}
+
 /** Validate all data files and their cross references. Throws ConfigError. */
 export function buildConfig(raw: RawConfig): GameConfig {
   const rules = parse('game.json', gameFileSchema, raw.game);
   const enemyList = parse('enemies.json', enemiesFileSchema, raw.enemies).enemies;
   const bossList = parse('bosses.json', bossesFileSchema, raw.bosses).bosses;
   const progression = parse('progression.json', progressionFileSchema, raw.progression);
+  const miniBosses = parse('mini-bosses.json', miniBossesFileSchema, raw.miniBosses);
   const arsenal = parse('arsenal.json', arsenalFileSchema, raw.arsenal);
   const endless = parse('endless.json', endlessFileSchema, raw.endless);
   const difficulty = parse('difficulty.json', difficultyFileSchema, raw.difficulty);
@@ -143,11 +165,13 @@ export function buildConfig(raw: RawConfig): GameConfig {
       issues.push(`progression: boss ${entry.boss} level mismatch`);
     }
   }
-  const tiers = resolveTiers(progression, enemies, issues);
-  const mixedSpan = progression.mixed.levels[1] - progression.mixed.levels[0] + 1;
+  const tiers = resolveTiers(progression, enemies, miniBosses, issues);
+  const [mixedFrom, mixedTo] = progression.mixed.levels;
+  const mixedSpan = mixedTo - mixedFrom + 1 - miniBosses.levels.filter((m) => m.level >= mixedFrom && m.level <= mixedTo).length;
   if (mixedSpan !== progression.mixed.counts.length) {
     issues.push('progression: mixed counts length mismatch');
   }
+  issues.push(...miniBossIssues(miniBosses, bosses));
   const unlock = arsenal.starBlaster.unlock;
   if (unlock.toLevel >= progression.endless.startLevel - 1) {
     issues.push('arsenal: StarBlaster unlock must end before the final boss level');
@@ -185,6 +209,7 @@ export function buildConfig(raw: RawConfig): GameConfig {
     bosses,
     bossOrder: [...bossList].sort((a, b) => a.level - b.level),
     progression: { ...progression, tiers },
+    miniBosses,
     arsenal,
     endless,
     difficulty,

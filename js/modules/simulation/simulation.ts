@@ -1,5 +1,6 @@
 /** Simulation orchestrator: ordered systems, assist time scale, event flush. */
 import { bossSystem } from '../bosses/boss-system.ts';
+import { bossTargetSystem } from '../bosses/boss-target.ts';
 import { collectableSystem } from '../collectables/collectable-system.ts';
 import { collisionSystem } from '../combat/collision-system.ts';
 import { projectileSystem } from '../combat/projectile-system.ts';
@@ -40,6 +41,7 @@ const SYSTEMS: readonly System[] = [
   directorSystem,
   collectableSystem,
   enemySystem,
+  bossTargetSystem,
   bossSystem,
   projectileSystem,
   noseBeamSystem,

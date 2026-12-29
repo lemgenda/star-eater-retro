@@ -1,6 +1,8 @@
 /** Level flow (spec 11.4), victory, game over and Endless checkpoints (13.1). */
 import { bossDef } from '../config/game-config.ts';
+import { markTarget } from '../bosses/boss-target.ts';
 import { createBoss } from '../bosses/boss-system.ts';
+import { createMiniBosses } from '../bosses/mini-boss.ts';
 import { spawnCollectable } from '../collectables/collectable-effects.ts';
 import { resetSpawners, sweepCollectables } from '../collectables/collectable-system.ts';
 import { freeEnemyResources, queuePopulation } from '../enemies/director.ts';
@@ -21,6 +23,7 @@ import type { Vec2 } from '../core/vec2.ts';
 import { clearArena, newPower, newSpawnTable } from '../world/world.ts';
 import type { BossState, CollectableState, FlowPhase, System, World } from '../world/types.ts';
 import { campaignEnd, isMiniBossLevel } from './level-planner.ts';
+import { endHeadStart, giveHeadStart } from './head-start.ts';
 import { addScore, levelClearBonus, paid, updateCombo } from './scoring.ts';
 
 const PLAY_PHASES: ReadonlySet<FlowPhase> = new Set(['intro', 'active', 'clear', 'bossIntro', 'bossFight', 'bossDefeat']);
@@ -38,6 +41,7 @@ export function startLevel(world: World): void {
   const run = world.run;
   const lf = world.config.rules.levelFlow;
   clearArena(world);
+  endHeadStart(world);
   resetSpawners(world);
   run.progress = 0;
   run.sectorTime = 0;
@@ -49,8 +53,10 @@ export function startLevel(world: World): void {
   const boss = run.plan.kind !== 'normal';
   if (boss) {
     const ids = run.plan.bosses;
-    ids.forEach((id, i) => createBoss(world, bossDef(world.config, id), run.plan.kind === 'endlessBoss', i, ids.length));
-    for (const b of world.bosses) world.events.enqueue('boss:intro', { boss: b.def.id, mini: b.mini });
+    if (run.plan.kind === 'miniBoss') createMiniBosses(world);
+    else ids.forEach((id, i) => createBoss(world, bossDef(world.config, id), run.plan.kind === 'endlessBoss', i, ids.length));
+    markTarget(world);
+    for (const b of world.bosses) world.events.enqueue('boss:intro', { boss: b.def.id, mini: b.mini, skill: b.skill });
     queuePopulation(world);
     setPhase(world, 'bossIntro', lf.bossIntro);
   } else {
@@ -227,7 +233,7 @@ function awardBoss(world: World, boss: BossState): void {
     run.bossesDefeated += 1;
   }
   const last = world.bosses.every((b) => b.defeated);
-  world.events.enqueue('boss:defeated', { boss: boss.def.id, reward, score, pos: { ...boss.pos }, size: boss.def.size, last });
+  world.events.enqueue('boss:defeated', { boss: boss.def.id, skill: boss.skill, reward, score, pos: { ...boss.pos }, size: boss.def.size, last });
 }
 
 /** Clear the level after its last boss, which fell at `at`. */
@@ -235,8 +241,8 @@ function clearBossLevel(world: World, at: Vec2): void {
   recordLevel(world);
   dissolveEnemies(world);
   removeCollectables(world, (c) => c.kind === 'azureBomb');
-  // A reward drop, not a spawn-table appearance: the table's clock runs on.
-  spawnCollectable(world, bossDrop(world), at, { resetsClock: false });
+  // A reward drop, not a spawn-table appearance: the table's clock runs on. A mini boss rewards the next level.
+  if (world.run.plan.kind !== 'miniBoss') spawnCollectable(world, bossDrop(world), at, { resetsClock: false });
   setPhase(world, 'bossDefeat', world.config.rules.levelFlow.bossDefeat);
 }
 
@@ -267,6 +273,7 @@ export const levelFlowSystem: System = {
     switch (world.flow.phase) {
       case 'intro':
         setPhase(world, 'active', Infinity);
+        giveHeadStart(world);
         break;
       case 'bossIntro':
         setPhase(world, 'bossFight', Infinity);

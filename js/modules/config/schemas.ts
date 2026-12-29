@@ -200,6 +200,7 @@ const p = {
 
 const BOSS_ATTACK_IDS = Object.keys(p) as (keyof typeof p)[];
 export type BossAttackId = keyof typeof p;
+export const bossAttackIdSchema = z.enum(BOSS_ATTACK_IDS as [BossAttackId, ...BossAttackId[]]);
 
 const entry = <K extends BossAttackId>(id: K) =>
   z.object({
@@ -261,8 +262,8 @@ const bossMovementSchema = z.discriminatedUnion('kind', [
 ]);
 
 const vulnerabilitySchema = z.union([
-  z.object({ after: z.enum(BOSS_ATTACK_IDS as [BossAttackId, ...BossAttackId[]]), duration: positive }),
-  z.object({ during: z.enum(BOSS_ATTACK_IDS as [BossAttackId, ...BossAttackId[]]) }),
+  z.object({ after: bossAttackIdSchema, duration: positive }),
+  z.object({ during: bossAttackIdSchema }),
 ]);
 
 const bossDefSchema = z.object({

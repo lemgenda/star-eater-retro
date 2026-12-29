@@ -8,6 +8,7 @@
 import type { World } from '../world/types.ts';
 import { setText } from './dom.ts';
 import { t } from './i18n.ts';
+import { bossNames, miniBossReward, skillNames } from './mini-boss-words.ts';
 
 export type Scene = 'none' | 'intro' | 'defeat';
 
@@ -27,8 +28,13 @@ export interface SceneText {
 /** The words for a scene: boss names, and on defeat the powers they unlock. */
 export function sceneText(world: World, scene: Exclude<Scene, 'none'>): SceneText {
   // From the plan: bosses beaten earlier in the fight are no longer on the field.
-  const names = world.run.plan.bosses.map((id) => t(`boss.${id}`)).join(' + ');
-  if (scene === 'intro') return { kicker: t('scene.warning'), title: names, sub: t('scene.approach') };
+  const names = bossNames(world);
+  const mini = world.run.plan.kind === 'miniBoss';
+  if (scene === 'intro') {
+    const skills = world.bosses.flatMap((b) => b.skill ?? []);
+    return { kicker: t('scene.warning'), title: names, sub: mini ? skillNames(skills) : t('scene.approach') };
+  }
+  if (mini) return { kicker: t('scene.destroyed'), title: names, sub: miniBossReward(world) };
   const rewards = world.bosses
     .filter((b) => !b.mini)
     .map((b) => {

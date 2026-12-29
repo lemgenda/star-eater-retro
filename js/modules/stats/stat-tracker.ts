@@ -103,8 +103,11 @@ export class StatTracker {
         this.flushSoon();
       }),
       e.on('boss:defeated', (ev) => {
-        this.add(`bosses.${ev.boss}`);
-        this.#addForShip('bosses');
+        // The mini bosses of the campaign are no boss victories.
+        if (ev.skill === null) {
+          this.add(`bosses.${ev.boss}`);
+          this.#addForShip('bosses');
+        }
         this.flushSoon();
       }),
       e.on('mastery:badge', () => {

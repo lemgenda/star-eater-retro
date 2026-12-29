@@ -167,3 +167,15 @@ node scripts/export-play.ts <recordings> <data> [role]
   round the last digits of a number in its own way and differ later.
 - Santa Adventure is not recorded. A recording ends at 30 minutes, at a jump to
   another level and where a lost run goes on.
+
+## Mini Bosses (v0.123.0)
+
+Levels 7, 11, 22, 26, 37, 41, 52, 56, 66 and 71 of the campaign are fights with
+one or two mini bosses (`docs/game-design-spec.md`, Section 11.6). The names and
+shapes of the observation stay the same.
+
+- There are no Gold Stars on these levels: the way on is the Azure Bombs. A model
+  that has only seen levels of stars has to learn it.
+- Levels 8 to 10 and 12 to 14 have 3, 6 and 10 enemies.
+- Finish a comparison of models on the old levels first. Results for levels 7 to
+  14 from before v0.123.0 say nothing about them after it.

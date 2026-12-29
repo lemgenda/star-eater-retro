@@ -15,6 +15,7 @@ import type { GameEvents } from '../world/events.ts';
 import type { Mission, World } from '../world/types.ts';
 import { enemyName } from './enemy-name.ts';
 import { t } from './i18n.ts';
+import { rewardList } from './mini-boss-words.ts';
 import type { NoticeCard } from './notice.ts';
 import type { StringKey } from './strings-en.ts';
 
@@ -164,6 +165,10 @@ export function connectRunNotices(events: EventBus<GameEvents>, world: World, o:
       const card = rewardCard(world, e.id, o.keys());
       o.show(card);
       o.say(card.text);
+    }),
+    events.on('headStart:given', (e) => {
+      const text = [rewardList(e.rewards), ...e.rewards.map((r) => (r.kind === 'trial' ? rewardCard(world, r.power, o.keys()).text : ''))];
+      tell({ title: t('miniBoss.reward'), text: text.filter((line) => line !== '').join('. ') });
     }),
     events.on('weapon:unlocked', (e) => {
       const card = e.weapon === 'starBlaster' ? blasterCard(world, o.keys()) : beamCard(o.keys());

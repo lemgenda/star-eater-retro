@@ -8,6 +8,7 @@ import type {
   StrikeId,
 } from '../config/schemas.ts';
 import type { ComponentId, PerkId, PerkOfferReason } from '../config/endless-schema.ts';
+import type { MiniBossLevel } from '../config/mini-boss-schema.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import type { ChosenAttack, EntityId, FlowPhase, Mission, NoseBeamStatus, PowerStatus, ProjectileKind } from './types.ts';
 
@@ -24,6 +25,8 @@ export interface GameEvents {
   'reinforcements:called': { count: number };
   /** A wave was beaten and another follows after `seconds`. */
   'wave:cleared': { wave: number; goal: number; seconds: number };
+  /** Play begins with what the mini bosses of the level before gave. */
+  'headStart:given': { rewards: MiniBossLevel['rewards'] };
   'level:cleared': { level: number; bonus: number; noHit: boolean };
   /** A life lost, or in Endless Mode the hull destroyed (`hullDestroyed`). */
   'player:hit': { livesLeft: number; source: HitSource; hullDestroyed: boolean };
@@ -79,7 +82,10 @@ export interface GameEvents {
   'energy:changed': { energy: number; capacity: number };
   /** Nose Beam cycle changes; `overheated` when a sweep ends in a lock. */
   'beam:changed': { status: NoseBeamStatus; overheated: boolean };
-  'boss:intro': { boss: BossId; mini: boolean };
+  /** `skill`: a mini boss of the campaign and its only attack. */
+  'boss:intro': { boss: BossId; mini: boolean; skill: BossAttackId | null };
+  /** The mark of a pair of mini bosses was drawn anew. */
+  'boss:targeted': { id: EntityId };
   'boss:damaged': { boss: BossId; hp: number; max: number; amount: number };
   'boss:phase': { boss: BossId; phase: 1 | 2 | 3 };
   /** Once per boss: it is nearly beaten (`bossRules.critical`). */
@@ -89,7 +95,7 @@ export interface GameEvents {
   'danger:struck': { kind: StrikeId };
   'boss:vulnerable': { boss: BossId; duration: number };
   /** `last`: no other boss of the level is left. */
-  'boss:defeated': { boss: BossId; reward: RewardId | null; score: number; pos: Vec2; size: number; last: boolean };
+  'boss:defeated': { boss: BossId; skill: BossAttackId | null; reward: RewardId | null; score: number; pos: Vec2; size: number; last: boolean };
   'warp:countdown': { seconds: number };
   'score:changed': { score: number; delta: number };
   'combo:changed': { combo: number };

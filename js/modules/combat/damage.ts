@@ -5,6 +5,7 @@ import { enemyPoints } from '../endless/kill-points.ts';
 import { onEndlessKill } from '../endless/endless-kills.ts';
 import { enemiesReturn } from '../endless/mission-flow.ts';
 import { addScore, breakCombo, paid } from '../progression/scoring.ts';
+import { isTarget } from '../bosses/boss-target.ts';
 import { clampToArena } from '../world/arena.ts';
 import type { HitSource } from '../world/events.ts';
 import type { KillCause } from '../../../shared/stats-contract.ts';
@@ -136,9 +137,9 @@ export function bossDamageAmount(world: World, boss: BossState, source: BossDama
   return hits * boss.def.bombDamage * multiplier;
 }
 
-/** Apply a resolved boss-damage amount; returns 0 during a transition. */
+/** Apply a resolved boss-damage amount; returns 0 during a transition and for the unmarked one of a pair. */
 function applyBossDamage(world: World, boss: BossState, amount: number): number {
-  if (boss.dead || boss.transition > 0) return 0;
+  if (boss.dead || boss.transition > 0 || !isTarget(world, boss)) return 0;
   boss.hp = Math.max(0, boss.hp - amount);
   world.events.enqueue('boss:damaged', { boss: boss.def.id, hp: boss.hp, max: boss.maxHp, amount });
   return amount;

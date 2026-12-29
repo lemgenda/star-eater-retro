@@ -2,9 +2,10 @@
  * Boss framework (spec 12.1): phases, transitions, weighted scheduler,
  * vulnerability windows, enrage and movement.
  */
-import type { BossDef, PhaseDef, WeightedBossAttack } from '../config/schemas.ts';
+import type { BossAttackId, BossDef, PhaseDef, WeightedBossAttack } from '../config/schemas.ts';
 import type { Rng } from '../core/rng.ts';
 import { normalize, scale, sub } from '../core/vec2.ts';
+import { spaceMiniBosses } from './boss-spacing.ts';
 import { clampToArena } from '../world/arena.ts';
 import { endlessScaling } from '../progression/level-planner.ts';
 import { allocateId } from '../world/world.ts';
@@ -34,7 +35,7 @@ function miniBossScaling(world: World, level: number): { readonly hp: number; re
   };
 }
 
-export function createBoss(world: World, def: BossDef, mini: boolean, slot: number, of: number): BossState {
+export function createBoss(world: World, def: BossDef, mini: boolean, slot: number, of: number, skill: BossAttackId | null = null): BossState {
   const { width, height } = world.config.rules.arena;
   const pos = { x: (width * (slot + 1)) / (of + 1), y: height * 0.2 };
   const scaling = miniBossScaling(world, world.run.level);
@@ -42,7 +43,8 @@ export function createBoss(world: World, def: BossDef, mini: boolean, slot: numb
   const boss: BossState = {
     id: allocateId(world),
     def,
-    mini,
+    mini: mini || skill !== null,
+    skill,
     cooldownDivisor: mini ? scaling.cooldownDivisor : 1,
     pos: { ...pos },
     prev: { ...pos },
@@ -54,6 +56,7 @@ export function createBoss(world: World, def: BossDef, mini: boolean, slot: numb
     transition: 0,
     cooldown: def.baseCooldown,
     history: [],
+    lastAttack: -Infinity,
     ownCooldowns: {},
     vulnerable: 0,
     fightTime: 0,
@@ -61,7 +64,7 @@ export function createBoss(world: World, def: BossDef, mini: boolean, slot: numb
     slow: 0,
     lastWarp: -Infinity,
     lastPulse: -1,
-    move: { target: null, rest: 0, anchor: 0, relocate: 0, fade: 0 },
+    move: { target: null, rest: 0, anchor: skill === null ? 0 : slot, relocate: 0, fade: 0 },
     running: null,
     defeated: false,
     dead: false,
@@ -125,9 +128,25 @@ function begin(world: World, boss: BossState, entry: WeightedBossAttack): void {
   const ctx = context(world, boss);
   const duration = startBossAttack(world, boss, entry.attack, entry.params, ctx);
   boss.running = { id: entry.attack, entry, duration, timer: 0, step: 0, spin: 0 };
+  boss.lastAttack = boss.fightTime;
   boss.history.push(entry.attack);
   if (boss.history.length > 4) boss.history.shift();
   world.events.enqueue('boss:attack', { boss: boss.def.id, attack: entry.attack });
+}
+
+/** Living mini bosses beside this one. */
+const partnersOf = (world: World, boss: BossState): BossState[] =>
+  boss.skill === null ? [] : world.bosses.filter((b) => b !== boss && b.skill !== null && !b.dead);
+
+/** A pair takes turns: one waits until the attack of the other is over and a moment has passed. */
+const waitsForPartner = (world: World, boss: BossState): boolean =>
+  partnersOf(world, boss).some((b) => b.running !== null || b.fightTime - b.lastAttack < world.config.miniBosses.attackGap);
+
+/** Another of the boss's places, never the one where its partner stands. */
+function nextAnchor(world: World, boss: BossState, places: number): number {
+  const taken = new Set(partnersOf(world, boss).map((b) => b.move.anchor));
+  const free = Array.from({ length: places - 1 }, (_, i) => (boss.move.anchor + 1 + i) % places).filter((place) => !taken.has(place));
+  return world.rng.pick(free);
 }
 
 function updateScheduler(world: World, boss: BossState, dt: number): void {
@@ -158,13 +177,14 @@ function updateScheduler(world: World, boss: BossState, dt: number): void {
     }
   }
   boss.cooldown -= dt;
-  if (boss.cooldown > 0) return;
+  if (boss.cooldown > 0 || waitsForPartner(world, boss)) return;
   const entry = pickAttack(world.rng, boss, phase.attacks);
   boss.cooldown = attackCooldown(world, boss);
   if (entry !== null) begin(world, boss, entry);
 }
 
 function checkPhase(world: World, boss: BossState): void {
+  if (boss.skill !== null) return;
   const r = world.config.rules.bossRules;
   const ratio = boss.hp / boss.maxHp;
   if (!boss.critical && ratio <= r.critical) {
@@ -227,7 +247,7 @@ function move(world: World, boss: BossState, dt: number): void {
       boss.move.relocate -= dt;
       if (boss.move.relocate <= 0) {
         boss.move.relocate = world.rng.range(def.relocate[0], def.relocate[1]);
-        boss.move.anchor = (boss.move.anchor + world.rng.int(1, def.anchors.length - 1)) % def.anchors.length;
+        boss.move.anchor = nextAnchor(world, boss, def.anchors.length);
       }
       const a = def.anchors[boss.move.anchor] ?? def.anchors[0] ?? [0.5, 0.25];
       towards(a[0] * width, a[1] * height, def.speed * boost);
@@ -246,7 +266,7 @@ function move(world: World, boss: BossState, dt: number): void {
       if (boss.move.fade > 0) {
         boss.move.fade -= dt;
         if (boss.move.fade <= 0) {
-          boss.move.anchor = (boss.move.anchor + world.rng.int(1, def.anchors.length - 1)) % def.anchors.length;
+          boss.move.anchor = nextAnchor(world, boss, def.anchors.length);
           const a = def.anchors[boss.move.anchor] ?? [0.5, 0.2];
           boss.pos = { x: a[0] * width, y: a[1] * height };
           boss.prev = { ...boss.pos };
@@ -301,5 +321,6 @@ export const bossSystem: System = {
     }
     if (world.flow.phase !== 'bossFight') return;
     for (const boss of world.bosses) if (!boss.dead) updateBoss(world, boss, dt);
+    spaceMiniBosses(world, dt);
   },
 };

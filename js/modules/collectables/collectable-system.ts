@@ -1,4 +1,5 @@
 /** Collectable spawners and lifetimes (spec 7.1 and 7.2). */
+import { updateGifts } from '../progression/head-start.ts';
 import type { CollectableKind } from '../config/schemas.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import { isHazardLive } from '../combat/spawn.ts';
@@ -185,6 +186,9 @@ export const collectableSystem: System = {
       if (world.run.plan.kind === 'normal') updateSpawnTable(world, dt, (kind) => {
           spawnAtSafePoint(world, kind);
         });
+      updateGifts(world, dt, (kind) => {
+        spawnAtSafePoint(world, kind);
+      });
       updateBlasterUnlock(world, dt, () => {
         spawnAtSafePoint(world, 'starBlaster');
       });

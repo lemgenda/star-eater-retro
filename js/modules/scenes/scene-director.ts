@@ -26,7 +26,7 @@ export interface SceneDirectorOptions {
 /** The films a level may need: its own bosses, and the arrivals on the next level. */
 export function filmsAhead(world: World): SceneId[] {
   const { config, run } = world;
-  const bosses = run.plan.kind === 'normal' ? [] : run.plan.bosses;
+  const bosses = run.plan.kind === 'normal' || run.plan.kind === 'miniBoss' ? [] : run.plan.bosses;
   const scenes: SceneId[] = ['game-over', ...bosses.flatMap((boss) => BOSS_MOMENTS.map((moment) => bossScene(boss, moment)))];
   const next = run.level + 1;
   if (run.mode === 'campaign') {
@@ -115,8 +115,10 @@ export class SceneDirector {
       }), 'scene.showRejected');
     };
     const offs = [
-      world.events.on('boss:intro', ({ boss }) => {
+      world.events.on('boss:intro', ({ boss, skill }) => {
         this.#replaced.clear();
+        // The mini bosses of the campaign have only the short scene of the arena.
+        if (skill !== null) return;
         this.#lastStands.delete(boss);
         play(boss, 'intro');
       }),
@@ -124,7 +126,8 @@ export class SceneDirector {
         this.#lastStands.add(boss);
         play(boss, 'defeat-intro');
       }),
-      world.events.on('boss:defeated', ({ boss }) => {
+      world.events.on('boss:defeated', ({ boss, skill }) => {
+        if (skill !== null) return;
         // A blow that skipped the last stand: both scenes, one after the other.
         if (!this.#lastStands.delete(boss)) play(boss, 'defeat-intro');
         play(boss, 'defeat');

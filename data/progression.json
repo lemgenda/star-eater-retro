@@ -2,20 +2,20 @@
   "tiers": [
     { "newType": "rammer.teal", "counts": [3, 6, 10], "tokens": 2 },
     { "newType": "shooter.teal", "counts": [3, 6, 10], "tokens": 2 },
-    { "newType": "beamShooter.teal", "counts": [3, 4, 6, 10], "tokens": 2 },
-    { "newType": "destroyer.teal", "counts": [3, 4, 6, 10], "tokens": 3 },
+    { "newType": "beamShooter.teal", "counts": [3, 6, 10], "tokens": 2 },
+    { "newType": "destroyer.teal", "counts": [3, 6, 10], "tokens": 3 },
     { "newType": "rammer.silver", "counts": [3, 6, 10], "tokens": 2 },
     { "newType": "shooter.silver", "counts": [3, 6, 10], "tokens": 3 },
-    { "newType": "beamShooter.silver", "counts": [3, 4, 6, 10], "tokens": 3 },
-    { "newType": "destroyer.silver", "counts": [3, 4, 6, 10], "tokens": 3 },
+    { "newType": "beamShooter.silver", "counts": [3, 6, 10], "tokens": 3 },
+    { "newType": "destroyer.silver", "counts": [3, 6, 10], "tokens": 3 },
     { "newType": "rammer.blue", "counts": [3, 6, 10], "tokens": 3 },
     { "newType": "shooter.blue", "counts": [3, 6, 10], "tokens": 3 },
-    { "newType": "beamShooter.blue", "counts": [3, 4, 6, 10], "tokens": 3 },
-    { "newType": "destroyer.blue", "counts": [3, 4, 6, 10], "tokens": 4 },
+    { "newType": "beamShooter.blue", "counts": [3, 6, 10], "tokens": 3 },
+    { "newType": "destroyer.blue", "counts": [3, 6, 10], "tokens": 4 },
     { "newType": "rammer.pink", "counts": [3, 6, 10], "tokens": 3 },
     { "newType": "shooter.pink", "counts": [3, 6, 10], "tokens": 4 },
-    { "newType": "beamShooter.pink", "counts": [3, 4, 5, 7], "tokens": 3 },
-    { "newType": "destroyer.pink", "counts": [3, 4, 6, 8], "tokens": 3 }
+    { "newType": "beamShooter.pink", "counts": [3, 5, 7], "tokens": 3 },
+    { "newType": "destroyer.pink", "counts": [3, 6, 8], "tokens": 3 }
   ],
   "composition": { "newTypeShare": 0.7, "recentTypes": 4 },
   "bossLevels": [
@@ -27,7 +27,7 @@
   ],
   "mixed": {
     "levels": [61, 74],
-    "counts": [6, 7, 8, 9, 10, 11, 12, 12, 13, 13, 14, 14, 15, 16],
+    "counts": [6, 7, 8, 9, 10, 11, 12, 13, 14, 14, 15, 16],
     "typeMin": 5,
     "typeMax": 16,
     "tokens": 4

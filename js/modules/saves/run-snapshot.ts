@@ -14,7 +14,7 @@ import { componentsFromValues, fitComponents, noComponents, type ComponentLevels
 import { missionChoice, type MissionChoice } from '../endless/missions.ts';
 import { shipUpgradesOf } from '../combat/health-pool.ts';
 import type { GameConfig } from '../config/game-config.ts';
-import { collectableKindSchema, enemyTypeIdSchema, rewardIdSchema } from '../config/schemas.ts';
+import { bossAttackIdSchema, collectableKindSchema, enemyTypeIdSchema, rewardIdSchema } from '../config/schemas.ts';
 import { startLevel } from '../progression/level-flow.ts';
 import { planLevel } from '../progression/level-planner.ts';
 import type { SantaEntry } from '../santa/santa-season.ts';
@@ -48,6 +48,8 @@ export const runSnapshotSchema = z.object({
   score: z.int().min(0),
   bestScore: z.int().min(0),
   bossesDefeated: z.int().min(0).max(5),
+  /** The skills of the mini bosses met so far, by level. Absent before v0.123.0. */
+  miniSkills: z.record(z.string().regex(/^\d{1,2}$/), z.array(bossAttackIdSchema)).optional(),
   continues: z.int().min(0),
   playTime: count,
   unlocks: z.array(rewardIdSchema),
@@ -105,6 +107,7 @@ export function captureRun(world: World): RunSnapshot {
     score: run.score,
     bestScore: run.bestScore,
     bossesDefeated: run.bossesDefeated,
+    miniSkills: Object.fromEntries(Object.entries(run.miniSkills).map(([level, skills]) => [level, [...(skills ?? [])]])),
     continues: run.continues,
     playTime: run.playTime,
     unlocks: [...run.unlocks],
@@ -212,6 +215,7 @@ export function restoreRun(config: GameConfig, snap: RunSnapshot, opts: RestoreO
   run.score = snap.score;
   run.bestScore = snap.bestScore;
   run.bossesDefeated = snap.bossesDefeated;
+  run.miniSkills = { ...snap.miniSkills };
   run.continues = snap.continues + 1;
   run.playTime = snap.playTime;
   run.unlocks = new Set(snap.unlocks);

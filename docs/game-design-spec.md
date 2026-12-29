@@ -474,8 +474,8 @@ vision deficiency.
 | ------------ | ----- | ---------------------------- | --------------------- |
 | Rammer       | 1-3   | Telegraphed charge (contact) | `enemy-rammer-`       |
 | Shooter      | 4-6   | Burst volley                 | `enemy-shooter-`      |
-| Beam Shooter | 7-10  | Telegraphed beam             | `enemy-beam-shooter-` |
-| Destroyer    | 11-14 | Burst or beam (weighted)     | `enemy-destroyer-`    |
+| Beam Shooter | 8-10  | Telegraphed beam             | `enemy-beam-shooter-` |
+| Destroyer    | 12-14 | Burst or beam (weighted)     | `enemy-destroyer-`    |
 
 Each colour is one act of the campaign (Section 11.1) and introduces all
 four archetypes in the order above. A type's index (1 to 16) is its
@@ -543,8 +543,8 @@ hit removes 10 HP, so 10, 20 and 30 HP mean one, two and three hits.
 | ------- | ----- | --- | --- | ---- | --- | ------------------ | --------- |
 | Teal    | 1-3   | 10  | 90  | 45   | 10  | wander             | current   |
 | Silver  | 4-6   | 20  | 80  | 48   | 12  | alternatingPursuit | lead      |
-| Blue    | 7-10  | 10  | 120 | 45   | 15  | pressurePursuit    | intercept |
-| Pink    | 11-14 | 10  | 140 | 45   | 18  | flank              | intBiased |
+| Blue    | 8-10  | 10  | 120 | 45   | 15  | pressurePursuit    | intercept |
+| Pink    | 12-14 | 10  | 140 | 45   | 18  | flank              | intBiased |
 
 | Variant | Windup | Charge spd | Distance | Steer   | Cooldown |
 | ------- | ------ | ---------- | -------- | ------- | -------- |
@@ -562,8 +562,8 @@ line along the charge direction.
 | ------- | ----- | --- | --- | ---- | --- | ----------- | --------- |
 | Teal    | 16-18 | 10  | 90  | 45   | 25  | strafe      | current   |
 | Silver  | 19-21 | 20  | 75  | 48   | 28  | orbit       | lead      |
-| Blue    | 22-25 | 10  | 110 | 45   | 32  | figureEight | intercept |
-| Pink    | 26-29 | 10  | 130 | 45   | 35  | flank       | intBiased |
+| Blue    | 23-25 | 10  | 110 | 45   | 32  | figureEight | intercept |
+| Pink    | 27-29 | 10  | 130 | 45   | 35  | flank       | intBiased |
 
 | Variant | Band (px) | Shots | Spread | Proj spd | Windup | Cooldown |
 | ------- | --------- | ----- | ------ | -------- | ------ | -------- |
@@ -580,8 +580,8 @@ Projectile: `projectile-burst.svg`, radius 8 px, range 800 px.
 | ------- | ----- | --- | --- | ---- | --- | ----------------- | --------- |
 | Teal    | 31-33 | 10  | 70  | 45   | 40  | strafe            | current   |
 | Silver  | 34-36 | 20  | 60  | 48   | 45  | blindSpot         | lead      |
-| Blue    | 37-40 | 10  | 90  | 45   | 50  | interceptPosition | intercept |
-| Pink    | 41-44 | 10  | 110 | 45   | 55  | flank             | intBiased |
+| Blue    | 38-40 | 10  | 90  | 45   | 50  | interceptPosition | intercept |
+| Pink    | 42-44 | 10  | 110 | 45   | 55  | flank             | intBiased |
 
 | Variant | Band (px) | Telegraph | Active | Sweep  | Track  | Cooldown |
 | ------- | --------- | --------- | ------ | ------ | ------ | -------- |
@@ -600,8 +600,8 @@ others track the player at the listed angular speed (Section 15, F3).
 | ------- | ----- | --- | --- | ---- | --- | ----------------- | ------- |
 | Teal    | 46-48 | 20  | 50  | 53   | 60  | pressurePursuit   | 70      |
 | Silver  | 49-51 | 30  | 40  | 56   | 65  | blindSpot         | 60      |
-| Blue    | 52-55 | 20  | 65  | 53   | 70  | interceptPosition | 40      |
-| Pink    | 56-59 | 20  | 90  | 53   | 75  | flank             | 30      |
+| Blue    | 53-55 | 20  | 65  | 53   | 70  | interceptPosition | 40      |
+| Pink    | 57-59 | 20  | 90  | 53   | 75  | flank             | 30      |
 
 A Destroyer uses the burst and beam parameters of the Shooter and Beam
 Shooter of the same variant, with one shared cooldown: Teal 3.6 s, Silver
@@ -664,23 +664,23 @@ which the tiers leave a gap or overlap outside the boss levels (v0.32.0).
 | ------ | -------- | ---------------- | ---------------- | ------ | ---- |
 | 1-3    | 1 Teal   | Teal Rammer      | 3, 6, 10         | 2      |      |
 | 4-6    | 1 Teal   | Teal Shooter     | 3, 6, 10         | 2      |      |
-| 7-10   | 1 Teal   | Teal Beam        | 3, 4, 6, 10      | 2      |      |
-| 11-14  | 1 Teal   | Teal Destroyer   | 3, 4, 6, 10      | 3      |      |
+| 8-10   | 1 Teal   | Teal Beam        | 3, 6, 10         | 2      |      |
+| 12-14  | 1 Teal   | Teal Destroyer   | 3, 6, 10         | 3      |      |
 | 15     | Boss     | -                | -                | 1      | B1   |
 | 16-18  | 2 Silver | Silver Rammer    | 3, 6, 10         | 2      |      |
 | 19-21  | 2 Silver | Silver Shooter   | 3, 6, 10         | 3      |      |
-| 22-25  | 2 Silver | Silver Beam      | 3, 4, 6, 10      | 3      |      |
-| 26-29  | 2 Silver | Silver Destroyer | 3, 4, 6, 10      | 3      |      |
+| 23-25  | 2 Silver | Silver Beam      | 3, 6, 10         | 3      |      |
+| 27-29  | 2 Silver | Silver Destroyer | 3, 6, 10         | 3      |      |
 | 30     | Boss     | -                | -                | 1      | B2   |
 | 31-33  | 3 Blue   | Blue Rammer      | 3, 6, 10         | 3      |      |
 | 34-36  | 3 Blue   | Blue Shooter     | 3, 6, 10         | 3      |      |
-| 37-40  | 3 Blue   | Blue Beam        | 3, 4, 6, 10      | 3      |      |
-| 41-44  | 3 Blue   | Blue Destroyer   | 3, 4, 6, 10      | 4      |      |
+| 38-40  | 3 Blue   | Blue Beam        | 3, 6, 10         | 3      |      |
+| 42-44  | 3 Blue   | Blue Destroyer   | 3, 6, 10         | 4      |      |
 | 45     | Boss     | -                | -                | 1      | B3   |
 | 46-48  | 4 Pink   | Pink Rammer      | 3, 6, 10         | 3      |      |
 | 49-51  | 4 Pink   | Pink Shooter     | 3, 6, 10         | 4      |      |
-| 52-55  | 4 Pink   | Pink Beam        | 3, 4, 5, 7       | 3      |      |
-| 56-59  | 4 Pink   | Pink Destroyer   | 3, 4, 6, 8       | 3      |      |
+| 53-55  | 4 Pink   | Pink Beam        | 3, 5, 7          | 3      |      |
+| 57-59  | 4 Pink   | Pink Destroyer   | 3, 6, 8          | 3      |      |
 | 60     | Boss     | -                | -                | 1      | B4   |
 | 61-74  | Mixed    | Types 5-16       | See 11.3         | 4      |      |
 | 75     | Boss     | -                | -                | 1      | B5   |
@@ -701,7 +701,8 @@ of Teal Shooter, Teal Beam, Teal Destroyer or Silver Rammer.
 
 ### 11.3 Levels 61 to 74
 
-Counts: 6, 7, 8, 9, 10, 11, 12, 12, 13, 13, 14, 14, 15, 16.
+Counts: 6, 7, 8, 9, 10, 11, 12, 13, 14, 14, 15, 16
+(levels 66 and 71 are mini bosses).
 
 Type weights shift from lower to higher tiers across the band. For level
 `L`, let `t = (L - 61) / 13` (0 to 1). Weight per type `k` in 5..16
@@ -760,6 +761,50 @@ counts while the player has saved no settings. When it does not start within
 - "Cut scenes" in Settings (on at first) and Reduce motion switch them off. Then,
   and when a film does not start within 2.5 s, the short boss scenes of the
   phases above show as before.
+
+### 11.6 Mini bosses of the campaign
+
+Ten levels are small boss fights (owner, 2026-12-28; v0.123.0), so that every
+stretch of ordinary levels is three long. Numbers: `data/mini-bosses.json`
+(schema in `js/modules/config/mini-boss-schema.ts`). The first of a kind comes
+alone, the second as a pair.
+
+| Level | Mini boss          | Bombs | Points | The next level starts with  |
+| ----- | ------------------ | ----- | ------ | --------------------------- |
+| 7     | 1 Meteor Commander | 8     | 130    | Star Power 10 s             |
+| 11    | 2 Meteor Commander | 6     | 85     | 2 Purple Stars, 15 s apart  |
+| 22    | 1 Skull Reaper     | 12    | 280    | Star Power 10 s, Green Star |
+| 26    | 2 Skull Reaper     | 9     | 160    | Shield, that level only     |
+| 37    | 1 The Machine      | 14    | 430    | Star Power 15 s             |
+| 41    | 2 The Machine      | 10    | 235    | Ion Pulse, that level only  |
+| 52    | 1 Biohazard Titan  | 16    | 580    | Red Rocket                  |
+| 56    | 2 Biohazard Titan  | 12    | 310    | Extended Power, that level  |
+| 66    | 1 Cosmic Horror    | 20    | 720    | StarBlaster, full magazine  |
+| 71    | 2 Cosmic Horror    | 15    | 385    | Red Rocket, full magazine   |
+
+Bombs and points are for each boss.
+
+- **The fight** is that of Section 12: no Gold Stars, Azure Bombs do the damage.
+  A mini boss is 60 % of the size of its boss, has no phases, no weak moment and
+  no last stand, and there are no films. A short card names it and its skill.
+- **One skill each**, drawn at random with the seed of the run. A pair has two
+  different ones, and neither is the skill of the single mini boss before it.
+  Mini Cosmic Horrors do not get `realityWarp`, `blackHole` or `summon`. The
+  pace is that of phase 1 for the first two bosses, phase 2 for the next two
+  and phase 3 for the last (`phase`).
+- **Taking turns.** The two of a pair never use their skills at the same time,
+  and 1.5 s pass between them. When their ways cross, one flies around the
+  other.
+- **The target mark.** Of a pair only the marked one takes damage, from every
+  source. The mark is drawn again every 10 s and may stay where it is. A dashed
+  ring shows the next one for the last second. When one falls, the other keeps
+  the mark.
+- **Rewards** come when play starts on the next level. A power that is lent goes
+  away with that level; its boss still unlocks it for good. A saved run keeps
+  the reward of the level it starts on.
+- They do not count as boss victories for achievements and statistics, drop no
+  Red Rocket of their own, and give the points of the enemies they replace.
+- The campaign is saved after them as after a boss (`docs/accounts-design.md`).
 
 ## 12. Bosses
 

@@ -216,6 +216,9 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
       hangar,
       mastery: newMastery(hangar),
       bossesDefeated: endless ? config.bossOrder.length : 0,
+      miniSkills: {},
+      gifts: [],
+      trial: null,
       checkpoint,
       tokens: opts.tokens === undefined ? null : { ...opts.tokens },
       santa: null,
@@ -252,6 +255,7 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
     purpleWaves: [],
     playerShots: [],
     bosses: [],
+    target: null,
     director: {
       maxTokens: 1,
       tokensInUse: 0,
@@ -279,6 +283,7 @@ export function clearArena(world: World): void {
   world.purpleWaves.length = 0;
   world.playerShots.length = 0;
   world.bosses.length = 0;
+  world.target = null;
   world.director.tokensInUse = 0;
   world.director.releases.length = 0;
   world.director.queue.length = 0;

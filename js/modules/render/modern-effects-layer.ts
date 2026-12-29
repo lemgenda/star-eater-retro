@@ -13,6 +13,7 @@ import { COLLECTABLE_COLORS } from './collectable-painter.ts';
 import type { Effects } from './effects.ts';
 import { SCREEN_BLEED } from './overlay-presenter.ts';
 import { ION_COLOUR, withAlpha } from './ship-module-painter.ts';
+import { HULL_BACK, HULL_COLOUR, TARGET_COLOUR, reticlePath, targetMarks } from './target-mark.ts';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
 /** How far the Purple Star wave's band trails behind its front, in arena pixels. */
@@ -86,6 +87,17 @@ export class ModernEffectsLayer {
         ring(boss.def.size * 0.65, '#ffffb4', band, 0.3);
       }
       if (boss.transition > 0) ring(boss.def.size * 0.6, '#fff', 4, 1);
+    }
+
+    for (const mark of targetMarks(world, (boss) => bossDrawPos(world, boss, view.at(boss), reducedMotion))) {
+      if (mark.marked) add('path', { d: reticlePath(mark), fill: 'none', stroke: TARGET_COLOUR, 'stroke-width': '3' });
+      else if (mark.next) add('circle', { cx: String(mark.at.x), cy: String(mark.at.y), r: String(mark.radius), fill: 'none', stroke: TARGET_COLOUR, 'stroke-width': '2', 'stroke-dasharray': '6 8' });
+      const { x, y, width: full, height: thick, left } = mark.bar;
+      const bar = (length: number, fill: string): void => {
+        add('rect', { x: String(x), y: String(y), width: String(length), height: String(thick), fill, opacity: mark.marked ? '1' : '0.6' });
+      };
+      bar(full, HULL_BACK);
+      bar(full * left, HULL_COLOUR);
     }
 
     for (const wave of world.purpleWaves) {

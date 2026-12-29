@@ -183,7 +183,8 @@ Notes:
 ### 6.1 Autosave
 
 - One autosave slot per mode (campaign, Survival) per account.
-- Pilot: the campaign autosaves after each completed boss level.
+- Pilot: the campaign autosaves after each completed boss level, the mini
+  bosses included (v0.123.0).
 - Ace: the campaign (re-runs) autosaves after each boss level, and
   Survival after each boss and mini-boss encounter.
 - Continuing from the autosave is free and unlimited, on any device.

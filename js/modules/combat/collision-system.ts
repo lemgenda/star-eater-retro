@@ -5,6 +5,7 @@ import { checkComboReward } from '../collectables/collectable-system.ts';
 import { collect } from '../collectables/collectable-effects.ts';
 import { isEnemyHarmful } from '../enemies/enemy-system.ts';
 import type { BeamState, HazardShape, System, World } from '../world/types.ts';
+import { isTarget } from '../bosses/boss-target.ts';
 import { damageBoss, isShielded, killEnemy, knockPlayer, ramBoss, resolvePlayerHit, shieldBlocks } from './damage.ts';
 import { hitProjectile } from './projectile-hit.ts';
 import { hitDamage, projectileDamageKind } from '../endless/endless-damage.ts';
@@ -248,6 +249,9 @@ function bossContacts(world: World): void {
     } else if (p.starPower > 0 && world.run.mode === 'endless') {
       // The Star Power aura burns Endless bosses over time (design 4.3).
       continue;
+    } else if (p.starPower > 0 && !isTarget(world, boss)) {
+      // The unmarked one of a pair takes nothing, so the power is not spent on it.
+      knockPlayer(world, boss.pos, rules.powerups.starPower.bossKnockback);
     } else if (p.starPower > 0) {
       damageBoss(world, boss, 'starPower');
       p.starPower = 0;

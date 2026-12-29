@@ -4,6 +4,7 @@
  * the star combo. Adding a kind means adding an entry here; `collect` never
  * changes.
  */
+import { bombTarget } from '../bosses/boss-target.ts';
 import { TOKEN_MAX, type TokenKind } from '../../../shared/progress-contract.ts';
 import type { CollectableKind } from '../config/schemas.ts';
 import { damageBoss } from '../combat/damage.ts';
@@ -119,7 +120,7 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
   azureBomb: {
     combo: true,
     apply: (world) => {
-      const boss = world.bosses.find((b) => !b.dead);
+      const boss = bombTarget(world);
       if (boss !== undefined) damageBoss(world, boss, 'bomb');
       return scoring(world).azureBomb;
     },
