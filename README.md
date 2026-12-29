@@ -40,6 +40,70 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.128.8] - 2026-12-29
+
+#### Pathologies & Remediations (v0.128.8)
+
+- **[PATHOLOGY-NEW] Finished Changes Answered With an Error**
+  (`server/leaderboard/src/routes/account-context.ts`,
+  `server/leaderboard/src/accounts/email.ts`)
+  - **Symptom / Recognition**: with the mail server down, a new password, a new
+    address and a deleted account answered 500, although the change was stored.
+  - **Root Cause**: the notice after the change was sent without a catch, and a
+    lost connection was not an `EmailSendError`.
+  - **Remediation**: `sendNotice` logs `accounts.noticeFailed` and goes on; both
+    senders turn every failure into an `EmailSendError`.
+  - **Verification**: `server/leaderboard/test/audit-worker.test.ts`, "a mail
+    server that is down".
+- **[PATHOLOGY-NEW] Beta Application Left Behind by a New Address**
+  (`server/leaderboard/src/accounts/users.ts`)
+  - **Symptom / Recognition**: the application was missing in the export and
+    stayed when the account was deleted.
+  - **Root Cause**: it is found by the hash of the address, which `changeEmail`
+    changed in `users` only.
+  - **Remediation**: `changeEmail` moves the application in the same batch.
+  - **Verification**: `server/leaderboard/test/audit-worker.test.ts`, "takes the
+    beta application along".
+- **[PATHOLOGY-NEW] Links Outlived the Password They Were Asked With**
+  (`server/leaderboard/src/accounts/email-tokens.ts`)
+  - **Symptom / Recognition**: a link that changes the address still worked
+    after the password was changed.
+  - **Root Cause**: a new password ended the sessions, but not the open links.
+  - **Remediation**: `dropEmailTokens` after a new password, a reset and a new
+    address.
+  - **Verification**: `server/leaderboard/test/audit-worker.test.ts`, "links
+    sent before".
+- **[PATHOLOGY-NEW] Scores That a Ban Did Not Reach**
+  (`server/leaderboard/src/routes/submit-score.ts`)
+  - **Symptom / Recognition**: a player banned during a run could still put its
+    score on the board, and a campaign run that went on into Survival had no
+    player.
+  - **Root Cause**: the status of the account was not read, and only the player
+    of the ticket was stored.
+  - **Remediation**: only active accounts send scores (403 `forbidden`), and the
+    score keeps the signed-in player.
+  - **Verification**: `server/leaderboard/test/audit-worker.test.ts`, "scores".
+- **[PATHOLOGY-NEW] Tokens From Continuing the Same Save**
+  (`server/leaderboard/src/accounts/tokens.ts`)
+  - **Symptom / Recognition**: six continues of one save of ten minutes gave six
+    Save Tokens.
+  - **Root Cause**: a new run starts with no gains, but with the play time of
+    its save.
+  - **Remediation**: all runs of a player in the last 24 hours share one
+    allowance.
+  - **Verification**: `server/leaderboard/test/audit-worker.test.ts`, "come no
+    faster when the same save is continued again and again".
+- **[PATHOLOGY-NEW] Two Requests That Ended in an Internal Error**
+  (`server/leaderboard/src/routes/profile.ts`,
+  `server/leaderboard/src/accounts/account-deletion.ts`)
+  - **Symptom / Recognition**: `GET /profiles/%E0%A4%A` answered 500, and the
+    daily job could stop at a deleted moderator who had banned a deleted player.
+  - **Root Cause**: `decodeURIComponent` throws on broken text; bans were
+    deleted after the consents, which freed one more account too late.
+  - **Remediation**: such a name answers 404; bans go first.
+  - **Verification**: `server/leaderboard/test/audit-worker.test.ts`, "public
+    profiles" and "the daily job".
+
 ### [v0.128.7] - 2026-12-29
 
 #### Features & Architecture (v0.128.7)

@@ -8,6 +8,7 @@
  */
 import * as z from 'zod';
 import { TOKEN_GAIN_SECONDS, TOKEN_MAX, type TokenKind, type TokenPurse } from '../../../../shared/progress-contract.ts';
+import { TICKET_TTL_MS } from '../../../../shared/leaderboard-contract.ts';
 import type { SqlDatabase } from '../env.ts';
 
 const COLUMN: Readonly<Record<TokenKind, { held: string; gains: string }>> = {
@@ -35,18 +36,25 @@ export async function addToken(db: SqlDatabase, userId: string, kind: TokenKind)
   return added.meta.changes === 1;
 }
 
+const cooldownS = (kind: TokenKind): number => Math.floor(TOKEN_GAIN_SECONDS[kind]);
+
 /** Gains this run may still report for `kind`, given its proven play time in whole seconds. */
-const gainsAllowed = (kind: TokenKind, playS: number): number => Math.floor(playS / Math.floor(TOKEN_GAIN_SECONDS[kind]));
+const gainsAllowed = (kind: TokenKind, playS: number): number => Math.floor(playS / cooldownS(kind));
 
 /**
  * Add one token from a run. False when the run has used up its gains for
- * that kind, or the account already holds the maximum.
+ * that kind, or the account already holds the maximum. A continued run brings
+ * its old play time along, so all runs of the last day together may not gain
+ * more than the time since the first of them holds, and the one under way then.
  */
-export async function gainToken(db: SqlDatabase, userId: string, runId: string, kind: TokenKind, playS: number): Promise<boolean> {
+export async function gainToken(db: SqlDatabase, userId: string, runId: string, kind: TokenKind, playS: number, now: number): Promise<boolean> {
   const c = COLUMN[kind];
   const counted = await db
-    .prepare(`UPDATE runs SET ${c.gains} = ${c.gains} + 1 WHERE id = ? AND user_id = ? AND ${c.gains} < ?`)
-    .bind(runId, userId, gainsAllowed(kind, playS))
+    .prepare(
+      `UPDATE runs SET ${c.gains} = ${c.gains} + 1 WHERE id = ? AND user_id = ? AND ${c.gains} < ? ` +
+        `AND (SELECT SUM(r.${c.gains}) <= (? - MIN(r.issued_at)) / ? FROM runs r WHERE r.user_id = ? AND r.issued_at >= ?)`,
+    )
+    .bind(runId, userId, gainsAllowed(kind, playS), now, cooldownS(kind) * 1000, userId, now - TICKET_TTL_MS)
     .run();
   if (counted.meta.changes !== 1) return false;
   return addToken(db, userId, kind);

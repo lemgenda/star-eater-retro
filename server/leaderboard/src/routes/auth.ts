@@ -18,8 +18,7 @@ import {
 import { checkEmailSend, checkLogin, recordAttempt } from '../accounts/auth-limits.ts';
 import { findApplicationByEmail } from '../accounts/beta-applications.ts';
 import { activeBan, liftBan } from '../accounts/bans.ts';
-import { noticeEmail } from '../accounts/email-templates.ts';
-import { consumeEmailToken, peekEmailToken } from '../accounts/email-tokens.ts';
+import { consumeEmailToken, dropEmailTokens, peekEmailToken } from '../accounts/email-tokens.ts';
 import { hashPassword, needsRehash, verifyPassword } from '../accounts/passwords.ts';
 import { sha256Hex } from '../accounts/secrets.ts';
 import { base64url } from '../../../../shared/base64url.ts';
@@ -52,6 +51,7 @@ import {
   parse,
   requireUser,
   sendLink,
+  sendNotice,
   step,
   userAgent,
   type AuthContext,
@@ -186,6 +186,7 @@ export async function reset(ctx: AuthContext): Promise<Response> {
   if (user?.status !== 'active') throw linkInvalid();
   await setPasswordHash(ctx.deps.db, user.id, await hashPassword(body.password, ctx.accounts.passwordIterations), now);
   await revokeAllSessions(ctx.deps.db, user.id);
+  await dropEmailTokens(ctx.deps.db, user.id);
   return step('login', 200, { 'set-cookie': clearedSessionCookie() });
 }
 
@@ -249,6 +250,7 @@ export async function confirmEmailChange(ctx: AuthContext): Promise<Response> {
   const newHash = await sha256Hex(newEmail);
   if ((await findUserByEmailHash(ctx.deps.db, newHash)) !== null) throw new HttpError(409, 'conflict', 'That address already has an account');
   await changeEmail(ctx.deps.db, user.id, newEmail, newHash, now);
-  await ctx.accounts.email.send(noticeEmail(user.email, 'email-changed', user.locale ?? 'en'));
+  await dropEmailTokens(ctx.deps.db, user.id);
+  await sendNotice(ctx, user.email, 'email-changed', user.locale);
   return step('signedIn');
 }

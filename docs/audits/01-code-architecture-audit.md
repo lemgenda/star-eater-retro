@@ -2,7 +2,7 @@
 
 Final audit before version 1.0, [plan](../implementation-plan.md) section 8.
 Started on 2026-12-29 on v0.128.1. **Status: first reading done, Q1
-decided and built, C2 to C6 fixed, C1 begun.**
+decided and built, C2 to C6 and C8 fixed, C1 begun.**
 
 ## What was checked
 
@@ -11,12 +11,15 @@ decided and built, C2 to C6 fixed, C1 begun.**
   checks, unsafe HTML, leftover notes, helpers with the same name.
 - Searched, all stylesheets: names that no page or script mentions.
 - Read: `js/main.ts`, screen loops, sound decks, pictures held in memory.
-- Still open: time per frame, the Worker line by line, the sandbox, other
-  double code than helpers with one name, unused files, listeners one by one.
+- Read line by line: sign-in, sessions, saves, tokens, scores, staff, beta test
+  and emails in the Worker.
+- Still open: time per frame, the sandbox, other double code than helpers with
+  one name, unused files, listeners one by one.
 
 ## Findings
 
-No error that a player would notice was found so far.
+In the game itself no error that a player would notice was found so far. The
+Worker had some (C8).
 
 ### To fix
 
@@ -44,6 +47,31 @@ No error that a player would notice was found so far.
       the length of a day in seven files.
 - [ ] **C7. `scripts/validate-browser.ts` has 2,546 lines.** Split by subject,
       without changing a check.
+
+- [x] **C8. Errors in the Worker** (v0.128.8). Each has a test in
+      `server/leaderboard/test/audit-worker.test.ts` that failed before.
+      1. With the mail server down, a changed password, a changed address and a
+         deleted account were answered with an error, although they were done.
+      2. A lost connection to the mail server was not known as a mail error, so
+         one could stop the daily job or the answer to an application.
+      3. After a change of address the beta application kept the old one. It was
+         then not in the export and stayed when the account was deleted.
+      4. Links sent before a new password or address went on working for up to
+         15 minutes, so somebody with the old password could still move the
+         account to their own address.
+      5. A player banned during a run could still put its score on the board.
+      6. A campaign run that went on into Survival was not linked to the player,
+         so a ban did not hide its score.
+      7. Each time a save was continued, its old play time paid for new tokens.
+      8. A profile address that is no valid text gave an internal error.
+      9. The daily job could stop at a deleted moderator who had banned a
+         deleted player.
+
+### Known limit
+
+- Statistics come from the player's own device. The Worker refuses what is
+  impossible in one report, but many small false reports add up. They change only
+  the player's own badges, profile and hours as a tester, never a score board.
 
 ### Decided by the owner
 
@@ -85,3 +113,4 @@ No error that a player would notice was found so far.
   `js/modules/scenes/film-rules.ts` and `tests/unit/film-rules.test.ts`.
 - v0.128.7: second step of C1. New: `js/modules/app/browser-fixtures.ts`, moved
   from `js/main.ts` word for word. The browser gate has not run on it yet.
+- v0.128.8: C8. New: `server/leaderboard/test/audit-worker.test.ts`.

@@ -24,7 +24,7 @@ import { anonymiseAccount } from '../accounts/account-deletion.ts';
 import { audit } from '../accounts/audit.ts';
 import { checkEmailSend } from '../accounts/auth-limits.ts';
 import { exportAccount } from '../accounts/data-export.ts';
-import { noticeEmail } from '../accounts/email-templates.ts';
+import { dropEmailTokens } from '../accounts/email-tokens.ts';
 import { hashPassword } from '../accounts/passwords.ts';
 import { ACCOUNT_TOKEN_MAX } from '../../../../shared/account-tokens.ts';
 import { nextNickTokenAt, renameForToken } from '../accounts/nick-token.ts';
@@ -39,12 +39,14 @@ import {
 } from '../accounts/sessions.ts';
 import { findUserByEmailHash, findUserByNickname, nicknameAvailable, setPasswordHash } from '../accounts/users.ts';
 import { HttpError, json } from '../services/http.ts';
+import { log } from '../services/log.ts';
 import { isBlocked } from '../services/name-filter.ts';
 import {
   confirmPassword,
   parse,
   requireUser,
   sendLink,
+  sendNotice,
   step,
   tierOfUser,
   type AuthContext,
@@ -136,7 +138,8 @@ export async function changePassword(ctx: AuthContext): Promise<Response> {
   const now = ctx.deps.now();
   await setPasswordHash(ctx.deps.db, user.id, await hashPassword(body.next, ctx.accounts.passwordIterations), now);
   await revokeAllSessions(ctx.deps.db, user.id, session.idHash);
-  await ctx.accounts.email.send(noticeEmail(user.email, 'password-changed', user.locale ?? 'en'));
+  await dropEmailTokens(ctx.deps.db, user.id);
+  await sendNotice(ctx, user.email, 'password-changed', user.locale);
   return step('signedIn');
 }
 
@@ -190,17 +193,26 @@ export async function deleteAccount(ctx: AuthContext): Promise<Response> {
   await confirmPassword(ctx, user, body.password);
   if (user.role === 'admin') throw new HttpError(403, 'forbidden', 'An admin account cannot delete itself');
   const now = ctx.deps.now();
-  const to = user.email;
-  const locale = user.locale ?? 'en';
   await anonymiseAccount(ctx.deps, user.id, now);
   await audit(ctx.deps.db, user.id, 'self-delete', user.id, now);
-  await ctx.accounts.email.send(noticeEmail(to, 'account-deleted', locale));
+  await sendNotice(ctx, user.email, 'account-deleted', user.locale);
   return step('signedOut', 200, { 'set-cookie': clearedSessionCookie() });
+}
+
+/** The name in an address; null when it is no valid text. */
+function nameInPath(part: string): string | null {
+  try {
+    return decodeURIComponent(part);
+  } catch (error) {
+    if (!(error instanceof URIError)) throw error;
+    log('warning', 'profiles.badName', { part });
+    return null;
+  }
 }
 
 /** GET /profiles/:nickname: private profiles show only the nickname. */
 export async function getPublicProfile(ctx: AuthContext): Promise<Response> {
-  const parsed = nicknameSchema.safeParse(decodeURIComponent(ctx.params[0] ?? ''));
+  const parsed = nicknameSchema.safeParse(nameInPath(ctx.params[0] ?? ''));
   const user = parsed.success ? await findUserByNickname(ctx.deps.db, parsed.data) : null;
   const row = user?.status === 'active' ? await getProfileRow(ctx.deps.db, user.id) : null;
   if (user === null || row === null) throw new HttpError(404, 'notFound', 'No such pilot');

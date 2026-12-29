@@ -737,7 +737,10 @@ entry, like the Survival evolution.
   reports it with `POST /me/tokens/gain`, and the Worker accepts at most
   one gain of each kind per `TOKEN_GAIN_SECONDS` (the token's spawn
   cooldown, 190 s) of the run's play time, capped by the
-  ticket's elapsed time, and never above 5 held.
+  ticket's elapsed time, and never above 5 held. A continued run brings its
+  old play time along, so all runs of a player in the last 24 hours together
+  gain at most one more than the time since the first of them holds
+  (v0.128.8).
 - Manual slots: `manual-1` to `manual-5` for Aces. Every level start of
   a ranked run is a save point (after any perk choice). Save game in the
   pause menu spends a Save Token and writes that point into the first free
