@@ -1281,3 +1281,41 @@ a question to the owner, not a fix.
       style, a new portrait with a token and the refusal without one, sound,
       a Survival run past a boss, phone, tablet and computer.
 - [ ] Last full check, version 1.0, merge, cPanel.
+
+## 9. Wingmen
+
+Asked for by the owner on 2026-12-29: three roles of the AI model for friendly
+wingmen. Nothing is built. The game has no wingmen yet, and every role of the
+model flies the player's own ship.
+
+- **Berserker**, aggressive: attacks the strongest enemy on the screen with all
+  weapons and full shields. When the laser is overheated or empty and the Ion
+  Pulse is on cooldown, or the shield is under 10 %, it runs away to recharge
+  before the next attack.
+- **Sentinel support**, neutral: stays close to the player, places itself
+  between the player and enemy fire, and fires at the enemies closest to the
+  player.
+- **Pirate**, defensive: hunts collectables, avoids enemy fire and shoots only
+  to defend itself.
+
+Open, for the owner:
+
+- [ ] Before or after version 1.0. Proposal: after.
+- [ ] Rules. Proposal: Survival only, one wingman chosen by the player; it can
+      be shot down and returns at the next level; what it collects goes to the
+      player; its kills count for the mission, but give no points and no
+      progress of upgrades.
+- [ ] Flown on the website by the model or by fixed rules. The model needs its
+      runtime in the site (about 29 MB) and a wider security policy.
+
+Order of work:
+
+- [ ] 1. Wingmen in the game, flown by fixed rules, with test flights.
+- [ ] 2. The observation shows friends, the player and the strength of an enemy.
+      Today a friend has no row, and in Survival nearly all enemies show full
+      health. This changes what models see: agree on it with the trainer first.
+- [ ] 3. Three roles after `admiral` in `SHOOTER_ROLES`, so the numbers of the
+      present ones stay, each with its own rewards. The trainer adds three rows
+      to its table of roles; until then it takes a new number for `admiral`.
+- [ ] 4. Training from the closest roles: `hunter` or `assassin`, `shepherd` and
+      `ant`.

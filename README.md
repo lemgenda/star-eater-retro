@@ -40,6 +40,18 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.128.5] - 2026-12-29
+
+#### Features & Architecture (v0.128.5)
+
+- **[FEAT] Docs: Plan for Wingmen**
+  (`docs/implementation-plan.md`)
+  - **Mechanism**: section 9 records the three roles the owner asked for, the
+    open decisions and the order of work.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: no code changed.
+  - **Status**: `INACTIVE (Unwired)`
+
 ### [v0.128.4] - 2026-12-29
 
 #### Features & Architecture (v0.128.4)
