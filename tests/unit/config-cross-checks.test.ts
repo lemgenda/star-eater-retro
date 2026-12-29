@@ -20,6 +20,7 @@ function files() {
     endless: endlessFileSchema.parse(raw.endless),
     difficulty: raw.difficulty,
     wingmen: raw.wingmen,
+    lemnet: raw.lemnet,
   };
 }
 type Files = ReturnType<typeof files>;

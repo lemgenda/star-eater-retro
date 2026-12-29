@@ -9,6 +9,7 @@ import { newHealthPool } from '../combat/health-pool.ts';
 import { componentsFromHangar, noComponents, valueAt } from '../endless/components.ts';
 import { EMPTY_HANGAR, newMastery } from '../mastery/mastery-tracker.ts';
 import { planLevel } from '../progression/level-planner.ts';
+import type { LemnetState } from '../lemnet/round.ts';
 import type { SantaEntry } from '../santa/santa-season.ts';
 import type { GameEvents } from './events.ts';
 import {
@@ -49,6 +50,8 @@ export interface NewRunOptions {
   readonly tokens?: Partial<TokenPurse>;
   /** A Santa Adventure run: the values of the season and what the player has so far. */
   readonly santa?: SantaEntry;
+  /** A LemNet run: its Admiral. */
+  readonly lemnet?: LemnetState;
   /** A beta tester's Survival run with every part and weapon at this level. */
   readonly testShip?: number;
 }
@@ -222,6 +225,7 @@ export function createWorld(config: GameConfig, opts: NewRunOptions): World {
       checkpoint,
       tokens: opts.tokens === undefined ? null : { ...opts.tokens },
       santa: null,
+      lemnet: opts.lemnet ?? null,
       testShip: null,
       continues: 0,
       playTime: 0,

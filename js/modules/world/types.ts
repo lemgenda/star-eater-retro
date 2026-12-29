@@ -20,6 +20,7 @@ import type { WingmanRole } from '../config/wingmen-schema.ts';
 import type { EventBus } from '../core/event-bus.ts';
 import type { Rng } from '../core/rng.ts';
 import type { Vec2 } from '../core/vec2.ts';
+import type { LemnetState } from '../lemnet/round.ts';
 import type { SantaSeason } from '../santa/santa-season.ts';
 import type { GameEvents } from './events.ts';
 
@@ -118,6 +119,12 @@ interface EnemyBrain {
   side: 1 | -1;
 }
 
+/** What the Admiral of LemNet tells a unit: where to fly, or null to fly as it always does, and whether to hold its fire. */
+export interface UnitOrder {
+  readonly goal: Vec2 | null;
+  readonly hold: boolean;
+}
+
 export interface EnemyState extends Body {
   readonly id: EntityId;
   readonly def: EnemyDef;
@@ -135,6 +142,8 @@ export interface EnemyState extends Body {
   lastPulse: number;
   brain: EnemyBrain;
   attack: EnemyAttackState;
+  /** LemNet only. */
+  order: UnitOrder | null;
   dead: boolean;
 }
 
@@ -585,6 +594,8 @@ interface RunState {
   tokens: Partial<TokenPurse> | null;
   /** Santa Adventure: what the season gives the run; null in every other run. */
   santa: SantaSeason | null;
+  /** LemNet: the round and its Admiral; null in every other run. */
+  lemnet: LemnetState | null;
   /** A beta tester's run: the level of every part and weapon; null with the own ship. */
   testShip: number | null;
   continues: number;

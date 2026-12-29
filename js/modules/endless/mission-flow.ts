@@ -40,6 +40,6 @@ export function countMissionKill(world: World, enemy: EnemyState): void {
   if (mission?.id === 'killAll' || (mission?.id === 'hunt' && enemy.def.id === mission.target)) world.run.progress += 1;
 }
 
-/** A destroyed enemy is replaced, except where whole waves have to be beaten. */
+/** A destroyed enemy is replaced, except where whole waves or a bought fleet have to be beaten. */
 export const enemiesReturn = (world: World): boolean =>
-  world.run.plan.kind === 'normal' && world.run.plan.mission?.id !== 'waves';
+  world.run.plan.kind === 'normal' && world.run.plan.mission?.id !== 'waves' && world.run.lemnet === null;

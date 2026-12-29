@@ -38,7 +38,8 @@ function endlessBossScaling(world: World, level: number): { readonly hp: number;
 export function createBoss(world: World, def: BossDef, mini: boolean, slot: number, of: number, skill: BossAttackId | null = null): BossState {
   const { width, height } = world.config.rules.arena;
   const pos = { x: (width * (slot + 1)) / (of + 1), y: height * 0.2 };
-  const scaling = endlessBossScaling(world, world.run.level);
+  // A boss of LemNet never grows, so it is worth its price in every round.
+  const scaling = endlessBossScaling(world, world.run.lemnet === null ? world.run.level : world.config.progression.endless.bossFirst);
   const hp = bossHp(def, mini, scaling.hp);
   const boss: BossState = {
     id: allocateId(world),

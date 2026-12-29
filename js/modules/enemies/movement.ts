@@ -23,6 +23,9 @@ function seek(enemy: EnemyState, target: Vec2, speed: number): Vec2 {
   return scale(normalize(d), speed * Math.min(1, dist / 40));
 }
 
+/** Fly to a place the Admiral of LemNet chose, at the ship's own speed. */
+export const flyTo = (enemy: EnemyState, goal: Vec2): Vec2 => seek(enemy, goal, speedOf(enemy));
+
 function rangeKeeping(world: World, enemy: EnemyState, tangential: number): Vec2 {
   const [near, far] = band(enemy);
   const toPlayer = sub(world.player.pos, enemy.pos);

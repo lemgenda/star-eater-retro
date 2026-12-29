@@ -12,6 +12,7 @@ import { powerupSystem } from '../powerups/powerup-system.ts';
 import { starBlasterSystem } from '../weapons/star-blaster.ts';
 import { survivalSystem } from '../endless/survival.ts';
 import { planFirstLevel } from '../endless/adaptive-level.ts';
+import { lemnetSystem } from '../lemnet/lemnet-system.ts';
 import { reinforcementSystem } from '../endless/reinforcement-system.ts';
 import { waveSystem } from '../endless/wave-system.ts';
 import { noseBeamSystem } from '../weapons/nose-beam.ts';
@@ -41,6 +42,7 @@ const SYSTEMS: readonly System[] = [
   survivalSystem,
   directorSystem,
   collectableSystem,
+  lemnetSystem,
   enemySystem,
   bossTargetSystem,
   bossSystem,

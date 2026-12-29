@@ -13,8 +13,8 @@ import type { ProjectileState, World } from '../world/types.ts';
 
 export type DamageKind = 'contact' | 'bullet' | 'heavy' | 'beam' | 'bossShot' | 'bossContact';
 
-/** Endless sector number: 1 on the first Endless level. */
-export const sectorOf = (world: World): number => Math.max(1, world.run.level - campaignEnd(world.config));
+/** Endless sector number: 1 on the first Endless level. LemNet stays there, so its units are worth their price in every round. */
+export const sectorOf = (world: World): number => (world.run.lemnet === null ? Math.max(1, world.run.level - campaignEnd(world.config)) : 1);
 
 export function projectileDamageKind(proj: ProjectileState): DamageKind {
   if (proj.fromBoss) return 'bossShot';

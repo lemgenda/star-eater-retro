@@ -86,7 +86,7 @@ function setCheckpoint(world: World): void {
 
 export function advanceLevel(world: World): void {
   const run = world.run;
-  const wasBossLevel = run.mode === 'endless' && isEndlessBossLevel(world.config, run.level);
+  const wasBossLevel = run.mode === 'endless' && run.lemnet === null && isEndlessBossLevel(world.config, run.level);
   run.level += 1;
   run.maxLevel = Math.max(run.maxLevel, run.level);
   run.plan = planFor(world, run.level, { avoid: run.plan.mission?.id });
@@ -139,7 +139,7 @@ export function enterEndless(world: World): void {
   startLevel(world);
 }
 
-export const canContinue = (world: World): boolean => world.run.mode === 'endless' && world.run.santa === null && world.run.checkpoint !== null;
+export const canContinue = (world: World): boolean => world.run.mode === 'endless' && world.run.santa === null && world.run.lemnet === null && world.run.checkpoint !== null;
 
 /** Restart at the last checkpoint with a whole, fully loaded ship and that score. */
 export function continueFromCheckpoint(world: World): void {

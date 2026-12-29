@@ -46,6 +46,7 @@ export function awaitsOpeningPerk(world: World): boolean {
     world.config.endless.perks.atStart &&
     run.bonusPerk &&
     run.mode === 'endless' &&
+    run.lemnet === null &&
     run.level === world.config.progression.endless.startLevel &&
     world.flow.phase === 'intro' &&
     run.perkOffer === null &&

@@ -108,7 +108,7 @@ export const directorSystem: System = {
       const ready = d.queue.filter((r) => r.delay <= 0);
       if (ready.length > 0) {
         // A large wave and reinforcements fill up as enemies are destroyed.
-        const room = Math.max(0, world.config.progression.endless.populationCap - world.enemies.filter((e) => !e.dead).length);
+        const room = Math.max(0, (world.run.lemnet === null ? world.config.progression.endless.populationCap : world.config.lemnet.field) - world.enemies.filter((e) => !e.dead).length);
         const entering = world.run.mode === 'endless' ? ready.slice(0, room) : ready;
         d.queue = d.queue.filter((r) => !entering.includes(r));
         for (const req of entering) spawnEnemyOfType(world, req.type, false, req.extra);
