@@ -416,19 +416,27 @@
               <button type="button" class="holo-button" id="pause-save" hidden><span data-i18n="slots.saveButton">Save game</span> <small id="pause-tokens"></small></button>
               <button type="button" class="holo-button" id="pause-settings" data-i18n="intro.settings">Settings</button>
               <button type="submit" class="holo-button" value="quit" data-i18n="pause.quit">Quit to title</button>
+              <p id="pause-saved" role="status"></p>
             </div>
             <div class="holo-side">
               <h3 data-i18n="pause.thisRun">This run</h3>
-              <dl class="holo-facts" id="pause-facts"></dl>
-              <p class="holo-row touch-mute">
+              <dl class="holo-facts is-paired" id="pause-facts"></dl>
+              <p class="holo-row">
                 <label for="pause-muted" data-i18n="settings.muted">Mute all sound</label>
                 <input id="pause-muted" name="muted" type="checkbox">
+              </p>
+              <p class="holo-row view-slider touch-only">
+                <label for="pause-touch-opacity" data-i18n="settings.touchOpacity">Visibility of the controls</label>
+                <input id="pause-touch-opacity" name="touchOpacity" type="range" min="40" max="100" step="5" value="100">
+              </p>
+              <p class="holo-row view-slider">
+                <label for="pause-dim" data-i18n="settings.backgroundDim">Dim the background</label>
+                <input id="pause-dim" name="backgroundDim" type="range" min="0" max="80" step="5" value="0">
               </p>
               <div class="pause-tests">
                 <button type="button" class="holo-button" id="pause-report" hidden data-i18n="pause.report">Report a problem</button>
                 <button type="button" class="holo-button" id="pause-recording" hidden data-i18n="recording.save">Save play recording</button>
               </div>
-              <p id="pause-saved" role="status"></p>
             </div>
           </div>
         </div>
@@ -1644,6 +1652,10 @@
           <p class="holo-row">
             <label for="set-motion" data-i18n="settings.reducedMotion">Reduce motion</label>
             <input id="set-motion" name="motion" type="checkbox">
+          </p>
+          <p class="holo-row">
+            <label for="set-background-dim" data-i18n="settings.backgroundDim">Dim the background</label>
+            <input id="set-background-dim" name="backgroundDim" type="range" min="0" max="80" step="5" value="0">
           </p>
           <p class="holo-row">
             <label for="set-cut-scenes" data-i18n="settings.cutScenes">Cut scenes</label>

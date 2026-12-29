@@ -307,13 +307,14 @@ describe('presentSettings', () => {
     const relocalise = vi.fn();
     const muteButton = byId('btn-mute', HTMLButtonElement);
     const muteIcon = byId('mute-icon', HTMLImageElement);
-    const settings = { ...defaultSettings(), locale: 'hr' as const, muted: true, reducedMotion: true, readableFont: true };
+    const settings = { ...defaultSettings(), locale: 'hr' as const, muted: true, reducedMotion: true, readableFont: true, backgroundDim: 0.3 };
     const mutes = new MuteButtons({ get: defaultSettings, change: vi.fn() });
     const consoleMutes = { music: byId('console-mute-music', HTMLButtonElement), all: byId('console-mute-all', HTMLButtonElement) };
     const pressed = (): (string | null)[] => [consoleMutes.music, consoleMutes.all].map((button) => button.getAttribute('aria-pressed'));
     presentSettings(settings, { accountLocale: 'en', audio, motion, mutes, relocalise });
     expect(pressed()).toEqual(['false', 'true']);
     expect(document.documentElement.lang).toBe('hr');
+    expect(document.documentElement.style.getPropertyValue('--background-dim')).toBe('0.3');
     expect(document.title).toBe('Star Eater Retro: retro arkadna svemirska igra preživljavanja');
     expect(relocalise).toHaveBeenCalledOnce();
     expect(audio.setVolume).toHaveBeenCalledWith('music', settings.musicVolume);

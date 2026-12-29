@@ -294,7 +294,7 @@ describe('PauseWindow', () => {
     const world = newWorld();
     const session = { state: 'playing' as 'playing' | 'title', world, savePoint: {}, practice: false, pause: vi.fn(), resume: vi.fn(), quitToTitle: vi.fn() };
     const options = {
-      modals: new ModalController(), session, audio: { setPaused: vi.fn() }, slots: () => null, muted: () => true, mute: vi.fn(), opening: vi.fn(), openSettings: vi.fn(), say: vi.fn(),
+      modals: new ModalController(), session, audio: { setPaused: vi.fn() }, slots: () => null, muted: () => true, mute: vi.fn(), view: { get: () => ({ backgroundDim: 0.4, touchOpacity: 0.7 }), change: vi.fn() }, opening: vi.fn(), openSettings: vi.fn(), say: vi.fn(),
       backToTitle: vi.fn(() => Promise.resolve()), ...over,
     };
     const view = new PauseWindow(options as unknown as PauseWindowOptions);
@@ -325,8 +325,49 @@ describe('PauseWindow', () => {
     expect(byId('pause-saved', HTMLElement).textContent).toBe('Practice run: it cannot be saved and sets no high score.');
   });
 
+  it('shows only the slider in hand, so its effect on the run is seen', () => {
+    vi.useFakeTimers();
+    try {
+      const { options, view, dialog } = setup();
+      view.open();
+      const dim = byId('pause-dim', HTMLInputElement);
+      const touch = byId('pause-touch-opacity', HTMLInputElement);
+      const rows = [dim, touch].map((input) => input.closest('.holo-row'));
+      const moving = (): boolean[] => [dialog, ...rows].map((node) => node?.hasAttribute('data-moving') ?? false);
+      expect([dim.value, dim.min, dim.max, touch.value, touch.min, touch.max]).toEqual(['40', '0', '80', '70', '40', '100']);
+      // By hand: until the finger leaves.
+      dim.dispatchEvent(new Event('pointerdown'));
+      expect(moving()[0]).toBe(false);
+      dim.value = '60';
+      dim.dispatchEvent(new Event('input'));
+      expect(options.view.change).toHaveBeenLastCalledWith({ backgroundDim: 0.6 });
+      vi.advanceTimersByTime(5000);
+      expect(moving()).toEqual([true, true, false]);
+      dim.dispatchEvent(new Event('pointerup'));
+      expect(moving()[0]).toBe(false);
+      // By key: a moment after the last step.
+      touch.value = '65';
+      touch.dispatchEvent(new Event('input'));
+      expect(options.view.change).toHaveBeenLastCalledWith({ touchOpacity: 0.65 });
+      expect(moving()).toEqual([true, false, true]);
+      vi.advanceTimersByTime(1000);
+      expect(moving()[0]).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('shows what the settings window over it changed', () => {
+    let now = { backgroundDim: 0.4, touchOpacity: 0.7, muted: true };
+    const { view, dialog } = setup({ muted: () => now.muted, view: { get: () => now, change: vi.fn() } });
+    view.open();
+    now = { backgroundDim: 0.1, touchOpacity: 1, muted: false };
+    dialog.dispatchEvent(new Event('focusin'));
+    expect([byId('pause-muted', HTMLInputElement).checked, byId('pause-dim', HTMLInputElement).value, byId('pause-touch-opacity', HTMLInputElement).value]).toEqual([false, '10', '100']);
+  });
+
   it('counts the hull in Survival', () => {
-    expect(runFacts(newWorld({ mode: 'endless' })).map(([name]) => name)).toEqual(['Level', 'Score', 'Hull', 'Time']);
+    expect(runFacts(newWorld({ mode: 'endless' })).map(([name]) => name)).toEqual(['Level', 'Time', 'Score', 'Hull']);
   });
 
   it('leaves a run through the window or without it, and does nothing outside a run', async () => {

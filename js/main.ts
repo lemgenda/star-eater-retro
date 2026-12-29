@@ -469,6 +469,12 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     mute: (muted) => {
       changeSettings({ ...settings, muted });
     },
+    view: {
+      get: () => settings,
+      change: (next) => {
+        changeSettings({ ...settings, ...next });
+      },
+    },
     opening: () => {
       testerDesk.paused();
       recordingButtons.sync();

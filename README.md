@@ -40,6 +40,36 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.134.0] - 2026-12-29
+
+#### Features & Architecture (v0.134.0)
+
+- **[FEAT] UI: Two Sliders in the Pause Window**
+  (`js/modules/ui/view-sliders.ts`, `css/components/holo-parts.css`)
+  - **Mechanism**: `ViewSliders` sets how dark the background is and how visible
+    the touch controls are. While one moves, `data-moving` hides the rest of the
+    window until the finger leaves, or 0.9 s after the last key.
+    `presentSettings` writes `--background-dim`, the opacity of a black layer
+    over the background and under the ships.
+  - **Control Planes**: `#pause-dim`, `#pause-touch-opacity` (touch devices),
+    `#set-background-dim`.
+  - **Invariants & Config**: `backgroundDim` from 0 to 0.8, 0 by default and for
+    older saves; `BACKGROUND_DIM` in `js/modules/persistence/settings.ts`. The
+    visibility is the setting `touchOpacity` that existed. The facts of the run
+    stand in pairs, and the note about saving is under the buttons.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.134.0)
+
+- **[PATHOLOGY-NEW] Pause Window Showed an Old Mute Switch**
+  (`js/modules/ui/pause-window.ts`)
+  - **Symptom / Recognition**: after a change of Mute all sound in the settings
+    that opened over a pause, the switch of the pause window kept its old state.
+  - **Root Cause**: the window read the settings only when it opened.
+  - **Remediation**: it reads them again when the focus comes back to it.
+  - **Verification**: `tests/dom/holo.test.ts`, "shows what the settings window
+    over it changed".
+
 ### [v0.133.0] - 2026-12-29
 
 #### Features & Architecture (v0.133.0)

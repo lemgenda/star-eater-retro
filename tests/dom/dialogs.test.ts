@@ -75,6 +75,10 @@ describe('SettingsModal', () => {
     byId('set-left-handed', HTMLInputElement).checked = true;
     byId('settings-form', HTMLElement).dispatchEvent(new Event('change'));
     expect([settings.touchSize, settings.leftHanded]).toEqual([1.2, true]);
+    expect(settings.backgroundDim).toBe(0);
+    byId('set-background-dim', HTMLInputElement).value = '50';
+    byId('settings-form', HTMLElement).dispatchEvent(new Event('input'));
+    expect(settings.backgroundDim).toBe(0.5);
 
     const rebind = rows[0]?.querySelector('button');
     rebind?.click();

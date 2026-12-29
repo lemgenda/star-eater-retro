@@ -12,10 +12,69 @@
   border-block-end: 1px solid rgb(89 255 155 / 16%);
 }
 
-.holo-facts > dd {
+.holo-facts dd {
   color: var(--holo-title);
   font-weight: 700;
   text-align: end;
+}
+
+/* Two facts beside each other; a long one takes the room of its neighbour or a row of its own */
+.holo-facts.is-paired {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 14px;
+}
+
+.holo-facts > div {
+  display: flex;
+  flex: 1 1 40%;
+  gap: 8px;
+  justify-content: space-between;
+  min-width: max-content;
+  min-height: 32px;
+  padding-block: 6px;
+  border-block-end: 1px solid rgb(89 255 155 / 16%);
+}
+
+/* A slider under its name, as wide as its side of the pause window */
+.view-slider {
+  flex: none;
+  flex-flow: column nowrap;
+  gap: 0;
+  align-items: stretch;
+  padding-block: 2px 0;
+}
+
+/* The visibility of the touch controls */
+html:not([data-play="touch"]) .view-slider.touch-only {
+  display: none;
+}
+
+.view-slider > label {
+  flex: none;
+}
+
+.holo .view-slider > input[type="range"] {
+  flex: none;
+  width: 100%;
+
+  /* Easy to hit with a finger, without the room of it. */
+  height: 44px;
+  margin-block: -7px -9px;
+}
+
+/* While a slider moves, only it stays in front of the run. */
+.holo[data-moving] {
+  visibility: hidden;
+}
+
+.holo[data-run][data-moving]::backdrop {
+  background: none;
+}
+
+.holo[data-moving] .view-slider[data-moving] {
+  background: var(--holo-fill);
+  visibility: visible;
 }
 
 /* Name and value in running text */

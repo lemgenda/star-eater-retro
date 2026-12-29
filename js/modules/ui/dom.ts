@@ -41,3 +41,9 @@ export function make<K extends keyof HTMLElementTagNameMap>(tag: K, text?: strin
   if (className !== undefined) node.className = className;
   return node;
 }
+
+/** The limits of a slider in percent. */
+export function percentRange(input: HTMLInputElement, limits: { readonly min: number; readonly max: number }): void {
+  input.min = String(limits.min * 100);
+  input.max = String(limits.max * 100);
+}

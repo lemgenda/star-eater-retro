@@ -281,6 +281,7 @@ export const stringsHr = {
   'settings.vibration': 'Vibracija',
   'settings.reducedMotion': 'Smanji kretanje',
   'settings.cutScenes': 'Filmske scene',
+  'settings.backgroundDim': 'Zatamni pozadinu',
   'settings.disableInversion': 'Isključi obrtanje kontrola',
   'settings.readableFont': 'Čitljiviji font za duge tekstove',
   'settings.singleKey': 'Prečaci jednom tipkom',

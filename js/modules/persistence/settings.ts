@@ -69,6 +69,8 @@ export const NO_ADMIN_PLAY: AdminPlay = { indestructible: false, warp: false, ki
 /** Limits of the touch settings: the smallest button stays 44 px (WCAG 2.5.5) and the faintest can still be seen. */
 export const TOUCH_SIZE = { min: 0.8, max: 1.2 } as const;
 export const TOUCH_OPACITY = { min: 0.4, max: 1 } as const;
+/** How much darker the background of a run may get; its darkest still shows that the ship moves. */
+export const BACKGROUND_DIM = { min: 0, max: 0.8 } as const;
 
 const settingsSchema = z.object({
   locale: z.enum(LOCALES).nullable(),
@@ -91,6 +93,8 @@ const settingsSchema = z.object({
   touchSize: z.number().min(TOUCH_SIZE.min).max(TOUCH_SIZE.max).default(1),
   touchOpacity: z.number().min(TOUCH_OPACITY.min).max(TOUCH_OPACITY.max).default(1),
   leftHanded: z.boolean().default(false),
+  /** 0 shows the background as its style draws it, also for older saves. */
+  backgroundDim: z.number().min(BACKGROUND_DIM.min).max(BACKGROUND_DIM.max).default(0),
   /** Phones: vibrate on hits and when the Ion Pulse is ready. */
   vibration: z.boolean().default(true),
   assist: z.boolean(),
@@ -119,6 +123,7 @@ export const defaultSettings = (): Settings => ({
   touchSize: 1,
   touchOpacity: 1,
   leftHanded: false,
+  backgroundDim: 0,
   vibration: true,
   assist: false,
   playerName: '',

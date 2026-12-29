@@ -1353,6 +1353,9 @@ Accessibility rules win over every other design rule.
   followed and nothing is reduced unless the player asks. When on: no
   screen shake, no parallax, particle count / 4, the boss-defeat flash at
   15 % opacity, Reality Warp distortion replaced by a static border tint.
+- **Dim the background.** A slider from 0 to 80 %, 0 by default, in the settings
+  and in the pause window. It darkens the background only, in every style. While
+  a slider of the pause window moves, only that slider stays in front of the run.
 - **Disable control inversion.** Setting, off by default; when on, Reality
   Warp never inverts controls.
 - **Colour independence.** Variant pips, hazard patterns (dashes, hatching)

@@ -279,6 +279,7 @@ export const stringsEn = {
   'settings.vibration': 'Vibration',
   'settings.reducedMotion': 'Reduce motion',
   'settings.cutScenes': 'Cut scenes',
+  'settings.backgroundDim': 'Dim the background',
   'settings.disableInversion': 'Disable control inversion',
   'settings.readableFont': 'Readable font for long texts',
   'settings.singleKey': 'Single-key shortcuts',

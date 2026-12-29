@@ -2,6 +2,7 @@
 import {
   ACTIONS,
   ADMIN_ACTIONS,
+  BACKGROUND_DIM,
   KEY_SETS,
   SINGLE_KEY_ACTIONS,
   TOUCH_OPACITY,
@@ -11,7 +12,7 @@ import {
   type Settings,
 } from '../persistence/settings.ts';
 import type { DeviceControls } from './device-controls.ts';
-import { byId, make, setText } from './dom.ts';
+import { byId, make, percentRange, setText } from './dom.ts';
 import { HoloPages } from './holo/holo-pages.ts';
 import { getLocale, t } from './i18n.ts';
 import { isLocale } from '../../../shared/locales.ts';
@@ -41,12 +42,6 @@ function rebind(bindings: Settings['bindings'], slot: Slot, code: string): Setti
   return next;
 }
 
-/** The limits of a slider in percent. */
-function percentRange(input: HTMLInputElement, limits: { readonly min: number; readonly max: number }): void {
-  input.min = String(limits.min * 100);
-  input.max = String(limits.max * 100);
-}
-
 export class SettingsModal {
   readonly dialog = byId('dlg-settings', HTMLDialogElement);
   readonly #locale = byId('set-locale', HTMLSelectElement);
@@ -55,6 +50,7 @@ export class SettingsModal {
   readonly #muted = byId('set-muted', HTMLInputElement);
   readonly #musicMuted = byId('set-music-muted', HTMLInputElement);
   readonly #motion = byId('set-motion', HTMLInputElement);
+  readonly #dim = byId('set-background-dim', HTMLInputElement);
   readonly #cutScenes = byId('set-cut-scenes', HTMLInputElement);
   readonly #inversion = byId('set-inversion', HTMLInputElement);
   readonly #font = byId('set-font', HTMLInputElement);
@@ -76,6 +72,7 @@ export class SettingsModal {
     this.#options = options;
     percentRange(this.#touchSize, TOUCH_SIZE);
     percentRange(this.#touchOpacity, TOUCH_OPACITY);
+    percentRange(this.#dim, BACKGROUND_DIM);
     const form = byId('settings-form', HTMLElement);
     form.addEventListener('input', () => {
       this.#commit();
@@ -121,6 +118,7 @@ export class SettingsModal {
       muted: this.#muted.checked,
       musicMuted: this.#musicMuted.checked,
       reducedMotion: this.#motion.checked,
+      backgroundDim: Number(this.#dim.value) / 100,
       cutScenes: this.#cutScenes.checked,
       disableInversion: this.#inversion.checked,
       readableFont: this.#font.checked,
@@ -147,6 +145,7 @@ export class SettingsModal {
     this.#muted.checked = s.muted;
     this.#musicMuted.checked = s.musicMuted;
     this.#motion.checked = s.reducedMotion;
+    this.#dim.value = String(Math.round(s.backgroundDim * 100));
     this.#cutScenes.checked = s.cutScenes;
     this.#inversion.checked = s.disableInversion;
     this.#font.checked = s.readableFont;

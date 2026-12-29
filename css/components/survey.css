@@ -73,12 +73,16 @@
 .pause-tests {
   display: flex;
   gap: 8px;
-  margin-block: 8px;
+  margin-block: 4px 0;
+}
+
+.pause-tests:not(:has(> button:not([hidden]))) {
+  display: none;
 }
 
 .pause-tests button {
   flex: 1;
-  min-height: 48px;
+  min-height: 44px;
   padding-inline: 6px;
 }
 
