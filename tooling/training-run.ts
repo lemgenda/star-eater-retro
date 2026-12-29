@@ -175,10 +175,12 @@ export class TrainingRun {
       this.#kills += 1;
       this.#reward += rw.kill;
     });
-    events.on('boss:defeated', () => {
+    events.on('boss:defeated', (e) => {
       this.#kills += 1;
       this.#bosses += 1;
       this.#reward += rw.kill;
+      // The game raises no `level:cleared` after a boss level.
+      if (e.last) this.#reward += LEVEL_CLEARED;
     });
     events.on('collectable:collected', (e) => {
       if (e.swept) return;

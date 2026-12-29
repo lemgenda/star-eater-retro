@@ -40,6 +40,22 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.125.1] - 2026-12-29
+
+#### Pathologies & Remediations (v0.125.1)
+
+- **[PATHOLOGY-NEW] Training Paid Nothing for a Cleared Boss Level**
+  (`tooling/training-run.ts`)
+  - **Symptom / Recognition**: the last boss of a level paid the AI player 1,
+    the same as any enemy, while a cleared level of stars pays 3 more.
+  - **Root Cause**: the reward listens to `level:cleared`, which the game raises
+    only from `clearLevel`; a boss level ends through `clearBossLevel`.
+  - **Remediation**: `boss:defeated` with `last` pays `LEVEL_CLEARED`.
+    `docs/training-bridge.md` says so, and no longer says that only bombs harm
+    the mini bosses of Survival.
+  - **Verification**: `tests/unit/training-run.test.ts`, "pays a boss level like
+    any cleared level, when its last boss falls".
+
 ### [v0.125.0] - 2026-12-29
 
 #### Features & Architecture (v0.125.0)

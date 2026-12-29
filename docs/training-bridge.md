@@ -114,6 +114,8 @@ penalties of the owner's newer copy. Where the real game differs:
 - A lost life costs `dmg` x 1.5. Survival has hull and shield instead: losing
   all of both costs as much as three lives, less costs its share.
 - `hit` is paid once a step, also for hits on a boss; a beaten boss pays `kill`.
+- A cleared level pays 3. Since v0.125.1 a boss level does too, when its last
+  boss falls; before, it paid only `kill`.
 - `star` is paid for every collectable, times 1 for a Gold Star and 2 for the
   others.
 - `shieldUse` is paid when the Shield really goes up.
@@ -178,7 +180,8 @@ are fights with one to five mini bosses (`docs/game-design-spec.md`, Section
   damage does not reach it, because the target mark is on another one. The marked
   boss, and any boss that is alone, stays at 1 + health. The same holds for the
   pairs of the campaign. Shapes and names stay, so version 1 and 2 models load.
-- The way on is the Azure Bombs; they hit the marked boss.
+- As every boss of Survival they take damage from the StarBlaster, the beam, the
+  Ion Pulse and Star Power. Azure Bombs are extra; they hit the marked boss.
 - Since v0.125.0 the useful items the pilot picks up count in its score, which
   chooses the enemies of the next levels.
 - Results for Survival from before v0.125.0 cannot be compared with later ones.

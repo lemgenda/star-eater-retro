@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { SHOOTER_ROLES, snapshotToAgentAction, type AgentAction } from '../../js/ai-agent-bridge.ts';
 import { TrainingRun, type EpisodeOptions, type StepResult } from '../../tooling/training-run.ts';
 import { NO_INPUT } from '../../js/modules/world/types.ts';
-import { config, newWorld } from '../helpers/world.ts';
+import { config, newWorld, runUntil } from '../helpers/world.ts';
 
 const IDLE: AgentAction = { move_dir: 0, aim_x: 1, aim_y: 0, fire: 0, dash: 0 };
 const SURVIVAL = config().progression.endless.startLevel;
@@ -105,5 +105,21 @@ describe('training on the real game', () => {
   it('pays for a collected star', () => {
     const star = chase(start({ role: 'ant', mode: 'campaign' }), -1, 3600).find(({ result, before }) => result.info.stars > (before?.info.stars ?? 0));
     expect(star?.result.reward).toBeGreaterThan(1.4);
+  });
+
+  it('pays a boss level like any cleared level, when its last boss falls', () => {
+    const world = newWorld({ mode: 'campaign', startLevel: 11, invincible: true });
+    runUntil(world, (w) => w.flow.phase === 'bossFight', 10);
+    expect(world.bosses).toHaveLength(2);
+    const run = new TrainingRun(config(), { seed: 7 }, world);
+    const [first, last] = [...world.bosses].map((boss) => {
+      const { bosses } = run.step(IDLE).info;
+      boss.hp = 0;
+      // The world stands still for a moment when a boss falls.
+      return play(run, 120, () => IDLE).find((r) => r.info.bosses > bosses)?.reward;
+    });
+    // Both pay 1 for the boss; only the last one clears the level.
+    expect(first).toBeCloseTo(1, 0);
+    expect((last ?? 0) - (first ?? 0)).toBeCloseTo(3, 0);
   });
 });
