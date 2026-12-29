@@ -1193,8 +1193,11 @@ before each step.
       kept by the owner outside the repository. A check on the owner's phone:
       sideways, full screen, sound, sign-in, saves.
 - [ ] **D6. Store page** in English and Croatian: pictures, age rating, and a
-      data safety form that agrees with the privacy notice.
-- [ ] **D7. The install offer** stays away inside the app.
+      data safety form that agrees with the privacy notice. Texts and answers
+      are drafted in `docs/android-store.md`; `legal.html#delete-account` is the
+      page about deleting an account that the store asks for (v0.125.2). Still
+      to do: the owner's word and the pictures.
+- [x] **D7. The install offer** stays away inside the app (v0.125.2).
 
 ### 7.2 After version 1.0: the game packed in
 

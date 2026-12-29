@@ -18,6 +18,8 @@ export type InstallWay = 'prompt' | 'menu';
 export interface InstallDevice {
   /** A touch screen is the main pointer. */
   readonly touch: boolean;
+  /** The page runs as an app: from the home screen or the Android app. Asked before the game goes full screen by itself. */
+  readonly installed: boolean;
   readonly browser: Pick<Navigator, 'vendor'> & { readonly standalone?: boolean };
 }
 
@@ -28,7 +30,7 @@ export class InstallSource {
 
   constructor(target: Pick<Window, 'addEventListener'>, device: InstallDevice) {
     this.#device = device;
-    if (!device.touch) return;
+    if (!device.touch || device.installed) return;
     target.addEventListener('beforeinstallprompt', (event) => {
       if (!isInstallEvent(event)) return;
       // The game asks at a better moment than the browser would.
@@ -42,7 +44,8 @@ export class InstallSource {
 
   /** Null where the game is installed already, or cannot be. */
   get way(): InstallWay | null {
-    const { touch, browser } = this.#device;
+    const { touch, installed, browser } = this.#device;
+    if (installed) return null;
     if (this.#event !== null) return 'prompt';
     return touch && isUntested(browser) && browser.standalone !== true ? 'menu' : null;
   }

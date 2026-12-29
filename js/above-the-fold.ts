@@ -27,7 +27,11 @@ import { isLocale, type Locale } from '../shared/locales.ts';
 
 installCrashReporter(window);
 // The browser offers its install window once, perhaps before the game has loaded.
-const install = new InstallSource(window, { touch: window.matchMedia('(pointer: coarse)').matches, browser: navigator });
+const install = new InstallSource(window, {
+  touch: window.matchMedia('(pointer: coarse)').matches,
+  installed: window.matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches,
+  browser: navigator,
+});
 
 function savedSettings(): EarlySettings {
   // localStorage itself throws where storage is blocked (a DOMException).

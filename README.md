@@ -40,6 +40,36 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.125.2] - 2026-12-29
+
+#### Features & Architecture (v0.125.2)
+
+- **[FEAT] UI: No Install Offer Inside the App**
+  (`js/modules/app/install-source.ts`, `js/above-the-fold.ts`)
+  - **Mechanism**: the boot script asks once, before the game goes full screen by
+    itself, whether the page runs in the display mode of an app. `InstallSource`
+    then has no way to install, whatever the browser offers.
+  - **Control Planes**: `#dlg-install`, `#set-install-open`.
+  - **Invariants & Config**: `InstallDevice.installed`. The address the visitor
+    came from is not used: links opened from other apps look the same.
+  - **Status**: `ACTIVE`
+- **[FEAT] Docs: Draft of the Store Page**
+  (`docs/android-store.md`)
+  - **Mechanism**: texts in English and Croatian, answers for data safety, age
+    rating and audience, and what the owner decides.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: 80 characters for the short description, 4,000 for
+    the full one.
+  - **Status**: `INACTIVE (Unwired)`
+- **[FEAT] Docs: How to Delete an Account**
+  (`legal.html`, `legal-hr.html`)
+  - **Mechanism**: a section of its own with the steps, the way for players who
+    cannot sign in, and what is deleted, when, and what stays.
+  - **Control Planes**: `legal.html#delete-account`,
+    `legal-hr.html#delete-account`.
+  - **Invariants & Config**: the same facts as in the section about rights.
+  - **Status**: `ACTIVE`
+
 ### [v0.125.1] - 2026-12-29
 
 #### Pathologies & Remediations (v0.125.1)

@@ -9,8 +9,8 @@ import { INSTALL_REST_MS, InstallOffer } from '../../js/modules/ui/install-offer
 import { ModalController } from '../../js/modules/ui/modal-controller.ts';
 import { installDialogs, loadIndexHtml } from '../helpers/dom-doubles.ts';
 
-const ANDROID: InstallDevice = { touch: true, browser: { vendor: 'Google Inc.' } };
-const IPHONE: InstallDevice = { touch: true, browser: { vendor: 'Apple Computer, Inc.' } };
+const ANDROID: InstallDevice = { touch: true, installed: false, browser: { vendor: 'Google Inc.' } };
+const IPHONE: InstallDevice = { touch: true, installed: false, browser: { vendor: 'Apple Computer, Inc.' } };
 
 let now = 1000;
 const dialog = (): HTMLDialogElement => byId('dlg-install', HTMLDialogElement);
@@ -51,6 +51,17 @@ describe('the offer to install the game', () => {
     expect(dialog().open).toBe(true);
     expect(byId('install-go', HTMLButtonElement).hidden).toBe(false);
     expect(byId('install-steps', HTMLElement).hidden).toBe(true);
+  });
+
+  it('stays away inside the app, whatever the browser offers', async () => {
+    for (const device of [ANDROID, IPHONE]) {
+      const { offer, source, browserOffers } = setUp({ ...device, installed: true });
+      browserOffers('accepted');
+      offer.runEnded();
+      await offer.offer();
+      expect(source.way).toBeNull();
+      expect(dialog().open).toBe(false);
+    }
   });
 
   it('waits until the other window is closed', async () => {
@@ -97,7 +108,7 @@ describe('the offer to install the game', () => {
   });
 
   it.each<[string, InstallDevice]>([
-    ['a computer', { touch: false, browser: { vendor: 'Google Inc.' } }],
+    ['a computer', { touch: false, installed: false, browser: { vendor: 'Google Inc.' } }],
     ['a phone whose browser cannot install it', ANDROID],
     ['the installed game on an iPhone', { ...IPHONE, browser: { ...IPHONE.browser, standalone: true } }],
   ])('never comes on %s', async (_name, device) => {
