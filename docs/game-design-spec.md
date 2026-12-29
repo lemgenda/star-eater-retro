@@ -1768,7 +1768,7 @@ Implementation notes (v0.42.0):
   track has `milestone x skill / 10` uses lent to it. The run's own counters
   hold real use only, so a badge is earned as in any other run.
 - The Rear Jets give at most 1.5 times the speed (`rearJets.santaMax`, owner,
-  2026-12-26); in Survival they reach 3 times. The ship was hard to steer.
+  2026-12-26); in Survival they reach 2 times. The ship was hard to steer.
 - Destroying the hull costs a life and restarts the level with a whole ship;
   there is no checkpoint continue. Shots cost no bullets.
 - Only a Present scores (1 point). The spawn table is `santa` in
@@ -1808,14 +1808,15 @@ same curve and ranks as weapon tracks (Section 20.5).
 | -------------------------- | -------------- | ------------------------ |
 | Shield Integrity Capacitor | 50 to 500 HP   | seconds of active shield |
 | Shield Regulator           | 1 to 10 HP/s   | shield HP regenerated    |
-| Rear Jets (Survival only)  | 1x to 3x speed | seconds of thrust        |
+| Rear Jets (Survival only)  | 1x to 2x speed | seconds of thrust        |
 
 - The timed Shield power-up (key Q) stays (owner, D-04). "Shield-on
   time" is time with the power-up active, and the shield regenerates
   only during its cooldown. The Capacitor sets the shield's HP, the
   Generators its absorption.
 - Rear Jets exist only in Survival, and the fairness suite (F1 to F11)
-  must stay green with them (owner, D-11). See P-07.
+  must stay green with them (owner, D-11). See P-07. Their maximum was 3x
+  until v0.128.0 (owner, 2026-12-29).
 
 Consumables (owner): Welding Tools (rarity 2, repairs existing hull
 damage only), Star Energy (rarity 4, recharges existing shield HP),
@@ -2034,7 +2035,7 @@ Implementation notes (v0.45.0, Stage 6):
   fed by `shieldSeconds`, `shieldRegenerated` and `thrustSeconds`
   (`endless/ship-mastery.ts`), counted in Survival only. P-07 holds:
   `tests/integration/simulation.test.ts` plays Survival with the jets at
-  3x, and F1, F4, F8 and F10 stay green, so no cap is needed.
+  their maximum, and F1, F4, F8 and F10 stay green (at 3x until v0.128.0).
 - The Hangar shows a rank column (0 to 10) and one row per milestone
   with the track and rank that unlocks it. In Futuristic each track,
   milestone and ship component is a card of one of six ship parts.
@@ -2155,7 +2156,8 @@ Reasoning:
 - **P-07 (Rear Jets).** Speed changes spawn safety, mercy radius timing
   and F1 to F11 (a 3x ship crosses the arena in 1.4 s). Stage 4 tests
   the 3x value; if an invariant fails, the multiplier is capped at the
-  highest value that passes and the result goes to the owner.
+  highest value that passes and the result goes to the owner. It passed;
+  the owner lowered it to 2x on 2026-12-29 for easier steering.
 - **P-08 (hull).** The pack's 100 to 1,000 HP over 10 levels is 90 per
   level. Today's hull reaches 500 in 40 pickups of +10.
 - **P-09 (repair amounts).** Today's Welding Set repairs 30 hull

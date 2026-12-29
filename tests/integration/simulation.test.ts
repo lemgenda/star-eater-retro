@@ -225,10 +225,10 @@ describe('fairness invariants (spec 17)', () => {
     expect(w.maxProjectiles, 'F10 below the projectile cap').toBeLessThan(config().rules.director.enemyProjectileCap);
   });
 
-  // P-07: the Rear Jets triple thrust and top speed in Endless. Spawn
+  // P-07: the Rear Jets double thrust and top speed in Endless. Spawn
   // safety (F1), slow homing (F4), attack tokens (F8) and the projectile cap
-  // (F10) must hold for a ship at 3x.
-  it('P-07: F1, F4, F8 and F10 hold in Endless with the Rear Jets at 3x', () => {
+  // (F10) must hold for a ship at 2x.
+  it('P-07: F1, F4, F8 and F10 hold in Endless with the Rear Jets at 2x', () => {
     const world = newWorld({ seed: 77, mode: 'endless', startLevel: 80 });
     world.run.mastery.counters.thrustSeconds = world.config.arsenal.rearJets.stats.speed.milestone;
     world.player.lives = 1;

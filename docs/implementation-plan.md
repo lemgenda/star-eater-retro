@@ -1248,8 +1248,8 @@ a question to the owner, not a fix.
       Bugs are fixed at once; numbers wait for the owner.
       2026-12-29: report written, one bug fixed (v0.125.4), N2 to N4 approved
       and built (v0.126.0), N1 built as the owner decided it (v0.127.0: the
-      latest checkpoint or any save, upgrades never set back), N5 (Rear Jets)
-      open; campaign flights wait for the AI training.
+      latest checkpoint or any save, upgrades never set back), N5 built
+      (v0.128.0: Rear Jets 2 times); campaign flights wait for the AI training.
 - [ ] **S1. Code** (`01-code-architecture-audit.md`). Double and unused code,
       two sources for one fact, modules with two jobs (the longest first),
       listeners, timers and sound nodes that stay alive, time per frame.

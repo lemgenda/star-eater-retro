@@ -40,6 +40,20 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.128.0] - 2026-12-29
+
+#### Features & Architecture (v0.128.0)
+
+- **[FEAT] Data: Rear Jets Reach 2 Times the Speed**
+  (`data/arsenal.json`)
+  - **Mechanism**: `rearJets.stats.speed.best` is 2 instead of 3, so the ship
+    stays steerable when fully upgraded (owner, 2026-12-29). Every rank follows
+    the same curve; the seconds of thrust a player has flown are kept.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: goal 18,000 s of thrust, Survival only. Santa
+    Adventure keeps its limit of 1.5 (`santaMax`).
+  - **Status**: `ACTIVE`
+
 ### [v0.127.0] - 2026-12-29
 
 #### Features & Architecture (v0.127.0)

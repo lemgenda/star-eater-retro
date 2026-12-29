@@ -144,7 +144,7 @@ never count.
 | `starPower.auraRadius`      | 24    | 33    | 47.8  | 60    | 800    |
 | `shieldCapacitor.capacity`  | 50    | 163   | 347   | 500   | 3,600  |
 | `shieldRegulator.regen`     | 1     | 3.26  | 6.94  | 10    | 50,000 |
-| `rearJets.speed`            | 1     | 1.5   | 2.32  | 3     | 18,000 |
+| `rearJets.speed`            | 1     | 1.25  | 1.66  | 2     | 18,000 |
 
 Notes on the logic:
 

@@ -2,8 +2,7 @@
 
 Final audit before version 1.0, [plan](../implementation-plan.md) section 8.
 Started on 2026-12-29 on v0.125.3. **Status: read and measured in part. The
-owner approved N2 to N4 (built in v0.126.0) and N1 in another form, see
-below. N5 is open.**
+owner approved N2 to N5, and N1 in another form; all are built.**
 
 ## What was checked
 
@@ -127,7 +126,7 @@ nothing.
       only from the latest checkpoint or from any save, and going on from
       either never sets the upgrades back.
 - [x] Build N1 in that form.
-- [ ] The owner decides on N5 after trying full jets.
+- [x] The owner decided on N5: 2 times is enough.
 - [ ] After the training: flights of the campaign, levels 1 to 15 first, with
       more seeds, and flights with the approved numbers.
 - [ ] Read the open parts listed above.
@@ -140,3 +139,4 @@ nothing.
   Survival window. Found while checking that upgrades stay (L4): a loaded run
   kept every upgrade except a larger shield from the Shield Upgrades of older
   versions. Fixed in `fitComponents`.
+- v0.128.0: N5, the Rear Jets reach 2 times the speed.

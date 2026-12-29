@@ -199,14 +199,14 @@ describe('ship components from use (spec 20.3)', () => {
     expect(pool.shield).toBeLessThan(shield + 1);
   });
 
-  it('speeds the ship up to 3x with the Rear Jets in Endless only, counting thrust while playing', () => {
+  it('speeds the ship up to 2x with the Rear Jets in Endless only, counting thrust while playing', () => {
     const w = endlessWorld();
     expect(jetsMultiplier(w)).toBe(1);
     w.input = { ...NO_INPUT, moveX: 1 };
     playerSystem.update(w, 0.5);
     expect(w.run.mastery.counters.thrustSeconds).toBeCloseTo(0.5);
     recordUse(w, 'thrustSeconds', arsenal.rearJets.stats.speed.milestone);
-    expect(jetsMultiplier(w)).toBe(3);
+    expect(jetsMultiplier(w)).toBe(2);
     const campaign = newWorld({ startLevel: 70 });
     campaign.flow.phase = 'active';
     recordUse(campaign, 'thrustSeconds', 1e6);
