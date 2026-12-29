@@ -49,13 +49,15 @@ export async function sandboxSite(page: Page, origin: string, shots: string, che
   // A phone, upright and on its side: the arena keeps its room, and the ship flies by touch. On its side
   // the bar with the tools takes 44 px of the height.
   for (const [name, width, height, room] of [['upright', 390, 844, 380], ['side', 844, 390, 340]] as const) {
+    // From the middle, because a ship at the edge cannot speed up; a phone does not show the button for it.
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.getByRole('button', { name: 'Centre and repair' }).click();
     await page.setViewportSize({ width, height });
     const arena = await page.locator('#arena').boundingBox();
     check(arena !== null && arena.width >= 380 && arena.height >= room, `the arena should have room on a phone (${name}): ${JSON.stringify(arena)}.`);
     check(await page.evaluate(() => document.documentElement.scrollHeight <= window.innerHeight), `the sandbox should turn cards on a phone, not scroll (${name}).`);
-    const thrust = await page.locator('.flight-key', { hasText: 'Thrust' }).boundingBox();
-    if (thrust === null) throw new Error('The thrust button of the sandbox is missing.');
-    await page.mouse.move(thrust.x + thrust.width / 2, thrust.y + thrust.height / 2);
+    // `hover` waits until the button rests after the turn.
+    await page.locator('.flight-key', { hasText: 'Thrust' }).hover();
     await page.mouse.down();
     await page.waitForFunction(() => Number(/Speed: (\d+)/u.exec(document.getElementById('telemetry')?.textContent ?? '')?.[1]) > 50);
     await page.mouse.up();
