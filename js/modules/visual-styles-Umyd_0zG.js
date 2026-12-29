@@ -1,0 +1,1 @@
+import{o as e}from"./durations-BuKTE3eb.js";var t=[`retro`,`modern`,`futuristic`],n=e.defaults.visualStyle,r={retro:2},i=e=>r[e]??null,a=t.filter(e=>i(e)!==null);export{i,a as n,t as r,n as t};
