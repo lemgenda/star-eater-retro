@@ -119,13 +119,15 @@ export function addPicture(ctx: AuthContext): Promise<Response> {
   });
 }
 
+/** A picture that is this player's own; any other id is not found. */
+export async function pictureOf(ctx: AuthContext, userId: string, id: string, cache: string): Promise<Response> {
+  const picture = (await ownsPicture(ctx.deps.db, userId, id)) ? ((await ctx.deps.studio?.read(userId, id)) ?? null) : null;
+  if (picture === null) throw new HttpError(404, 'notFound', 'No such picture');
+  return new Response(picture, { headers: { 'content-type': 'image/webp', 'cache-control': cache, 'x-content-type-options': 'nosniff' } });
+}
+
 /** GET /me/avatar/pictures/:id: the player's own picture. Its address never shows another one, so it may be kept. */
 export async function getPicture(ctx: AuthContext): Promise<Response> {
   const { user } = await requireUser(ctx);
-  const id = ctx.params[0] ?? '';
-  const picture = (await ownsPicture(ctx.deps.db, user.id, id)) ? ((await ctx.deps.studio?.read(user.id, id)) ?? null) : null;
-  if (picture === null) throw new HttpError(404, 'notFound', 'No such picture');
-  return new Response(picture, {
-    headers: { 'content-type': 'image/webp', 'cache-control': 'private, max-age=31536000, immutable', 'x-content-type-options': 'nosniff' },
-  });
+  return pictureOf(ctx, user.id, ctx.params[0] ?? '', 'private, max-age=31536000, immutable');
 }

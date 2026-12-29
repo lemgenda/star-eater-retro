@@ -15,6 +15,7 @@ import * as progress from './routes/progress.ts';
 import * as santa from './routes/santa.ts';
 import * as stats from './routes/stats.ts';
 import * as staff from './routes/staff.ts';
+import * as staffProfile from './routes/staff-profile.ts';
 import { submitScore } from './routes/submit-score.ts';
 import { crossSiteCookie } from './accounts/sessions.ts';
 import { corsHeaders, isCrossSite, withHeaders } from './services/cors.ts';
@@ -89,6 +90,8 @@ const ACCOUNT_ROUTES: readonly AccountRoute[] = [
   accountRoute('GET', '/admin/users', staff.listUsers),
   accountRoute('POST', '/admin/users', staff.invite),
   accountRoute('GET', `/admin/users/(${UUID})`, staff.userDetail),
+  accountRoute('GET', `/admin/users/(${UUID})/profile`, staffProfile.fullProfile),
+  accountRoute('GET', `/admin/users/(${UUID})/pictures/(${UUID})`, staffProfile.playerPicture),
   accountRoute('PATCH', `/admin/users/(${UUID})`, staff.changeRole),
   accountRoute('DELETE', `/admin/users/(${UUID})`, staff.deleteUser),
   accountRoute('POST', `/admin/users/(${UUID})/ban`, staff.ban),
