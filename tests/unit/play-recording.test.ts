@@ -61,7 +61,8 @@ describe('a recorded run', () => {
     expect(recording.checks).toHaveLength(Math.floor(recorder.steps / CHECK_STEPS));
     if (recorder.steps % CHECK_STEPS === 0) expect(recording.checks.at(-1)).toEqual(checkOf(world));
     expect(transitions.some((line) => line.action.fire === 1 || line.action.move_dir > 0)).toBe(true);
-    if (how.mode === 'endless') expect(recording.perks.length).toBeGreaterThan(0);
+    // The bonus perk belongs to the first level of Survival, not to a jump to a later one.
+    if (how.mode === 'endless' && !('startLevel' in how)) expect(recording.perks.length).toBeGreaterThan(0);
     expect(JSON.stringify(recording)).not.toContain('Tess');
   });
 
