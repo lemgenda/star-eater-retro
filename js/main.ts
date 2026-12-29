@@ -5,7 +5,6 @@
 import '../css/main.css';
 import { playerNameSchema } from '../shared/leaderboard-contract.ts';
 import type { VisualStyleId } from '../shared/visual-styles.ts';
-import { Autopilot } from './modules/app/autopilot.ts';
 import { readDevOptions } from './modules/app/dev-options.ts';
 import { GameSession } from './modules/app/game-session.ts';
 import { connectHaptics, deviceVibrate } from './modules/app/haptics.ts';
@@ -109,13 +108,8 @@ import type { Opening } from './modules/scenes/opening.ts';
 import { createScenes } from './modules/scenes/scene-setup.ts';
 import { StylePresenter } from './modules/app/style-presenter.ts';
 import type { InputSnapshot, World } from './modules/world/types.ts';
-import { extractWorldObservation } from './modules/ai/world-view.ts';
 import { detach } from './modules/core/detach.ts';
-import {
-  StarEaterBcRecorder,
-  StarEaterOnnxBot,
-  snapshotToAgentAction,
-} from './ai-agent-bridge.ts';
+import { modelAutopilot, TrainingTools } from './modules/app/training-tools.ts';
 
 function readConfig(): GameConfig | null {
   try {
@@ -129,15 +123,6 @@ function readConfig(): GameConfig | null {
 }
 
 const fallbackName = (): string => `PILOT${String(crypto.getRandomValues(new Uint16Array(1))[0] ?? 0).padStart(4, '0').slice(-4)}`;
-
-/** The autopilot with its trained model. Relative address: the site lies in a folder of its host. */
-function devAutopilot(): Autopilot {
-  const bot = new StarEaterOnnxBot(256);
-  return new Autopilot(bot, async () => {
-    const ort = await import('onnxruntime-web');
-    await bot.load('./models/shooter_agent_gru.onnx', ort as unknown as Parameters<StarEaterOnnxBot['load']>[1]);
-  });
-}
 
 export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, opening: Pick<Opening, 'playing' | 'over' | 'skip' | 'begin' | 'offerSound'>, installSource: InstallSource): Promise<void> {
   const config = readConfig();
@@ -980,30 +965,14 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
 
   const fireToggle = new HoldToggle();
   const beamToggle = new HoldToggle();
-  const bcRecorder = new StarEaterBcRecorder();
-  let lastRecordedScore = 0;
-
-  // Only on the development server: the build drops it with its AI runtime.
-  const autopilot = import.meta.env.DEV ? devAutopilot() : null;
-
-  window.addEventListener('keydown', (ev) => {
-    if (ev.key === 'F8') {
-      if (bcRecorder.isRecording()) {
-        bcRecorder.stop();
-        bcRecorder.downloadJsonLines();
-        logger.info('ai.bc.stopped', { frames: bcRecorder.getFrameCount() });
-      } else {
-        bcRecorder.start();
-        lastRecordedScore = session.world?.run.score ?? 0;
-        logger.info('ai.bc.started', {});
-      }
-    } else if (ev.key === 'F9') autopilot?.toggle();
-  });
-
-  (window as unknown as Record<string, unknown>)['__starEaterAi'] = {
-    bcRecorder,
-    ...(autopilot === null ? {} : { setAutopilot: (enabled: boolean) => { autopilot.set(enabled); } }),
-  };
+  // Only on the development server: the build drops them with the AI runtime.
+  const training = import.meta.env.DEV ? new TrainingTools(modelAutopilot(), () => session.world?.run.score ?? 0) : null;
+  if (training !== null) {
+    window.addEventListener('keydown', (ev) => {
+      training.press(ev.key);
+    });
+    Object.assign(window, { __starEaterAi: { bcRecorder: training.recorder, setAutopilot: (enabled: boolean) => { training.setAutopilot(enabled); } } });
+  }
 
   let last = performance.now();
   const redraw = new FrozenThrottle();
@@ -1030,19 +999,12 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
       const snap = readSnapshot(keyboard, touch, pad);
       if (session.state !== 'playing') return;
       const world = session.world;
-      let effectiveSnap: InputSnapshot = {
+      const player: InputSnapshot = {
         ...snap,
         fireHeld: fireToggle.update(snap.fireHeld, settings.holdToggle),
         beamHeld: beamToggle.update(snap.beamHeld, settings.holdToggle),
       };
-      if (world !== null && autopilot !== null) effectiveSnap = autopilot.drive(world, effectiveSnap);
-      if (world !== null && bcRecorder.isRecording()) {
-        const obs = extractWorldObservation(world);
-        const deltaScore = world.run.score - lastRecordedScore;
-        lastRecordedScore = world.run.score;
-        bcRecorder.record(obs, snapshotToAgentAction(effectiveSnap, world.player.facing), deltaScore * 0.01, false);
-      }
-      session.step(effectiveSnap, dt);
+      session.step(world === null ? player : training?.drive(world, player) ?? player, dt);
     },
     render(alpha) {
       const now = performance.now();

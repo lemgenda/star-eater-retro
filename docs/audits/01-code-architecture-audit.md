@@ -1,8 +1,8 @@
 # Audit 1: Code and Architecture
 
 Final audit before version 1.0, [plan](../implementation-plan.md) section 8.
-Started on 2026-12-29 on v0.128.1. **Status: first reading done, nothing
-changed yet.**
+Started on 2026-12-29 on v0.128.1. **Status: first reading done, Q1
+decided and built, C1 begun.**
 
 ## What was checked
 
@@ -22,8 +22,8 @@ No error that a player would notice was found so far.
 
 - [ ] **C1. `js/main.ts` does too much.** 1,075 lines, nearly all in `boot`.
       The rule says it only builds services and wires them. The fixtures of the
-      browser gate, the recording for the AI training and the start of a run
-      belong in modules of their own.
+      browser gate and the start of a run belong in modules of their own. The
+      recording for the AI training has moved out (v0.128.3).
 - [ ] **C2. A rule about rights exists twice.** `rightOfSlot` says which right a
       save needs, once in `js/modules/saves/save-writer.ts` and once in
       `server/leaderboard/src/routes/progress.ts`. It belongs in `shared/`.
@@ -44,13 +44,14 @@ No error that a player would notice was found so far.
 - [ ] **C7. `scripts/validate-browser.ts` has 2,546 lines.** Split by subject,
       without changing a check.
 
-### For the owner
+### Decided by the owner
 
-- [ ] **Q1. Recording with F8.** Any player who presses F8 on the website starts
-      a hidden recording for the AI training. It grows until F8 is pressed again
-      and is then saved as a file on the player's own device. This was on
+- [x] **Q1. Recording with F8.** Any player who pressed F8 on the website started
+      a hidden recording for the AI training. It grew until F8 was pressed again
+      and was then saved as a file on the player's own device. This was on
       purpose (v0.76.2). Beta testers now have a recorder with a button.
-      Proposal: keep F8 on the development server only, like F9.
+      Decided on 2026-12-29: only on the development server, like F9. Built in
+      v0.128.3.
 
 ### Suspected and cleared
 
@@ -70,3 +71,8 @@ No error that a player would notice was found so far.
 3. C1, in several small steps, each with all tests.
 4. C7, last, because it is the tool that checks the others.
 5. The parts that are still open.
+
+## Completed changes
+
+- v0.128.3: Q1 and the first step of C1. New: `js/modules/app/training-tools.ts`
+  and `tests/unit/training-tools.test.ts`; `js/main.ts` lost 38 lines.

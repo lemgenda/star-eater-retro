@@ -1253,7 +1253,8 @@ a question to the owner, not a fix.
 - [ ] **S1. Code** (`01-code-architecture-audit.md`). Double and unused code,
       two sources for one fact, modules with two jobs (the longest first),
       listeners, timers and sound nodes that stay alive, time per frame.
-      2026-12-29: first reading done and report written, nothing changed yet.
+      2026-12-29: first reading done and report written; recording with F8
+      only on the development server now (owner, v0.128.3).
 - [ ] **S2. Looks and screens** (`02-visuals-vfx-responsive-audit.md`). Every
       window and the game in three styles and two languages, sideways at 667 x
       375, 844 x 390, 1024 x 768, 1280 x 800, 1366 x 768, 1920 x 1080 and

@@ -89,6 +89,9 @@ and refuses one that names an unknown input. Agreed with the trainer on
 | `value` | 1 x 1 | 1, 2 |
 | `h_out` | 1 x 1 x 256 | 1, 2 |
 
+Recording your own flight (F8) works on the development server only, since
+v0.128.3.
+
 The autopilot (F9 on the development server) flies the campaign as `campaign`
 and the other modes as `autopilot`.
 

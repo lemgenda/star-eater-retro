@@ -40,6 +40,21 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.128.3] - 2026-12-29
+
+#### Features & Architecture (v0.128.3)
+
+- **[FEAT] App: Recording With F8 Only on the Development Server**
+  (`js/modules/app/training-tools.ts`, `js/main.ts`)
+  - **Mechanism**: `TrainingTools` holds the recorder (F8) and the autopilot
+    (F9). `main.ts` builds it only where `import.meta.env.DEV` is true. Until now
+    F8 also started a hidden, growing recording for players of the website.
+  - **Control Planes**: F8 and F9 and `window.__starEaterAi`, all on the
+    development server. Beta testers keep their recording button.
+  - **Invariants & Config**: the format of the recording is unchanged.
+    `tests/unit/training-tools.test.ts` holds the rule.
+  - **Status**: `ACTIVE`
+
 ### [v0.128.2] - 2026-12-29
 
 #### Features & Architecture (v0.128.2)
