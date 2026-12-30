@@ -1182,6 +1182,8 @@ export const stringsHr = {
   'inbox.unread': 'Novo',
   'inbox.markRead': 'Označi pročitano',
   'inbox.dismiss': 'U redu',
+  'inbox.cockpitUnreadOne': '1 nepročitana poruka',
+  'inbox.cockpitUnreadMany': 'Nepročitanih poruka: {count}',
   'staff.tab.messages': 'Poruke',
   'staff.messagePlayer': 'Pošalji poruku',
   'messages.titleEn': 'Naslov (engleski)',

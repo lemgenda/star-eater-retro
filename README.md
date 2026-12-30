@@ -40,6 +40,31 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.137.0] - 2026-12-31
+
+#### Features & Architecture (v0.137.0)
+
+- **[FEAT] UI: Profile Message List, Unread Badge, and Cockpit Notice**
+  (`index.html`, `css/components/holo-parts.css`, `css/components/cockpit.css`,
+  `js/modules/ui/profile-dialog.ts`, `js/modules/ui/profile-inbox-view.ts`,
+  `js/modules/ui/account-bar.ts`)
+  - **Mechanism**: switched Profile **Messages** from stacked full bodies to a
+    master-detail flow: `#profile-messages` lists compact clickable rows
+    (`.holo-go`) with title, type, date, `Pinned`/`New` flags, and a
+    `holo-pager`; selecting a row opens `#profile-message-page` with
+    `formatMessageBody(body)`, **Back**, and **Mark read**. Added a dedicated
+    `.holo-count-badge` pill inside `#profile-tab-messages` (updating
+    `aria-label` to `Messages (N)`) and a `#cockpit-unread` status indicator on
+    the yellow cockpit right screen (`#cockpit-pilot`) showing
+    `1 unread message` or `{count} unread messages` in EN and HR.
+  - **Control Planes**: `#profile-tab-messages`, `#profile-messages-badge`,
+    `#profile-messages`, `#profile-messages-list`, `#profile-message-page`,
+    `#profile-message-mark`, `#cockpit-unread`.
+  - **Invariants & Config**: `data-i18n="inbox.tab"` stays on the inner label
+    `<span>` so `page-text.test.ts` matches. Zero `innerHTML`. Unread indicators
+    hide when `unread === 0` or on sign-out.
+  - **Status**: `ACTIVE`
+
 ### [v0.136.1] - 2026-12-30
 
 #### Pathologies & Remediations (v0.136.1)

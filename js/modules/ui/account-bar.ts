@@ -78,7 +78,6 @@ export class AccountBar {
     this.#modals = modals;
     this.#pictures = look.pictures;
     const stats = new StatsPanel(new StatsApi(this.#api.transport));
-    this.#inbox = new ProfileInboxView(new MessagesApi(this.#api.transport));
     this.#dialogs = new AuthDialogs({
       api: this.#api,
       modals,
@@ -114,6 +113,7 @@ export class AccountBar {
       onProfile: this.#onProfile,
       onPilotToken,
     });
+    this.#inbox = new ProfileInboxView(new MessagesApi(this.#api.transport), this.#profile.pages);
     this.#signOut.addEventListener('click', () => {
       detach(this.#dialogs.signOut(), 'accounts.signOutRejected');
     });

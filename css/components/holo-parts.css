@@ -552,6 +552,37 @@ body[data-style="retro"] .holo .ending {
   border-inline-start: 3px solid var(--holo-line);
 }
 
+#profile-messages-list > li.is-unread .holo-go > span {
+  color: var(--holo-title);
+  font-weight: 700;
+}
+
+#profile-tab-messages {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.holo-count-badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.5em;
+  padding: 0 5px;
+  border-radius: 2px;
+  background: var(--holo-title);
+  color: #032312;
+  font-size: 0.85em;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.holo-count-badge[hidden] {
+  display: none;
+}
+
 .message-body {
   display: flex;
   flex-direction: column;
