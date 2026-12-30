@@ -6,6 +6,28 @@
  * corner.
  */
 html[data-play="touch"] {
+  /* Stop iOS Safari from zooming or selecting around the touch controls during a run. */
+  overscroll-behavior: none;
+
+  body {
+    overscroll-behavior: none;
+  }
+
+  /* Under CSS UI Level 4, user-select: auto inside user-select: none stays none;
+     lock body only while no modal dialog is open. */
+  body:not(:has(dialog[open])) {
+    touch-action: none;
+    user-select: none;
+  }
+
+  .topbar,
+  .game,
+  .arena,
+  .scene {
+    touch-action: none;
+    user-select: none;
+  }
+
   .brand,
   .topbar-best {
     display: none;

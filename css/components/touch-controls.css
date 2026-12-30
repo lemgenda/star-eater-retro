@@ -197,12 +197,3 @@
     height: 100%;
   }
 }
-
-/* Mute stands in the pause dialog while a run is on a phone or tablet. */
-.touch-mute {
-  display: none;
-}
-
-html[data-play="touch"] .touch-mute {
-  display: flex;
-}

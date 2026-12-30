@@ -40,6 +40,277 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.134.2] - 2026-12-30
+
+#### Pathologies & Remediations (v0.134.2)
+
+- **[PATHOLOGY-NEW] Browser Gate Set Invincibility Before World Creation**
+  (`scripts/validate-browser.ts`, `docs/implementation-plan.md`)
+  - **Symptom / Recognition**: GitHub Actions CI runs `52756317209` and
+    `52756401393` on PR #278 aborted at `scripts/validate-browser.ts:2207` with
+    a `TypeError` destructuring `options` from a null
+    `window.__STAR_EATER_TEST__.world()` result.
+  - **Root Cause**: commit `9b145aaf` inserted `options.invincible = true`
+    immediately after `startCampaign(page)` without waiting for the async
+    `session.start` ticket request to create the world; every other
+    `startCampaign` caller already waited for `world()`.
+  - **Remediation**: wait for `window.__STAR_EATER_TEST__?.world()` to be
+    non-null before setting `options.invincible = true`. Also marked
+    implementation-plan item 11 ("Call for testers") done per owner report.
+  - **Verification**: `npm run validate:browser` and PR #278 CI workflow pass.
+
+### [v0.134.1] - 2026-12-30
+
+#### Balance & Gameplay (v0.134.1)
+
+- **[FEAT] Shorter Enemy Beam Reach and Duration** (`data/enemies.json`,
+  `docs/game-design-spec.md`, `tests/integration/adaptive-survival.test.ts`)
+  - Owner-approved adjustment from iPhone beta tester feedback: enemy beams on
+    both Beam Shooters and Destroyers now reach `300 px` (down from `400 px`),
+    with Beam Shooter `rangeBand` tuned to `180-250 px` (`180-240 px` for Pink)
+    so they still engage reliably.
+  - Active beam durations are shortened to Teal `1.4 s` (from `2.0 s`), Silver
+    `1.1 s` (from `1.5 s`), Blue `1.6 s` (from `2.5 s`), and Pink `1.9 s` (from
+    `3.0 s`), reducing Silver/Pink threat-derived Survival points from `40/55`
+    to `35/50`.
+
+#### Pathologies & Remediations (v0.134.1)
+
+- **[PATHOLOGY-NEW] iOS Safari Zoom and Selection Glitch During Touch Play**
+  (`css/components/touch-play.css`, `js/modules/input/touch-input.ts`,
+  `js/main.ts`)
+  - **Symptom / Recognition**: on an iPhone 17 Pro in Safari, rapid two-thumb
+    play zoomed the viewport toward the left or right controls and triggered
+    selection-like glitches until the tester rotated the phone to portrait and
+    back.
+  - **Root Cause**: `touch-action: none` and `user-select: none` covered only
+    the joystick zone and circular buttons, leaving the pillarbox margins, top
+    strip, and gaps between buttons open to Safari double-tap zoom, pinch-zoom,
+    and long-press selection.
+  - **Remediation**: applied `overscroll-behavior: none` on active touch play,
+    `touch-action: none` and `user-select: none` on
+    `body:not(:has(dialog[open]))`, `.topbar`, `.game`, `.arena`, and `.scene`
+    (avoiding CSS UI Level 4 `user-select: auto` staying `none` inside open
+    dialogs), and added `guardTouchPlay` to prevent `gesturestart`,
+    `gesturechange`, `touchmove`, `selectstart` (clearing any selection range),
+    `contextmenu`, and rapid double-tap or multi-touch `touchend` defaults
+    outside dialogs, controls, and the `.scene` skip overlay.
+  - **Verification**: `tests/dom/touch-input.test.ts` (`guardTouchPlay` suite).
+- **[PATHOLOGY-NEW] Headingless Sandbox Sections Triggered W3C Warnings**
+  (`sandbox/difficulty.html`, `sandbox/showroom.html`, `sandbox/sounds.html`)
+  - **Symptom / Recognition**: `npm run validate:w3c` exited 1 with 8 "Section
+    lacks heading" warnings on `<section class="sb-group" data-part="...">`.
+  - **Root Cause**: the 8 sandbox card containers used `<section>` without an
+    identifying heading element.
+  - **Remediation**: replaced those 8 `<section class="sb-group">` wrappers with
+    `<div class="sb-group">`.
+  - **Verification**: `npm run validate:html` and `npm run validate:w3c` exit 0
+    with zero errors and zero warnings.
+- **[PATHOLOGY-NEW] Hangar Test Ship Bar Overlapped Card Controls on Small Phones**
+  (`js/modules/ui/hangar-bubble.ts`, `js/modules/ui/hangar-bay.ts`,
+  `css/components/hangar-bay-drawn.css`)
+  - **Symptom / Recognition**: at `667 x 375` in all three styles, `#test-ship`
+    covered `#bay-card-previous` on `#bay-bubble`, and `.bay-colour` labels sat
+    close to their box edge in Modern and Retro.
+  - **Root Cause**: `#test-ship` stayed centered at `left: 50%` over the narrow
+    `#bay-window` regardless of which side `#bay-bubble` opened on.
+  - **Remediation**: `placeBubble` accepts `bar` (`#test-ship`), shifts it clear
+    of the open bubble (or pushes the bubble below it on ultra-narrow screens),
+    and restores centering when the bubble closes. `.hangar-bay .bay-colour`
+    uses `font-size: 11px` and `padding-inline: 2px` on short landscape screens.
+  - **Verification**: `tests/dom/hangar-bay.test.ts`, "shifts the test ship
+    bar clear of the open bubble on a narrow sideways phone and restores it
+    when closed", plus Playwright screenshots in EN and HR at `667 x 375`.
+- **[PATHOLOGY-NEW] Local Worktrees Broke Lint, Markdown, and Dev-Server Gates**
+  (`eslint.config.ts`, `package.json`, `vite.config.ts`)
+  - **Symptom / Recognition**: `npm run lint` hit a 4 GB V8 heap OOM,
+    `npm run lint:md` scanned 2,102 files with 59,999 errors, and
+    `npm run validate:browser` timed out waiting for `networkidle` on
+    `sandbox/starship-sandbox.html` when local `.claude/worktrees/` checkouts
+    existed.
+  - **Root Cause**: `.claude/worktrees/**` was not ignored by ESLint, the
+    `lint:md` glob, or Vite's dev-server dependency scanner and file watcher.
+  - **Remediation**: added `.claude/worktrees/**` to `eslint.config.ts` ignores,
+    excluded `#.claude/worktrees` from `lint:md` in `package.json`, scoped
+    `optimizeDeps.entries` to `['*.html', 'src/docs/*.html', 'sandbox/*.html']`,
+    and ignored `**/.claude/worktrees/**` in `server.watch.ignored` in
+    `vite.config.ts`.
+  - **Verification**: `npm run lint`, `npm run lint:md`, and
+    `npm run validate:browser` all exit 0 with zero errors and zero warnings.
+- **[PATHOLOGY-NEW] Training Bridge Subprocess Timed Out at 5 Seconds on Windows**
+  (`tests/unit/training-bridge.test.ts`)
+  - **Symptom / Recognition**: both tests failed with Vitest's 5,000 ms default
+    timeout (`5,215 ms` and `5,508 ms`).
+  - **Root Cause**: `spawnSync(process.execPath, [BRIDGE])` cold-starts Node 22
+    TypeScript stripping across the simulation graph in slightly over 5 s.
+  - **Remediation**: added an explicit `20_000` ms timeout to both `it(...)`
+    blocks, matching `tests/integration/simulation.test.ts`.
+  - **Verification**: `npx vitest run tests/unit/training-bridge.test.ts` passes
+    cleanly.
+
+#### Boundaries & Negative Constraints (v0.134.1)
+
+- **[BOUNDARY] Build: Pinned `minimatch` Override**
+  (`package.json`, `package-lock.json`)
+  - **Limitation**: transitive `minimatch` `11.0.12` triggers advisory
+    `GHSA-p9q2-3w37-w9wr` (`11.0.0 - 11.0.24`).
+  - **Enforcement**: `"overrides": { "minimatch": "11.0.31" }` pins the patched
+    version; `npm audit` reports 0 vulnerabilities.
+
+### [v0.134.0] - 2026-12-29
+
+#### Features & Architecture (v0.134.0)
+
+- **[FEAT] UI: Two Sliders in the Pause Window**
+  (`js/modules/ui/view-sliders.ts`, `css/components/holo-parts.css`)
+  - **Mechanism**: `ViewSliders` sets how dark the background is and how visible
+    the touch controls are. While one moves, `data-moving` hides the rest of the
+    window until the finger leaves, or 0.9 s after the last key.
+    `presentSettings` writes `--background-dim`, the opacity of a black layer
+    over the background and under the ships.
+  - **Control Planes**: `#pause-dim`, `#pause-touch-opacity` (touch devices),
+    `#set-background-dim`.
+  - **Invariants & Config**: `backgroundDim` from 0 to 0.8, 0 by default and for
+    older saves; `BACKGROUND_DIM` in `js/modules/persistence/settings.ts`. The
+    visibility is the setting `touchOpacity` that existed. The facts of the run
+    stand in pairs, and the note about saving is under the buttons.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.134.0)
+
+- **[PATHOLOGY-NEW] Pause Window Showed an Old Mute Switch**
+  (`js/modules/ui/pause-window.ts`)
+  - **Symptom / Recognition**: after a change of Mute all sound in the settings
+    that opened over a pause, the switch of the pause window kept its old state.
+  - **Root Cause**: the window read the settings only when it opened.
+  - **Remediation**: it reads them again when the focus comes back to it.
+  - **Verification**: `tests/dom/holo.test.ts`, "shows what the settings window
+    over it changed".
+
+### [v0.133.0] - 2026-12-29
+
+#### Features & Architecture (v0.133.0)
+
+- **[FEAT] Sandbox: Round Menu in Three Looks**
+  (`sandbox/menu/`, `sandbox/sandbox-page.ts`)
+  - **Mechanism**: `RoundMenu` is a hub in the corner that opens a ring with the
+    four pages; a page opens a fan with its parts (`fanSegments`), and a part on
+    show shrinks the menu into the corner. `MenuBand` draws a ring as prepared
+    plates (Futuristic), solid shapes (Modern) or pixels (Retro, `pixelColour`).
+    It replaces the head with links and the tabs of the ship page.
+  - **Control Planes**: the hub, Escape, the arrow keys, and an address with a
+    part such as `sandbox/difficulty.html#simulate`.
+  - **Invariants & Config**: `MENU_PAGES` in `sandbox/menu/menu-pages.ts` lists
+    4 pages and 30 parts; `data-part` in a page names the part an element belongs
+    to. The last look is kept in `star-eater-sandbox-look-v1`. On a touch screen
+    the first tap on a part tells its name, the second opens it. Eleven WebP
+    plates and five SVG icons, 95 kB together.
+  - **Status**: `ACTIVE`
+- **[FEAT] Sandbox: One Part at a Time**
+  (`sandbox/part-view.ts`)
+  - **Mechanism**: `PartView` shows the elements of one part and names it over
+    the panel. The arena has the whole screen until a part opens. On a phone the
+    cards of a part go on with the next part, on all four pages.
+  - **Control Planes**: the round menu; the arrows and wipes of the cards.
+  - **Invariants & Config**: `data-beside` keeps the chart of the difficulty page
+    beside its sliders on screens wider than 900 px.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.133.0)
+
+- **[PATHOLOGY-NEW] Ship Left Behind When the Arena Changes Size**
+  (`sandbox/starship-sandbox.html`)
+  - **Symptom / Recognition**: with a panel opened on an upright phone of 390 x
+    844, the ship stood at the upper edge of the arena, half out of sight.
+  - **Root Cause**: `resize` changed the arena only, and only with the window, so
+    the ship and the bots kept places of the old size.
+  - **Remediation**: a `ResizeObserver` watches the arena, and `resize` moves the
+    ship and the bots with it.
+  - **Verification**: `scripts/sandbox-site.ts`, "the ship should keep its place
+    in the arena".
+
+### [v0.132.0] - 2026-12-29
+
+#### Features & Architecture (v0.132.0)
+
+- **[FEAT] LemNet: Rounds Against a Fleet of the Admiral**
+  (`js/modules/lemnet/`, `data/lemnet.json`)
+  - **Mechanism**: `planRound` lets an `Admiral` buy a fleet for one of seven
+    strategies; `lemnetSystem` gives every unit and boss its orders every
+    0.25 s. `player-watch.ts` keeps the habits of the player, and `RULE_ADMIRAL`
+    drops a tactic that takes nothing off the player for 6 s. `allowedFleet`
+    refuses a fleet that is not paid for.
+  - **Control Planes**: `#console-lemnet` on the start screen, for admins only.
+  - **Invariants & Config**: budget 3.4 in round 1, 1.13 more each round, at most
+    60; 10 ships on the field; one big boss or up to 5 mini bosses. Warnings,
+    cooldowns, speeds and damage of the units stay as they are.
+  - **Status**: `ACTIVE`
+- **[FEAT] UI: Cards, Fleet and Messages of LemNet**
+  (`js/modules/ui/lemnet/`, `css/components/lemnet.css`)
+  - **Mechanism**: `LemnetPanel` shows the strategy, the fleet and the budget
+    before a round, the units left and the present tactic in the fight, and the
+    result with the plainest habit of the player after it. The counters show the
+    round in place of the level, the end of a run too.
+  - **Control Planes**: `#lemnet-card`, `#lemnet-fleet`, `#lemnet-message`.
+  - **Invariants & Config**: `cards.before` 4 s until the first ship arrives,
+    `cards.after` 5 s; more than 10 units are grouped by kind. Three styles,
+    English and Croatian, spoken once for screen readers.
+  - **Status**: `ACTIVE`
+- **[FEAT] Agent: Training of the Admiral**
+  (`tooling/admiral-run.ts`, `js/modules/ai/admiral-view.ts`,
+  `scripts/training-bridge.ts`)
+  - **Mechanism**: the role `lemnet` of the bridge has two sides, a buyer once a
+    round and a commander several times a second, with inputs and rewards of their
+    own; either can be left to the fixed rules.
+  - **Control Planes**: `scripts/headless_bridge.mjs`, role `lemnet`
+    (`docs/training-bridge.md`).
+  - **Invariants & Config**: the ten roles that fly a ship keep their numbers and
+    tensors.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.132.0)
+
+- **[PATHOLOGY-NEW] Browser Gate Lost Its Pilot on a Loaded Computer**
+  (`scripts/validate-browser.ts`)
+  - **Symptom / Recognition**: `page.click` on `#btn-pause` timed out after 30 s,
+    with `#dlg-over` in front of it, in the Croatian picture run.
+  - **Root Cause**: the pictures of the ship are taken in a live run of level 1.
+    With the computer at 74 % load they took long enough for the enemies to
+    destroy the ship.
+  - **Remediation**: the run of the pictures sets `invincible`, as the runs of
+    the boss pictures do. Nothing in it measures damage.
+  - **Verification**: `npm run validate:browser`, both languages.
+
+- **[PATHOLOGY-NEW] Counters of the Last Run at a New Start**
+  (`js/modules/ui/hud.ts`)
+  - **Symptom / Recognition**: a film of an iPhone 17 Pro showed the score and
+    level of the run before while a new one started.
+  - **Root Cause**: `Hud.reset` hid the boss bar only; the row kept its text until
+    the first update of the new world.
+  - **Remediation**: `reset` marks the row `data-idle`, which hides it until
+    `update` runs.
+  - **Verification**: `tests/dom/run-cues.test.ts`, "shows nothing of the last run
+    until the new one has values".
+- **[PATHOLOGY-NEW] Bottom Frame and Boss Bar on Phones**
+  (`css/components/touch-landscape.css`)
+  - **Symptom / Recognition**: on the same films the lower line around the field
+    was cut off, and the boss bar stood left of the middle.
+  - **Root Cause**: the size of the field left no room for its outline, and the
+    boss bar was as wide as the screen less a margin on one side.
+  - **Remediation**: `--field-frame` keeps 3 px free, and the bar is as wide as
+    the field and centred, clear of the pause button.
+  - **Verification**: measured in Chrome at 874 × 380, 844 × 390, 740 × 360 and
+    915 × 412 in three styles; not yet on an iPhone.
+
+#### Boundaries & Negative Constraints (v0.132.0)
+
+- **[BOUNDARY] LemNet: A Test Without Saved Results**
+  (`js/modules/app/game-session.ts`)
+  - **Limitation**: a run has no board, no statistics, no checkpoint and no saved
+    game, and starts for admins only, until the owner opens the mode.
+  - **Enforcement**: `ModeLauncher.openLemnet`; `startLemnet` asks for no run
+    ticket and marks the run as practice.
+
 ### [v0.131.0] - 2026-12-29
 
 #### Features & Architecture (v0.131.0)

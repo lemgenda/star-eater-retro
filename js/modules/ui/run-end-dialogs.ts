@@ -10,6 +10,8 @@ import { byId, make, setText } from './dom.ts';
 import { t } from './i18n.ts';
 import { formatNumber } from './numbers.ts';
 import type { ModalController } from './modal-controller.ts';
+import { reached } from './pause-window.ts';
+import { LEMNET_CHOICE } from './start-options.ts';
 import type { SurvivalGate } from './survival-gate.ts';
 import type { SummaryLine } from './run-summary.ts';
 import type { StringKey } from './strings-en.ts';
@@ -24,7 +26,7 @@ export interface RunEndOptions {
   /** The run is over and closed: show the title screen. */
   readonly backToTitle: () => Promise<void>;
   /** The run is over and closed: start the same mode again at once. */
-  readonly again: (mode: GameMode) => Promise<void>;
+  readonly again: (mode: GameMode | typeof LEMNET_CHOICE) => Promise<void>;
   /** What the run achieved, for the result screen. */
   readonly summary: () => readonly SummaryLine[];
   /** Time, enemies and bosses of the run. */
@@ -99,7 +101,7 @@ export class RunEndDialogs {
       await this.#result(world, false);
       return;
     }
-    this.#showTiles(this.#tiles, t('hud.score'), world.run.bestScore, world.run.level);
+    this.#showTiles(this.#tiles, t('hud.score'), world.run.bestScore, reached(world));
     setText(this.#status, '');
     const checkpoint = world.run.checkpoint;
     this.#setNote(checkpoint === null ? '' : t('over.continueNote', { level: checkpoint.level, score: checkpoint.score }));
@@ -118,7 +120,7 @@ export class RunEndDialogs {
    * wants to go on keeps the victory and is asked to register on the title.
    */
   async victory(world: World): Promise<void> {
-    this.#showTiles(this.#endTiles, t('hud.score'), world.run.score, world.run.level);
+    this.#showTiles(this.#endTiles, t('hud.score'), world.run.score, reached(world));
     const choice = await this.#o.modals.open(this.#end, { dismissable: false });
     if (choice === 'endless' && !this.#o.gate.closed) this.#o.session.continueIntoEndless();
     else await this.#result(world, true, choice === 'endless');
@@ -126,7 +128,7 @@ export class RunEndDialogs {
 
   /** The lives of the day are gone; the run itself goes on tomorrow. */
   async #santa(world: World): Promise<void> {
-    this.#showTiles(this.#tiles, t('santa.presents'), world.run.bestScore, world.run.level);
+    this.#showTiles(this.#tiles, t('santa.presents'), world.run.bestScore, reached(world));
     this.#continue.hidden = true;
     // The next lives come at midnight.
     this.#again.hidden = true;
@@ -146,8 +148,8 @@ export class RunEndDialogs {
     this.#summary.hidden = lines.length === 0;
   }
 
-  #showTiles(tiles: HTMLElement, points: string, score: number, level: number, place: string | null = null): void {
-    const lines = [{ label: points, value: formatNumber(score) }, { label: t('hud.level'), value: formatNumber(level) }, ...this.#o.tiles()];
+  #showTiles(tiles: HTMLElement, points: string, score: number, level: readonly [string, string], place: string | null = null): void {
+    const lines = [{ label: points, value: formatNumber(score) }, { label: level[0], value: level[1] }, ...this.#o.tiles()];
     if (place !== null) lines.push({ label: t('over.place'), value: place });
     tiles.replaceChildren(...lines.map(pair));
   }
@@ -164,8 +166,11 @@ export class RunEndDialogs {
   }
 
   async #result(world: World, victory: boolean, wantsSurvival = false): Promise<void> {
+    const { lemnet, maxLevel, bestScore, startMode } = world.run;
     const show = (place: string): void => {
-      this.#showTiles(this.#tiles, t('hud.score'), world.run.bestScore, world.run.maxLevel, place);
+      // LemNet has no board yet.
+      if (lemnet !== null) this.#showTiles(this.#tiles, t('hud.score'), bestScore, reached(world));
+      else this.#showTiles(this.#tiles, t('hud.score'), bestScore, [t('hud.level'), formatNumber(maxLevel)], place);
     };
     show('-');
     this.#continue.hidden = true;
@@ -178,7 +183,7 @@ export class RunEndDialogs {
     try {
       const outcome = await this.#o.session.finish(victory);
       show(boardPlace(outcome));
-      setText(this.#status, overStatus(outcome));
+      setText(this.#status, lemnet === null ? overStatus(outcome) : t('lemnet.practice'));
     } catch (error) {
       logger.error('run.finishFailed', errorContext(error));
       setText(this.#status, t('over.pending'));
@@ -187,7 +192,7 @@ export class RunEndDialogs {
     const choice = await pending;
     this.#o.session.quitToTitle();
     if (choice === 'again') {
-      await this.#o.again(world.run.startMode);
+      await this.#o.again(lemnet === null ? startMode : LEMNET_CHOICE);
       return;
     }
     const title = this.#o.backToTitle();

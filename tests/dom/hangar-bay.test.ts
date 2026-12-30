@@ -351,6 +351,30 @@ describe('the place of the bubble', () => {
     expect(place(700, 540, [300, 200])).toMatchObject({ left: 0, mark: 300, x: 24 });
     expect(place(860, 540, [200, 200])).toMatchObject({ left: -100, mark: 100, x: 656 });
   });
+
+  it('shifts the test ship bar clear of the open bubble on a narrow sideways phone and restores it when closed', () => {
+    const frame = size(document.createElement('div'), { clientWidth: 451, clientHeight: 315, offsetLeft: 0, offsetTop: 0 });
+    const bubble = size(document.createElement('div'), { offsetWidth: 164, offsetHeight: 230 });
+    const arrow = size(document.createElement('button'), { offsetLeft: 8, offsetTop: 240, offsetWidth: 30 });
+    const bar = size(document.createElement('div'), { offsetWidth: 250, offsetHeight: 48, offsetTop: 6 });
+    bubble.style.position = 'absolute';
+    const mark = document.createElement('span');
+
+    // At x=700, placing the bubble on the right would cover the mark, so placeBubble picks the left edge (4..168): bar shifts right.
+    placeBubble({ frame, bubble, mark, arrow, bar }, [700, 200]);
+    expect(bar.style.transform).toBe('none');
+    expect(Number.parseFloat(bar.style.left)).toBeGreaterThanOrEqual(Number.parseFloat(bubble.style.getPropertyValue('--bubble-x')) + bubble.offsetWidth + 4);
+
+    // Part at x=600 puts the bubble on the right edge (283..447) clear of the mark at x=227: bar shifts left.
+    placeBubble({ frame, bubble, mark, arrow, bar }, [600, 200]);
+    expect(bar.style.transform).toBe('none');
+    expect(Number.parseFloat(bar.style.left) + bar.offsetWidth).toBeLessThanOrEqual(Number.parseFloat(bubble.style.getPropertyValue('--bubble-x')) - 4);
+
+    // Closing the bubble restores the centered bar.
+    placeBubble({ frame, bubble, mark, arrow, bar }, null);
+    expect(bar.style.left).toBe('');
+    expect(bar.style.transform).toBe('');
+  });
 });
 
 describe('the hangar button', () => {

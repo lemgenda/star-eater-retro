@@ -7,6 +7,7 @@
 @import url("components/scene.css") layer(components);
 @import url("components/endings.css") layer(components);
 @import url("components/hud-cues.css") layer(components);
+@import url("components/lemnet.css") layer(components);
 @import url("components/icon-buttons.css") layer(components);
 @import url("components/holo-parts.css") layer(cockpit);
 @import url("components/survey.css") layer(cockpit);

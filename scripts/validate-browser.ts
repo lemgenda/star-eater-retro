@@ -18,7 +18,7 @@
  * API and requires Playwright Chromium (`npx playwright install chromium`).
  * Prints each problem and exits 1.
  */
-import { pressControl, showControl } from './sandbox-tabs.ts';
+import { pressControl, showControl } from './sandbox-parts.ts';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -763,8 +763,7 @@ async function sandbox(browser: Browser): Promise<void> {
     await pressControl(page, 'clearObstaclesBtn');
     await page.screenshot({ path: join(SHOTS, 'sandbox-beam-environmental-obstacles.png') });
 
-    // Only one sidebar accordion can be open at a time. Return to the style
-    // controls; drones are gone, so the full-health baseline remains stable.
+    // Drones are gone, so the full-health baseline remains stable.
     // The sandbox mount-geometry selector is intentionally independent of
     // visual style. Match production's Futuristic mount table for this parity
     // pass rather than leaving the sandbox's Retro default selected.
@@ -2204,6 +2203,17 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
       if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: the profile did not return to the intro after selecting ${style}`);
     }
     await startCampaign(page);
+    // Starting a run awaits the run ticket before creating the world.
+    await page.waitForFunction(() => {
+      const api = (window as unknown as { __STAR_EATER_TEST__?: { world: () => unknown } }).__STAR_EATER_TEST__;
+      const world = api?.world();
+      return world !== null && world !== undefined;
+    });
+    // The pictures below take minutes on a loaded computer; nobody may shoot the ship down meanwhile.
+    await page.evaluate(() => {
+      const { options } = (window as unknown as { __STAR_EATER_TEST__: { world: () => { options: { invincible?: boolean } } } }).__STAR_EATER_TEST__.world();
+      options.invincible = true;
+    });
     await page.waitForTimeout(1800);
 
     // The live background: its pictures are there, it is seen behind the arena, it

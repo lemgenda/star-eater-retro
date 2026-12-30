@@ -92,7 +92,7 @@ export class RunSummary {
       return gained > 0 ? [t(COUNTER_TEXT[c], { count: formatNumber(gained) })] : [];
     });
     const lines: SummaryLine[] = [
-      { label: t('summary.levels'), value: formatNumber(this.#cleared) },
+      { label: t(this.#world?.run.lemnet == null ? 'summary.levels' : 'summary.rounds'), value: formatNumber(this.#cleared) },
     ];
     if (this.#upgrades > 0) lines.push({ label: t('summary.upgrades'), value: formatNumber(this.#upgrades) });
     if (gains.length > 0) lines.push({ label: t('summary.mastery'), value: gains.join(', ') });

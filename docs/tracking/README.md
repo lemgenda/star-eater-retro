@@ -44,8 +44,10 @@ option and the seeds 11, 22 and 33, first run on 2026-12-13:
 
 - a full campaign from level 1 to the level 75 victory (2,019 s to 2,218 s of
   active play per run);
-- 30 minutes of Survival Mode from level 76. Those runs predate the missions of
-  v0.62.0, so the Survival pacing needs a new measurement.
+- 30 minutes of Survival Mode from level 76. Re-measured on 2026-12-30 at
+  v0.134.0 (seeds 11, 22 and 33): mean level 102.3, 68.4 s per sector, with
+  wingman calls (Pirate 7.0, Sentinel 4.7, Berserker 3.7). See
+  `docs/audits/04-logic-mechanics-balance-audit.md` for the full summary.
 
 The bot is a test tool, not a player: it does not chase every pickup. Counts of
 pickups it left behind are an upper bound for a skilled player. Pickups that the

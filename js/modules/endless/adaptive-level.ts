@@ -10,6 +10,7 @@ import { enemyDef, type GameConfig } from '../config/game-config.ts';
 import type { EnemyDef, EnemyTypeId } from '../config/schemas.ts';
 import type { Rng } from '../core/rng.ts';
 import { campaignEnd, endlessPopulation, enemyCount, mostBosses, planLevel, tally } from '../progression/level-planner.ts';
+import { planRound } from '../lemnet/round.ts';
 import type { LevelPlan, LevelPopulation, World } from '../world/types.ts';
 import { chooseBosses, chooseMiniBosses, escortCount } from './boss-choice.ts';
 import { followsPlayer } from './follows-player.ts';
@@ -65,6 +66,7 @@ export function adaptPlan(config: GameConfig, plan: LevelPlan, rng: Rng, score: 
 export function planFor(world: World, level: number, request: MissionRequest = {}): LevelPlan {
   if (world.nextDifficulty !== null) world.config = { ...world.config, difficulty: world.nextDifficulty };
   world.nextDifficulty = null;
+  if (world.run.lemnet !== null) return planRound(world, world.run.lemnet, level);
   const plan = planLevel(world.config, level, world.rng, request);
   return followsPlayer(world) ? adaptPlan(world.config, plan, world.rng, pilotScore(world)) : plan;
 }
@@ -72,7 +74,7 @@ export function planFor(world: World, level: number, request: MissionRequest = {
 /** Plan the first level of a run anew once the run knows its player. */
 export function planFirstLevel(world: World): void {
   const { level, plan } = world.run;
-  if (followsPlayer(world)) world.run.plan = planFor(world, level, { keep: missionChoice(plan.mission) });
+  if (followsPlayer(world) || world.run.lemnet !== null) world.run.plan = planFor(world, level, { keep: missionChoice(plan.mission) });
 }
 
 /** The enemies of the next wave. */

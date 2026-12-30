@@ -116,6 +116,11 @@ export class RetroHudLayer {
     const kind = item.dataset['hud'] ?? '';
     const middle = box.y + box.h / 2;
     const unit = Math.max(1, Math.round(box.h / 18));
+    if (kind === 'level' && item.closest<HTMLElement>('.hud')?.dataset['lemnet'] === 'true') {
+      plate(ctx, box, RED);
+      label(ctx, `${shownText(item, '.hud-label') ?? ''} ${shownText(item, '.hud-value') ?? ''}`.trim(), inset(box, 4, 4), size, RED);
+      return;
+    }
     const counter = COUNTERS[kind];
     if (counter !== undefined) {
       plate(ctx, box, counter.tone);
@@ -125,9 +130,11 @@ export class RetroHudLayer {
     }
     switch (kind) {
       case 'mode': {
-        const endless = item.closest<HTMLElement>('.hud')?.dataset['mode'] === 'endless';
-        plate(ctx, box, CYAN);
-        icon(ctx, endless ? 'endless' : 'campaign', box.x + box.w / 2, middle, unit, CYAN);
+        const row = item.closest<HTMLElement>('.hud')?.dataset;
+        const lemnet = row?.['lemnet'] === 'true';
+        const tone = lemnet ? GOLD : CYAN;
+        plate(ctx, box, tone);
+        icon(ctx, lemnet ? 'lemnet' : row?.['mode'] === 'endless' ? 'endless' : 'campaign', box.x + box.w / 2, middle, unit, tone);
         break;
       }
       case 'pilot': {

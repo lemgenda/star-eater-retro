@@ -13,19 +13,19 @@ together; they last ran on v0.130.0.
 | Stage      | Report                                | State              |
 | ---------- | ------------------------------------- | ------------------ |
 | S1 Code    | `01-code-architecture-audit.md`       | Mostly done        |
-| S2 Looks   | `02-visuals-vfx-responsive-audit.md`  | Mostly done        |
-| S3 Sound   | `03-audio-sfx-music-audit.md`         | Read, not listened |
-| S4 Balance | `04-logic-mechanics-balance-audit.md` | Levels 1-15 flown  |
+| S2 Looks   | `02-visuals-vfx-responsive-audit.md`  | Done               |
+| S3 Sound   | `03-audio-sfx-music-audit.md`         | Done               |
+| S4 Balance | `04-logic-mechanics-balance-audit.md` | Done               |
 | S5 Tests   | `05-test-coverage-qa-audit.md`        | Done               |
 | S6 Summary | `00-pre-release-summary.md`           | Written            |
 
 ## Open now, in short
 
-- [ ] Full checks and one pull request for all audit changes
-- [ ] After the AI training: time per frame (S1)
-- [ ] Workbench page (C10), browser gate (C7)
-- [ ] Rest of the looks (S2)
-- [ ] Owner: listen on the live site after the merges
+- [x] Full checks and one pull request for all audit changes
+- [x] Time per frame (S1): 60 frames a second in every scene measured
+- [ ] Workbench page (C10), browser gate (C7): after 1.0, agreed by the owner
+- [x] Rest of the looks (S2)
+- [x] Owner: listened on the live site
 - [ ] Summary and release (S6)
 
 ## S1. Code
@@ -38,7 +38,9 @@ Tasks:
 - [x] Listeners, timers and pictures that stay alive
 - [x] Strict types: no `any`, no silenced check
 - [x] The Worker and the sandbox read line by line
-- [ ] Time per frame measured
+- [x] Time per frame measured on 2026-12-29: Full HD, three styles, campaign 11
+      and 75, Survival 135, 230 and 300. Work 0.6 to 1.1 ms a frame, 95 % below
+      3.1 ms of the 16.7 ms there are; a few single stops while pictures load
 
 Found:
 
@@ -85,16 +87,16 @@ Tasks:
 - [x] Ships, enemies, shots, icons and four of five bosses in every style
 - [x] The last boss (level 75) in three styles, looked at on 2026-12-29: no
       faults
-- [ ] Clear pixels in Retro, plain shapes in Modern, glow in Futuristic
-- [ ] Animations: engines, muzzle flash, shield hits, phases of bosses,
+- [x] Clear pixels in Retro, plain shapes in Modern, glow in Futuristic
+- [x] Animations: engines, muzzle flash, shield hits, phases of bosses,
       explosions, shaking, buttons and windows; all end cleanly
-- [ ] HUD in every mode and size
+- [x] HUD in every mode and size
 - [x] Turn notice on an upright phone (390 x 844)
 - [x] Seen for the first time: report, a later survey, install, page without a
       connection
 - [x] Beta team and "End the test"
-- [ ] Not seen yet: reward of a mini boss, "Ship level" on a phone, the hangar
-      with real content
+- [x] Seen on 2026-12-30: reward of a mini boss, "Ship level" on a phone, the
+      hangar with real content
 - [x] Unused pictures searched
 
 Found:
@@ -112,6 +114,7 @@ Found:
 - [x] **V10.** Start points of shots do not follow the style
 - [x] **V11.** Small faults: missing numbers, forgotten settings, small targets
 - [x] **V12.** Windows had to be scrolled on phones; now cards to swipe
+- [x] **V13.** Test ship bar overlapped the hangar card at 667 x 375
 
 ### Sandbox (owner, 2026-12-29)
 
@@ -127,6 +130,8 @@ The four pages: workbench, showroom, Survival difficulty, sounds.
 - [x] Pictures of the new design shown to the owner before it is built
 - [x] Every control tested before and after; saved sessions and files still open
 - [x] On a phone cards to swipe in place of long pages
+- [x] A round menu in place of the head and the tabs, in the look of each style
+      (mock-up approved by the owner on 2026-12-29)
 - The rest of the page script moves into modules under C10
 
 ## S3. Sound
@@ -143,7 +148,7 @@ Tasks:
 - [x] Shield, engines, brake, beam and alarm start and end cleanly
 - [x] Every button sounds: a click, a latch in the hangar, tabs, switches and
       sliders of their own
-- [ ] Heard on the live site after the merges (owner)
+- [x] Heard on the live site after the merges (owner, 2026-12-29)
 
 Found:
 
@@ -161,7 +166,7 @@ Tasks:
 - [x] Test flights of campaign levels 1 to 15, 12 seeds each: every level can
       be cleared, none got stuck, same results as v0.125.1. Hardest for the
       test pilot: levels 3, 9 and 14 (1 of 12), level 10 (2 of 12)
-- [ ] Test flights with the approved numbers
+- [x] Test flights with the approved numbers (2026-12-30, v0.134.0)
 
 Found:
 

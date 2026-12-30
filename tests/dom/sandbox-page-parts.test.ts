@@ -1,13 +1,12 @@
 /**
  * @vitest-environment jsdom
  */
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it } from 'vitest';
 import { byId } from '../../js/modules/ui/dom.ts';
 import { ExactValues } from '../../sandbox/exact-values.ts';
 import { FittingRows } from '../../sandbox/fitting-rows.ts';
 import { FlightSettings } from '../../sandbox/flight-settings.ts';
 import { Questions } from '../../sandbox/questions.ts';
-import { Tabs } from '../../sandbox/tabs.ts';
 import { TestSettings } from '../../sandbox/test-settings.ts';
 import { gameSetup } from '../helpers/game-setup.ts';
 
@@ -19,49 +18,6 @@ function set(id: string, value: string | boolean): void {
   else input(id).value = value;
   for (const type of ['input', 'change']) byId(id, HTMLElement).dispatchEvent(new Event(type, { bubbles: true }));
 }
-
-describe('the tabs of the ship page', () => {
-  const changed = vi.fn();
-  const on = (): string[] => [...document.querySelectorAll<HTMLElement>('[role="tabpanel"]')].filter(({ hidden }) => !hidden).map(({ id }) => id);
-  beforeEach(() => {
-    changed.mockClear();
-    document.body.innerHTML = `<div id="list" role="tablist">${['a', 'b', 'c'].map((id) => `<button type="button" role="tab" id="t-${id}" aria-controls="${id}" aria-selected="${String(id === 'a')}">${id}</button>`).join('')}</div>${['a', 'b', 'c'].map((id) => `<div id="${id}" role="tabpanel"></div>`).join('')}`;
-  });
-
-  it('show one panel, picked by a press', () => {
-    new Tabs(byId('list', HTMLElement), changed);
-    expect(on()).toEqual(['a']);
-    byId('t-c', HTMLElement).click();
-    expect(on()).toEqual(['c']);
-    expect(changed).toHaveBeenCalledOnce();
-  });
-
-  it('move with the arrow keys, which then do not fly the ship', () => {
-    const flies = vi.fn();
-    document.body.addEventListener('keydown', flies);
-    new Tabs(byId('list', HTMLElement), changed);
-    const press = (key: string): void => { byId('list', HTMLElement).dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true })); };
-    press('ArrowLeft');
-    expect(on()).toEqual(['c']);
-    expect(document.activeElement?.id).toBe('t-c');
-    press('Home');
-    press('ArrowRight');
-    expect(on()).toEqual(['b']);
-    expect(flies).not.toHaveBeenCalled();
-    press('w');
-    expect(flies).toHaveBeenCalledOnce();
-    document.body.removeEventListener('keydown', flies);
-  });
-
-  it('tell whether there is a tab beside the one on show, and open it', () => {
-    const tabs = new Tabs(byId('list', HTMLElement), changed);
-    expect(tabs.step(-1, true)).toBe(false);
-    expect(tabs.step(1, false)).toBe(true);
-    expect(on()).toEqual(['a']);
-    expect(tabs.step(1, true)).toBe(true);
-    expect(on()).toEqual(['b']);
-  });
-});
 
 describe('the questions of the sandbox', () => {
   beforeEach(() => {

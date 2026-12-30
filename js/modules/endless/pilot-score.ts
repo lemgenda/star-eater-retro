@@ -89,10 +89,10 @@ export function pilotScore(world: World): number {
 
 /** The log starts again after every level; only a level of Survival moves the form. */
 export function recordLevel(world: World): void {
-  const { pilot, mode, santa } = world.run;
+  const { pilot, mode, santa, lemnet } = world.run;
   const { log } = pilot;
   pilot.log = newFlightLog();
-  if (mode !== 'endless' || santa !== null) return;
+  if (mode !== 'endless' || santa !== null || lemnet !== null) return;
   const rules = world.config.difficulty.pilot;
   const level = levelForm(rules, log);
   if (level !== null) pilot.form += rules.smoothing * (level - pilot.form);

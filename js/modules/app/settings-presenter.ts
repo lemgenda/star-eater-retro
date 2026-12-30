@@ -32,6 +32,7 @@ export function presentSettings(settings: Settings, targets: SettingsTargets): v
   targets.audio.setMuted(settings.muted);
   // Opt-in only: a game's motion is the point, so the system setting is not followed.
   for (const target of targets.motion) target.reducedMotion = settings.reducedMotion;
+  document.documentElement.style.setProperty('--background-dim', String(settings.backgroundDim));
   document.body.classList.toggle('readable-font', settings.readableFont);
   document.body.classList.toggle('reduced-motion', settings.reducedMotion);
   const style = (document.body.dataset['style'] as VisualStyleId | undefined) ?? settings.visualStyle;

@@ -4,16 +4,14 @@
  */
 import type { BossAttackId, BossDef, PhaseDef, WeightedBossAttack } from '../config/schemas.ts';
 import type { Rng } from '../core/rng.ts';
-import { normalize, scale, sub } from '../core/vec2.ts';
+import { moveBoss, partnersOf } from './boss-movement.ts';
 import { spaceMiniBosses } from './boss-spacing.ts';
-import { clampToArena } from '../world/arena.ts';
 import { endlessScaling } from '../progression/level-planner.ts';
 import { allocateId } from '../world/world.ts';
 import type { BossState, System, World } from '../world/types.ts';
 import { startBossAttack, stepBossAttack, type AttackContext } from './boss-attacks.ts';
 
 const WARP_GAP = 30;
-const ARRIVE = 6;
 
 export function bossHp(def: BossDef, mini: boolean, scaleHp: number): number {
   if (!mini) return def.hp;
@@ -38,7 +36,8 @@ function endlessBossScaling(world: World, level: number): { readonly hp: number;
 export function createBoss(world: World, def: BossDef, mini: boolean, slot: number, of: number, skill: BossAttackId | null = null): BossState {
   const { width, height } = world.config.rules.arena;
   const pos = { x: (width * (slot + 1)) / (of + 1), y: height * 0.2 };
-  const scaling = endlessBossScaling(world, world.run.level);
+  // A boss of LemNet never grows, so it is worth its price in every round.
+  const scaling = endlessBossScaling(world, world.run.lemnet === null ? world.run.level : world.config.progression.endless.bossFirst);
   const hp = bossHp(def, mini, scaling.hp);
   const boss: BossState = {
     id: allocateId(world),
@@ -64,6 +63,7 @@ export function createBoss(world: World, def: BossDef, mini: boolean, slot: numb
     slow: 0,
     lastWarp: -Infinity,
     lastPulse: -1,
+    order: null,
     move: { target: null, rest: 0, anchor: skill === null ? 0 : slot, relocate: 0, fade: 0 },
     running: null,
     defeated: false,
@@ -88,7 +88,7 @@ function attackCooldown(world: World, boss: BossState): number {
   return (boss.def.baseCooldown * currentPhase(boss).cooldownScale * (enraged(boss) ? r.enrageScale : 1)) / boss.cooldownDivisor;
 }
 
-/** Weighted pick that never repeats an attack a third time in a row. */
+/** Weighted pick that never repeats an attack a third time in a row; the Admiral of LemNet may choose among the same attacks. */
 export function pickAttack(rng: Rng, boss: BossState, attacks: readonly WeightedBossAttack[]): WeightedBossAttack | null {
   const [a, b] = boss.history.slice(-2);
   const banned = a !== undefined && a === b ? a : null;
@@ -100,6 +100,8 @@ export function pickAttack(rng: Rng, boss: BossState, attacks: readonly Weighted
       !(x.attack === 'realityWarp' && boss.fightTime - boss.lastWarp < WARP_GAP),
   );
   if (pool.length === 0) return null;
+  const ordered = pool.find((x) => x.attack === boss.order?.attack);
+  if (ordered !== undefined) return ordered;
   return rng.weighted(pool.map((x) => ({ value: x, weight: x.weight })));
 }
 
@@ -134,22 +136,11 @@ function begin(world: World, boss: BossState, entry: WeightedBossAttack): void {
   world.events.enqueue('boss:attack', { boss: boss.def.id, attack: entry.attack });
 }
 
-/** Living mini bosses beside this one. */
-const partnersOf = (world: World, boss: BossState): BossState[] =>
-  boss.skill === null ? [] : world.bosses.filter((b) => b !== boss && b.skill !== null && !b.dead);
-
 /** They take turns: at most half of them use their skills at once, and a moment passes between two starts. */
 function waitsForPartner(world: World, boss: BossState): boolean {
   const partners = partnersOf(world, boss);
   const busy = partners.filter((b) => b.running !== null).length;
   return busy >= Math.ceil((partners.length + 1) / 2) || partners.some((b) => b.fightTime - b.lastAttack < world.config.miniBosses.attackGap);
-}
-
-/** Another of the boss's places, never the one where its partner stands. */
-function nextAnchor(world: World, boss: BossState, places: number): number {
-  const taken = new Set(partnersOf(world, boss).map((b) => b.move.anchor));
-  const free = Array.from({ length: places - 1 }, (_, i) => (boss.move.anchor + 1 + i) % places).filter((place) => !taken.has(place));
-  return free.length > 0 ? world.rng.pick(free) : boss.move.anchor;
 }
 
 function updateScheduler(world: World, boss: BossState, dt: number): void {
@@ -203,95 +194,6 @@ function checkPhase(world: World, boss: BossState): void {
   world.events.enqueue('boss:phase', { boss: boss.def.id, phase: next });
 }
 
-function move(world: World, boss: BossState, dt: number): void {
-  const def = boss.def.movement;
-  const { width, height } = world.config.rules.arena;
-  const r = world.config.rules.bossRules;
-  const half = boss.def.size / 2;
-  const boost = boss.wallBoost > 0 ? r.wallBoost : 1;
-  const towards = (x: number, y: number, speed: number): boolean => {
-    const d = sub({ x, y }, boss.pos);
-    const dist = Math.hypot(d.x, d.y);
-    if (dist <= ARRIVE) {
-      boss.vel = { x: 0, y: 0 };
-      return true;
-    }
-    boss.vel = scale(normalize(d), Math.min(speed, dist / dt));
-    return false;
-  };
-  switch (def.kind) {
-    case 'patrol': {
-      const y = height * ((def.band[0] + def.band[1]) / 2);
-      const dir = boss.vel.x >= 0 ? 1 : -1;
-      boss.vel = { x: dir * def.speed * boost, y: (y - boss.pos.y) * 2 };
-      break;
-    }
-    case 'dash': {
-      if (boss.move.rest > 0) {
-        boss.move.rest -= dt;
-        boss.vel = { x: 0, y: 0 };
-        break;
-      }
-      boss.move.target ??= {
-        x: world.rng.range(half + 40, width - half - 40),
-        y: world.rng.range(height * def.band[0] + half, height * def.band[1]),
-      };
-      if (towards(boss.move.target.x, boss.move.target.y, def.speed * boost)) {
-        boss.move.target = null;
-        boss.move.rest = def.rest;
-      }
-      break;
-    }
-    case 'anchors': {
-      if (boss.running?.id === 'rotatingLasers') {
-        boss.vel = { x: 0, y: 0 };
-        break;
-      }
-      boss.move.relocate -= dt;
-      if (boss.move.relocate <= 0) {
-        boss.move.relocate = world.rng.range(def.relocate[0], def.relocate[1]);
-        boss.move.anchor = nextAnchor(world, boss, def.anchors.length);
-      }
-      const a = def.anchors[boss.move.anchor] ?? def.anchors[0] ?? [0.5, 0.25];
-      towards(a[0] * width, a[1] * height, def.speed * boost);
-      break;
-    }
-    case 'pursue': {
-      const d = sub(world.player.pos, boss.pos);
-      const dist = Math.hypot(d.x, d.y);
-      const dir = normalize(d);
-      const sign = dist < def.keepDistance ? -1 : dist > def.keepDistance + 40 ? 1 : 0;
-      boss.vel = scale(dir, sign * def.speed * boost);
-      break;
-    }
-    case 'teleport': {
-      boss.vel = { x: 0, y: 0 };
-      if (boss.move.fade > 0) {
-        boss.move.fade -= dt;
-        if (boss.move.fade <= 0) {
-          boss.move.anchor = nextAnchor(world, boss, def.anchors.length);
-          const a = def.anchors[boss.move.anchor] ?? [0.5, 0.2];
-          boss.pos = { x: a[0] * width, y: a[1] * height };
-          boss.prev = { ...boss.pos };
-          boss.move.relocate = def.interval;
-        }
-        break;
-      }
-      boss.move.relocate -= dt;
-      if (boss.move.relocate <= 0 && boss.running === null) boss.move.fade = def.fade;
-      break;
-    }
-  }
-  const next = { x: boss.pos.x + boss.vel.x * dt, y: boss.pos.y + boss.vel.y * dt };
-  const clamped = clampToArena(world.config.rules, next, half);
-  if (clamped.hitX || clamped.hitY) {
-    boss.wallBoost = r.wallBoostTime;
-    if (def.kind === 'patrol' && clamped.hitX) boss.vel = { x: -boss.vel.x, y: boss.vel.y };
-    if (def.kind === 'dash') boss.move.target = null;
-  }
-  boss.pos = clamped.pos;
-}
-
 function updateBoss(world: World, boss: BossState, dt: number): void {
   boss.prev = { ...boss.pos };
   const slow = world.bossSlow > 0 ? world.config.rules.powerups.freeze.bossSlow : 1;
@@ -310,7 +212,7 @@ function updateBoss(world: World, boss: BossState, dt: number): void {
     boss.transition = Math.max(0, boss.transition - dt);
     return;
   }
-  move(world, boss, sdt);
+  moveBoss(world, boss, sdt);
   updateScheduler(world, boss, sdt);
 }
 

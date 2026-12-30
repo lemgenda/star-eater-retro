@@ -12,18 +12,12 @@
 <script type="module" src="./difficulty.ts"></script>
 </head>
 <body class="sb-page">
-<header class="sb-head sb">
-  <strong>Star Eater Sandbox</strong>
-  <nav class="sb-nav" aria-label="Sandbox">
-    <a href="./starship-sandbox.html">Ship</a>
-    <a href="./showroom.html">Bosses and enemies</a>
-    <a href="./difficulty.html" aria-current="page">Survival difficulty</a>
-    <a href="./sounds.html">Sounds</a>
-  </nav>
-</header>
-<main class="difficulty sb">
+<main id="sidebar" class="difficulty sb sb-sheet">
+  <header class="sb-title">
+    <h2 id="part-title" tabindex="-1">Settings</h2>
+    <h1>Survival difficulty</h1>
+  </header>
 <div class="difficulty-head">
-  <h1>Survival difficulty</h1>
   <p id="difficulty-status" role="status"></p>
   <div class="sb-buttons">
     <label class="difficulty-start">Start at level <input id="difficulty-start" type="number" min="76" max="300" value="90"></label>
@@ -33,10 +27,9 @@
   </div>
 </div>
 <div class="difficulty-main sb-cards" id="difficulty-cards">
-  <p id="difficulty-off" class="sb-hint difficulty-wide" hidden>The new levels are not switched on yet: players still have the levels of today, whatever is published here. "Test here" already plays the new ones.</p>
-  <div id="difficulty-fields" class="difficulty-column"></div>
-  <div class="difficulty-column">
-    <section class="sb-group" aria-labelledby="chart-title">
+  <p id="difficulty-off" class="sb-hint" hidden>The new levels are not switched on yet: players still have the levels of today, whatever is published here. "Test here" already plays the new ones.</p>
+  <div id="difficulty-fields"></div>
+    <section class="sb-group" aria-labelledby="chart-title" data-part="chart" data-beside="strength score bosses backup threat" hidden>
       <h2 id="chart-title">How hard the levels get</h2>
       <p class="sb-hint">Total threat of the enemies, by level and kind of player. The dashed line is the game as it is today.</p>
       <ul class="difficulty-legend">
@@ -57,8 +50,7 @@
         </div>
       </details>
     </section>
-    <section class="sb-group" aria-labelledby="levels-title">
-      <h2 id="levels-title">Simulate the next five levels</h2>
+    <div class="sb-group" data-part="simulate" hidden>
       <div class="sb-buttons difficulty-pick">
         <label for="difficulty-player">Player</label>
         <select id="difficulty-player">
@@ -77,32 +69,28 @@
         </table>
       </div>
       <p class="sb-hint">The threat of a boss has its own scale and cannot be compared with that of a normal level.</p>
-    </section>
-    <section class="sb-group" aria-labelledby="enemies-title">
-      <h2 id="enemies-title">Enemies by threat</h2>
+    </div>
+    <div class="sb-group" data-part="enemies" hidden>
       <div data-rows class="difficulty-scroll" tabindex="0" role="group" aria-label="Enemies by threat">
         <table>
           <thead><tr><th scope="col">Enemy</th><th scope="col">Threat</th><th scope="col">Points today</th><th scope="col">Points new</th></tr></thead>
           <tbody id="difficulty-enemies"></tbody>
         </table>
       </div>
-    </section>
-    <section class="sb-group" aria-labelledby="versions-title">
-      <h2 id="versions-title">Published versions</h2>
+    </div>
+    <div class="sb-group" data-part="versions" hidden>
       <p class="sb-hint">Bringing one back publishes it again; nothing is ever deleted. Without any, players have the factory numbers.</p>
       <ol id="difficulty-versions" class="difficulty-versions" data-rows></ol>
       <button type="button" id="difficulty-factory">Factory numbers for all</button>
-    </section>
-    <section class="sb-group" aria-labelledby="text-title">
-      <h2 id="text-title">Copy and import</h2>
+    </div>
+    <div class="sb-group" data-part="copy" hidden>
       <label for="difficulty-text">Numbers as text</label>
       <textarea id="difficulty-text" rows="4" spellcheck="false"></textarea>
       <div class="sb-buttons">
         <button type="button" id="difficulty-copy">Copy numbers</button>
         <button type="button" id="difficulty-import">Import numbers</button>
       </div>
-    </section>
-  </div>
+    </div>
 </div>
 </main>
 </body>

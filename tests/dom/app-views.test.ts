@@ -1,6 +1,8 @@
 /**
  * @vitest-environment jsdom
  */
+import { newLemnet } from '../../js/modules/lemnet/lemnet-state.ts';
+import { RULE_ADMIRAL } from '../../js/modules/lemnet/rule-admiral.ts';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { BoardEntry } from '../../shared/leaderboard-contract.ts';
 import { presentSettings } from '../../js/modules/app/settings-presenter.ts';
@@ -121,6 +123,21 @@ describe('RunEndDialogs', () => {
     expect(session.quitToTitle).toHaveBeenCalledOnce();
     expect(again).toHaveBeenCalledWith('campaign');
     expect(backToTitle).not.toHaveBeenCalled();
+  });
+
+  it('counts the rounds of LemNet, records nothing and starts LemNet again', async () => {
+    const { modals, again, dialogs } = setup(() => Promise.resolve({ status: 'practice', localRank: null }));
+    const world = newWorld({ mode: 'endless', startLevel: 82 });
+    world.run.lemnet = newLemnet(RULE_ADMIRAL);
+    world.run.lemnet.round = 7;
+    const done = dialogs.gameOver(world, false);
+    await settle();
+    expect(text('over-tiles')).toContain('Round7');
+    expect(text('over-tiles')).not.toContain('Place on the board');
+    expect(text('over-status')).toBe('LemNet is still being tested: nothing is recorded.');
+    modals.close(byId('dlg-over', HTMLDialogElement), 'again');
+    await done;
+    expect(again).toHaveBeenCalledWith('lemnet');
   });
 
   it('ends the run from the game over dialog when the player finishes', async () => {
@@ -290,13 +307,14 @@ describe('presentSettings', () => {
     const relocalise = vi.fn();
     const muteButton = byId('btn-mute', HTMLButtonElement);
     const muteIcon = byId('mute-icon', HTMLImageElement);
-    const settings = { ...defaultSettings(), locale: 'hr' as const, muted: true, reducedMotion: true, readableFont: true };
+    const settings = { ...defaultSettings(), locale: 'hr' as const, muted: true, reducedMotion: true, readableFont: true, backgroundDim: 0.3 };
     const mutes = new MuteButtons({ get: defaultSettings, change: vi.fn() });
     const consoleMutes = { music: byId('console-mute-music', HTMLButtonElement), all: byId('console-mute-all', HTMLButtonElement) };
     const pressed = (): (string | null)[] => [consoleMutes.music, consoleMutes.all].map((button) => button.getAttribute('aria-pressed'));
     presentSettings(settings, { accountLocale: 'en', audio, motion, mutes, relocalise });
     expect(pressed()).toEqual(['false', 'true']);
     expect(document.documentElement.lang).toBe('hr');
+    expect(document.documentElement.style.getPropertyValue('--background-dim')).toBe('0.3');
     expect(document.title).toBe('Star Eater Retro: retro arkadna svemirska igra preživljavanja');
     expect(relocalise).toHaveBeenCalledOnce();
     expect(audio.setVolume).toHaveBeenCalledWith('music', settings.musicVolume);

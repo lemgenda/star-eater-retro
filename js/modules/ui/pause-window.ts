@@ -9,6 +9,7 @@ import { formatNumber } from './numbers.ts';
 import type { ModalController } from './modal-controller.ts';
 import { slotNumber, type SaveSlotsView } from './save-slots-view.ts';
 import { duration } from './stats-panel.ts';
+import { ViewSliders, type ViewSlidersOptions } from './view-sliders.ts';
 
 export interface PauseWindowOptions {
   readonly modals: ModalController;
@@ -18,6 +19,8 @@ export interface PauseWindowOptions {
   readonly slots: () => Pick<SaveSlotsView, 'renderSaveButton' | 'save'> | null;
   readonly muted: () => boolean;
   readonly mute: (muted: boolean) => void;
+  /** The dimming of the background and the visibility of the touch controls. */
+  readonly view: ViewSlidersOptions;
   /** The window is about to open. */
   readonly opening: () => void;
   readonly openSettings: () => void;
@@ -25,14 +28,18 @@ export interface PauseWindowOptions {
   readonly backToTitle: () => Promise<void>;
 }
 
+/** The level, or the round of LemNet. */
+export const reached = ({ run }: World): readonly [string, string] =>
+  run.lemnet === null ? [t('hud.level'), formatNumber(run.level)] : [t('hud.round'), formatNumber(run.lemnet.round)];
+
 /** What the run has reached: Survival counts the hull, every other mode counts lives. */
 export function runFacts(world: World): readonly (readonly [string, string])[] {
   const { health, lives } = world.player;
   return [
-    [t('hud.level'), formatNumber(world.run.level)],
+    reached(world),
+    [t('pause.time'), duration(world.run.playTime)],
     [t('hud.score'), formatNumber(world.run.score)],
     health === null ? [t('hud.lives'), formatNumber(lives)] : [t('hud.hull'), `${formatNumber(Math.round((health.hull / health.hullMax) * 100))} %`],
-    [t('pause.time'), duration(world.run.playTime)],
   ];
 }
 
@@ -42,15 +49,21 @@ export class PauseWindow {
   readonly #facts = byId('pause-facts', HTMLElement);
   readonly #saved = byId('pause-saved', HTMLElement);
   readonly #muted = byId('pause-muted', HTMLInputElement);
+  readonly #sliders: ViewSliders;
 
   constructor(options: PauseWindowOptions) {
     this.#o = options;
+    this.#sliders = new ViewSliders(this.#dialog, options.view);
     byId('pause-save', HTMLButtonElement).addEventListener('click', () => {
       detach(this.#save(), 'slots.saveRejected');
     });
     byId('pause-settings', HTMLButtonElement).addEventListener('click', options.openSettings);
     this.#muted.addEventListener('change', () => {
       options.mute(this.#muted.checked);
+    });
+    // The settings window over this one may have changed them.
+    this.#dialog.addEventListener('focusin', () => {
+      this.#showSettings();
     });
   }
 
@@ -60,12 +73,16 @@ export class PauseWindow {
     if (session.state !== 'playing') return;
     this.#o.opening();
     this.#renderSave();
-    this.#muted.checked = this.#o.muted();
+    this.#showSettings();
     const world = session.world;
     const testShip = world?.run.testShip ?? null;
     // Without this line the missing Save button looks like a fault.
-    setText(this.#saved, testShip !== null ? t('pause.testShip', { level: testShip }) : session.practice ? t('pause.practice') : '');
-    if (world !== null) this.#facts.replaceChildren(...runFacts(world).flatMap(([name, value]) => [make('dt', name), make('dd', value)]));
+    setText(this.#saved, testShip !== null ? t('pause.testShip', { level: testShip }) : session.world?.run.lemnet != null ? t('lemnet.practice') : session.practice ? t('pause.practice') : '');
+    if (world !== null) this.#facts.replaceChildren(...runFacts(world).map(([name, value]) => {
+      const pair = make('div');
+      pair.append(make('dt', name), make('dd', value));
+      return pair;
+    }));
     session.pause();
     audio.setPaused(true);
     detach(modals.open(this.#dialog, { dismissable: true }).then((choice) => {
@@ -81,6 +98,11 @@ export class PauseWindow {
     else if (this.#o.session.state === 'playing') this.#quit();
     else return false;
     return true;
+  }
+
+  #showSettings(): void {
+    this.#muted.checked = this.#o.muted();
+    this.#sliders.render();
   }
 
   #quit(): void {

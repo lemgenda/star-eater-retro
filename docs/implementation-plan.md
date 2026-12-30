@@ -1158,7 +1158,8 @@ with the first three surveys (v0.112.0).
 - [x] 16. **Useful items in the score of the player** (v0.125.0, owner,
       2026-12-29). Weight 0.3; items the ship cannot use, Azure Bombs and what a
       clear sweeps in do not count. A slider in the staff panel.
-- [ ] 11. **Call for testers.** The owner posts it on Reddit and Discord.
+- [x] 11. **Call for testers.** The owner posts it on Reddit and Discord
+      (already testing, 2026-12-30).
 
 Steps 1 to 4 and the first survey come before the call; the rest can follow while
 the test runs, each survey before a tester can reach its hour.
@@ -1244,7 +1245,7 @@ a question to the owner, not a fix.
 Every single task and its state stand only in the
 [checklist](audits/checklist.md).
 
-- [ ] **S4. Logic and balance** (`04-logic-mechanics-balance-audit.md`).
+- [x] **S4. Logic and balance** (`04-logic-mechanics-balance-audit.md`).
       Campaign, Survival, hangar, bosses, mini bosses, win and loss. Look for
       dead ends and state left over between runs. Test flights with the bots of
       `tests/helpers/` and a table of all numbers: value now, effect, proposal,
@@ -1253,7 +1254,8 @@ Every single task and its state stand only in the
 - [ ] **S1. Code** (`01-code-architecture-audit.md`). Double and unused code,
       two sources for one fact, modules with two jobs (the longest first),
       listeners, timers and sound nodes that stay alive, time per frame.
-- [ ] **S2. Looks and screens** (`02-visuals-vfx-responsive-audit.md`). Every
+      Only C7 and C10 remain, agreed by the owner for after 1.0.
+- [x] **S2. Looks and screens** (`02-visuals-vfx-responsive-audit.md`). Every
       window and the game in three styles and two languages, sideways at 667 x
       375, 844 x 390, 1024 x 768, 1280 x 800, 1366 x 768, 1920 x 1080 and
       2560 x 1440, plus the turn notice upright. This includes the windows not
@@ -1261,19 +1263,19 @@ Every single task and its state stand only in the
       test", install window, page without a connection, reward of a mini boss.
       The sandbox too: tabs in sensible groups and one design (owner,
       2026-12-29).
-- [ ] **S3. Sound** (`03-audio-sfx-music-audit.md`). Every change of theme,
+- [x] **S3. Sound** (`03-audio-sfx-music-audit.md`). Every change of theme,
       loops, 20 % and 50 % for new players, 5 % in the pause, first press,
       a sound for each weapon, boss attack and button, no sound left hanging.
-- [ ] **S5. Tests** (`05-test-coverage-qa-audit.md`). Coverage is 94.2 % of
+- [x] **S5. Tests** (`05-test-coverage-qa-audit.md`). Coverage is 94.2 % of
       lines. Files without unit tests run only in the browser gate or not at
       all (`tester-desk.ts`, `tester-api.ts`, `santa-door.ts`, `santa-api.ts`,
       `scene-setup.ts`, `fatal-error.ts`): risk decides, not the percentage.
-- [ ] **S6. Summary** (`00-pre-release-summary.md`): results, changed numbers,
+- [x] **S6. Summary** (`00-pre-release-summary.md`): results, changed numbers,
       what was not tested.
 
 ### 8.2 Release
 
-- [ ] Tables of the live database, server settings, the budget of 10,000
+- [x] Tables of the live database, server settings, the budget of 10,000
       neurons a day and the backup are checked by reading only.
 - [ ] Findings of the beta test are fixed. Numbers changed after it need new
       test flights, and the AI player may need more training.
@@ -1314,11 +1316,13 @@ Rules of the owner:
   Rammers (3.4) and rises every round.
 - It first picks a strategy, then the best enemies for it within the budget.
 - In the fight it controls all enemy units to carry the strategy out.
+- It learns to track how the player moves and what it does, adapts its strategy
+  to that and orders its units accordingly.
 
 The present role `admiral` flies the ship of the player with reversed rewards. It
 can do none of this and is not trained any more.
 
-### 10.1 Proposed, waits for the owner
+### 10.1 Approved by the Owner on 2026-12-29
 
 - **Budget:** 3.4 in round 1 and 1.13 more (one teal Rammer) each round, at most
   60 from round 52 on, the limit of Survival. What is left over is lost.
@@ -1326,7 +1330,18 @@ can do none of this and is not trained any more.
   when it wants. At most one big boss a round.
 - **One scale for bosses:** mini bosses were rated by flights and big ones by a
   formula, so a mini Meteor Commander costs up to 6.1 and the big one 4.8. All
-  are rated by flights before they get a price.
+  are rated by flights before they get a price. Done on 2026-12-29: 16 fights
+  each with a plain ship and with one at level 4, by a pilot that reacts late,
+  against ships of a known price. The prices are in `data/lemnet.json`:
+
+| Boss              | Big one | Mini ones, by skill |
+| ----------------- | ------: | ------------------: |
+| Meteor Commander  |     5.9 |          3.0 to 8.1 |
+| Biohazard Titan   |    15.4 |          3.6 to 8.6 |
+| The Machine       |    17.7 |         4.0 to 14.4 |
+| Skull Reaper      |    24.5 |        14.4 to 29.7 |
+| Cosmic Horror     |    44.6 |         8.5 to 29.4 |
+
 - **Strategies:**
 
 | Strategy          | What the Admiral does                                  |
@@ -1344,14 +1359,22 @@ can do none of this and is not trained any more.
 
 ### 10.2 Steps
 
-- [ ] Owner: strategies, budget and limits approved.
-- [ ] One price list for all units, computed from the data.
-- [ ] The round in the simulation: buy, fight, next round.
-- [ ] Orders for units and bosses instead of their own movement.
-- [ ] An Admiral by fixed rules, as the first opponent and as the bar that a
+- [x] Owner: strategies, budget and limits approved.
+- [x] One price list for all units, computed from the data.
+- [x] The round in the simulation: buy, fight, next round.
+- [x] The Admiral watches the player: course, turns, favourite area, fleeing,
+      Shield and Star Power; it gives up a tactic that takes nothing off it.
+- [x] Orders for units and bosses instead of their own movement.
+- [x] An Admiral by fixed rules, as the first opponent and as the bar that a
       model must beat.
-- [ ] A bridge for the training with two parts, the buyer (once a round) and the
+- [x] A bridge for the training with two parts, the buyer (once a round) and the
       commander (several times a second), with inputs and rewards of their own.
+      The inputs hold the movement and actions of the player over time, and the
+      model has a memory, so it can learn a player during a run.
       Opponents are the test pilot and the trained player model.
-- [ ] Look of the mode, first as a mock-up.
-- [ ] The mode playable for admins, then for every player with the owner's word.
+- [x] Look of the mode: the owner approved the mock-up on 2026-12-29.
+- [x] The mode playable for admins (v0.132.0): cards before and after a round,
+      the fleet and the messages of the Admiral, in three styles.
+- [ ] The Admiral trained. It takes over only once it beats the fixed rules.
+- [ ] The mode for every player, with the owner's word: a board, statistics and
+      whether a round can be saved.

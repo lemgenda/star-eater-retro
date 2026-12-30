@@ -75,6 +75,7 @@ export function installBrowserFixtures({ session, sprites, effects, renderer, hu
         lastPulse: 0,
         brain: { timer: 0, heading: 0, toggle: false, slot: null, phase: 0, side: 1 as const },
         attack: { phase: 'idle' as const, timer: 0, cooldown: 1, hasToken: false, tokenWait: 0, aim: 0, chosen: 'burst' as const, travelled: 0, beamId: null },
+        order: null,
         dead: false,
       };
     });

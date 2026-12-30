@@ -4,7 +4,7 @@
 
 Generated from `asset-manifest.json` (snapshot 2026-12-29). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
 
-**621 files · 32439.2 KiB total.**
+**639 files · 32545.5 KiB total.**
 
 ## Animation and Particle Definitions
 
@@ -454,7 +454,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-29). This catalogue is a 
 | `assets/images/styles/futuristic/hud/hud-icons/elite-icon.webp` | 256 × 253 | 18.1 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-icons/hotseat-coop-hud.webp` | 256 × 256 | 14.9 KiB | Not recorded | unused | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-icons/lemnet-home-team-hud.webp` | 256 × 256 | 15.5 KiB | Not recorded | unused | needs-licence |
-| `assets/images/styles/futuristic/hud/hud-icons/lemnet-hud.webp` | 256 × 256 | 18.5 KiB | Not recorded | unused | needs-licence |
+| `assets/images/styles/futuristic/hud/hud-icons/lemnet-hud.webp` | 256 × 256 | 18.5 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-icons/lemnet-team-hud.webp` | 256 × 256 | 18.3 KiB | Not recorded | unused | needs-licence |
 | `assets/images/styles/futuristic/hud/hud-icons/mission-bosses.webp` | 256 × 256 | 23.6 KiB | CC-BY-3.0 | active | keep |
 | `assets/images/styles/futuristic/hud/hud-icons/mission-hunt.webp` | 256 × 256 | 25.5 KiB | CC-BY-3.0 | active | keep |
@@ -476,7 +476,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-29). This catalogue is a 
 | `assets/images/styles/modern/hud/hud-icons/campaign-hud.svg` | 512 × 512 | 0.8 KiB | CC-BY-3.0 | active | keep |
 | `assets/images/styles/modern/hud/hud-icons/hotseat-coop-hud.svg` | 24 × 24 | 0.4 KiB | Not recorded | unused | needs-licence |
 | `assets/images/styles/modern/hud/hud-icons/lemnet-home-team-hud.svg` | 512 × 512 | 1.6 KiB | CC-BY-3.0 | unused | keep |
-| `assets/images/styles/modern/hud/hud-icons/lemnet-hud.svg` | 512 × 512 | 1.0 KiB | CC-BY-3.0 | unused | keep |
+| `assets/images/styles/modern/hud/hud-icons/lemnet-hud.svg` | 512 × 512 | 1.0 KiB | CC-BY-3.0 | active | keep |
 | `assets/images/styles/modern/hud/hud-icons/lemnet-team-hud.svg` | 512 × 512 | 0.7 KiB | CC-BY-3.0 | unused | keep |
 | `assets/images/styles/modern/hud/hud-icons/mission-bosses.svg` | 512 × 512 | 1.9 KiB | CC-BY-3.0 | active | keep |
 | `assets/images/styles/modern/hud/hud-icons/mission-hunt.svg` | 512 × 512 | 0.6 KiB | CC-BY-3.0 | active | keep |
@@ -526,7 +526,7 @@ Generated from `asset-manifest.json` (snapshot 2026-12-29). This catalogue is a 
 
 ## Menus and Modals
 
-130 files · 15161.5 KiB.
+148 files · 15267.8 KiB.
 
 | Asset | Dimensions | Size | Licence | Usage | Review |
 | --- | --- | ---: | --- | --- | --- |
@@ -581,8 +581,10 @@ Generated from `asset-manifest.json` (snapshot 2026-12-29). This catalogue is a 
 | `assets/images/styles/futuristic/cockpit/buttons/high-scores.webp` | 192 × 192 | 3.0 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/cockpit/buttons/hotseat-coop-later.webp` | 192 × 192 | 2.2 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/cockpit/buttons/lemnet-home-team-later.webp` | 192 × 192 | 2.4 KiB | CC-BY-3.0 | active | keep |
+| `assets/images/styles/futuristic/cockpit/buttons/lemnet-hover.webp` | 192 × 192 | 3.9 KiB | CC-BY-3.0 | active | keep |
 | `assets/images/styles/futuristic/cockpit/buttons/lemnet-later.webp` | 192 × 192 | 2.8 KiB | CC-BY-3.0 | active | keep |
 | `assets/images/styles/futuristic/cockpit/buttons/lemnet-team-later.webp` | 192 × 192 | 2.7 KiB | CC-BY-3.0 | active | keep |
+| `assets/images/styles/futuristic/cockpit/buttons/lemnet.webp` | 192 × 192 | 3.6 KiB | CC-BY-3.0 | active | keep |
 | `assets/images/styles/futuristic/cockpit/buttons/log-in-hover.webp` | 192 × 192 | 3.8 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/cockpit/buttons/log-in.webp` | 192 × 192 | 3.1 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/cockpit/buttons/log-out-hover.webp` | 192 × 192 | 4.0 KiB | Not recorded | active | needs-licence |
@@ -628,6 +630,17 @@ Generated from `asset-manifest.json` (snapshot 2026-12-29). This catalogue is a 
 | `assets/images/styles/futuristic/hud/hangar/still-striker.webp` | 960 × 540 | 52.5 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hangar/still-thunder.webp` | 960 × 540 | 55.9 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hangar/title-icon.webp` | 133 × 128 | 2.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/sandbox/fan-31-hover.webp` | 920 × 920 | 7.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/sandbox/fan-31-lit.webp` | 920 × 920 | 7.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/sandbox/fan-31.webp` | 920 × 920 | 7.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/sandbox/fan-34-hover.webp` | 920 × 920 | 8.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/sandbox/fan-34-lit.webp` | 920 × 920 | 8.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/sandbox/fan-34.webp` | 920 × 920 | 7.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/sandbox/hub-lit.webp` | 920 × 920 | 10.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/sandbox/hub.webp` | 920 × 920 | 10.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/sandbox/ring-hover.webp` | 920 × 920 | 10.5 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/sandbox/ring-lit.webp` | 920 × 920 | 10.7 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/sandbox/ring.webp` | 920 × 920 | 9.4 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/cockpit/button-blue-lit.svg` | 64 × 64 | 0.2 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/cockpit/button-blue.svg` | 64 × 64 | 0.2 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/cockpit/button-gold-lit.svg` | 64 × 64 | 0.2 KiB | Not recorded | active | needs-licence |
@@ -635,6 +648,11 @@ Generated from `asset-manifest.json` (snapshot 2026-12-29). This catalogue is a 
 | `assets/images/styles/modern/cockpit/button-later.svg` | 64 × 64 | 0.2 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/cockpit/switch-off.svg` | 60 × 60 | 0.3 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/cockpit/switch-on.svg` | 60 × 60 | 0.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/sandbox/bars.svg` | 24 × 24 | 0.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/sandbox/chart.svg` | 24 × 24 | 0.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/sandbox/copy.svg` | 24 × 24 | 0.1 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/sandbox/list.svg` | 24 × 24 | 0.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/sandbox/save.svg` | 24 × 24 | 0.2 KiB | Not recorded | active | needs-licence |
 | `assets/video/hangar/comet.mp4` | 960 × 540 | 790.5 KiB | Not recorded | active | needs-licence |
 | `assets/video/hangar/hunter.mp4` | 960 × 540 | 860.5 KiB | Not recorded | active | needs-licence |
 | `assets/video/hangar/santa.mp4` | 960 × 540 | 1232.3 KiB | Not recorded | active | needs-licence |

@@ -29,3 +29,12 @@
   top: 0;
   left: 0;
 }
+
+/* The player may dim the background further (js/modules/app/settings-presenter.ts). */
+.starfield::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: var(--background-dim, 0);
+}

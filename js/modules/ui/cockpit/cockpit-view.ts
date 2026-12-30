@@ -90,15 +90,31 @@ export class CockpitView {
   /** What only this file knows: pixel faces, the switches and the lamps for show. */
   #dress(): void {
     for (const button of [...this.#buttons.values()].flat()) {
-      const icon = button.dataset['icon'] ?? '';
-      if (!isIcon(icon)) throw new Error(`No Retro icon for the button "${icon}"`);
-      button.prepend(retroButton(icon, button.dataset['tone'] === 'gold' ? 'gold' : 'blue', button.getAttribute('aria-disabled') === 'true'));
+      button.prepend(this.#pixels(button));
     }
     for (const mode of this.#buttons.get('modes') ?? []) {
       const on = mode.getAttribute('aria-disabled') !== 'true';
       this.#toggles.push(this.#toggle(on));
     }
     this.#picture.append(...this.#toggles, this.#filler);
+  }
+
+  #pixels(button: HTMLElement): HTMLCanvasElement {
+    const icon = button.dataset['icon'] ?? '';
+    if (!isIcon(icon)) throw new Error(`No Retro icon for the button "${icon}"`);
+    return retroButton(icon, button.dataset['tone'] === 'gold' ? 'gold' : 'blue', button.getAttribute('aria-disabled') === 'true');
+  }
+
+  /** A mode opened or closed for this account: its button and the switch below it follow. */
+  #redress(): void {
+    for (const [order, mode] of (this.#buttons.get('modes') ?? []).entries()) {
+      const toggle = this.#toggles[order];
+      const on = mode.getAttribute('aria-disabled') !== 'true';
+      if (toggle === undefined || toggle.dataset['on'] === String(on)) continue;
+      toggle.dataset['on'] = String(on);
+      toggle.replaceChildren(retroSwitch(on));
+      mode.querySelector('.console-pixels')?.replaceWith(this.#pixels(mode));
+    }
   }
 
   #toggle(on: boolean): HTMLElement {
@@ -112,6 +128,10 @@ export class CockpitView {
     window.addEventListener('resize', () => {
       if (this.#shown) this.layOut();
     });
+    const opened = new MutationObserver(() => {
+      this.#redress();
+    });
+    for (const mode of this.#buttons.get('modes') ?? []) opened.observe(mode, { attributes: true, attributeFilter: ['aria-disabled'] });
     const again = new MutationObserver(() => {
       if (this.#shown) this.layOut();
     });

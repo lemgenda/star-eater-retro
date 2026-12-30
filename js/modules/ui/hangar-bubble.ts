@@ -15,6 +15,8 @@ interface BubbleParts {
   readonly mark: HTMLElement;
   /** The left ship arrow; the right one is its mirror image. */
   readonly arrow: HTMLElement;
+  /** Optional overlay bar at the top of the frame (the tester ship bar). */
+  readonly bar?: HTMLElement;
 }
 
 /** The middle of the ships in the film: a part left of it has its bubble at the left edge. */
@@ -28,7 +30,11 @@ const CORNER = 40;
 
 const px = (value: number): string => `${Math.round(value).toString()}px`;
 
-export function placeBubble({ frame, bubble, mark, arrow }: BubbleParts, at: readonly [x: number, y: number, ...rest: number[]] | null): void {
+export function placeBubble({ frame, bubble, mark, arrow, bar }: BubbleParts, at: readonly [x: number, y: number, ...rest: number[]] | null): void {
+  const clearBar = (): void => {
+    bar?.style.removeProperty('left');
+    bar?.style.removeProperty('transform');
+  };
   const width = frame.clientWidth;
   const height = frame.clientHeight;
   const filmHeight = Math.max(height, (width * STAGE.height) / STAGE.width);
@@ -38,6 +44,7 @@ export function placeBubble({ frame, bubble, mark, arrow }: BubbleParts, at: rea
   frame.style.setProperty('--film-height', px(filmHeight));
   frame.style.setProperty('--film-top', px(top));
   if (at === null) {
+    clearBar();
     frame.style.setProperty('--film-left', px(slack / 2));
     return;
   }
@@ -63,11 +70,35 @@ export function placeBubble({ frame, bubble, mark, arrow }: BubbleParts, at: rea
   mark.style.setProperty('--mark-x', px(x));
   mark.style.setProperty('--mark-y', px(y));
   if (below) {
+    clearBar();
     mark.style.setProperty('--line', '0px');
     bubble.style.setProperty('--pointer-x', px(clamp(x, CORNER, width - CORNER)));
     return;
   }
-  const bubbleTop = clamp(y - bubble.offsetHeight / 2, MARGIN, Math.max(MARGIN, floor - bubble.offsetHeight - MARGIN));
+  let bubbleTop = clamp(y - bubble.offsetHeight / 2, MARGIN, Math.max(MARGIN, floor - bubble.offsetHeight - MARGIN));
+  if (bar !== undefined && !bar.hidden && bar.offsetWidth > 0) {
+    const barWidth = bar.offsetWidth;
+    const barBottom = bar.offsetTop + bar.offsetHeight + MARGIN;
+    const center = (width - barWidth) / 2;
+    const bubbleRight = bubbleLeft + bubble.offsetWidth;
+    const overlaps = (leftEdge: number): boolean => leftEdge - MARGIN < bubbleRight && leftEdge + barWidth + MARGIN > bubbleLeft;
+    if (bubbleTop < barBottom && overlaps(center)) {
+      const bubbleOnRight = bubbleLeft >= width - bubbleRight;
+      const maxLeft = Math.max(MARGIN, width - MARGIN - barWidth);
+      const barLeft = bubbleOnRight
+        ? clamp(center, MARGIN, Math.max(MARGIN, bubbleLeft - MARGIN - barWidth))
+        : clamp(center, Math.min(maxLeft, bubbleRight + MARGIN), maxLeft);
+      bar.style.left = px(barLeft);
+      bar.style.transform = 'none';
+      if (overlaps(barLeft)) {
+        bubbleTop = clamp(Math.max(bubbleTop, barBottom), MARGIN, Math.max(MARGIN, floor - bubble.offsetHeight - MARGIN));
+      }
+    } else {
+      clearBar();
+    }
+  } else {
+    clearBar();
+  }
   bubble.style.setProperty('--bubble-x', px(frame.offsetLeft + frame.clientLeft + bubbleLeft));
   bubble.style.setProperty('--bubble-y', px(frame.offsetTop + frame.clientTop + bubbleTop));
   // The line runs from the mark to the middle of the bubble, which covers its end.

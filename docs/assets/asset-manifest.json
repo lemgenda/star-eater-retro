@@ -11275,7 +11275,8 @@
       "attribution": null,
       "usageStatus": "active",
       "usageReferences": [
-        "css/components/hangar-bay-drawn.css"
+        "css/components/hangar-bay-drawn.css",
+        "sandbox/menu/menu-icons.ts"
       ],
       "gameModes": [
         "campaign",
@@ -11313,7 +11314,8 @@
       "attribution": null,
       "usageStatus": "active",
       "usageReferences": [
-        "css/components/hangar-bay-drawn.css"
+        "css/components/hangar-bay-drawn.css",
+        "sandbox/menu/menu-icons.ts"
       ],
       "gameModes": [
         "campaign",
@@ -11350,7 +11352,9 @@
       "license": null,
       "attribution": null,
       "usageStatus": "unused",
-      "usageReferences": [],
+      "usageReferences": [
+        "sandbox/menu/menu-icons.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -11386,7 +11390,9 @@
       "license": null,
       "attribution": null,
       "usageStatus": "unused",
-      "usageReferences": [],
+      "usageReferences": [
+        "sandbox/menu/menu-icons.ts"
+      ],
       "gameModes": [
         "campaign",
         "endless"
@@ -11575,7 +11581,8 @@
       "attribution": "Font Awesome Free 7.1.0 by Fonticons, Inc.; retain the embedded attribution comment.",
       "usageStatus": "active",
       "usageReferences": [
-        "js/modules/ui/modern-hud-icons.ts"
+        "js/modules/ui/modern-hud-icons.ts",
+        "sandbox/menu/menu-icons.ts"
       ],
       "gameModes": [
         "campaign",
@@ -11651,7 +11658,8 @@
       "attribution": "Font Awesome Free 7.1.0 by Fonticons, Inc.; retain the embedded attribution comment.",
       "usageStatus": "active",
       "usageReferences": [
-        "js/modules/ui/modern-hud-icons.ts"
+        "js/modules/ui/modern-hud-icons.ts",
+        "sandbox/menu/menu-icons.ts"
       ],
       "gameModes": [
         "campaign",
@@ -11765,7 +11773,8 @@
       "attribution": "Font Awesome Free 7.1.0 by Fonticons, Inc.; retain the embedded attribution comment.",
       "usageStatus": "active",
       "usageReferences": [
-        "js/modules/ui/modern-hud-icons.ts"
+        "js/modules/ui/modern-hud-icons.ts",
+        "sandbox/menu/menu-icons.ts"
       ],
       "gameModes": [
         "campaign",
@@ -11879,7 +11888,8 @@
       "attribution": "Font Awesome Free 7.1.0 by Fonticons, Inc.; retain the embedded attribution comment.",
       "usageStatus": "active",
       "usageReferences": [
-        "js/modules/ui/modern-hud-icons.ts"
+        "js/modules/ui/modern-hud-icons.ts",
+        "sandbox/menu/menu-icons.ts"
       ],
       "gameModes": [
         "campaign",
@@ -11955,7 +11965,8 @@
       "attribution": null,
       "usageStatus": "active",
       "usageReferences": [
-        "js/modules/ui/modern-hud-icons.ts"
+        "js/modules/ui/modern-hud-icons.ts",
+        "sandbox/menu/menu-icons.ts"
       ],
       "gameModes": [
         "campaign",
@@ -11993,7 +12004,8 @@
       "attribution": "Font Awesome Free 7.1.0 by Fonticons, Inc.; retain the embedded attribution comment.",
       "usageStatus": "active",
       "usageReferences": [
-        "js/modules/ui/modern-hud-icons.ts"
+        "js/modules/ui/modern-hud-icons.ts",
+        "sandbox/menu/menu-icons.ts"
       ],
       "gameModes": [
         "campaign",
@@ -17383,10 +17395,11 @@
       "source": "Iconify icon game-icons:mecha-head (Game Icons, by Delapouite), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
       "license": null,
       "attribution": "Icon mecha-head by Delapouite, game-icons.net, CC BY 3.0; rendered as metal",
-      "usageStatus": "unused",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/lemnet.css"
+      ],
       "gameModes": [
-        "campaign",
         "endless"
       ],
       "visualStyles": [
@@ -18574,7 +18587,8 @@
       "attribution": "Icon crowned-skull by Lorc, game-icons.net, CC BY 3.0",
       "usageStatus": "active",
       "usageReferences": [
-        "css/components/hud-modern.css"
+        "css/components/hud-modern.css",
+        "sandbox/menu/menu-icons.ts"
       ],
       "gameModes": [
         "endless"
@@ -18615,7 +18629,8 @@
       "attribution": "Icon crosshair by Delapouite, game-icons.net, CC BY 3.0; lines made thicker",
       "usageStatus": "active",
       "usageReferences": [
-        "css/components/hud-modern.css"
+        "css/components/hud-modern.css",
+        "sandbox/menu/menu-icons.ts"
       ],
       "gameModes": [
         "endless"
@@ -18656,7 +18671,8 @@
       "attribution": "Icon crossed-swords by Lorc, game-icons.net, CC BY 3.0",
       "usageStatus": "active",
       "usageReferences": [
-        "css/components/hud-modern.css"
+        "css/components/hud-modern.css",
+        "sandbox/menu/menu-icons.ts"
       ],
       "gameModes": [
         "endless"
@@ -18738,7 +18754,8 @@
       "attribution": "Icon missile-swarm by Lorc, game-icons.net, CC BY 3.0",
       "usageStatus": "active",
       "usageReferences": [
-        "css/components/hud-modern.css"
+        "css/components/hud-modern.css",
+        "sandbox/menu/menu-icons.ts"
       ],
       "gameModes": [
         "endless"
@@ -18857,10 +18874,11 @@
       "source": "Iconify icon game-icons:mecha-head (Game Icons, by Delapouite), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
       "license": "CC-BY-3.0",
       "attribution": "Icon mecha-head by Delapouite, game-icons.net, CC BY 3.0",
-      "usageStatus": "unused",
-      "usageReferences": [],
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/lemnet.css"
+      ],
       "gameModes": [
-        "campaign",
         "endless"
       ],
       "visualStyles": [
@@ -19025,7 +19043,8 @@
       "usageStatus": "active",
       "usageReferences": [
         "css/components/icons-modern.css",
-        "index.html"
+        "index.html",
+        "sandbox/menu/menu-icons.ts"
       ],
       "gameModes": [
         "campaign",
@@ -19198,7 +19217,8 @@
       "usageStatus": "active",
       "usageReferences": [
         "css/components/icons-modern.css",
-        "index.html"
+        "index.html",
+        "sandbox/menu/menu-icons.ts"
       ],
       "gameModes": [
         "campaign",
@@ -19328,7 +19348,8 @@
       "usageReferences": [
         "css/components/hangar-bay-drawn.css",
         "css/components/icons-modern.css",
-        "index.html"
+        "index.html",
+        "sandbox/menu/menu-icons.ts"
       ],
       "gameModes": [
         "campaign",
@@ -19500,7 +19521,8 @@
       "usageStatus": "active",
       "usageReferences": [
         "css/components/icons-modern.css",
-        "index.html"
+        "index.html",
+        "sandbox/menu/menu-icons.ts"
       ],
       "gameModes": [
         "campaign",
@@ -19715,7 +19737,8 @@
       "usageStatus": "active",
       "usageReferences": [
         "css/components/icons-modern.css",
-        "index.html"
+        "index.html",
+        "sandbox/menu/menu-icons.ts"
       ],
       "gameModes": [
         "campaign",
@@ -19758,7 +19781,8 @@
       "usageStatus": "active",
       "usageReferences": [
         "css/components/icons-modern.css",
-        "index.html"
+        "index.html",
+        "sandbox/menu/menu-icons.ts"
       ],
       "gameModes": [
         "campaign",
@@ -21623,7 +21647,8 @@
       "attribution": null,
       "usageStatus": "active",
       "usageReferences": [
-        "js/modules/render/modern-sprites.ts"
+        "js/modules/render/modern-sprites.ts",
+        "sandbox/menu/menu-icons.ts"
       ],
       "gameModes": [
         "campaign",
@@ -21707,7 +21732,8 @@
       "attribution": null,
       "usageStatus": "active",
       "usageReferences": [
-        "js/modules/render/modern-sprites.ts"
+        "js/modules/render/modern-sprites.ts",
+        "sandbox/menu/menu-icons.ts"
       ],
       "gameModes": [
         "campaign",
@@ -21791,7 +21817,8 @@
       "attribution": null,
       "usageStatus": "active",
       "usageReferences": [
-        "js/modules/render/modern-sprites.ts"
+        "js/modules/render/modern-sprites.ts",
+        "sandbox/menu/menu-icons.ts"
       ],
       "gameModes": [
         "campaign",
@@ -24360,7 +24387,8 @@
       "attribution": null,
       "usageStatus": "active",
       "usageReferences": [
-        "css/components/role-icon.css"
+        "css/components/role-icon.css",
+        "sandbox/menu/menu-icons.ts"
       ],
       "gameModes": [
         "campaign",
@@ -24402,7 +24430,8 @@
       "attribution": null,
       "usageStatus": "active",
       "usageReferences": [
-        "css/components/role-icon.css"
+        "css/components/role-icon.css",
+        "sandbox/menu/menu-icons.ts"
       ],
       "gameModes": [
         "campaign",
@@ -26177,6 +26206,764 @@
       "animationState": "static",
       "replacementStatus": "needs-licence",
       "notes": "The owner approved the look on 2026-12-29. The questions about the source sheet stay open for it."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.lemnet",
+      "name": "lemnet",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/lemnet.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, lemnet",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 3670,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Iconify icon game-icons:mecha-head (Game Icons, by Delapouite), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon mecha-head by Delapouite, game-icons.net, CC BY 3.0; drawn as the lit symbol of a button",
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-28. The button was drawn in this project on 2026-12-29 on the plate of the Survival button, around the outline of the icon. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.cockpit.buttons.lemnet-hover",
+      "name": "lemnet-hover",
+      "path": "assets/images/styles/futuristic/cockpit/buttons/lemnet-hover.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "cockpit",
+      "description": "Futuristic style: button of the start screen, lemnet-hover",
+      "dimensions": {
+        "width": 192,
+        "height": 192,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 3962,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Iconify icon game-icons:mecha-head (Game Icons, by Delapouite), downloaded from the Iconify API on 2026-12-27. See asset-provenance.json.",
+      "license": "CC-BY-3.0",
+      "attribution": "Icon mecha-head by Delapouite, game-icons.net, CC BY 3.0; drawn as the lit symbol of a button",
+      "usageStatus": "active",
+      "usageReferences": [
+        "css/components/cockpit-futuristic-buttons.css",
+        "index.html"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "hud",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "The owner chose the icon on 2026-12-28. The button was drawn in this project on 2026-12-29 on the plate of the Survival button, around the outline of the icon. See asset-provenance.json."
+    },
+    {
+      "id": "images.styles.futuristic.sandbox.fan-31-hover",
+      "name": "fan-31-hover",
+      "path": "assets/images/styles/futuristic/sandbox/fan-31-hover.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "sandbox",
+      "description": "Futuristic style: plate of the round menu of the sandbox, fan-31-hover",
+      "dimensions": {
+        "width": 920,
+        "height": 920,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 7968,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-29. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "sandbox/menu/menu-plates.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "ui",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.futuristic.sandbox.fan-31-lit",
+      "name": "fan-31-lit",
+      "path": "assets/images/styles/futuristic/sandbox/fan-31-lit.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "sandbox",
+      "description": "Futuristic style: plate of the round menu of the sandbox, fan-31-lit",
+      "dimensions": {
+        "width": 920,
+        "height": 920,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 8024,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-29. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "sandbox/menu/menu-plates.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "ui",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.futuristic.sandbox.fan-31",
+      "name": "fan-31",
+      "path": "assets/images/styles/futuristic/sandbox/fan-31.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "sandbox",
+      "description": "Futuristic style: plate of the round menu of the sandbox, fan-31",
+      "dimensions": {
+        "width": 920,
+        "height": 920,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 7390,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-29. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "sandbox/menu/menu-plates.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "ui",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.futuristic.sandbox.fan-34-hover",
+      "name": "fan-34-hover",
+      "path": "assets/images/styles/futuristic/sandbox/fan-34-hover.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "sandbox",
+      "description": "Futuristic style: plate of the round menu of the sandbox, fan-34-hover",
+      "dimensions": {
+        "width": 920,
+        "height": 920,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 8400,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-29. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "sandbox/menu/menu-plates.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "ui",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.futuristic.sandbox.fan-34-lit",
+      "name": "fan-34-lit",
+      "path": "assets/images/styles/futuristic/sandbox/fan-34-lit.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "sandbox",
+      "description": "Futuristic style: plate of the round menu of the sandbox, fan-34-lit",
+      "dimensions": {
+        "width": 920,
+        "height": 920,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 8494,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-29. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "sandbox/menu/menu-plates.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "ui",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.futuristic.sandbox.fan-34",
+      "name": "fan-34",
+      "path": "assets/images/styles/futuristic/sandbox/fan-34.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "sandbox",
+      "description": "Futuristic style: plate of the round menu of the sandbox, fan-34",
+      "dimensions": {
+        "width": 920,
+        "height": 920,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 7756,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-29. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "sandbox/menu/menu-plates.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "ui",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.futuristic.sandbox.hub-lit",
+      "name": "hub-lit",
+      "path": "assets/images/styles/futuristic/sandbox/hub-lit.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "sandbox",
+      "description": "Futuristic style: plate of the round menu of the sandbox, hub-lit",
+      "dimensions": {
+        "width": 920,
+        "height": 920,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 10524,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-29. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "sandbox/menu/menu-plates.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "ui",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.futuristic.sandbox.hub",
+      "name": "hub",
+      "path": "assets/images/styles/futuristic/sandbox/hub.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "sandbox",
+      "description": "Futuristic style: plate of the round menu of the sandbox, hub",
+      "dimensions": {
+        "width": 920,
+        "height": 920,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 10578,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-29. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "sandbox/menu/menu-plates.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "ui",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.futuristic.sandbox.ring-hover",
+      "name": "ring-hover",
+      "path": "assets/images/styles/futuristic/sandbox/ring-hover.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "sandbox",
+      "description": "Futuristic style: plate of the round menu of the sandbox, ring-hover",
+      "dimensions": {
+        "width": 920,
+        "height": 920,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 10794,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-29. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "sandbox/menu/menu-plates.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "ui",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.futuristic.sandbox.ring-lit",
+      "name": "ring-lit",
+      "path": "assets/images/styles/futuristic/sandbox/ring-lit.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "sandbox",
+      "description": "Futuristic style: plate of the round menu of the sandbox, ring-lit",
+      "dimensions": {
+        "width": 920,
+        "height": 920,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 10924,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-29. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "sandbox/menu/menu-plates.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "ui",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.futuristic.sandbox.ring",
+      "name": "ring",
+      "path": "assets/images/styles/futuristic/sandbox/ring.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "menus-and-modals",
+      "subcategory": "sandbox",
+      "description": "Futuristic style: plate of the round menu of the sandbox, ring",
+      "dimensions": {
+        "width": 920,
+        "height": 920,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 9600,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-29. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "sandbox/menu/menu-plates.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "ui",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.modern.sandbox.bars",
+      "name": "bars",
+      "path": "assets/images/styles/modern/sandbox/bars.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "menus-and-modals",
+      "subcategory": "sandbox",
+      "description": "Modern style: icon of the round menu of the sandbox, bars",
+      "dimensions": {
+        "width": 24,
+        "height": 24,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 139,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-29. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "sandbox/menu/menu-icons.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "ui",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.modern.sandbox.chart",
+      "name": "chart",
+      "path": "assets/images/styles/modern/sandbox/chart.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "menus-and-modals",
+      "subcategory": "sandbox",
+      "description": "Modern style: icon of the round menu of the sandbox, chart",
+      "dimensions": {
+        "width": 24,
+        "height": 24,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 150,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-29. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "sandbox/menu/menu-icons.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "ui",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.modern.sandbox.copy",
+      "name": "copy",
+      "path": "assets/images/styles/modern/sandbox/copy.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "menus-and-modals",
+      "subcategory": "sandbox",
+      "description": "Modern style: icon of the round menu of the sandbox, copy",
+      "dimensions": {
+        "width": 24,
+        "height": 24,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 129,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-29. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "sandbox/menu/menu-icons.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "ui",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.modern.sandbox.list",
+      "name": "list",
+      "path": "assets/images/styles/modern/sandbox/list.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "menus-and-modals",
+      "subcategory": "sandbox",
+      "description": "Modern style: icon of the round menu of the sandbox, list",
+      "dimensions": {
+        "width": 24,
+        "height": 24,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 172,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-29. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "sandbox/menu/menu-icons.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "ui",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
+    },
+    {
+      "id": "images.styles.modern.sandbox.save",
+      "name": "save",
+      "path": "assets/images/styles/modern/sandbox/save.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "menus-and-modals",
+      "subcategory": "sandbox",
+      "description": "Modern style: icon of the round menu of the sandbox, save",
+      "dimensions": {
+        "width": 24,
+        "height": 24,
+        "unit": "viewBox"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 161,
+      "transparency": null,
+      "colourSpace": null,
+      "source": "Drawn in this project on 2026-12-29. See asset-provenance.json.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "sandbox/menu/menu-icons.ts"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "ui",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Original work of this project; the owner has not recorded a licence for it."
     }
   ]
 }

@@ -46,6 +46,7 @@ export function createEnemy(
       travelled: 0,
       beamId: null,
     },
+    order: null,
     dead: false,
   };
   world.enemies.push(enemy);

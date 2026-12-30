@@ -13,7 +13,8 @@ import { bossNames, miniBossReward, skillNames } from './mini-boss-words.ts';
 export type Scene = 'none' | 'intro' | 'defeat';
 
 export function sceneFor(world: World | null): Scene {
-  const phase = world?.flow.phase;
+  // LemNet has cards of its own (ui/lemnet/lemnet-panel.ts).
+  const phase = world?.run.lemnet === null ? world.flow.phase : undefined;
   if (phase === 'bossIntro') return 'intro';
   if (phase === 'bossDefeat') return 'defeat';
   return 'none';

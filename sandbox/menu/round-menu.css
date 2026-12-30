@@ -1,0 +1,246 @@
+/* The round menu of the sandbox (round-menu.ts), in the look of each style. */
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("../../assets/fonts/press-start-2p-400-latin.woff2") format("woff2");
+  font-display: swap;
+}
+
+.sb-menu {
+  --menu-line: #7ff3ea;
+  --menu-text: #eafffc;
+  --menu-ground: transparent;
+  --menu-hover: transparent;
+  --menu-rim: none;
+  --menu-glow: drop-shadow(0 0 4px rgb(127 243 234 / 70%));
+
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.sb-menu[data-look="modern"] {
+  --menu-line: #4db8ff;
+  --menu-text: #fff;
+  --menu-ground: #132a48;
+  --menu-hover: #1d3f6b;
+  --menu-rim: #4db8ff;
+  --menu-glow: none;
+}
+
+.sb-menu[data-look="retro"] {
+  --menu-line: #ffd23f;
+  --menu-text: #fff;
+  --menu-glow: none;
+}
+
+.menu-shade {
+  position: absolute;
+  inset: 0;
+  background: #02060e;
+  opacity: 0;
+  transition: opacity 350ms;
+}
+
+[data-state="open"] > .menu-shade {
+  opacity: 0.55;
+  pointer-events: auto;
+}
+
+.menu-box {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 460px;
+  height: 460px;
+  transition: transform 450ms cubic-bezier(0.3, 0.9, 0.3, 1), opacity 350ms;
+}
+
+[data-state="mini"] > .menu-box {
+  opacity: 0.7;
+}
+
+[data-state="mini"] > .menu-box:is(:hover, :focus-within) {
+  opacity: 0.9;
+}
+
+/* The hub; in the corner the whole small menu is the button. */
+.sb-menu button.menu-hub {
+  position: absolute;
+  inset: 172px;
+  z-index: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  box-shadow: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+[data-state="mini"] button.menu-hub {
+  inset: 18px;
+}
+
+.sb-menu button.menu-hub:focus-visible {
+  outline: 4px solid #fff;
+  outline-offset: 0;
+}
+
+.menu-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(0.45);
+  transition: transform 400ms cubic-bezier(0.3, 0.9, 0.3, 1), opacity 300ms;
+}
+
+.menu-layer:is(.is-open, .menu-face) {
+  opacity: 1;
+  transform: none;
+}
+
+.menu-layer > :is(svg, canvas, .menu-plate) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.menu-layer svg {
+  overflow: visible;
+}
+
+.menu-layer canvas {
+  image-rendering: pixelated;
+}
+
+.menu-plate {
+  background: center / 100% no-repeat;
+}
+
+.menu-segment {
+  outline: none;
+  cursor: pointer;
+}
+
+.is-open:not([inert]) .menu-segment {
+  pointer-events: auto;
+}
+
+.menu-shape {
+  fill: var(--menu-ground);
+  stroke: var(--menu-rim);
+  stroke-width: 2.2;
+}
+
+.is-named > .menu-shape {
+  fill: var(--menu-hover);
+}
+
+.is-lit > .menu-shape {
+  fill: transparent;
+}
+
+.menu-segment:focus-visible > .menu-shape {
+  stroke: #fff;
+  stroke-width: 3;
+}
+
+.menu-segment text,
+.menu-name {
+  color: var(--menu-text);
+  font-weight: 600;
+  font-family: system-ui, sans-serif;
+  opacity: 0;
+  transition: opacity 150ms;
+  pointer-events: none;
+}
+
+.menu-segment text {
+  fill: currentcolor;
+  text-anchor: middle;
+}
+
+.menu-name {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+}
+
+.is-named :is(text, .menu-name) {
+  opacity: 1;
+}
+
+.menu-icon {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  background: var(--menu-line);
+  filter: var(--menu-glow);
+  transform: translate(-50%, -50%);
+  transition: opacity 150ms;
+  pointer-events: none;
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+}
+
+.menu-face > .menu-icon {
+  width: 50px;
+  height: 50px;
+}
+
+.menu-icon.is-lit {
+  width: 30px;
+  height: 30px;
+  background: var(--menu-text);
+}
+
+.menu-icon.is-off,
+.menu-face.is-named > .menu-icon {
+  opacity: 0;
+}
+
+/* Modern: solid colours, the light in three steps. */
+.menu-disc {
+  position: absolute;
+  inset: 172px;
+  border: 2px solid var(--menu-line);
+  border-radius: 50%;
+  background: #0b1526;
+}
+
+.menu-light.is-0 {
+  fill: #174673;
+}
+
+.menu-light.is-1 {
+  fill: #1c5890;
+}
+
+.menu-light.is-2 {
+  fill: #226bab;
+}
+
+/* Retro: the letters of the arcade. */
+[data-look="retro"] :is(text, .menu-name) {
+  font-weight: 400;
+  font-family: "Press Start 2P", monospace;
+  text-transform: uppercase;
+}
+
+[data-look="retro"] .menu-name {
+  font-size: 11px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-menu,
+  .sb-menu * {
+    transition: none;
+  }
+}

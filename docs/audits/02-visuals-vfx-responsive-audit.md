@@ -56,7 +56,7 @@ open stands only in the [checklist](checklist.md).
       stylesheets, six heights of buttons (17 to 48 px), text sizes
       from 10 px and only one page that links to all the others. The difficulty
       and sound pages have no way back. Since v0.128.19 all four share
-      `sandbox/sandbox.css` and a head with links to each other.
+      `sandbox/sandbox.css`; since v0.133.0 one round menu leads to every part.
 - [x] **V8. Workbench: groups by history, not by task.** Eleven groups. "Ship,
       Colours & Flight" mixes looks and physics, "Showcase & Bots" holds 23
       controls and the links to the other pages, the 15 upgrades stand at the
@@ -83,6 +83,27 @@ open stands only in the [checklist](checklist.md).
       either. The owner wants cards to swipe instead. Fixed in v0.128.18: such
       pages turn cards, a finger turns cards, lists and tabs, and all tabs fit.
       Manual, legal pages and specification still scroll, as documents do.
+- [x] **V13. Test ship bar overlapped the hangar card on a small phone.** At
+      667 x 375 in all three styles, `#test-ship` stayed centered at the top of
+      `#bay-window` and covered `#bay-card-previous` on the open `#bay-bubble`.
+      Fixed in v0.134.1 (`placeBubble` in `js/modules/ui/hangar-bubble.ts`
+      shifts `#test-ship` clear of the open bubble and pushes the bubble down if
+      still narrow). Colour swatch labels also tightened to 11 px with 2 px
+      inline padding in `css/components/hangar-bay-drawn.css`. Verified in
+      Playwright across all three styles in EN and HR at 667 x 375 (76/76
+      checks, screenshots inspected).
+
+## Second pass with true style contexts (v0.134.1)
+
+Re-checked on 2026-12-30 with fresh per-style browser contexts (`retro`,
+`modern`, `futuristic`) and touch contexts for phone sizes (`667 x 375`,
+`844 x 390`). Confirmed: crisp pixelated Retro canvas, flat solid Modern SVG
+objects with zero HUD gradients and no non-background WebP images, Futuristic
+WebP sprites and metal HUD frames, clean boss phase-2 transition and dialog
+animation settlement, all four playable modes (Campaign, Survival, Santa
+Adventure dialog and LemNet pre-round strategy card) across the seven audit
+sizes (`667 x 375` to `2560 x 1440`), mini-boss reward notice card, `#test-ship`
+on phones, and the hangar with real progression content at `1440 x 900`.
 
 Suspected and cleared:
 

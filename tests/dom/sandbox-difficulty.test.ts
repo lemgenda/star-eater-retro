@@ -73,7 +73,8 @@ describe('the forecast of the difficulty panel', () => {
   it('lists all enemies, the most dangerous first', () => {
     const list = enemiesByThreat(config(), own);
     expect(list).toHaveLength(16);
-    expect(list[0]).toMatchObject({ name: 'Pink destroyer', pointsToday: 75, points: 60 });
+    expect(list[0]).toMatchObject({ name: 'Pink shooter', pointsToday: 35, points: 60 });
+    expect(list[1]).toMatchObject({ name: 'Pink destroyer', pointsToday: 75, points: 60 });
   });
 });
 

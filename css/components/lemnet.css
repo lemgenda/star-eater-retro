@@ -1,0 +1,317 @@
+/*
+ * The Admiral of LemNet (ui/lemnet/lemnet-panel.ts): the card before and after
+ * a round, the fleet during the fight and the messages. One layout for every
+ * style; `--ad-*` holds what differs. Sizes are in `em` of the part, so the
+ * whole card fits a phone.
+ */
+body {
+  --ad-panel: #10182c;
+  --ad-line: #4db4ff;
+  --ad-muted: #a3b5d1;
+  --ad-corner: 0.75rem;
+  --ad-glow: none;
+  --ad-size: 1;
+}
+
+body[data-style="futuristic"] {
+  --ad-panel: rgb(6 16 24 / 92%);
+  --ad-line: #39d6c8;
+  --ad-muted: #8fc4c9;
+  --ad-corner: 3px;
+  --ad-glow: 0 0 1.125rem rgb(57 214 200 / 45%);
+}
+
+body[data-style="retro"] {
+  --ad-panel: #0b0616;
+  --ad-line: #ffd21f;
+  --ad-muted: #b9a8e0;
+  --ad-corner: 0;
+  --ad-size: 0.72;
+}
+
+:is(.lemnet-card, .lemnet-fleet, .lemnet-message):not([hidden]) {
+  position: absolute;
+  z-index: 5;
+  border: 2px solid var(--ad-line);
+  border-radius: var(--ad-corner);
+  background: var(--ad-panel);
+  color: #fff;
+  font-size: calc(var(--ad-size) * clamp(0.75rem, 1.1vw, 1.1rem));
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+:is(.lemnet-card, .lemnet-fleet, .lemnet-message) p {
+  margin: 0;
+}
+
+.lemnet-small {
+  color: var(--ad-muted);
+  font-size: max(0.85em, var(--ad-least, 12px));
+}
+
+.lemnet-fleet > .lemnet-small {
+  margin-inline-end: 0.5em;
+}
+
+body[data-style="retro"] .lemnet-small {
+  --ad-least: 8px;
+}
+
+.lemnet-face {
+  --shape: url("../../assets/images/styles/modern/hud/hud-icons/lemnet-hud.svg");
+
+  display: block;
+  width: 5em;
+  height: 5em;
+  background: var(--ad-line);
+  mask: var(--shape) 50% 50% / contain no-repeat;
+}
+
+.lemnet-message > .lemnet-face {
+  flex: none;
+  width: 2.8em;
+  height: 2.8em;
+}
+
+body[data-style="futuristic"] .lemnet-face {
+  background: url("../../assets/images/styles/futuristic/hud/hud-icons/lemnet-hud.webp") 50% 50% / contain no-repeat;
+  mask: none;
+}
+
+body[data-style="retro"] .lemnet-face {
+  background: none;
+  mask: none;
+}
+
+.lemnet-face > canvas,
+.lemnet-unit > canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.lemnet-units > .lemnet-unit > canvas {
+  width: 2.8em;
+}
+
+.lemnet-fleet > .lemnet-unit > canvas {
+  width: 1.9em;
+}
+
+body[data-style="retro"] :is(.lemnet-face, .lemnet-unit) > canvas {
+  image-rendering: pixelated;
+}
+
+/* The card, in the middle of the field */
+.lemnet-card:not([hidden]) {
+  inset: 0;
+  display: grid;
+  justify-items: center;
+  gap: 0.4em;
+  width: min(38em, 92%);
+  height: fit-content;
+  max-height: 94%;
+  margin: auto;
+  padding: 1.2em 1.8em;
+  overflow: hidden;
+  box-shadow: var(--ad-glow);
+  text-align: center;
+}
+
+.lemnet-title {
+  color: #ff8a7f;
+  font-size: 2.3em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+[data-moment="after"] > .lemnet-title {
+  color: #7ff0a8;
+}
+
+.lemnet-units {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4em 1.6em;
+  margin-block: 0.4em;
+}
+
+.lemnet-unit {
+  display: grid;
+  justify-items: center;
+}
+
+.lemnet-budget {
+  width: 100%;
+  height: 0.8em;
+  overflow: hidden;
+  border: 2px solid var(--ad-line);
+  border-radius: var(--ad-corner);
+}
+
+.lemnet-budget::before {
+  display: block;
+  width: calc(var(--share, 0) * 100%);
+  height: 100%;
+  background: #ff6b5e;
+  content: "";
+}
+
+.lemnet-result {
+  width: 100%;
+  margin: 0.6em 0;
+  text-align: start;
+}
+
+.lemnet-result > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  padding: 0.6em 0.2em;
+  border-block-end: 1px solid color-mix(in srgb, var(--ad-line) 30%, transparent);
+}
+
+.lemnet-result dt {
+  color: var(--ad-muted);
+}
+
+.lemnet-result dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: end;
+}
+
+/* The fleet, top right on the field */
+.lemnet-fleet:not([hidden]) {
+  inset: 0.75rem 0.75rem auto auto;
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  max-width: 60%;
+  padding: 0.3em 0.8em;
+}
+
+.lemnet-fleet > .lemnet-unit {
+  display: flex;
+  align-items: center;
+  width: auto;
+}
+
+.lemnet-unit[data-gone="true"] {
+  opacity: 0.28;
+  filter: grayscale(1);
+}
+
+.lemnet-count {
+  margin-inline-start: 0.6em;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.lemnet-fleet b {
+  margin-inline: 0.25em 0.5em;
+}
+
+/* What the Admiral does now, bottom left on the field */
+.lemnet-message:not([hidden]) {
+  inset: auto auto 0.75rem 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  max-width: min(44em, 70%);
+  padding: 0.6em 1.1em 0.6em 0.8em;
+}
+
+.lemnet-message p:last-child {
+  font-weight: 700;
+}
+
+body:not(.reduced-motion) :is(.lemnet-card, .lemnet-message) {
+  animation: notice-in 0.25s ease-out;
+}
+
+/* On the touch field the thumbs hold the lower corners and the pause button the upper right one. */
+html[data-play="touch"] {
+  .lemnet-card:not([hidden]) {
+    gap: 0.2em;
+    padding: 0.5em 1.4em;
+    font-size: calc(var(--ad-size) * 0.75rem);
+  }
+
+  .lemnet-card .lemnet-face {
+    width: 3em;
+    height: 3em;
+  }
+
+  .lemnet-title {
+    font-size: 1.8em;
+  }
+
+  .lemnet-result > div {
+    padding-block: 0.25em;
+  }
+
+  .lemnet-fleet:not([hidden]) {
+    inset: calc(var(--field-top, 0px) + 0.4rem) 0 auto;
+    width: fit-content;
+    margin-inline: auto;
+  }
+
+  .lemnet-message:not([hidden]) {
+    inset: auto 0 0.5rem;
+    width: fit-content;
+    max-width: 44%;
+    margin-inline: auto;
+  }
+}
+
+/* The counters: the head of the Admiral as the mode, and the round in red */
+body .hud[data-lemnet="true"] > [data-hud="level"] {
+  --tone: #ff6b5e;
+}
+
+body[data-style] .hud[data-lemnet="true"] > .hud-item[data-hud="level"] {
+  width: auto;
+  padding-inline: 0.7em;
+}
+
+body[data-style] .hud[data-lemnet="true"] > .hud-item[data-hud="level"] > img {
+  display: none;
+}
+
+body[data-style] .hud[data-lemnet="true"] > .hud-item[data-hud="level"] > .hud-label {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+}
+
+body[data-style] .hud[data-lemnet="true"] > .hud-item[data-hud="level"] > .hud-value {
+  color: #ff8a7f;
+  font-weight: 700;
+}
+
+body[data-style="modern"] [data-lemnet="true"] > [data-hud="mode"]::before {
+  --shape: url("../../assets/images/styles/modern/hud/hud-icons/lemnet-hud.svg");
+}
+
+body[data-style="futuristic"] [data-lemnet="true"] > .hud-item[data-hud="mode"] {
+  --mode-image: url("../../assets/images/styles/futuristic/hud/hud-icons/lemnet-hud.webp");
+}
+
+body[data-style="futuristic"] .hud[data-lemnet="true"] > .hud-item[data-hud="level"] {
+  gap: 0.5em;
+  height: var(--hud-bar);
+  border: 2px solid #ff6b5e;
+  background: var(--ad-panel);
+}
+
+body[data-style="futuristic"] .hud[data-lemnet="true"] > .hud-item[data-hud="level"] > .hud-value {
+  width: auto;
+  height: auto;
+  background: none;
+}

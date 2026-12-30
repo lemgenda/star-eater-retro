@@ -2,7 +2,7 @@
  * @vitest-environment jsdom
  */
 import { describe, expect, it, vi } from 'vitest';
-import { TouchInput } from '../../js/modules/input/touch-input.ts';
+import { guardTouchPlay, TouchInput } from '../../js/modules/input/touch-input.ts';
 
 describe('TouchInput', () => {
   /** Touch controls whose stick rests with its centre at 100, 100. */
@@ -119,5 +119,70 @@ describe('TouchInput', () => {
     els.ion.click();
     expect([input.takeShield(), input.takeShield()]).toEqual([true, false]);
     expect([input.takeIon(), input.takeIon()]).toEqual([true, false]);
+  });
+});
+
+describe('guardTouchPlay', () => {
+  it('blocks Safari zoom and selection events during active touch play outside dialogs and controls', () => {
+    const root = document.documentElement;
+    const arena = document.createElement('div');
+    const button = document.createElement('button');
+    const scene = document.createElement('div');
+    scene.className = 'scene';
+    const dialog = document.createElement('dialog');
+    const insideDialog = document.createElement('p');
+    dialog.appendChild(insideDialog);
+    document.body.append(arena, button, scene, dialog);
+    let clock = 1000;
+    const stop = guardTouchPlay(root, document, () => clock);
+    const fire = (target: EventTarget, type: string, touchesLength = 0): boolean => {
+      const event = new Event(type, { bubbles: true, cancelable: true });
+      if (touchesLength > 0) Object.defineProperty(event, 'touches', { value: { length: touchesLength } });
+      target.dispatchEvent(event);
+      return event.defaultPrevented;
+    };
+
+    try {
+      delete root.dataset['play'];
+      expect(fire(arena, 'gesturestart')).toBe(false);
+      expect(fire(arena, 'touchmove')).toBe(false);
+
+      root.dataset['play'] = 'touch';
+      expect(fire(arena, 'gesturestart')).toBe(true);
+      expect(fire(arena, 'gesturechange')).toBe(true);
+      expect(fire(arena, 'touchmove')).toBe(true);
+      expect(fire(arena, 'selectstart')).toBe(true);
+      expect(fire(arena, 'contextmenu')).toBe(true);
+
+      // Single tap passes through so click listeners still fire; rapid double-tap is blocked.
+      expect(fire(arena, 'touchend')).toBe(false);
+      clock += 200;
+      expect(fire(arena, 'touchend')).toBe(true);
+      clock += 350;
+      expect(fire(arena, 'touchend')).toBe(false);
+      // Lifting one finger while another remains down is blocked immediately.
+      clock += 500;
+      expect(fire(arena, 'touchend', 1)).toBe(true);
+
+      // Rapid taps on buttons, the cutscene skip overlay, and inside dialogs are never blocked.
+      clock += 50;
+      expect(fire(button, 'touchend')).toBe(false);
+      clock += 50;
+      expect(fire(scene, 'touchend')).toBe(false);
+      clock += 50;
+      expect(fire(insideDialog, 'touchend')).toBe(false);
+
+      // Open dialogs stay scrollable and selectable.
+      expect(fire(insideDialog, 'touchmove')).toBe(false);
+      expect(fire(insideDialog, 'selectstart')).toBe(false);
+      expect(fire(insideDialog, 'gesturestart')).toBe(false);
+    } finally {
+      stop();
+      delete root.dataset['play'];
+      arena.remove();
+      button.remove();
+      scene.remove();
+      dialog.remove();
+    }
   });
 });

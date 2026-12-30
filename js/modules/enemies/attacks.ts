@@ -153,7 +153,7 @@ export function updateAttack(world: World, enemy: EnemyState, dt: number): boole
   switch (atk.phase) {
     case 'idle': {
       atk.cooldown -= dt;
-      if (atk.cooldown > 0) return false;
+      if (atk.cooldown > 0 || enemy.order?.hold === true) return false;
       if (distance(enemy.pos, world.player.pos) > attackRange(enemy)) return false;
       atk.tokenWait -= dt;
       if (atk.tokenWait > 0) return false;

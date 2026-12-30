@@ -22,6 +22,7 @@ import { equipBlaster, restoreStoredMagazine } from '../weapons/magazine.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import { clearArena, newPower, newSpawnTable } from '../world/world.ts';
 import type { BossState, CollectableState, FlowPhase, System, World } from '../world/types.ts';
+import { phaseSeconds } from '../lemnet/cards.ts';
 import { campaignEnd, isEndlessBossLevel } from './level-planner.ts';
 import { endHeadStart, giveHeadStart } from './head-start.ts';
 import { addScore, levelClearBonus, paid, updateCombo } from './scoring.ts';
@@ -40,7 +41,6 @@ function setPhase(world: World, phase: FlowPhase, timer: number): void {
 /** Reset level state and enter the intro (or boss intro). */
 export function startLevel(world: World): void {
   const run = world.run;
-  const lf = world.config.rules.levelFlow;
   clearArena(world);
   endHeadStart(world);
   resetSpawners(world);
@@ -59,10 +59,10 @@ export function startLevel(world: World): void {
     markTarget(world);
     for (const b of world.bosses) world.events.enqueue('boss:intro', { boss: b.def.id, mini: b.mini, skill: b.skill });
     queuePopulation(world);
-    setPhase(world, 'bossIntro', lf.bossIntro);
+    setPhase(world, 'bossIntro', phaseSeconds(world, 'bossIntro'));
   } else {
     queuePopulation(world);
-    setPhase(world, 'intro', lf.intro);
+    setPhase(world, 'intro', phaseSeconds(world, 'intro'));
   }
   world.player.invulnerable = Math.max(world.player.invulnerable, world.flow.timer);
   world.events.enqueue('level:started', { level: run.level, isBoss: boss, mission: run.plan.mission });
@@ -86,7 +86,7 @@ function setCheckpoint(world: World): void {
 
 export function advanceLevel(world: World): void {
   const run = world.run;
-  const wasBossLevel = run.mode === 'endless' && isEndlessBossLevel(world.config, run.level);
+  const wasBossLevel = run.mode === 'endless' && run.lemnet === null && isEndlessBossLevel(world.config, run.level);
   run.level += 1;
   run.maxLevel = Math.max(run.maxLevel, run.level);
   run.plan = planFor(world, run.level, { avoid: run.plan.mission?.id });
@@ -139,7 +139,7 @@ export function enterEndless(world: World): void {
   startLevel(world);
 }
 
-export const canContinue = (world: World): boolean => world.run.mode === 'endless' && world.run.santa === null && world.run.checkpoint !== null;
+export const canContinue = (world: World): boolean => world.run.mode === 'endless' && world.run.santa === null && world.run.lemnet === null && world.run.checkpoint !== null;
 
 /** Restart at the last checkpoint with a whole, fully loaded ship and that score. */
 export function continueFromCheckpoint(world: World): void {
@@ -218,7 +218,7 @@ function clearLevel(world: World): void {
   removeCollectables(world, () => true);
   addScore(world, bonus);
   world.events.enqueue('level:cleared', { level: run.level, bonus, noHit });
-  setPhase(world, 'clear', world.config.rules.levelFlow.clear);
+  setPhase(world, 'clear', phaseSeconds(world, 'clear'));
 }
 
 /** Give a beaten boss's score and reward at once, whether or not others fight on. */
@@ -245,7 +245,7 @@ function clearBossLevel(world: World, at: Vec2): void {
   removeCollectables(world, (c) => c.kind === 'azureBomb');
   // A reward drop, not a spawn-table appearance: the table's clock runs on. A mini boss of the campaign rewards the next level only.
   if (world.run.plan.kind !== 'miniBoss' || world.run.mode === 'endless') spawnCollectable(world, bossDrop(world), at, { resetsClock: false });
-  setPhase(world, 'bossDefeat', world.config.rules.levelFlow.bossDefeat);
+  setPhase(world, 'bossDefeat', phaseSeconds(world, 'bossDefeat'));
 }
 
 /** Campaign: the Gold Star goal. Endless: the level's mission. */

@@ -37,10 +37,11 @@ export class Announcer {
     }, GAP_MS);
   }
 
-  connect(events: EventBus<GameEvents>): () => void {
+  /** `levels` is false for LemNet, whose cards name the rounds. */
+  connect(events: EventBus<GameEvents>, levels = true): () => void {
     const offs = [
       events.on('level:started', (e) => {
-        if (!e.isBoss) this.say(t('announce.level', { level: e.level }));
+        if (levels && !e.isBoss) this.say(t('announce.level', { level: e.level }));
       }),
       events.on('boss:intro', (e) => {
         const boss = t(`boss.${e.boss}` as StringKey);
@@ -78,7 +79,7 @@ export class Announcer {
         this.say(t('announce.unlocked', { power: t(e.weapon === 'starBlaster' ? 'reward.starBlaster' : 'reward.noseBeam') }));
       }),
       events.on('level:cleared', () => {
-        this.say(t('announce.cleared'));
+        if (levels) this.say(t('announce.cleared'));
       }),
       events.on('game:over', () => {
         this.say(t('announce.gameOver'));

@@ -206,7 +206,7 @@ export class HangarBay {
 
   #place(): void {
     const mark = this.#part === null ? null : this.#outfit?.mark(this.#part) ?? null;
-    placeBubble({ frame: byId('bay-window', HTMLElement), bubble: this.#bubble, mark: this.#mark, arrow: button('bay-previous') }, mark);
+    placeBubble({ frame: byId('bay-window', HTMLElement), bubble: this.#bubble, mark: this.#mark, arrow: button('bay-previous'), bar: byId('test-ship', HTMLElement) }, mark);
   }
 
   /** The choices of the style and the button that saves. */

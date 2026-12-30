@@ -29,7 +29,7 @@ import { errorContext, logger } from './modules/core/logger.ts';
 import { HoldToggle } from './modules/input/hold-toggle.ts';
 import { connectedPads, GamepadInput, readSnapshot } from './modules/input/input-snapshot.ts';
 import { KeyboardInput } from './modules/input/keyboard-input.ts';
-import { TouchInput } from './modules/input/touch-input.ts';
+import { guardTouchPlay, TouchInput } from './modules/input/touch-input.ts';
 import { HttpLeaderboard, OfflineLeaderboard } from './modules/leaderboard/http-leaderboard.ts';
 import { LeaderboardService } from './modules/leaderboard/leaderboard-service.ts';
 import { deviceBest, loadHighScores } from './modules/persistence/high-scores.ts';
@@ -48,6 +48,7 @@ import { BestScoreBadge } from './modules/ui/best-score-badge.ts';
 import { RunEndDialogs } from './modules/ui/run-end-dialogs.ts';
 import { WarpPrompt } from './modules/ui/warp-prompt.ts';
 import { Cutscene } from './modules/ui/cutscene.ts';
+import { LemnetPanel } from './modules/ui/lemnet/lemnet-panel.ts';
 import { Notice } from './modules/ui/notice.ts';
 import { connectRunNotices } from './modules/ui/run-notices.ts';
 import { RunSummary } from './modules/ui/run-summary.ts';
@@ -161,6 +162,12 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     sub: byId('cutscene-sub', HTMLElement),
   });
   const scenes = createScenes({ style: () => sprites.style, enabled: () => dev.cutScenes && settings.cutScenes && !settings.reducedMotion });
+  const lemnetPanel = new LemnetPanel({
+    sprites,
+    say: (message) => {
+      announcer.say(message);
+    },
+  });
   const notice = new Notice({
     root: byId('notice', HTMLElement),
     title: byId('notice-title', HTMLElement),
@@ -229,6 +236,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
   let cloud: CloudProgressView | null = null;
   let introName: IntroName | null = null;
   let santa: SantaDoor | null = null;
+  let openLemnet: (open: boolean) => void = () => undefined;
   const accountBar =
     url === ''
       ? null
@@ -239,6 +247,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
           (me) => {
             adminAvailable = me?.rights.includes('devTools') === true;
             syncIntroProgress();
+            openLemnet(adminAvailable);
             detach(styles.account(me?.tier ?? 'tourist', me !== null).then(renderStyles), 'style.accountRejected');
             detach(cloud?.accountChanged(me), 'cloud.accountChanged');
             introName?.sync();
@@ -374,15 +383,17 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
         connectHaptics(world.events, world, (pattern) => {
           if (settings.vibration) deviceVibrate(pattern);
         }),
-        announcer.connect(world.events),
+        announcer.connect(world.events, world.run.lemnet === null),
         runSummary.attach(world, world.events),
-        scenes.attach(world),
-        // The event keeps its own counts.
-        world.run.santa === null ? stats.attach(world) : () => undefined,
+        // LemNet has its own cards, and its bosses may come every round.
+        world.run.lemnet === null ? scenes.attach(world) : () => undefined,
+        // The event keeps its own counts; LemNet is still tested.
+        world.run.santa === null && world.run.lemnet === null ? stats.attach(world) : () => undefined,
         santa?.attach(world) ?? (() => undefined),
         difficulty.attach(world),
       ];
       return () => {
+        hud.reset();
         for (const off of offs) off();
       };
     },
@@ -457,6 +468,12 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     muted: () => settings.muted,
     mute: (muted) => {
       changeSettings({ ...settings, muted });
+    },
+    view: {
+      get: () => settings,
+      change: (next) => {
+        changeSettings({ ...settings, ...next });
+      },
     },
     opening: () => {
       testerDesk.paused();
@@ -552,6 +569,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     fire: byId('touch-fire', HTMLButtonElement),
     beam: byId('touch-beam', HTMLButtonElement),
   }, () => settings.touchSize);
+  guardTouchPlay(document.documentElement, document);
   const pad = new GamepadInput();
 
   byId('btn-pause', HTMLButtonElement).addEventListener('click', togglePause);
@@ -624,7 +642,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     nameInput.reportValidity();
     return false;
   };
-  new ModeLauncher({
+  const launcher = new ModeLauncher({
     config,
     storage,
     modals,
@@ -636,7 +654,11 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     phone: () => intro.dataset['view'] !== 'desk',
     ready: usableName,
     testing: () => testedDifficulty() !== null || testShip.level !== null,
-  }).wire();
+  });
+  launcher.wire();
+  openLemnet = (open) => {
+    launcher.openLemnet(open);
+  };
   const openNested = (dialog: HTMLDialogElement): void => {
     detach(modals.open(dialog, { dismissable: true }), 'modal.openRejected');
   };
@@ -807,6 +829,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     music: audio,
     bpm: (piece) => gameScore()[piece].bpm,
     style: () => styles.current,
+    lemnet: () => session.world?.run.lemnet != null,
     still: () => settings.reducedMotion,
     running: () => session.state !== 'title' && !scenes.busy,
   });
@@ -844,6 +867,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
         missionPanel.update(world);
         levelMusic.follow(world);
       }
+      lemnetPanel.update(world);
       if (redraw.due(now, frozen, renderer.dirty)) renderer.render(world, frozen ? 1 : alpha, frozen ? 0 : frameDt);
       showMusic(now);
       audio.setLoops(frozen || world === null ? NO_LOOPS : shipLoops(world, gameSounds().hullAlarm));

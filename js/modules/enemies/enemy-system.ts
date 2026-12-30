@@ -2,7 +2,7 @@
 import { clampToArena } from '../world/arena.ts';
 import type { EnemyState, System, World } from '../world/types.ts';
 import { updateAttack } from './attacks.ts';
-import { movementStrategies } from './movement.ts';
+import { flyTo, movementStrategies } from './movement.ts';
 
 const isEnemyFrozen = (world: World, enemy: EnemyState): boolean =>
   enemy.frozen > 0 || world.freeze > 0;
@@ -26,7 +26,8 @@ function updateEnemy(world: World, enemy: EnemyState, dt: number): void {
   const attacking = updateAttack(world, enemy, dt);
   const charging = enemy.attack.phase === 'active' && enemy.attack.chosen === 'ram';
   if (!attacking) {
-    enemy.vel = movementStrategies[enemy.def.movement](world, enemy, dt);
+    const goal = enemy.order?.goal ?? null;
+    enemy.vel = goal === null ? movementStrategies[enemy.def.movement](world, enemy, dt) : flyTo(enemy, goal);
   } else if (!charging) {
     enemy.vel = { x: 0, y: 0 };
   }

@@ -14,6 +14,14 @@ export default defineConfig(({ mode }) => ({
   // Several real pages, no client router: a missing file is a 404, not index.html.
   appType: 'mpa',
   plugins: [contentSecurityPolicy(mode, root), ...siteMeta(siteUrl(loadEnv(mode, root, 'VITE_')['VITE_SITE_URL'])), webManifest()],
+  optimizeDeps: {
+    entries: ['*.html', 'src/docs/*.html', 'sandbox/*.html'],
+  },
+  server: {
+    watch: {
+      ignored: ['**/.claude/worktrees/**'],
+    },
+  },
   worker: {
     format: 'es',
     rolldownOptions: { output: { entryFileNames: 'js/modules/[name]-[hash].js' } },

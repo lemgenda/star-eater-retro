@@ -7,6 +7,7 @@ import enemiesJson from '../../../data/enemies.json' with { type: 'json' };
 import gameJson from '../../../data/game.json' with { type: 'json' };
 import miniBossesJson from '../../../data/mini-bosses.json' with { type: 'json' };
 import progressionJson from '../../../data/progression.json' with { type: 'json' };
+import lemnetJson from '../../../data/lemnet.json' with { type: 'json' };
 import wingmenJson from '../../../data/wingmen.json' with { type: 'json' };
 import {
   bossesFileSchema,
@@ -26,6 +27,7 @@ import { arsenalFileSchema, type ArsenalRules } from './arsenal-schema.ts';
 import { difficultyFileSchema, type DifficultyRules } from './difficulty-schema.ts';
 import { endlessFileSchema, type EndlessRules } from './endless-schema.ts';
 import { miniBossesFileSchema, type MiniBossRules } from './mini-boss-schema.ts';
+import { lemnetFileSchema, type LemnetRules } from './lemnet-schema.ts';
 import { wingmenFileSchema, type WingmenRules } from './wingmen-schema.ts';
 import { buildSpawnTables, type SpawnTables } from './spawn-tables.ts';
 
@@ -56,6 +58,8 @@ export interface GameConfig {
   readonly difficulty: DifficultyRules;
   /** Wingmen of Survival (data/wingmen.json). */
   readonly wingmen: WingmenRules;
+  /** LemNet and its Admiral (data/lemnet.json). */
+  readonly lemnet: LemnetRules;
   /** Campaign and Endless spawn tables, derived from the two files above. */
   readonly spawnTables: SpawnTables;
 }
@@ -70,6 +74,7 @@ export interface RawConfig {
   endless: unknown;
   difficulty: unknown;
   wingmen: unknown;
+  lemnet: unknown;
 }
 
 export const bundledRawConfig = (): RawConfig => ({
@@ -82,6 +87,7 @@ export const bundledRawConfig = (): RawConfig => ({
   endless: endlessJson,
   difficulty: difficultyJson,
   wingmen: wingmenJson,
+  lemnet: lemnetJson,
 });
 
 function parse<T>(file: string, schema: z.ZodType<T>, value: unknown): T {
@@ -160,6 +166,7 @@ export function buildConfig(raw: RawConfig): GameConfig {
   const endless = parse('endless.json', endlessFileSchema, raw.endless);
   const difficulty = parse('difficulty.json', difficultyFileSchema, raw.difficulty);
   const wingmen = parse('wingmen.json', wingmenFileSchema, raw.wingmen);
+  const lemnet = parse('lemnet.json', lemnetFileSchema, raw.lemnet);
 
   const issues: string[] = [];
   const enemies = new Map(enemyList.map((e) => [e.id, e] as const));
@@ -183,6 +190,10 @@ export function buildConfig(raw: RawConfig): GameConfig {
     issues.push('progression: mixed counts length mismatch');
   }
   issues.push(...miniBossIssues(miniBosses, bosses));
+  for (const { id } of bossList) {
+    const priced = Object.keys(lemnet.bossPrices[id].skills).sort().join();
+    if (priced !== [...miniBosses.skills[id]].sort().join()) issues.push(`lemnet: the prices of ${id} do not match its skills`);
+  }
   const unlock = arsenal.starBlaster.unlock;
   if (unlock.toLevel >= progression.endless.startLevel - 1) {
     issues.push('arsenal: StarBlaster unlock must end before the final boss level');
@@ -225,6 +236,7 @@ export function buildConfig(raw: RawConfig): GameConfig {
     endless,
     difficulty,
     wingmen,
+    lemnet,
     spawnTables: buildSpawnTables(rules, endless),
   };
 }

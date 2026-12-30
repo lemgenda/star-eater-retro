@@ -1,5 +1,6 @@
 /** What each sound of the game stands for, for the listening page (English only, like all staff tools). */
 import { LOOP_IDS, SOUND_IDS, STRIKE_IDS, type LoopId, type SoundId } from '../js/modules/config/schemas.ts';
+import type { PartId } from './menu/menu-pages.ts';
 
 type NamedSound = Exclude<SoundId, `attack.${string}` | `strike.${string}`>;
 
@@ -11,8 +12,8 @@ const LOOPS: Readonly<Record<LoopId, string>> = {
   alarm: 'Hull alarm, below 30 % (Survival)',
 };
 
-const GROUPS: Readonly<Record<string, Readonly<Partial<Record<NamedSound, string>>>>> = {
-  'Weapons and hits': {
+const GROUPS: Readonly<Partial<Record<PartId<'sounds'>, Readonly<Partial<Record<NamedSound, string>>>>>> = {
+  weapons: {
     'player-blaster': 'StarBlaster shot',
     'player-beam': 'Nose Beam starts',
     'beam-locked': 'Nose Beam overheats',
@@ -21,7 +22,7 @@ const GROUPS: Readonly<Record<string, Readonly<Partial<Record<NamedSound, string
     'player-burn': 'Beam or cloud burns the ship',
     'player-die': 'Ship explodes',
   },
-  Powers: {
+  powers: {
     'power-up-shield': 'Shield on',
     'shield-block': 'Shield is hit',
     'shield-down': 'Shield runs out',
@@ -30,7 +31,7 @@ const GROUPS: Readonly<Record<string, Readonly<Partial<Record<NamedSound, string
     'power-up-ready': 'Power is ready again',
     'star-power-end': 'Star Power runs out',
   },
-  Collectables: {
+  items: {
     'player-collect-star': 'Gold Star',
     'collectable-freeze': 'Green Star',
     'player-powerup': 'Blue Star',
@@ -50,7 +51,7 @@ const GROUPS: Readonly<Record<string, Readonly<Partial<Record<NamedSound, string
     'collectable-expire': 'Item disappears',
     'collectable-refused': 'Item not needed',
   },
-  Enemies: {
+  enemies: {
     'enemy-spawn': 'Enemy arrives',
     'enemy-ram': 'Ram attack',
     'enemy-shoot': 'Shot',
@@ -59,7 +60,7 @@ const GROUPS: Readonly<Record<string, Readonly<Partial<Record<NamedSound, string
     'enemy-die-big': 'Medium explosion (destroyer)',
     'enemy-frozen': 'Enemies freeze',
   },
-  Bosses: {
+  bosses: {
     'boss-intro': 'Boss arrives',
     'boss-hit': 'Boss is hit',
     'boss-phase': 'Next phase',
@@ -67,7 +68,7 @@ const GROUPS: Readonly<Record<string, Readonly<Partial<Record<NamedSound, string
     'boss-vulnerable': 'Boss is vulnerable',
     'boss-explode': 'Large explosion (boss)',
   },
-  'Course of a run': {
+  run: {
     'wave-start': 'Wave starts',
     'wave-cleared': 'Wave is beaten',
     'perk-offer': 'Perks to choose from',
@@ -78,7 +79,7 @@ const GROUPS: Readonly<Record<string, Readonly<Partial<Record<NamedSound, string
     'mastery-badge': 'Mastery badge',
     'ui-game-over': 'Game over',
   },
-  'Buttons and windows': {
+  buttons: {
     'ui-click': 'Button',
     'ui-metal-click': 'Button in the hangar',
     'ui-hover': 'Mouse over a button',
@@ -118,16 +119,16 @@ export interface SoundEntry {
 
 export const isLoop = (id: SoundId | LoopId): id is LoopId => LOOP_IDS.some((loop) => loop === id);
 
-/** Every sound of the game once, in groups. */
-export function soundGroups(): { title: string; sounds: SoundEntry[] }[] {
+/** Every sound of the game once, under the part of the page that offers it. */
+export function soundGroups(): { part: string; sounds: SoundEntry[] }[] {
   const attacks = SOUND_IDS.filter((id) => id.startsWith('attack.')).map((id) => ({ id, name: words(id.slice('attack.'.length)) }));
   return [
-    { title: 'Sounds that go on', sounds: LOOP_IDS.map((id) => ({ id, name: LOOPS[id] })) },
-    ...Object.entries(GROUPS).map(([title, names]) => ({ title, sounds: SOUND_IDS.flatMap((id) => {
+    { part: 'loops', sounds: LOOP_IDS.map((id) => ({ id, name: LOOPS[id] })) },
+    ...Object.entries(GROUPS).map(([part, names]) => ({ part, sounds: SOUND_IDS.flatMap((id) => {
       const name = Object.entries(names).find(([key]) => key === id)?.[1];
       return name === undefined ? [] : [{ id, name }];
     }) })),
-    { title: 'Boss attacks: the warning', sounds: attacks },
-    { title: 'Boss attacks and beams: the strike', sounds: STRIKE_IDS.map((id) => ({ id: `strike.${id}` as const, name: STRIKES[id] })) },
+    { part: 'warnings', sounds: attacks },
+    { part: 'strikes', sounds: STRIKE_IDS.map((id) => ({ id: `strike.${id}` as const, name: STRIKES[id] })) },
   ];
 }

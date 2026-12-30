@@ -1,18 +1,15 @@
 /* The difficulty panel of Survival. */
+.difficulty {
+  display: grid;
+  grid-template: auto auto / 420px minmax(0, 1fr);
+  align-content: start;
+}
+
 .difficulty-head {
-  position: sticky;
-  top: 0;
-  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   gap: 8px 16px;
   align-items: center;
-  padding: 10px 16px;
-  background-color: var(--sb-ground);
-}
-
-.difficulty-head h1 {
-  font-size: 18px;
 }
 
 .difficulty-head p {
@@ -35,23 +32,16 @@
   width: 72px;
 }
 
+/* The sliders of a part, with the chart beside them; every other part has the whole width. */
 .difficulty-main {
   display: grid;
-  grid-template-columns: minmax(300px, 400px) minmax(0, 1fr);
-  gap: 10px;
+  grid-column: 1 / -1;
+  grid-template-columns: 408px minmax(0, 1fr);
+  gap: 12px;
   align-items: start;
-  max-width: 1600px;
-  margin: 0 auto;
-  padding: 6px 16px 16px;
 }
 
-.difficulty-column {
-  display: grid;
-  gap: 10px;
-  min-width: 0;
-}
-
-.difficulty-wide {
+.difficulty-main > :not(#difficulty-fields, .is-beside) {
   grid-column: 1 / -1;
 }
 
@@ -63,10 +53,8 @@
 }
 
 .difficulty-count {
-  margin-inline-start: 10px;
+  margin-inline-start: 8px;
   color: var(--sb-main);
-  font-weight: 400;
-  font-size: 13px;
 }
 
 .difficulty-field {
@@ -250,25 +238,12 @@
 @media (width <= 900px) {
   .difficulty {
     display: flex;
-    flex: 1;
-    flex-direction: column;
-    min-height: 0;
   }
 
   .difficulty-head {
-    position: static;
     flex: none;
     gap: 4px 10px;
-    padding: 6px 12px;
-  }
-
-  .difficulty-head h1 {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+    padding: 0 12px;
   }
 
   .difficulty-head p {
@@ -277,16 +252,9 @@
 
   .difficulty-main {
     display: block;
-    width: 100%;
-    margin: 0;
-    padding: 0;
   }
 
-  .difficulty-column {
-    gap: 0;
-  }
-
-  .difficulty-wide {
+  #difficulty-off {
     padding: 6px 12px;
   }
 

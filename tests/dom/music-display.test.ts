@@ -13,6 +13,7 @@ let rec: RecordingContext;
 let status: MusicStatus;
 let style: VisualStyleId;
 let still: boolean;
+let lemnet: boolean;
 let running: boolean;
 let reads: number;
 
@@ -34,6 +35,7 @@ function show(sizes: readonly string[], seen = true): (now: number) => void {
     },
     bpm: () => 150,
     style: () => style,
+    lemnet: () => lemnet,
     still: () => still,
     running: () => running,
   });
@@ -50,6 +52,7 @@ beforeEach(() => {
   status = { piece: 'main', paused: false, silent: false };
   style = 'retro';
   still = false;
+  lemnet = false;
   running = true;
   reads = 0;
   vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockImplementation(() => rec.context);
@@ -88,6 +91,16 @@ describe('music display', () => {
     update(16);
     expect(text()).toBe('Uzbuna: boss// 150 BPM');
     expect(document.querySelector<HTMLElement>('.music-display')?.dataset['tone']).toBe('alarm');
+  });
+
+  it('names LemNet, which plays the music of Survival', () => {
+    status = { ...status, piece: 'endless' };
+    const update = show(['wide']);
+    update(0);
+    expect(text()).toContain('Survival');
+    lemnet = true;
+    update(16);
+    expect(text()).toContain('LemNet');
   });
 
   it('draws nothing out of sight', () => {

@@ -16,7 +16,7 @@ import type { ChoicePopup } from './choice-popup.ts';
 import { byId } from './dom.ts';
 import { t } from './i18n.ts';
 import type { ModalController } from './modal-controller.ts';
-import { manualSaves, RUN_CHOICES, saveChoices, startOptions } from './start-options.ts';
+import { LEMNET_CHOICE, manualSaves, RUN_CHOICES, saveChoices, startOptions } from './start-options.ts';
 import type { SurvivalGate } from './survival-gate.ts';
 
 export interface ModeLauncherOptions {
@@ -58,6 +58,22 @@ export class ModeLauncher {
         detach(this.choose(mode), 'start.chooseRejected');
       });
     }
+    const lemnet = byId('console-lemnet', HTMLButtonElement);
+    lemnet.addEventListener('click', () => {
+      if (lemnet.getAttribute('aria-disabled') !== 'true' && this.#o.ready()) this.#o.modals.close(this.#o.intro, LEMNET_CHOICE);
+    });
+  }
+
+  /** LemNet is open to admins only while it is tested. */
+  openLemnet(open: boolean): void {
+    const button = byId('console-lemnet', HTMLButtonElement);
+    const label = button.querySelector<HTMLElement>('.button-label');
+    const key = open ? 'mode.lemnetOpen' : 'mode.lemnet';
+    if (label === null || label.dataset['i18n'] === key) return;
+    if (open) button.removeAttribute('aria-disabled');
+    else button.setAttribute('aria-disabled', 'true');
+    label.dataset['i18n'] = key;
+    label.textContent = t(key);
   }
 
   async choose(mode: GameMode): Promise<void> {

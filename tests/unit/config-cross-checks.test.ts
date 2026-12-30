@@ -20,6 +20,7 @@ function files() {
     endless: endlessFileSchema.parse(raw.endless),
     difficulty: raw.difficulty,
     wingmen: raw.wingmen,
+    lemnet: raw.lemnet,
   };
 }
 type Files = ReturnType<typeof files>;
@@ -129,6 +130,14 @@ const CASES: readonly [name: string, change: (f: Files) => Files, issue: string]
       return withArsenal(f, { starBlaster: { ...s, milestones: [...s.milestones, first(s.milestones)] } });
     },
     'duplicate milestone id',
+  ],
+  [
+    'a boss without a price for one of its skills',
+    (f) => {
+      const { bossPrices } = f.lemnet as { bossPrices: Record<string, { whole: number; skills: object }> };
+      return { ...f, lemnet: { ...(f.lemnet as object), bossPrices: { ...bossPrices, theMachine: { whole: 5, skills: {} } } } };
+    },
+    'the prices of theMachine do not match its skills',
   ],
 ];
 

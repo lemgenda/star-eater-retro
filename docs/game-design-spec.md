@@ -586,12 +586,12 @@ Projectile: `projectile-burst.svg`, radius 8 px, range 800 px.
 
 | Variant | Band (px) | Telegraph | Active | Sweep  | Track  | Cooldown |
 | ------- | --------- | --------- | ------ | ------ | ------ | -------- |
-| Teal    | 220-300   | 0.8 s     | 2.0 s  | 30 deg | 0 d/s  | 4.2 s    |
-| Silver  | 220-300   | 0.7 s     | 1.5 s  | 0      | 20 d/s | 5.0 s    |
-| Blue    | 200-300   | 0.6 s     | 2.5 s  | 0      | 30 d/s | 3.0 s    |
-| Pink    | 200-280   | 0.5 s     | 3.0 s  | 0      | 38 d/s | 2.2 s    |
+| Teal    | 180-250   | 0.8 s     | 1.4 s  | 30 deg | 0 d/s  | 4.2 s    |
+| Silver  | 180-250   | 0.7 s     | 1.1 s  | 0      | 20 d/s | 5.0 s    |
+| Blue    | 180-250   | 0.6 s     | 1.6 s  | 0      | 30 d/s | 3.0 s    |
+| Pink    | 180-240   | 0.5 s     | 1.9 s  | 0      | 38 d/s | 2.2 s    |
 
-Beam: length 400 px, width 6 px (hit width 10 px). Telegraph is a thin
+Beam: length 300 px, width 6 px (hit width 10 px). Telegraph is a thin
 dashed line at the start angle. Teal sweeps left-right across 30 deg; the
 others track the player at the listed angular speed (Section 15, F3).
 
@@ -1188,6 +1188,42 @@ Fixed rules fly them (`js/modules/wingmen/wingman-pilots.ts`). A model can hold
 the same controls in the training (`docs/training-bridge.md`); the website keeps
 the rules until a model beats them and the owner decides to ship its runtime.
 
+### 13.6 LemNet
+
+Rounds against a fleet that the Admiral buys and commands (owner,
+2026-12-29). The numbers are in `data/lemnet.json`, the code is in
+`js/modules/lemnet/`. The screens are in `js/modules/ui/lemnet/`. The mode is
+still tested: only admins can start it, and nothing of a run is saved.
+
+- **Course of a round:** a card names the strategy, the fleet and the budget for
+  4 s before the first ship arrives. In the fight the fleet stands top right,
+  with destroyed units grey, and a message says what the Admiral does. After
+  the round a card shows the time, the damage taken and what the Admiral has
+  learned; the next round starts 5 s later.
+- **Player:** the ship of Survival with its pools and upgrades. There are no
+  perks, no checkpoint and no continue. A round is won when the whole fleet
+  is destroyed, or every boss of it.
+- **Units** are as strong in every round as at the start of Survival, and
+  destroyed ships do not come back, so a price stays true. Only the budget
+  grows.
+- **Budget:** three teal Rammers (3.4) in round 1, one more (1.13) each round,
+  at most 60. What is left over is lost. An enemy costs its threat (13.3); the
+  price of a boss was measured in test flights against ships of known price.
+- **Limits:** 10 ships on the field at once, the others follow; 5 attack
+  at the same time. One big boss, or up to 5 different mini bosses, a round.
+- **Strategies:** Swarm, Crossfire, Hammer and anvil, Siege, Elite strike,
+  Ambush and Flagship. The Admiral prefers those that took the most off this
+  player. Ambush holds half of its ships back until the player has used the
+  Shield, or for 25 s.
+- **In the fight** the Admiral gives orders every 0.25 s: where each unit flies
+  and whether it holds fire, and which attack a boss uses next. It watches
+  course, turns, favourite area and flight of the player, and gives up a
+  tactic that takes nothing off it for 6 s. Near a player with Star Power
+  ships fall back without firing; from 300 px on they go on fighting.
+- **Fairness:** warnings, cooldowns, speeds and damage stay those of the unit.
+  A boss flies only where its own movement allows and never uses an attack a
+  third time in a row (section 15).
+
 ## 14. Meta progression and persistence
 
 | Data          | Scope   | Contents                                       |
@@ -1317,6 +1353,9 @@ Accessibility rules win over every other design rule.
   followed and nothing is reduced unless the player asks. When on: no
   screen shake, no parallax, particle count / 4, the boss-defeat flash at
   15 % opacity, Reality Warp distortion replaced by a static border tint.
+- **Dim the background.** A slider from 0 to 80 %, 0 by default, in the settings
+  and in the pause window. It darkens the background only, in every style. While
+  a slider of the pause window moves, only that slider stays in front of the run.
 - **Disable control inversion.** Setting, off by default; when on, Reality
   Warp never inverts controls.
 - **Colour independence.** Variant pips, hazard patterns (dashes, hatching)
