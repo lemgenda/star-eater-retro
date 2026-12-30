@@ -522,6 +522,47 @@ describe('AccountBar', () => {
     expect(backend.sent('PATCH', '/me/profile').map((call) => call.body)).toEqual([{ locale: 'hr' }, { locale: 'hr' }]);
   });
 
+  it('shows the newest unread pinned announcement once and marks it read on dismiss', async () => {
+    const id = '00000000-0000-4000-8000-000000000042';
+    const backend = new FakeBackend()
+      .on('GET', '/me', me({ rights: ['profile'] }))
+      .on('GET', '/me/profile', profile())
+      .on('GET', '/me/messages', {
+        messages: [
+          {
+            id,
+            kind: 'announcement',
+            titleEn: 'Beta Update',
+            bodyEn: 'Beams are shorter now.',
+            titleHr: 'Beta ažuriranje',
+            bodyHr: 'Zrake su sada kraće.',
+            pinned: true,
+            read: false,
+            createdAt: Date.UTC(2026, 11, 30),
+            expiresAt: null,
+          },
+        ],
+        unread: 1,
+      })
+      .on('POST', `/me/messages/${id}/read`, { ok: true });
+    withFetch(backend);
+    await new AccountBar('https://lb.test', new ModalController(), look).start();
+    await vi.waitFor(() => {
+      expect(isOpen('dlg-auth-message')).toBe(true);
+    });
+    expect(backend.sent('GET', '/me/messages')).toHaveLength(1);
+    expect(text('auth-message')).toContain('Beta Update');
+    expect(text('auth-message')).toContain('Beams are shorter now.');
+    expect(byId('intro-profile', HTMLButtonElement).dataset['unread']).toBe('1');
+    expect(text('profile-tab-messages')).toContain('1');
+    expect(backend.sent('POST', `/me/messages/${id}/read`)).toHaveLength(0);
+    byId('dlg-auth-message', HTMLDialogElement).close();
+    await vi.waitFor(() => {
+      expect(backend.sent('POST', `/me/messages/${id}/read`)).toHaveLength(1);
+    });
+    expect(byId('intro-profile', HTMLButtonElement).dataset['unread']).toBe('');
+  });
+
   it('acts on an email link in the address bar', async () => {
     history.replaceState(null, '', `/#auth=login:${SECRET}`);
     const backend = new FakeBackend().fail('GET', '/me', 'unauthorized', 401).on('POST', '/auth/link', me({ rights: [] }));

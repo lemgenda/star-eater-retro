@@ -542,6 +542,16 @@ body[data-style="retro"] .holo .ending {
   flex: none;
 }
 
+#profile-messages-list > li > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#profile-messages-list > li.is-unread {
+  padding-inline-start: 10px;
+  border-inline-start: 3px solid var(--holo-line);
+}
+
 /* Perks */
 .perk-choices {
   display: grid;

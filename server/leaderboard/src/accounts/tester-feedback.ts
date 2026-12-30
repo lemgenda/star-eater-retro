@@ -48,10 +48,24 @@ export async function listReports(db: SqlDatabase, status: ReportStatus): Promis
   return reportListSchema.parse({ reports, open });
 }
 
-/** False when there is no such report. */
-export async function setReportStatus(db: SqlDatabase, id: string, status: ReportStatus): Promise<boolean> {
-  const done = await db.prepare('UPDATE tester_reports SET status = ? WHERE id = ?').bind(status, id).run();
-  return done.meta.changes === 1;
+export interface ReportUpdate {
+  readonly userId: string;
+  readonly text: string;
+  readonly previousStatus: ReportStatus;
+}
+
+/** Update a report's status; returns its prior row or null when missing. */
+export async function setReportStatus(db: SqlDatabase, id: string, status: ReportStatus): Promise<ReportUpdate | null> {
+  const row = await db
+    .prepare('SELECT user_id, text, status FROM tester_reports WHERE id = ?')
+    .bind(id)
+    .first();
+  if (row === null) return null;
+  const parsed = z
+    .object({ user_id: z.string(), text: z.string(), status: z.enum(['open', 'done']) })
+    .parse(row);
+  await db.prepare('UPDATE tester_reports SET status = ? WHERE id = ?').bind(status, id).run();
+  return { userId: parsed.user_id, text: parsed.text, previousStatus: parsed.status };
 }
 
 /** Seconds played since the account became a tester's; play from before does not count. */

@@ -1340,6 +1340,9 @@ async function mockAceAccount(context: BrowserContext, locale: string): Promise<
   await context.route('**/api/v1/me/sessions', async (route) => {
     await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ sessions: [] }) });
   });
+  await context.route('**/api/v1/me/messages', async (route) => {
+    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ messages: [], unread: 0 }) });
+  });
   await context.route('**/api/v1/me/stats', async (route) => {
     const body = route.request().method() === 'POST'
       ? { earned: [] }

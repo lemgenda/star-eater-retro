@@ -1,0 +1,50 @@
+name: Daily beta report
+
+on:
+  schedule:
+    # 00:05 UTC every day (adjust or rely on publish_at if local time shifts for DST).
+    - cron: "5 0 * * *"
+  workflow_dispatch:
+    inputs:
+      day:
+        description: "Report date (YYYY-MM-DD, defaults to yesterday UTC)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build daily report SQL
+        id: report
+        env:
+          REPORT_DAY: ${{ inputs.day }}
+        run: |
+          if [ -n "$REPORT_DAY" ]; then
+            node scripts/daily-beta-report.ts --day="$REPORT_DAY" --sql-out=/tmp/daily-beta-report.sql
+          else
+            node scripts/daily-beta-report.ts --sql-out=/tmp/daily-beta-report.sql
+          fi
+          if [ -f /tmp/daily-beta-report.sql ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Publish announcement to D1
+        if: steps.report.outputs.ready == 'true'
+        run: npx wrangler@4 d1 execute leaderboard --remote --file=/tmp/daily-beta-report.sql
+        working-directory: server/leaderboard
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

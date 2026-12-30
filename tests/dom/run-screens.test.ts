@@ -131,8 +131,8 @@ describe('hangar detail', () => {
       const term = [...(card?.querySelectorAll('dt') ?? [])].find((item) => item.textContent === label);
       return term?.nextElementSibling?.textContent ?? null;
     };
-    // Rank = min(10, floor(10 * n / N)) (spec 20.5).
-    expect(metric('Rank')).toBe('3 / 10');
+    // Quadratic rank = min(10, floor(10 * sqrt(n / N))) (spec 20.5).
+    expect(metric('Rank')).toBe('5 / 10');
     expect(metric('Best')).not.toBeNull();
     expect(metric('Progress')).toMatch(/^[\d,]+ \/ [\d,]+ \(35%\), [\d,]+ to go$/);
   });

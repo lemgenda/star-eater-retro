@@ -30,6 +30,7 @@ const PERSONAL_TABLES = [
   'tester_reports',
   'survey_answers',
   'survey_reminders',
+  'message_reads',
 ] as const;
 
 export async function anonymiseAccount({ db, studio }: Pick<Deps, 'db' | 'studio'>, userId: string, now: number): Promise<void> {
@@ -37,6 +38,7 @@ export async function anonymiseAccount({ db, studio }: Pick<Deps, 'db' | 'studio
   await studio?.clear(userId, null);
   await db.batch([
     ...PERSONAL_TABLES.map((table) => db.prepare(`DELETE FROM ${table} WHERE user_id = ?`).bind(userId)),
+    db.prepare('DELETE FROM messages WHERE recipient_id = ?').bind(userId),
     db.prepare('DELETE FROM beta_applications WHERE email_hash = (SELECT email_hash FROM users WHERE id = ?)').bind(userId),
     db.prepare('UPDATE scores SET name = ? WHERE user_id = ?').bind(DELETED_NAME, userId),
     db
@@ -63,6 +65,7 @@ export async function purgeDeletedAccounts(db: SqlDatabase, now: number): Promis
     db.prepare(`UPDATE runs SET user_id = NULL WHERE user_id IN (${PURGEABLE})`).bind(before),
     db.prepare(`UPDATE game_setups SET created_by = NULL WHERE created_by IN (${PURGEABLE})`).bind(before),
     db.prepare(`UPDATE difficulty_presets SET created_by = NULL WHERE created_by IN (${PURGEABLE})`).bind(before),
+    db.prepare(`UPDATE messages SET created_by = NULL WHERE created_by IN (${PURGEABLE})`).bind(before),
     db.prepare(`UPDATE audit_log SET actor_id = NULL WHERE actor_id IN (${PURGEABLE})`).bind(before),
   ]);
   const gone = await db.prepare(`DELETE FROM users WHERE id IN (${PURGEABLE})`).bind(before).run();

@@ -643,7 +643,7 @@
             <div class="hangar-intro" data-entry>
               <p id="hangar-signin" data-i18n="ship.signIn">Sign in to choose the look of your ship and its weapons.</p>
               <h3 data-i18n="hangar.progress.heading">Weapon mastery</h3>
-              <p data-i18n="hangar.note">Weapons grow with use in the campaign and in Survival together, and what they gain stays. Survival uses the grown values; the campaign always uses the starting values. Practice runs do not count.</p>
+              <p data-i18n="hangar.note">Weapons grow with use in the campaign, Survival and Santa Adventure together, and what they gain stays. Survival uses the grown values; the campaign always uses the starting values. Practice runs and test ships do not count.</p>
               <p id="hangar-summary"></p>
             </div>
             <div id="hangar-tables"></div>
@@ -688,7 +688,7 @@
           </div>
           <dl class="bay-card-rows" id="bay-card-rows"></dl>
           <div class="bay-card-meter" id="bay-card-meter"></div>
-          <p class="bay-card-counts" id="bay-card-counts" data-i18n="hangar.counts">Campaign and Survival count together. Practice runs do not.</p>
+          <p class="bay-card-counts" id="bay-card-counts" data-i18n="hangar.counts">Campaign, Survival and Santa Adventure count together. Practice runs and test ships do not.</p>
         </div>
         <div class="bay-panel">
           <h3 class="bay-name"><span class="bay-emblem" aria-hidden="true"></span><span id="bay-ship-name">Hunter</span> <span class="bay-in-use" id="bay-in-use"></span></h3>
@@ -863,6 +863,7 @@
           <button type="button" role="tab" id="profile-tab-stats" aria-controls="profile-stats" aria-selected="false" tabindex="-1" data-i18n="stats.heading">Statistics</button>
           <button type="button" role="tab" id="profile-tab-badges" aria-controls="profile-badges" aria-selected="false" tabindex="-1" data-i18n="profile.tab.badges">Badges</button>
           <button type="button" role="tab" id="profile-tab-locker" aria-controls="profile-locker" aria-selected="false" tabindex="-1" data-i18n="locker.tab">Footlocker</button>
+          <button type="button" role="tab" id="profile-tab-messages" aria-controls="profile-messages" aria-selected="false" tabindex="-1" data-i18n="inbox.tab">Messages</button>
           <button type="button" role="tab" id="profile-tab-account" aria-controls="profile-account" aria-selected="false" tabindex="-1" data-i18n="auth.messageHeading">Account</button>
         </div>
         <div class="holo-page" id="profile-page" role="tabpanel" aria-labelledby="profile-tab-pilot">
@@ -981,6 +982,13 @@
             </ul>
           </div>
         </div>
+        <div class="holo-page" id="profile-messages" role="tabpanel" aria-labelledby="profile-tab-messages" hidden>
+          <div class="holo-body">
+            <p class="holo-note" id="profile-messages-empty" data-i18n="inbox.empty">No messages yet.</p>
+            <ul class="holo-list" id="profile-messages-list"></ul>
+            <p class="form-error" id="profile-messages-error" role="alert"></p>
+          </div>
+        </div>
         <div class="holo-page" id="profile-account" role="tabpanel" aria-labelledby="profile-tab-account" hidden>
           <div class="holo-body">
           <button type="button" class="holo-go" data-step="password-page"><span data-i18n="profile.passwordHeading">Change password</span></button>
@@ -1086,6 +1094,7 @@
             <button type="button" role="tab" id="staff-tab-scores" aria-controls="staff-scores-page" aria-selected="false" tabindex="-1" data-i18n="staff.tab.scores">Scores</button>
             <button type="button" role="tab" id="staff-tab-beta" aria-controls="staff-beta-page" aria-selected="false" tabindex="-1" data-admin data-i18n="staff.tab.beta">Applications</button>
             <button type="button" role="tab" id="staff-tab-feedback" aria-controls="staff-feedback-page" aria-selected="false" tabindex="-1" data-admin data-i18n="staff.tab.feedback">Feedback</button>
+            <button type="button" role="tab" id="staff-tab-messages" aria-controls="staff-messages-page" aria-selected="false" tabindex="-1" data-admin data-i18n="staff.tab.messages">Messages</button>
             <button type="button" role="tab" id="staff-tab-audit" aria-controls="staff-audit-page" aria-selected="false" tabindex="-1" data-admin data-i18n="staff.audit">Audit log</button>
             <button type="button" role="tab" id="staff-tab-tools" aria-controls="staff-tools" aria-selected="false" tabindex="-1" data-i18n="staff.tab.tools">Test tools</button>
             <button type="button" role="tab" id="staff-tab-security" aria-controls="staff-security" aria-selected="false" tabindex="-1" data-i18n="staff.tab.security">Security</button>
@@ -1231,12 +1240,104 @@
             <p id="staff-report-text"></p>
             <p id="staff-report-place"></p>
             <p class="holo-note" id="staff-report-device"></p>
+            <div id="staff-report-resolution">
+              <p class="holo-row">
+                <label for="staff-report-version" data-i18n="feedback.resolvedVersion">Resolved in version</label>
+                <input id="staff-report-version" name="version" type="text" maxlength="20" autocomplete="off">
+              </p>
+              <p class="holo-row">
+                <label for="staff-report-deployed-at" data-i18n="feedback.deployedAt">Deployed at (optional)</label>
+                <input id="staff-report-deployed-at" name="deployedAt" type="datetime-local">
+              </p>
+            </div>
             <p class="form-error" id="staff-report-error" role="alert"></p>
           </div>
           <div class="holo-foot">
             <button type="button" class="holo-button" data-back="staff-feedback-page" data-i18n="holo.back">Back</button>
             <button type="button" class="holo-button is-main" id="staff-report-mark" data-i18n="feedback.finish">Mark as finished</button>
           </div>
+        </div>
+        <div class="holo-page" id="staff-messages-page" role="tabpanel" aria-labelledby="staff-tab-messages" data-title="staff.tab.messages" hidden>
+          <div class="holo-body">
+            <ul class="holo-list" id="staff-messages-rows"></ul>
+            <p class="form-error" id="staff-messages-error" role="alert"></p>
+          </div>
+          <div class="holo-foot">
+            <button type="button" class="holo-button is-main" id="staff-announce-open" data-step="staff-announce-page" data-i18n="messages.new">New announcement</button>
+            <div class="holo-pager" data-list="staff-messages-rows" data-entries="li">
+              <button type="button" class="holo-button holo-turn" data-turn="previous" aria-label="Previous page" data-i18n-label="holo.previous"></button>
+              <span class="holo-count" role="status"></span>
+              <button type="button" class="holo-button holo-turn" data-turn="next" aria-label="Next page" data-i18n-label="holo.next"></button>
+            </div>
+          </div>
+        </div>
+        <div class="holo-page" id="staff-announce-page" role="group" aria-labelledby="staff-announce-title" data-of="staff-tab-messages" data-title="messages.new" hidden>
+          <form class="holo-form" id="staff-announce-form">
+          <div class="holo-body">
+            <h3 id="staff-announce-title" data-i18n="messages.new">New announcement</h3>
+            <div id="staff-announce-text">
+              <p class="holo-row">
+                <label for="staff-msg-title-en" data-i18n="messages.titleEn">Title (English)</label>
+                <input id="staff-msg-title-en" name="titleEn" type="text" required maxlength="80" autocomplete="off">
+              </p>
+              <p class="holo-row">
+                <label for="staff-msg-body-en" data-i18n="messages.bodyEn">Message (English)</label>
+                <textarea id="staff-msg-body-en" name="bodyEn" rows="2" required maxlength="1000"></textarea>
+              </p>
+              <p class="holo-row">
+                <label for="staff-msg-title-hr" data-i18n="messages.titleHr">Title (Croatian, optional)</label>
+                <input id="staff-msg-title-hr" name="titleHr" type="text" maxlength="80" autocomplete="off">
+              </p>
+              <p class="holo-row">
+                <label for="staff-msg-body-hr" data-i18n="messages.bodyHr">Message (Croatian, optional)</label>
+                <textarea id="staff-msg-body-hr" name="bodyHr" rows="2" maxlength="1000"></textarea>
+              </p>
+            </div>
+            <div id="staff-announce-target" hidden>
+              <fieldset class="holo-group">
+                <legend data-i18n="messages.roles">Audience (leave empty for everyone)</legend>
+                <p class="holo-choices">
+                  <label><input id="staff-msg-role-player" type="checkbox"> <span data-i18n="staff.rolePlayer">Player</span></label>
+                  <label><input id="staff-msg-role-tester" type="checkbox"> <span data-i18n="auth.role.tester">Beta Tester</span></label>
+                  <label><input id="staff-msg-role-moderator" type="checkbox"> <span data-i18n="auth.tier.moderator">Moderator</span></label>
+                  <label><input id="staff-msg-role-admin" type="checkbox"> <span data-i18n="auth.tier.admin">Admin</span></label>
+                </p>
+              </fieldset>
+              <fieldset class="holo-group">
+                <legend data-i18n="messages.ranks">Ranks (leave empty for all ranks)</legend>
+                <p class="holo-choices">
+                  <label><input id="staff-msg-rank-pilot" type="checkbox"> <span data-i18n="rank.pilot">Pilot</span></label>
+                  <label><input id="staff-msg-rank-ace" type="checkbox"> <span data-i18n="rank.ace">Ace</span></label>
+                  <label><input id="staff-msg-rank-elite" type="checkbox"> <span data-i18n="rank.elite">Elite Ace</span></label>
+                  <label><input id="staff-msg-rank-veteran" type="checkbox"> <span data-i18n="rank.veteran">Veteran</span></label>
+                </p>
+              </fieldset>
+              <p class="holo-row">
+                <label for="staff-msg-match-any" data-i18n="messages.matchAny">Match either selected role or rank</label>
+                <input id="staff-msg-match-any" name="matchAny" type="checkbox">
+              </p>
+              <p class="holo-row">
+                <label for="staff-msg-pinned" data-i18n="messages.pinned">Pin on start screen until dismissed</label>
+                <input id="staff-msg-pinned" name="pinned" type="checkbox">
+              </p>
+              <p class="holo-row">
+                <label for="staff-msg-publish-at" data-i18n="messages.publishAt">Publish at (optional)</label>
+                <input id="staff-msg-publish-at" name="publishAt" type="datetime-local">
+              </p>
+              <p class="holo-row">
+                <label for="staff-msg-expires" data-i18n="messages.expires">Expires after (days, optional)</label>
+                <input id="staff-msg-expires" name="expiresInDays" type="number" min="1" max="365">
+              </p>
+            </div>
+            <p class="form-error" id="staff-announce-error" role="alert"></p>
+          </div>
+          <div class="holo-foot">
+            <button type="button" class="holo-button" id="staff-announce-back" data-back="staff-messages-page" data-i18n="holo.back">Back</button>
+            <button type="button" class="holo-button" id="staff-announce-prev" data-i18n="holo.back" hidden>Back</button>
+            <button type="button" class="holo-button is-main" id="staff-announce-next" data-i18n="messages.nextAudience">Audience and schedule</button>
+            <button type="submit" class="holo-button is-main" id="staff-announce-submit" data-i18n="messages.post" hidden>Post announcement</button>
+          </div>
+          </form>
         </div>
         <div class="holo-page" id="staff-audit-page" role="tabpanel" aria-labelledby="staff-tab-audit" hidden>
           <div class="holo-body">
@@ -1320,6 +1421,7 @@
               <button type="button" class="holo-button" id="staff-profile-full" data-admin data-i18n="staff.viewFull">View full profile</button>
               <button type="button" class="holo-button" id="staff-rank-open" data-step="staff-rank-page" data-i18n="staff.rank">Rank</button>
               <button type="button" class="holo-button" id="staff-gift-open" data-step="staff-gift-page" data-admin data-i18n="staff.gift">Gift a token</button>
+              <button type="button" class="holo-button" id="staff-dm-open" data-step="staff-dm-page" data-admin data-i18n="staff.messagePlayer">Message player</button>
               <button type="button" class="holo-button" id="staff-role-open" data-step="staff-role-page" data-admin data-i18n="staff.role">Role</button>
               <button type="button" class="holo-button is-danger" id="staff-ban" data-step="staff-ban-page" data-i18n="staff.ban">Ban</button>
               <button type="button" class="holo-button" id="staff-unban" data-i18n="staff.unban">Lift ban</button>
@@ -1376,6 +1478,34 @@
           <div class="holo-foot">
             <button type="button" class="holo-button" data-back="staff-detail" data-i18n="holo.back">Back</button>
           </div>
+        </div>
+        <div class="holo-page" id="staff-dm-page" role="group" aria-labelledby="staff-dm-title" data-of="staff-tab-players" data-title="staff.messagePlayer" hidden>
+          <form class="holo-form" id="staff-dm-form">
+          <div class="holo-body">
+            <h3 id="staff-dm-title">Message</h3>
+            <p class="holo-row">
+              <label for="staff-dm-title-en" data-i18n="messages.titleEn">Title (English)</label>
+              <input id="staff-dm-title-en" name="titleEn" type="text" required maxlength="80" autocomplete="off">
+            </p>
+            <p class="holo-row">
+              <label for="staff-dm-body-en" data-i18n="messages.bodyEn">Message (English)</label>
+              <textarea id="staff-dm-body-en" name="bodyEn" rows="3" required maxlength="1000"></textarea>
+            </p>
+            <p class="holo-row">
+              <label for="staff-dm-title-hr" data-i18n="messages.titleHr">Title (Croatian, optional)</label>
+              <input id="staff-dm-title-hr" name="titleHr" type="text" maxlength="80" autocomplete="off">
+            </p>
+            <p class="holo-row">
+              <label for="staff-dm-body-hr" data-i18n="messages.bodyHr">Message (Croatian, optional)</label>
+              <textarea id="staff-dm-body-hr" name="bodyHr" rows="3" maxlength="1000"></textarea>
+            </p>
+            <p class="form-error" id="staff-dm-error" role="alert"></p>
+          </div>
+          <div class="holo-foot">
+            <button type="button" class="holo-button" data-back="staff-detail" data-i18n="holo.back">Back</button>
+            <button type="submit" class="holo-button is-main" data-i18n="messages.send">Send message</button>
+          </div>
+          </form>
         </div>
         <div class="holo-page" id="staff-rank-page" role="group" aria-labelledby="staff-title" data-of="staff-tab-players" data-title="staff.rank" hidden>
           <form class="holo-form" id="staff-rank-form">

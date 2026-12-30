@@ -9,6 +9,7 @@ import { getBoard } from './routes/get-board.ts';
 import * as difficulty from './routes/difficulty.ts';
 import * as gameSetup from './routes/game-setup.ts';
 import * as mfa from './routes/mfa.ts';
+import * as messages from './routes/messages.ts';
 import * as pilot from './routes/pilot.ts';
 import * as profile from './routes/profile.ts';
 import * as progress from './routes/progress.ts';
@@ -122,6 +123,11 @@ const ACCOUNT_ROUTES: readonly AccountRoute[] = [
   accountRoute('GET', '/admin/difficulty', difficulty.listDifficulty),
   accountRoute('POST', '/admin/difficulty', difficulty.postDifficulty),
   accountRoute('POST', '/admin/difficulty/([0-9]{1,15})/restore', difficulty.postRestore),
+  accountRoute('GET', '/me/messages', messages.getInbox),
+  accountRoute('POST', `/me/messages/(${UUID})/read`, messages.readMessage),
+  accountRoute('GET', '/admin/messages', messages.getStaffMessages),
+  accountRoute('POST', '/admin/messages', messages.postMessage),
+  accountRoute('POST', `/admin/messages/(${UUID})/archive`, messages.postArchiveMessage),
 ];
 
 function matchAccountRoute(method: string, path: string): { route: AccountRoute; params: string[] } | null {

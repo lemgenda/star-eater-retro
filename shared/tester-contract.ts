@@ -60,7 +60,13 @@ export type ReportListing = z.infer<typeof reportListSchema>;
 export type ReportStatus = (typeof REPORT_STATUSES)[number];
 
 /** POST /admin/reports/:id */
-export const reportStatusSchema = z.object({ status: z.enum(REPORT_STATUSES) });
+export const reportStatusSchema = z.object({
+  status: z.enum(REPORT_STATUSES),
+  /** Game version that resolved the report (used for the reporter's inbox message). */
+  version: z.string().trim().min(1).max(20).optional(),
+  /** Deployment time in UTC epoch ms (defaults to now on the Worker). */
+  deployedAt: z.int().nonnegative().optional(),
+});
 
 export interface SurveyQuestion {
   readonly id: string;

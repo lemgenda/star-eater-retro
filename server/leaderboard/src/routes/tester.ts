@@ -24,6 +24,7 @@ import {
   setReportStatus,
 } from '../accounts/tester-feedback.ts';
 import { audit } from '../accounts/audit.ts';
+import { createMessage, recipientExists } from '../accounts/messages.ts';
 import { endTest, setUploads, testerTeam } from '../accounts/tester-team.ts';
 import type { UserRow } from '../accounts/users.ts';
 import { HttpError, json } from '../services/http.ts';
@@ -81,11 +82,48 @@ export async function getReports(ctx: AuthContext): Promise<Response> {
   return json(await listReports(ctx.deps.db, status));
 }
 
-/** POST /admin/reports/:id: done, or open again. */
+function formatUtcStamp(ms: number): string {
+  const iso = new Date(ms).toISOString();
+  return `${iso.slice(0, 10)} ${iso.slice(11, 16)} UTC`;
+}
+
+/** POST /admin/reports/:id: done, or open again. Sends an inbox note when resolved. */
 export async function markReport(ctx: AuthContext): Promise<Response> {
-  await requireStaff(ctx, 'manageUsers');
-  const { status } = await parse(ctx.request, reportStatusSchema);
-  if (!(await setReportStatus(ctx.deps.db, ctx.params[0] ?? '', status))) throw new HttpError(404, 'notFound', 'No such report');
+  const actor = await requireStaff(ctx, 'manageUsers');
+  const { status, version, deployedAt } = await parse(ctx.request, reportStatusSchema);
+  const reportId = ctx.params[0] ?? '';
+  const updated = await setReportStatus(ctx.deps.db, reportId, status);
+  if (updated === null) throw new HttpError(404, 'notFound', 'No such report');
+  if (status === 'done' && updated.previousStatus === 'open' && (await recipientExists(ctx.deps.db, updated.userId))) {
+    const now = ctx.deps.now();
+    const stamp = formatUtcStamp(deployedAt ?? now);
+    const excerpt = updated.text.length > 80 ? `${updated.text.slice(0, 77).trimEnd()}...` : updated.text;
+    const messageId = ctx.deps.uuid();
+    const bodyEn =
+      version !== undefined
+        ? `Your report ("${excerpt}") was resolved in game version ${version}, deployed at ${stamp}. Thank you for testing Star Eater Retro.`
+        : `Your report ("${excerpt}") was resolved at ${stamp}. Thank you for testing Star Eater Retro.`;
+    const bodyHr =
+      version !== undefined
+        ? `Vaša prijava ("${excerpt}") riješena je u verziji igre ${version}, objavljenoj ${stamp}. Hvala na testiranju igre Star Eater Retro.`
+        : `Vaša prijava ("${excerpt}") riješena je ${stamp}. Hvala na testiranju igre Star Eater Retro.`;
+    await createMessage(
+      ctx.deps.db,
+      messageId,
+      actor.user.id,
+      {
+        kind: 'direct',
+        recipientId: updated.userId,
+        titleEn: 'Feedback report resolved',
+        bodyEn,
+        titleHr: 'Prijava problema je riješena',
+        bodyHr,
+        pinned: false,
+      },
+      now,
+    );
+    await audit(ctx.deps.db, actor.user.id, 'message-sent', updated.userId, now, { messageId, reportId });
+  }
   return json({ ok: true });
 }
 

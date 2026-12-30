@@ -938,6 +938,38 @@ entry, like the Survival evolution.
 - Deleted by the daily cleanup: unconfirmed applications after 24 hours,
   rejected ones after 30 days, those on the waiting list after 182 days.
   Withdrawing deletes at once and ends the role.
+
+### 15.12 Announcements and player inbox (v0.136.0)
+
+- Migration `0027_messages.sql` adds `messages` and `message_reads`. Shared
+  schemas and targeting rules live in `shared/messages-contract.ts`.
+- Admins post announcements from Staff tools (`#staff-tab-messages`,
+  `POST /admin/messages`) targeting roles (`ROLES`), ranks (`GIVEN_RANKS`), or
+  both (`targetMatch`: `'all'` for AND, `'any'` for OR), with optional Croatian
+  text (defaults to English), `pinned` startup display, optional scheduled
+  `publishAt` (hidden until `publish_at <= now`), and optional expiry in days
+  (1 to 365, measured from `publishAt` when set in the future). Admins list
+  messages with read counts (`GET /admin/messages`) and archive them
+  (`POST /admin/messages/:id/archive`).
+- `.github/workflows/daily-beta-report.yml` runs at `00:05 UTC` daily (and via
+  `workflow_dispatch`). `scripts/daily-beta-report.ts` extracts the previous UTC
+  day's `[FEAT]` and `[PATHOLOGY-...]` changelog entries (falling back to `git`
+  commit subjects), generates a deterministic UUID, and writes an idempotent
+  `INSERT OR IGNORE` SQL file executed with `wrangler d1 execute` targeting
+  `["tester"]`.
+- Admins send direct messages from a player's detail page (`#staff-dm-open`,
+  `POST /admin/messages` with `kind: 'direct'`). Marking an open feedback report
+  as finished (`POST /admin/reports/:id` with `status: 'done'`) also sends the
+  reporter a direct inbox message naming the resolving game `version` and
+  deployment timestamp (`deployedAt`, defaulting to now).
+- Signed-in players with the `profile` right read their inbox in Profile
+  (`#profile-tab-messages`, `GET /me/messages`) and mark items read
+  (`POST /me/messages/:id/read`). The newest unread pinned announcement is
+  shown once on startup and marked read when dismissed.
+- Data export (`GET /me/export`) includes `directMessages` and `messageReads`.
+  Account deletion removes `message_reads` and direct messages sent to the
+  account; the daily purge clears `messages.created_by`.
+- Audit actions: `announcement-created`, `message-sent`, `message-archived`.
 - Every account has a sign for its role beside the rank
   (`js/modules/ui/pilot-tag.ts`). The record holder shows it only with a public
   profile. The achievement `testPilot` stays when the test ends.

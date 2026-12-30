@@ -23,6 +23,7 @@ import { standingName } from './standing-name.ts';
 import { StaffBetaView } from './staff-beta-view.ts';
 import { StaffFeedbackView } from './staff-feedback-view.ts';
 import { StaffGiftView, tokenName } from './staff-gift-view.ts';
+import { StaffMessagesView } from './staff-messages-view.ts';
 import { StaffProfileView } from './staff-profile-view.ts';
 import { StaffMfaView } from './staff-mfa-view.ts';
 import { detach } from '../core/detach.ts';
@@ -44,9 +45,11 @@ export class StaffPanel {
   readonly #pages = new HoloPages(this.dialog, (tab) => {
     if (tab.id === 'staff-tab-beta') this.#beta.load();
     if (tab.id === 'staff-tab-feedback') this.#feedback.load();
+    if (tab.id === 'staff-tab-messages') this.#messages.load();
   });
   readonly #beta: StaffBetaView;
   readonly #feedback: StaffFeedbackView;
+  readonly #messages: StaffMessagesView;
   readonly #security = byId('staff-tab-security', HTMLButtonElement);
   #current: StaffUserDetail | null = null;
   #isAdmin = false;
@@ -67,6 +70,12 @@ export class StaffPanel {
     });
     this.#feedback = new StaffFeedbackView(api, this.#pages, (errorId, action) => {
       detach(this.#guard(errorId, action), 'staff.actionRejected');
+    });
+    this.#messages = new StaffMessagesView(api, this.#pages, (errorId, action) => {
+      detach(this.#guard(errorId, action), 'staff.actionRejected');
+    }, () => ({ id: this.#id(), nickname: this.#current?.nickname ?? '' }));
+    byId('staff-dm-open', HTMLButtonElement).addEventListener('click', () => {
+      if (this.#current !== null) this.#messages.prepareDirect();
     });
     new StaffProfileView(api, this.#pages, (errorId, action) => {
       detach(this.#guard(errorId, action), 'staff.actionRejected');
@@ -161,6 +170,7 @@ export class StaffPanel {
   /** No player is open. */
   #forget(): void {
     this.#current = null;
+    byId('staff-dm-open', HTMLButtonElement).hidden = true;
     byId('staff-scores', HTMLUListElement).replaceChildren();
     byId('staff-scores-title', HTMLElement).hidden = true;
     byId('staff-scores-none', HTMLElement).hidden = false;
@@ -229,6 +239,7 @@ export class StaffPanel {
     );
     byId('staff-profile-open', HTMLButtonElement).hidden = detail.nickname === null || detail.status === 'deleted';
     byId('staff-profile-full', HTMLButtonElement).hidden = !this.#isAdmin || detail.status === 'deleted';
+    byId('staff-dm-open', HTMLButtonElement).hidden = !this.#isAdmin || detail.status === 'deleted';
     byId('staff-ban', HTMLButtonElement).hidden = detail.status !== 'active';
     byId('staff-unban', HTMLButtonElement).hidden = detail.status !== 'banned';
     byId('staff-rank-open', HTMLButtonElement).hidden = detail.status !== 'active';

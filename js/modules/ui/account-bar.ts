@@ -8,11 +8,14 @@ import type { Locale } from '../../../shared/locales.ts';
 import type { VisualStyleId } from '../../../shared/visual-styles.ts';
 import { AccountsApi } from '../accounts/accounts-api.ts';
 import { AccountsError, type ApiTransport } from '../accounts/api-transport.ts';
+import { MessagesApi } from '../accounts/messages-api.ts';
 import { takeAuthLink } from '../accounts/auth-link.ts';
+import { messageText } from '../../../shared/messages-contract.ts';
 import { errorContext, logger } from '../core/logger.ts';
 import { AuthDialogs } from './auth-dialogs.ts';
 import { byId, setText } from './dom.ts';
 import { ProfileDialog } from './profile-dialog.ts';
+import { ProfileInboxView } from './profile-inbox-view.ts';
 import { getLocale, t } from './i18n.ts';
 import { standingName } from './standing-name.ts';
 import type { ModalController } from './modal-controller.ts';
@@ -42,6 +45,7 @@ export class AccountBar {
   readonly #onProfile: (profile: Profile | null) => void;
   readonly #dialogs: AuthDialogs;
   readonly #profile: ProfileDialog;
+  readonly #inbox: ProfileInboxView;
   #me: Me | null = null;
   #loaded: Profile | null = null;
   /** The language of the account's emails; null while no profile is loaded. */
@@ -74,6 +78,7 @@ export class AccountBar {
     this.#modals = modals;
     this.#pictures = look.pictures;
     const stats = new StatsPanel(new StatsApi(this.#api.transport));
+    this.#inbox = new ProfileInboxView(new MessagesApi(this.#api.transport));
     this.#dialogs = new AuthDialogs({
       api: this.#api,
       modals,
@@ -104,6 +109,7 @@ export class AccountBar {
       },
       onOpened: () => {
         detach(stats.load(), 'stats.loadRejected');
+        detach(this.#inbox.load(), 'inbox.loadRejected');
       },
       onProfile: this.#onProfile,
       onPilotToken,
@@ -185,7 +191,24 @@ export class AccountBar {
     }
     this.render();
     if (link !== null) await this.#dialogs.handleLink(link);
-    detach(this.#welcomeTester(), 'accounts.testerNoticeRejected');
+    detach(this.#showNotices(), 'accounts.noticesRejected');
+  }
+
+  /** Show the beta-tester welcome first, then the newest unread pinned announcement. */
+  async #showNotices(): Promise<void> {
+    await this.#welcomeTester();
+    await this.#showPinnedAnnouncement();
+  }
+
+  /** Show the newest unread pinned announcement once, marking it read when dismissed. */
+  async #showPinnedAnnouncement(): Promise<void> {
+    if (this.#me?.rights.includes('profile') !== true) return;
+    await this.#inbox.load();
+    const pinned = this.#inbox.nextPinned();
+    if (pinned === null) return;
+    const { title, body } = messageText(pinned, getLocale());
+    await this.#dialogs.showMessage(`${title}\n\n${body}`);
+    await this.#inbox.markRead(pinned.id);
   }
 
   /** Tell a player once that the account became a beta tester. */
@@ -211,10 +234,13 @@ export class AccountBar {
     this.#signOut.hidden = me === null;
     this.#profileButton.hidden = me === null;
     this.#staffButton.hidden = me?.rights.includes('moderate') !== true;
+    this.#inbox.syncLabels();
+    if (me === null) this.#inbox.reset();
     if (me !== this.#notified) {
       this.#notified = me;
       this.#onChange(me);
       detach(this.#loadProfile(me), 'accounts.profileRejected');
+      if (me?.rights.includes('profile') === true) detach(this.#inbox.load(), 'inbox.loadRejected');
     }
   }
 
