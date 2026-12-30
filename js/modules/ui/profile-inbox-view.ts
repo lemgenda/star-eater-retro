@@ -12,6 +12,7 @@ import { authErrorText } from './auth-dialogs.ts';
 import { dateText } from './dates.ts';
 import { byId, make, setText } from './dom.ts';
 import { getLocale, t } from './i18n.ts';
+import { formatMessageBody } from './message-format.ts';
 
 export class ProfileInboxView {
   readonly #api: MessagesApi;
@@ -113,7 +114,9 @@ export class ProfileInboxView {
         const metaParts = [t(`inbox.kind.${msg.kind}`), dateText(msg.createdAt)];
         if (msg.pinned) metaParts.push(t('inbox.pinned'));
         if (!msg.read) metaParts.push(t('inbox.unread'));
-        head.append(make('h3', title), make('p', metaParts.join(' - '), 'holo-note'), make('p', body));
+        const bodyNode = make('div', undefined, 'message-body');
+        bodyNode.append(...formatMessageBody(body));
+        head.append(make('h3', title), make('p', metaParts.join(' - '), 'holo-note'), bodyNode);
         item.append(head);
         if (!msg.read) {
           const button = make('button', t('inbox.markRead'), 'holo-button');

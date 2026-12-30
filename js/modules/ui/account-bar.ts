@@ -207,7 +207,7 @@ export class AccountBar {
     const pinned = this.#inbox.nextPinned();
     if (pinned === null) return;
     const { title, body } = messageText(pinned, getLocale());
-    await this.#dialogs.showMessage(`${title}\n\n${body}`);
+    await this.#dialogs.showAnnouncement(title, body);
     await this.#inbox.markRead(pinned.id);
   }
 
