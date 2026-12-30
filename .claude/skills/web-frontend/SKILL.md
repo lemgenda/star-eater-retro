@@ -16,56 +16,6 @@ description: >
 
 # Web Frontend Standards (HTML / CSS / JavaScript)
 
-## Project Profile: Star Eater Retro
-
-How this skill maps onto this repository. Where the profile and a generic
-section below differ, the profile describes the project; a "known gap" is
-a place where the project does not yet meet the rule and must be closed,
-not copied.
-
-- **Language and build.** Sources are TypeScript (`.ts`), bundled by Vite.
-  Read `js/above-the-fold.js` and `js/main.js` below as
-  `js/above-the-fold.ts` (boot, intro dialog, crash reporter) and
-  `js/main.ts` (lazy-loaded orchestrator). Vite resolves imports, so there
-  is no import map (Section 3.1). "ES2026" means the newest syntax the
-  pinned `typescript` and the `target` in `tsconfig.json` accept.
-- **Pages.** `index.html` (the game), `manual.html`, `legal.html` and
-  `src/docs/game-spec.html`, each with a Croatian `-hr` twin; all are Vite
-  inputs through `PAGES` in `tooling/pages.ts`. The game draws on a
-  `<canvas>`; the HUD, dialogs and touch controls are HTML.
-- **Folders** follow Section 2: `css/components/<component>.css`,
-  `js/modules/<area>/<module>.ts`, `assets/{fonts,images,audio}`. There is
-  no `video/` and no gallery.
-- **Fonts.** The pixel face Press Start 2P (OFL, licence in
-  `assets/fonts/`): latin and latin-ext WOFF2 subsets, a TTF fallback, and
-  the metric-matched `Press Start 2P Fallback`, all in
-  `css/above-the-fold.css`. The Modern and Futuristic styles use Exo 2
-  (OFL, latin and latin-ext WOFF2, weights 400 and 700) from
-  `css/components/font-exo-2.css`. Pages take the face from
-  `--font-ui`; the readable-font setting swaps dialog text to the system
-  face in `--font-readable`.
-- **Icons.** Font Awesome Free SVGs (an Iconify-catalogued set), stored in
-  `assets/images/branding/hud-*.svg`.
-- **Audio.** No sound files: effects are computed from the recipes of
-  `data/sounds.json` by `js/modules/audio/sfx/chip-synth.ts`, and music is
-  synthesised at run time.
-- **Not used here:** video (Section 8.4), galleries, LaTeX on the site
-  (Section 10), frameworks. Apply those sections only if they are added.
-- **Logging.** Shipped code never calls `console` except through the
-  structured logger (`js/modules/core/logger.ts`).
-- **Gates.** `npm run validate:all` runs the validators of Section 14:
-  tsc, ESLint, knip, stylelint, html-validate, Vitest with axe and a text
-  hygiene scan, coverage, the build, the W3C Nu checker on every built
-  page and stylesheet, and a Chromium run for runtime errors and broken
-  links (`full-project-validation` skill).
-
-Known gaps against this skill:
-
-- HUD icons and the logo are `<img src="....svg">` files, not inline SVG
-  or a sprite (Section 8.3).
-- `assets/images/branding/logo.svg` has no dark-mode variant and no
-  `currentColor` fallback (Section 8.2).
-
 Apply these rules to every web page, component, stylesheet, or script from the
 first version onward. This skill covers implementation. It does not replace the
 adjacent skills:
@@ -105,10 +55,10 @@ Phosphor, Tabler, Material, Font Awesome and others).
 
 - No inline diagnostic suppression. Do not use `eslint-disable`, `@ts-ignore`,
 `// @ts-nocheck`, `/* stylelint-disable */`, `<!-- htmlhint-disable -->`, or any
-equivalent. Fix the root cause (see `.claude/rules/error-handling.md`).
+equivalent. Fix the root cause (see the workspace `error-handling` rule).
 
 - No absolute paths in HTML, CSS, JS, or config. Use relative URLs (`./`, `../`)
-or framework-relative paths (see `.claude/rules/path-governance.md`).
+or framework-relative paths (see the workspace `path-governance` rule).
 
 - **No emojis anywhere on the website.** This is absolute and covers: visible
 body content, headings, navigation labels, button text, link text, alt text,
@@ -919,10 +869,10 @@ child theme if modifying a parent.
 
 ## 16. What This Skill Does Not Cover
 
-- **SEO**: `.claude/skills/seo/SKILL.md`.
+- **SEO**: the `seo` skill.
 
-- **Accessibility**: `.claude/skills/wcag-aa/SKILL.md` (mandatory) and
-`.claude/skills/wcag-aaa/SKILL.md` (extended).
+- **Accessibility**: the `wcag-aa` skill (mandatory) and
+the `wcag-aaa` skill (extended).
 
 - **Server configuration** (TLS, headers, CDN, WAF): deployment documentation.
 

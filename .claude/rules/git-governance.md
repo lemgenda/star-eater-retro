@@ -69,16 +69,22 @@ claude/<short-kebab-task>`) and confirm the switch before writing.
 - Never create a branch, tag, or ref named `main`, `refs/heads/main`, or any
 name that would resolve to the protected branch.
 
+## Post-Merge Cleanup
+
+- Once a pull request merges into `main`, delete its merged local feature
+  branch (`git branch -d <branch>`) and remove any temporary worktree
+  created for it (`git worktree remove <path>` and `git worktree prune`).
+- Keep unmerged WIP branches untouched until explicitly requested by the
+  owner.
+
 ## Enforcement
 
-The `PreToolUse` hook in `.claude/settings.json` enforces this policy on
-every Bash call. It runs `.claude/hooks/guard_git.py` through
-`.claude/hooks/run-python.sh`, which picks the project `.venv` (Windows or
-POSIX layout), then `python3`, then `python`; with no Python 3.9+ it
-denies the call with a reason instead of letting it through unchecked.
-The guard reads the current branch and the command line and denies any
-operation that would mutate `main`. The hook is defense in depth; the
-invariants above bind whether or not it runs.
+The `PreToolUse` hook (`guard_git.py`, wired via `.claude/settings.json`
+or `.agents/hooks.json`) checks every shell command against the current
+branch and denies any operation that would mutate `main`. Repositories
+with `.githooks/pre-push` also enforce pre-push validation checks.
+The hook is defense in depth; these invariants bind whether or not it
+runs.
 
 ## Human Ownership
 

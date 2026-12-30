@@ -1,6 +1,6 @@
 """PreToolUse hook: deny Git writes that target the main branch.
 
-Enforces .claude/rules/git-governance.md under the Claude Code hook protocol.
+Enforces git-governance.md under Claude Code and Antigravity hook protocols.
 Feature-branch work is permitted; main is write-protected.
 """
 
@@ -58,7 +58,7 @@ _RECREATE_MAIN = re.compile(
 
 _DENY_REASON = (
     "The main branch is write-protected. Feature-branch writes are permitted; "
-    "promotion of work to main is a human action (.claude/rules/git-governance.md)."
+    "promotion of work to main is a human action (git-governance.md)."
 )
 
 

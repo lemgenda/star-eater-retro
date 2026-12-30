@@ -40,6 +40,48 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.137.1] - 2026-12-31
+
+#### Features & Architecture (v0.137.1)
+
+- **[FEAT] Agent & Build: Pre-Push Audit, Typecheck, and Markdown Gate**
+  (`.githooks/pre-push`, `.claude/rules/validation.md`)
+  - **Mechanism**: adds a shell `pre-push` hook running `npm audit`,
+    `npm run typecheck`, and `npm run lint:md` before every push, enabled with
+    `git config core.hooksPath .githooks`. Updates `.claude/rules/validation.md`
+    to require running every gate of `validate:all` locally before opening or
+    updating a pull request (running `npm audit` outside a network-less sandbox
+    when needed).
+  - **Control Planes**: `.githooks/pre-push`, `git push`.
+  - **Invariants & Config**: hook exits non-zero on any audit, typecheck, or
+    markdownlint error (`set -e`).
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Agent: Shared Skills/Rules SSOT Sync and Frontend Profile Extraction**
+  (`.claude/rules/frontend-profile.md`, `.claude/rules/git-governance.md`,
+  `.claude/hooks/guard_git.py`,
+  `.claude/skills/{web-frontend,seo,wcag-aa,wcag-aaa,changelog-architect}/SKILL.md`,
+  `CLAUDE.md`)
+  - **Mechanism**: extracted the four Star Eater Retro project profiles out of
+    the shared frontend skills into `.claude/rules/frontend-profile.md` (scoped
+    with `paths:` front matter) and synced `git-governance.md`, `guard_git.py`,
+    and the five shared skills from the central workspace SSOT. Added a
+    `Post-Merge Cleanup` section to `git-governance.md`.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: zero absolute paths, zero emojis, LF endings, and
+    byte-for-byte parity checked by `sync-agents.ps1 -Check`.
+  - **Status**: `ACTIVE`
+
+#### Boundaries & Negative Constraints (v0.137.1)
+
+- **[BOUNDARY] Build: Pin `glob` Override to `15.0.20`**
+  (`package.json`, `package-lock.json`)
+  - **Limitation**: `html-validate@10.17.1` pulls `glob` transitively; the
+    previous override (`15.0.3`) triggered moderate advisory
+    `GHSA-ph72-6qx5-m2gq` (`glob >=10.4.0 <=15.0.4`).
+  - **Enforcement**: `overrides.glob` is pinned to `15.0.20`; `npm audit` runs
+    in `.githooks/pre-push` and `validate:all`.
+
 ### [v0.137.0] - 2026-12-31
 
 #### Features & Architecture (v0.137.0)
