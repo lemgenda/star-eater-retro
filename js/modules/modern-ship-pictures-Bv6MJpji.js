@@ -1,4 +1,4 @@
-import{$ as e,H as t,O as n,Q as r,ht as i,k as a,z as o}from"./main-CBUFwfd0.js";import{G as s}from"./beta-contract-DtcdMbKU.js";import{d as c,m as l,p as u,s as d,u as f}from"./locales-DKSWrAPZ.js";var p=`<?xml version="1.0" encoding="utf-8"?>
+import{$ as e,H as t,O as n,Q as r,ht as i,k as a,z as o}from"./main-CL9dK2PB.js";import{G as s}from"./beta-contract-DtcdMbKU.js";import{d as c,m as l,p as u,s as d,u as f}from"./locales-DKSWrAPZ.js";var p=`<?xml version="1.0" encoding="utf-8"?>
 <!-- Generator: Adobe Illustrator 19.0.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
 <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px"
 	 viewBox="0 0 300 300" style="enable-background:new 0 0 300 300;" xml:space="preserve">

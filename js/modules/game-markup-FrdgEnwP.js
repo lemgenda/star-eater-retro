@@ -1630,7 +1630,7 @@ import{n as e,r as t,s as n}from"./dom-BHE6tw9D.js";import{_ as r,v as i}from"./
       <form method="dialog" class="holo-main is-solo">
         <div class="holo-page">
           <div class="holo-body">
-            <p id="auth-message"></p>
+            <div id="auth-message" class="message-body"></div>
           </div>
           <div class="holo-foot">
             <button type="submit" class="holo-button is-main" autofocus data-i18n="auth.ok">OK</button>
