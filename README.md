@@ -40,6 +40,104 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.134.1] - 2026-12-30
+
+#### Balance & Gameplay (v0.134.1)
+
+- **[FEAT] Shorter Enemy Beam Reach and Duration** (`data/enemies.json`,
+  `docs/game-design-spec.md`, `tests/integration/adaptive-survival.test.ts`)
+  - Owner-approved adjustment from iPhone beta tester feedback: enemy beams on
+    both Beam Shooters and Destroyers now reach `300 px` (down from `400 px`),
+    with Beam Shooter `rangeBand` tuned to `180-250 px` (`180-240 px` for Pink)
+    so they still engage reliably.
+  - Active beam durations are shortened to Teal `1.4 s` (from `2.0 s`), Silver
+    `1.1 s` (from `1.5 s`), Blue `1.6 s` (from `2.5 s`), and Pink `1.9 s` (from
+    `3.0 s`), reducing Silver/Pink threat-derived Survival points from `40/55`
+    to `35/50`.
+
+#### Pathologies & Remediations (v0.134.1)
+
+- **[PATHOLOGY-NEW] iOS Safari Zoom and Selection Glitch During Touch Play**
+  (`css/components/touch-play.css`, `js/modules/input/touch-input.ts`,
+  `js/main.ts`)
+  - **Symptom / Recognition**: on an iPhone 17 Pro in Safari, rapid two-thumb
+    play zoomed the viewport toward the left or right controls and triggered
+    selection-like glitches until the tester rotated the phone to portrait and
+    back.
+  - **Root Cause**: `touch-action: none` and `user-select: none` covered only
+    the joystick zone and circular buttons, leaving the pillarbox margins, top
+    strip, and gaps between buttons open to Safari double-tap zoom, pinch-zoom,
+    and long-press selection.
+  - **Remediation**: applied `overscroll-behavior: none` on active touch play,
+    `touch-action: none` and `user-select: none` on
+    `body:not(:has(dialog[open]))`, `.topbar`, `.game`, `.arena`, and `.scene`
+    (avoiding CSS UI Level 4 `user-select: auto` staying `none` inside open
+    dialogs), and added `guardTouchPlay` to prevent `gesturestart`,
+    `gesturechange`, `touchmove`, `selectstart` (clearing any selection range),
+    `contextmenu`, and rapid double-tap or multi-touch `touchend` defaults
+    outside dialogs, controls, and the `.scene` skip overlay.
+  - **Verification**: `tests/dom/touch-input.test.ts` (`guardTouchPlay` suite).
+- **[PATHOLOGY-NEW] Headingless Sandbox Sections Triggered W3C Warnings**
+  (`sandbox/difficulty.html`, `sandbox/showroom.html`, `sandbox/sounds.html`)
+  - **Symptom / Recognition**: `npm run validate:w3c` exited 1 with 8 "Section
+    lacks heading" warnings on `<section class="sb-group" data-part="...">`.
+  - **Root Cause**: the 8 sandbox card containers used `<section>` without an
+    identifying heading element.
+  - **Remediation**: replaced those 8 `<section class="sb-group">` wrappers with
+    `<div class="sb-group">`.
+  - **Verification**: `npm run validate:html` and `npm run validate:w3c` exit 0
+    with zero errors and zero warnings.
+- **[PATHOLOGY-NEW] Hangar Test Ship Bar Overlapped Card Controls on Small Phones**
+  (`js/modules/ui/hangar-bubble.ts`, `js/modules/ui/hangar-bay.ts`,
+  `css/components/hangar-bay-drawn.css`)
+  - **Symptom / Recognition**: at `667 x 375` in all three styles, `#test-ship`
+    covered `#bay-card-previous` on `#bay-bubble`, and `.bay-colour` labels sat
+    close to their box edge in Modern and Retro.
+  - **Root Cause**: `#test-ship` stayed centered at `left: 50%` over the narrow
+    `#bay-window` regardless of which side `#bay-bubble` opened on.
+  - **Remediation**: `placeBubble` accepts `bar` (`#test-ship`), shifts it clear
+    of the open bubble (or pushes the bubble below it on ultra-narrow screens),
+    and restores centering when the bubble closes. `.hangar-bay .bay-colour`
+    uses `font-size: 11px` and `padding-inline: 2px` on short landscape screens.
+  - **Verification**: `tests/dom/hangar-bay.test.ts`, "shifts the test ship
+    bar clear of the open bubble on a narrow sideways phone and restores it
+    when closed", plus Playwright screenshots in EN and HR at `667 x 375`.
+- **[PATHOLOGY-NEW] Local Worktrees Broke Lint, Markdown, and Dev-Server Gates**
+  (`eslint.config.ts`, `package.json`, `vite.config.ts`)
+  - **Symptom / Recognition**: `npm run lint` hit a 4 GB V8 heap OOM,
+    `npm run lint:md` scanned 2,102 files with 59,999 errors, and
+    `npm run validate:browser` timed out waiting for `networkidle` on
+    `sandbox/starship-sandbox.html` when local `.claude/worktrees/` checkouts
+    existed.
+  - **Root Cause**: `.claude/worktrees/**` was not ignored by ESLint, the
+    `lint:md` glob, or Vite's dev-server dependency scanner and file watcher.
+  - **Remediation**: added `.claude/worktrees/**` to `eslint.config.ts` ignores,
+    excluded `#.claude/worktrees` from `lint:md` in `package.json`, scoped
+    `optimizeDeps.entries` to `['*.html', 'src/docs/*.html', 'sandbox/*.html']`,
+    and ignored `**/.claude/worktrees/**` in `server.watch.ignored` in
+    `vite.config.ts`.
+  - **Verification**: `npm run lint`, `npm run lint:md`, and
+    `npm run validate:browser` all exit 0 with zero errors and zero warnings.
+- **[PATHOLOGY-NEW] Training Bridge Subprocess Timed Out at 5 Seconds on Windows**
+  (`tests/unit/training-bridge.test.ts`)
+  - **Symptom / Recognition**: both tests failed with Vitest's 5,000 ms default
+    timeout (`5,215 ms` and `5,508 ms`).
+  - **Root Cause**: `spawnSync(process.execPath, [BRIDGE])` cold-starts Node 22
+    TypeScript stripping across the simulation graph in slightly over 5 s.
+  - **Remediation**: added an explicit `20_000` ms timeout to both `it(...)`
+    blocks, matching `tests/integration/simulation.test.ts`.
+  - **Verification**: `npx vitest run tests/unit/training-bridge.test.ts` passes
+    cleanly.
+
+#### Boundaries & Negative Constraints (v0.134.1)
+
+- **[BOUNDARY] Build: Pinned `minimatch` Override**
+  (`package.json`, `package-lock.json`)
+  - **Limitation**: transitive `minimatch` `11.0.12` triggers advisory
+    `GHSA-p9q2-3w37-w9wr` (`11.0.0 - 11.0.24`).
+  - **Enforcement**: `"overrides": { "minimatch": "11.0.31" }` pins the patched
+    version; `npm audit` reports 0 vulnerabilities.
+
 ### [v0.134.0] - 2026-12-29
 
 #### Features & Architecture (v0.134.0)

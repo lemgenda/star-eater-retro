@@ -72,11 +72,11 @@ describe('Survival that follows the player', () => {
 
   it('pays for a kill by its threat', () => {
     const table = Object.fromEntries(active.enemiesByIndex.map((e) => [e.id, threatPoints(active, e)]));
-    // Approved by the owner on 2026-12-28.
+    // Approved by the owner on 2026-12-28; beamShooter silver/pink updated with shorter beams (2026-12-30).
     expect(table).toEqual({
       'rammer.teal': 20, 'rammer.silver': 25, 'rammer.blue': 35, 'rammer.pink': 45,
       'shooter.teal': 20, 'shooter.silver': 30, 'shooter.blue': 40, 'shooter.pink': 60,
-      'beamShooter.teal': 30, 'beamShooter.silver': 40, 'beamShooter.blue': 45, 'beamShooter.pink': 55,
+      'beamShooter.teal': 30, 'beamShooter.silver': 35, 'beamShooter.blue': 45, 'beamShooter.pink': 50,
       'destroyer.teal': 35, 'destroyer.silver': 40, 'destroyer.blue': 50, 'destroyer.pink': 60,
     });
   });

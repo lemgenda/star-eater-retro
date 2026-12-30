@@ -63,10 +63,25 @@ times (before 5), level 6 15 (3), level 9 10 (2), level 14 4 (1). From about
 level 40 it loses within 13 s, so its flights say nothing about late levels. The
 test pilot is weaker than a player, so this is no proof that they are too hard.
 
+Re-flown on 2026-12-30 at v0.134.0 with the approved N1 to N5 numbers and the
+`v0.131.0` Ammo Storage carry-over (12 seeds each, 0.2 s delay, 3 sectors): a
+full ship cleared 3.00/3 at L76 (99 %), L100 (96 %) and L120 (86 %), 2.75/3 at
+L150 (55 %), 1.83/3 at L200 (16 %) and 0.75/3 at L300 (0 %). Campaign L1 to L15
+and the two-group levels cleared with 0 stuck flights (L7 and L11 12/12, L15
+10/12; 24-seed L3 15/24, L6 12/24, L9 11/24, L14 7/24). Three 30-minute
+invincible Survival runs (seeds 11, 22, 33) reached mean level 102.3 (68.4 s
+per sector).
+
 ## Not tested
 
 - Time per frame on a slow device.
-- All animations, and the HUD in every mode and size.
-- The sound on the live site, by ear.
 - Swiping between cards on a real phone.
 - Screen readers with a person.
+
+Stage S2 visual pass completed on 2026-12-30 at v0.134.1 with fresh per-style
+and touch Playwright contexts (76/76 checks, screenshots inspected): Retro pixel
+rendering, Modern flat SVG/CSS without HUD gradients, Futuristic WebP art,
+Campaign/Survival/Santa/LemNet HUDs across `667 x 375` to `2560 x 1440`,
+mini-boss reward card, hangar with real content, and tester `#test-ship` on
+phones. Fixed **V13** (the `#test-ship` bar overlapping `#bay-bubble` at
+`667 x 375`, plus narrow `.bay-colour` swatch padding).

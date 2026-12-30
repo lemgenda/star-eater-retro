@@ -138,3 +138,36 @@ nothing.
   versions. Fixed in `fitComponents`.
 - v0.128.0: N5, the Rear Jets reach 2 times the speed.
 - v0.128.1: L5, and misplaced comments put right.
+
+## Flights with the approved numbers (v0.134.0)
+
+Re-flown on 2026-12-30 with the approved N1 to N5 numbers (Rear Jets at most
+2 x, Welding Set at least 10 %, Bullet Pack and Battery Pack at least 5 %) and
+the `v0.131.0` Ammo Storage carry-over. Each Survival row shows mean sectors
+cleared out of 3 across 12 seeds (delay 0.2 s, firing, Shield and Ion Pulse),
+with mean hull left in brackets:
+
+| Level | New ship   | 30 % upgraded | Full ship   |
+| ----- | ---------- | ------------- | ----------- |
+| 76    | 0.00 (0 %) | 3.00 (82 %)   | 3.00 (99 %) |
+| 100   | 0.92 (0 %) | 2.33 (32 %)   | 3.00 (96 %) |
+| 120   | 0.33 (0 %) | 1.42 (3 %)    | 3.00 (86 %) |
+| 150   | 0.00 (0 %) | 0.00 (0 %)    | 2.75 (55 %) |
+| 200   | 0.00 (0 %) | 0.42 (0 %)    | 1.83 (16 %) |
+| 300   | 0.00 (0 %) | 0.00 (0 %)    | 0.75 (0 %)  |
+
+On L150 (1 flight) and L200 (3 flights), the full ship reached the 300 s flight
+cap still alive inside a sector fight. No flight dead-ended or got stuck in
+state.
+
+Campaign levels 1 to 15 (12 seeds each, delay 0.15 s) cleared with 0 stuck
+flights; L7 and L11 mini bosses won 12 of 12, and L15 won 10 of 12. With 24
+seeds on the two-group levels, wins were: L3 15 of 24, L6 12 of 24, L9 11 of
+24, and L14 7 of 24 (0 stuck).
+
+Three 30-minute invincible Survival runs (seeds 11, 22 and 33 from level 76)
+reached mean level 102.3 (68.4 s per sector). Mean component levels after 30
+minutes: Structural Integrity 4.7, Armour Plating 3.3, Shield Generators 4.0,
+Maneuvering Thrusters 3.7, Ammo Magazine 7.0 and Energy Cell 7.3. Wingman calls
+spawned and were collected throughout (Pirate 7.0, Sentinel 4.7, Berserker
+3.7).

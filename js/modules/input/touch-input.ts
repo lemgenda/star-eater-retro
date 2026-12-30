@@ -48,6 +48,54 @@ function onPress(el: HTMLButtonElement, press: () => void): void {
   });
 }
 
+const DOUBLE_TAP_MS = 350;
+const INTERACTIVE_OR_SCENE = 'button, a, input, select, textarea, summary, [role="button"], .scene';
+
+/**
+ * Keeps iOS Safari from zooming (double-tap or pinch) or starting text
+ * selection during active touch play, including taps on the black pillarbox
+ * margins or between buttons. Open dialogs keep normal scrolling and selection,
+ * and single taps on buttons or the cutscene overlay still deliver clicks.
+ */
+export function guardTouchPlay(root: HTMLElement, doc: Document, now: () => number = () => performance.now()): () => void {
+  let lastTapAt = -Infinity;
+  const active = (target: EventTarget | null): boolean =>
+    root.dataset['play'] === 'touch' && !(target instanceof Element && target.closest('dialog') !== null);
+  const stop = (event: Event): void => {
+    if (active(event.target)) event.preventDefault();
+  };
+  const stopSelect = (event: Event): void => {
+    if (!active(event.target)) return;
+    event.preventDefault();
+    doc.getSelection()?.removeAllRanges();
+  };
+  const stopDoubleTap = (event: Event): void => {
+    if (!active(event.target)) return;
+    if (event.target instanceof Element && event.target.closest(INTERACTIVE_OR_SCENE) !== null) return;
+    const remaining = 'touches' in event && typeof event.touches === 'object' && event.touches !== null && 'length' in event.touches
+      ? Number(event.touches.length)
+      : 0;
+    const at = now();
+    const rapid = at - lastTapAt < DOUBLE_TAP_MS;
+    lastTapAt = at;
+    if (remaining > 0 || rapid) event.preventDefault();
+  };
+  doc.addEventListener('gesturestart', stop, { passive: false });
+  doc.addEventListener('gesturechange', stop, { passive: false });
+  doc.addEventListener('touchmove', stop, { passive: false });
+  doc.addEventListener('touchend', stopDoubleTap, { passive: false });
+  doc.addEventListener('selectstart', stopSelect);
+  doc.addEventListener('contextmenu', stop);
+  return () => {
+    doc.removeEventListener('gesturestart', stop);
+    doc.removeEventListener('gesturechange', stop);
+    doc.removeEventListener('touchmove', stop);
+    doc.removeEventListener('touchend', stopDoubleTap);
+    doc.removeEventListener('selectstart', stopSelect);
+    doc.removeEventListener('contextmenu', stop);
+  };
+}
+
 export class TouchInput {
   #pointer: number | null = null;
   /** Where the thumb landed: the middle of the stick until it lifts. */

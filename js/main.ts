@@ -29,7 +29,7 @@ import { errorContext, logger } from './modules/core/logger.ts';
 import { HoldToggle } from './modules/input/hold-toggle.ts';
 import { connectedPads, GamepadInput, readSnapshot } from './modules/input/input-snapshot.ts';
 import { KeyboardInput } from './modules/input/keyboard-input.ts';
-import { TouchInput } from './modules/input/touch-input.ts';
+import { guardTouchPlay, TouchInput } from './modules/input/touch-input.ts';
 import { HttpLeaderboard, OfflineLeaderboard } from './modules/leaderboard/http-leaderboard.ts';
 import { LeaderboardService } from './modules/leaderboard/leaderboard-service.ts';
 import { deviceBest, loadHighScores } from './modules/persistence/high-scores.ts';
@@ -569,6 +569,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
     fire: byId('touch-fire', HTMLButtonElement),
     beam: byId('touch-beam', HTMLButtonElement),
   }, () => settings.touchSize);
+  guardTouchPlay(document.documentElement, document);
   const pad = new GamepadInput();
 
   byId('btn-pause', HTMLButtonElement).addEventListener('click', togglePause);

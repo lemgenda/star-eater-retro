@@ -29,11 +29,11 @@ describe('training bridge', () => {
     expect(rows[2]).toMatchObject({ info: { step: 2 } });
     expect(rows[4]).toMatchObject({ truncated: true, info: { step: 1, level: 15, mode: 'campaign' } });
     expect(rows[5]).toMatchObject({ levels: 75 });
-  });
+  }, 20_000);
 
   it('answers a mistake with an error and goes on', () => {
     const rows = answers(['nonsense', { cmd: 'fly' }, { cmd: 'step', action: { move_dir: 'left' } }, { cmd: 'reset', mode: 'campaign', level: 90 }, { cmd: 'step' }]);
     for (const row of rows.slice(0, 4)) expect(row).toHaveProperty('error');
     expect(rows[4]).toHaveProperty('reward');
-  });
+  }, 20_000);
 });

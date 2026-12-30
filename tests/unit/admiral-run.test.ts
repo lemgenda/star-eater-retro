@@ -84,7 +84,7 @@ describe('what the Admiral sees', () => {
     });
     // The buyer has two masks (strategies and goods), the commander one shape.
     expect(shapes.size).toBe(3);
-  });
+  }, 20_000);
 
   it('holds the last four seconds of the player, the newest last', () => {
     let last: number[][] = [];

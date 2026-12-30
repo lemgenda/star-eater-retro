@@ -50,7 +50,7 @@
         </div>
       </details>
     </section>
-    <section class="sb-group" data-part="simulate" hidden>
+    <div class="sb-group" data-part="simulate" hidden>
       <div class="sb-buttons difficulty-pick">
         <label for="difficulty-player">Player</label>
         <select id="difficulty-player">
@@ -69,28 +69,28 @@
         </table>
       </div>
       <p class="sb-hint">The threat of a boss has its own scale and cannot be compared with that of a normal level.</p>
-    </section>
-    <section class="sb-group" data-part="enemies" hidden>
+    </div>
+    <div class="sb-group" data-part="enemies" hidden>
       <div data-rows class="difficulty-scroll" tabindex="0" role="group" aria-label="Enemies by threat">
         <table>
           <thead><tr><th scope="col">Enemy</th><th scope="col">Threat</th><th scope="col">Points today</th><th scope="col">Points new</th></tr></thead>
           <tbody id="difficulty-enemies"></tbody>
         </table>
       </div>
-    </section>
-    <section class="sb-group" data-part="versions" hidden>
+    </div>
+    <div class="sb-group" data-part="versions" hidden>
       <p class="sb-hint">Bringing one back publishes it again; nothing is ever deleted. Without any, players have the factory numbers.</p>
       <ol id="difficulty-versions" class="difficulty-versions" data-rows></ol>
       <button type="button" id="difficulty-factory">Factory numbers for all</button>
-    </section>
-    <section class="sb-group" data-part="copy" hidden>
+    </div>
+    <div class="sb-group" data-part="copy" hidden>
       <label for="difficulty-text">Numbers as text</label>
       <textarea id="difficulty-text" rows="4" spellcheck="false"></textarea>
       <div class="sb-buttons">
         <button type="button" id="difficulty-copy">Copy numbers</button>
         <button type="button" id="difficulty-import">Import numbers</button>
       </div>
-    </section>
+    </div>
 </div>
 </main>
 </body>

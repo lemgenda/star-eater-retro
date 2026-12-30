@@ -686,7 +686,8 @@ body:is([data-style="modern"], [data-style="retro"]) .hangar-bay .bay-select:dis
 
   .hangar-bay .bay-colour {
     height: 50px;
-    font-size: 12px;
+    padding-inline: 2px;
+    font-size: 11px;
     letter-spacing: -0.02em;
   }
 

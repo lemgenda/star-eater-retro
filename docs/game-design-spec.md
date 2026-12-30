@@ -586,12 +586,12 @@ Projectile: `projectile-burst.svg`, radius 8 px, range 800 px.
 
 | Variant | Band (px) | Telegraph | Active | Sweep  | Track  | Cooldown |
 | ------- | --------- | --------- | ------ | ------ | ------ | -------- |
-| Teal    | 220-300   | 0.8 s     | 2.0 s  | 30 deg | 0 d/s  | 4.2 s    |
-| Silver  | 220-300   | 0.7 s     | 1.5 s  | 0      | 20 d/s | 5.0 s    |
-| Blue    | 200-300   | 0.6 s     | 2.5 s  | 0      | 30 d/s | 3.0 s    |
-| Pink    | 200-280   | 0.5 s     | 3.0 s  | 0      | 38 d/s | 2.2 s    |
+| Teal    | 180-250   | 0.8 s     | 1.4 s  | 30 deg | 0 d/s  | 4.2 s    |
+| Silver  | 180-250   | 0.7 s     | 1.1 s  | 0      | 20 d/s | 5.0 s    |
+| Blue    | 180-250   | 0.6 s     | 1.6 s  | 0      | 30 d/s | 3.0 s    |
+| Pink    | 180-240   | 0.5 s     | 1.9 s  | 0      | 38 d/s | 2.2 s    |
 
-Beam: length 400 px, width 6 px (hit width 10 px). Telegraph is a thin
+Beam: length 300 px, width 6 px (hit width 10 px). Telegraph is a thin
 dashed line at the start angle. Teal sweeps left-right across 30 deg; the
 others track the player at the listed angular speed (Section 15, F3).
 

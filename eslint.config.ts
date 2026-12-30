@@ -27,6 +27,7 @@ const simulationModules = [
 export default defineConfig(
   {
     ignores: [
+      '.claude/worktrees/**',
       'dist/**',
       'coverage/**',
       'node_modules/**',

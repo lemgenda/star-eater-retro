@@ -238,14 +238,14 @@
       "movement": "strafe",
       "aim": "current",
       "rangeBand": [
-        220,
-        300
+        180,
+        250
       ],
       "attack": {
         "kind": "beam",
         "telegraph": 0.8,
-        "active": 2.0,
-        "length": 400,
+        "active": 1.4,
+        "length": 300,
         "width": 6,
         "hitWidth": 10,
         "sweepDeg": 30,
@@ -270,14 +270,14 @@
       "movement": "blindSpot",
       "aim": "lead",
       "rangeBand": [
-        220,
-        300
+        180,
+        250
       ],
       "attack": {
         "kind": "beam",
         "telegraph": 0.7,
-        "active": 1.5,
-        "length": 400,
+        "active": 1.1,
+        "length": 300,
         "width": 6,
         "hitWidth": 10,
         "sweepDeg": 0,
@@ -302,14 +302,14 @@
       "movement": "interceptPosition",
       "aim": "intercept",
       "rangeBand": [
-        200,
-        300
+        180,
+        250
       ],
       "attack": {
         "kind": "beam",
         "telegraph": 0.6,
-        "active": 2.5,
-        "length": 400,
+        "active": 1.6,
+        "length": 300,
         "width": 6,
         "hitWidth": 10,
         "sweepDeg": 0,
@@ -334,14 +334,14 @@
       "movement": "flank",
       "aim": "interceptBiased",
       "rangeBand": [
-        200,
-        280
+        180,
+        240
       ],
       "attack": {
         "kind": "beam",
         "telegraph": 0.5,
-        "active": 3.0,
-        "length": 400,
+        "active": 1.9,
+        "length": 300,
         "width": 6,
         "hitWidth": 10,
         "sweepDeg": 0,
@@ -383,8 +383,8 @@
         "beam": {
           "kind": "beam",
           "telegraph": 0.8,
-          "active": 2.0,
-          "length": 400,
+          "active": 1.4,
+          "length": 300,
           "width": 6,
           "hitWidth": 10,
           "sweepDeg": 30,
@@ -429,8 +429,8 @@
         "beam": {
           "kind": "beam",
           "telegraph": 0.7,
-          "active": 1.5,
-          "length": 400,
+          "active": 1.1,
+          "length": 300,
           "width": 6,
           "hitWidth": 10,
           "sweepDeg": 0,
@@ -475,8 +475,8 @@
         "beam": {
           "kind": "beam",
           "telegraph": 0.6,
-          "active": 2.5,
-          "length": 400,
+          "active": 1.6,
+          "length": 300,
           "width": 6,
           "hitWidth": 10,
           "sweepDeg": 0,
@@ -521,8 +521,8 @@
         "beam": {
           "kind": "beam",
           "telegraph": 0.5,
-          "active": 3.0,
-          "length": 400,
+          "active": 1.9,
+          "length": 300,
           "width": 6,
           "hitWidth": 10,
           "sweepDeg": 0,
