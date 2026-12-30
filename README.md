@@ -40,6 +40,25 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.134.2] - 2026-12-30
+
+#### Pathologies & Remediations (v0.134.2)
+
+- **[PATHOLOGY-NEW] Browser Gate Set Invincibility Before World Creation**
+  (`scripts/validate-browser.ts`, `docs/implementation-plan.md`)
+  - **Symptom / Recognition**: GitHub Actions CI runs `52756317209` and
+    `52756401393` on PR #278 aborted at `scripts/validate-browser.ts:2207` with
+    a `TypeError` destructuring `options` from a null
+    `window.__STAR_EATER_TEST__.world()` result.
+  - **Root Cause**: commit `9b145aaf` inserted `options.invincible = true`
+    immediately after `startCampaign(page)` without waiting for the async
+    `session.start` ticket request to create the world; every other
+    `startCampaign` caller already waited for `world()`.
+  - **Remediation**: wait for `window.__STAR_EATER_TEST__?.world()` to be
+    non-null before setting `options.invincible = true`. Also marked
+    implementation-plan item 11 ("Call for testers") done per owner report.
+  - **Verification**: `npm run validate:browser` and PR #278 CI workflow pass.
+
 ### [v0.134.1] - 2026-12-30
 
 #### Balance & Gameplay (v0.134.1)

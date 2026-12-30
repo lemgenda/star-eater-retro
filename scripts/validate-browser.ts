@@ -2203,6 +2203,12 @@ async function game(browser: Browser, origin: string, locale: string): Promise<v
       if (!(await opened(page, '#dlg-intro'))) problems.push(`${label}: the profile did not return to the intro after selecting ${style}`);
     }
     await startCampaign(page);
+    // Starting a run awaits the run ticket before creating the world.
+    await page.waitForFunction(() => {
+      const api = (window as unknown as { __STAR_EATER_TEST__?: { world: () => unknown } }).__STAR_EATER_TEST__;
+      const world = api?.world();
+      return world !== null && world !== undefined;
+    });
     // The pictures below take minutes on a loaded computer; nobody may shoot the ship down meanwhile.
     await page.evaluate(() => {
       const { options } = (window as unknown as { __STAR_EATER_TEST__: { world: () => { options: { invincible?: boolean } } } }).__STAR_EATER_TEST__.world();

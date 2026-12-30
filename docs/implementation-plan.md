@@ -1158,7 +1158,8 @@ with the first three surveys (v0.112.0).
 - [x] 16. **Useful items in the score of the player** (v0.125.0, owner,
       2026-12-29). Weight 0.3; items the ship cannot use, Azure Bombs and what a
       clear sweeps in do not count. A slider in the staff panel.
-- [ ] 11. **Call for testers.** The owner posts it on Reddit and Discord.
+- [x] 11. **Call for testers.** The owner posts it on Reddit and Discord
+      (already testing, 2026-12-30).
 
 Steps 1 to 4 and the first survey come before the call; the rest can follow while
 the test runs, each survey before a tester can reach its hour.
