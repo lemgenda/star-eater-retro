@@ -13,6 +13,7 @@ import { errorContext, logger } from '../core/logger.ts';
 import { byId, setText } from './dom.ts';
 import { focusFirst, HoloPages } from './holo/holo-pages.ts';
 import { getLocale, t } from './i18n.ts';
+import { formatMessageBody } from './message-format.ts';
 import type { ModalController } from './modal-controller.ts';
 import type { StringKey } from './strings-en.ts';
 import { detach } from '../core/detach.ts';
@@ -78,6 +79,7 @@ export class AuthDialogs {
   readonly #setup = parts('setup');
   readonly #reset = parts('reset');
   readonly #message = byId('dlg-auth-message', HTMLDialogElement);
+  readonly #messageTitle = byId('auth-message-title', HTMLElement);
   readonly #messageText = byId('auth-message', HTMLElement);
   #resetToken = '';
 
@@ -193,7 +195,15 @@ export class AuthDialogs {
   }
 
   showMessage(text: string): Promise<string> {
+    setText(this.#messageTitle, t('auth.messageHeading'));
     setText(this.#messageText, text);
+    return this.#o.modals.open(this.#message, { dismissable: true });
+  }
+
+  /** Show a formatted announcement with its own heading and structured body. */
+  showAnnouncement(title: string, body: string): Promise<string> {
+    setText(this.#messageTitle, title);
+    this.#messageText.replaceChildren(...formatMessageBody(body));
     return this.#o.modals.open(this.#message, { dismissable: true });
   }
 

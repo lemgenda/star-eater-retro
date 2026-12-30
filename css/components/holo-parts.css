@@ -552,6 +552,32 @@ body[data-style="retro"] .holo .ending {
   border-inline-start: 3px solid var(--holo-line);
 }
 
+.message-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.message-body > p {
+  margin: 0;
+}
+
+.message-body > .message-heading {
+  margin-block-start: 6px;
+  color: var(--holo-title);
+  font-weight: 700;
+}
+
+.message-body > :is(ul, ol) {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding-inline-start: 20px;
+}
+
 /* Perks */
 .perk-choices {
   display: grid;
@@ -590,6 +616,10 @@ body[data-style="retro"] .holo .ending {
 body[data-style="retro"] .holo-items > li {
   gap: 4px;
   padding-inline: 4px;
+}
+
+#profile-messages-list > li {
+  align-items: flex-start;
 }
 
 /* Weapon mastery */

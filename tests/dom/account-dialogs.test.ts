@@ -551,7 +551,7 @@ describe('AccountBar', () => {
       expect(isOpen('dlg-auth-message')).toBe(true);
     });
     expect(backend.sent('GET', '/me/messages')).toHaveLength(1);
-    expect(text('auth-message')).toContain('Beta Update');
+    expect(text('auth-message-title')).toBe('Beta Update');
     expect(text('auth-message')).toContain('Beams are shorter now.');
     expect(byId('intro-profile', HTMLButtonElement).dataset['unread']).toBe('1');
     expect(text('profile-tab-messages')).toContain('1');

@@ -40,6 +40,29 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.136.1] - 2026-12-30
+
+#### Pathologies & Remediations (v0.136.1)
+
+- **[PATHOLOGY-NEW] Pinned Announcements Collapsed Line Breaks Into One Block**
+  (`index.html`, `css/components/holo-parts.css`,
+  `js/modules/ui/message-format.ts`, `js/modules/ui/auth-dialogs.ts`,
+  `js/modules/ui/account-bar.ts`, `js/modules/ui/profile-inbox-view.ts`)
+  - **Symptom / Recognition**: live pinned beta announcement opened under the
+    generic `Account` heading with all line breaks, bullets, and numbered steps
+    collapsed into a single paragraph inside `<p id="auth-message">`.
+  - **Root Cause**: `#auth-message` used `<p>` with default
+    `white-space: normal`, and `AccountBar.#showPinnedAnnouncement` concatenated
+    title and body into one string.
+  - **Remediation**: added `formatMessageBody` to convert plain text safely via
+    `textContent` into `.message-heading` paragraphs, `<ul>` bullet lists, and
+    `<ol>` numbered lists; changed `#auth-message` to `<div class="message-body">`
+    with `showAnnouncement(title, body)` displaying the announcement title in
+    `#auth-message-title`; applied the same formatter in `ProfileInboxView` and
+    aligned inbox rows at `flex-start`.
+  - **Verification**: `tests/unit/message-format.test.ts` and
+    `tests/dom/account-dialogs.test.ts`.
+
 ### [v0.136.0] - 2026-12-30
 
 #### Features & Architecture (v0.136.0)
