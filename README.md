@@ -40,6 +40,139 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.136.0] - 2026-12-30
+
+#### Features & Architecture (v0.136.0)
+
+- **[FEAT] Worker & UI: Staff Announcements, Scheduling and Player Inbox**
+  (`server/leaderboard/migrations/0027_messages.sql`,
+  `shared/messages-contract.ts`, `server/leaderboard/src/accounts/messages.ts`,
+  `server/leaderboard/src/routes/messages.ts`,
+  `js/modules/accounts/messages-api.ts`, `js/modules/ui/profile-inbox-view.ts`,
+  `js/modules/ui/staff-messages-view.ts`, `scripts/daily-beta-report.ts`,
+  `.github/workflows/daily-beta-report.yml`)
+  - **Mechanism**: stores announcements (`kind: 'announcement'`) and direct
+    staff-to-player messages (`kind: 'direct'`) in `messages` with per-user read
+    state in `message_reads`. `announcementMatches` filters by `ROLES` and/or
+    `GIVEN_RANKS` using `targetMatch` (`all` for AND, `any` for OR); empty
+    filters match every signed-in player. Optional `publish_at` hides scheduled
+    announcements (and returns `404` on `markRead`) until `publish_at <= now`,
+    and counts expiry from `publishAt` when set in the future. The Worker
+    resolves the caller's rank with `pilotRank` and `loadProgress`, defaults
+    blank Croatian text to English, hides expired or archived messages, and
+    audits creation and archiving (`announcement-created`, `message-sent`,
+    `message-archived`). `ProfileInboxView` deduplicates concurrent loads,
+    guards sign-out resets with an epoch counter, shows unread counts on
+    `#profile-tab-messages` and `#intro-profile`, and
+    `AccountBar.#showPinnedAnnouncement` shows the newest unread pinned
+    announcement once on startup before marking it read. A daily GitHub Actions
+    workflow (`5 0 * * *`, `00:05 UTC`) runs `scripts/daily-beta-report.ts` to
+    publish the previous UTC day's `[FEAT]` and `[PATHOLOGY-...]` changelog
+    entries (or `git log` fallback) to beta testers via idempotent
+    `INSERT OR IGNORE` SQL and deterministic UUIDs. Marking an open tester
+    feedback report as finished (`POST /admin/reports/:id` with
+    `status: 'done'`) automatically sends the reporter a direct inbox message
+    with the resolving game `version` and UTC deployment timestamp
+    (`deployedAt`, defaulting to now), without duplicating on repeat marks.
+  - **Control Planes**: `#staff-tab-messages`, `#staff-announce-open`,
+    `#staff-announce-page`, `#staff-announce-form`, `#staff-msg-publish-at`,
+    `#staff-report-resolution`, `#staff-report-version`,
+    `#staff-report-deployed-at`, `#staff-dm-open`, `#staff-dm-form`,
+    `#profile-tab-messages`, `#profile-messages-list`, `GET /me/messages`,
+    `POST /me/messages/:id/read`, `GET /admin/messages`, `POST /admin/messages`,
+    `POST /admin/messages/:id/archive`, `POST /admin/reports/:id`,
+    `.github/workflows/daily-beta-report.yml`.
+  - **Invariants & Config**: `MESSAGE_TITLE_MAX = 80`,
+    `MESSAGE_BODY_MAX = 1000`, `MESSAGE_LIST_MAX = 50`,
+    `MESSAGE_EXPIRES_MAX_DAYS = 365`. `GET /me/export` includes `directMessages`
+    and `messageReads`; `anonymiseAccount` deletes `message_reads` and direct
+    messages addressed to the deleted player, and `purgeDeletedAccounts` clears
+    `messages.created_by`. `legal.html`, `legal-hr.html` and
+    `docs/accounts-design.md` document the stored data and routes.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v0.136.0)
+
+- **[PATHOLOGY-NEW] Stale Mastery Curve Assertions Broke CI After v0.135.0**
+  (`index.html`, `js/modules/ui/hangar-numbers.ts`,
+  `tests/dom/player-painter.test.ts`, `tests/dom/run-screens.test.ts`,
+  `tests/unit/hangar-cards.test.ts`,
+  `tests/unit/sandbox-weapon-numbers.test.ts`, `tests/unit/ship-layers.test.ts`)
+  - **Symptom / Recognition**: GitHub Actions run `52829884252` on `c0c84423`
+    failed 10 tests across 6 files (2675 passed, 10 failed) after only targeted
+    Vitest files ran locally.
+  - **Root Cause**: `v0.135.0` switched to the quadratic mastery rank curve,
+    next-rank Hangar progress bar, and updated `hangar.note` and `hangar.counts`
+    strings, leaving `index.html` fallback text and 5 test files on old linear
+    expectations. In addition, `percentOf` floored `30 / 150.00000000000003`
+    times `100` to `19` instead of `20`.
+  - **Remediation**: synced `hangar.note` and `hangar.counts` in `index.html`,
+    added a `1e-12` epsilon in `percentOf`, updated the quadratic mastery
+    assertions (keeping 6 distinct row ranks in `player-painter.test.ts`), and
+    restored full validation (`npm run check`, `npm run test:coverage`,
+    `npm run lint:md`, `npm run build`, `npm run validate:w3c`,
+    `npm run validate:browser`) before pushing.
+  - **Verification**: `tests/dom/page-text.test.ts`,
+    `tests/dom/player-painter.test.ts`, `tests/dom/run-screens.test.ts`,
+    `tests/unit/hangar-cards.test.ts`,
+    `tests/unit/sandbox-weapon-numbers.test.ts`,
+    `tests/unit/ship-layers.test.ts`.
+
+#### Terminology & Glossary (v0.136.0)
+
+- **[TERM] Pinned Announcement**: an active announcement with `pinned = 1` that
+  opens once in a dialog on startup until dismissed, after which it is marked
+  read (`js/modules/ui/account-bar.ts`).
+
+### [v0.135.0] - 2026-12-30
+
+#### Features & Architecture (v0.135.0)
+
+- **[FEAT] Mastery: Quadratic Rank Curve and Faster Early Progress**
+  (`data/arsenal.json`, `js/modules/config/arsenal-schema.ts`,
+  `js/modules/mastery/mastery-curve.ts`, `js/modules/mastery/lent-mastery.ts`,
+  `js/modules/mastery/mastery-tracker.ts`, `js/modules/render/ship-layers.ts`,
+  `js/modules/ui/hangar-cards.ts`, `js/modules/ui/hangar-modal.ts`,
+  `js/modules/app/browser-fixtures.ts`, `sandbox/weapon-numbers.ts`)
+  - **Mechanism**: added `masteryRankExponent` (`2`) so rank `k` requires
+    `milestone * (k / ranks)^2` uses (1 %, 4 %, 9 %, 16 %, 25 %, 36 %, 49 %,
+    64 %, 81 %, 100 % of `N`), lowered `masteryExponent` from `0.6` to `0.5`
+    for stronger early stat gains, and switched the Hangar card bar to show
+    progress toward the next rank while keeping total uses / `N` in text.
+  - **Control Planes**: `#dlg-bay`, `#dlg-hangar`.
+  - **Invariants & Config**: total Rank 10 goals `N` are unchanged;
+    `innerWingBlasters` (damage rank 3) now unlocks at 2,250 shots and
+    `DualLaser` (beam damage rank 8) at 17,600 energy; lent ships use
+    `usesForRank` so skill level `k` stands at rank `k`.
+  - **Status**: `ACTIVE`
+- **[FEAT] Persistence: Santa Adventure Counts Real Mastery Progress**
+  (`js/modules/profile/hangar-profile.ts`, `js/modules/endless/endless-run.ts`,
+  `js/modules/app/game-session.ts`, `js/modules/ui/strings-en.ts`,
+  `js/modules/ui/strings-hr.ts`)
+  - **Mechanism**: `recordMasteryDelta` flushes only new whole mastery uses
+    earned during a Santa Adventure visit (tracked against `#santaSaved` so
+    repeated saves never double-count) plus earned badges, without copying lent
+    components, capacities, ship upgrades or the Alien Laser. Beta testers on
+    their own ship already keep progress; test ships (`testShip`) stay
+    practice runs.
+  - **Control Planes**: `#dlg-bay`, `#dlg-hangar`.
+  - **Invariants & Config**: tested by `tests/unit/endless-run.test.ts`.
+  - **Status**: `ACTIVE`
+- **[FEAT] Docs: Re-flown S4 Balance Flights After Shorter Beams**
+  (`docs/audits/04-logic-mechanics-balance-audit.md`,
+  `docs/audits/00-pre-release-summary.md`, `docs/implementation-plan.md`)
+  - **Mechanism**: recorded the 12-seed Survival (L76 to L300), Campaign
+    (L1 to L15), 24-seed two-group (L3, L6, L9, L14) and 3-seed 30-minute
+    invincible Survival pacing flights measured after the `v0.134.1` beam
+    reach and duration reductions, plus owner decisions keeping Wingmen on
+    fixed rules for 1.0 and LemNet admin-only until the Admiral is trained.
+  - **Control Planes**: None - Documentation.
+  - **Invariants & Config**: zero stuck flights; Campaign L9 (Teal Beam) rose
+    from 11/24 to 14/24, L76 new ship rose from 0.00/3 to 0.42/3, L100 30 %
+    rose from 2.33/3 (32 % hull) to 2.58/3 (49 % hull), and 30-minute pacing
+    rose from level 102.3 (68.4 s/sector) to 104.3 (63.5 s/sector).
+  - **Status**: `ACTIVE`
+
 ### [v0.134.2] - 2026-12-30
 
 #### Pathologies & Remediations (v0.134.2)
@@ -9746,520 +9879,4 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
   - **Symptom / Recognition**: Music seemed not to stop or switch when a
     modal opened, with two themes audible together. An audit logged every
     scheduled note across 12 rapid High scores switches and found none
-    sounding past its switch, so the second theme came from another open
-    copy of the game.
-  - **Root Cause**: Audio was suspended only when the page was hidden during
-    play (`visibilitychange` paused the run). On the title and its dialogs
-    a hidden tab kept playing the menu theme indefinitely, under the copy
-    in use.
-  - **Remediation**: New `AudioPort.setHidden`, called from
-    `visibilitychange` on every screen; the context stays suspended while
-    paused or hidden and resumes only when both are cleared. Effects and
-    the engine loop are ignored while hidden, and `ContextKeeper` does not
-    revive a hidden page on a gesture.
-  - **Verification**: `tests/unit/session-audio.test.ts`; browser check of
-    suspend and resume on the title screen.
-- **[PATHOLOGY-NEW] Cut Queued Notes Fell Back to Unity Gain**
-  (`js/modules/audio/music/chip-voices.ts`)
-  - **Symptom / Recognition**: None audible in Chrome: offline renders of a
-    cut measured the same residual (30 to 45 dB below the music) before
-    and after. Hardening against the spec behaviour only.
-  - **Root Cause**: A theme switch cancels the automation of notes queued
-    up to 0.2 s ahead; with their `setValueAtTime(0, at)` gone, the spec
-    falls back to the `GainNode` default of 1.
-  - **Remediation**: Voice gains start at `value = 0`, and a note cut
-    before its start time is stopped at that start time.
-  - **Verification**: `tests/unit/chip-voices.test.ts` (fails without the
-    fix).
-
-### [v0.6.1] - 2026-12-11
-
-#### Features & Architecture (v0.6.1)
-
-- **[FEAT] Audio: Gloomy Game Over Theme** (`data/music.json`,
-  `js/modules/audio/audio-director.ts`)
-  - **Mechanism**: New `gameOver` variant: the theme's `vox` melody at
-    66 BPM, transposed -3 (F# minor), on a new `dirge` triangle lead, with
-    `padDark` pads, a `gloomDrone` part on the chord roots and a
-    `heartbeat` part (`thump` instrument) instead of drums. `game:over`
-    now plays `GAME_OVER_THEME` instead of returning to the level theme.
-  - **Control Planes**: None - Internal (plays while the Game Over dialog
-    `dlg-over` is open).
-  - **Invariants & Config**: `MUSIC_IDS` gains `gameOver`. Continuing runs
-    `startLevel`, whose `flow:phase` intro or `boss:intro` restores the
-    level, Endless or boss theme; leaving plays `MENU_THEME`. Offline
-    render: peak 0.31, -24.2 dB RMS (level theme -23.7 dB), 58.2 s loop.
-  - **Status**: `ACTIVE`
-
-### [v0.6.0] - 2026-12-11
-
-#### Features & Architecture (v0.6.0)
-
-- **[FEAT] Music: Electro Synth-Pop Theme** (`data/music.json`)
-  - **Mechanism**: The chiptune theme is replaced by an original 16-bar
-    A minor theme in an early-1980s electro synth-pop style (Am x4, F, G,
-    Dm, Am, F, G, Am; no closing cadence). New instruments: `seqBass`
-    (saw, resonant low-pass sweeping 1400 to 300 Hz), `pad` (three-voice
-    detuned saw, low-pass 1300 Hz), `vox` (saw with a 1100 Hz band-pass,
-    a vocoder-like lead), `pluck`, `bleep`, `tom`, `clank` and `esnare`.
-  - **Control Planes**: GUI `set-music` (volume), `set-muted`.
-  - **Invariants & Config**: `bars` is now 16 (256 steps). Tempos: level
-    120, Endless 126, victory 112 and bosses at 128, 134, 140, 146 and
-    154 BPM; each boss keeps its signature part.
-  - **Status**: `ACTIVE`
-
-- **[FEAT] Music: Menu and Winner Themes** (`js/modules/audio/menu-music.ts`)
-  - **Mechanism**: `unlockOnFirstGesture` starts audio on the first
-    `pointerdown` or `keydown` anywhere; `showIntro` plays `MENU_THEME`
-    (`level`); `playWhile` plays `WINNER_THEME` (`victory`) while the High
-    scores dialog is open and restores the previous theme unless newer
-    music started meanwhile.
-  - **Control Planes**: GUI `intro-scores`.
-  - **Invariants & Config**: `AudioPort.currentMusic` reports the last
-    requested variant.
-  - **Status**: `ACTIVE`
-
-#### Pathologies & Remediations (v0.6.0)
-
-- **[PATHOLOGY-NEW] Title Screen and Menus Had No Music**
-  (`js/main.ts`)
-  - **Symptom / Recognition**: Only effects were heard on the title, How
-    to play and Settings screens.
-  - **Root Cause**: The `AudioContext` was created only on the Start
-    campaign submit, and no music was requested for the title.
-  - **Remediation**: Audio unlocks on the first gesture and the title
-    requests the level theme.
-  - **Verification**: `tests/dom/presentation.test.ts` (menu music)
-
-- **[PATHOLOGY-NEW] Background Music Starved or Left Silent**
-  (`js/modules/audio/music/ticker.ts`,
-  `js/modules/audio/music/tick-worker.ts`,
-  `js/modules/audio/context-keeper.ts`)
-  - **Symptom / Recognition**: The theme did not keep looping in play;
-    scheduled notes ran out and the music went quiet.
-  - **Root Cause**: The scheduler ran on a main-thread `setInterval`, which
-    browsers throttle (busy frames, background or embedded panes) far
-    beyond the 0.12 s look-ahead; and an `AudioContext` the browser
-    suspended on its own was never resumed.
-  - **Remediation**: `MusicPlayer` takes a `Ticker`; `createTicker` uses a
-    dedicated-worker metronome, falling back to `IntervalTicker` (and to it
-    on a worker `error`). Look-ahead raised to 0.2 s. `ContextKeeper`
-    resumes the context on `statechange` and on the next `pointerdown`,
-    `keydown` or `touchend` while the game is not paused.
-  - **Verification**: `tests/unit/music-clock.test.ts`,
-    `tests/unit/music.test.ts` (three-loop continuity)
-
-#### Terminology & Glossary (v0.6.0)
-
-- **[TERM] Ticker**: The periodic tick source that wakes the music
-  scheduler; a worker or an interval implementation.
-
-### [v0.5.0] - 2026-12-11
-
-#### Features & Architecture (v0.5.0)
-
-- **[FEAT] Audio: Recorded Effects With Synthesised Fallback**
-  (`data/sounds.json`, `js/modules/audio/sfx/`)
-  - **Mechanism**: `SampleBank` bundles the 25 recordings with
-    `import.meta.glob`, picks the first ladder rung `canPlayType` accepts
-    (Opus 96 kbps, AAC 128 kbps, MP3) and decodes them; `EffectPlayer` plays
-    the buffer, or the `PATCHES` recipe while it loads or when a sound has
-    no recording. Gains level each recording to -25, -20 or -17 dB mean by
-    role, capped 0.9 dB below full scale.
-  - **Control Planes**: GUI `set-sfx` (volume), `set-muted`.
-  - **Invariants & Config**: `soundsFileSchema` plus `compileSounds` reject
-    unknown sound ids and any recording missing from a ladder format. Per
-    sample `gain`, `maxSeconds` (fade cut) and `maxVoices` (oldest copy
-    fades); 32 voices at most, no restart within 30 ms.
-  - **Status**: `ACTIVE`
-- **[FEAT] Audio: Full Event Coverage and Engine Loop**
-  (`js/modules/audio/audio-director.ts`,
-  `js/modules/audio/sfx/thrust-loop.ts`)
-  - **Mechanism**: 39 sound ids; new cues for combo milestones (every 5),
-    collectable expiry, freeze, shield absorbs, enemy ram charge,
-    Shield or Ion Pulse ready, Star Power end, reward unlock, boss damage,
-    summon, Reality Warp warning, phase change, vulnerable window and
-    checkpoints. Azure Bomb now plays `collectable-bomb`. `ThrustLoop`
-    loops `player-thrust`, level and pitch from `engineLevel` (speed over
-    `maxSpeed`) each frame.
-  - **Control Planes**: None - Internal
-  - **Invariants & Config**: `SOUND_IDS` in `schemas.ts`; boss attack to
-    sound table `BOSS_ATTACK_SOUND`.
-  - **Status**: `ACTIVE`
-- **[FEAT] Music: Theme Loops Until the Boss**
-  (`js/modules/audio/audio-director.ts`)
-  - **Mechanism**: The level or Endless theme no longer stops at Game Over
-    or on quitting; `boss:defeated` and a Game Over during a fight switch
-    back to it.
-  - **Control Planes**: None - Internal
-  - **Invariants & Config**: `MusicContext.endlessStartLevel`.
-  - **Status**: `ACTIVE`
-
-#### Pathologies & Remediations (v0.5.0)
-
-- **[PATHOLOGY-NEW] Sound Effects Kept Playing While Paused**
-  (`js/modules/audio/synth-audio.ts`, `js/main.ts`)
-  - **Symptom / Recognition**: Effect tails (explosions, Ion Pulse) rang on
-    after the pause dialog opened.
-  - **Root Cause**: Pausing only held the music sequencer
-    (`setMusicPaused`); effect voices were scheduled on the running
-    `AudioContext`.
-  - **Remediation**: `AudioPort.setPaused` suspends the `AudioContext`, so
-    music, effects and the engine loop stop together and resume in place;
-    `play`, `setThrust` and `unlock` do nothing while paused.
-  - **Verification**: `tests/unit/session-audio.test.ts`
-
-#### Boundaries & Negative Constraints (v0.5.0)
-
-- **[BOUNDARY] Audio: Recordings Need a Playable Format**
-  (`js/modules/audio/sfx/sample-bank.ts`)
-  - **Limitation**: A browser that plays none of Opus, AAC or MP3 gets
-    synthesised effects only.
-  - **Enforcement**: Logs `audio.noSampleFormat`; a file that fails to
-    fetch or decode logs `audio.sampleFailed` and keeps its patch.
-
-### [v0.4.0] - 2026-12-11
-
-#### Features & Architecture (v0.4.0)
-
-- **[FEAT] Audio: 8-Bit Techno Soundtrack With Boss Remixes**
-  (`data/music.json`, `js/modules/audio/music/`)
-  - **Mechanism**: One A minor theme (8 bars of 16th steps: Am, F, C, G,
-    then Am, F, G, E) in step notation, compiled by `compileScore` into
-    per-step `NoteEvent`s and played by `MusicPlayer`, a 25 ms look-ahead
-    scheduler on the AudioContext clock (0.12 s ahead, resyncs after
-    throttling). `ChipVoices` synthesises 12.5% and 25% pulse waves
-    (Fourier `PeriodicWave`), triangle, saw and noise drums with ADSR,
-    pitch drops, vibrato, unison detune and swept filters.
-  - **Control Planes**: GUI `set-music` (volume), `set-muted`; pause
-    dialog `dlg-pause` holds the music.
-  - **Invariants & Config**: Variants `level` (132 BPM), `endless`
-    (136 BPM, D minor, varied melody), `victory` (120 BPM) and one per boss
-    at 140, 146, 152, 158 and 166 BPM, each with a signature part (meteor
-    sweeps, reaper bell, machine zaps, acid bass, void drone). Boss phases
-    2 and 3 raise `setMusicIntensity` to add layers. `musicFileSchema`
-    plus cross-checks reject unknown parts or instruments, notes on drums
-    and bars that do not divide the loop.
-  - **Status**: `ACTIVE`
-- **[FEAT] Audio Port: Music Intensity and Pause**
-  (`js/modules/audio/audio-port.ts`, `js/modules/audio/audio-director.ts`)
-  - **Mechanism**: `AudioPort` gains `setMusicIntensity` and
-    `setMusicPaused`; `connectAudio` takes `{ endlessStartLevel }` to pick
-    `level` or `endless` on each level intro and `boss.<id>` on
-    `boss:intro`. Music requested before the first user gesture starts once
-    audio unlocks.
-  - **Control Planes**: None - Internal
-  - **Invariants & Config**: `MUSIC_IDS` in `schemas.ts` replaces the old
-    `ui-space-ambience`, `boss-theme` and `ui-final-theme` ids.
-  - **Status**: `ACTIVE`
-
-#### Terminology & Glossary (v0.4.0)
-
-- **[TERM] Music Variant**: One arrangement of the theme (`MusicId`) with
-  its own tempo, key, layers and instrument overrides.
-- **[TERM] Intensity Layer**: A group of parts in a variant that joins at
-  boss phase 2 (layer 1) or phase 3 (layer 2).
-
-### [v0.3.0] - 2026-12-10
-
-#### Features & Architecture (v0.3.0)
-
-- **[FEAT] Progression: Colour-Act Showcase Levels**
-  (`data/progression.json`, `js/modules/progression/level-planner.ts`)
-  - **Mechanism**: The campaign runs in four colour acts (Teal 1-14,
-    Silver 16-29, Blue 31-44, Pink 46-59). Each act introduces Rammer
-    (3 levels), Shooter (3), Beam Shooter (4) and Destroyer (4), so every
-    attack kind appears before boss 1. `tierPopulation` fills 70% with the
-    tier's new type and cycles the rest through the previous
-    `composition.recentTypes` (4) introduced types, whatever their family.
-  - **Control Planes**: None - Internal
-  - **Invariants & Config**: Tiers drop the `category` field; tokens rise
-    by act (act 1: 2, 2, 2, 3; act 4: 3, 4, 3, 3). Act 4 counts lowered:
-    Pink Beam 3, 4, 5, 7 and Pink Destroyer 3, 4, 6, 8. `buildConfig`
-    rejects tiers that are not in enemy index order.
-  - **Status**: `ACTIVE`
-- **[FEAT] Enemies: Index Is Introduction Order**
-  (`data/enemies.json`)
-  - **Mechanism**: Enemy `index` is now colour-major (Teal Rammer 1, Teal
-    Shooter 2, Teal Beam 3, Teal Destroyer 4, Silver Rammer 5 ... Pink
-    Destroyer 16). The levels 61-74 band (types 5-16) therefore runs from
-    Silver toward Pink, and Endless weights favour Pink types.
-  - **Control Planes**: None - Internal
-  - **Invariants & Config**: Biohazard Titan summons (types 1-2, 1-6,
-    3-8) and Cosmic Horror summons (5-16) resolve through the new order.
-  - **Status**: `ACTIVE`
-- **[FEAT] Combat: Beam Discharges When It Costs a Life**
-  (`js/modules/combat/collision-system.ts`)
-  - **Mechanism**: When a beam hit returns `lifeLost`, the beam is marked
-    dead unless its kind is `rotLaser`. Enemy beams (up to 3.0 s) and the
-    Cosmic Ray (4.0 s) can no longer outlast the 2.0 s invulnerability and
-    take a second life.
-  - **Control Planes**: None - Internal
-  - **Invariants & Config**: Spec Section 5.3; tests in
-    `tests/unit/combat.test.ts` (`beam discharge`).
-  - **Status**: `ACTIVE`
-
-- **[FEAT] Audio: Recorded Sound Effects Imported**
-  (`assets/audio/design/*.mp3`)
-  - **Mechanism**: Brings the 25 MP3 effects (1.7 MB, 48 kHz) from the
-    JavaScript version on `lemgenda/main` (`assets/sounds/`) into the
-    canonical audio folder, byte-identical to the originals.
-  - **Control Planes**: None - Internal
-  - **Invariants & Config**: `SynthAudio` still produces every sound
-    (deviation D12); a file-backed `AudioPort` must map these files to
-    sound ids and add the Opus and AAC rungs of the audio ladder.
-  - **Status**: `INACTIVE (Unwired)`
-
-#### Pathologies & Remediations (v0.3.0)
-
-- **[PATHOLOGY-NEW] Leaderboard Rejects the Live Game Origin**
-  (`server/leaderboard/src/services/cors.ts`, `wrangler.toml`)
-  - **Symptom / Recognition**: `403 {"error":"forbidden","reason":"Origin
-    not allowed"}` for requests with `Origin: https://lemgenda.github.io`.
-  - **Root Cause**: `ALLOWED_ORIGINS` listed the Pages project URL with its
-    path (`/star-eater-retro`); browsers send only scheme, host and port.
-  - **Remediation**: `wrangler.toml` lists `https://lemgenda.github.io`;
-    `allowedOrigins` now reduces every entry to `new URL(entry).origin` and
-    logs and skips entries that are not URLs.
-  - **Verification**: `server/leaderboard/test/worker.test.ts` (`CORS`).
-
-#### Boundaries & Negative Constraints (v0.3.0)
-
-- **[BOUNDARY] CI: Node Toolchain Only**
-  (`.github/workflows/`)
-  - **Limitation**: The Deno starter workflow (`deno.yml`, added on `main`
-    in `bca9653`) is removed: the project builds and tests with Node,
-    Vite and Vitest, so `deno lint` and `deno test` cannot pass, and its
-    unfilled `actions/setup-node` and `actions/cache` steps were invalid.
-  - **Enforcement**: `ci.yml` runs `npm run check`, `npm run lint:md` and
-    `npm run build` on every pull request.
-
-- **[BOUNDARY] Fairness: F11 Bot Coverage After the Rework**
-  (`tests/integration/simulation.test.ts`)
-  - **Limitation**: The scripted bot now clears 68 of the 70 normal levels
-    (was 65); levels 72 and 74 in the mixed band remain open, as does the
-    level 75 boss, where the bot lasts about 120 s and loses a life every
-    15 to 20 s by chasing bombs into the Cosmic Ray.
-  - **Enforcement**: `it.todo` entries, visible in every test run.
-
-#### Terminology & Glossary (v0.3.0)
-
-- **[TERM] Act**: One colour band of the campaign (14 normal levels and a
-  boss) that introduces all four enemy families in that colour.
-
-### [v0.2.0] - 2026-12-10
-
-#### Features & Architecture (v0.2.0)
-
-- **[FEAT] Game: TypeScript Implementation of Design Spec v3.0**
-  (`js/main.ts`, `js/modules/**`, `data/*.json`)
-  - **Mechanism**: Deterministic 60 Hz fixed-step simulation
-    (`startLoop`, `stepWorld`) over a plain-data `World`; 11 systems run in
-    a fixed order (`SYSTEMS` in `js/modules/simulation/simulation.ts`); 16
-    enemy variants, 5 bosses with 17 attack strategies, 6 collectables, 5
-    power-ups, levels 1 to 75 and Endless from level 76 with checkpoints.
-  - **Control Planes**: GUI `index.html` dialogs `dlg-intro`, `dlg-pause`,
-    `dlg-over`, `dlg-end`, `dlg-scores`, `dlg-settings`; keyboard, touch
-    (`touch-stick`, `touch-shield`, `touch-ion`) and gamepad input.
-  - **Invariants & Config**: All numbers live in `data/game.json`,
-    `data/enemies.json`, `data/bosses.json` and `data/progression.json`,
-    validated by Zod and cross-checked in `buildConfig`; the simulation
-    bans `Math.random`, `Date.now` and DOM access (ESLint rule).
-  - **Status**: `ACTIVE`
-- **[FEAT] Presentation: Canvas Renderer, HUD, Audio and i18n**
-  (`js/modules/render`, `js/modules/ui`, `js/modules/audio`)
-  - **Mechanism**: Layered Canvas 2D renderer with interpolation, dashed and
-    hatched telegraphs and colour pips; text HUD; polite live-region
-    `Announcer` (one message per 500 ms); Web Audio `SynthAudio` behind
-    `AudioPort`; English and Croatian string tables.
-  - **Control Planes**: GUI `hud-*`, `power-*`, `boss-bar`, `announcer`;
-    settings `set-locale`, `set-music`, `set-sfx`, `set-muted`,
-    `set-motion`, `set-inversion`, `set-font`, `set-single`, `keys-body`.
-  - **Invariants & Config**: `strings-hr.ts` satisfies every key of
-    `strings-en.ts`; settings persist under `star-eater:v1:settings`.
-  - **Status**: `ACTIVE`
-- **[FEAT] Leaderboard: Cloudflare Worker with D1**
-  (`server/leaderboard/src/worker.ts`, `shared/leaderboard-contract.ts`)
-  - **Mechanism**: Run tickets, plausibility checks from
-    `shared/score-bounds.ts` plus ticket age, batched insert and ticket
-    update, salted SHA-256 client hashes, name blocklist, daily cron
-    clean-up; the client queues failed submissions as pending runs.
-  - **Control Planes**: API `POST /v1/runs`, `POST /v1/scores`,
-    `GET /v1/boards/:board?limit=N`; workflows `ci.yml`,
-    `deploy-pages.yml`, `deploy-leaderboard.yml`.
-  - **Invariants & Config**: `wrangler.toml` (`ALLOWED_ORIGINS`, D1 binding
-    `DB`, `database_id` to fill in), secret `IP_HASH_SALT`, repository
-    variable `LEADERBOARD_URL` becoming `VITE_LEADERBOARD_URL` at build.
-  - **Status**: `INACTIVE (Unwired)` until the D1 database, secrets and
-    allowed origins are configured; the game plays offline meanwhile.
-- **[FEAT] Build: Vite 8 and Strict TypeScript Toolchain**
-  (`package.json`, `vite.config.ts`, `tsconfig.json`, `eslint.config.ts`)
-  - **Mechanism**: Replaces Create React App; the `star-eater-csp` Vite
-    plugin fills the CSP `connect-src` with the leaderboard origin at build
-    and drops the CSP meta in dev; `index.html`, `manual.html` and
-    `src/docs/game-spec.html` are build inputs.
-  - **Control Planes**: CLI `npm run dev`, `npm run build`, `npm run check`.
-  - **Invariants & Config**: TypeScript 6.0 strict with
-    `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`; ESLint
-    `strictTypeChecked` with `--max-warnings 0`; Node 22.13 or later.
-  - **Status**: `ACTIVE`
-- **[FEAT] Tests: Unit, Simulation, DOM and Worker Suites**
-  (`tests/**`, `server/leaderboard/test/**`)
-  - **Mechanism**: 219 Vitest tests: core, config, progression, combat,
-    persistence, i18n, leaderboard client, presentation and dialogs
-    (jsdom), Worker routes on sql.js with the real migrations, an
-    end-to-end client-to-Worker run, determinism and fairness invariants
-    F1 to F11 driven by the scripted bot in `tests/helpers/bot.ts`.
-  - **Control Planes**: CLI `npm test`, `npm run test:coverage`.
-  - **Invariants & Config**: Line coverage threshold 80% (84.7% reached).
-  - **Status**: `ACTIVE`
-- **[FEAT] Docs: Player Manual and Regenerated Game Specification Page**
-  (`manual.html`, `src/docs/game-spec.html`, `css/docs.css`)
-  - **Mechanism**: Both pages use the approved template (`header`,
-    `nav.toc-sidebar`, `section`, `footer`) and one shared stylesheet; all
-    tables are generated from `data/*.json`. The spec page no longer loads
-    Font Awesome or Google Fonts from a CDN and has no inline script.
-  - **Control Planes**: GUI footer links in `index.html`.
-  - **Invariants & Config**: Spec Q7 revised: `game-spec.html` is kept;
-    guide Section 14 records the implementation deviations.
-  - **Status**: `ACTIVE`
-
-- **[FEAT] Cleanup: Legacy Create React App Sources Removed**
-  (`src/`, `public/`)
-  - **Mechanism**: Deleted the CRA sources (`App.js`, `index.js`,
-    `reportWebVitals.js`, `setupTests.js`), the old game scripts in
-    `src/js/`, the old browser test runner in `src/tests/`, the empty
-    `src/css/` and `src/data/` placeholders, and `src/assets/` (every
-    graphic already has a copy under `assets/images/`; every sound file was
-    0 bytes). Only `src/docs/game-spec.html` remains. Also deleted the CRA
-    `public/` folder, which Vite's default `publicDir` was copying into
-    `dist/` (CRA `manifest.json`, `robots.txt`, logos, `index.html`).
-  - **Control Planes**: None - Internal
-  - **Invariants & Config**: `eslint.config.ts` no longer ignores `src/**`.
-  - **Status**: `ACTIVE`
-
-#### Pathologies & Remediations (v0.2.0)
-
-- **[PATHOLOGY-NEW] Campaign Continue Reachable From Session API**
-  (`js/modules/app/game-session.ts`)
-  - **Symptom / Recognition**: `Error: No Endless checkpoint to continue
-    from` when `GameSession.continueRun` ran after a campaign Game Over.
-  - **Root Cause**: The session relied on the UI hiding the Continue
-    button and did not check `canContinue` itself.
-  - **Remediation**: `continueRun` returns unless `canContinue(world)`
-    holds, so campaign runs can never continue (spec 13.1).
-  - **Verification**: `tests/unit/session-audio.test.ts`
-- **[PATHOLOGY-NEW] Sprites Drawn a Quarter Turn Off**
-  (`js/modules/render/renderer.ts`)
-  - **Symptom / Recognition**: Ship and enemy sprites faced 90 degrees away
-    from their direction of travel in the browser.
-  - **Root Cause**: The renderer added `Math.PI / 2` to headings, but the
-    Font Awesome vehicle sprites already point along +x (angle 0).
-  - **Remediation**: Rotate by `heading` and `facing` only.
-  - **Verification**: Manual browser check of level 1.
-
-- **[PATHOLOGY-NEW] Mute Icon Missing in Production Builds**
-  (`js/main.ts`)
-  - **Symptom / Recognition**: The sound button showed a broken image in
-    `npm run preview`; the request went to `js/assets/images/branding/`.
-  - **Root Cause**: Vite only rewrites `new URL(path, import.meta.url)`
-    when `path` is a string literal; the path was chosen by a ternary.
-  - **Remediation**: Two module constants, `SOUND_ON_ICON` and
-    `SOUND_OFF_ICON`, each built from a literal path.
-  - **Verification**: Built page loads the hashed icon (browser check).
-
-#### Boundaries & Negative Constraints (v0.2.0)
-
-- **[BOUNDARY] Fairness: F11 Bot Coverage Incomplete**
-  (`tests/integration/simulation.test.ts`)
-  - **Limitation**: With 9 lives and fixed seeds, the scripted bot clears
-    65 of the 70 normal levels 1 to 74; levels 40, 44, 55, 73 and 74
-    (dense tracking beams) and the level 75 boss are not cleared. Tracking
-    beams stay active 2.5 to 4 s, longer than the 2.0 s invulnerability.
-  - **Enforcement**: Recorded as `it.todo` entries, visible in every test
-    run; no test is skipped silently.
-- **[BOUNDARY] Toolchain: Node 22.20 Pins**
-  (`package.json`)
-  - **Limitation**: Stylelint 18 and html-validate 11 need Node 22.22 or
-    later, so Stylelint 17.16 and html-validate 10.17 are pinned; Vitest
-    stays on 4.1 for the html-validate peer range.
-  - **Enforcement**: `npm install` reports no `EBADENGINE` warnings.
-
-#### Terminology & Glossary (v0.2.0)
-
-- **[TERM] Run Ticket**: Server-issued run id and seed, valid for 24 h and
-  accepted for one submission only.
-- **[TERM] Pending Run**: A finished run the client could not submit, kept
-  in `star-eater:v1:pending-runs` and retried on the next launch.
-
-### [v0.1.0] - 2026-12-10
-
-#### Features & Architecture (v0.1.0)
-
-- **[FEAT] Docs: Consolidated Game Design Specification v3.0**
-  (`docs/game-design-spec.md`)
-  - **Mechanism**: Merges 15 draft sources into one rule set; records 32
-    draft conflicts (C1 to C32) with decisions; defines 16 enemy variants,
-    5 bosses with 3 phases each, 6 collectables, 5 power-ups, levels 1 to 75
-    and the endless formulas, plus 11 testable fairness invariants (F1 to
-    F11).
-  - **Control Planes**: None - Internal
-  - **Invariants & Config**: Numbers move to `data/*.json` once created;
-    the JSON then becomes canonical and the spec tables mirror it.
-  - **Status**: `NOT_IMPLEMENTED`
-- **[FEAT] Docs: TypeScript Implementation and Migration Guide**
-  (`docs/ts-implementation-guide.md`)
-  - **Mechanism**: Specifies Vite plus strict TypeScript, a 60 Hz fixed-step
-    deterministic simulation, Zod-validated data with `z.infer` types,
-    strategy registries typed with `satisfies Record<Id, Strategy>`, and an
-    8-phase migration plan with quality gates.
-  - **Control Planes**: None - Internal
-  - **Invariants & Config**: `tsconfig.json` with `strict`,
-    `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes`; ESLint
-    `strictTypeChecked` with `--max-warnings 0`. Decision D2 (no React,
-    Canvas 2D arena, plain DOM HUD and modals) approved by the owner.
-  - **Status**: `NOT_IMPLEMENTED`
-
-- **[FEAT] Docs: Shared Leaderboard and GitHub Pages Hosting Design**
-  (`docs/game-design-spec.md`, `docs/ts-implementation-guide.md`)
-  - **Mechanism**: Game served statically from GitHub Pages; scores go to a
-    Cloudflare Worker with a D1 database through `LeaderboardPort`. Runs
-    use server-issued tickets (id plus seed); submissions are checked for
-    ticket validity, play-time minimum and a `maxScore` bound shared with
-    the client in `shared/score-bounds.ts`.
-  - **Control Planes**: API `POST /v1/runs`, `POST /v1/scores`,
-    `GET /v1/boards/:board`
-  - **Invariants & Config**: `VITE_LEADERBOARD_URL`, `ALLOWED_ORIGINS`,
-    Worker secret `IP_HASH_SALT`; 20 tickets and 20 submissions per hour
-    per hashed client network; tickets expire after 24 h. Cloudflare
-    hosting (decision D10) approved by the owner.
-  - **Status**: `NOT_IMPLEMENTED`
-
-- **[FEAT] Docs: Owner Design Decisions (Spec Section 19)**
-  (`docs/game-design-spec.md`, `docs/ts-implementation-guide.md`)
-  - **Mechanism**: Records seven decisions: no campaign continues and
-    Endless-only checkpoints (levels 76, 91, 106, ...), separate Assist
-    boards, weaponless player, placeholder sprites, 9-life cap, retirement
-    of `src/docs/game-spec.html`, English then Croatian UI.
-  - **Control Planes**: API boards `assist-campaign`, `assist-endless`;
-    settings modal language selector.
-  - **Invariants & Config**: `scores.continues` column; run score is the
-    best across Endless attempts; `strings-hr.ts` must cover every key of
-    `strings-en.ts` (type-checked).
-  - **Status**: `NOT_IMPLEMENTED`
-
-#### Boundaries & Negative Constraints (v0.1.0)
-
-- **[BOUNDARY] Build: Create React App Toolchain Non-Functional**
-  (`package.json`)
-  - **Limitation**: `react-scripts` resolves to a 0.0.0 placeholder, so
-    `npm start` and `npm run build` cannot run until the phase 0 toolchain
-    reset in the guide is applied.
-  - **Enforcement**: None; the scripts fail at invocation.
-
-#### Terminology & Glossary (v0.1.0)
-
-- **[TERM] Attack Token**: Director-issued permit limiting how many enemies
-  may be in Windup or Active at once (design spec Section 9.3).
-- **[TERM] Bomb Damage**: Per-boss multiplier applied to every boss damage
-  source so fights stay between 1 and 5 minutes.
+... [truncated for diff preview]

@@ -28,7 +28,10 @@ export type AuditAction =
   | 'setup-saved'
   | 'setup-restored'
   | 'difficulty-saved'
-  | 'difficulty-restored';
+  | 'difficulty-restored'
+  | 'announcement-created'
+  | 'message-sent'
+  | 'message-archived';
 
 export async function audit(
   db: SqlDatabase,

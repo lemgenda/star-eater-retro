@@ -30,6 +30,8 @@ const QUERIES = {
   surveyAnswers: 'SELECT survey, answers_json, answered_at FROM survey_answers WHERE user_id = ? ORDER BY answered_at',
   surveyReminders: 'SELECT survey, due_at, mailed_at FROM survey_reminders WHERE user_id = ? ORDER BY due_at',
   nicknameReservations: 'SELECT nickname, until FROM nickname_reservations WHERE user_id = ?',
+  directMessages: 'SELECT kind, title_en, body_en, title_hr, body_hr, pinned, created_at FROM messages WHERE recipient_id = ? ORDER BY created_at',
+  messageReads: 'SELECT message_id, read_at FROM message_reads WHERE user_id = ? ORDER BY read_at',
 } as const;
 
 const pictureRowSchema = z.object({ style: z.string(), picture_id: z.string(), created_at: z.number() });

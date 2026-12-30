@@ -90,7 +90,7 @@ describe('tier to variation (P-16)', () => {
     recordUse(w, 'thrustSeconds', arsenal.rearJets.stats.speed.milestone);
     recordUse(w, 'ionPulses', arsenal.ionPulse.stats.radius.milestone * 2.4);
     const v = Object.fromEntries(shipLayers(w, LOOK).map((l) => [l.id, l.variation]));
-    expect(v).toEqual({ engineGlow: 10, engine: 10, beamWeapon: 3, hull: 4, projectileWeapon: 6, ionCore: 8, decal: 1, shield: 7 });
+    expect(v).toEqual({ engineGlow: 10, engine: 10, beamWeapon: 5, hull: 4, projectileWeapon: 7, ionCore: 8, decal: 1, shield: 8 });
   });
 
   it('gives every other weapon track its own module with its own variation', () => {
@@ -98,7 +98,7 @@ describe('tier to variation (P-16)', () => {
     w.run.arsenal.blaster = true;
     recordUse(w, 'blasterShots', 5000);
     const modules = Object.fromEntries(layerOf(w, 'projectileWeapon').modules.map((m) => [m.id, m.variation]));
-    expect(modules).toEqual({ noseBlasters: 2, fireInterval: 5, range: 3, bulletSpeed: 2 });
+    expect(modules).toEqual({ innerWingBlasters: 4, fireInterval: 7, range: 5, bulletSpeed: 5 });
   });
 });
 

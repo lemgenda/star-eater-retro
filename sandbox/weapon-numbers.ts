@@ -5,7 +5,7 @@
  */
 import type { MasteryTrack } from '../js/modules/config/arsenal-schema.ts';
 import { loadConfig } from '../js/modules/config/game-config.ts';
-import { masteryRank, masteryValue } from '../js/modules/mastery/mastery-curve.ts';
+import { masteryRank, masteryValue, usesForRank } from '../js/modules/mastery/mastery-curve.ts';
 
 /** The sliders the numbers depend on, 1 to 10 each. */
 export interface WeaponSliders {
@@ -25,9 +25,10 @@ export interface WeaponSliders {
 
 const { arsenal } = loadConfig();
 const RANKS = arsenal.masteryRanks;
+const RANK_EXP = arsenal.masteryRankExponent;
 
 export const valueAt = (track: MasteryTrack, step: number): number =>
-  masteryValue(track, step <= 1 ? 0 : (track.milestone * step) / RANKS, arsenal.masteryExponent);
+  masteryValue(track, step <= 1 ? 0 : usesForRank(track, step, RANKS, RANK_EXP), arsenal.masteryExponent);
 
 const { starBlaster, noseBeam, ionPulse } = arsenal;
 const rankOf = (milestones: readonly { readonly id: string; readonly rank: number }[], id: string): number => {
@@ -72,8 +73,8 @@ export function beamNumbers(s: WeaponSliders): { readonly width: number; readonl
  */
 export function beamTrackRanks(s: WeaponSliders): Readonly<Record<keyof typeof noseBeam.stats, number>> {
   const { damagePerSecond, energyUse, cooldown, overheatChance, duration } = noseBeam.stats;
-  const energy = Math.ceil((damagePerSecond.milestone * s.beamDmg) / RANKS);
-  const rank = (track: MasteryTrack): number => masteryRank(track, energy, RANKS);
+  const energy = Math.ceil(usesForRank(damagePerSecond, s.beamDmg, RANKS, RANK_EXP));
+  const rank = (track: MasteryTrack): number => masteryRank(track, energy, RANKS, RANK_EXP);
   return {
     damagePerSecond: s.beamDmg,
     width: s.beamWidth,

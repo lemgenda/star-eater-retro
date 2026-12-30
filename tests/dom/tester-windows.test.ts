@@ -6,6 +6,7 @@ import { surveyOf, SURVEYS, type ReportPlace } from '../../shared/tester-contrac
 import { AccountsError } from '../../js/modules/accounts/api-transport.ts';
 import { StaffApi } from '../../js/modules/accounts/staff-api.ts';
 import { TesterApi } from '../../js/modules/accounts/tester-api.ts';
+import { GAME_VERSION } from '../../js/modules/app/game-version.ts';
 import { byId } from '../../js/modules/ui/dom.ts';
 import { setLocale } from '../../js/modules/ui/i18n.ts';
 import { ModalController } from '../../js/modules/ui/modal-controller.ts';
@@ -211,7 +212,7 @@ describe('Feedback in Staff tools', () => {
     await vi.waitFor(() => {
       expect(rows.children).toHaveLength(0);
     });
-    expect(backend.sent('POST', '/admin/reports/r1')[0]?.body).toEqual({ status: 'done' });
+    expect(backend.sent('POST', '/admin/reports/r1')[0]?.body).toEqual({ status: 'done', version: GAME_VERSION });
     const picker = byId('staff-feedback-list', HTMLSelectElement);
     backend.on('GET', '/admin/testers', { testers: [{ id: 'u1', nickname: 'Tess', since: 0, playedS: 7200, shots: 200, hits: 50, bestLevel: 80, surveys: 1, reports: 2, skill: 4, claimed: 5 }] });
     picker.value = 'team';

@@ -34,8 +34,8 @@ describe('hangar cards', () => {
     const half = { ...profile, counters: { ...profile.counters, blasterShots: track.milestone / 2 } };
     const card = find(cards('blasters', half), t('hangar.stat.range'));
     expect(value(card, 'Campaign')).toBe(`${track.start.toString()} px`);
-    expect(value(card, 'Rank')).toBe('5 / 10');
-    expect(card.percent).toBe(50);
+    expect(value(card, 'Rank')).toBe('7 / 10');
+    expect(card.percent).toBe(6);
   });
 
   it('shows the first uses of a weapon instead of rounding them to nothing', () => {
@@ -45,7 +45,7 @@ describe('hangar cards', () => {
     expect(value(used(0), 'Progress')).toBe('0 / 15,000 (0%)');
     expect(value(used(1), 'Progress')).toBe('1 / 15,000 (0.1%)');
     expect(value(used(30), 'Progress')).toBe('30 / 15,000 (0.2%)');
-    expect(used(30).percent).toBe(0.2);
+    expect(used(30).percent).toBe(20);
     expect(value(used(150), 'Progress')).toBe('150 / 15,000 (1%)');
   });
 

@@ -2,6 +2,7 @@
 import { surveyOf, type ReportListing, type ReportStatus, type Survey, type SurveyResults } from '../../../shared/tester-contract.ts';
 import { AccountsError } from '../accounts/api-transport.ts';
 import type { StaffApi } from '../accounts/staff-api.ts';
+import { GAME_VERSION } from '../app/game-version.ts';
 import { csvOf } from './csv.ts';
 import { byId, make, setText } from './dom.ts';
 import type { HoloPages } from './holo/holo-pages.ts';
@@ -58,7 +59,17 @@ export class StaffFeedbackView {
       guard('staff-report-error', async () => {
         const report = this.#current;
         if (report === null) throw new AccountsError('notFound');
-        await api.markReport(report.id, report.status === 'open' ? 'done' : 'open');
+        if (report.status === 'open') {
+          const version = byId('staff-report-version', HTMLInputElement).value.trim();
+          const deployedRaw = byId('staff-report-deployed-at', HTMLInputElement).value;
+          const deployedParsed = deployedRaw === '' ? NaN : Date.parse(deployedRaw);
+          await api.markReport(report.id, 'done', {
+            ...(version.length > 0 ? { version } : {}),
+            ...(Number.isNaN(deployedParsed) ? {} : { deployedAt: deployedParsed }),
+          });
+        } else {
+          await api.markReport(report.id, 'open');
+        }
         await this.#load();
         this.#pages.leave('staff-report-page', 'staff-feedback-page');
       });
@@ -166,8 +177,14 @@ export class StaffFeedbackView {
     const kind = place.testShip === undefined ? (place.practice ? t('feedback.practice') : '') : t('feedback.testShip', { level: place.testShip });
     write('staff-report-place', `${where} ${kind}`.trimEnd());
     write('staff-report-device', t('feedback.device', { version: place.version, screen: place.screen, browser: place.browser }));
+    const open = report.status === 'open';
+    byId('staff-report-resolution', HTMLElement).hidden = !open;
+    if (open) {
+      byId('staff-report-version', HTMLInputElement).value = GAME_VERSION;
+      byId('staff-report-deployed-at', HTMLInputElement).value = '';
+    }
     write('staff-report-error', '');
-    setText(this.#mark, t(report.status === 'open' ? 'feedback.finish' : 'feedback.reopen'));
+    setText(this.#mark, t(open ? 'feedback.finish' : 'feedback.reopen'));
   }
 
   #showResults(survey: Survey, results: SurveyResults): void {

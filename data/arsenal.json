@@ -1,5 +1,6 @@
 {
-  "masteryExponent": 0.6,
+  "masteryExponent": 0.5,
+  "masteryRankExponent": 2,
   "masteryRanks": 10,
   "starBlaster": {
     "unlock": { "fromLevel": 61, "toLevel": 74, "startChance": 0.1, "appearAfter": [3, 12] },

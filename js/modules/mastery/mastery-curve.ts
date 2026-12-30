@@ -15,8 +15,20 @@ export const masteryValue = (track: MasteryTrack, uses: number, exponent: number
 export const milestoneReached = (track: MasteryTrack, uses: number): boolean => uses >= track.milestone;
 
 /**
- * Displayed rank (spec 20.5): one per `1 / ranks` of the goal, capped at
- * `ranks`; `min(10, floor(10 * n / N))` with today's ten ranks.
+ * Uses required to reach `rank` (0 to `ranks`) on the rank curve:
+ * uses(k) = milestone * (k / ranks) ^ rankExponent.
  */
-export const masteryRank = (track: MasteryTrack, uses: number, ranks: number): number =>
-  Math.min(ranks, Math.floor((ranks * Math.max(0, uses)) / track.milestone));
+export const usesForRank = (track: MasteryTrack, rank: number, ranks: number, rankExponent = 1): number => {
+  const clamped = Math.min(ranks, Math.max(0, rank));
+  return track.milestone * (clamped / ranks) ** rankExponent;
+};
+
+/**
+ * Displayed rank (spec 20.5): inverse of `usesForRank`, capped at `ranks`.
+ * With `rankExponent = 2`, early ranks come quickly (1%, 4%, 9%, 16%, 25% of N)
+ * while higher ranks take progressively longer up to 100% at `ranks`.
+ */
+export const masteryRank = (track: MasteryTrack, uses: number, ranks: number, rankExponent = 1): number => {
+  const fraction = Math.min(1, Math.max(0, uses) / track.milestone);
+  return Math.min(ranks, Math.floor(ranks * fraction ** (1 / rankExponent) + 1e-12));
+};

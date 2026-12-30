@@ -31,6 +31,7 @@ export class FakeBackend {
 
   constructor() {
     this.on('POST', '/auth/salt', { salt: SALT });
+    this.on('GET', '/me/messages', { messages: [], unread: 0 });
   }
 
   /** Answer `method path` with a JSON body, or with what `body` makes of the request. */

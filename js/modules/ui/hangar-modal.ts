@@ -6,7 +6,7 @@
  * the hangar profile (spec 20.2).
  */
 import type { GameConfig } from '../config/game-config.ts';
-import { masteryRank, masteryValue } from '../mastery/mastery-curve.ts';
+import { masteryRank, masteryValue, usesForRank } from '../mastery/mastery-curve.ts';
 import { masteryTracks, milestonesFor, type MasteryTrackRef, type MilestoneRef } from '../mastery/mastery-tracks.ts';
 import type { HangarSnapshot } from '../world/types.ts';
 import { byId, make, setText } from './dom.ts';
@@ -119,8 +119,8 @@ export class HangarModal {
   }
 
   #rank(ref: Pick<MasteryTrackRef, 'track'>, uses: number): string {
-    const ranks = this.#config.arsenal.masteryRanks;
-    return `${masteryRank(ref.track, uses, ranks).toString()} / ${ranks.toString()}`;
+    const { masteryRanks: ranks, masteryRankExponent } = this.#config.arsenal;
+    return `${masteryRank(ref.track, uses, ranks, masteryRankExponent).toString()} / ${ranks.toString()}`;
   }
 
   /** Uses toward the milestone, its share, and the uses still needed until it is reached. */
@@ -133,10 +133,10 @@ export class HangarModal {
   /** A readable milestone card, separate from the mastery stat cards. */
   #milestoneCard(ref: MilestoneRef, uses: number, profile: HangarSnapshot): HTMLElement {
     const ms = ref.milestone;
-    const ranks = this.#config.arsenal.masteryRanks;
+    const { masteryRanks: ranks, masteryRankExponent } = this.#config.arsenal;
     const badge = ms.badge;
-    const reached = masteryRank(ref.track, uses, ranks) >= ms.rank || (badge !== undefined && profile.badges.includes(badge));
-    const goal = (ref.track.milestone * ms.rank) / ranks;
+    const reached = masteryRank(ref.track, uses, ranks, masteryRankExponent) >= ms.rank || (badge !== undefined && profile.badges.includes(badge));
+    const goal = usesForRank(ref.track, ms.rank, ranks, masteryRankExponent);
     const card = make('li', undefined, 'hangar-milestone');
     card.dataset['entry'] = '';
     const status = t(reached ? 'hangar.earned' : 'hangar.locked');

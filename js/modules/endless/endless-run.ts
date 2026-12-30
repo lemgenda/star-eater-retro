@@ -14,8 +14,9 @@ import { EMPTY_HANGAR } from '../mastery/mastery-tracker.ts';
 import { STORAGE_KEYS } from '../persistence/storage-keys.ts';
 import type { StoragePort } from '../persistence/storage-port.ts';
 import { ELITE_BADGE } from '../../../shared/pilot-rank.ts';
+import type { MasteryCounter } from '../../../shared/progress-contract.ts';
 import { fullyUpgraded } from '../profile/elite-ace.ts';
-import { loadProfile, mergeIntoProfile, recordBadge, recordBadges, recordRun, toSnapshot } from '../profile/hangar-profile.ts';
+import { loadProfile, mergeIntoProfile, recordBadge, recordBadges, recordMasteryDelta, recordRun, toSnapshot } from '../profile/hangar-profile.ts';
 import { runSnapshotSchema, SNAPSHOT_FORMAT, snapshotFormatSchema, snapshotUpgrades, type RunSnapshot } from '../saves/run-snapshot.ts';
 import type { HangarSnapshot, World } from '../world/types.ts';
 
@@ -60,11 +61,11 @@ export const hangarForRun = (storage: StoragePort): HangarSnapshot => toSnapshot
 /** Santa Adventure and a test ship lend their own upgrades: the player brings only badges. */
 export const hangarForLentShip = (storage: StoragePort): HangarSnapshot => ({ ...EMPTY_HANGAR, badges: loadProfile(storage).badges });
 
-/** Keep what a run earned. */
-export function keepRunProgress(storage: StoragePort, world: World): void {
+/** Keep what a run earned. In Santa Adventure, real mastery uses add onto the hangar without copying lent ship parts. */
+export function keepRunProgress(storage: StoragePort, world: World, santaSaved?: Record<MasteryCounter, number>): void {
   if (world.run.santa !== null) {
-    // The upgrades of Santa Adventure are lent: only its badges are earned.
-    recordBadges(storage, world);
+    if (santaSaved === undefined) recordBadges(storage, world);
+    else recordMasteryDelta(storage, world, santaSaved);
     return;
   }
   recordRun(storage, world);

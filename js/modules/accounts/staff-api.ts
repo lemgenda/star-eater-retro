@@ -23,6 +23,7 @@ import {
 import type { Role } from '../../../shared/roles.ts';
 import { betaDetailSchema, betaListSchema, type BetaDecision, type BetaDetail, type BetaList, type BetaListing } from '../../../shared/beta-contract.ts';
 import { okSchema, reportListSchema, surveyResultsSchema, testerTeamSchema, type ReportListing, type ReportStatus, type SurveyResults, type TesterTeam } from '../../../shared/tester-contract.ts';
+import { createdMessageSchema, staffMessageListSchema, type CreateMessage, type StaffMessageList } from '../../../shared/messages-contract.ts';
 import type { AccountToken } from '../../../shared/account-tokens.ts';
 import type { ApiTransport } from './api-transport.ts';
 import type { PasswordProver } from './password-proof-client.ts';
@@ -144,8 +145,12 @@ export class StaffApi {
     return this.#t.request(`/admin/reports?status=${status}`, reportListSchema);
   }
 
-  async markReport(id: string, status: ReportStatus): Promise<void> {
-    await this.#t.request(`/admin/reports/${encodeURIComponent(id)}`, okSchema, { status });
+  async markReport(
+    id: string,
+    status: ReportStatus,
+    resolution?: { readonly version?: string; readonly deployedAt?: number },
+  ): Promise<void> {
+    await this.#t.request(`/admin/reports/${encodeURIComponent(id)}`, okSchema, { status, ...resolution });
   }
 
   testers(): Promise<TesterTeam> {
@@ -166,5 +171,17 @@ export class StaffApi {
 
   async audit(): Promise<AuditEntry[]> {
     return (await this.#t.request('/admin/audit', auditListSchema)).entries;
+  }
+
+  messages(): Promise<StaffMessageList> {
+    return this.#t.request('/admin/messages', staffMessageListSchema);
+  }
+
+  async sendMessage(input: CreateMessage): Promise<string> {
+    return (await this.#t.request('/admin/messages', createdMessageSchema, input)).id;
+  }
+
+  async archiveMessage(id: string): Promise<void> {
+    await this.#t.request(`/admin/messages/${encodeURIComponent(id)}/archive`, okSchema, {});
   }
 }

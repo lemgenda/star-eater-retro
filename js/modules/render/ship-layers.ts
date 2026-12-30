@@ -35,7 +35,7 @@ function trackRank(world: World, counter: MasteryCounter, stat: string): number 
   if (!endless(world)) return 0;
   const ref = tracksFor(world.config, counter).find((t) => t.stat === stat);
   if (ref === undefined) return 0;
-  return masteryRank(ref.track, withLent(world, ref.track, world.run.mastery.counters[counter]), world.config.arsenal.masteryRanks);
+  return masteryRank(ref.track, withLent(world, ref.track, world.run.mastery.counters[counter]), world.config.arsenal.masteryRanks, world.config.arsenal.masteryRankExponent);
 }
 
 /** All stat ranks for one use counter, keyed by the stat id. */
