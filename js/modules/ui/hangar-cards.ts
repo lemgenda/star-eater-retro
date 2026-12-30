@@ -6,7 +6,7 @@
 import type { ComponentId } from '../config/endless-schema.ts';
 import type { GameConfig } from '../config/game-config.ts';
 import { valueAt, type ComponentLevels } from '../endless/components.ts';
-import { masteryRank, masteryValue } from '../mastery/mastery-curve.ts';
+import { masteryRank, masteryValue, usesForRank } from '../mastery/mastery-curve.ts';
 import { milestonesFor, tracksFor, type MasteryTrackRef, type MilestoneRef } from '../mastery/mastery-tracks.ts';
 import type { MasteryCounter } from '../../../shared/progress-contract.ts';
 import type { HangarSnapshot } from '../world/types.ts';
@@ -63,20 +63,24 @@ export function growthNote(config: GameConfig, profile: HangarSnapshot, part: Ha
 const badgeState = (earned: boolean): string => t(earned ? 'hangar.earned' : 'hangar.locked');
 
 const usesOf = (config: GameConfig, profile: HangarSnapshot, ref: MasteryTrackRef | MilestoneRef, lent: number | null): number =>
-  lent === null ? profile.counters[ref.counter] : (ref.track.milestone * lent) / config.arsenal.masteryRanks;
+  lent === null ? profile.counters[ref.counter] : usesForRank(ref.track, lent, config.arsenal.masteryRanks, config.arsenal.masteryRankExponent);
 
 function trackCard(config: GameConfig, profile: HangarSnapshot, ref: MasteryTrackRef, uses: number): HangarCard {
   const { track, stat } = ref;
-  const { masteryExponent, masteryRanks } = config.arsenal;
+  const { masteryExponent, masteryRankExponent, masteryRanks } = config.arsenal;
+  const rank = masteryRank(track, uses, masteryRanks, masteryRankExponent);
   const earned = track.badge !== undefined && profile.badges.includes(track.badge);
+  const from = usesForRank(track, rank, masteryRanks, masteryRankExponent);
+  const to = rank >= masteryRanks ? track.milestone : usesForRank(track, rank + 1, masteryRanks, masteryRankExponent);
+  const percent = rank >= masteryRanks ? 100 : percentOf(Math.max(0, uses - from), Math.max(1, to - from));
   return {
     title: dataLabel(`hangar.stat.${stat}`),
-    percent: percentOf(uses, track.milestone),
+    percent,
     rows: [
       ...(ref.inCampaign ? [{ label: t('hangar.campaign'), value: statText(stat, track.start) }] : []),
       { label: t('bay.now'), value: statText(stat, masteryValue(track, uses, masteryExponent)) },
       { label: t('hangar.best'), value: statText(stat, track.best) },
-      { label: t('hangar.rank'), value: `${masteryRank(track, uses, masteryRanks).toString()} / ${masteryRanks.toString()}` },
+      { label: t('hangar.rank'), value: `${rank.toString()} / ${masteryRanks.toString()}` },
       { label: t('hangar.progress'), value: progressText(uses, track.milestone) },
       ...(track.badge === undefined ? [] : [{ label: track.badge, value: badgeState(earned), earned }]),
     ],
@@ -85,10 +89,10 @@ function trackCard(config: GameConfig, profile: HangarSnapshot, ref: MasteryTrac
 
 function milestoneCard(config: GameConfig, profile: HangarSnapshot, ref: MilestoneRef, uses: number): HangarCard {
   const { milestone, track } = ref;
-  const ranks = config.arsenal.masteryRanks;
-  const goal = (track.milestone * milestone.rank) / ranks;
+  const { masteryRanks: ranks, masteryRankExponent } = config.arsenal;
+  const goal = usesForRank(track, milestone.rank, ranks, masteryRankExponent);
   const { badge } = milestone;
-  const earned = masteryRank(track, uses, ranks) >= milestone.rank || (badge !== undefined && profile.badges.includes(badge));
+  const earned = masteryRank(track, uses, ranks, masteryRankExponent) >= milestone.rank || (badge !== undefined && profile.badges.includes(badge));
   return {
     title: dataLabel(`hangar.milestone.${milestone.id}`),
     percent: percentOf(uses, goal),

@@ -5,9 +5,11 @@
  */
 import type { MasteryTrack } from '../config/arsenal-schema.ts';
 import type { World } from '../world/types.ts';
+import { usesForRank } from './mastery-curve.ts';
 
 /** `uses` of a track plus what the run is lent; the uses themselves in every other run. */
 export function withLent(world: World, track: MasteryTrack, uses: number): number {
   const level = world.run.santa?.skill ?? world.run.testShip ?? 0;
-  return uses + (track.milestone * level) / world.config.arsenal.masteryRanks;
+  if (level <= 0) return uses;
+  return uses + usesForRank(track, level, world.config.arsenal.masteryRanks, world.config.arsenal.masteryRankExponent);
 }

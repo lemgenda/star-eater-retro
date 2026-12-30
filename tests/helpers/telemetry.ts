@@ -8,6 +8,7 @@
  */
 import { MASTERY_COUNTERS, type MasteryCounter } from '../../shared/progress-contract.ts';
 import type { CollectableKind } from '../../js/modules/config/schemas.ts';
+import { usesForRank } from '../../js/modules/mastery/mastery-curve.ts';
 import { masteryTracks, milestonesFor } from '../../js/modules/mastery/mastery-tracks.ts';
 import type { World } from '../../js/modules/world/types.ts';
 import { createEnemy } from '../../js/modules/enemies/enemy-factory.ts';
@@ -99,7 +100,7 @@ export function measureEndless(seed: number, minutes: number, options: { beamRea
   const goals = [
     ...masteryTracks(cfg).map((t) => estimate(t.id, t.counter, t.track.milestone)),
     ...MASTERY_COUNTERS.flatMap((c) =>
-      milestonesFor(cfg, c).map((m) => estimate(m.key, c, (m.track.milestone * m.milestone.rank) / cfg.arsenal.masteryRanks)),
+      milestonesFor(cfg, c).map((m) => estimate(m.key, c, usesForRank(m.track, m.milestone.rank, cfg.arsenal.masteryRanks, cfg.arsenal.masteryRankExponent))),
     ),
   ];
   return { seed, minutes, pickups, perMinute, goals, components: { ...world.run.components }, weaponFires, beamReadyAtStart: options.beamReady === true, shieldRecoveryProbeAtStart: options.shieldRecoveryProbe === true };

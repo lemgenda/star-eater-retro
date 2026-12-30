@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import type { ComponentId } from '../../js/modules/config/endless-schema.ts';
 import { rarityItem, type SpawnTableItem } from '../../js/modules/config/spawn-tables.ts';
 import { upgradeRarity } from '../../js/modules/endless/components.ts';
+import { usesForRank } from '../../js/modules/mastery/mastery-curve.ts';
 import { createEnemy } from '../../js/modules/enemies/enemy-factory.ts';
 import { hitDamage } from '../../js/modules/endless/endless-damage.ts';
 import { campaignEnd, planLevel } from '../../js/modules/progression/level-planner.ts';
@@ -54,7 +55,7 @@ describe('economy: milestone hours (design Sections 2.1 and 2.2)', () => {
   it('the reactor alone brings the beam goals, Dual Laser included, within 0.4 to 11 hours', () => {
     const reactorPerHour = cfg.arsenal.noseBeam.energy.reactorRegen * HOUR;
     const stats = cfg.arsenal.noseBeam.stats;
-    const dual = (stats.damagePerSecond.milestone * 8) / cfg.arsenal.masteryRanks;
+    const dual = usesForRank(stats.damagePerSecond, 8, cfg.arsenal.masteryRanks, cfg.arsenal.masteryRankExponent);
     const beam = [...Object.values(stats).map((s) => s.milestone), dual];
     expect(Math.min(...beam) / reactorPerHour).toBeGreaterThanOrEqual(0.4);
     expect(Math.max(...beam) / reactorPerHour).toBeLessThanOrEqual(11);

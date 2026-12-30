@@ -3,7 +3,7 @@
  * run perk, game over, victory. Owns the World and the run ticket; the UI talks only to this.
  */
 import type { RunTicket } from '../../../shared/leaderboard-contract.ts';
-import type { TokenKind, TokenPurse } from '../../../shared/progress-contract.ts';
+import type { MasteryCounter, TokenKind, TokenPurse } from '../../../shared/progress-contract.ts';
 import type { DifficultyRules } from '../config/difficulty-schema.ts';
 import type { GameConfig } from '../config/game-config.ts';
 import { randomSeed } from '../core/rng.ts';
@@ -14,6 +14,7 @@ import type { StoragePort } from '../persistence/storage-port.ts';
 import { canContinue, continueFromCheckpoint, enterEndless, jumpToLevel } from '../progression/level-flow.ts';
 import type { PerkId, PerkOfferReason } from '../config/endless-schema.ts';
 import { choosePerk } from '../endless/perks.ts';
+import { EMPTY_HANGAR } from '../mastery/mastery-tracker.ts';
 import { hangarForRun, hangarForLentShip, keepRunProgress, saveEndlessRun } from '../endless/endless-run.ts';
 import { captureRun, restoreRun, type RunSnapshot } from '../saves/run-snapshot.ts';
 import type { PlayRecorder } from '../recording/play-recorder.ts';
@@ -123,6 +124,8 @@ export class GameSession {
   #season: SantaSeason | null = null;
   /** Santa Adventure: the current level's start has gone to the server. */
   #levelSent = false;
+  /** Santa Adventure: whole mastery uses already flushed to the hangar during this visit. */
+  #santaSaved: Record<MasteryCounter, number> = { ...EMPTY_HANGAR.counters };
   /** Writes this run down, or null. */
   #recorder: PlayRecorder | null = null;
   readonly #config: GameConfig;
@@ -205,6 +208,7 @@ export class GameSession {
     this.#name = opts.name;
     this.#detach?.();
     this.#practice = false;
+    this.#santaSaved = { ...EMPTY_HANGAR.counters };
     this.#recorder?.forget();
     this.#recorder = null;
     const shared = {
@@ -441,9 +445,9 @@ export class GameSession {
     return outcome;
   }
 
-  /** Practice runs (invincible, level skip) never feed the hangar. */
+  /** Practice runs (invincible, level skip, test ships) never feed the hangar. */
   #saveProfile(world: World): void {
-    if (!this.#practice) keepRunProgress(this.#storage, world);
+    if (!this.#practice) keepRunProgress(this.#storage, world, this.#santaSaved);
   }
 
   quitToTitle(): void {

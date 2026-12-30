@@ -30,9 +30,10 @@ export function installBrowserFixtures({ session, sprites, effects, renderer, hu
   const applyFixture = (requestedRank: number): void => {
     const world = session.world;
     if (world === null) throw new Error('A browser fixture requires an active run');
-    const rank = Math.max(1, Math.min(world.config.arsenal.masteryRanks, Math.floor(requestedRank)));
+    const { masteryRanks, masteryRankExponent } = world.config.arsenal;
+    const rank = Math.max(1, Math.min(masteryRanks, Math.floor(requestedRank)));
     const usesFor = (tracks: Readonly<Record<string, { readonly milestone: number }>>): number =>
-      Math.ceil(Math.max(...Object.values(tracks).map((track) => track.milestone)) * rank / world.config.arsenal.masteryRanks);
+      Math.ceil(Math.max(...Object.values(tracks).map((track) => track.milestone)) * (rank / masteryRanks) ** masteryRankExponent);
     world.run.mode = 'endless';
     world.run.mastery.counters.blasterShots = usesFor(world.config.arsenal.starBlaster.stats);
     world.run.mastery.counters.beamEnergy = usesFor(world.config.arsenal.noseBeam.stats);

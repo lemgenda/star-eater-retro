@@ -119,8 +119,8 @@ describe('the note on a card', () => {
     expect(note('lasers')).toContain('pick up the Alien Laser');
     expect(note('lasers')).not.toContain('{level}');
     expect(note('hull')).toContain('Survival only');
-    expect(note('engines')).toBe('Campaign and Survival count together. Practice runs do not.');
-    expect(note('blasters')).toBe('Campaign and Survival count together. Practice runs do not.');
+    expect(note('engines')).toBe('Campaign, Survival and Santa Adventure count together. Practice runs and test ships do not.');
+    expect(note('blasters')).toBe('Campaign, Survival and Santa Adventure count together. Practice runs and test ships do not.');
   });
 
   it('drops the hint about the Alien Laser once it is found', () => {

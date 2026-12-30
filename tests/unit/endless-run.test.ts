@@ -126,15 +126,28 @@ describe('what a run starts with', () => {
     expect(hangarForRun(s).counters.blasterShots).toBe(900);
   });
 
-  it('brings only badges to Santa Adventure and takes only badges home', () => {
+  it('brings only badges to Santa Adventure, adds real mastery uses once, and never copies lent ship parts', () => {
     const s = legacyDevice();
     expect(hangarForLentShip(s)).toEqual({ ...EMPTY_HANGAR, badges: ['Sharpshooter'] });
     const world = newWorld({ mode: 'endless' });
     world.run.santa = { skill: 10 } as World['run']['santa'];
-    recordUse(world, 'blasterShots', 50_000);
+    world.run.arsenal.capacity = 1000;
+    world.run.arsenal.alienLaser = true;
+    const saved = { ...EMPTY_HANGAR.counters };
+    recordUse(world, 'blasterShots', 200);
+    keepRunProgress(s, world, saved);
+    // Calling save again without new uses must not double-count.
+    keepRunProgress(s, world, saved);
+    recordUse(world, 'blasterShots', 50);
+    keepRunProgress(s, world, saved);
+    expect(loadProfile(s).counters.blasterShots).toBe(900 + 250);
+    expect(loadProfile(s).magazineCapacity).toBe(80);
+    expect(loadProfile(s).alienLaser).toBe(false);
+    // Without a baseline map, only badges are saved (legacy fallback).
+    world.run.mastery.badges.add('SantaTest');
     keepRunProgress(s, world);
-    expect(loadProfile(s).counters.blasterShots).toBe(900);
-    expect(loadProfile(s).badges.length).toBeGreaterThan(1);
+    expect(loadProfile(s).badges).toContain('SantaTest');
+    expect(loadProfile(s).counters.blasterShots).toBe(1150);
   });
 
   it('adds up what the campaign and Survival gain, and gives it to the ship of Survival', () => {

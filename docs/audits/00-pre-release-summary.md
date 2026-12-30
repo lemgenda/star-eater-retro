@@ -23,6 +23,8 @@ v0.130.0. What is done and what is open stands only in the
 | Battery Pack        | 50 units      | 50, at least 5 %             |
 | Rear Jets, at most  | 3 x           | 2 x                          |
 | Survival, new start | from level 76 | or from the last checkpoint  |
+| Enemy beam length   | 400 px        | 300 px (Beam Shooter, Destr) |
+| Enemy beam active   | 1.5 to 3.0 s  | 1.1 to 1.9 s (Teal-Pink)     |
 
 The first three hold in Survival only.
 
@@ -71,6 +73,15 @@ and the two-group levels cleared with 0 stuck flights (L7 and L11 12/12, L15
 10/12; 24-seed L3 15/24, L6 12/24, L9 11/24, L14 7/24). Three 30-minute
 invincible Survival runs (seeds 11, 22, 33) reached mean level 102.3 (68.4 s
 per sector).
+
+Re-flown again on 2026-12-30 after the shorter enemy beams (v0.134.1 /
+v0.134.2, 300 px, 1.1 to 1.9 s active): Survival eased slightly for new and
+mid ships (L76 new 0.42/3 from 0.00; L100 30 % 2.58/3 and 49 % hull from
+2.33/3 and 32 %; full ship L120 93 % hull, L150 2.92/3, L200 1.92/3, L300
+0.50/3). Campaign 24-seed L9 (Teal Beam) rose from 11/24 to 14/24 with 0 stuck
+flights; L3 (15/24), L6 (12/24), L14 (7/24), L7/L11 (12/12) and L15 (10/12)
+were unchanged. Three 30-minute invincible Survival runs reached mean level
+104.3 (63.5 s per sector, about 7 % faster than v0.134.0).
 
 ## Not tested
 

@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { collect, spawnCollectable } from '../../js/modules/collectables/collectable-effects.ts';
 import { capacitorValue, jetsMultiplier } from '../../js/modules/endless/ship-mastery.ts';
 import { survivalSystem } from '../../js/modules/endless/survival.ts';
-import { masteryRank, masteryValue } from '../../js/modules/mastery/mastery-curve.ts';
+import { masteryRank, masteryValue, usesForRank } from '../../js/modules/mastery/mastery-curve.ts';
 import { hasMilestone, recordUse } from '../../js/modules/mastery/mastery-tracker.ts';
 import { tracksFor } from '../../js/modules/mastery/mastery-tracks.ts';
 import { playerSystem } from '../../js/modules/player/player-system.ts';
@@ -22,6 +22,7 @@ import { config, newWorld } from '../helpers/world.ts';
 
 const arsenal = config().arsenal;
 const RANKS = arsenal.masteryRanks;
+const RANK_EXP = arsenal.masteryRankExponent;
 const ENDLESS_START = campaignEnd(config()) + 1;
 
 function endlessWorld(): World {
@@ -44,27 +45,27 @@ describe('ranks and values (spec 20.5)', () => {
   const track = arsenal.starBlaster.stats.damage;
   const n = track.milestone;
 
-  it('shows rank min(10, floor(10 n / N))', () => {
-    expect([0, n * 0.0999, n * 0.1, n * 0.35, n * 0.999, n, n * 3].map((u) => masteryRank(track, u, RANKS))).toEqual([0, 0, 1, 3, 9, 10, 10]);
+  it('shows quadratic rank curve (early ranks fast, late ranks progressively longer)', () => {
+    expect([0, n * 0.0099, n * 0.01, n * 0.04, n * 0.09, n * 0.25, n * 0.64, n * 0.999, n, n * 3].map((u) => masteryRank(track, u, RANKS, RANK_EXP))).toEqual([0, 0, 1, 2, 3, 5, 8, 9, 10, 10]);
   });
 
   it('keeps the value continuous between ranks', () => {
     const exponent = arsenal.masteryExponent;
-    const a = masteryValue(track, n * 0.1, exponent);
-    const b = masteryValue(track, n * 0.15, exponent);
+    const a = masteryValue(track, n * 0.04, exponent);
+    const b = masteryValue(track, n * 0.06, exponent);
     expect(b).toBeGreaterThan(a);
-    expect(masteryRank(track, n * 0.15, RANKS)).toBe(masteryRank(track, n * 0.1, RANKS));
+    expect(masteryRank(track, n * 0.06, RANKS, RANK_EXP)).toBe(masteryRank(track, n * 0.04, RANKS, RANK_EXP));
   });
 
   it('moves every track of a weapon at once, each against its own goal', () => {
     const w = endlessWorld();
     recordUse(w, 'blasterShots', 5000);
-    const ranks = tracksFor(w.config, 'blasterShots').map((ref) => [ref.stat, masteryRank(ref.track, 5000, RANKS)]);
+    const ranks = tracksFor(w.config, 'blasterShots').map((ref) => [ref.stat, masteryRank(ref.track, 5000, RANKS, RANK_EXP)]);
     expect(ranks).toEqual([
-      ['fireInterval', 5],
-      ['range', 3],
-      ['bulletSpeed', 2],
-      ['damage', 2],
+      ['fireInterval', 7],
+      ['range', 5],
+      ['bulletSpeed', 5],
+      ['damage', 4],
     ]);
   });
 });
@@ -96,7 +97,8 @@ describe('rank milestones (spec 20.5)', () => {
   it('adds the inner-wing blasters at projectile damage rank 3 and the third nose blaster at rank 10', () => {
     const w = endlessWorld();
     const goal = arsenal.starBlaster.stats.damage.milestone;
-    recordUse(w, 'blasterShots', goal * 0.3 - 1);
+    const rank3 = usesForRank(arsenal.starBlaster.stats.damage, 3, RANKS, RANK_EXP);
+    recordUse(w, 'blasterShots', rank3 - 1);
     expect(hasMilestone(w, 'blasterShots', 'innerWingBlasters')).toBe(false);
     recordUse(w, 'blasterShots', 1);
     expect(hasMilestone(w, 'blasterShots', 'innerWingBlasters')).toBe(true);
@@ -109,7 +111,7 @@ describe('rank milestones (spec 20.5)', () => {
     const w = endlessWorld();
     const badges: string[] = [];
     w.events.on('mastery:badge', (e) => badges.push(e.badge));
-    recordUse(w, 'beamEnergy', arsenal.noseBeam.stats.damagePerSecond.milestone * 0.8);
+    recordUse(w, 'beamEnergy', usesForRank(arsenal.noseBeam.stats.damagePerSecond, 8, RANKS, RANK_EXP));
     w.events.flush();
     expect(badges).toContain('DualLaser');
     const veteran = endlessWorld();

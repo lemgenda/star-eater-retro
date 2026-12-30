@@ -26,9 +26,9 @@ describe('mastery curve (design Section 6)', () => {
   const range = config().arsenal.starBlaster.stats.range;
   const exponent = config().arsenal.masteryExponent;
 
-  it('front-loads growth: 10 percent of the uses gives about 25 percent of the gain', () => {
-    expect(masteryFraction(range, range.milestone / 10, exponent)).toBeCloseTo(0.1 ** 0.6, 10);
-    expect(masteryFraction(range, range.milestone / 10, exponent)).toBeGreaterThan(0.25);
+  it('front-loads growth: 10 percent of the uses gives about 32 percent of the gain', () => {
+    expect(masteryFraction(range, range.milestone / 10, exponent)).toBeCloseTo(0.1 ** 0.5, 10);
+    expect(masteryFraction(range, range.milestone / 10, exponent)).toBeGreaterThan(0.31);
   });
 
   it('runs from start to best and stops at the milestone', () => {

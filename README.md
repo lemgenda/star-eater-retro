@@ -40,6 +40,55 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.135.0] - 2026-12-30
+
+#### Features & Architecture (v0.135.0)
+
+- **[FEAT] Mastery: Quadratic Rank Curve and Faster Early Progress**
+  (`data/arsenal.json`, `js/modules/config/arsenal-schema.ts`,
+  `js/modules/mastery/mastery-curve.ts`, `js/modules/mastery/lent-mastery.ts`,
+  `js/modules/mastery/mastery-tracker.ts`, `js/modules/render/ship-layers.ts`,
+  `js/modules/ui/hangar-cards.ts`, `js/modules/ui/hangar-modal.ts`,
+  `js/modules/app/browser-fixtures.ts`, `sandbox/weapon-numbers.ts`)
+  - **Mechanism**: added `masteryRankExponent` (`2`) so rank `k` requires
+    `milestone * (k / ranks)^2` uses (1 %, 4 %, 9 %, 16 %, 25 %, 36 %, 49 %,
+    64 %, 81 %, 100 % of `N`), lowered `masteryExponent` from `0.6` to `0.5`
+    for stronger early stat gains, and switched the Hangar card bar to show
+    progress toward the next rank while keeping total uses / `N` in text.
+  - **Control Planes**: `#dlg-bay`, `#dlg-hangar`.
+  - **Invariants & Config**: total Rank 10 goals `N` are unchanged;
+    `innerWingBlasters` (damage rank 3) now unlocks at 2,250 shots and
+    `DualLaser` (beam damage rank 8) at 17,600 energy; lent ships use
+    `usesForRank` so skill level `k` stands at rank `k`.
+  - **Status**: `ACTIVE`
+- **[FEAT] Persistence: Santa Adventure Counts Real Mastery Progress**
+  (`js/modules/profile/hangar-profile.ts`, `js/modules/endless/endless-run.ts`,
+  `js/modules/app/game-session.ts`, `js/modules/ui/strings-en.ts`,
+  `js/modules/ui/strings-hr.ts`)
+  - **Mechanism**: `recordMasteryDelta` flushes only new whole mastery uses
+    earned during a Santa Adventure visit (tracked against `#santaSaved` so
+    repeated saves never double-count) plus earned badges, without copying lent
+    components, capacities, ship upgrades or the Alien Laser. Beta testers on
+    their own ship already keep progress; test ships (`testShip`) stay
+    practice runs.
+  - **Control Planes**: `#dlg-bay`, `#dlg-hangar`.
+  - **Invariants & Config**: tested by `tests/unit/endless-run.test.ts`.
+  - **Status**: `ACTIVE`
+- **[FEAT] Docs: Re-flown S4 Balance Flights After Shorter Beams**
+  (`docs/audits/04-logic-mechanics-balance-audit.md`,
+  `docs/audits/00-pre-release-summary.md`, `docs/implementation-plan.md`)
+  - **Mechanism**: recorded the 12-seed Survival (L76 to L300), Campaign
+    (L1 to L15), 24-seed two-group (L3, L6, L9, L14) and 3-seed 30-minute
+    invincible Survival pacing flights measured after the `v0.134.1` beam
+    reach and duration reductions, plus owner decisions keeping Wingmen on
+    fixed rules for 1.0 and LemNet admin-only until the Admiral is trained.
+  - **Control Planes**: None - Documentation.
+  - **Invariants & Config**: zero stuck flights; Campaign L9 (Teal Beam) rose
+    from 11/24 to 14/24, L76 new ship rose from 0.00/3 to 0.42/3, L100 30 %
+    rose from 2.33/3 (32 % hull) to 2.58/3 (49 % hull), and 30-minute pacing
+    rose from level 102.3 (68.4 s/sector) to 104.3 (63.5 s/sector).
+  - **Status**: `ACTIVE`
+
 ### [v0.134.2] - 2026-12-30
 
 #### Pathologies & Remediations (v0.134.2)

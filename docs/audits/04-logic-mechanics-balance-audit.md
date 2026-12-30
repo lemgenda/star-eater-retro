@@ -139,7 +139,7 @@ nothing.
 - v0.128.0: N5, the Rear Jets reach 2 times the speed.
 - v0.128.1: L5, and misplaced comments put right.
 
-## Flights with the approved numbers (v0.134.0)
+## Flights with the approved numbers (v0.134.0 and v0.134.2)
 
 Re-flown on 2026-12-30 with the approved N1 to N5 numbers (Rear Jets at most
 2 x, Welding Set at least 10 %, Bullet Pack and Battery Pack at least 5 %) and
@@ -171,3 +171,33 @@ minutes: Structural Integrity 4.7, Armour Plating 3.3, Shield Generators 4.0,
 Maneuvering Thrusters 3.7, Ammo Magazine 7.0 and Energy Cell 7.3. Wingman calls
 spawned and were collected throughout (Pirate 7.0, Sentinel 4.7, Berserker
 3.7).
+
+### Re-flown after shorter enemy beams (v0.134.1 / v0.134.2)
+
+Beam Shooters and Destroyer beam sub-attacks: length 300 px (from 400 px),
+Beam Shooter range band 180-250 px (Pink 180-240 px), active times Teal 1.4 s,
+Silver 1.1 s, Blue 1.6 s, Pink 1.9 s. Same 12-seed Survival setup:
+
+| Level | New ship   | 30 % upgraded | Full ship   |
+| ----- | ---------- | ------------- | ----------- |
+| 76    | 0.42 (0 %) | 3.00 (88 %)   | 3.00 (99 %) |
+| 100   | 0.92 (0 %) | 2.58 (49 %)   | 3.00 (98 %) |
+| 120   | 0.33 (0 %) | 1.50 (4 %)    | 3.00 (93 %) |
+| 150   | 0.00 (0 %) | 0.00 (0 %)    | 2.92 (49 %) |
+| 200   | 0.00 (0 %) | 0.58 (0 %)    | 1.92 (15 %) |
+| 300   | 0.00 (0 %) | 0.00 (0 %)    | 0.50 (0 %)  |
+
+On L200 (3 flights), the full ship again reached the 300 s flight cap still
+alive inside a sector fight. Zero flights dead-ended or got stuck.
+
+Campaign levels 1 to 15 (12 seeds each, delay 0.15 s) cleared with 0 stuck
+flights; L7 and L11 mini bosses won 12 of 12, and L15 won 10 of 12. With 24
+seeds on the two-group levels, wins were: L3 15 of 24, L6 12 of 24, L9 14 of
+24 (up from 11), and L14 7 of 24 (0 stuck).
+
+Three 30-minute invincible Survival runs (seeds 11, 22 and 33 from level 76)
+reached mean level 104.3 (63.5 s per sector, about 7 % faster than v0.134.0).
+Mean component levels after 30 minutes: Structural Integrity 4.7, Armour
+Plating 3.0, Shield Generators 4.0, Maneuvering Thrusters 3.3, Ammo Magazine
+7.3 and Energy Cell 7.7. Wingman calls collected: Pirate 6.0, Sentinel 5.0,
+Berserker 3.7.

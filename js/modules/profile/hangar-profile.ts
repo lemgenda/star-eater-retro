@@ -119,6 +119,31 @@ export function recordBadges(storage: StoragePort, world: World): HangarProfile 
   return next;
 }
 
+/**
+ * Add only the real mastery uses earned during a lent-ship run (Santa Adventure)
+ * since `saved` was last flushed, plus any earned badges. Lent components,
+ * capacities, ship upgrades and the Alien Laser are never copied to the hangar.
+ */
+export function recordMasteryDelta(storage: StoragePort, world: World, saved: Record<MasteryCounter, number>): HangarProfile {
+  const stored = loadProfile(storage);
+  const nextCounters = { ...stored.counters };
+  for (const c of MASTERY_COUNTERS) {
+    const whole = Math.floor(world.run.mastery.counters[c]);
+    const delta = Math.max(0, whole - saved[c]);
+    if (delta > 0) {
+      nextCounters[c] += delta;
+      saved[c] += delta;
+    }
+  }
+  const next: HangarProfile = {
+    ...stored,
+    counters: nextCounters,
+    badges: [...new Set([...stored.badges, ...world.run.mastery.badges])],
+  };
+  storage.write(STORAGE_KEYS.hangar, next);
+  return next;
+}
+
 /** Keep one badge that a run earned outside the mastery tracks. */
 export function recordBadge(storage: StoragePort, badge: string): void {
   const stored = loadProfile(storage);

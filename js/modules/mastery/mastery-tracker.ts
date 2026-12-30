@@ -29,7 +29,7 @@ export const newMastery = (hangar: HangarSnapshot): MasteryState => ({
 
 /** Whether `uses` reach a milestone's rank. */
 const rankReached = (world: World, ref: MilestoneRef, uses: number): boolean =>
-  masteryRank(ref.track, uses, world.config.arsenal.masteryRanks) >= ref.milestone.rank;
+  masteryRank(ref.track, uses, world.config.arsenal.masteryRanks, world.config.arsenal.masteryRankExponent) >= ref.milestone.rank;
 
 /**
  * Whether the run holds a milestone (`<owner>.<id>`, for example

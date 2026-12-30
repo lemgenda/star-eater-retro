@@ -41,7 +41,9 @@ const shipTrack = <K extends string>(stat: K) => z.object({ stats: z.object({ [s
 export const arsenalFileSchema = z.object({
   /** Exponent of the shared growth curve; below 1 front-loads growth. */
   masteryExponent: z.number().gt(0).max(1),
-  /** Displayed ranks: one per `1 / masteryRanks` of the goal (spec 20.5). */
+  /** Exponent for rank thresholds: uses for rank k = milestone * (k / masteryRanks)^masteryRankExponent. */
+  masteryRankExponent: z.number().min(1),
+  /** Displayed ranks up to the goal (spec 20.5). */
   masteryRanks: z.int().min(1),
   starBlaster: z.object({
     unlock: z

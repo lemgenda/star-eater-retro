@@ -93,17 +93,20 @@ the hangar's ship upgrades. Extended power values apply.
 ### 2.2 Mastery Tracks
 
 Formula (`js/modules/mastery/mastery-curve.ts`), with `n` uses, goal
-`N` (the data key `milestone`) and exponent `e = 0.6`:
+`N` (the data key `milestone`), stat exponent `e = 0.5` and rank
+exponent `p = 2` (`masteryRankExponent`):
 
 ```text
 value(n) = start + (best - start) * min(1, n / N) ^ e
-rank(n)  = min(10, floor(10 * n / N))
+rank(n)  = min(10, floor(10 * min(1, n / N) ^ (1 / p)))
 ```
 
-At 10 % of the goal a track has 25.1 % of its gain, at 25 % it has
-43.5 %, at 50 % it has 66.0 %. A badge is awarded when `n >= N`. All
-tracks of a counter progress at once (spec 20.5). The Hangar shows each
-track's rank from 0 to 10 (`masteryRanks` in `arsenal.json`).
+At 10 % of the goal a track has 31.6 % of its gain, at 25 % it has
+50.0 %, at 50 % it has 70.7 %. Ranks arrive at 1 %, 4 %, 9 %, 16 %,
+25 %, 36 %, 49 %, 64 %, 81 % and 100 % of `N`. A badge is awarded when
+`n >= N`. All tracks of a counter progress at once (spec 20.5). The
+Hangar shows each track's rank from 0 to 10 (`masteryRanks` in
+`arsenal.json`) and a bar toward the next rank.
 
 Counters (`shared/progress-contract.ts`, `MASTERY_COUNTERS`):
 
@@ -187,7 +190,7 @@ Notes on the logic:
 | `IntenseHeat`     | `noseBeam.damagePerSecond` | 27,500 |
 | `HeatSink`        | `noseBeam.overheatChance`  | 13,000 |
 | `LongSweep`       | `noseBeam.duration`        | 19,000 |
-| `DualLaser`       | `noseBeam.dualLaser`       | 22,000 |
+| `DualLaser`       | `noseBeam.dualLaser`       | 17,600 |
 
 Every badge keeps its id; an earned badge is never taken away. Rank
 milestones (`milestones` in `arsenal.json`):

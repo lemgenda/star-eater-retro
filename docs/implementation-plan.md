@@ -1300,9 +1300,9 @@ the training before version 1.0. Rules and numbers:
       own (`docs/training-bridge.md`, "Wingmen of Survival").
 - [ ] The trainer adds three rows to its table of roles and trains them, after
       the training of the campaign levels.
-- [ ] Owner: flown on the website by the model or by the fixed rules. The model
-      needs its runtime in the site (about 29 MB) and a wider security policy.
-      Until then the rules fly.
+- [x] Owner: flown on the website by the fixed rules for 1.0 (owner,
+      2026-12-30). The model needs its runtime in the site (about 29 MB) and a
+      wider security policy, so it waits until after 1.0.
 
 ## 10. LemNet and Its Admiral
 
@@ -1376,5 +1376,6 @@ can do none of this and is not trained any more.
 - [x] The mode playable for admins (v0.132.0): cards before and after a round,
       the fleet and the messages of the Admiral, in three styles.
 - [ ] The Admiral trained. It takes over only once it beats the fixed rules.
-- [ ] The mode for every player, with the owner's word: a board, statistics and
-      whether a round can be saved.
+- [ ] The mode for every player, kept admin-only until the Admiral is trained
+      (owner, 2026-12-30); then decide board, statistics and whether a round can
+      be saved.
