@@ -7,63 +7,43 @@
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
 <title>Ship workbench - Star Eater Sandbox</title>
-  <script type="module" crossorigin src="../js/sandbox-sHcppNBX.js"></script>
-  <link rel="modulepreload" crossorigin href="../js/modules/dom-DuU9Wn3t.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/cards-C-_U_Pl2.js">
+  <script type="module" crossorigin src="../js/sandbox-IDENa8AU.js"></script>
   <link rel="modulepreload" crossorigin href="../js/modules/zod-Bp0KNYDc.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/durations-BuKTE3eb.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/game-config-5imaLpph.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/math-DkQWHNpd.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/visual-styles-Umyd_0zG.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/game-config-BfGKxteS.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/dom-D3QlvblP.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/ship-appearance-RZaVJF4h.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/visual-styles-C0i0ZuGz.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/sandbox-page-De60TBBc.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/durations-Doq4qQNS.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/math-BHUbI_JD.js">
   <link rel="modulepreload" crossorigin href="../js/modules/ship-mount-geometry-CMAs-ITD.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/nose-beam-DGJLMmEx.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/nose-beam-QpQZkACR.js">
   <link rel="modulepreload" crossorigin href="../js/modules/asset-id-Bma4MT-y.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/adaptive-level-YV_LeFW6.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/simulation-CNYWmP5b.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/storage-keys-BOXO7xVT.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/storage-port-GQXVtFIp.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/ship-look-DAQ-ZCwL.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/wingman-look-C7xB1Xky.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/boss-presenter-B9MD2Lst.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/modern-effects-layer-cjC5gjhR.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/ship-mounts-HLICxHd6.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/modern-effect-views-BWIdegPQ.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/modern-ship-pictures-CE7AUTxp.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/adaptive-level-WnVazqc5.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/simulation-WOaT6esH.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/storage-keys-BFgMGNXt.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/storage-port-IqaYLcMj.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/ship-look-Cjtr7SQJ.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/wingman-look-Dq3obazW.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/boss-presenter-mY0270jP.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/modern-effects-layer-DzfFKWdZ.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/ship-mounts-DZX5_STb.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/modern-effect-views-7SXvYaje.js">
+  <link rel="modulepreload" crossorigin href="../js/modules/modern-ship-pictures-CgpAcoV-.js">
   <link rel="modulepreload" crossorigin href="../js/modules/player-fire-sprites-CrQN14n-.js">
-  <link rel="modulepreload" crossorigin href="../js/modules/questions-B5ONBhWx.js">
-  <link rel="stylesheet" crossorigin href="../css/cards-DOBS1QMQ.css">
-  <link rel="stylesheet" crossorigin href="../css/sandbox-Cn2fgFub.css">
+  <link rel="modulepreload" crossorigin href="../js/modules/questions-DXUM5Seb.js">
+  <link rel="stylesheet" crossorigin href="../css/sandbox-page-CeBYBbTv.css">
+  <link rel="stylesheet" crossorigin href="../css/sandbox-DzL0szIn.css">
 </head>
 <body class="sb-page bench">
-<header class="sb-head sb">
-  <strong>Star Eater Sandbox</strong>
-  <nav class="sb-nav" aria-label="Sandbox">
-    <a href="./starship-sandbox.html" aria-current="page">Ship</a>
-    <a href="./showroom.html">Bosses and enemies</a>
-    <a href="./difficulty.html">Survival difficulty</a>
-    <a href="./sounds.html">Sounds</a>
-  </nav>
-  <span class="sb-state">Kept in this browser</span>
-</header>
 <div class="bench-work">
-<aside id="sidebar" class="sb" aria-label="Settings">
-  <div id="missingSheets" class="missing-sheets" role="status" hidden>
-    <p id="missingSheetsText"></p>
-    <div class="sb-buttons">
-      <button type="button" class="is-main" id="giveSheetsBtn">Choose pictures</button>
-      <button type="button" id="useGameSheetsBtn">Use the game's pictures</button>
-    </div>
-  </div>
-  <div class="bench-tabs" id="benchTabs" role="tablist" aria-label="Settings">
-      <button type="button" role="tab" id="tab-ship" aria-controls="panel-ship" aria-selected="true">Ship</button>
-      <button type="button" role="tab" id="tab-upgrades" aria-controls="panel-upgrades" aria-selected="false">Upgrades</button>
-      <button type="button" role="tab" id="tab-flight" aria-controls="panel-flight" aria-selected="false">Flight</button>
-      <button type="button" role="tab" id="tab-parts" aria-controls="panel-parts" aria-selected="false">Parts</button>
-      <button type="button" role="tab" id="tab-test" aria-controls="panel-test" aria-selected="false">Test</button>
-      <button type="button" role="tab" id="tab-save" aria-controls="panel-save" aria-selected="false">Save</button>
-  </div>
+<aside id="sidebar" class="sb sb-panel" aria-labelledby="part-title" hidden>
+  <header class="sb-title">
+    <h2 id="part-title" tabindex="-1">Settings</h2>
+    <h1>Ship workbench</h1>
+  </header>
   <div class="bench-panels sb-cards" id="benchPanels">
-    <div class="bench-panel" id="panel-ship" role="tabpanel" aria-labelledby="tab-ship">
+    <div class="bench-panel" id="panel-ship" data-part="ship" hidden>
       <section class="sb-group" aria-labelledby="g-look">
         <h2 id="g-look">Ship</h2>
         <div class="row"><label for="visualStyle">Style</label><select id="visualStyle"><option value="3d">Futuristic</option><option value="2d">Modern</option><option value="8bit">Retro</option></select></div>
@@ -89,9 +69,9 @@
         <div class="row"><label for="showCollectables">Collectables</label><input type="checkbox" id="showCollectables"></div>
       </section>
     </div>
-    <div class="bench-panel" id="panel-upgrades" role="tabpanel" aria-labelledby="tab-upgrades" hidden>
+    <div class="bench-panel" id="panel-upgrades" data-part="upgrades" hidden>
     </div>
-    <div class="bench-panel" id="panel-flight" role="tabpanel" aria-labelledby="tab-flight" hidden>
+    <div class="bench-panel" id="panel-flight" data-part="flight" hidden>
       <section class="sb-group" aria-labelledby="g-speed">
         <h2 id="g-speed">Speed</h2>
         <div class="row"><label for="flightAcceleration">Acceleration</label><input type="range" id="flightAcceleration" min="100" max="2000" step="10" value="1500"><span class="val" id="val-flightAcceleration">1500</span></div>
@@ -109,7 +89,7 @@
         <div class="row" data-when="zeroG=on"><label for="driftPct">Drift, %</label><input type="range" id="driftPct" min="0" max="98" step="0.1" value="57.9"><span class="val" id="val-driftPct">57.9</span></div>
       </section>
     </div>
-    <div class="bench-panel" id="panel-parts" role="tabpanel" aria-labelledby="tab-parts" hidden>
+    <div class="bench-panel" id="panel-parts" data-part="parts" hidden>
       <section class="sb-group" aria-labelledby="g-mounts">
         <h2 id="g-mounts">Where shots, beam and flames start</h2>
         <p class="sb-hint">For the style on show. Mirrored points stay symmetric.</p>
@@ -140,7 +120,7 @@
         <div class="row"><label for="showCrosshair">Cross in the middle</label><input type="checkbox" id="showCrosshair"></div>
       </section>
     </div>
-    <div class="bench-panel" id="panel-test" role="tabpanel" aria-labelledby="tab-test" hidden>
+    <div class="bench-panel" id="panel-test" data-part="test" hidden>
       <section class="sb-group" aria-labelledby="g-bots">
         <h2 id="g-bots">Bots</h2>
         <div class="sb-buttons"><button type="button" id="spawnDroneBtn">Add a bot</button><button type="button" id="clearDroneBtn">Remove all</button></div>
@@ -178,7 +158,7 @@
         <div class="row" data-when="hudMode=campaign|endless"><label for="hudBoss">Boss bar</label><input type="checkbox" id="hudBoss"></div>
       </section>
     </div>
-    <div class="bench-panel" id="panel-save" role="tabpanel" aria-labelledby="tab-save" hidden>
+    <div class="bench-panel" id="panel-save" data-part="save" hidden>
       <section class="sb-group" aria-labelledby="g-game">
         <h2 id="g-game">For all players (admins)</h2>
         <p class="sb-hint">Ships, start points, parts and flight. Colours and the style on show stay out of it.</p>
@@ -201,7 +181,13 @@
 </aside>
 
 <main class="bench-stage">
-<h1 class="sb-unseen">Ship workbench</h1>
+  <div id="missingSheets" class="missing-sheets sb" role="status" hidden>
+    <p id="missingSheetsText"></p>
+    <div class="sb-buttons">
+      <button type="button" class="is-main" id="giveSheetsBtn">Choose pictures</button>
+      <button type="button" id="useGameSheetsBtn">Use the game's pictures</button>
+    </div>
+  </div>
 <div id="arena" tabindex="0" role="application" aria-label="Arena with the ship">
   <iframe class="game-stage" id="stage-background" title="Background of the game" tabindex="-1" src="./game-stage.html?part=background" hidden></iframe>
   <div id="modern-glow"></div>
