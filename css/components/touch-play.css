@@ -35,7 +35,7 @@ html[data-play="touch"] {
 
   .topbar {
     position: fixed;
-    inset: 0.25rem 0.5rem auto auto;
+    inset: max(0.25rem, env(safe-area-inset-top)) max(0.5rem, env(safe-area-inset-right)) auto auto;
     z-index: 2;
     padding: 0;
     background: none;
@@ -47,6 +47,9 @@ html[data-play="touch"] {
   }
 
   .topbar-actions .icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     min-width: 48px;
     min-height: 48px;
     padding: 0.25rem;

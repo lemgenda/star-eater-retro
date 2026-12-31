@@ -1292,6 +1292,8 @@ three collectables, and three roles of the AI model that can fly them, ready for
 the training before version 1.0. Rules and numbers:
 `docs/game-design-spec.md`, section 13.5.
 
+Readiness plan: `docs/architecture/wingmen-ai-readiness.md`.
+
 - [x] Pickups Berserker support, Sentinel support and Pirate support in three
       styles (look approved 2026-12-29).
 - [x] The wingmen in the game, flown by fixed rules (v0.131.0; look approved
@@ -1376,6 +1378,8 @@ can do none of this and is not trained any more.
 - [x] Look of the mode: the owner approved the mock-up on 2026-12-29.
 - [x] The mode playable for admins (v0.132.0): cards before and after a round,
       the fleet and the messages of the Admiral, in three styles.
+Readiness plan: `docs/architecture/lemnet-rollout-plan.md`.
+
 - [ ] The Admiral trained. It takes over only once it beats the fixed rules.
 - [ ] The mode for every player, kept admin-only until the Admiral is trained
       (owner, 2026-12-30); then decide board, statistics and whether a round can
