@@ -32,7 +32,7 @@ Every image in the repository is an SVG or a WebP
 
 ## Totals
 
-639 files, 31.78 MiB (files under `assets/`, which the game and the sandbox
+659 files, 37.02 MiB (files under `assets/`, which the game and the sandbox
 share).
 
 | Category | Files | Notes |

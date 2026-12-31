@@ -20,10 +20,10 @@ import { TILE_LOOKS } from '../../js/modules/ui/tile-background.ts';
 const ROOT = process.cwd();
 const read = (...path: string[]): string => readFileSync(join(ROOT, ...path), 'utf8');
 
-/** Budget for the Futuristic files in use, set by the owner on 2026-12-24 (docs/assets/futuristic-art-direction.md). */
-const FUTURISTIC_BUDGET_BYTES = 15 * 1024 * 1024;
-/** The six films of the hangar have a budget of their own (owner, 2026-12-25: 5.6 MB). */
-const HANGAR_FILMS_BUDGET_BYTES = 5.7 * 1000 * 1000;
+/** Budget for the Futuristic files in use, set by the owner on 2026-12-24 (15 MiB) and raised on 2026-12-31 for the four new ships (17 MiB). */
+const FUTURISTIC_BUDGET_BYTES = 17 * 1024 * 1024;
+/** The ten films of the hangar have a budget of their own (six original + four new ships). */
+const HANGAR_FILMS_BUDGET_BYTES = 9.5 * 1000 * 1000;
 /** The 18 films of the cut scenes, fetched one by one when their scene is near. */
 const SCENE_FILMS_BUDGET_BYTES = 8.5 * 1000 * 1000;
 /** The film before the start screen, which every visitor loads. */
@@ -48,12 +48,12 @@ describe('the Futuristic style pack', () => {
     const files = walk(dir);
     const entries = manifest.assets.filter((asset) => asset.path.startsWith('assets/images/styles/futuristic/'));
     const relativePaths = files.map((file) => file.slice(ROOT.length + 1).replaceAll('\\', '/')).sort();
-    expect(entries).toHaveLength(292);
+    expect(entries).toHaveLength(308);
     expect(relativePaths).toEqual(entries.map((asset) => asset.path).sort());
     const totalBytes = files.reduce((sum, file) => sum + statSync(file).size, 0);
     expect(totalBytes).toBe(entries.reduce((sum, asset) => sum + asset.fileSize, 0));
     const active = entries.filter((asset) => asset.usageStatus === 'active');
-    expect(active).toHaveLength(288);
+    expect(active).toHaveLength(304);
     const activeBytes = active.filter((asset) => !ofCockpit(asset)).reduce((sum, asset) => sum + asset.fileSize, 0);
     expect(activeBytes).toBeLessThanOrEqual(FUTURISTIC_BUDGET_BYTES);
   });
