@@ -101,3 +101,14 @@ account, which takes it off the board.
 The source design had six achievements (Xmas Miracle, Fresh Starter, Grinch,
 Santa's Right Hand, Elf of the Season, Santa's Little Helper). They wait for a
 later season (decision 9).
+
+## Santa Life Collectable and Exchange (2026-12-31)
+
+- **Availability**: Spawns during the Santa season in both regular and Santa
+  Adventure runs.
+- **Rarity**: Twice as rare as `redRocket` (half the spawn rate / double the
+  cooldown).
+- **Art**: Futuristic `santa_life.webp`, Modern `collectable-santa-life.svg`,
+  and Retro procedural pixel sprite.
+- **Exchange**: Players may trade **3 Red Rockets** for **1 Santa Life** during
+  the active Santa season.

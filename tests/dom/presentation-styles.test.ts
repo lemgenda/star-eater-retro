@@ -94,7 +94,7 @@ describe('asset registry', () => {
     expect(futuristicFiles.length).toBeGreaterThan(0);
     const imageFiles = futuristicFiles.filter((path) => /\.(?:png|jpe?g|webp)$/iu.test(path));
     const sourceFiles = futuristicFiles.filter((path) => !/\.(?:png|jpe?g|webp)$/iu.test(path));
-    expect(imageFiles).toHaveLength(308);
+    expect(imageFiles).toHaveLength(309);
     expect(sourceFiles).toEqual([]);
     const futuristic = [...(await assetRegistry.own('futuristic')).keys()];
     const objectIds = drawn.filter((id) => /^(?:boss|enemy|collectable)-/u.test(id));
@@ -102,7 +102,7 @@ describe('asset registry', () => {
     const colours = ['blue', 'pink', 'silver', 'teal'];
     const fireIds = colours.flatMap((colour) => [`shot-${colour}`, `beam-enemy-beam-shooter-${colour}`, `beam-enemy-destroyer-${colour}`]);
     const blastIds = ['blast-fire', 'blast-plasma'];
-    expect([...futuristic].sort()).toEqual([...objectIds, ...projectileIds, ...fireIds, ...blastIds].sort());
+    expect([...futuristic].sort()).toEqual([...objectIds, 'collectable-santa-life', ...projectileIds, ...fireIds, ...blastIds].sort());
   });
 
   it('keeps Modern free of prepared raster sprites: its icons and the base art are vectors', async () => {
