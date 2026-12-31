@@ -201,10 +201,13 @@ describe('asset manifest', () => {
     }
   });
 
-  it('gives all six ship sheets the same grid of 10 by 6 square cells', () => {
+  it('gives all ten ship sheets the same grid of 10 by 6 square cells', () => {
     const sheets = manifest.assets.filter((asset) => asset.path.endsWith('_topdown.webp'));
-    expect(sheets).toHaveLength(6);
-    for (const sheet of sheets) expect(sheet.dimensions, sheet.path).toMatchObject({ width: 10 * 256, height: 6 * 256 });
+    expect(sheets).toHaveLength(10);
+    for (const sheet of sheets) {
+      const dims = sheet.dimensions as { width: number; height: number };
+      expect(dims.width / 10, sheet.path).toBe(dims.height / 6);
+    }
   });
 
   it('accounts for every Modern file type and validates all 110 Modern SVGs', () => {

@@ -457,7 +457,7 @@ async function sandbox(browser: Browser): Promise<void> {
     };
   });
     await page.goto(`${origin}/sandbox/starship-sandbox.html?a1test=1`, { waitUntil: 'networkidle' });
-    await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 6, { timeout: 30000 });
+    await page.waitForFunction(() => document.querySelectorAll('#file-list .file-row').length === 10, { timeout: 30000 });
     await page.waitForFunction(() => {
       const state = window as unknown as { __sandboxCometFirstLoadFailed?: boolean; __sandboxFrameCount?: number };
       return state.__sandboxCometFirstLoadFailed === true && (state.__sandboxFrameCount ?? 0) >= 3;
@@ -474,10 +474,10 @@ async function sandbox(browser: Browser): Promise<void> {
       })));
       return { designs: Object.keys(sheets), sheets, assets, error: null };
     });
-    const expectedDesigns = ['comet', 'hunter', 'shadow', 'striker', 'thunder', 'santa', 'white', 'black', 'blue', 'cherry'];
-    if (!expectedDesigns.every((design) => designAssets.designs.includes(design))) problems.push(`${label}: the production appearance map should expose all ten Futuristic design IDs.`);
-    if (designAssets.designs.length !== expectedDesigns.length) problems.push(`${label}: the production appearance map should contain exactly ten Futuristic design IDs.`);
-    if (designAssets.assets.length !== 6 || !designAssets.assets.every((asset) => asset.ok)) problems.push(`${label}: all six canonical Futuristic sheet assets should be served for the nine design IDs.`);
+    const expectedDesigns = ['comet', 'hunter', 'shadow', 'striker', 'thunder', 'santa', 'starfighter', 'battlestar', 'scout', 'interceptor', 'white', 'black', 'blue', 'cherry'];
+    if (!expectedDesigns.every((design) => designAssets.designs.includes(design))) problems.push(`${label}: the production appearance map should expose all fourteen Futuristic design IDs.`);
+    if (designAssets.designs.length !== expectedDesigns.length) problems.push(`${label}: the production appearance map should contain exactly fourteen Futuristic design IDs.`);
+    if (designAssets.assets.length !== 10 || !designAssets.assets.every((asset) => asset.ok)) problems.push(`${label}: all ten canonical Futuristic sheet assets should be served for the fourteen design IDs.`);
     if (designAssets.error !== null) problems.push(`${label}: ${designAssets.error}`);
     const expectedAliases: Record<string, string> = { white: 'hunter', black: 'shadow', blue: 'comet', cherry: 'striker' };
     const canonicalFiles: Record<string, string> = { comet: 'player/comet_topdown.webp', hunter: 'player/hunter_topdown.webp', shadow: 'player/shadow_topdown.webp', striker: 'player/striker_topdown.webp', thunder: 'player/thunder_topdown.webp' };
@@ -1269,7 +1269,7 @@ async function sandbox(browser: Browser): Promise<void> {
     check((await page.locator('#chassisPreset').inputValue()) === 'hunter', 'reset should restore the Hunter chassis preset.');
     check((await page.evaluate(() => localStorage.getItem('star-eater-sandbox-preset-config-v1'))) === null, 'reset should clear saved configuration.');
   } catch (error) {
-    problems.push(`${label}: browser test failed: ${error instanceof Error ? error.message : String(error)}`);
+    problems.push(`${label}: browser test failed: ${error instanceof Error ? (error.stack ?? error.message) : String(error)}`);
   } finally {
     if (cleanupContext !== null) {
       await cleanupContext.close().catch((error: unknown) => {

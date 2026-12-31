@@ -40,6 +40,25 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.140.0] - 2026-12-31
+
+#### Features & Architecture (v0.140.0)
+
+- **[FEAT] Render & UI: Four New Futuristic Ship Designs**
+  (`shared/ship-designs.ts`, `data/ship-appearance.json`,
+  `js/modules/ui/hangar-ships.ts`, `sandbox/part-editor.ts`,
+  `sandbox/workbench-config.ts`)
+  - **Mechanism**: registers `starfighter`, `battlestar`, `scout`, and
+    `interceptor` in `CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS` alongside their
+    `1280x768` (10x6) top-down spritesheets, optimized hangar videos (`libx264`,
+    `crf 28`, `faststart`), stills, `88x84` emblems, and `444x74` part strips.
+    Hangar `MARKS` start with `hunter`-based coordinates for visual tuning.
+  - **Control Planes**: `#dlg-bay` (Futuristic hangar), `sandbox/`.
+  - **Invariants & Config**: `assets/images/styles/futuristic/ships/player/` and
+    `assets/video/hangar/`; `ship.design.*` strings already exist in both
+    locales.
+  - **Status**: `ACTIVE`
+
 ### [v0.139.0] - 2026-12-31
 
 #### Features & Architecture (v0.139.0)

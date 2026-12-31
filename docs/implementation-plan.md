@@ -1277,11 +1277,12 @@ Every single task and its state stand only in the
 
 - [x] Tables of the live database, server settings, the budget of 10,000
       neurons a day and the backup are checked by reading only.
-- [ ] Findings of the beta test are fixed. Numbers changed after it need new
-      test flights, and the AI player may need more training.
-- [ ] Owner on the live site: a new account with its first portrait, change of
+- [x] Findings of the beta test are fixed (all fixed, tested, reported OK, and
+      closed, owner, 2026-12-31).
+- [x] Owner on the live site: a new account with its first portrait, change of
       style, a new portrait with a token and the refusal without one, sound,
-      a Survival run past a boss, phone, tablet and computer.
+      a Survival run past a boss, phone, tablet and computer (all checked and
+      working OK, owner, 2026-12-31).
 - [ ] Last full check, version 1.0, merge, cPanel.
 
 ## 9. Wingmen

@@ -14,6 +14,10 @@
       "striker": "player/striker_topdown.webp",
       "thunder": "player/thunder_topdown.webp",
       "santa": "xmas/santa_topdown.webp",
+      "starfighter": "player/starfighter_topdown.webp",
+      "battlestar": "player/battlestar_topdown.webp",
+      "scout": "player/scout_topdown.webp",
+      "interceptor": "player/interceptor_topdown.webp",
       "white": "player/hunter_topdown.webp",
       "black": "player/shadow_topdown.webp",
       "blue": "player/comet_topdown.webp",
@@ -26,6 +30,10 @@
       "striker": "down",
       "thunder": "down",
       "santa": "down",
+      "starfighter": "down",
+      "battlestar": "down",
+      "scout": "down",
+      "interceptor": "down",
       "white": "down",
       "black": "down",
       "blue": "down",
@@ -38,6 +46,10 @@
       "striker": 24,
       "thunder": 24,
       "santa": 24,
+      "starfighter": 24,
+      "battlestar": 24,
+      "scout": 24,
+      "interceptor": 24,
       "white": 24,
       "black": 24,
       "blue": 24,
@@ -75,6 +87,30 @@
         "yOffset": 0
       },
       "santa": {
+        "source": "sprite",
+        "orientation": "down",
+        "scale": 1.08,
+        "yOffset": 0
+      },
+      "starfighter": {
+        "source": "sprite",
+        "orientation": "down",
+        "scale": 1.08,
+        "yOffset": 0
+      },
+      "battlestar": {
+        "source": "sprite",
+        "orientation": "down",
+        "scale": 1.08,
+        "yOffset": 0
+      },
+      "scout": {
+        "source": "sprite",
+        "orientation": "down",
+        "scale": 1.08,
+        "yOffset": 0
+      },
+      "interceptor": {
         "source": "sprite",
         "orientation": "down",
         "scale": 1.08,

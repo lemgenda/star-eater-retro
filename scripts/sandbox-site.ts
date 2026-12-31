@@ -13,11 +13,24 @@ type Check = (condition: boolean, message: string) => void;
 /** Lets the page finish what it is loading: leaving earlier would cancel a picture, which counts as a failed request. */
 function loads(page: Page): () => Promise<void> {
   const open = new Set<Request>();
+  const waiters = new Set<() => void>();
+  const done = (request: Request): void => {
+    open.delete(request);
+    if (open.size === 0) {
+      for (const wake of waiters) wake();
+      waiters.clear();
+    }
+  };
   page.on('request', (request) => { open.add(request); });
-  page.on('requestfinished', (request) => { open.delete(request); });
-  page.on('requestfailed', (request) => { open.delete(request); });
-  return async () => {
-    while (open.size > 0) await Promise.race([page.waitForEvent('requestfinished'), page.waitForEvent('requestfailed')]);
+  page.on('requestfinished', done);
+  page.on('requestfailed', done);
+  return () => {
+    if (open.size === 0) return Promise.resolve();
+    return new Promise<void>((resolve) => {
+      const wake = (): void => { clearTimeout(timer); waiters.delete(wake); resolve(); };
+      const timer = setTimeout(wake, 10_000);
+      waiters.add(wake);
+    });
   };
 }
 
@@ -44,7 +57,7 @@ export async function sandboxSite(page: Page, origin: string, shots: string, che
   await page.locator('#visualStyle').selectOption('3d');
   await page.waitForFunction(() => document.getElementById('telemetry')?.textContent.includes('_topdown.webp') === true);
   const sheets = await page.evaluate(() => performance.getEntriesByType('resource').filter(({ name }) => /_topdown-[\w-]+\.webp$/u.test(name)).length);
-  check(sheets === 6, `the built sandbox should load the pictures of 6 ships, not ${String(sheets)}.`);
+  check(sheets === 10, `the built sandbox should load the pictures of 10 ships, not ${String(sheets)}.`);
   check(await page.locator('#missingSheets').isHidden(), 'the built sandbox should find the pictures of all ships.');
   const hud = page.frameLocator('#stage-hud').locator('#game');
   check(await hud.count() === 1, 'the built sandbox should hold the HUD of the game.');

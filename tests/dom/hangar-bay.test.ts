@@ -160,7 +160,7 @@ describe('the Futuristic hangar', () => {
   it('goes round the ships in both directions with a click, and offers Santa in season only', () => {
     const { sound } = open();
     click('bay-next');
-    expect(text('bay-ship-name')).toBe('Comet');
+    expect(text('bay-ship-name')).toBe('Starfighter');
     click('bay-previous');
     click('bay-previous');
     expect(text('bay-ship-name')).toBe('Striker');
@@ -259,7 +259,7 @@ describe('the Futuristic hangar', () => {
     expect(byId('bay-select', HTMLButtonElement).disabled).toBe(false);
     click('bay-select');
     await vi.waitFor(() => { expect(text('bay-message')).toBe('Ship saved.'); });
-    expect(save).toHaveBeenCalledWith({ futuristicDesign: 'comet', weaponEffects: { blaster: 'bullet', beam: 'alien', ion: 'void' } });
+    expect(save).toHaveBeenCalledWith({ futuristicDesign: 'starfighter', weaponEffects: { blaster: 'bullet', beam: 'alien', ion: 'void' } });
     expect(text('bay-select')).toBe('Selected');
   });
 
@@ -306,7 +306,7 @@ describe('the Futuristic hangar', () => {
     await vi.waitFor(() => { expect(text('bay-message')).not.toBe(''); });
     expect(byId('bay-message', HTMLElement).classList.contains('visually-hidden')).toBe(false);
     expect(byId('bay-select', HTMLButtonElement).disabled).toBe(false);
-    expect(text('bay-ship-name')).toBe('Comet');
+    expect(text('bay-ship-name')).toBe('Starfighter');
   });
 
   it('drops an unsaved choice when the window closes', () => {
