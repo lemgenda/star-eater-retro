@@ -4,7 +4,7 @@
 
 Generated from `asset-manifest.json` (snapshot 2026-12-29). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
 
-**661 files · 38128.7 KiB total.**
+**662 files · 38129.3 KiB total.**
 
 ## Animation and Particle Definitions
 
@@ -772,3 +772,4 @@ Generated from `asset-manifest.json` (snapshot 2026-12-29). This catalogue is a 
 
 | `assets/images/styles/futuristic/collectables/santa_life.webp` | 256 × 256 | 10.6 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/modern/collectables/solid/collectable-santa-life.svg` | 64 × 64 | 0.6 KiB | project-owned | active | keep |
+| `assets/images/design/collectable-santa-life.svg` | 64 × 64 | 0.6 KiB | project-owned | active | keep |

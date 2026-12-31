@@ -3856,6 +3856,51 @@
       "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time."
     },
     {
+      "id": "images.design.collectable-santa-life",
+      "name": "collectable santa life",
+      "path": "assets/images/design/collectable-santa-life.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": "design",
+      "description": "Design SVG Santa Life extra-life collectable.",
+      "dimensions": {
+        "width": 64,
+        "height": 64,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 649,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Project-authored SVG (2026-12-31).",
+      "license": "project-owned",
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "data/game.json",
+        "docs/events/santa-season-2026.md"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "retro",
+        "modern",
+        "futuristic"
+      ],
+      "layer": "arena",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "Base design SVG matching data/game.json collectable-santa-life."
+    },
+    {
       "id": "images.collectable-save-token",
       "name": "collectable save token",
       "path": "assets/images/design/collectable-save-token.svg",

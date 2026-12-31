@@ -322,6 +322,7 @@ token come from the server, which reads the calendar.
 | ----------- | ------- | ----------------------------------- | -------------- |
 | `present`   | 1 to 10 | 1 point on the board of the event   | the event runs |
 | `redRocket` | 7       | +1 life, up to 9                    | below 9 lives  |
+| `santaLife` | 8       | +1 Santa life, up to 9              | below 9 lives  |
 | `nickToken` | 7       | pays for one change of the nickname | none held yet  |
 
 The Present and the nickname token stay on the field for 12 s. No enemy, boss,
