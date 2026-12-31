@@ -28,11 +28,11 @@
     <link rel="icon" href="./assets/images/design/favicon-192-CQu2RnM6.webp" type="image/webp" sizes="192x192">
     <link rel="apple-touch-icon" href="./assets/images/branding/apple-touch-icon-BvpNrpV1.webp">
     <link rel="preload" href="./assets/fonts/press-start-2p-400-latin-_wFEWmAB.woff2" as="font" type="font/woff2" crossorigin>
-    <script type="module" crossorigin src="./js/main-DpjqcrZn.js"></script>
+    <script type="module" crossorigin src="./js/main-D_3eguFw.js"></script>
     <link rel="modulepreload" crossorigin href="./js/modules/zod-CzDdJKWg.js">
     <link rel="modulepreload" crossorigin href="./js/modules/logger-B-fmZ0nG.js">
-    <link rel="modulepreload" crossorigin href="./js/modules/locales-DKSWrAPZ.js">
-    <link rel="stylesheet" crossorigin href="./css/main-D-msPeOl.css">
+    <link rel="modulepreload" crossorigin href="./js/modules/locales-CH7EnoZw.js">
+    <link rel="stylesheet" crossorigin href="./css/main-D0jCiHZ8.css">
   </head>
   <body>
     <a class="skip-link" href="#game" data-i18n="nav.skip">Skip to the game</a>
@@ -245,7 +245,7 @@
     <dialog id="dlg-intro" class="cockpit" data-view="list" aria-labelledby="intro-title">
       <div class="cockpit-picture" aria-hidden="true"></div>
       <button type="button" class="cockpit-side" id="cockpit-map" data-side="map" aria-expanded="false" aria-controls="start-window"><b data-i18n="map.heading">Campaign map</b> <span id="cockpit-map-best"></span></button>
-      <button type="button" class="cockpit-side" id="cockpit-pilot" data-side="pilot" aria-expanded="false" aria-controls="start-window"><b data-i18n="hud.pilot">Pilot</b> <span id="cockpit-pilot-name"></span> <span id="cockpit-best"></span> <span id="cockpit-holder"></span> <span class="cockpit-warning" id="cockpit-offline" hidden data-i18n="console.offline">No connection to the server</span></button>
+      <button type="button" class="cockpit-side" id="cockpit-pilot" data-side="pilot" aria-expanded="false" aria-controls="start-window"><b data-i18n="hud.pilot">Pilot</b> <span id="cockpit-pilot-name"></span> <span id="cockpit-best"></span> <span id="cockpit-holder"></span> <span class="cockpit-unread" id="cockpit-unread" hidden></span> <span class="cockpit-warning" id="cockpit-offline" hidden data-i18n="console.offline">No connection to the server</span></button>
       <div class="cockpit-plate" aria-hidden="true"></div>
       <div class="cockpit-logo" aria-hidden="true"></div>
       <section class="start-window" id="start-window" aria-labelledby="intro-title" tabindex="-1" autofocus>
@@ -868,7 +868,7 @@
           <button type="button" role="tab" id="profile-tab-stats" aria-controls="profile-stats" aria-selected="false" tabindex="-1" data-i18n="stats.heading">Statistics</button>
           <button type="button" role="tab" id="profile-tab-badges" aria-controls="profile-badges" aria-selected="false" tabindex="-1" data-i18n="profile.tab.badges">Badges</button>
           <button type="button" role="tab" id="profile-tab-locker" aria-controls="profile-locker" aria-selected="false" tabindex="-1" data-i18n="locker.tab">Footlocker</button>
-          <button type="button" role="tab" id="profile-tab-messages" aria-controls="profile-messages" aria-selected="false" tabindex="-1" data-i18n="inbox.tab">Messages</button>
+          <button type="button" role="tab" id="profile-tab-messages" aria-controls="profile-messages" aria-selected="false" tabindex="-1"><span data-i18n="inbox.tab">Messages</span> <span class="holo-count-badge" id="profile-messages-badge" hidden></span></button>
           <button type="button" role="tab" id="profile-tab-account" aria-controls="profile-account" aria-selected="false" tabindex="-1" data-i18n="auth.messageHeading">Account</button>
         </div>
         <div class="holo-page" id="profile-page" role="tabpanel" aria-labelledby="profile-tab-pilot">
@@ -987,11 +987,30 @@
             </ul>
           </div>
         </div>
-        <div class="holo-page" id="profile-messages" role="tabpanel" aria-labelledby="profile-tab-messages" hidden>
+        <div class="holo-page" id="profile-messages" role="tabpanel" aria-labelledby="profile-tab-messages" data-title="inbox.tab" hidden>
           <div class="holo-body">
             <p class="holo-note" id="profile-messages-empty" data-i18n="inbox.empty">No messages yet.</p>
             <ul class="holo-list" id="profile-messages-list"></ul>
             <p class="form-error" id="profile-messages-error" role="alert"></p>
+          </div>
+          <div class="holo-foot">
+            <div class="holo-pager" data-list="profile-messages-list" data-entries="li">
+              <button type="button" class="holo-button holo-turn" data-turn="previous" aria-label="Previous page" data-i18n-label="holo.previous"></button>
+              <span class="holo-count" role="status"></span>
+              <button type="button" class="holo-button holo-turn" data-turn="next" aria-label="Next page" data-i18n-label="holo.next"></button>
+            </div>
+          </div>
+        </div>
+        <div class="holo-page" id="profile-message-page" role="group" aria-labelledby="profile-message-title" data-of="profile-tab-messages" data-title="inbox.tab" hidden>
+          <div class="holo-body">
+            <h3 id="profile-message-title">Message</h3>
+            <p class="holo-note" id="profile-message-meta"></p>
+            <div class="message-body" id="profile-message-body"></div>
+            <p class="form-error" id="profile-message-error" role="alert"></p>
+          </div>
+          <div class="holo-foot">
+            <button type="button" class="holo-button" data-back="profile-messages" data-i18n="holo.back">Back</button>
+            <button type="button" class="holo-button is-main" id="profile-message-mark" data-i18n="inbox.markRead" hidden>Mark read</button>
           </div>
         </div>
         <div class="holo-page" id="profile-account" role="tabpanel" aria-labelledby="profile-tab-account" hidden>
