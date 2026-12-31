@@ -43,18 +43,12 @@ const cell = (index: number, across = 0, down = 0) => ({ width, height }: Size):
   return { x: (index % COLUMNS) * w - across * w, y: Math.floor(index / COLUMNS) * h - down * w, width: w * (1 + 2 * across), height: h + 2 * down * w };
 };
 
-/** A Retro picture is 4 % larger than its tile, which cuts it off. */
-const beyondCell = (index: number) => (layer: Size): Box => {
-  const { x, y, width, height } = cell(index)(layer);
-  return { x: x - width * 0.02, y: y - height * 0.02, width: width * 1.04, height: height * 1.04 };
-};
-
 /** A random place in the tile, kept off its edges to leave room for the parallax shift. */
 const objectPlace = (): readonly [number, number] => [0.15 + Math.random() * 0.7, 0.15 + Math.random() * 0.7];
 
 function picture(style: TileStyle, id: LayerId, index: number, url: string): Picture {
   const how: Omit<Picture, 'box'> = id === 'object' ? { url, fit: 0.5, at: objectPlace() } : { url, fit: 'cover', at: [0.5, 0.5] };
-  if (style === 'retro') return { ...how, box: beyondCell(index), window: cell(index) };
+  if (style === 'retro') return { ...how, box: cell(index), window: cell(index) };
   // Neighbours overlap, and their still pictures fade into each other, so no tile
   // ends in a straight line. The moving pictures end in black by themselves.
   if (id === 'base') return { ...how, box: cell(index, 0.08, 0.08), fade: [0.14, 0.16] };

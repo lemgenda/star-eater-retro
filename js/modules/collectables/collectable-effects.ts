@@ -3,6 +3,7 @@ import type { CollectableKind } from '../config/schemas.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import { componentOf, isMaxed } from '../endless/components.ts';
 import { addScore, paid, registerComboPickup } from '../progression/scoring.ts';
+import { clampToArena } from '../world/arena.ts';
 import { allocateId } from '../world/world.ts';
 import { PICKUP_EFFECTS } from './pickup-effects.ts';
 import { markAppeared } from './spawn-clock.ts';
@@ -15,10 +16,11 @@ export function spawnCollectable(
   options: { life?: number; fadeIn?: number; resetsClock?: boolean } = {},
 ): CollectableState {
   const def = world.config.rules.collectables.kinds[kind];
+  const clamped = clampToArena(world.config.rules, pos, def.radius).pos;
   const item: CollectableState = {
     id: allocateId(world),
     kind,
-    pos: { ...pos },
+    pos: clamped,
     life: options.life ?? def.life,
     age: 0,
     fadeIn: options.fadeIn ?? 0,
