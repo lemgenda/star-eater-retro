@@ -1293,6 +1293,8 @@ the training before version 1.0. Rules and numbers:
 `docs/game-design-spec.md`, section 13.5.
 
 Readiness plan: `docs/architecture/wingmen-ai-readiness.md`.
+Baseline tracker: `docs/tracking/ai-baseline-results.md`.
+Autopilot plan: `docs/architecture/autopilot-readiness.md`.
 
 - [x] Pickups Berserker support, Sentinel support and Pirate support in three
       styles (look approved 2026-12-29).
