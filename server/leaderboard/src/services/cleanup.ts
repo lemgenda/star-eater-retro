@@ -8,6 +8,7 @@ import { TICKET_TTL_MS } from '../../../../shared/leaderboard-contract.ts';
 import { purgeDeletedAccounts } from '../accounts/account-deletion.ts';
 import { forgetApplications } from '../accounts/beta-applications.ts';
 import { liftExpiredBans } from '../accounts/bans.ts';
+import { forgetExpiredMessages } from '../accounts/messages.ts';
 import { forgetPortraitDays } from '../accounts/pilots.ts';
 import type { SqlDatabase } from '../env.ts';
 import { DAY_MS } from '../../../../shared/durations.ts';
@@ -25,6 +26,7 @@ export interface CleanupResult {
   readonly liftedBans: number;
   readonly portraitDays: number;
   readonly applications: number;
+  readonly expiredMessages: number;
 }
 
 export async function cleanup(db: SqlDatabase, now: number): Promise<CleanupResult> {
@@ -45,6 +47,7 @@ export async function cleanup(db: SqlDatabase, now: number): Promise<CleanupResu
   const liftedBans = await liftExpiredBans(db, now);
   const applications = await forgetApplications(db, now);
   const portraitDays = await forgetPortraitDays(db, now);
+  const expiredMessages = await forgetExpiredMessages(db, now);
   return {
     expired: expired.meta.changes,
     deleted: deleted.meta.changes,
@@ -54,5 +57,6 @@ export async function cleanup(db: SqlDatabase, now: number): Promise<CleanupResu
     liftedBans,
     portraitDays,
     applications,
+    expiredMessages,
   };
 }

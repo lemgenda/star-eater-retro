@@ -3,6 +3,7 @@ import * as z from 'zod';
 import { DAY_MS } from '../../../../shared/durations.ts';
 import {
   MESSAGE_LIST_MAX,
+  MESSAGE_RETENTION_DAYS,
   TARGET_MATCHES,
   announcementMatches,
   inboxResponseSchema,
@@ -110,15 +111,18 @@ export async function recipientExists(db: SqlDatabase, userId: string): Promise<
 
 /** Active, non-expired announcements for `role`/`rank` and direct messages for `userId`, pinned then newest first. */
 export async function listInbox(db: SqlDatabase, userId: string, role: Role, rank: GivenRank, now: number): Promise<InboxResponse> {
+  const cutoff = now - MESSAGE_RETENTION_DAYS * DAY_MS;
   const { results } = await db
     .prepare(
       'SELECT m.id, m.kind, m.target_roles, m.target_ranks, m.target_match, m.title_en, m.body_en, m.title_hr, m.body_hr, m.pinned, m.created_at, m.expires_at, r.read_at ' +
         'FROM messages m LEFT JOIN message_reads r ON r.message_id = m.id AND r.user_id = ? ' +
-        'WHERE m.active = 1 AND (m.publish_at IS NULL OR m.publish_at <= ?) AND (m.expires_at IS NULL OR m.expires_at > ?) ' +
+        'LEFT JOIN message_deletes d ON d.message_id = m.id AND d.user_id = ? ' +
+        'WHERE m.active = 1 AND d.message_id IS NULL AND COALESCE(m.publish_at, m.created_at) > ? ' +
+        'AND (m.publish_at IS NULL OR m.publish_at <= ?) AND (m.expires_at IS NULL OR m.expires_at > ?) ' +
         "AND (m.kind = 'announcement' OR m.recipient_id = ?) " +
         'ORDER BY m.pinned DESC, COALESCE(m.publish_at, m.created_at) DESC, m.id LIMIT ?',
     )
-    .bind(userId, now, now, userId, MESSAGE_LIST_MAX * 2)
+    .bind(userId, userId, cutoff, now, now, userId, MESSAGE_LIST_MAX * 2)
     .all();
   const visible = results
     .map((raw) => inboxRowSchema.parse(raw))
@@ -217,4 +221,54 @@ export async function listStaffMessages(db: SqlDatabase): Promise<StaffMessageLi
 export async function archiveMessage(db: SqlDatabase, id: string): Promise<boolean> {
   const done = await db.prepare('UPDATE messages SET active = 0 WHERE id = ? AND active = 1').bind(id).run();
   return done.meta.changes === 1;
+}
+
+/** Hide a visible message from one player's inbox; false when missing or not addressed to them. */
+export async function deleteInboxMessage(db: SqlDatabase, messageId: string, userId: string, role: Role, rank: GivenRank, now: number): Promise<boolean> {
+  const row = await db
+    .prepare('SELECT id, kind, target_roles, target_ranks, target_match, recipient_id, active, publish_at, expires_at FROM messages WHERE id = ?')
+    .bind(messageId)
+    .first();
+  if (row === null) return false;
+  const msg = z
+    .object({
+      id: z.string(),
+      kind: z.enum(['announcement', 'direct']),
+      target_roles: z.string().nullable(),
+      target_ranks: z.string().nullable(),
+      target_match: matchSchema,
+      recipient_id: z.string().nullable(),
+      active: z.number().int(),
+      publish_at: z.number().int().nullable(),
+      expires_at: z.number().int().nullable(),
+    })
+    .parse(row);
+  if (msg.active !== 1 || (msg.publish_at !== null && msg.publish_at > now) || (msg.expires_at !== null && msg.expires_at <= now)) return false;
+  if (msg.kind === 'direct' && msg.recipient_id !== userId) return false;
+  if (
+    msg.kind === 'announcement' &&
+    !announcementMatches(parseList(msg.target_roles, roleSchema), parseList(msg.target_ranks, rankSchema), msg.target_match, role, rank)
+  ) {
+    return false;
+  }
+  await db
+    .prepare('INSERT INTO message_deletes (message_id, user_id, deleted_at) VALUES (?, ?, ?) ON CONFLICT (message_id, user_id) DO NOTHING')
+    .bind(messageId, userId, now)
+    .run();
+  return true;
+}
+
+/** Delete messages past their 7-day inbox retention (or explicit expiry), along with their read/delete markers. */
+export async function forgetExpiredMessages(db: SqlDatabase, now: number): Promise<number> {
+  const cutoff = now - MESSAGE_RETENTION_DAYS * DAY_MS;
+  const old = 'SELECT id FROM messages WHERE COALESCE(publish_at, created_at) <= ? OR (expires_at IS NOT NULL AND expires_at <= ?)';
+  await db.batch([
+    db.prepare(`DELETE FROM message_reads WHERE message_id IN (${old})`).bind(cutoff, now),
+    db.prepare(`DELETE FROM message_deletes WHERE message_id IN (${old})`).bind(cutoff, now),
+  ]);
+  const gone = await db
+    .prepare('DELETE FROM messages WHERE COALESCE(publish_at, created_at) <= ? OR (expires_at IS NOT NULL AND expires_at <= ?)')
+    .bind(cutoff, now)
+    .run();
+  return gone.meta.changes;
 }

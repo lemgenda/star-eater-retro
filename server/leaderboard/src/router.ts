@@ -125,6 +125,7 @@ const ACCOUNT_ROUTES: readonly AccountRoute[] = [
   accountRoute('POST', '/admin/difficulty/([0-9]{1,15})/restore', difficulty.postRestore),
   accountRoute('GET', '/me/messages', messages.getInbox),
   accountRoute('POST', `/me/messages/(${UUID})/read`, messages.readMessage),
+  accountRoute('DELETE', `/me/messages/(${UUID})`, messages.removeInboxMessage),
   accountRoute('GET', '/admin/messages', messages.getStaffMessages),
   accountRoute('POST', '/admin/messages', messages.postMessage),
   accountRoute('POST', `/admin/messages/(${UUID})/archive`, messages.postArchiveMessage),

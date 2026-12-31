@@ -1179,6 +1179,7 @@ export const stringsEn = {
   'inbox.pinned': 'Pinned',
   'inbox.unread': 'New',
   'inbox.markRead': 'Mark read',
+  'inbox.delete': 'Delete',
   'inbox.dismiss': 'Got it',
   'inbox.cockpitUnreadOne': '1 unread message',
   'inbox.cockpitUnreadMany': '{count} unread messages',

@@ -40,6 +40,31 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v0.139.0] - 2026-12-31
+
+#### Features & Architecture (v0.139.0)
+
+- **[FEAT] Worker & UI: 7-Day Inbox Retention and Player Message Deletion**
+  (`server/leaderboard/migrations/0028_message_deletes.sql`,
+  `shared/messages-contract.ts`, `server/leaderboard/src/accounts/messages.ts`,
+  `server/leaderboard/src/routes/messages.ts`,
+  `server/leaderboard/src/services/cleanup.ts`,
+  `server/leaderboard/src/accounts/account-deletion.ts`,
+  `js/modules/accounts/messages-api.ts`, `js/modules/ui/profile-inbox-view.ts`,
+  `index.html`)
+  - **Mechanism**: added `MESSAGE_RETENTION_DAYS = 7` and per-player
+    `message_deletes` rows so `DELETE /me/messages/:id` hides a message from
+    one player's inbox without affecting other recipients of a shared
+    announcement. `listInbox` hides messages older than 7 days from
+    `COALESCE(publish_at, created_at)`, and the daily cron calls
+    `forgetExpiredMessages` to delete expired messages along with their
+    `message_reads` and `message_deletes` markers.
+  - **Control Planes**: `#profile-message-delete`,
+    `DELETE /me/messages/:id`, daily cron `cleanup`.
+  - **Invariants & Config**: `MESSAGE_RETENTION_DAYS = 7`; `message_deletes`
+    is included in `PERSONAL_TABLES` for account deletion.
+  - **Status**: `ACTIVE`
+
 ### [v0.138.0] - 2026-12-31
 
 #### Features & Architecture (v0.138.0)
