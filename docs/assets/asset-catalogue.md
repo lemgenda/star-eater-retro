@@ -4,7 +4,7 @@
 
 Generated from `asset-manifest.json` (snapshot 2026-12-29). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
 
-**659 files · 38117.5 KiB total.**
+**661 files · 38128.7 KiB total.**
 
 ## Animation and Particle Definitions
 
@@ -769,3 +769,6 @@ Generated from `asset-manifest.json` (snapshot 2026-12-29). This catalogue is a 
 | `assets/video/hangar/interceptor.mp4` | 864 × 480 | 813.5 KiB | Not recorded | active | needs-licence |
 | `assets/video/hangar/scout.mp4` | 864 × 480 | 844.8 KiB | Not recorded | active | needs-licence |
 | `assets/video/hangar/starfighter.mp4` | 864 × 480 | 882.0 KiB | Not recorded | active | needs-licence |
+
+| `assets/images/styles/futuristic/collectables/santa_life.webp` | 256 × 256 | 10.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/modern/collectables/solid/collectable-santa-life.svg` | 64 × 64 | 0.6 KiB | project-owned | active | keep |

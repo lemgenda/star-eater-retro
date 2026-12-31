@@ -5,11 +5,12 @@ and Autopilot. Update this file whenever a training round completes.
 
 ## 1. Wingmen (Survival Roles 7, 8, 9)
 
-| Role          | Mode  | Damage / min | Uptime | Shield Saved | Status   |
-| ------------- | ----- | ------------ | ------ | ------------ | -------- |
-| Berserker (7) | Rules | TBD          | TBD    | TBD          | Baseline |
-| Sentinel (8)  | Rules | TBD          | TBD    | TBD          | Baseline |
-| Pirate (9)    | Rules | TBD          | TBD    | TBD          | Baseline |
+| Role          | Mode  | Mean Rew | Med Rew | Destroyed | Status  |
+| ------------- | ----- | -------- | ------- | --------- | ------- |
+| Pirate (9)    | Rules | 17.5242  | 18.1938 | 0.0%      | Base    |
+| Pirate (9)    | Model | 17.8202  | 18.2363 | 0.0%      | Passing |
+| Berserker (7) | Model | Running  | Running | TBD       | Running |
+| Sentinel (8)  | Rules | TBD      | TBD     | TBD       | Base    |
 
 ## 2. LemNet Admiral
 

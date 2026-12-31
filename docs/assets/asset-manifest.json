@@ -9960,6 +9960,48 @@
       "notes": "Owner-confirmed group-level provenance only. Underlying Iconify source, collection licence, attribution and degree of transformation remain unresolved; see asset-provenance.json. Repaired on 2026-12-24 at the request of the owner: transparency and edges corrected from the file itself."
     },
     {
+      "id": "images.futuristic.collectables.santa-life",
+      "name": "santa life",
+      "path": "assets/images/styles/futuristic/collectables/santa_life.webp",
+      "fileType": "webp",
+      "mediaType": "image/webp",
+      "category": "collectibles",
+      "subcategory": "collectables",
+      "description": "Futuristic Santa Life extra-life collectable (2x rarer than redRocket).",
+      "dimensions": {
+        "width": 256,
+        "height": 256,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "webp",
+      "fileSize": 10840,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Owner-approved generated artwork (2026-12-31). No licence is recorded.",
+      "license": null,
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "docs/events/santa-season-2026.md"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "futuristic"
+      ],
+      "layer": "arena",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "needs-licence",
+      "notes": "Seasonal extra-life pickup for regular and Santa Adventure runs."
+    },
+    {
       "id": "asset.images-styles-futuristic-collectables-save-token-webp",
       "name": "Save Token",
       "path": "assets/images/styles/futuristic/collectables/save_token.webp",
@@ -21468,6 +21510,48 @@
       "animationState": null,
       "replacementStatus": "needs-licence",
       "notes": "Fill set to white, tinted in the game; geometry of the icon unchanged. The collection states CC BY 4.0; see asset-provenance.json."
+    },
+    {
+      "id": "images.modern.collectables.solid.collectable-santa-life",
+      "name": "collectable santa life",
+      "path": "assets/images/styles/modern/collectables/solid/collectable-santa-life.svg",
+      "fileType": "svg",
+      "mediaType": "image/svg+xml",
+      "category": "collectibles",
+      "subcategory": "collectables/solid",
+      "description": "Modern SVG Santa Life extra-life collectable (2x rarer than redRocket).",
+      "dimensions": {
+        "width": 64,
+        "height": 64,
+        "unit": "px"
+      },
+      "frameCount": null,
+      "frameRate": null,
+      "duration": null,
+      "format": "svg",
+      "fileSize": 649,
+      "transparency": true,
+      "colourSpace": null,
+      "source": "Project-authored SVG (2026-12-31).",
+      "license": "project-owned",
+      "attribution": null,
+      "usageStatus": "active",
+      "usageReferences": [
+        "docs/events/santa-season-2026.md"
+      ],
+      "gameModes": [
+        "campaign",
+        "endless"
+      ],
+      "visualStyles": [
+        "modern"
+      ],
+      "layer": "arena",
+      "progressionDependency": null,
+      "customizationDependency": null,
+      "animationState": null,
+      "replacementStatus": "keep",
+      "notes": "Seasonal extra-life pickup for regular and Santa Adventure runs."
     },
     {
       "id": "images.styles.modern.collectables.solid.collectable-save-token",
