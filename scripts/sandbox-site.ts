@@ -13,11 +13,24 @@ type Check = (condition: boolean, message: string) => void;
 /** Lets the page finish what it is loading: leaving earlier would cancel a picture, which counts as a failed request. */
 function loads(page: Page): () => Promise<void> {
   const open = new Set<Request>();
+  const waiters = new Set<() => void>();
+  const done = (request: Request): void => {
+    open.delete(request);
+    if (open.size === 0) {
+      for (const wake of waiters) wake();
+      waiters.clear();
+    }
+  };
   page.on('request', (request) => { open.add(request); });
-  page.on('requestfinished', (request) => { open.delete(request); });
-  page.on('requestfailed', (request) => { open.delete(request); });
-  return async () => {
-    while (open.size > 0) await Promise.race([page.waitForEvent('requestfinished'), page.waitForEvent('requestfailed')]);
+  page.on('requestfinished', done);
+  page.on('requestfailed', done);
+  return () => {
+    if (open.size === 0) return Promise.resolve();
+    return new Promise<void>((resolve) => {
+      const wake = (): void => { clearTimeout(timer); waiters.delete(wake); resolve(); };
+      const timer = setTimeout(wake, 10_000);
+      waiters.add(wake);
+    });
   };
 }
 
