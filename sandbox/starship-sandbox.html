@@ -22,7 +22,7 @@
       <section class="sb-group" aria-labelledby="g-look">
         <h2 id="g-look">Ship</h2>
         <div class="row"><label for="visualStyle">Style</label><select id="visualStyle"><option value="3d">Futuristic</option><option value="2d">Modern</option><option value="8bit">Retro</option></select></div>
-        <div class="row" id="chassisPresetRow"><label for="chassisPreset">Ship</label><select id="chassisPreset"><option value="comet">Comet</option><option value="hunter">Hunter</option><option value="shadow">Shadow</option><option value="striker">Striker</option><option value="thunder">Thunder</option><option value="santa">Santa (seasonal)</option><option value="starfighter">Starfighter</option><option value="battlestar">Battlestar</option><option value="scout">Scout</option><option value="interceptor">Interceptor</option></select></div>
+        <div class="row" id="chassisPresetRow"><label for="chassisPreset">Ship</label><select id="chassisPreset"></select></div>
         <div class="row" id="modernDesignRow"><label for="modernDesign">Ship</label><select id="modernDesign"><option value="starfighter">Starfighter</option><option value="battlestar">Battle Star</option><option value="scout">Scout</option><option value="interceptor">Interceptor</option></select></div>
         <div class="row" id="hullColorRow"><label for="hullColor">Hull</label><input type="color" id="hullColor" value="#cbd5e1"></div>
         <div class="row" id="decalColorRow"><label for="decalColor">Decal</label><input type="color" id="decalColor" value="#38bdf8"></div>
@@ -220,7 +220,7 @@ import { shipSheetUrl } from '../js/modules/render/futuristic-ship-sheets.ts';
 import { drawSheetCell } from '../js/modules/render/ship-sheet-rows.ts';
 import { drawShipParts, PREPARED_SHIP_HULL } from '../js/modules/render/ship-parts-painter.ts';
 import { beamNumbers, beamTrackRanks, blasterNumbers, pulseNumbers } from './weapon-numbers.ts';
-import { gamePartLayouts, PartEditor } from './part-editor.ts';
+import { gamePartLayouts, PartEditor, SHIP_NAMES } from './part-editor.ts';
 import { SetupSaver } from './setup-saver.ts';
 import { SheetReader } from './sheet-reader.ts';
 import { connectFlightKeys, flightKeyButtons } from './flight-keys.ts';
@@ -621,11 +621,24 @@ function requestGameSheet(name) {
   load();
 }
 
+/** Populate the Futuristic ship selector from the canonical design list. */
+function populateChassisPresets() {
+  const select = document.getElementById('chassisPreset');
+  if (!select) return;
+  select.replaceChildren(...DESIGNS.map(design => {
+    const option = document.createElement('option');
+    option.value = design;
+    option.textContent = design === 'santa' ? `${SHIP_NAMES[design]} (seasonal)` : SHIP_NAMES[design];
+    return option;
+  }));
+}
+
 /** Load the checked-in sprite sheets automatically; pictures of the user can still replace them. */
 function loadBundledAssets() {
   for (const design of DESIGNS) requestGameSheet(gameSheet(design).name);
 }
 
+populateChassisPresets();
 loadBundledAssets();
 restorePendingSheetAssignments();
 

@@ -10,7 +10,7 @@ import { element } from './elements.ts';
 const PART_NAMES: Readonly<Record<ShipPart, string>> = {
   engine: 'Engine', beamWeapon: 'Nose Beam', hull: 'Hull', projectileWeapon: 'Guns', ionCore: 'Ion core',
 };
-const SHIP_NAMES: Readonly<Record<PartLayoutKey, string>> = {
+export const SHIP_NAMES: Readonly<Record<PartLayoutKey, string>> = {
   retro: 'all ships of Retro', modern: 'all ships of Modern',
   comet: 'Comet', hunter: 'Hunter', shadow: 'Shadow', striker: 'Striker', thunder: 'Thunder', santa: 'Santa',
   starfighter: 'Starfighter', battlestar: 'Battlestar', scout: 'Scout', interceptor: 'Interceptor',
