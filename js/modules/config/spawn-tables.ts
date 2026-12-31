@@ -66,6 +66,7 @@ export function buildSpawnTables(rules: GameRules, endless: EndlessRules): Spawn
   // The two items of the season roll with the rarity the calendar gives them (spawn-item.ts).
   const seasonal = [
     ['redRocket', rarityItem(rarities, SANTA_2026.extraLifeRarity, 1)],
+    ['santaLife', rarityItem(rarities, SANTA_2026.extraLifeRarity * 2, 1)],
     ['present', rarityItem(rarities, SANTA_2026.presentsRarityAtStart, 1)],
     ['nickToken', rarityItem(rarities, SANTA_2026.identityTokenRarity, 1)],
   ] as const;

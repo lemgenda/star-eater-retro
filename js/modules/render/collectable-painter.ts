@@ -18,6 +18,7 @@ export const COLLECTABLE_COLORS: Readonly<Record<CollectableKind, string>> = {
   blueStar: '#1e90ff',
   purpleStar: '#c77dff',
   redRocket: '#ff5533',
+  santaLife: '#ff3355',
   azureBomb: '#00bfff',
   starBlaster: '#ff9f1c',
   bullet: '#ffb347',
@@ -83,7 +84,7 @@ export function collectableMotion(kind: CollectableKind, age: number, phase: num
     return { dx: 0, dy: 0, scale: pop * (1 + 0.06 * Math.sin(age * 5 + phase)), rotate: 0, glow, twinkle: 0, ring };
   }
   const dy = Math.sin(age * 2.2 + phase) * 3;
-  if (kind === 'redRocket') {
+  if (kind === 'redRocket' || kind === 'santaLife') {
     return { dx: 0, dy, scale: pop, rotate: Math.sin(age * 3.1 + phase) * 0.18, glow, twinkle: 0, ring: null };
   }
   const cycle = (age + phase) % TWINKLE_EVERY;

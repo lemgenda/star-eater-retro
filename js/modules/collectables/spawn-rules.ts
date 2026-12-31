@@ -83,6 +83,7 @@ const noWingmen: SpawnRule = (world) =>
 /** Extra rules for single kinds. */
 const KIND_SPAWN_RULES: Readonly<Partial<Record<CollectableKind, readonly SpawnRule[]>>> = {
   redRocket: [livesHaveRoom],
+  santaLife: [livesHaveRoom],
   bullet: [magazineHasRoom],
   bulletPack: [magazineHasRoom],
   ammoStorage: [magazineCanGrow],
