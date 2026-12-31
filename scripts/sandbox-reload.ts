@@ -5,7 +5,7 @@
  */
 import type { Page } from 'playwright';
 
-const SHIPS = 6;
+const SHIPS = 10;
 
 export async function reloadSandbox(page: Page): Promise<void> {
   await page.reload({ waitUntil: 'load' });

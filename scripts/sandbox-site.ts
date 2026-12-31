@@ -44,7 +44,7 @@ export async function sandboxSite(page: Page, origin: string, shots: string, che
   await page.locator('#visualStyle').selectOption('3d');
   await page.waitForFunction(() => document.getElementById('telemetry')?.textContent.includes('_topdown.webp') === true);
   const sheets = await page.evaluate(() => performance.getEntriesByType('resource').filter(({ name }) => /_topdown-[\w-]+\.webp$/u.test(name)).length);
-  check(sheets === 6, `the built sandbox should load the pictures of 6 ships, not ${String(sheets)}.`);
+  check(sheets === 10, `the built sandbox should load the pictures of 10 ships, not ${String(sheets)}.`);
   check(await page.locator('#missingSheets').isHidden(), 'the built sandbox should find the pictures of all ships.');
   const hud = page.frameLocator('#stage-hud').locator('#game');
   check(await hud.count() === 1, 'the built sandbox should hold the HUD of the game.');
