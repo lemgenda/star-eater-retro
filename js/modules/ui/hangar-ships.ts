@@ -30,6 +30,10 @@ const MARKS: Readonly<Record<CanonicalFuturisticShipDesign, Marks>> = {
   striker: { hull: [520, 305, 105], shield: [505, 250, 0], engines: [597, 190, 0], blasters: [700, 337, 105], lasers: [602, 426, 105], ion: [487, 216, 0] },
   thunder: { hull: [390, 310, 105], shield: [606, 226, 0], engines: [702, 203, 105], blasters: [498, 330, 105], lasers: [288, 366, 105], ion: [487, 216, 0] },
   santa: { hull: [400, 280, 105], shield: [481, 245, 0], engines: [287, 262, 105], blasters: [518, 215, 105], lasers: [740, 296, 105], ion: [573, 157, 0] },
+  starfighter: { hull: [480, 295, 105], shield: [605, 228, 0], engines: [672, 195, 0], blasters: [580, 340, 105], lasers: [450, 385, 105], ion: [490, 215, 0] },
+  battlestar: { hull: [480, 295, 105], shield: [605, 228, 0], engines: [672, 195, 0], blasters: [580, 340, 105], lasers: [450, 385, 105], ion: [490, 215, 0] },
+  scout: { hull: [480, 295, 105], shield: [605, 228, 0], engines: [672, 195, 0], blasters: [580, 340, 105], lasers: [450, 385, 105], ion: [490, 215, 0] },
+  interceptor: { hull: [480, 295, 105], shield: [605, 228, 0], engines: [672, 195, 0], blasters: [580, 340, 105], lasers: [450, 385, 105], ion: [490, 215, 0] },
 };
 
 export interface HangarShip {

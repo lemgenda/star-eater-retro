@@ -13,6 +13,7 @@ const PART_NAMES: Readonly<Record<ShipPart, string>> = {
 const SHIP_NAMES: Readonly<Record<PartLayoutKey, string>> = {
   retro: 'all ships of Retro', modern: 'all ships of Modern',
   comet: 'Comet', hunter: 'Hunter', shadow: 'Shadow', striker: 'Striker', thunder: 'Thunder', santa: 'Santa',
+  starfighter: 'Starfighter', battlestar: 'Battlestar', scout: 'Scout', interceptor: 'Interceptor',
 };
 const AXES = [['x', 'forward'], ['y', 'sideways']] as const;
 const STEP = 0.01;

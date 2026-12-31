@@ -66,20 +66,20 @@ describe('shared ship appearance configuration', () => {
   });
 
   it('validates each Futuristic design orientation', () => {
-    for (const design of ['comet', 'hunter', 'shadow', 'striker', 'thunder'] as const) {
+    for (const design of ['comet', 'hunter', 'shadow', 'striker', 'thunder', 'starfighter', 'battlestar', 'scout', 'interceptor'] as const) {
       expect(['down', 'up']).toContain(shipAppearanceConfig.futuristic.orientations[design]);
     }
   });
 
   it('validates per-design sprite key thresholds', () => {
-    for (const design of ['comet', 'hunter', 'shadow', 'striker', 'thunder'] as const) {
+    for (const design of ['comet', 'hunter', 'shadow', 'striker', 'thunder', 'starfighter', 'battlestar', 'scout', 'interceptor'] as const) {
       expect(shipAppearanceConfig.futuristic.keyThresholds[design]).toBeGreaterThanOrEqual(0);
       expect(shipAppearanceConfig.futuristic.keyThresholds[design]).toBeLessThanOrEqual(80);
     }
   });
 
   it('keeps every design shield inside the sandbox control range', () => {
-    for (const design of ['comet', 'hunter', 'shadow', 'striker', 'thunder'] as const) {
+    for (const design of ['comet', 'hunter', 'shadow', 'striker', 'thunder', 'starfighter', 'battlestar', 'scout', 'interceptor'] as const) {
       const shield = shipAppearanceConfig.futuristic.shields[design];
       expect(['sprite', 'css']).toContain(shield.source);
       expect(shield.scale).toBeGreaterThanOrEqual(0.8);
