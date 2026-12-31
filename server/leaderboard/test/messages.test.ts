@@ -290,4 +290,31 @@ describe('direct messages and access control', () => {
     expect(testerInbox.messages[0]?.bodyHr).toContain('2026-12-30 21:30 UTC');
     expect((await inboxOf(player)).messages).toEqual([]);
   });
+
+  it('lets a player delete a message from their own inbox and auto-purges after 7 days', async () => {
+    const id = await create({
+      kind: 'announcement',
+      targetRoles: null,
+      targetRanks: null,
+      targetMatch: 'all',
+      titleEn: 'Seven-day note',
+      bodyEn: 'Disappears automatically after 7 days.',
+      pinned: false,
+      expiresInDays: null,
+    });
+
+    expect((await as(player, 'DELETE', `/me/messages/${id}`)).status).toBe(200);
+    expect((await inboxOf(player)).messages).toEqual([]);
+    // Deleting for one player keeps it visible to others.
+    expect((await inboxOf(tester)).messages.map((m) => m.id)).toEqual([id]);
+
+    // After 7 days, listInbox hides it and cleanup deletes it from D1.
+    const { forgetExpiredMessages } = await import('../src/accounts/messages.ts');
+    h.deps.clock += 7 * DAY_MS;
+    expect((await inboxOf(tester)).messages).toEqual([]);
+    const deleted = await forgetExpiredMessages(h.deps.db, h.deps.clock);
+    expect(deleted).toBe(1);
+    expect(count(`SELECT COUNT(*) FROM messages WHERE id = '${id}'`)).toBe(0);
+    expect(count(`SELECT COUNT(*) FROM message_deletes WHERE message_id = '${id}'`)).toBe(0);
+  });
 });

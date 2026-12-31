@@ -31,6 +31,7 @@ const PERSONAL_TABLES = [
   'survey_answers',
   'survey_reminders',
   'message_reads',
+  'message_deletes',
 ] as const;
 
 export async function anonymiseAccount({ db, studio }: Pick<Deps, 'db' | 'studio'>, userId: string, now: number): Promise<void> {

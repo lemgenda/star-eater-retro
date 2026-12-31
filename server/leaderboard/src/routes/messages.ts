@@ -4,7 +4,7 @@ import { createMessageSchema } from '../../../../shared/messages-contract.ts';
 import { ELITE_BADGE, pilotRank, type GivenRank } from '../../../../shared/pilot-rank.ts';
 import { audit } from '../accounts/audit.ts';
 import { loadProgress } from '../accounts/cloud-progress.ts';
-import { archiveMessage, createMessage, listInbox, listStaffMessages, markMessageRead, recipientExists } from '../accounts/messages.ts';
+import { archiveMessage, createMessage, deleteInboxMessage, listInbox, listStaffMessages, markMessageRead, recipientExists } from '../accounts/messages.ts';
 import type { UserRow } from '../accounts/users.ts';
 import type { SqlDatabase } from '../env.ts';
 import { HttpError, json } from '../services/http.ts';
@@ -41,6 +41,17 @@ export async function readMessage(ctx: AuthContext): Promise<Response> {
   const id = ctx.params[0] ?? '';
   const now = ctx.deps.now();
   if (!(await markMessageRead(ctx.deps.db, id, user.id, user.role, await ownRank(ctx.deps.db, user, now), now))) {
+    throw new HttpError(404, 'notFound', 'No such message');
+  }
+  return json({ ok: true });
+}
+
+/** DELETE /me/messages/:id */
+export async function removeInboxMessage(ctx: AuthContext): Promise<Response> {
+  const { user } = await requireRight(ctx, 'profile');
+  const id = ctx.params[0] ?? '';
+  const now = ctx.deps.now();
+  if (!(await deleteInboxMessage(ctx.deps.db, id, user.id, user.role, await ownRank(ctx.deps.db, user, now), now))) {
     throw new HttpError(404, 'notFound', 'No such message');
   }
   return json({ ok: true });

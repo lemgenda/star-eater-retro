@@ -18,7 +18,7 @@ import { formatMessageBody } from './message-format.ts';
 
 export class ProfileInboxView {
   readonly #api: MessagesApi;
-  readonly #pages: Pick<HoloPages, 'enter'>;
+  readonly #pages: Pick<HoloPages, 'enter' | 'leave'>;
   readonly #list = byId('profile-messages-list', HTMLUListElement);
   readonly #error = byId('profile-messages-error', HTMLElement);
   readonly #empty = byId('profile-messages-empty', HTMLElement);
@@ -31,17 +31,21 @@ export class ProfileInboxView {
   readonly #detailBody = byId('profile-message-body', HTMLElement);
   readonly #detailError = byId('profile-message-error', HTMLElement);
   readonly #detailMark = byId('profile-message-mark', HTMLButtonElement);
+  readonly #detailDelete = byId('profile-message-delete', HTMLButtonElement);
   #messages: InboxMessage[] = [];
   #unread = 0;
   #currentId: string | null = null;
   #loading: Promise<InboxMessage[]> | null = null;
   #epoch = 0;
 
-  constructor(api: MessagesApi, pages: Pick<HoloPages, 'enter'>) {
+  constructor(api: MessagesApi, pages: Pick<HoloPages, 'enter' | 'leave'>) {
     this.#api = api;
     this.#pages = pages;
     this.#detailMark.addEventListener('click', () => {
       if (this.#currentId !== null) detach(this.markRead(this.#currentId, true), 'inbox.readRejected');
+    });
+    this.#detailDelete.addEventListener('click', () => {
+      if (this.#currentId !== null) detach(this.deleteMessage(this.#currentId), 'inbox.deleteRejected');
     });
   }
 
@@ -61,6 +65,7 @@ export class ProfileInboxView {
     setText(this.#error, '');
     setText(this.#detailError, '');
     this.#detailMark.hidden = true;
+    this.#detailDelete.hidden = true;
     this.syncLabels();
   }
 
@@ -132,6 +137,27 @@ export class ProfileInboxView {
     }
   }
 
+  /** Hide one message from this player's inbox and return to the list. */
+  async deleteMessage(id: string): Promise<void> {
+    setText(this.#detailError, '');
+    try {
+      await this.#api.deleteMessage(id);
+      this.#messages = this.#messages.filter((m) => m.id !== id);
+      this.#unread = this.#messages.filter((m) => !m.read).length;
+      if (this.#currentId === id) {
+        this.#currentId = null;
+        this.#detailMark.hidden = true;
+        this.#detailDelete.hidden = true;
+        this.#pages.leave('profile-message-page', 'profile-messages');
+      }
+      this.#renderList();
+      this.syncLabels();
+    } catch (error) {
+      if (!(error instanceof AccountsError)) logger.warning('inbox.deleteFailed', errorContext(error));
+      setText(this.#detailError, authErrorText(error));
+    }
+  }
+
   #metaLine(msg: InboxMessage): string {
     const parts = [t(`inbox.kind.${msg.kind}`), dateText(msg.createdAt)];
     if (msg.pinned) parts.push(t('inbox.pinned'));
@@ -155,6 +181,7 @@ export class ProfileInboxView {
     setText(this.#detailMeta, this.#metaLine(msg));
     this.#detailBody.replaceChildren(...formatMessageBody(body));
     this.#detailMark.hidden = msg.read;
+    this.#detailDelete.hidden = false;
   }
 
   #renderList(): void {

@@ -17,4 +17,8 @@ export class MessagesApi {
   async markRead(id: string): Promise<void> {
     await this.#t.request(`/me/messages/${encodeURIComponent(id)}/read`, okSchema, {});
   }
+
+  async deleteMessage(id: string): Promise<void> {
+    await this.#t.request(`/me/messages/${encodeURIComponent(id)}`, okSchema, undefined, 'DELETE');
+  }
 }

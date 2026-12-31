@@ -10,6 +10,7 @@ import { ROLES, type Role } from './roles.ts';
 export const MESSAGE_TITLE_MAX = 80;
 export const MESSAGE_BODY_MAX = 1000;
 export const MESSAGE_LIST_MAX = 50;
+export const MESSAGE_RETENTION_DAYS = 7;
 const MESSAGE_EXPIRES_MAX_DAYS = 365;
 
 const MESSAGE_KINDS = ['announcement', 'direct'] as const;
