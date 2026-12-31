@@ -625,12 +625,14 @@ function requestGameSheet(name) {
 function populateChassisPresets() {
   const select = document.getElementById('chassisPreset');
   if (!select) return;
+  const current = select.value;
   select.replaceChildren(...DESIGNS.map(design => {
     const option = document.createElement('option');
     option.value = design;
     option.textContent = design === 'santa' ? `${SHIP_NAMES[design]} (seasonal)` : SHIP_NAMES[design];
     return option;
   }));
+  if (current) select.value = current;
 }
 
 /** Load the checked-in sprite sheets automatically; pictures of the user can still replace them. */
