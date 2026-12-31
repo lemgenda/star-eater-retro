@@ -15,7 +15,7 @@ export type ShipPart = (typeof SHIP_PARTS)[number];
 export const MOVABLE_SHIP_PARTS = ['engine', 'beamWeapon', 'projectileWeapon', 'ionCore'] as const;
 type MovableShipPart = (typeof MOVABLE_SHIP_PARTS)[number];
 /** How far a part can move, in ship sizes. */
-export const PART_REACH = 0.3;
+export const PART_REACH = 0.6;
 
 /** Each Futuristic ship has a layout; the four ships of Modern share one, and so do those of Retro. */
 export const PART_LAYOUT_KEYS = ['retro', 'modern', ...CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS] as const;
