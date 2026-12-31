@@ -59,10 +59,16 @@ const INTERACTIVE_OR_SCENE = 'button, a, input, select, textarea, summary, [role
  */
 export function guardTouchPlay(root: HTMLElement, doc: Document, now: () => number = () => performance.now()): () => void {
   let lastTapAt = -Infinity;
+  let twoFingerTap = false;
   const active = (target: EventTarget | null): boolean =>
     root.dataset['play'] === 'touch' && !(target instanceof Element && target.closest('dialog') !== null);
   const stop = (event: Event): void => {
     if (active(event.target)) event.preventDefault();
+  };
+  const onTouchStart = (event: TouchEvent): void => {
+    if (!active(event.target)) return;
+    if (event.target instanceof Element && event.target.closest(INTERACTIVE_OR_SCENE) !== null) return;
+    twoFingerTap = event.touches.length === 2;
   };
   const stopSelect = (event: Event): void => {
     if (!active(event.target)) return;
@@ -75,6 +81,12 @@ export function guardTouchPlay(root: HTMLElement, doc: Document, now: () => numb
     const remaining = 'touches' in event && typeof event.touches === 'object' && event.touches !== null && 'length' in event.touches
       ? Number(event.touches.length)
       : 0;
+    if (twoFingerTap && remaining === 0) {
+      twoFingerTap = false;
+      event.preventDefault();
+      doc.getElementById('btn-pause')?.click();
+      return;
+    }
     const at = now();
     const rapid = at - lastTapAt < DOUBLE_TAP_MS;
     lastTapAt = at;
@@ -82,6 +94,7 @@ export function guardTouchPlay(root: HTMLElement, doc: Document, now: () => numb
   };
   doc.addEventListener('gesturestart', stop, { passive: false });
   doc.addEventListener('gesturechange', stop, { passive: false });
+  doc.addEventListener('touchstart', onTouchStart, { passive: true });
   doc.addEventListener('touchmove', stop, { passive: false });
   doc.addEventListener('touchend', stopDoubleTap, { passive: false });
   doc.addEventListener('selectstart', stopSelect);
@@ -89,6 +102,7 @@ export function guardTouchPlay(root: HTMLElement, doc: Document, now: () => numb
   return () => {
     doc.removeEventListener('gesturestart', stop);
     doc.removeEventListener('gesturechange', stop);
+    doc.removeEventListener('touchstart', onTouchStart);
     doc.removeEventListener('touchmove', stop);
     doc.removeEventListener('touchend', stopDoubleTap);
     doc.removeEventListener('selectstart', stopSelect);
