@@ -11,6 +11,7 @@ import { buildShipPresentation } from '../../../shared/ship-presentation.ts';
 import { partLayoutOf } from '../../../shared/ship-appearance.ts';
 import type { PartLayout } from '../../../shared/ship-part-layout.ts';
 import type { ShipMountTable } from '../../../shared/ship-mount-geometry.ts';
+import { MODERN_SHIP_DEFAULT_COLOURS } from '../../../shared/ship-designs.ts';
 import { drawnWeapons, fliesSanta, type ShipLook } from '../accounts/ship-look.ts';
 import type { ShipLayer } from './ship-layers.ts';
 import { MOUNT_TABLES } from './ship-mounts.ts';
@@ -20,8 +21,6 @@ import { BEAM_CORE, ION_COLOUR, WEAPON_COLOUR } from './ship-module-painter.ts';
 /** Enough for the changes of a few moments: thrust, cell empty or full, one more step. */
 const KEPT = 24;
 const LAST_STEP = 10;
-/** Retro has one colour to choose; the second colour of its ships is always this one. */
-const RETRO_DECAL = '#f4f4ff';
 
 /** The styles whose ship is drawn from its parts. */
 export type DrawnStyle = 'modern' | 'retro';
@@ -31,12 +30,13 @@ export function modernShipSvg(layers: readonly ShipLayer[], look: ShipLook, moun
   // Each weapon has the colour of what it fires.
   const { blaster, beams, ion } = drawnWeapons(look, style);
   const port = beams[0].colour ?? WEAPON_COLOUR.beam;
+  const defaultDecal = MODERN_SHIP_DEFAULT_COLOURS[look.modernDesign].decal;
   return buildModernShipPicture({
     layers,
     mounts,
     design: look.modernDesign,
     hull: look.hull,
-    decal: style === 'retro' ? RETRO_DECAL : look.decal,
+    decal: style === 'retro' ? defaultDecal : look.decal,
     blaster: blaster.colour ?? WEAPON_COLOUR.blaster,
     beams: [port, beams[1]?.colour ?? port],
     ion: ion.colour ?? ION_COLOUR,
@@ -49,7 +49,7 @@ export function modernShipSvg(layers: readonly ShipLayer[], look: ShipLook, moun
 
 /** The chosen ship with every upgrade, for the hangar. */
 export const finishedShipSvg = (look: ShipLook, style: DrawnStyle, shortFlame = false): string => modernShipSvg(buildShipPresentation({
-  style: 'modern', hullColour: look.hull, decalColour: look.decal ?? RETRO_DECAL,
+  style: 'modern', hullColour: look.hull, decalColour: look.decal ?? MODERN_SHIP_DEFAULT_COLOURS[look.modernDesign].decal,
   engineRank: LAST_STEP, hullRank: LAST_STEP, beamRank: LAST_STEP, blasterRank: LAST_STEP, ionCoreRank: LAST_STEP, shieldRank: LAST_STEP,
   beamVisible: true, beamAnimation: 'idle', blasterVisible: true, blasterAnimation: 'idle',
   shieldVisible: false, thrusting: true, hullHit: false, blasterTracks: {}, beamTracks: {},
