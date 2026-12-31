@@ -48,7 +48,7 @@ describe('the layout of the ship parts', () => {
     for (const wrong of [
       { comet: { ...CHANGED, order: CHANGED.order.slice(1) } },
       { comet: { ...CHANGED, order: ['hull', 'hull', 'engine', 'ionCore', 'beamWeapon'] } },
-      { comet: { ...CHANGED, offsets: { ...CHANGED.offsets, engine: { x: 0.31, y: 0 } } } },
+      { comet: { ...CHANGED, offsets: { ...CHANGED.offsets, engine: { x: 0.61, y: 0 } } } },
       { rocket: CHANGED },
     ]) expect(() => parseShipAppearanceConfig(withParts(wrong))).toThrow();
   });
