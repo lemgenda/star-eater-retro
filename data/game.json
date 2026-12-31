@@ -103,7 +103,7 @@
         "greenStar": { "rarity": 2, "fromLevel": 4 },
         "blueStar": { "rarity": 3, "fromLevel": 6 },
         "redRocket": { "rarity": 7, "fromLevel": 13 },
-        "santaLife": { "rarity": 14, "fromLevel": 13 },
+        "santaLife": { "rarity": 8, "fromLevel": 13 },
         "bullet": { "rarity": 4, "fromLevel": 61 },
         "ammoStorage": { "rarity": 6, "fromLevel": 61 }
       }

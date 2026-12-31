@@ -10,6 +10,7 @@ describe('pickup effect registry', () => {
     const noCombo = Object.entries(PICKUP_EFFECTS).filter(([, e]) => !e.combo).map(([k]) => k);
     expect(noCombo).toEqual([
       'redRocket',
+      'santaLife',
       'starBlaster',
       'bullet',
       'ammoStorage',
