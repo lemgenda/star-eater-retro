@@ -180,10 +180,8 @@ const workbenchSchema = z.object({
 });
 type WorkbenchFile = z.infer<typeof workbenchSchema>;
 
-const eachDesign = <T>(value: (design: CanonicalFuturisticShipDesign) => T): Record<CanonicalFuturisticShipDesign, T> => ({
-  comet: value('comet'), hunter: value('hunter'), shadow: value('shadow'), striker: value('striker'), thunder: value('thunder'), santa: value('santa'),
-  starfighter: value('starfighter'), battlestar: value('battlestar'), scout: value('scout'), interceptor: value('interceptor'),
-});
+const eachDesign = <T>(value: (design: CanonicalFuturisticShipDesign) => T): Record<CanonicalFuturisticShipDesign, T> =>
+  Object.fromEntries(CANONICAL_FUTURISTIC_SHIP_DESIGN_IDS.map((design) => [design, value(design)])) as Record<CanonicalFuturisticShipDesign, T>;
 
 function weaponsOf({ weaponColours, weaponEffects }: NonNullable<WorkbenchFile['appearance']>): NonNullable<WorkbenchParts['weapons']> {
   return {
