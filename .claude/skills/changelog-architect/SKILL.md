@@ -22,12 +22,12 @@ fixes), boundaries (deliberate limits) and terms.
 
 1. **Read the change.** `git diff` and `git diff --staged`; note every file
    and the reason it changed.
-2. **Pick the version.** Read `version` in `package.json`. Bump it with
-   semantic versioning: patch for fixes, refactors, docs and tooling;
-   minor for a player-visible feature, a new data field or a new Worker
-   route; major only when saved data or the API breaks. Then run
-   `npm install --package-lock-only` so `package-lock.json` matches.
-   `GAME_VERSION` is read from `package.json` and stored with every save.
+2. **Pick the version.** Read `version` in `package.json` (or
+   `pyproject.toml` for Python projects). Bump it with semantic
+   versioning: patch for fixes, refactors, docs and tooling; minor for a
+   new feature, data field, or route; major only for breaking changes.
+   For npm projects run `npm install --package-lock-only` so
+   `package-lock.json` matches.
 3. **Classify each logical change** as `[FEAT]`, `[PATHOLOGY-...]`,
    `[BOUNDARY]` or `[TERM]` (Section 3).
 4. **Write the entry** directly under `## Changelog`, above the previous
@@ -147,8 +147,8 @@ fixes), boundaries (deliberate limits) and terms.
 
 ## 6. Checklist
 
-- [ ] The header version equals `version` in `package.json`, and
-      `package-lock.json` was refreshed.
+- [ ] The header version equals `version` in `package.json` (with
+      `package-lock.json` refreshed) or `pyproject.toml`.
 - [ ] Every bullet starts with `**[FEAT]`, `**[PATHOLOGY-`, `**[BOUNDARY]`
       or `**[TERM]`, and every required sub-bullet is filled.
 - [ ] Every bug fix names its regression test.

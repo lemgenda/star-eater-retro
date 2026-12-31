@@ -202,17 +202,23 @@ body:has(.holo[open]) :is(.cockpit-plate, .cockpit-logo) {
 }
 
 /* A warning lamp with its text, and the lamp on a button that needs something first */
-.cockpit-warning[hidden] {
+.cockpit-warning[hidden],
+.cockpit-unread[hidden] {
   display: none;
 }
 
-.cockpit-warning::before {
+.cockpit-warning::before,
+.cockpit-unread::before {
   display: inline-block;
   width: 0.65em;
   height: 0.65em;
   margin-inline-end: 0.45em;
   background: #ff5c5c;
   content: "";
+}
+
+.cockpit-unread::before {
+  background: #59ff9b;
 }
 
 .start-page > .cockpit-warning {
@@ -225,6 +231,7 @@ body:has(.holo[open]) :is(.cockpit-plate, .cockpit-logo) {
 }
 
 body:not([data-style="retro"]) .cockpit-warning::before,
+body:not([data-style="retro"]) .cockpit-unread::before,
 body:not([data-style="retro"]) .button-lamp {
   border-radius: 50%;
 }

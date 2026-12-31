@@ -8,9 +8,15 @@ skill explains each gate and how to read a failure.
 ## Always
 
 - Run `npm run check` while working and `npm run validate:all` before a
-  commit. Report the result truthfully: which gates ran, which passed,
-  and any that could not run here (for example, no Java or no browser)
-  with the reason.
+  commit or pull request. Never substitute targeted Vitest files or skip
+  `npm audit`, `test:coverage` or `validate:browser` before opening or updating
+  a pull request. When a sandbox blocks network access, run `npm audit`
+  separately outside it so every gate still runs locally. Report the result
+  truthfully: which gates ran, which passed, and any that could not run here
+  (for example, no Java or no browser) with the reason.
+- Enable the local pre-push hook with `git config core.hooksPath .githooks`;
+  it runs `npm audit`, `npm run typecheck` and `npm run lint:md` before each
+  push.
 - A gate is never skipped, reordered or weakened to get a pass: no
   `--max-warnings` above 0, no lower coverage threshold, no checker
   message filters, no `continue-on-error` in a workflow.

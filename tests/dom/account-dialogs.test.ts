@@ -554,13 +554,74 @@ describe('AccountBar', () => {
     expect(text('auth-message-title')).toBe('Beta Update');
     expect(text('auth-message')).toContain('Beams are shorter now.');
     expect(byId('intro-profile', HTMLButtonElement).dataset['unread']).toBe('1');
-    expect(text('profile-tab-messages')).toContain('1');
+    expect(byId('profile-messages-badge', HTMLElement).hidden).toBe(false);
+    expect(text('profile-messages-badge')).toBe('1');
+    expect(byId('cockpit-unread', HTMLElement).hidden).toBe(false);
+    expect(text('cockpit-unread')).toBe('1 unread message');
     expect(backend.sent('POST', `/me/messages/${id}/read`)).toHaveLength(0);
     byId('dlg-auth-message', HTMLDialogElement).close();
     await vi.waitFor(() => {
       expect(backend.sent('POST', `/me/messages/${id}/read`)).toHaveLength(1);
     });
     expect(byId('intro-profile', HTMLButtonElement).dataset['unread']).toBe('');
+    expect(byId('profile-messages-badge', HTMLElement).hidden).toBe(true);
+    expect(byId('cockpit-unread', HTMLElement).hidden).toBe(true);
+  });
+
+  it('shows a compact message list in Profile and opens the detail page on click', async () => {
+    const id1 = '00000000-0000-4000-8000-000000000101';
+    const id2 = '00000000-0000-4000-8000-000000000102';
+    const backend = new FakeBackend()
+      .on('GET', '/me', me({ rights: ['profile'] }))
+      .on('GET', '/me/profile', profile())
+      .on('GET', '/me/sessions', { sessions: [] })
+      .on('GET', '/me/stats', { stats: {}, streak: { current: 0, best: 0 }, longestSessionS: 0, achievements: [] })
+      .on('GET', '/me/messages', {
+        messages: [
+          {
+            id: id1,
+            kind: 'announcement',
+            titleEn: 'First note',
+            bodyEn: 'Details:\n- Line one',
+            titleHr: 'Prva bilješka',
+            bodyHr: 'Detalji:\n- Redak jedan',
+            pinned: false,
+            read: false,
+            createdAt: Date.UTC(2026, 11, 30),
+            expiresAt: null,
+          },
+          {
+            id: id2,
+            kind: 'direct',
+            titleEn: 'Second note',
+            bodyEn: 'Already read body.',
+            titleHr: 'Druga bilješka',
+            bodyHr: 'Već pročitano.',
+            pinned: false,
+            read: true,
+            createdAt: Date.UTC(2026, 11, 29),
+            expiresAt: null,
+          },
+        ],
+        unread: 1,
+      })
+      .on('POST', `/me/messages/${id1}/read`, { ok: true });
+    withFetch(backend);
+    await new AccountBar('https://lb.test', new ModalController(), look).start();
+    await vi.waitFor(() => {
+      expect(byId('profile-messages-list', HTMLUListElement).children).toHaveLength(2);
+    });
+    expect(text('profile-messages-list')).not.toContain('Line one');
+    byId('profile-messages-list', HTMLUListElement).querySelector('button')?.click();
+    expect(text('profile-message-title')).toBe('First note');
+    expect(text('profile-message-body')).toContain('Line one');
+    expect(byId('profile-message-mark', HTMLButtonElement).hidden).toBe(false);
+    byId('profile-message-mark', HTMLButtonElement).click();
+    await vi.waitFor(() => {
+      expect(byId('profile-message-mark', HTMLButtonElement).hidden).toBe(true);
+    });
+    expect(byId('profile-messages-badge', HTMLElement).hidden).toBe(true);
+    expect(byId('cockpit-unread', HTMLElement).hidden).toBe(true);
   });
 
   it('acts on an email link in the address bar', async () => {
