@@ -40,6 +40,25 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v1.0.0] - 2026-12-31
+
+#### Features & Architecture (v1.0.0)
+
+- **[FEAT] Build & Docs: Production Release 1.0.0**
+  (`package.json`, `package-lock.json`, `README.md`,
+  `docs/implementation-plan.md`)
+  - **Mechanism**: marks Star Eater Retro 1.0.0 after completing all release
+    gates, beta test fixes, live-site verification (new account and portrait,
+    style switch, tokened/refused portrait changes, audio, Survival past a boss,
+    phone/tablet/desktop), the four new Futuristic ship designs (`v0.140.0`),
+    and dynamic sandbox ship selector derivation (`PR #285`).
+  - **Control Planes**: `npm run validate:all`, GitHub Actions CI, cPanel
+    deployment.
+  - **Invariants & Config**: S1 `C7`/`C10`, Wingmen AI training, LemNet Admiral
+    training/public rollout, and Android App `D1` to `D8` remain deferred to
+    post-1.0.
+  - **Status**: `ACTIVE`
+
 ### [v0.140.0] - 2026-12-31
 
 #### Features & Architecture (v0.140.0)
