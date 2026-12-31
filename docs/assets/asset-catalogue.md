@@ -4,7 +4,7 @@
 
 Generated from `asset-manifest.json` (snapshot 2026-12-29). This catalogue is a file-level inventory; `asset-usage-map.md` explains runtime loading and presentation. File sizes are exact manifest values. Unknown dimensions are explicitly shown as unmeasured.
 
-**659 files · 37911.9 KiB total.**
+**659 files · 38117.5 KiB total.**
 
 ## Animation and Particle Definitions
 
@@ -761,10 +761,10 @@ Generated from `asset-manifest.json` (snapshot 2026-12-29). This catalogue is a 
 | `assets/images/styles/futuristic/hud/hangar/still-interceptor.webp` | 864 × 480 | 155.7 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hangar/still-scout.webp` | 864 × 480 | 151.2 KiB | Not recorded | active | needs-licence |
 | `assets/images/styles/futuristic/hud/hangar/still-starfighter.webp` | 864 × 480 | 160.6 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/player/battlestar_topdown.webp` | 1280 × 768 | 267.8 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/player/interceptor_topdown.webp` | 1280 × 768 | 343.5 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/player/scout_topdown.webp` | 1280 × 768 | 373.9 KiB | Not recorded | active | needs-licence |
-| `assets/images/styles/futuristic/ships/player/starfighter_topdown.webp` | 1280 × 768 | 220.8 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/player/battlestar_topdown.webp` | 1280 × 768 | 320.6 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/player/interceptor_topdown.webp` | 1280 × 768 | 409.2 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/player/scout_topdown.webp` | 1280 × 768 | 417.3 KiB | Not recorded | active | needs-licence |
+| `assets/images/styles/futuristic/ships/player/starfighter_topdown.webp` | 1280 × 768 | 264.5 KiB | Not recorded | active | needs-licence |
 | `assets/video/hangar/battlestar.mp4` | 864 × 480 | 897.7 KiB | Not recorded | active | needs-licence |
 | `assets/video/hangar/interceptor.mp4` | 864 × 480 | 813.5 KiB | Not recorded | active | needs-licence |
 | `assets/video/hangar/scout.mp4` | 864 × 480 | 844.8 KiB | Not recorded | active | needs-licence |
