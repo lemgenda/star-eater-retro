@@ -36,4 +36,12 @@ export const MODERN_SHIP_DESIGN_IDS = ['starfighter', 'battlestar', 'scout', 'in
 export type ModernShipDesign = (typeof MODERN_SHIP_DESIGN_IDS)[number];
 export const DEFAULT_MODERN_SHIP_DESIGN: ModernShipDesign = 'starfighter';
 
+/** Default hull and decal colours for each Modern/Retro ship design. */
+export const MODERN_SHIP_DEFAULT_COLOURS: Readonly<Record<ModernShipDesign, { readonly hull: string; readonly decal: string }>> = {
+  starfighter: { hull: '#111111', decal: '#ff8c00' },
+  battlestar: { hull: '#1e78ff', decal: '#ffd400' },
+  scout: { hull: '#d92b2b', decal: '#4a4f55' },
+  interceptor: { hull: '#c8cfd6', decal: '#1f6b3b' },
+};
+
 export const DEFAULT_FUTURISTIC_SHIP_DESIGN: CanonicalFuturisticShipDesign = 'hunter';

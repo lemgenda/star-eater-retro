@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import enemiesJson from '../../data/enemies.json' with { type: 'json' };
 import { baseHex, contrast, decalHex, isCustomColour, needsOutline, PALETTE, rgbDistance } from '../../shared/ship-colours.ts';
 import { shipAppearanceConfig } from '../../shared/ship-appearance.ts';
-import { DEFAULT_FUTURISTIC_SHIP_DESIGN } from '../../shared/ship-designs.ts';
+import { DEFAULT_FUTURISTIC_SHIP_DESIGN, DEFAULT_MODERN_SHIP_DESIGN, MODERN_SHIP_DEFAULT_COLOURS } from '../../shared/ship-designs.ts';
 import { loadShipLook, saveShipLook } from '../../js/modules/accounts/ship-look.ts';
 import { MemoryStore, VersionedStorage } from '../../js/modules/persistence/storage-port.ts';
 import { STANDARD_WEAPONS } from '../helpers/ship-look.ts';
@@ -54,7 +54,8 @@ describe('ship palette', () => {
 describe('ship look cache', () => {
   it('follows profile choices and returns to configured defaults when signed out', () => {
     const storage = new VersionedStorage(new MemoryStore());
-    const defaults = { hull: shipAppearanceConfig.defaults.hullColor, decal: shipAppearanceConfig.defaults.decalColor, futuristicDesign: DEFAULT_FUTURISTIC_SHIP_DESIGN, ...STANDARD_WEAPONS };
+    const designDefaults = MODERN_SHIP_DEFAULT_COLOURS[DEFAULT_MODERN_SHIP_DESIGN];
+    const defaults = { ...STANDARD_WEAPONS, hull: designDefaults.hull, decal: designDefaults.decal, futuristicDesign: DEFAULT_FUTURISTIC_SHIP_DESIGN };
     expect(loadShipLook(storage)).toEqual(defaults);
     saveShipLook(storage, { shipBase: 'scarlet', shipDecal: 'ivory', shipBaseCustom: null, shipDecalCustom: null, futuristicDesign: 'shadow', ...STANDARD_WEAPONS });
     expect(loadShipLook(storage)).toEqual({ hull: '#f53900', decal: '#f3f5f7', futuristicDesign: 'shadow', ...STANDARD_WEAPONS });
