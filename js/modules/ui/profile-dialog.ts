@@ -49,6 +49,7 @@ const input = (id: string): HTMLInputElement => byId(id, HTMLInputElement);
 export class ProfileDialog {
   readonly #o: ProfileDialogOptions;
   readonly dialog = byId('dlg-profile', HTMLDialogElement);
+  readonly pages = new HoloPages(this.dialog);
   readonly #country = byId('profile-country', HTMLSelectElement);
   readonly #age = byId('profile-age', HTMLSelectElement);
   readonly #gender = byId('profile-gender', HTMLSelectElement);
@@ -60,7 +61,6 @@ export class ProfileDialog {
   constructor(options: ProfileDialogOptions) {
     this.#o = options;
     this.#portrait = new PilotPortrait(new PilotApi(options.api.transport), options.style, options.onPilotToken);
-    new HoloPages(this.dialog);
     this.#form('profile-form', 'profile-error', () => this.#saveProfile());
     this.#form('password-form', 'password-error', () => this.#changePassword());
     this.#form('email-form', 'email-error', () => this.#changeEmail());

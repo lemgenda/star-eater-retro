@@ -1180,6 +1180,8 @@ export const stringsEn = {
   'inbox.unread': 'New',
   'inbox.markRead': 'Mark read',
   'inbox.dismiss': 'Got it',
+  'inbox.cockpitUnreadOne': '1 unread message',
+  'inbox.cockpitUnreadMany': '{count} unread messages',
   'staff.tab.messages': 'Messages',
   'staff.messagePlayer': 'Message player',
   'messages.titleEn': 'Title (English)',

@@ -10,52 +10,6 @@ description: >
 
 # SEO Rules for AI-Built Websites
 
-## Project Profile: Star Eater Retro
-
-How this skill maps onto this repository. A "known gap" is a place where
-the project does not yet meet a rule: close it when you touch that area,
-and do not copy the gap into new pages.
-
-- **Pages and intent.** `index.html` is the game (one URL; English and
-  Croatian switch at run time through `setLocale`, which also sets
-  `html[lang]`). `manual.html`, `src/docs/game-spec.html` and their `-hr`
-  twins are static, crawlable documents and carry `hreflang` alternates.
-  `legal.html` and `legal-hr.html` are `noindex` on purpose.
-- **Hosting.** The same build is served from a subfolder on GitHub Pages
-  and on the cPanel host (`docs/hosting-lemgenda.md`). Vite builds with
-  `base: './'`, so every URL in the source is relative; an absolute URL a
-  rule needs (canonical, `hreflang`, `og:image`, sitemap entries) must be
-  produced at build time from a configured origin, never typed into a
-  page (`.claude/rules/path-governance.md`).
-- **Head.** Each page has a unique `<title>` and meta description, a
-  `Content-Security-Policy` meta tag (keep it intact; `__CONNECT_SRC__` is
-  filled at build time), Open Graph tags and the favicon set.
-- **Content.** The game itself is a canvas; the indexable text is the
-  manual and the specification. Facts in them must match `data/*.json`
-  and `docs/game-design-spec.md` (`.claude/rules/documentation-sync.md`).
-- **Status codes and redirects** belong to the hosts, not to this
-  repository, except `deploy/` files for cPanel.
-
-- **Build-time metadata.** `tooling/site-meta.ts` reads `VITE_SITE_URL`
-  (the deploy workflows pass the `SITE_URL` repository variable). With it,
-  the build makes `canonical`, `hreflang` (with `x-default` on the English
-  page), `og:image` and `og:url` absolute and writes `sitemap.xml` of
-  every page without `noindex`. Without it the links stay relative and no
-  sitemap is built. `tests/unit/site-meta.test.ts` covers it.
-- **Title.** The game page title is localised (`page.title` string key).
-
-Limits against this skill, by design:
-
-- `robots.txt` (Section 2) is not part of this build: both hosts serve
-  the site from a subfolder, and crawlers read `robots.txt` only at a host
-  root. The owner adds the `Sitemap:` line to the main site's
-  `robots.txt` (`docs/hosting-lemgenda.md`).
-- Structured data (Section 4) is schema.org microdata on the pages' own
-  elements, not JSON-LD: the CSP allows `script-src 'self'` only and the
-  W3C checker reports every inline script, data blocks included.
-  `index.html` is a `VideoGame`; the manual and specification pages are
-  `TechArticle`s. `tests/dom/structured-data.test.ts` covers them.
-
 Apply these rules whenever you create or modify a web page. AI-built sites lack
 a CMS or plugin that handles SEO basics in the background, so these rules must
 be built in manually. If a rule does not make sense for a specific project, say
@@ -71,6 +25,17 @@ SEO work should improve the probability of each stage, not assume any stage will
 happen automatically. Do not promise rankings or indexing as outcomes.
 
 ## 1. URLs
+
+- Spell-check every route and filename before publishing (for example,
+  `accessibility-statement`, never `accessability-statement`).
+- Give every distinct core commercial service its own static, crawlable
+  URL (`/<lang>/<service-slug>`). Never collapse a multi-service offering
+  onto a single homepage (`/`).
+- Give every major portfolio project or case study its own crawlable URL
+  (`/<lang>/projects/<project-slug>`). Never trap multi-image galleries
+  exclusively inside client-side dialogs with no indexable route.
+- Populate `site.webmanifest` with real brand `name`, `short_name`,
+  `description`, `theme_color`, and `background_color`.
 
 - Use lowercase letters, hyphens instead of underscores, and no `.html`
 extension.

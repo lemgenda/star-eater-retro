@@ -99,9 +99,10 @@ logger. Details: `.claude/rules/error-handling.md`.
 ## Web Frontend Standards
 
 HTML, CSS and TypeScript for the pages must satisfy the `web-frontend`,
-`seo`, `wcag-aa` and `wcag-aaa` skills under `.claude/skills/`. Each opens
-with a project profile that says how it applies here; read the profile and
-the sections you touch before editing. On conflict, accessibility
+`seo`, `wcag-aa` and `wcag-aaa` skills under `.claude/skills/`. This
+repository's project profile and known gaps live in
+`.claude/rules/frontend-profile.md`; read it together with the skill
+sections you touch before editing. On conflict, accessibility
 (`wcag-aa`, then `wcag-aaa`) wins over `seo`, and `seo` over
 `web-frontend`.
 
