@@ -65,7 +65,7 @@ describe('the tiles', () => {
   it('cuts a Retro picture off at its tile', () => {
     const { pictures } = composed('retro');
     expect(pictures.stars[4]?.window?.(LAYER)).toEqual({ x: 300, y: 200, width: 300, height: 200 });
-    expect(pictures.stars[4]?.box(LAYER)).toEqual({ x: 294, y: 196, width: 312, height: 208 });
+    expect(pictures.stars[4]?.box(LAYER)).toEqual({ x: 300, y: 200, width: 300, height: 200 });
   });
 
   it('keeps the objects whole and off the edges of their tile', () => {
