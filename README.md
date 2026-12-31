@@ -65,6 +65,25 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
     is included in `PERSONAL_TABLES` for account deletion.
   - **Status**: `ACTIVE`
 
+### [v0.138.0] - 2026-12-31
+
+#### Features & Architecture (v0.138.0)
+
+- **[FEAT] Render & Accounts: Per-Design Default Hull and Decal Colours**
+  (`shared/ship-designs.ts`, `js/modules/accounts/ship-look.ts`,
+  `js/modules/render/modern-ship-pictures.ts`,
+  `js/modules/ui/hangar-drawn.ts`)
+  - **Mechanism**: added `MODERN_SHIP_DEFAULT_COLOURS` as the canonical default
+    hull/decal palette for each Modern and Retro player ship design
+    (`starfighter`: `#111111`/`#ff8c00`, `battlestar`: `#1e78ff`/`#ffd400`,
+    `scout`: `#d92b2b`/`#4a4f55`, `interceptor`: `#c8cfd6`/`#1f6b3b`).
+    `loadShipLook` and `DrawnOutfit.#paintShip` fall back to the active
+    design's defaults when no custom colour is saved. Retro locks the decal to
+    the design's default while keeping hull colour changeable.
+  - **Control Planes**: `#dlg-bay` (Modern and Retro hangars).
+  - **Invariants & Config**: defined once in `shared/ship-designs.ts`.
+  - **Status**: `ACTIVE`
+
 ### [v0.137.1] - 2026-12-31
 
 #### Features & Architecture (v0.137.1)

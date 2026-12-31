@@ -5,7 +5,7 @@
  * Retro colours the hull. Both share the chosen ship.
  */
 import type { ProfileUpdate } from '../../../shared/accounts-contract.ts';
-import { DEFAULT_FUTURISTIC_SHIP_DESIGN, DEFAULT_MODERN_SHIP_DESIGN, MODERN_SHIP_DESIGN_IDS, type ModernShipDesign } from '../../../shared/ship-designs.ts';
+import { DEFAULT_FUTURISTIC_SHIP_DESIGN, DEFAULT_MODERN_SHIP_DESIGN, MODERN_SHIP_DEFAULT_COLOURS, MODERN_SHIP_DESIGN_IDS, type ModernShipDesign } from '../../../shared/ship-designs.ts';
 import { isSantaShipAvailable } from '../../../shared/seasonal-ships.ts';
 import { baseHex, decalHex, needsOutline } from '../../../shared/ship-colours.ts';
 import { DEFAULT_WEAPON_COLOURS, DEFAULT_WEAPON_EFFECTS, PLAYER_WEAPONS, type PlayerWeapon, type WeaponColours } from '../../../shared/weapon-loadout.ts';
@@ -226,11 +226,13 @@ class DrawnOutfit implements HangarOutfit {
 
   #paintShip(): void {
     const { design, hull, decal, fire } = this.#shown;
+    const modernDesign = design === 'santa' ? DEFAULT_MODERN_SHIP_DESIGN : design;
+    const defaults = MODERN_SHIP_DEFAULT_COLOURS[modernDesign];
     const look: ShipLook = {
-      hull: baseHex(hull),
-      decal,
+      hull: hull === null ? defaults.hull : baseHex(hull),
+      decal: decal ?? defaults.decal,
       futuristicDesign: design === 'santa' ? 'santa' : DEFAULT_FUTURISTIC_SHIP_DESIGN,
-      modernDesign: design === 'santa' ? DEFAULT_MODERN_SHIP_DESIGN : design,
+      modernDesign,
       weaponColours: fire,
       weaponEffects: DEFAULT_WEAPON_EFFECTS,
     };

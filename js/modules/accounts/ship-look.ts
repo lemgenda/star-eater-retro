@@ -7,12 +7,12 @@
 import * as z from 'zod';
 import type { Profile } from '../../../shared/accounts-contract.ts';
 import { baseHex, decalHex } from '../../../shared/ship-colours.ts';
-import { shipAppearanceConfig } from '../../../shared/ship-appearance.ts';
 import { STORAGE_KEYS } from '../persistence/storage-keys.ts';
 import {
   DEFAULT_FUTURISTIC_SHIP_DESIGN,
   DEFAULT_MODERN_SHIP_DESIGN,
   FUTURISTIC_SHIP_DESIGN_IDS,
+  MODERN_SHIP_DEFAULT_COLOURS,
   MODERN_SHIP_DESIGN_IDS,
   type FuturisticShipDesign,
   type ModernShipDesign,
@@ -85,20 +85,23 @@ export function drawnWeapons(look: ShipLook, style: VisualStyleId, now: Date = n
 export function loadShipLook(storage: StoragePort): ShipLook {
   const cached = storage.read(STORAGE_KEYS.shipLook, cachedSchema);
   if (cached === null || cached.useDefaults) {
+    const defaults = MODERN_SHIP_DEFAULT_COLOURS[DEFAULT_MODERN_SHIP_DESIGN];
     return {
-      hull: shipAppearanceConfig.defaults.hullColor,
-      decal: shipAppearanceConfig.defaults.decalColor,
+      hull: defaults.hull,
+      decal: defaults.decal,
       futuristicDesign: DEFAULT_FUTURISTIC_SHIP_DESIGN,
       modernDesign: DEFAULT_MODERN_SHIP_DESIGN,
       weaponColours: DEFAULT_WEAPON_COLOURS,
       weaponEffects: DEFAULT_WEAPON_EFFECTS,
     };
   }
+  const modernDesign = cached.modernDesign ?? DEFAULT_MODERN_SHIP_DESIGN;
+  const defaults = MODERN_SHIP_DEFAULT_COLOURS[modernDesign];
   return {
-    hull: baseHex(cached.base),
-    decal: decalHex(cached.decal),
+    hull: cached.base === null ? defaults.hull : baseHex(cached.base),
+    decal: cached.decal === null ? defaults.decal : decalHex(cached.decal),
     futuristicDesign: cached.design ?? DEFAULT_FUTURISTIC_SHIP_DESIGN,
-    modernDesign: cached.modernDesign ?? DEFAULT_MODERN_SHIP_DESIGN,
+    modernDesign,
     weaponColours: cached.weaponColours ?? DEFAULT_WEAPON_COLOURS,
     weaponEffects: cached.weaponEffects ?? DEFAULT_WEAPON_EFFECTS,
   };
