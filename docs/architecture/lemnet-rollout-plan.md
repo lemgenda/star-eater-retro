@@ -16,15 +16,16 @@ checkpoint:
 | Strategy diversity | Pending  | TBD     | Uses all 7       |
 | Invalid orders     | 0        | TBD     | 0                |
 
-## 2. Open Public-Release Decisions (Owner)
+## 2. Public-Release Decisions (Owner, 2026-12-31)
 
-Before removing the admin-only gate, record answers to these three rules:
+| Question           | Decision                                     | Status  |
+| ------------------ | -------------------------------------------- | ------- |
+| Leaderboard metric | Both round reached and total threat defeated | Decided |
+| Profile statistics | Best round, threat defeated, wins/strategy   | Decided |
+| Save / resume      | Next round; no mid-round; restart round only | Decided |
 
-| Question           | Options                                      | Status |
-| ------------------ | -------------------------------------------- | ------ |
-| Leaderboard metric | Round reached, threat defeated, or both      | Open   |
-| Profile statistics | Best round, wins by strategy, counter-ship   | Open   |
-| Save / resume      | Between rounds only, or single-session runs  | Open   |
+Tracked Admiral strategies for wins: Swarm, Crossfire, Hammer and anvil,
+Siege, Elite strike, Ambush, Flagship.
 
 ## 3. Backend Rollout Checklist (Behind Admin Gate)
 
