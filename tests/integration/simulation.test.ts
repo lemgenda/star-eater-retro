@@ -229,7 +229,8 @@ describe('fairness invariants (spec 17)', () => {
   // safety (F1), slow homing (F4), attack tokens (F8) and the projectile cap
   // (F10) must hold for a ship at 2x.
   it('P-07: F1, F4, F8 and F10 hold in Endless with the Rear Jets at 2x', () => {
-    const world = newWorld({ seed: 77, mode: 'endless', startLevel: 80 });
+    // Level 80 has mini bosses and no ships to watch.
+    const world = newWorld({ seed: 77, mode: 'endless', startLevel: 81 });
     world.run.mastery.counters.thrustSeconds = world.config.arsenal.rearJets.stats.speed.milestone;
     world.player.lives = 1;
     const w = watch(world);
