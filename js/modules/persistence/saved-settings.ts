@@ -56,15 +56,6 @@ export function readEarlySettings(store: Store): EarlySettings {
   }
 }
 
-/** Whether the player has already said to go on on a device the game was not tested on. */
-export function untestedAccepted(store: Store): boolean {
-  return savedData(store, STORAGE_KEYS.untestedDevice) === true;
-}
-
-export function acceptUntested(store: Pick<Storage, 'setItem'>): void {
-  store.setItem(STORAGE_KEYS.untestedDevice, JSON.stringify({ v: STORAGE_VERSION, data: true }));
-}
-
 /**
  * Whether this page opens the game: the first one in its tab, or one the player
  * asked for again (`refreshed`). From now on the tab has had its first page.
