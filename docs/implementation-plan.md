@@ -1436,6 +1436,10 @@ Results: `docs/tracking/ai-baseline-results.md`.
 - **Wingmen.** Pirate 18.24 against 18.19 of the fixed rules (median reward).
   Berserker and Sentinel lie at 17.2 to 17.3. All were measured by reward, not
   yet by the measures of the readiness plan.
+- **Styles for the player's ship.** The suite (v16.9.352) has three new roles
+  for it, numbers 10 to 12: Berserker, Sentinel and Pirate. The inputs are the
+  same, so the game loads such a model, but its role list ends at 9. No result
+  of a training with them was found.
 - **The game cannot fly either model yet.** It needs the runtime of about 29 MB,
   loaded only when used, and a wider security policy. Both wait for a model that
   passes.
