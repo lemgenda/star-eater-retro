@@ -53,6 +53,7 @@
       "blueStar": { "life": 10, "max": 1, "radius": 14, "sprite": "collectable-blue-star" },
       "purpleStar": { "life": 6, "max": 1, "radius": 14, "sprite": "collectable-purple-star" },
       "redRocket": { "life": 12, "max": 1, "radius": 14, "sprite": "collectable-red-rocket" },
+      "santaLife": { "life": 12, "max": 1, "radius": 14, "sprite": "collectable-santa-life" },
       "azureBomb": { "life": 5, "max": 6, "radius": 16, "sprite": "collectable-azure-bomb" },
       "starBlaster": { "life": 12, "max": 1, "radius": 16, "sprite": "collectable-star-blaster" },
       "bullet": { "amount": 1, "life": 10, "max": 1, "radius": 12, "sprite": "collectable-bullet" },
@@ -79,7 +80,7 @@
       "pirateSupport": { "life": 12, "max": 1, "radius": 14, "sprite": "collectable-pirate-support" }
     },
     "blinkLast": 3,
-    "rareCue": ["redRocket", "blueStar", "starBlaster", "present", "nickToken", "pilotToken", "berserkerSupport", "sentinelSupport", "pirateSupport"],
+    "rareCue": ["redRocket", "santaLife", "blueStar", "starBlaster", "present", "nickToken", "pilotToken", "berserkerSupport", "sentinelSupport", "pirateSupport"],
     "gold": { "base": 2.5, "perLevel": 0.05, "min": 0.5, "firstDelay": 1.0 },
     "purple": { "fromLevel": 10, "combo": 10, "maxPerLevel": 2 },
     "rarities": {
@@ -102,6 +103,7 @@
         "greenStar": { "rarity": 2, "fromLevel": 4 },
         "blueStar": { "rarity": 3, "fromLevel": 6 },
         "redRocket": { "rarity": 7, "fromLevel": 13 },
+        "santaLife": { "rarity": 8, "fromLevel": 13 },
         "bullet": { "rarity": 4, "fromLevel": 61 },
         "ammoStorage": { "rarity": 6, "fromLevel": 61 }
       }

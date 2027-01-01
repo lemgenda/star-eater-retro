@@ -29,6 +29,8 @@ export const SANTA_2026 = {
   identityTokenRarity: 7,
   /** The Red Rocket of the campaign, which Survival has not. */
   extraLifeRarity: 7,
+  /** The Santa Life, the rarer second way to a life. */
+  santaLifeRarity: 8,
   startLives: 3,
   maxStoredIdentityTokens: 1,
 } as const;

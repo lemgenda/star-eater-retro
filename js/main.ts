@@ -23,6 +23,7 @@ import { ApiTransport } from './modules/accounts/api-transport.ts';
 import type { DifficultyRules } from './modules/config/difficulty-schema.ts';
 import { PublishedDifficulty } from './modules/config/published-difficulty.ts';
 import { useSavedSetup } from './modules/config/saved-setup.ts';
+import { isSantaEventActive } from '../shared/santa-season-2026.ts';
 import { ConfigError, loadConfig, type GameConfig } from './modules/config/game-config.ts';
 import { startLoop } from './modules/core/game-loop.ts';
 import { errorContext, logger } from './modules/core/logger.ts';
@@ -113,7 +114,7 @@ import { modelAutopilot, TrainingTools } from './modules/app/training-tools.ts';
 
 function readConfig(): GameConfig | null {
   try {
-    return loadConfig();
+    return loadConfig(isSantaEventActive());
   } catch (error) {
     if (!(error instanceof ConfigError)) throw error;
     logger.error('config.invalid', { issues: error.issues });

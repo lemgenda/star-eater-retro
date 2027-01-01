@@ -174,6 +174,8 @@ export const stringsHr = {
   'item.purpleStar.text': 'Šalje udarni val',
   'item.redRocket': 'Crvena raketa',
   'item.redRocket.text': 'Jedan život više',
+  'item.santaLife': 'Božićni život',
+  'item.santaLife.text': 'Jedan Božićni život više',
   'item.azureBomb': 'Azurna bomba',
   'item.azureBomb.text': 'Oštećuje bossa',
   'item.saveToken': 'Žeton za spremanje',

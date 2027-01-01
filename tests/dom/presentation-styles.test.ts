@@ -102,7 +102,7 @@ describe('asset registry', () => {
     const colours = ['blue', 'pink', 'silver', 'teal'];
     const fireIds = colours.flatMap((colour) => [`shot-${colour}`, `beam-enemy-beam-shooter-${colour}`, `beam-enemy-destroyer-${colour}`]);
     const blastIds = ['blast-fire', 'blast-plasma'];
-    expect([...futuristic].sort()).toEqual([...objectIds, 'collectable-santa-life', ...projectileIds, ...fireIds, ...blastIds].sort());
+    expect([...futuristic].sort()).toEqual([...objectIds, ...projectileIds, ...fireIds, ...blastIds].sort());
   });
 
   it('keeps Modern free of prepared raster sprites: its icons and the base art are vectors', async () => {
