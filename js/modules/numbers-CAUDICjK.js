@@ -1,1 +1,0 @@
-import{A as e}from"./locales-BwGTY6Gn.js";var t=new Map;function n(n,r=0){let i=e(),a=`${i} ${r.toString()}`,o=t.get(a);return o===void 0&&(o=new Intl.NumberFormat(i,{maximumFractionDigits:r,minimumFractionDigits:r}),t.set(a,o)),o.format(n)}export{n as t};
