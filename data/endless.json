@@ -30,7 +30,7 @@
   },
   "enemyHpGrowthPerSector": 0.04,
   "enemyHpGrowthLate": { "fromSector": 50, "share": 0.5 },
-  "azureBombBossShare": 0.1,
+  "azureBombBossShare": 0.04,
   "missions": {
     "first": "killAll",
     "killAll": { "start": 16, "step": 2, "every": 4 },

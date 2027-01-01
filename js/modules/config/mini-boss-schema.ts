@@ -54,6 +54,8 @@ export const miniBossesFileSchema = z.object({
   size: positive.max(1),
   /** Seconds between the starts of two skills of a pair. */
   attackGap: nonNegative,
+  /** How much longer than its boss a mini boss of the campaign waits between two uses of its only skill. */
+  campaignRest: positive.min(1),
   /** A pair keeps `distance` times its size between them and makes way at `speed` px/s. */
   spacing: z.object({ distance: positive, speed: positive }),
   /** The marked boss of a pair takes the damage; the mark is drawn anew after `every` seconds. */

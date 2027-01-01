@@ -40,6 +40,87 @@ is optional (Gamepad API).
 
 ## Changelog
 
+### [v1.1.5] - 2027-01-01
+
+#### Features & Architecture (v1.1.5)
+
+- **[FEAT] Bosses: Survival Bosses Follow the Skill of the Player**
+  (`js/modules/bosses/boss-hull.ts`, `data/progression.json`)
+  - **Mechanism**: `survivalStrength` takes the hull of each boss from
+    `bossHull`, grows it with the level, and multiplies hull and attack rate by
+    the score of the player (`pilotScore`): 0.7 to 1.6 and 0.85 to 1.3. Until
+    now the score did not change the five big bosses of levels 90 to 150.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `bossHull`, `bossHullByScore`, `bossPaceByScore`
+    replace `bossHpScale`. Without levels that follow the player, and in LemNet,
+    both factors are 1. `bossThreat` reads the same hull.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Data: Threat and Prices of Bosses Measured Again**
+  (`data/mini-bosses.json`, `data/lemnet.json`)
+  - **Mechanism**: 48 flights for each boss and skill in Survival, 60 in
+    LemNet.
+    The old numbers came from mini bosses that stopped after two attacks.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: `survival.threat` 2.6 to 18.1 (4.0 to 9.8 before);
+    `bossPrices`; an Azure Bomb takes 17 % in LemNet (`bombShare`), so that the
+    dearest boss stays within the largest budget of 60.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v1.1.5)
+
+- **[PATHOLOGY-NEW] Mini Bosses Attacked Twice and Never Again**
+  (`js/modules/bosses/boss-system.ts`)
+  - **Symptom / Recognition**: in recorded runs of the owner every mini boss
+    attacked twice; the one of level 7 was idle for its last 28 s.
+  - **Root Cause**: `pickAttack` bars an attack used twice in a row. A mini boss
+    has one attack, so nothing was left to pick.
+  - **Remediation**: the bar holds only while the boss has another attack. In
+    the campaign the pause between two attacks is 1.6 times longer
+    (`campaignRest`).
+  - **Verification**: `tests/unit/survival-mini-boss.test.ts`, "keeps using its
+    only skill for as long as it lives".
+
+- **[PATHOLOGY-NEW] Azure Bombs Ended Every Boss Fight of Survival**
+  (`data/endless.json`)
+  - **Symptom / Recognition**: a hull eight times as big made a fight only 4 s
+    longer; bombs did 89 to 97 % of the damage.
+  - **Root Cause**: a bomb took 10 % of any hull (17 % from a mini boss), and
+    three come every 5 s.
+  - **Remediation**: `azureBombBossShare` is 0.04. With the owner's ship the test
+    pilot needs about 29 s for a mini boss and 32 to 106 s for a big one.
+  - **Verification**: `tests/unit/survival-mini-boss.test.ts`, "gives a mini boss
+    fewer bombs than a big one, but enough for a fight".
+
+### [v1.1.4] - 2027-01-01
+
+#### Features & Architecture (v1.1.4)
+
+- **[FEAT] Build: The Admiral's Training Reports Every Finished Round**
+  (`tooling/admiral-run.ts`)
+  - **Mechanism**: `info.rounds` lists for each round that is over its number,
+    strategy, damage, budget, price and winner. `info.damage` holds the last
+    round alone, so a model and the fixed rules could not be measured over the
+    same rounds.
+  - **Control Planes**: `scripts/training-bridge.ts`, role `lemnet`.
+  - **Invariants & Config**: one entry a round; a fight broken off after 180
+    seconds is listed too. Described in `docs/training-bridge.md`.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v1.1.4)
+
+- **[PATHOLOGY-NEW] No Pay for a Boss Round the Player Won**
+  (`tooling/admiral-run.ts`)
+  - **Symptom / Recognition**: of three runs of three rounds by the fixed rules,
+    each left out one round from the new report.
+  - **Root Cause**: the training listened to `level:cleared`, but a round with
+    bosses ends with `boss:defeated`. The buyer got nothing for the damage its
+    bosses did, and an episode whose last round had bosses went on.
+  - **Remediation**: `onLevelWon` (`js/modules/progression/level-end.ts`), which
+    the game itself uses, covers both ends.
+  - **Verification**: `tests/unit/admiral-run.test.ts`, "pays the buyer for a
+    round with bosses that the player wins".
+
 ### [v1.1.3] - 2027-01-01
 
 #### Features & Architecture (v1.1.3)

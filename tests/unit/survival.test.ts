@@ -6,10 +6,12 @@ import { newHealthPool, regenPool, resolveDamage, upgradeShield } from '../../js
 import { hitDamage, sectorOf } from '../../js/modules/endless/endless-damage.ts';
 import { survivalSystem } from '../../js/modules/endless/survival.ts';
 import { campaignEnd, enemyHpScale } from '../../js/modules/progression/level-planner.ts';
+import { wholeBombs } from '../../js/modules/bosses/boss-hull.ts';
 import { createBoss } from '../../js/modules/bosses/boss-system.ts';
 import { bossDef } from '../../js/modules/config/game-config.ts';
+import { BOSS_IDS, type BossId } from '../../js/modules/config/schemas.ts';
 import { createEnemy } from '../../js/modules/enemies/enemy-factory.ts';
-import type { EnemyState, HealthPool, World } from '../../js/modules/world/types.ts';
+import type { BossState, EnemyState, HealthPool, World } from '../../js/modules/world/types.ts';
 import { config, newWorld } from '../helpers/world.ts';
 
 const rules = config().endless;
@@ -144,25 +146,42 @@ describe('Endless bosses (design Section 5.3)', () => {
     const e = config().progression.endless;
     const hpAt = (level: number): number => {
       const w = endlessWorld(level);
+      // A player that does not change, so only the level counts.
+      w.config = { ...w.config, difficulty: { ...w.config.difficulty, active: false } };
       w.bosses = [];
       return createBoss(w, bossDef(w.config, 'meteorCommander'), true, 0, 1).maxHp;
     };
     const def = bossDef(config(), 'meteorCommander');
-    const wholeBombs = (share: number): number => Math.ceil((def.hp * share) / def.bombDamage) * def.bombDamage;
-    expect(hpAt(e.bossFirst)).toBe(wholeBombs(e.bossHpScale));
+    expect(hpAt(e.bossFirst)).toBe(wholeBombs(def, e.bossHull.meteorCommander));
     const later = e.bossFirst + 10 * e.bossEvery;
     const grown = enemyHpScale(config(), later - campaignEnd(config())) / enemyHpScale(config(), e.bossFirst - campaignEnd(config()));
-    expect(hpAt(later)).toBe(wholeBombs(e.bossHpScale * grown));
+    expect(hpAt(later)).toBe(wholeBombs(def, e.bossHull.meteorCommander * grown));
     expect(hpAt(later)).toBeGreaterThan(hpAt(e.bossFirst + e.bossEvery));
     expect(hpAt(e.bossFirst + e.bossEvery)).toBeGreaterThan(hpAt(e.bossFirst));
   });
 
-  it('lose 10% of their maximum HP to an Azure Bomb', () => {
+  it('are tougher and faster for a better player, and last more than a few shots', () => {
+    const bossFor = (form: number, boss: BossId): BossState => {
+      const w = endlessWorld(config().progression.endless.bossFirst);
+      w.run.pilot.form = form;
+      w.bosses = [];
+      return createBoss(w, bossDef(w.config, boss), true, 0, 1);
+    };
+    for (const boss of BOSS_IDS) {
+      const [weak, strong] = [bossFor(0, boss), bossFor(1, boss)];
+      expect(strong.maxHp, boss).toBeGreaterThan(weak.maxHp);
+      expect(strong.cooldownDivisor, boss).toBeGreaterThan(weak.cooldownDivisor);
+      // The strongest single shot takes 40.
+      expect(weak.maxHp, boss).toBeGreaterThanOrEqual(7 * config().arsenal.starBlaster.stats.damage.best);
+    }
+  });
+
+  it('lose the same share of their maximum HP to every Azure Bomb', () => {
     const w = endlessWorld();
     const boss = createBoss(w, bossDef(w.config, 'meteorCommander'), true, 0, 1);
     boss.transition = 0;
     boss.vulnerable = 0;
-    expect(damageBoss(w, boss, 'bomb')).toBe(Math.round(boss.maxHp * 0.1));
+    expect(damageBoss(w, boss, 'bomb')).toBe(Math.round(boss.maxHp * config().endless.azureBombBossShare));
   });
 });
 

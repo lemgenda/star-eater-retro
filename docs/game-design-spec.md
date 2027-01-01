@@ -803,6 +803,8 @@ Bombs and points are for each boss.
   Mini Cosmic Horrors do not get `realityWarp`, `blackHole` or `summon`. The
   pace is that of phase 1 for the first two bosses, phase 2 for the next two
   and phase 3 for the last (`phase`).
+- **Pause:** 1.6 times that of the boss between two attacks (`campaignRest`,
+  v1.1.5), because the only skill comes again and again.
 - **Taking turns.** The two of a pair never use their skills at the same time,
   and 1.5 s pass between them. When their ways cross, one flies around the
   other.
@@ -829,7 +831,8 @@ Bombs and points are for each boss.
 - **Phase scaling.** Each phase has a cooldown scale and a telegraph scale.
   Telegraphs never go below 0.4 s.
 - **Attack scheduler.** Weighted random from the phase table, never the same
-  attack three times in a row, minimum gap = base cooldown x phase scale.
+  attack three times in a row while it has another, minimum gap = base
+  cooldown x phase scale. A mini boss has one attack and repeats it.
 - **Vulnerability windows.** During a window all boss damage is doubled. The
   boss shows a glowing core and the HUD bar pulses.
 - **Enrage.** After 180 s (300 s for Cosmic Horror) cooldowns scale by 0.7.
@@ -974,10 +977,17 @@ Reality Warp (weight 0.5, never twice within 30 s).
 Big bosses every 15 levels (90, 105, 120, ...):
 
 - Order Boss 1 to Boss 5, then random from level 106.
-- HP 30% of normal at level 90; after it, HP grows by the enemy HP
-  multiplier above and attack cooldowns (divided by 1.5 at level 90)
-  shrink by the cooldown multiplier, both relative to level 90. Rounded up
-  to whole bomb hits.
+- HP at level 90 for an average player (v1.1.5, `bossHull` in
+  `data/progression.json`): Meteor Commander 450, Skull Reaper 600, The Machine
+  800, Biohazard Titan 1,200, Cosmic Horror 1,500. The score of the player
+  (13.4) makes it 0.7 to 1.6 times that (`bossHullByScore`) and its attacks
+  0.85 to 1.3 times as frequent (`bossPaceByScore`), for big and mini ones.
+  After level 90, HP grows by the enemy HP multiplier above and attack cooldowns
+  (divided by 1.5 at level 90) shrink by the cooldown multiplier, both relative
+  to level 90. Rounded up to whole bomb hits.
+- An Azure Bomb removes 4% of it (v1.1.5, 10% before; `azureBombBossShare` in
+  `data/endless.json`). Three bombs come every 5 s, and they did 89 to 97% of
+  the damage, so the hull hardly mattered.
 - One big boss up to level 150; up to three at once from level 165, four from
   210 and five from 255 (`bossCounts` in `data/progression.json`). Section 13.4
   chooses them, and no two are of the same kind. Each gives its score when it falls;
@@ -1011,31 +1021,32 @@ marked one takes damage. Numbers: `survival` in `data/mini-bosses.json`.
   strongest possible group, and one of the three closest groups comes. A boss
   can come twice with different skills. At most one until level 85, two from
   95, three from 140, four from 185, five from 230 (`counts`).
-- **Threat** of each boss with each skill (`threat`), measured on level 90 in 14
-  fights each with a quick and a slow (0.25 s) test pilot that shoot and take
-  bombs with a new ship, which has no beam yet: 0.375 times the square root of
-  the mean damage taken, the scale that fits the big bosses flown in the same
-  way.
+- **Threat** of each boss with each skill (`threat`), measured again for v1.1.5
+  on level 90 in 48 fights each, half with a quick and half with a slow (0.25 s)
+  test pilot that shoot and take bombs with a new ship, which has no beam yet:
+  0.523 times the square root of the mean damage taken, the scale that fits the
+  big bosses flown in the same way. The first measurement was made while a mini
+  boss stopped after two attacks.
 
 | Boss             | Skill            | Threat |
 | ---------------- | ---------------- | ------ |
-| Meteor Commander | `meteorSpread`   | 6.1    |
-| Meteor Commander | `orbitalStrike`  | 5.0    |
-| Meteor Commander | `bigMeteor`      | 4.0    |
-| Skull Reaper     | `skullBarrage`   | 7.1    |
-| Skull Reaper     | `reaperSweep`    | 6.9    |
-| Skull Reaper     | `deathSpiral`    | 9.8    |
-| The Machine      | `rotatingLasers` | 7.4    |
-| The Machine      | `missileBarrage` | 7.9    |
-| The Machine      | `laserGrid`      | 7.0    |
-| Biohazard Titan  | `summon`         | 9.0    |
-| Biohazard Titan  | `toxicClouds`    | 7.6    |
-| Biohazard Titan  | `acidRain`       | 8.1    |
-| Cosmic Horror    | `tentacleWhip`   | 7.1    |
-| Cosmic Horror    | `cosmicRay`      | 9.0    |
-| Cosmic Horror    | `voidBlast`      | 7.1    |
-| Cosmic Horror    | `meteorSpread`   | 7.7    |
-| Cosmic Horror    | `skullBarrage`   | 7.6    |
+| Meteor Commander | `meteorSpread`   | 8.5    |
+| Meteor Commander | `orbitalStrike`  | 4.7    |
+| Meteor Commander | `bigMeteor`      | 7.7    |
+| Skull Reaper     | `skullBarrage`   | 7.6    |
+| Skull Reaper     | `reaperSweep`    | 5.9    |
+| Skull Reaper     | `deathSpiral`    | 13.9   |
+| The Machine      | `rotatingLasers` | 4.2    |
+| The Machine      | `missileBarrage` | 14.7   |
+| The Machine      | `laserGrid`      | 7.6    |
+| Biohazard Titan  | `summon`         | 6.8    |
+| Biohazard Titan  | `toxicClouds`    | 11.0   |
+| Biohazard Titan  | `acidRain`       | 2.6    |
+| Cosmic Horror    | `tentacleWhip`   | 4.6    |
+| Cosmic Horror    | `cosmicRay`      | 18.1   |
+| Cosmic Horror    | `voidBlast`      | 3.8    |
+| Cosmic Horror    | `meteorSpread`   | 8.4    |
+| Cosmic Horror    | `skullBarrage`   | 9.4    |
 
 - **Hull:** 60 % of that of the big boss on a boss level. StarBlaster, beam, Ion
   Pulse and Star Power damage it, as they do every boss of Survival; an Azure
@@ -1043,7 +1054,7 @@ marked one takes damage. Numbers: `survival` in `data/mini-bosses.json`.
 - **Taking turns:** at most half of them, rounded up, use their skills at once,
   and 1.5 s pass between two starts.
 - **Escorts** come as on boss levels, from 165.
-- **Points:** 100 for each point of threat (`pointsPerThreat`), so 400 to 980.
+- **Points:** 100 for each point of threat (`pointsPerThreat`), so 260 to 1,810.
   A Welding Set or a Bullet Pack is left as after a big boss.
 - **The next level starts with**, in turn: Star Power for 10 s, two Purple Stars
   15 s apart, a full magazine (`rewards`).
@@ -1214,6 +1225,7 @@ still tested: only admins can start it, and nothing of a run is saved.
 - **Budget:** three teal Rammers (3.4) in round 1, one more (1.13) each round,
   at most 60. What is left over is lost. An enemy costs its threat (13.3); the
   price of a boss was measured in test flights against ships of known price.
+- **Azure Bombs** remove 17% of the hull of a boss here (`bombShare`), not 4%.
 - **Limits:** 10 ships on the field at once, the others follow; 5 attack
   at the same time. One big boss, or up to 5 different mini bosses, a round.
 - **Strategies:** Swarm, Crossfire, Hammer and anvil, Siege, Elite strike,
@@ -1227,7 +1239,7 @@ still tested: only admins can start it, and nothing of a run is saved.
   ships fall back without firing; from 300 px on they go on fighting.
 - **Fairness:** warnings, cooldowns, speeds and damage stay those of the unit.
   A boss flies only where its own movement allows and never uses an attack a
-  third time in a row (section 15).
+  third time in a row while it has another (section 15).
 
 ## 14. Meta progression and persistence
 

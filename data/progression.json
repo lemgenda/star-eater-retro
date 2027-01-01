@@ -49,7 +49,9 @@
     "bossEvery": 15,
     "bossFirst": 90,
     "bossRandomFrom": 106,
-    "bossHpScale": 0.3,
+    "bossHull": { "meteorCommander": 450, "skullReaper": 600, "theMachine": 800, "biohazardTitan": 1200, "cosmicHorror": 1500 },
+    "bossHullByScore": { "start": 0.7, "perScore": 0.9 },
+    "bossPaceByScore": { "start": 0.85, "perScore": 0.45 },
     "bossCooldownDivisor": 1.5,
     "bossCounts": [
       { "fromLevel": 90, "max": 1 },

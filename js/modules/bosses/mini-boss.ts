@@ -17,10 +17,12 @@ function attackOf(def: BossDef, skill: BossAttackId, phase: number): WeightedBos
 
 interface MiniBuild extends Pick<BossDef, 'level' | 'hp' | 'score'> {
   readonly phase: number;
+  /** Its pause between two attacks, in pauses of the big boss. */
+  readonly rest: number;
 }
 
 /** The mini version of a boss, with one skill. */
-function miniBossDef(def: BossDef, rules: MiniBossRules, { phase: number, ...build }: MiniBuild, skill: BossAttackId): BossDef {
+function miniBossDef(def: BossDef, rules: MiniBossRules, { phase: number, rest, ...build }: MiniBuild, skill: BossAttackId): BossDef {
   const { ownCooldown, ...attack } = attackOf(def, skill, number);
   const [first, second, third] = def.phases;
   const { cooldownScale, telegraphScale } = number === 1 ? first : number === 2 ? second : third;
@@ -29,7 +31,7 @@ function miniBossDef(def: BossDef, rules: MiniBossRules, { phase: number, ...bui
     ...def,
     ...build,
     size: def.size * rules.size,
-    baseCooldown: ownCooldown ?? def.baseCooldown,
+    baseCooldown: (ownCooldown ?? def.baseCooldown) * rest,
     vulnerability: [],
     phases: [phase, phase, phase],
   };
@@ -64,7 +66,7 @@ function createSurvivalMinis(world: World, skills: readonly BossAttackId[]): voi
     if (skill === undefined) throw new RangeError(`No skill for mini boss ${id}`);
     const def = bossDef(config, id);
     const score = Math.round((survival.threat[id][skill] ?? 0) * survival.pointsPerThreat);
-    createBoss(world, miniBossDef(def, config.miniBosses, { level: run.level, phase: survival.phase, hp: def.hp * survival.hull, score }, skill), true, i, skills.length, skill);
+    createBoss(world, miniBossDef(def, config.miniBosses, { level: run.level, phase: survival.phase, rest: 1, hp: def.hp, score }, skill), true, i, skills.length, skill);
   });
 }
 
@@ -78,7 +80,7 @@ export function createMiniBosses(world: World): void {
   const level = campaignMiniBoss(world.config, world.run.level);
   if (level === null) throw new RangeError(`No mini boss on level ${String(world.run.level)}`);
   const def = bossDef(world.config, level.boss);
-  const build: MiniBuild = { level: level.level, phase: level.phase, hp: level.hits * def.bombDamage, score: level.score };
+  const build: MiniBuild = { level: level.level, phase: level.phase, rest: world.config.miniBosses.campaignRest, hp: level.hits * def.bombDamage, score: level.score };
   drawSkills(world, level).forEach((skill, i) => {
     createBoss(world, miniBossDef(def, world.config.miniBosses, build, skill), false, i, level.count, skill);
   });

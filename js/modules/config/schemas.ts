@@ -104,6 +104,9 @@ export const enemiesFileSchema = z.object({
 
 // ---------------------------------------------------------------- bosses
 
+/** A factor that follows the score of the player, from 0 to 1. */
+const byScore = z.object({ start: positive, perScore: nonNegative });
+
 export const BOSS_IDS = [
   'meteorCommander',
   'skullReaper',
@@ -327,7 +330,12 @@ export const progressionFileSchema = z.object({
     bossEvery: z.int().min(1),
     bossFirst: z.int().min(1),
     bossRandomFrom: z.int().min(1),
-    bossHpScale: fraction,
+    /** The hull of each big boss on the first boss level, with an average player. */
+    bossHull: z.record(z.enum(BOSS_IDS), positive),
+    /** Share of that hull by the score of the player, from 0 to 1. */
+    bossHullByScore: byScore,
+    /** How fast it attacks by the same score. */
+    bossPaceByScore: byScore,
     bossCooldownDivisor: positive,
     /** The most bosses, each of another kind, a boss level may have; the number is random up to it. */
     bossCounts: z.array(z.object({ fromLevel: z.int().min(1), max: z.int().min(1).max(5) })).min(1),

@@ -4,52 +4,30 @@
  */
 import type { BossAttackId, BossDef, PhaseDef, WeightedBossAttack } from '../config/schemas.ts';
 import type { Rng } from '../core/rng.ts';
+import { survivalStrength } from './boss-hull.ts';
 import { moveBoss, partnersOf } from './boss-movement.ts';
 import { spaceMiniBosses } from './boss-spacing.ts';
-import { endlessScaling } from '../progression/level-planner.ts';
 import { allocateId } from '../world/world.ts';
 import type { BossState, System, World } from '../world/types.ts';
 import { startBossAttack, stepBossAttack, type AttackContext } from './boss-attacks.ts';
 
 const WARP_GAP = 30;
 
-export function bossHp(def: BossDef, mini: boolean, scaleHp: number): number {
-  if (!mini) return def.hp;
-  return Math.ceil((def.hp * scaleHp) / def.bombDamage) * def.bombDamage;
-}
-
-/**
- * How a big boss at `level` compares with the first one (level
- * `bossFirst`, as tuned): it grows tougher and attacks faster by the
- * same curves as regular Endless enemies (`endlessScaling`).
- */
-function endlessBossScaling(world: World, level: number): { readonly hp: number; readonly cooldownDivisor: number } {
-  const e = world.config.progression.endless;
-  const first = endlessScaling(world.config, e.bossFirst);
-  const now = endlessScaling(world.config, Math.max(level, e.bossFirst));
-  return {
-    hp: e.bossHpScale * (now.hpScale / first.hpScale),
-    cooldownDivisor: e.bossCooldownDivisor * (first.cooldown / now.cooldown),
-  };
-}
-
-export function createBoss(world: World, def: BossDef, mini: boolean, slot: number, of: number, skill: BossAttackId | null = null): BossState {
+export function createBoss(world: World, def: BossDef, survival: boolean, slot: number, of: number, skill: BossAttackId | null = null): BossState {
   const { width, height } = world.config.rules.arena;
   const pos = { x: (width * (slot + 1)) / (of + 1), y: height * 0.2 };
-  // A boss of LemNet never grows, so it is worth its price in every round.
-  const scaling = endlessBossScaling(world, world.run.lemnet === null ? world.run.level : world.config.progression.endless.bossFirst);
-  const hp = bossHp(def, mini, scaling.hp);
+  const strength = survival ? survivalStrength(world, def, skill === null ? 1 : world.config.miniBosses.survival.hull) : { hull: def.hp, cooldownDivisor: 1 };
   const boss: BossState = {
     id: allocateId(world),
     def,
-    mini: mini || skill !== null,
+    mini: survival || skill !== null,
     skill,
-    cooldownDivisor: mini ? scaling.cooldownDivisor : 1,
+    cooldownDivisor: strength.cooldownDivisor,
     pos: { ...pos },
     prev: { ...pos },
     vel: { x: def.movement.kind === 'patrol' ? def.movement.speed : 0, y: 0 },
-    hp,
-    maxHp: hp,
+    hp: strength.hull,
+    maxHp: strength.hull,
     phase: 1,
     critical: false,
     transition: 0,
@@ -88,17 +66,19 @@ function attackCooldown(world: World, boss: BossState): number {
   return (boss.def.baseCooldown * currentPhase(boss).cooldownScale * (enraged(boss) ? r.enrageScale : 1)) / boss.cooldownDivisor;
 }
 
-/** Weighted pick that never repeats an attack a third time in a row; the Admiral of LemNet may choose among the same attacks. */
+/** Weighted pick that never repeats an attack a third time in a row while there is another; the Admiral of LemNet may choose among the same attacks. */
 export function pickAttack(rng: Rng, boss: BossState, attacks: readonly WeightedBossAttack[]): WeightedBossAttack | null {
   const [a, b] = boss.history.slice(-2);
   const banned = a !== undefined && a === b ? a : null;
-  const pool = attacks.filter(
+  const ready = attacks.filter(
     (x) =>
       x.weight > 0 &&
       x.ownCooldown === undefined &&
-      x.attack !== banned &&
       !(x.attack === 'realityWarp' && boss.fightTime - boss.lastWarp < WARP_GAP),
   );
+  const others = ready.filter((x) => x.attack !== banned);
+  // A mini boss has one skill only: without another attack it repeats itself.
+  const pool = others.length > 0 ? others : ready;
   if (pool.length === 0) return null;
   const ordered = pool.find((x) => x.attack === boss.order?.attack);
   if (ordered !== undefined) return ordered;

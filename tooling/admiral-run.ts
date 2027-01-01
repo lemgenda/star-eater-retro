@@ -14,6 +14,7 @@ import { Rng } from '../js/modules/core/rng.ts';
 import { newLemnet, type Admiral, type LemnetState, type Orders, type Purchase } from '../js/modules/lemnet/lemnet-state.ts';
 import { fleetPrice, roundBudget } from '../js/modules/lemnet/prices.ts';
 import { RULE_ADMIRAL } from '../js/modules/lemnet/rule-admiral.ts';
+import { onLevelWon } from '../js/modules/progression/level-end.ts';
 import { startRun, stepWorld } from '../js/modules/simulation/simulation.ts';
 import { inPlay } from '../js/modules/world/in-play.ts';
 import type { InputSnapshot, World } from '../js/modules/world/types.ts';
@@ -53,6 +54,17 @@ const LATEST_START = 40;
 /** Steps after which a fight nobody ends is broken off. */
 const LONGEST_ROUND = 60 * 180;
 
+/** One round that is over, for measuring: every side is measured over the same rounds. */
+interface RoundReport {
+  readonly round: number;
+  readonly strategy: string | null;
+  /** The share of its whole shield and hull the player lost in this round. */
+  readonly damage: number;
+  readonly budget: number;
+  readonly spent: number;
+  readonly won: boolean;
+}
+
 type Turn = 'buyer' | 'commander' | 'player' | 'over';
 
 interface AdmiralResult {
@@ -63,7 +75,7 @@ interface AdmiralResult {
   readonly rewards: { readonly buyer: number; readonly commander: number };
   readonly terminated: boolean;
   readonly truncated: boolean;
-  readonly info: { readonly round: number; readonly strategy: string | null; readonly damage: number; readonly budget: number; readonly spent: number; readonly playerHull: number; readonly playerLost: boolean };
+  readonly info: { readonly round: number; readonly strategy: string | null; readonly damage: number; readonly budget: number; readonly spent: number; readonly playerHull: number; readonly playerLost: boolean; readonly rounds: readonly RoundReport[] };
 }
 
 interface AdmiralAction {
@@ -95,6 +107,7 @@ export class AdmiralRun {
   /** What the round looked like at the last order. */
   #before = { damage: 0, value: 0 };
   #spent = 0;
+  readonly #rounds: RoundReport[] = [];
 
   constructor(config: GameConfig, options: AdmiralOptions) {
     const lots = new Rng(options.seed);
@@ -125,7 +138,7 @@ export class AdmiralRun {
       rewards: this.#rewards,
       terminated: this.#playerLost,
       truncated: this.#truncated,
-      info: { round: state.round, strategy: state.strategy, damage: state.damage, budget: roundBudget(this.#config, Math.max(1, state.round)), spent: this.#spent, playerHull: pool === null ? 1 : pool.hull / pool.hullMax, playerLost: this.#playerLost },
+      info: { round: state.round, strategy: state.strategy, damage: state.damage, budget: roundBudget(this.#config, Math.max(1, state.round)), spent: this.#spent, playerHull: pool === null ? 1 : pool.hull / pool.hullMax, playerLost: this.#playerLost, rounds: [...this.#rounds] },
     };
   }
 
@@ -209,7 +222,7 @@ export class AdmiralRun {
       this.#rewards.commander += REWARDS.won;
       this.#endRound(REWARDS.won);
     });
-    world.events.on('level:cleared', () => {
+    onLevelWon(world.events, () => {
       this.#endRound(0);
       if (this.#state.round - round + 1 >= this.#options.rounds) this.#truncated = true;
     });
@@ -227,7 +240,10 @@ export class AdmiralRun {
     }
     if (!inPlay(world)) return;
     this.#ticks += 1;
-    if (this.#ticks >= LONGEST_ROUND) this.#truncated = true;
+    if (this.#ticks >= LONGEST_ROUND) {
+      this.#truncated = true;
+      this.#report(false);
+    }
     const value = this.#value(world);
     const { damage } = this.#state;
     this.#rewards.commander += REWARDS.damage * (damage - this.#before.damage);
@@ -252,7 +268,13 @@ export class AdmiralRun {
     return late ?? now;
   }
 
+  #report(won: boolean): void {
+    const { round, strategy, damage } = this.#state;
+    this.#rounds.push({ round, strategy, damage, budget: roundBudget(this.#config, round), spent: this.#spent, won });
+  }
+
   #endRound(won: number): void {
+    this.#report(won > 0);
     const budget = roundBudget(this.#config, this.#state.round);
     const saved = Math.max(0, 1 - this.#spent / budget);
     this.#rewards.buyer += (REWARDS.damage * this.#state.damage + won) * (1 + REWARDS.thrift * saved);

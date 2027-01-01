@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { bossDef } from '../../js/modules/config/game-config.ts';
-import { bossHp, createBoss, pickAttack } from '../../js/modules/bosses/boss-system.ts';
+import { wholeBombs } from '../../js/modules/bosses/boss-hull.ts';
+import { createBoss, pickAttack } from '../../js/modules/bosses/boss-system.ts';
 import { collect, spawnCollectable } from '../../js/modules/collectables/collectable-effects.ts';
 import { updatePurpleWaves } from '../../js/modules/collectables/purple-wave.ts';
 import { bossDamageAmount, damageBoss, resolvePlayerHit } from '../../js/modules/combat/damage.ts';
@@ -98,10 +99,9 @@ describe('beam discharge (spec 5.3)', () => {
 
 describe('bosses', () => {
   it('scales big boss HP to whole bombs', () => {
-    const w = newWorld();
-    const machine = bossDef(w.config, 'theMachine');
-    expect(bossHp(machine, false, 0.3)).toBe(1000);
-    expect(bossHp(machine, true, 0.3) % machine.bombDamage).toBe(0);
+    const machine = bossDef(newWorld().config, 'theMachine');
+    expect(wholeBombs(machine, 281)).toBe(300);
+    expect(wholeBombs(machine, 300)).toBe(300);
   });
 
   it('keeps the number of hits per kill after the HP scale of 10', () => {
@@ -109,8 +109,6 @@ describe('bosses', () => {
     for (const enemy of w.config.enemiesByIndex) expect([10, 20, 30]).toContain(enemy.hp);
     const bombs = w.config.bossOrder.map((b) => Math.ceil(b.hp / b.bombDamage));
     expect(bombs).toEqual([20, 50, 50, 67, 100]);
-    const mini = w.config.bossOrder.map((b) => bossHp(b, true, 0.3) / b.bombDamage);
-    expect(mini).toEqual([6, 15, 15, 20, 30]);
     expect(w.config.rules.powerups.ionPulse.base.damage).toBe(10);
     expect(w.config.rules.powerups.ionPulse.extended.damage).toBe(20);
   });

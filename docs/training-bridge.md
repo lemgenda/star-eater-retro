@@ -373,3 +373,8 @@ allows.
 | The player destroyed | 5 | 5 |
 | Its whole fleet lost | -1, by price | 0 |
 | Budget left over | 0 | up to a quarter more of the above |
+
+`info.rounds` lists every round that is over: `round`, `strategy`, `damage` (the
+share of the player's whole shield and hull), `budget`, `spent` and `won`. A fight
+that is broken off after 180 seconds is listed too. Measure a model and the fixed
+rules over this list: `info.damage` alone is the damage of the last round.
