@@ -40,6 +40,37 @@ is optional (Gamepad API).
 
 ## Changelog
 
+### [v1.1.1] - 2027-01-01
+
+#### Features & Architecture (v1.1.1)
+
+- **[FEAT] Assets: Modern Pictures Lie in the Folder of Modern**
+  (`js/modules/render/asset-registry.ts`, `assets/images/styles/modern/`)
+  - **Mechanism**: 29 pictures of `assets/images/design/` moved to `bosses/`,
+    `enemies/`, `projectiles/`, `ships/` and `collectables/` of Modern, and the
+    eight token pictures of the manuals to `manual/` of Modern and Retro. 25
+    older drawings of collectables, which Modern had replaced with its solid
+    icons, are deleted at the request of the owner. The registry builds the
+    base art from the new folders; no picture changed.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: one file for each sprite id, checked in
+    `tests/dom/presentation-styles.test.ts`. The tree holds 636 files.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v1.1.1)
+
+- **[PATHOLOGY-NEW] Freeze Icon Stayed Futuristic After a Change of Style**
+  (`js/modules/ui/modern-hud-icons.ts`)
+  - **Symptom / Recognition**: after a change from Futuristic to Retro the dial
+    of the freeze kept the 3D green star. Modern hides the picture of this dial.
+  - **Root Cause**: neither style had a file named `hud-player-freeze.svg`, so
+    `setHudIcon` found no URL and left the old picture.
+  - **Remediation**: the green star of the page is now the shared file
+    `assets/images/branding/hud-player-freeze.svg`, and Modern uses the shared
+    icon where it has none of its own.
+  - **Verification**: `tests/dom/modern-hud-icons.test.ts`, "gives the freeze its
+    own icon again when the player leaves Futuristic".
+
 ### [v1.1.0] - 2027-01-01
 
 #### Features & Architecture (v1.1.0)

@@ -6,9 +6,13 @@ this document describes how those files are loaded, selected and drawn.
 
 ## Sprite assets
 
-### Base sprite set: `assets/images/design/*.svg`
+### Base sprite set: the vector objects of Modern
 
-- **Inventory:** 49 files, the shared logical sprite set.
+- **Inventory:** 56 files in `assets/images/styles/modern/`: `bosses/`,
+  `enemies/`, `collectables/collectable-*`, `collectables/solid/`,
+  `projectiles/projectile-*` and `ships/player-*`. They are the shared logical
+  sprite set. Until v1.0.1 they lay in `assets/images/design/`, from the time
+  before the styles, with an older drawing of 25 collectables beside them.
 - **Registry:** `js/modules/render/asset-registry.ts` eagerly registers the
   base SVG URLs and registers style-specific files through separate Vite
   globs.
@@ -38,13 +42,13 @@ The registry loads style-owned sprites only for the active visual style:
 
 - **Retro: none.** Collectables, shots, enemies and bosses are bitmaps in the
   code (`retro-collectables.ts`, `retro-projectiles.ts`, `retro-units.ts`).
-  `assets/images/styles/retro/` holds backgrounds only.
-- **Modern: none.** Objects use the base SVG files, drawn through `SpriteCache`
-  as canvas rasters, not as live SVG. The former 32-file WebP pack is no longer
-  in the tree. The four outline SVGs in `modern/collectables/` are masks of the
-  part buttons in the drawn hangars; the game loads the solid ones in
-  `modern/collectables/solid/` and the shots in `modern/projectiles/`
-  (`js/modules/render/modern-sprites.ts`).
+  `assets/images/styles/retro/` holds backgrounds and the pictures of the manual.
+- **Modern: the solid collectables and the shots.** The other objects use the
+  base SVG files, drawn through `SpriteCache` as canvas rasters, not as live
+  SVG. The former 32-file WebP pack is no longer in the tree. The four outline
+  SVGs in `modern/collectables/` are masks of the part buttons in the drawn
+  hangars; the game loads the solid ones in `modern/collectables/solid/` and the
+  shots in `modern/projectiles/` (`js/modules/render/modern-sprites.ts`).
 - **Futuristic: 56.** Five boss, 16 enemy and 29 collectable WebP sprites are
   mapped from nested paths to the logical IDs in `data/*.json`, and four boss
   projectiles to projectile IDs. `futuristic-projectile-art.ts` lays the solid
@@ -98,10 +102,10 @@ four galaxy tiles) and 18 space objects. These facts about it are separate:
 
 ## Pictures of the manuals
 
-`assets/images/manual/` holds each of the four tokens as it looks in Retro and in
-Modern (eight SVG files), made from the bitmaps of `retro-collectables.ts` and the
-icons of `modern/collectables/solid/`. For Futuristic the manuals show the picture
-of the game itself.
+`manual/` in the folders of Retro and Modern holds each of the four tokens as it
+looks in that style (eight SVG files), made from the bitmaps of
+`retro-collectables.ts` and the icons of `modern/collectables/solid/`. For
+Futuristic the manuals show the picture of the game itself.
 
 ## Futuristic images that the game does not show
 

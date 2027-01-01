@@ -50,4 +50,14 @@ describe('style-aware HUD icons', () => {
     syncHudIcons(root, 'modern');
     expect(image.src).toContain('/untouched.svg');
   });
+
+  it('gives the freeze its own icon again when the player leaves Futuristic', () => {
+    for (const style of ['modern', 'retro'] as const) {
+      const image = document.createElement('img');
+      setHudIcon(image, 'hud-player-freeze.svg', 'futuristic');
+      expect(image.src).toContain('green_star.webp');
+      setHudIcon(image, 'hud-player-freeze.svg', style);
+      expect(image.src, style).toContain('branding/hud-player-freeze.svg');
+    }
+  });
 });

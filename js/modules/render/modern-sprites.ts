@@ -2,7 +2,7 @@
 import { assetId } from './asset-id.ts';
 
 const files = import.meta.glob<string>(
-  ['../../../assets/images/styles/modern/projectiles/*.svg', '../../../assets/images/styles/modern/collectables/solid/*.svg'],
+  ['../../../assets/images/styles/modern/projectiles/shot-*.svg', '../../../assets/images/styles/modern/collectables/solid/*.svg'],
   { query: '?url', import: 'default', eager: true },
 );
 

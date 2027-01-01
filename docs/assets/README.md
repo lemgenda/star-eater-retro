@@ -1,7 +1,7 @@
 # Asset Inventory
 
 Taken on 2026-12-13 at v0.38.2, and kept current since. The manifest below is
-the current inventory snapshot (updated 2026-12-28).
+the current inventory snapshot (updated 2027-01-01).
 
 ## Files
 
@@ -32,7 +32,7 @@ Every image in the repository is an SVG or a WebP
 
 ## Totals
 
-662 files, 37.24 MiB (files under `assets/`, which the game and the sandbox
+636 files, 37.22 MiB (files under `assets/`, which the game and the sandbox
 share).
 
 | Category | Files | Notes |
@@ -41,32 +41,32 @@ share).
 | Backgrounds and Environments | 127 | |
 | Bosses | 11 | |
 | Branding | 10 | |
-| Collectibles | 98 | |
+| Collectibles | 74 | |
 | Enemies | 32 | |
 | Enemy Weapons | 8 | |
 | Explosions and Impacts | 2 | |
 | Fonts | 9 | |
-| HUD and Gameplay UI | 134 | |
-| Menus and Modals | 148 | |
-| Player Ship | 13 | |
+| HUD and Gameplay UI | 135 | |
+| Menus and Modals | 164 | |
+| Player Ship | 17 | |
 | Player Weapons | 5 | |
 | Projectiles | 24 | |
 | Sound Effects | 1 | silence; every sound is computed |
 
 | Usage status | Files | Note |
 | --- | ---: | --- |
-| active | 593 | |
+| active | 590 | |
 | unused | 12 | |
 | referenced | 33 | |
 | duplicate | 1 | |
 
 | Licence | Files | Note |
 | --- | ---: | --- |
-| Not recorded | 456 | |
+| Not recorded | 474 | |
 | OFL-1.1 | 9 | |
-| project-owned | 47 | |
-| CC-BY-4.0 | 40 | |
-| CC-BY-3.0 | 85 | |
+| project-owned | 34 | |
+| CC-BY-4.0 | 35 | |
+| CC-BY-3.0 | 84 | |
 
 The usage status is a manifest label. It answers only one of four separate
 questions about a file:
@@ -83,7 +83,9 @@ questions about a file:
   `docs/architecture/style-contract.md`, Section 1, and in
   `docs/tracking/completion-report.md`.
 
-The provenance register contains exactly 520 records: 33 badge SVGs, 292
+The register covers the files it audited, not every file of a style folder: the
+37 pictures moved into the Modern and Retro folders in v1.0.1 keep source and
+licence in the manifest alone. It contains exactly 520 records: 33 badge SVGs, 292
 Futuristic files, 152 Modern files (110 SVG, 42 WebP), 18 Retro space objects
 and 25 films. It records a SHA-256 for each file and the exact evidence limits.
 Thirteen Modern HUD SVGs, including the pause icon, have an embedded Font

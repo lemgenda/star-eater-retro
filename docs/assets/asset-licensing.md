@@ -191,10 +191,11 @@ puts this author under CC BY 3.0 and asks for credit. The game gives it under
 
 ## Enemy and boss icons
 
-The 21 files `enemy-*.svg` and `boss-*.svg` in `assets/images/design/` were
-replaced on 2026-12-26 with the icons the owner chose. The path data of each was
-matched with the icon of this name in the Iconify copy of its set, and the
-folder of the author in the repository `game-icons/icons` gives the author:
+The 21 files `enemy-*.svg` and `boss-*.svg` in `enemies/` and `bosses/` of
+`assets/images/styles/modern/` were replaced on 2026-12-26 with the icons the
+owner chose. The path data of each was matched with the icon of this name in the
+Iconify copy of its set, and the folder of the author in the repository
+`game-icons/icons` gives the author:
 
 | Unit | Icon | Author or set | Licence |
 | --- | --- | --- | --- |
@@ -234,12 +235,12 @@ Thirteen Modern HUD SVGs contain an embedded notice naming Font Awesome Free
 - `hud-top-highscore.svg`
 - `hud-top-star.svg`
 
-When compared, the path data of each file was identical to a file under `assets/images/branding/`
-or `assets/images/design/` that carries the same notice and is already recorded
-as CC BY 4.0. This shows consistency inside the repository. The upstream Font
-Awesome files were not compared, so all 13 are `partially-verified`. The local
-paths are filled cyan or gold. The manifest records `CC-BY-4.0` and attribution;
-keep the notices.
+When compared, the path data of each file was identical to a file under
+`assets/images/branding/` or to a base icon (deleted in v1.0.1) that carries the
+same notice and is already recorded as CC BY 4.0. This shows consistency inside
+the repository. The upstream Font Awesome files were not compared, so all 13 are
+`partially-verified`. The local paths are filled cyan or gold. The manifest
+records `CC-BY-4.0` and attribution; keep the notices.
 
 ## Modern SVG individual audit
 

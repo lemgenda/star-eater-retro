@@ -25,11 +25,11 @@ describe('the token pictures of the manuals', () => {
     const sprite = config().rules.collectables.kinds[kind].sprite;
     const colour = COLLECTABLE_COLORS[kind];
     const bitmap = Object.entries(RETRO_COLLECTABLES).find(([id]) => id === sprite)?.[1] ?? [];
-    expect(cells(read(`assets/images/manual/${name}-token-retro.svg`))).toEqual(bitmap.map((row) => row.replace(/[^.]/gu, '#')));
+    expect(cells(read(`assets/images/styles/retro/manual/${name}-token.svg`))).toEqual(bitmap.map((row) => row.replace(/[^.]/gu, '#')));
     const modern = read(`assets/images/styles/modern/collectables/solid/${sprite}.svg`);
-    expect(read(`assets/images/manual/${name}-token-modern.svg`)).toBe(modern.replaceAll('#fff', colour));
+    expect(read(`assets/images/styles/modern/manual/${name}-token.svg`)).toBe(modern.replaceAll('#fff', colour));
     for (const page of ['manual.html', 'manual-hr.html']) {
-      for (const style of ['retro', 'modern']) expect(read(page)).toContain(`assets/images/manual/${name}-token-${style}.svg`);
+      for (const style of ['retro', 'modern']) expect(read(page)).toContain(`assets/images/styles/${style}/manual/${name}-token.svg`);
     }
   });
 });

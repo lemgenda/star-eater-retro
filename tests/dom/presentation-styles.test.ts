@@ -42,7 +42,7 @@ describe('asset registry', () => {
   );
 
   it('names an asset by its file name without the extension', () => {
-    expect(assetId('../../assets/images/design/player-avatar.svg')).toBe('player-avatar');
+    expect(assetId('../../assets/images/styles/modern/ships/player-avatar.svg')).toBe('player-avatar');
     expect(assetId('styles/retro/ship.png')).toBe('ship');
   });
 
@@ -64,7 +64,12 @@ describe('asset registry', () => {
   });
 
   it('registers today art as the base, so every style can draw every sprite', async () => {
-    const files = readdirSync(join(ROOT, 'assets', 'images', 'design')).filter((f) => f.endsWith('.svg'));
+    const modern = join(ROOT, 'assets', 'images', 'styles', 'modern');
+    const files = ['bosses', 'enemies', 'collectables', 'collectables/solid', 'projectiles', 'ships']
+      .flatMap((folder) => readdirSync(join(modern, folder)))
+      .filter((file) => /^(?:boss|enemy|collectable|projectile|player)-.+\.svg$/u.test(file));
+    // One picture for each id, so none hides another.
+    expect(new Set(files).size).toBe(files.length);
     expect([...assetRegistry.ids()].sort()).toEqual(files.map((f) => assetId(f)).sort());
     const resolved = await Promise.all(VISUAL_STYLE_IDS.map(async (style) => [style, await assetRegistry.resolve(style)] as const));
     // A style may add ids the base art does not have; it may not lack one.

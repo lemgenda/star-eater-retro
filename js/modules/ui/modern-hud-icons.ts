@@ -1,7 +1,7 @@
 /**
- * Style-aware HUD icon URLs. Modern owns its complete icon set under
- * assets/images/styles/modern/hud. Futuristic uses its prepared images where
- * one has the icon's meaning; the player score has none and keeps the shared icon.
+ * Style-aware HUD icon URLs. Modern has its own icons under
+ * assets/images/styles/modern/hud and the shared icon where it has none.
+ * Futuristic uses its prepared images where one has the icon's meaning; the player score has none and keeps the shared icon.
  */
 import type { VisualStyleId } from '../../../shared/visual-styles.ts';
 
@@ -46,7 +46,8 @@ function findIcon(files: Record<string, string>, name: string): string | undefin
 export function setHudIcon(image: HTMLImageElement, name: string, style: VisualStyleId): void {
   image.dataset['hudIcon'] = name;
   const prepared = style === 'futuristic' ? FUTURISTIC_NAMES[name] : undefined;
-  const url = prepared === undefined ? findIcon(style === 'modern' ? MODERN : BRANDING, name) : findIcon(FUTURISTIC, prepared);
+  const own = style === 'modern' ? findIcon(MODERN, name) : undefined;
+  const url = prepared === undefined ? own ?? findIcon(BRANDING, name) : findIcon(FUTURISTIC, prepared);
   if (url !== undefined) image.src = url;
 }
 
