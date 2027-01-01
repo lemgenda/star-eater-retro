@@ -44,8 +44,10 @@ Worker had some (C8).
       a film (`opening.ts`, `scene-player.ts`), the answer for an expired link
       (`routes/auth.ts`, `routes/beta.ts`), `clamp` (`hangar-bubble.ts`), and
       the length of a day in seven files.
-- [ ] **C7. `scripts/validate-browser.ts` has 2,546 lines.** Split by subject,
-      without changing a check.
+- [x] **C7. `scripts/validate-browser.ts` had 2,575 lines.** Split by subject in
+      v1.1.2, without changing a check: what it finds, the pages, the account,
+      Stage 1, layout, screens, the game and eight steps on the workbench, in
+      `scripts/gate/`.
 
 - [x] **C8. Errors in the Worker** (v0.128.8). Each has a test in
       `server/leaderboard/test/audit-worker.test.ts` that failed before.
@@ -81,7 +83,8 @@ Worker had some (C8).
       check nor ESLint reads. Move it into modules in small steps. First step
       in v0.128.16: the end of a beam, the upgrade sliders, the exact values and
       the weapon choice. Second step in v0.128.19: tabs, mount points, flight
-      settings, test settings and questions; about 1,380 lines are left.
+      settings, test settings and questions. Third step in v1.1.3: the fight of
+      the ship against the bots; about 1,150 lines are left.
 
 - [x] **C11. An old name misled.** `isMiniBossLevel` and `miniBossFirst` meant
       the levels of the big Survival bosses. Since v0.124.0 there are real mini

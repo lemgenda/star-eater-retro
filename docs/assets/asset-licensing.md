@@ -236,7 +236,7 @@ Thirteen Modern HUD SVGs contain an embedded notice naming Font Awesome Free
 - `hud-top-star.svg`
 
 When compared, the path data of each file was identical to a file under
-`assets/images/branding/` or to a base icon (deleted in v1.0.1) that carries the
+`assets/images/branding/` or to a base icon (deleted in v1.1.1) that carries the
 same notice and is already recorded as CC BY 4.0. This shows consistency inside
 the repository. The upstream Font Awesome files were not compared, so all 13 are
 `partially-verified`. The local paths are filled cyan or gold. The manifest

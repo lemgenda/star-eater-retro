@@ -8,6 +8,8 @@ The only list of open work, from v0.62.0 to the production release. Written on
 - **Test results and release readiness:** `docs/tracking/completion-report.md`.
 - **Game rules and numbers:** `docs/game-design-spec.md`.
 
+What is open today stands in [section 11](#11-open-after-version-10).
+
 ## 1. Rules for this plan
 
 1. Work through the phases in order. Finish and verify one phase before starting
@@ -1254,7 +1256,7 @@ Every single task and its state stand only in the
 - [ ] **S1. Code** (`01-code-architecture-audit.md`). Double and unused code,
       two sources for one fact, modules with two jobs (the longest first),
       listeners, timers and sound nodes that stay alive, time per frame.
-      Only C7 and C10 remain, agreed by the owner for after 1.0.
+      C7 is done since v1.1.2; only C10 remains.
 - [x] **S2. Looks and screens** (`02-visuals-vfx-responsive-audit.md`). Every
       window and the game in three styles and two languages, sideways at 667 x
       375, 844 x 390, 1024 x 768, 1280 x 800, 1366 x 768, 1920 x 1080 and
@@ -1283,7 +1285,8 @@ Every single task and its state stand only in the
       style, a new portrait with a token and the refusal without one, sound,
       a Survival run past a boss, phone, tablet and computer (all checked and
       working OK, owner, 2026-12-31).
-- [ ] Last full check, version 1.0, merge, cPanel.
+- [x] Last full check, version 1.0, merge, cPanel (v1.0.0 answers on the live
+      site since 2026-12-31).
 
 ## 9. Wingmen
 
@@ -1303,8 +1306,10 @@ Autopilot plan: `docs/architecture/autopilot-readiness.md`.
 - [x] What a model sees of a wingman and three roles after `admiral` in
       `SHOOTER_ROLES`: 7 Berserker, 8 Sentinel, 9 Pirate, with rewards of their
       own (`docs/training-bridge.md`, "Wingmen of Survival").
-- [ ] The trainer adds three rows to its table of roles and trains them, after
-      the training of the campaign levels.
+- [x] The trainer adds three rows to its table of roles and trains them
+      (2026-12-31).
+- [ ] Each role beats the fixed rules. Only the Pirate does, by little; the
+      Berserker and the Sentinel stay below (section 11.2).
 - [x] Owner: flown on the website by the fixed rules for 1.0 (owner,
       2026-12-30). The model needs its runtime in the site (about 29 MB) and a
       wider security policy, so it waits until after 1.0.
@@ -1382,7 +1387,78 @@ can do none of this and is not trained any more.
       the fleet and the messages of the Admiral, in three styles.
 Readiness plan: `docs/architecture/lemnet-rollout-plan.md`.
 
-- [ ] The Admiral trained. It takes over only once it beats the fixed rules.
+- [x] The Admiral trained, first round (2026-12-31).
+- [ ] It takes over only once it beats the fixed rules by every measure of the
+      readiness plan (section 11.2).
 - [ ] The mode for every player, kept admin-only until the Admiral is trained
       (owner, 2026-12-30); then decide board, statistics and whether a round can
       be saved.
+
+## 11. Open After Version 1.0
+
+Collected on 2027-01-01 from every document in `docs/`, the code, the open pull
+requests and the folder of the trainer. Each item has its box in the section
+named with it; this table only says what is left, who moves next and what it
+waits for.
+
+### 11.1 Everything Open
+
+| Item                               | Where      | Next | Waits for           |
+| ---------------------------------- | ---------- | ---- | ------------------- |
+| C10: script of the workbench page  | 8.1        | Code | nothing             |
+| Exchange of Red Rockets (Santa)    | Santa plan | Code | owner: design       |
+| Wingmen flown by the model         | 9          | AI   | Berserker, Sentinel |
+| Trained Admiral in the game        | 10.2       | AI   | measures in 11.2    |
+| LemNet for every player            | 10.2       | Code | the trained Admiral |
+| Autopilot by the model, for staff  | its plan   | AI   | a measured baseline |
+| Sign-in of every tier, live        | completion | You  | nothing             |
+| Developer account, trader (D1, D2) | 7.1        | You  | D2 by 1 February    |
+| Site proof, app, page (D4 to D6)   | 7.1        | Code | D1                  |
+| Playing offline (D8)               | 7.2        | Code | D5                  |
+| Native version                     | its plan   | Code | owner: start        |
+
+"You" is the owner, "AI" the training suite. The plans named are
+`docs/events/santa-season-2026.md`, `docs/architecture/autopilot-readiness.md`,
+`docs/tracking/completion-report.md` and
+`docs/architecture/godot4-native-plan.md`.
+
+### 11.2 State of the Training (2027-01-01)
+
+Read from the files of the trainer; no training of a game model was running.
+Results: `docs/tracking/ai-baseline-results.md`.
+
+- **Admiral.** Its first training, 200 epochs, ended on 2026-12-31. In 50 runs
+  it beat the test pilot in 54 %, the fixed rules in 38 %; with so few runs that
+  may still be chance. The two values for damage per round cannot be compared:
+  for the fixed rules the trainer counts only the last round, for the model
+  every round with damage.
+- **Why it learned little** (code of the trainer, read on 2027-01-01). In the
+  joint stages, 155 of 200 epochs, the buyer gets no reward for any round but
+  the last. The stages and the learning rate follow the best of four runs, so
+  the last stage began at epoch 10 and the rate was at its lowest in 163 epochs.
+  The stored best model is chosen by four runs as well.
+- **Campaign, levels 1 to 15.** Six runs of 750,000 steps ended on 2026-12-30.
+  Star levels cleared in tests rose from 18 % to between 24 and 43 %, mini
+  bosses beaten from 30 % to between 55 and 88 %. The big boss of level 15 is
+  beaten in 0 to 10 %.
+- **Wingmen.** Pirate 18.24 against 18.19 of the fixed rules (median reward).
+  Berserker and Sentinel lie at 17.2 to 17.3. All were measured by reward, not
+  yet by the measures of the readiness plan.
+- **Styles for the player's ship.** The suite (v16.9.352) has three new roles
+  for it, numbers 10 to 12: Berserker, Sentinel and Pirate. The inputs are the
+  same, so the game loads such a model, but its role list ends at 9. No result
+  of a training with them was found.
+- **The game cannot fly either model yet.** It needs the runtime of about 29 MB,
+  loaded only when used, and a wider security policy. Both wait for a model that
+  passes.
+
+### 11.3 Order
+
+1. C10 in small steps, each with the whole browser gate.
+2. The trainer repairs the reward, the stages and the measuring of the Admiral,
+   trains it again and tests it by all five measures; Berserker and Sentinel
+   again.
+3. The first model that passes brings the runtime into the game.
+4. LemNet opens with its board, statistics and saves, as decided on 2026-12-31
+   (`docs/architecture/lemnet-rollout-plan.md`).
+5. The Android app once the owner has the developer account.

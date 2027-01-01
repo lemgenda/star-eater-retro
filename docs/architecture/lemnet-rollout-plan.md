@@ -8,13 +8,18 @@ the trained Admiral model beats the fixed-rules Admiral.
 Record the baseline from the fixed-rules Admiral before evaluating any trained
 checkpoint:
 
-| Metric             | Baseline | Trained | Pass Bar         |
-| ------------------ | -------- | ------- | ---------------- |
-| Mean round reached | Pending  | TBD     | Lower than base  |
-| Win rate (R10+)    | Pending  | TBD     | Lower than base  |
-| Damage / round     | Pending  | TBD     | Higher than base |
-| Strategy diversity | Pending  | TBD     | Uses all 7       |
-| Invalid orders     | 0        | TBD     | 0                |
+| Metric               | Baseline | Trained | Pass Bar         |
+| -------------------- | -------- | ------- | ---------------- |
+| Mean round reached   | 28.24    | 27.38   | Lower than base  |
+| Runs the player wins | 62 %     | 46 %    | Lower than base  |
+| Damage / round       | 0.2239   | 0.1468  | Higher than base |
+| Strategy diversity   | Unknown  | Unknown | Uses all 7       |
+| Invalid orders       | 0        | Unknown | 0                |
+
+Measured by the trainer on 2026-12-31 over 50 runs for each side. The two values
+for damage cannot be compared: the baseline counts only the last round of a run,
+the other every round with damage. Measure both again over all rounds. The last
+two rows were not measured.
 
 ## 2. Public-Release Decisions (Owner, 2026-12-31)
 
