@@ -8,7 +8,8 @@
  * `collectables.rarityFit`. An Endless item without a collectable kind is
  * left out; every ship component's collectable is added, its rarity
  * rising with each upgrade (see endless/components.ts). What
- * `collectables.everyMode` lists is in all three.
+ * `collectables.everyMode` lists is in all three. The Santa Life is in the
+ * campaign only while the season runs.
  */
 import { rarityTiming, type RarityRules } from '../../../shared/rarity.ts';
 import { SANTA_2026 } from '../../../shared/santa-season-2026.ts';
@@ -48,10 +49,10 @@ export function rarityItem(rules: RarityRules, rarity: number, fromLevel: number
   return { rarity, ...rarityTiming(rules, rarity), fromLevel };
 }
 
-export function buildSpawnTables(rules: GameRules, endless: EndlessRules): SpawnTables {
+export function buildSpawnTables(rules: GameRules, endless: EndlessRules, santaSeason: boolean): SpawnTables {
   const rarities = rules.collectables;
   const c = rules.collectables.spawnTable;
-  const campaignItems = SPAWN_TABLE_KINDS.map((kind) => {
+  const campaignItems = SPAWN_TABLE_KINDS.filter((kind) => santaSeason || kind !== 'santaLife').map((kind) => {
     const item = c.items[kind];
     return [kind, rarityItem(rarities, item.rarity, item.fromLevel)] as const;
   });
@@ -63,9 +64,10 @@ export function buildSpawnTables(rules: GameRules, endless: EndlessRules): Spawn
     (part) => [part.collectable, rarityItem(rarities, part.rarity[0], 1)] as const,
   );
   const entries = [...listed, ...parts];
-  // The two items of the season roll with the rarity the calendar gives them (spawn-item.ts).
+  // The items of the season roll with the rarity the calendar gives them (spawn-item.ts).
   const seasonal = [
     ['redRocket', rarityItem(rarities, SANTA_2026.extraLifeRarity, 1)],
+    ['santaLife', rarityItem(rarities, SANTA_2026.santaLifeRarity, 1)],
     ['present', rarityItem(rarities, SANTA_2026.presentsRarityAtStart, 1)],
     ['nickToken', rarityItem(rarities, SANTA_2026.identityTokenRarity, 1)],
   ] as const;

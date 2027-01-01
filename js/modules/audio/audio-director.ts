@@ -15,6 +15,7 @@ const COLLECT_SOUND: Readonly<Record<CollectableKind, SoundId>> = {
   blueStar: 'player-powerup',
   purpleStar: 'collectable-purple',
   redRocket: 'collectable-life',
+  santaLife: 'collectable-life',
   azureBomb: 'collectable-bomb',
   starBlaster: 'weapon-unlocked',
   bullet: 'ammo-pickup',

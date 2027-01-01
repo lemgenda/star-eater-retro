@@ -304,6 +304,7 @@ they are on the field.
 | Blue Star    | `collectable-blue-star`    | 10 s | 1   | Star Power 10 s    |
 | Purple Star  | `collectable-purple-star`  | 6 s  | 1   | Kill all enemies   |
 | Red Rocket   | `collectable-red-rocket`   | 12 s | 1   | +1 life (max 9)    |
+| Santa Life   | `collectable-santa-life`   | 12 s | 1   | +1 life (max 9)    |
 | Azure Bomb   | `collectable-azure-bomb`   | 5 s  | 6   | Damage boss        |
 | StarBlaster  | `collectable-star-blaster` | 12 s | 1   | Gun, full magazine |
 | Bullet       | `collectable-bullet`       | 10 s | 1   | +1 bullet          |
@@ -343,6 +344,10 @@ clock starts at zero, not ready, so the first takes about ten minutes of play.
   | Bullet       | 4      | 61         | 133 s    | 4        |
   | Ammo Storage | 6      | 61         | 265 s    | 2        |
   | Red Rocket   | 7      | 13         | 350 s    | 1.7      |
+  | Santa Life   | 8      | 13         | 450 s    | 1.2      |
+
+  The Santa Life gives one life like the Red Rocket, but only while the Santa
+  season runs (`docs/events/santa-season-2026.md`).
 
 - **Clocks.** Cooldowns run on active play and carry across levels. Every
   appearance restarts the item's cooldown, except a boss's defeat drop.

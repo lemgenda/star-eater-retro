@@ -32,17 +32,17 @@ Set `VITE_SITE_URL` to the public URL of the site folder to make the
 canonical, `hreflang` and Open Graph URLs absolute and to write
 `sitemap.xml`.
 
-Supported browsers: the current and previous major versions of Chrome,
-Edge and Firefox (desktop and Android). Safari and every browser on an
-iPhone or iPad are not tested: the game says so there and asks whether to
-continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
-`<dialog>` and CSS cascade layers. A gamepad is optional (Gamepad API).
+Supported browsers: the current and previous major versions of Chrome, Edge and
+Firefox (desktop and Android). On an iPhone 17 Pro and an iPad the game was
+tried by hand; Safari on a Mac is not tested. The build targets ES2024; play
+needs Canvas 2D, the Web Audio API, `<dialog>` and CSS cascade layers. A gamepad
+is optional (Gamepad API).
 
 ## Changelog
 
-### [v1.0.1] - 2027-01-01
+### [v1.1.1] - 2027-01-01
 
-#### Features & Architecture (v1.0.1)
+#### Features & Architecture (v1.1.1)
 
 - **[FEAT] Assets: Modern Pictures Lie in the Folder of Modern**
   (`js/modules/render/asset-registry.ts`, `assets/images/styles/modern/`)
@@ -57,7 +57,7 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
     `tests/dom/presentation-styles.test.ts`. The tree holds 636 files.
   - **Status**: `ACTIVE`
 
-#### Pathologies & Remediations (v1.0.1)
+#### Pathologies & Remediations (v1.1.1)
 
 - **[PATHOLOGY-NEW] Freeze Icon Stayed Futuristic After a Change of Style**
   (`js/modules/ui/modern-hud-icons.ts`)
@@ -70,6 +70,62 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
     icon where it has none of its own.
   - **Verification**: `tests/dom/modern-hud-icons.test.ts`, "gives the freeze its
     own icon again when the player leaves Futuristic".
+
+### [v1.1.0] - 2027-01-01
+
+#### Features & Architecture (v1.1.0)
+
+- **[FEAT] Collectables: Santa Life**
+  (`data/game.json`, `js/modules/collectables/pickup-effects.ts`,
+  `js/modules/config/spawn-tables.ts`, `shared/santa-season-2026.ts`)
+  - **Mechanism**: `santaLife` gives one life up to 9, like the Red Rocket, at
+    rarity 8 (cooldown 450 s). `buildSpawnTables` has it in the table of Santa
+    Adventure, and in that of the campaign only with `santaSeason`.
+  - **Control Planes**: the pickup in the arena, in all three styles.
+  - **Invariants & Config**: `SANTA_2026.santaLifeRarity`;
+    `collectables.spawnTable.items.santaLife` from level 13. `js/main.ts` asks
+    the calendar once as the page opens, so the simulation stays deterministic.
+  - **Status**: `ACTIVE`
+- **[FEAT] UI: No Notice on iPhone, iPad and Safari**
+  (`js/modules/ui/device-notice.ts`, `scripts/device-notice.ts`)
+  - **Mechanism**: `askOnUntestedDevice` asks nothing. The browser gate now
+    opens the game as an Apple device and expects the film and then the start
+    screen, with no window before them.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: both manuals, both privacy notices and `README.md`
+    say what was tried: an iPhone 17 Pro and an iPad.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v1.1.0)
+
+- **[PATHOLOGY-NEW] The Campaign Could Never Offer a Santa Life**
+  (`js/modules/config/schemas.ts`)
+  - **Symptom / Recognition**: the type check of a comparison with `santaLife`
+    said that no campaign item has that name.
+  - **Root Cause**: `data/game.json` had the item, but `SPAWN_TABLE_KINDS`, the
+    list the campaign table is built from, did not.
+  - **Remediation**: `santaLife` is in the list, last in the order of the rolls.
+  - **Verification**: `tests/unit/spawn-table.test.ts`, "has the Santa Life in
+    the campaign only while the season runs".
+
+- **[PATHOLOGY-NEW] Lives From a Santa Life Were Not Counted**
+  (`server/leaderboard/src/accounts/santa-credit.ts`)
+  - **Symptom / Recognition**: found by reading before the release: a player who
+    found both a Red Rocket and a Santa Life would have lost one of the lives.
+  - **Root Cause**: `creditAt` let lives grow with the cooldown of the Red
+    Rocket alone, so the server trimmed a life from the second item.
+  - **Remediation**: lives grow with both cooldowns, one every 197 s.
+  - **Verification**: `server/leaderboard/test/santa.test.ts`, "lets lives grow
+    no faster than Red Rockets and Santa Lives come, and fall at any time".
+
+#### Boundaries & Negative Constraints (v1.1.0)
+
+- **[BOUNDARY] Collectables: No Exchange of Red Rockets**
+  (`docs/events/santa-season-2026.md`)
+  - **Limitation**: three Red Rockets for one Santa Life is written down, but not
+    built: a Red Rocket works at once and is never stored, so there is nothing
+    to trade yet.
+  - **Enforcement**: the document marks it "not built".
 
 ### [v1.0.0] - 2026-12-31
 

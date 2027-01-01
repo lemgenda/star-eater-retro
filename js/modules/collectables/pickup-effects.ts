@@ -143,6 +143,18 @@ export const PICKUP_EFFECTS: Readonly<Record<CollectableKind, PickupEffect>> = {
       return 0;
     },
   },
+  santaLife: {
+    combo: false,
+    useful: (world) => world.player.lives < world.config.rules.player.maxLives,
+    apply: (world) => {
+      const p = world.player;
+      if (p.lives < world.config.rules.player.maxLives) {
+        p.lives += 1;
+        world.events.enqueue('player:lifeGained', { lives: p.lives });
+      }
+      return 0;
+    },
+  },
   azureBomb: {
     combo: true,
     // Not judged: shooting a boss is as good as bombing it.

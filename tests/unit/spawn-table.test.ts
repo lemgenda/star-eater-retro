@@ -3,6 +3,7 @@ import gameJson from '../../data/game.json';
 import { spawnCollectable } from '../../js/modules/collectables/collectable-effects.ts';
 import { checkComboReward, collectableSystem } from '../../js/modules/collectables/collectable-system.ts';
 import { isEligible, rollChance, rollTurn, updateSpawnTable } from '../../js/modules/collectables/spawn-table.ts';
+import { buildConfig, bundledRawConfig } from '../../js/modules/config/game-config.ts';
 import { gameFileSchema, type CollectableKind } from '../../js/modules/config/schemas.ts';
 import { newSpawnTable } from '../../js/modules/world/world.ts';
 import type { SpawnClock, World } from '../../js/modules/world/types.ts';
@@ -30,6 +31,13 @@ describe('spawn table config', () => {
     expect(table.maxSpawn).toBe(2);
     expect(table.baseChance).toBe(0.2);
     expect(table.items.redRocket).toEqual({ rarity: 7, cooldown: 350, recovery: 1.7, fromLevel: 13 });
+  });
+
+  it('has the Santa Life in the campaign only while the season runs', () => {
+    const inSeason = buildConfig(bundledRawConfig(), true).spawnTables.campaign;
+    expect(inSeason.items.santaLife).toEqual({ rarity: 8, cooldown: 450, recovery: 1.2, fromLevel: 13 });
+    expect(table.items.santaLife).toBeUndefined();
+    expect(table.kinds).toEqual(inSeason.kinds.filter((kind) => kind !== 'santaLife'));
   });
 
   it('rejects a table without an item or with a zero spawn cap', () => {

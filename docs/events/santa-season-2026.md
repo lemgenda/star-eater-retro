@@ -84,9 +84,9 @@ migration `0019_santa_credit.sql`):
 
 - **Presents:** two at the start of the season, then one for each cooldown of the
   rarity of the hour (40 s at rarity 2). A new visit adds nothing.
-- **Lives:** they may fall at any time. They rise by one at the start, then by one
-  for each cooldown of the Red Rocket (350 s). Without lives nothing brings one
-  back before midnight.
+- **Lives:** they may fall at any time. They rise by one at the start, then by
+  one for each cooldown of the Red Rocket (350 s) and of the Santa Life. Without
+  lives nothing brings one back before midnight.
 - **Time:** from report to report, at most ten minutes each. The time between two
   visits does not count.
 - What is too much is not counted and is logged as `santa.reportTrimmed`. The
@@ -104,11 +104,11 @@ later season (decision 9).
 
 ## Santa Life Collectable and Exchange (2026-12-31)
 
-- **Availability**: Spawns during the Santa season in both regular and Santa
-  Adventure runs.
+- **Availability**: in the campaign from level 13 and in Santa Adventure, only
+  while the season runs (`santaSeason` of `buildSpawnTables`).
 - **Rarity**: Twice as rare as `redRocket` (half the spawn rate / double the
   cooldown).
 - **Art**: Futuristic `santa_life.webp`, Modern `collectable-santa-life.svg`,
   and Retro procedural pixel sprite.
-- **Exchange**: Players may trade **3 Red Rockets** for **1 Santa Life** during
-  the active Santa season.
+- **Exchange (not built)**: Players may trade **3 Red Rockets** for **1 Santa
+  Life** during the active Santa season.
