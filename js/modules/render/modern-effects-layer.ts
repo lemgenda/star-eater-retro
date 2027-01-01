@@ -7,7 +7,7 @@
 import { drawnWeapons, type ShipLook } from '../accounts/ship-look.ts';
 import type { Vec2 } from '../core/vec2.ts';
 import type { Body, World } from '../world/types.ts';
-import { edgeMark, surviveShare, flyerPos, outline } from './arena-cues.ts';
+import { edgeMark, surviveShare, flyerPos, outline, MARKER_SHAPE } from './arena-cues.ts';
 import { bossDrawPos } from './boss-presenter.ts';
 import { COLLECTABLE_COLORS } from './collectable-painter.ts';
 import type { Effects } from './effects.ts';
@@ -128,7 +128,7 @@ export class ModernEffectsLayer {
       for (const collectable of world.collectables) {
         if (collectable.dead || !rare.includes(collectable.kind)) continue;
         const mark = edgeMark(collectable.pos, width, height);
-        add('path', { d: 'M 14 0 L 0 -10 L 0 10 Z', fill: COLLECTABLE_COLORS[collectable.kind], stroke: '#05060f', 'stroke-width': '2', transform: `translate(${mark.at.x} ${mark.at.y}) rotate(${mark.angle * 180 / Math.PI})` });
+        add('path', { d: `M ${MARKER_SHAPE.map((point) => point.join(' ')).join(' L ')} Z`, fill: COLLECTABLE_COLORS[collectable.kind], stroke: '#05060f', 'stroke-width': '2', transform: `translate(${mark.at.x} ${mark.at.y}) rotate(${mark.angle * 180 / Math.PI})` });
       }
     }
     const share = surviveShare(world);

@@ -22,9 +22,9 @@ const SPEEDS: Readonly<Record<TileStyle, LayerSpeeds>> = {
 export const TILE_LOOKS: Readonly<Record<TileStyle, Readonly<Record<LayerId, LayerLook>>>> = {
   retro: {
     base: { opacity: 1, brightness: 0.62, saturation: 0.82, join: 'source-over', blend: 'source-over' },
-    stars: { opacity: 0.72, brightness: 1, join: 'source-over', blend: 'screen' },
-    gas: { opacity: 0.38, brightness: 1, join: 'source-over', blend: 'screen' },
-    galaxy: { opacity: 0.48, brightness: 1, join: 'source-over', blend: 'screen' },
+    stars: { opacity: 0.72, brightness: 1, join: 'screen', blend: 'screen' },
+    gas: { opacity: 0.38, brightness: 1, join: 'screen', blend: 'screen' },
+    galaxy: { opacity: 0.48, brightness: 1, join: 'screen', blend: 'screen' },
     object: { opacity: 0.58, brightness: 0.78, join: 'source-over', blend: 'source-over' },
   },
   futuristic: {
@@ -43,15 +43,25 @@ const cell = (index: number, across = 0, down = 0) => ({ width, height }: Size):
   return { x: (index % COLUMNS) * w - across * w, y: Math.floor(index / COLUMNS) * h - down * w, width: w * (1 + 2 * across), height: h + 2 * down * w };
 };
 
+/** A square in the middle of the tile, as wide as its longer or its shorter side: a square picture is seen whole in it. */
+const square = (index: number, side: 'longer' | 'shorter') => (layer: Size): Box => {
+  const { x, y, width, height } = cell(index)(layer);
+  const length = side === 'longer' ? Math.max(width, height) : Math.min(width, height);
+  return { x: x + (width - length) / 2, y: y + (height - length) / 2, width: length, height: length };
+};
+
 /** A random place in the tile, kept off its edges to leave room for the parallax shift. */
 const objectPlace = (): readonly [number, number] => [0.15 + Math.random() * 0.7, 0.15 + Math.random() * 0.7];
 
 function picture(style: TileStyle, id: LayerId, index: number, url: string): Picture {
   const how: Omit<Picture, 'box'> = id === 'object' ? { url, fit: 0.5, at: objectPlace() } : { url, fit: 'cover', at: [0.5, 0.5] };
-  if (style === 'retro') return { ...how, box: cell(index), window: cell(index) };
+  if (id === 'object' && style === 'retro') return { ...how, box: cell(index) };
   // Neighbours overlap, and their still pictures fade into each other, so no tile
   // ends in a straight line. The moving pictures end in black by themselves.
   if (id === 'base') return { ...how, box: cell(index, 0.08, 0.08), fade: [0.14, 0.16] };
+  // The pictures of Retro are square. Cut to the tile of a wide screen, two galaxies
+  // met in a straight line. Their last rows are not quite black, hence the fade.
+  if (style === 'retro') return { ...how, box: square(index, id === 'galaxy' ? 'shorter' : 'longer'), fade: [0.02, 0.02] };
   return { ...how, box: cell(index, 0.103, 0.1) };
 }
 

@@ -11,6 +11,11 @@ describe('sandbox beam geometry', () => {
     expect(nearestCircleEntry(from, to, { x: 120, y: 0, radius: 5 })).toBeNull();
   });
 
+  it('passes a circle behind its start, and starts inside one at once', () => {
+    expect(nearestCircleEntry(from, to, { x: -40, y: 0, radius: 10 })).toBeNull();
+    expect(nearestCircleEntry(from, to, { x: -5, y: 0, radius: 10 })).toBe(0);
+  });
+
   it('accepts a target entry coincident with the clipped segment endpoint', () => {
     expect(nearestCircleEntry(from, { x: 90, y: 0 }, { x: 100, y: 0, radius: 10 })).toBe(90);
   });

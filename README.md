@@ -40,6 +40,43 @@ is optional (Gamepad API).
 
 ## Changelog
 
+### [v1.1.6] - 2027-01-02
+
+#### Pathologies & Remediations (v1.1.6)
+
+- **[PATHOLOGY-NEW] An Enemy Behind the Ship Swallowed the Nose Beam**
+  (`shared/beam-geometry.ts`)
+  - **Symptom / Recognition**: beta report: "the laser clips to an enemy or
+    vanishes". The beam had no length and burned the enemy behind the ship.
+  - **Root Cause**: `nearestCircleEntry` raised the negative entry distance of a
+    circle behind the start to 0, so it counted as hit at once. Black holes
+    behind the ship did the same.
+  - **Remediation**: a circle that ends before the start is not on the beam.
+  - **Verification**: `tests/unit/nose-beam.test.ts`, "keeps its length and
+    spares an enemy that is behind the ship";
+    `tests/unit/ship-beam-geometry.test.ts`, "passes a circle behind its
+    start, and starts inside one at once".
+
+- **[PATHOLOGY-NEW] Retro Background Cut in a Straight Line**
+  (`js/modules/ui/tile-background.ts`)
+  - **Symptom / Recognition**: three beta reports of galaxies that meet in the
+    middle; at 874 by 379 a line ran across the screen.
+  - **Root Cause**: the pictures are square, and each was cut to its tile, which
+    is 1.5 times as wide as high on a phone.
+  - **Remediation**: stars, gas and galaxies are shown whole and blend where
+    they overlap; the still pictures fade into each other, as in Futuristic.
+  - **Verification**: `tests/unit/tile-background.test.ts`.
+
+- **[PATHOLOGY-NEW] Edge Markers Looked Like Pickups Outside the Field**
+  (`js/modules/render/arena-cues.ts`)
+  - **Symptom / Recognition**: beta report: "power-ups can spawn outside the
+    map". Every pickup lies whole inside it; the blinking marker of a
+    rare one was a filled blob in its colour, cut off by the edge.
+  - **Root Cause**: 14 units are 6 pixels on a phone, too few for an arrow.
+  - **Remediation**: an open arrowhead of 24 units, whole inside the field.
+  - **Verification**: `tests/dom/arena-cues.test.ts`, "lies whole inside the
+    field, as an arrowhead that is open at the back".
+
 ### [v1.1.5] - 2027-01-01
 
 #### Features & Architecture (v1.1.5)
