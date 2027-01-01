@@ -156,7 +156,7 @@ function miniBossIssues(miniBosses: MiniBossRules, bosses: ReadonlyMap<BossId, B
 }
 
 /** Validate all data files and their cross references. Throws ConfigError. */
-export function buildConfig(raw: RawConfig): GameConfig {
+export function buildConfig(raw: RawConfig, santaSeason = false): GameConfig {
   const rules = parse('game.json', gameFileSchema, raw.game);
   const enemyList = parse('enemies.json', enemiesFileSchema, raw.enemies).enemies;
   const bossList = parse('bosses.json', bossesFileSchema, raw.bosses).bosses;
@@ -237,14 +237,15 @@ export function buildConfig(raw: RawConfig): GameConfig {
     difficulty,
     wingmen,
     lemnet,
-    spawnTables: buildSpawnTables(rules, endless),
+    spawnTables: buildSpawnTables(rules, endless, santaSeason),
   };
 }
 
 let cached: GameConfig | null = null;
 
-export function loadConfig(): GameConfig {
-  cached ??= buildConfig(bundledRawConfig());
+/** `santaSeason`: whether the event runs as the page opens; only the game itself asks the calendar. */
+export function loadConfig(santaSeason = false): GameConfig {
+  cached ??= buildConfig(bundledRawConfig(), santaSeason);
   return cached;
 }
 

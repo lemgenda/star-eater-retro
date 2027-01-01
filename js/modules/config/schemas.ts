@@ -374,7 +374,7 @@ export const COLLECTABLE_KINDS = [
 export const collectableKindSchema = z.enum(COLLECTABLE_KINDS);
 
 /** Kinds rolled by the timed spawn table on normal levels. */
-export const SPAWN_TABLE_KINDS = ['greenStar', 'blueStar', 'redRocket', 'bullet', 'ammoStorage'] as const;
+export const SPAWN_TABLE_KINDS = ['greenStar', 'blueStar', 'redRocket', 'bullet', 'ammoStorage', 'santaLife'] as const;
 
 /** A campaign spawn table item: its cooldown and recovery come from its rarity. */
 const spawnTableItem = z.object({

@@ -25,12 +25,15 @@ const presentsPerSecond = (now: number): number => {
   return rarity === null ? 0 : 1 / cooldownOf(rarity);
 };
 
+/** Lives come from two items, each with a cooldown of its own. */
+const livesPerSecond = 1 / cooldownOf(SANTA_2026.extraLifeRarity) + 1 / cooldownOf(SANTA_2026.santaLifeRarity);
+
 /** The credit at `now`. Where the rarity changed since the last report, the more common one counts. */
 export function creditAt(credit: SantaCredit, now: number): SantaCredit {
   const seconds = Math.max(0, Math.min(SILENCE_MAX_MS, now - credit.seenAt)) / 1000;
   return {
     presents: credit.presents + seconds * Math.max(presentsPerSecond(credit.seenAt), presentsPerSecond(now)),
-    lives: Math.min(gameJson.player.maxLives, credit.lives + seconds / cooldownOf(SANTA_2026.extraLifeRarity)),
+    lives: Math.min(gameJson.player.maxLives, credit.lives + seconds * livesPerSecond),
     seenAt: now,
   };
 }

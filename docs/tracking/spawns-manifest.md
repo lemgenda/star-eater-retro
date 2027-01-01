@@ -80,10 +80,11 @@ the Survival table (v0.32.0, audit finding S-01).
 | `redRocket`   | 7      | 13   | 350  | 1.7   | 48    | 350 | 1,335 | 249  |
 | `pilotToken`  | 9      | 1    | 554  | 1     | 83    | 554 | 2,235 | -    |
 
-The Green and Blue means include boss-level spawns, which restart the
-same clocks. The Red Rocket mean counts boss drops too: 2.7 of the 7.7
-Red Rockets per campaign come from the table (0.3 before v0.31.0, audit
-finding C-02). Bullet and Ammo Storage appeared once or twice per
+The Green and Blue means include boss-level spawns, which restart the same
+clocks. The Red Rocket mean counts boss drops too: 2.7 of the 7.7 Red Rockets
+per campaign come from the table (0.3 before v0.31.0, audit finding C-02). From
+15 December to 15 January the `santaLife` joins the table with rarity 8 from
+level 13 (Section 2.6). Bullet and Ammo Storage appeared once or twice per
 campaign, too rarely for a mean.
 
 #### Pilot Change Token (`pilotToken`)
