@@ -70,8 +70,9 @@ Found:
   - [x] A held key stayed pressed when the window lost the keyboard
   - [x] With two quick changes the older style could stay
   - [x] Numbers of the beam and the extra guns were copies
-- [ ] **C10.** About 1,380 lines of script inside the workbench page, read by no
-      check; four parts moved into modules in v0.128.16, five in v0.128.19
+- [ ] **C10.** About 1,150 lines of script inside the workbench page, read by no
+      check; four parts moved into modules in v0.128.16, five in v0.128.19, the
+      fight in v1.0.3. Next: the picture library, the painter of the ship
 - [x] **C11.** "Mini-boss" meant the big Survival bosses, in the code, the HUD,
       the perk window and the manual
 - [x] **Q1.** F8 recorded for every player; now only on the development server

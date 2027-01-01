@@ -120,7 +120,7 @@ describe('the sandbox page', () => {
   const page = readFileSync(join(process.cwd(), 'sandbox', 'starship-sandbox.html'), 'utf8');
 
   it('leaves enemies, exhaust, explosions and fallback ships to the game', () => {
-    for (const call of ['gameArena.drawBack()', 'gameArena.drawBehindShip()', 'gameArena.drawFront()', 'gameArena.viewsUnder()', 'gameArena.viewsOver()', 'gameArena.killed(d)', 'drawShipParts(']) expect(page).toContain(call);
+    for (const call of ['gameArena.drawBack()', 'gameArena.drawBehindShip()', 'gameArena.drawFront()', 'gameArena.viewsUnder()', 'gameArena.viewsOver()', 'shown: gameArena', 'drawShipParts(']) expect(page).toContain(call);
     expect(page).not.toContain('spawnParticle');
   });
 

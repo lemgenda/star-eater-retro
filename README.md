@@ -40,6 +40,22 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v1.0.3] - 2027-01-01
+
+#### Features & Architecture (v1.0.3)
+
+- **[FEAT] Sandbox: The Fight of the Workbench Is a Typed Module (C10, Step 1)**
+  (`sandbox/bench-fight.ts`, `sandbox/starship-sandbox.html`)
+  - **Mechanism**: `BenchFight` holds the ship, its shots, pulses and beams and
+    the bots. The page flies the ship, reads the controls and draws. Its script
+    went from 1,388 to 1,152 lines. A destroyed bot comes back after one second
+    of the fight, no longer by a timer of the page.
+  - **Control Planes**: the workbench page; its controls are unchanged.
+  - **Invariants & Config**: `tests/unit/sandbox-bench-fight.test.ts` plays the
+    rules that `sandbox-beam-preview.test.ts` and `sandbox-ion-pulse.test.ts`
+    only looked up in the text of the page.
+  - **Status**: `ACTIVE`
+
 ### [v1.0.2] - 2027-01-01
 
 #### Features & Architecture (v1.0.2)

@@ -83,7 +83,8 @@ Worker had some (C8).
       check nor ESLint reads. Move it into modules in small steps. First step
       in v0.128.16: the end of a beam, the upgrade sliders, the exact values and
       the weapon choice. Second step in v0.128.19: tabs, mount points, flight
-      settings, test settings and questions; about 1,380 lines are left.
+      settings, test settings and questions. Third step in v1.0.3: the fight of
+      the ship against the bots; about 1,150 lines are left.
 
 - [x] **C11. An old name misled.** `isMiniBossLevel` and `miniBossFirst` meant
       the levels of the big Survival bosses. Since v0.124.0 there are real mini
