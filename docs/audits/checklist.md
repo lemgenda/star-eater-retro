@@ -8,11 +8,11 @@ commit as in its report.
 
 This list is the only place that says what is done and what is open. A test
 compares its boxes with those of the reports. "Full checks" are all gates
-together; they last ran on v0.130.0.
+together; they last ran on v1.1.2.
 
 | Stage      | Report                                | State              |
 | ---------- | ------------------------------------- | ------------------ |
-| S1 Code    | `01-code-architecture-audit.md`       | Mostly done        |
+| S1 Code    | `01-code-architecture-audit.md`       | C10 is left        |
 | S2 Looks   | `02-visuals-vfx-responsive-audit.md`  | Done               |
 | S3 Sound   | `03-audio-sfx-music-audit.md`         | Done               |
 | S4 Balance | `04-logic-mechanics-balance-audit.md` | Done               |
@@ -23,10 +23,12 @@ together; they last ran on v0.130.0.
 
 - [x] Full checks and one pull request for all audit changes
 - [x] Time per frame (S1): 60 frames a second in every scene measured
-- [ ] Workbench page (C10), browser gate (C7): after 1.0, agreed by the owner
+- [x] Browser gate (C7), v1.1.2
+- [ ] Workbench page (C10)
 - [x] Rest of the looks (S2)
 - [x] Owner: listened on the live site
-- [ ] Summary and release (S6)
+- [x] Release 1.0 (S6)
+- [ ] Trained Admiral in LemNet
 
 ## S1. Code
 
@@ -50,7 +52,8 @@ Found:
 - [x] **C4.** "Is the fight on" existed nine times
 - [x] **C5.** Dates and names of countries were written by copies
 - [x] **C6.** Small copies: skip keys, expired links, length of a day
-- [ ] **C7.** `scripts/validate-browser.ts` has 2,546 lines; split it last
+- [x] **C7.** `scripts/validate-browser.ts` had 2,575 lines; now 21 files in
+      `scripts/gate/`, the longest with 375
 - [x] **C8.** Nine errors in the Worker:
   - [x] An error was shown for a changed password, address or deleted account
         while the mail server was down
@@ -67,8 +70,9 @@ Found:
   - [x] A held key stayed pressed when the window lost the keyboard
   - [x] With two quick changes the older style could stay
   - [x] Numbers of the beam and the extra guns were copies
-- [ ] **C10.** About 1,380 lines of script inside the workbench page, read by no
-      check; four parts moved into modules in v0.128.16, five in v0.128.19
+- [ ] **C10.** About 1,150 lines of script inside the workbench page, read by no
+      check; four parts moved into modules in v0.128.16, five in v0.128.19, the
+      fight in v1.1.3. Next: the picture library, the painter of the ship
 - [x] **C11.** "Mini-boss" meant the big Survival bosses, in the code, the HUD,
       the perk window and the manual
 - [x] **Q1.** F8 recorded for every player; now only on the development server
@@ -204,18 +208,18 @@ Found:
 ## S6. Summary and Release
 
 - [x] Summary with links to all reports, changed numbers and what was not tested
-- [ ] All gates passed, one pull request, merged by the owner
+- [x] All gates passed, one pull request, merged by the owner
 - [x] Look into the build: recorder of F8, AI code and fixtures of the browser
       gate are not in the published site
 - [x] Live database, server settings, 10,000 neurons a day and the backup
       checked by reading only
-- [ ] LemNet and its Admiral, before 1.0 since 2026-12-29
-      (`docs/implementation-plan.md`, section 10)
-- [ ] Findings of the beta test fixed
-- [ ] Owner on the live site: new account with its first portrait, change of
-      style, new portrait with a token and the refusal without one, sound, a
-      Survival run past a boss, phone, tablet and computer
-- [ ] Version 1.0, merge, cPanel
+- [x] LemNet with an Admiral by fixed rules, for admins (v0.132.0)
+- [ ] The trained Admiral (`docs/implementation-plan.md`, section 11.2)
+- [x] Findings of the beta test fixed (owner, 2026-12-31)
+- [x] Owner on the live site (2026-12-31): new account with its first portrait,
+      change of style, new portrait with a token and the refusal without one,
+      sound, a Survival run past a boss, phone, tablet and computer
+- [x] Version 1.0, merge, cPanel (2026-12-31)
 
 Found:
 
