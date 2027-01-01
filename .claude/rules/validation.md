@@ -27,11 +27,11 @@ skill explains each gate and how to read a failure.
 ## When the Change Adds
 
 - **A page:** add it to `PAGES` in `tooling/pages.ts` (build inputs) and,
-  with its language twin, to `DOCS` in `scripts/validate-browser.ts`; the
+  with its language twin, to `DOCS` in `scripts/gate/documents.ts`; the
   W3C gate, html-validate and the axe suite then find it on their own.
 - **A dialog:** nothing to register; `tests/dom/a11y.test.ts` opens every
   `dialog` in `index.html`. If an intro button opens it, add the pair to
-  `INTRO_DIALOGS` in `scripts/validate-browser.ts`.
+  `INTRO_DIALOGS` in `scripts/gate/intro-dialogs.ts`.
 - **A script or tool module:** put it under `scripts/` or `tooling/` (both
   type-checked, linted and covered by knip), never under the ignored
   `dist/` or `coverage/`.

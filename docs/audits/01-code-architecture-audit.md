@@ -44,8 +44,10 @@ Worker had some (C8).
       a film (`opening.ts`, `scene-player.ts`), the answer for an expired link
       (`routes/auth.ts`, `routes/beta.ts`), `clamp` (`hangar-bubble.ts`), and
       the length of a day in seven files.
-- [ ] **C7. `scripts/validate-browser.ts` has 2,546 lines.** Split by subject,
-      without changing a check.
+- [x] **C7. `scripts/validate-browser.ts` had 2,575 lines.** Split by subject in
+      v1.0.2, without changing a check: what it finds, the pages, the account,
+      Stage 1, layout, screens, the game and eight steps on the workbench, in
+      `scripts/gate/`.
 
 - [x] **C8. Errors in the Worker** (v0.128.8). Each has a test in
       `server/leaderboard/test/audit-worker.test.ts` that failed before.

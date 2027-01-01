@@ -40,6 +40,31 @@ continue. The build targets ES2024; play needs Canvas 2D, the Web Audio API,
 
 ## Changelog
 
+### [v1.0.2] - 2027-01-01
+
+#### Features & Architecture (v1.0.2)
+
+- **[FEAT] Build: Browser Gate Split by Subject (C7)**
+  (`scripts/validate-browser.ts`, `scripts/gate/`)
+  - **Mechanism**: the script of 2,575 lines is now an entry of about 120 lines
+    that builds, serves and reports, and 21 files with one subject each. The
+    1,000 lines on the workbench became eight steps that share `openBench`.
+    A comparison line by line shows that no check was lost or changed.
+  - **Control Planes**: `npm run validate:browser`.
+  - **Invariants & Config**: `DOCS` is in `scripts/gate/documents.ts`,
+    `INTRO_DIALOGS` in `scripts/gate/intro-dialogs.ts`; findings go to the lists
+    in `scripts/gate/evidence.ts`.
+  - **Status**: `ACTIVE`
+- **[FEAT] Docs: One List of What Is Open After 1.0**
+  (`docs/implementation-plan.md`, `docs/audits/checklist.md`,
+  `docs/architecture/lemnet-rollout-plan.md`)
+  - **Mechanism**: section 11 of the plan names every open item, who moves next
+    and what it waits for, with the state of the training read from the
+    trainer's files. Boxes that were done by v1.0.0 are ticked.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: each item keeps its box in one place only.
+  - **Status**: `ACTIVE`
+
 ### [v1.0.1] - 2027-01-01
 
 #### Features & Architecture (v1.0.1)
