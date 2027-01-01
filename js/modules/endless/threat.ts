@@ -90,6 +90,7 @@ export function enemyThreat(config: GameConfig, def: EnemyDef): Threat {
 
 export function bossThreat(config: GameConfig, def: BossDef): Threat {
   const rules = config.difficulty.threat;
-  const hull = share(def.hp, strongest(config.bossOrder, (b) => b.hp)) ** rules.bossHullCurve;
+  const { bossHull } = config.progression.endless;
+  const hull = share(bossHull[def.id], strongest(config.bossOrder, (b) => bossHull[b.id])) ** rules.bossHullCurve;
   return weigh(rules, { hull, ...rules.bosses[def.id] }, rules.kinds.boss);
 }

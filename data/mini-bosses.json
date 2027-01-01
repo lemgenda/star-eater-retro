@@ -1,6 +1,7 @@
 {
   "size": 0.6,
   "attackGap": 1.5,
+  "campaignRest": 1.6,
   "spacing": { "distance": 1.4, "speed": 450 },
   "target": { "every": 10, "warning": 1 },
   "skills": {
@@ -40,11 +41,11 @@
       [{ "kind": "fullMagazine" }]
     ],
     "threat": {
-      "meteorCommander": { "meteorSpread": 6.1, "orbitalStrike": 5.0, "bigMeteor": 4.0 },
-      "skullReaper": { "skullBarrage": 7.1, "reaperSweep": 6.9, "deathSpiral": 9.8 },
-      "theMachine": { "rotatingLasers": 7.4, "missileBarrage": 7.9, "laserGrid": 7.0 },
-      "biohazardTitan": { "summon": 9.0, "toxicClouds": 7.6, "acidRain": 8.1 },
-      "cosmicHorror": { "tentacleWhip": 7.1, "cosmicRay": 9.0, "voidBlast": 7.1, "meteorSpread": 7.7, "skullBarrage": 7.6 }
+      "meteorCommander": { "meteorSpread": 8.5, "orbitalStrike": 4.7, "bigMeteor": 7.7 },
+      "skullReaper": { "skullBarrage": 7.6, "reaperSweep": 5.9, "deathSpiral": 13.9 },
+      "theMachine": { "rotatingLasers": 4.2, "missileBarrage": 14.7, "laserGrid": 7.6 },
+      "biohazardTitan": { "summon": 6.8, "toxicClouds": 11.0, "acidRain": 2.6 },
+      "cosmicHorror": { "tentacleWhip": 4.6, "cosmicRay": 18.1, "voidBlast": 3.8, "meteorSpread": 8.4, "skullBarrage": 9.4 }
     }
   }
 }

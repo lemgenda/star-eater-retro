@@ -220,6 +220,9 @@ Enemy HP is the campaign HP times 10 (10, 20, 30), times
 $1 + 0.04 \cdot e$ where $e$ is the sector number. Bosses and mini-bosses
 take weapon damage; an Azure Bomb deals 10% of the boss's maximum HP.
 
+Note of 2027-01-01 (v1.1.5): 4% since then. At 10%, bombs did 89 to 97% of the
+damage and ended a fight in 15 to 24 s, whatever the hull.
+
 ### 5.4 Sectors and drops
 
 - A sector (formerly a level) clears when its wave quota is destroyed, or

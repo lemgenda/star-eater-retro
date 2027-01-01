@@ -10,6 +10,7 @@ import { choosePerk, offerPerks } from '../../js/modules/endless/perks.ts';
 import { campaignEnd, endlessScaling, enemyHpScale } from '../../js/modules/progression/level-planner.ts';
 import { stepWorld } from '../../js/modules/simulation/simulation.ts';
 import { NO_INPUT, type HealthPool, type World } from '../../js/modules/world/types.ts';
+import { pilotScore } from '../../js/modules/endless/pilot-score.ts';
 import { config, newWorld, runUntil } from '../helpers/world.ts';
 
 const cfg = config();
@@ -105,13 +106,18 @@ describe('E-05: the Endless boss drop helps', () => {
 });
 
 describe('E-07: big bosses attack faster with the level', () => {
-  it('keeps the first big boss as tuned and shortens later cooldowns by the enemy curve', () => {
-    const first = miniBossFight(e.bossFirst).bosses[0];
-    const later = miniBossFight(e.bossFirst + 10 * e.bossEvery).bosses[0];
-    if (first === undefined || later === undefined) throw new Error('no big boss');
-    expect(first.cooldownDivisor).toBeCloseTo(e.bossCooldownDivisor);
-    const ratio = endlessScaling(cfg, e.bossFirst).cooldown / endlessScaling(cfg, e.bossFirst + 10 * e.bossEvery).cooldown;
-    expect(later.cooldownDivisor).toBeCloseTo(e.bossCooldownDivisor * ratio);
-    expect(later.cooldownDivisor).toBeGreaterThan(first.cooldownDivisor);
+  it('shortens cooldowns by the enemy curve, on top of the score of the player', () => {
+    const last = e.bossFirst + 10 * e.bossEvery;
+    /** What is left without the share of the score. */
+    const byLevel = (level: number): number => {
+      const world = miniBossFight(level);
+      const [boss] = world.bosses;
+      if (boss === undefined) throw new Error('no big boss');
+      return boss.cooldownDivisor / (e.bossPaceByScore.start + e.bossPaceByScore.perScore * pilotScore(world));
+    };
+    expect(byLevel(e.bossFirst)).toBeCloseTo(e.bossCooldownDivisor);
+    const ratio = endlessScaling(cfg, e.bossFirst).cooldown / endlessScaling(cfg, last).cooldown;
+    expect(ratio).toBeGreaterThan(1);
+    expect(byLevel(last)).toBeCloseTo(e.bossCooldownDivisor * ratio);
   });
 });

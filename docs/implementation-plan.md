@@ -1342,15 +1342,20 @@ can do none of this and is not trained any more.
   formula, so a mini Meteor Commander costs up to 6.1 and the big one 4.8. All
   are rated by flights before they get a price. Done on 2026-12-29: 16 fights
   each with a plain ship and with one at level 4, by a pilot that reacts late,
-  against ships of a known price. The prices are in `data/lemnet.json`:
+  against ships of a known price. The prices are in `data/lemnet.json`.
+  Flown again on 2027-01-01 (v1.1.5), 60 fights each, because mini bosses had
+  stopped after two attacks. An Azure Bomb takes 17 % of a boss here. The Cosmic
+  Horror came out at 60.6 with an error of a sixth and costs 58, so that the
+  largest budget pays for it and a ship beside it; mini bosses above 60 are too
+  dangerous to be bought:
 
 | Boss              | Big one | Mini ones, by skill |
 | ----------------- | ------: | ------------------: |
-| Meteor Commander  |     5.9 |          3.0 to 8.1 |
-| Biohazard Titan   |    15.4 |          3.6 to 8.6 |
-| The Machine       |    17.7 |         4.0 to 14.4 |
-| Skull Reaper      |    24.5 |        14.4 to 29.7 |
-| Cosmic Horror     |    44.6 |         8.5 to 29.4 |
+| Meteor Commander  |    10.0 |         5.8 to 16.2 |
+| Biohazard Titan   |    12.4 |         1.9 to 23.6 |
+| The Machine       |    14.4 |         5.1 to 50.8 |
+| Skull Reaper      |    31.6 |        22.4 to 74.2 |
+| Cosmic Horror     |    58.0 |         4.8 to 63.7 |
 
 - **Strategies:**
 

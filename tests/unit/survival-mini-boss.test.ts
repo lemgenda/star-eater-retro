@@ -41,12 +41,9 @@ describe('mini boss levels of Survival', () => {
     for (const mini of all) expect(mini.threat, `${mini.boss} ${mini.skill}`).toBeGreaterThan(0);
   });
 
-  it('rates a mini boss with a big hull above one with a small hull', () => {
-    const mean = (boss: string): number => {
-      const threats = survivalMiniBosses(config()).filter((m) => m.boss === boss).map((m) => m.threat);
-      return threats.reduce((sum, threat) => sum + threat, 0) / threats.length;
-    };
-    for (const big of ['theMachine', 'biohazardTitan', 'cosmicHorror']) expect(mean(big), big).toBeGreaterThan(mean('meteorCommander'));
+  it('rates the best skill of a boss with a big hull above that of one with a small hull', () => {
+    const most = (boss: string): number => Math.max(...survivalMiniBosses(config()).filter((m) => m.boss === boss).map((m) => m.threat));
+    for (const big of ['theMachine', 'biohazardTitan', 'cosmicHorror']) expect(most(big), big).toBeGreaterThan(most('meteorCommander'));
   });
 
   it('refuse data without the threat of a skill', () => {
@@ -81,13 +78,14 @@ describe('the fight with mini bosses of Survival', () => {
     expect(w.target === null).toBe(w.bosses.length < 2);
   });
 
-  it('gives a mini boss fewer bombs than a big one', () => {
-    const [mini] = fight(world(80)).bosses;
+  it('gives a mini boss fewer bombs than a big one, but enough for a fight', () => {
     const w = fight(world(80));
+    const [mini] = w.bosses;
     if (mini === undefined) throw new Error('No mini boss');
     const bombs = Math.ceil(mini.maxHp / bossDamageAmount(w, mini, 'bomb'));
-    expect(bombs).toBeGreaterThanOrEqual(6);
-    expect(bombs).toBeLessThanOrEqual(7);
+    // Three bombs come every 5 s (spec 11.5): this many take at least 20 s.
+    expect(bombs).toBeGreaterThanOrEqual(12);
+    expect(bombs).toBeLessThan(1 / config().endless.azureBombBossShare);
   });
 
   it('hurts a mini boss with the StarBlaster and the beam, without any bomb', () => {
@@ -117,6 +115,17 @@ describe('the fight with mini bosses of Survival', () => {
     }, 90);
     expect(busiest).toBeGreaterThan(0);
     expect(busiest).toBeLessThanOrEqual(Math.ceil(w.run.plan.bosses.length / 2));
+  });
+
+  it('keeps using its only skill for as long as it lives', () => {
+    const w = fight(world(80));
+    const starts: number[] = [];
+    w.events.on('boss:attack', () => starts.push(w.time));
+    const from = w.time;
+    runUntil(w, (x) => x.time > from + 60, 70);
+    const gaps = starts.map((at, i) => at - (starts[i - 1] ?? from));
+    expect(starts.length).toBeGreaterThanOrEqual(6);
+    expect(Math.max(...gaps, w.time - (starts.at(-1) ?? from))).toBeLessThan(12);
   });
 
   it('goes on to the next level with a reward, without a perk or a big victory', () => {

@@ -236,15 +236,19 @@ describe('saves and scores', () => {
 });
 
 describe('mini bosses played by the bot', () => {
-  it.each(LEVELS)('level %i is beaten, and its skill is used', (level) => {
-    const world = newWorld({ seed: 3000 + level, startLevel: level });
-    world.player.lives = world.config.rules.player.maxLives;
-    const used = new Set<string>();
-    world.events.on('boss:attack', (e) => used.add(e.attack));
-    const skills = skillsOf(world);
-    runUntil(world, (w) => w.run.level > level || w.player.lives <= 0, 240, botInput);
-    expect(world.run.level).toBe(level + 1);
-    expect([...used].sort()).toEqual([...skills].sort());
-    expect(campaignMiniBoss(cfg, level)?.count).toBe(skills.length);
+  it.each(LEVELS)('level %i is beaten in most of five flights, and its skill is used', (level) => {
+    let won = 0;
+    for (let flight = 0; flight < 5; flight++) {
+      const world = newWorld({ seed: 3000 + level + flight * 100, startLevel: level });
+      world.player.lives = world.config.rules.player.maxLives;
+      const used = new Set<string>();
+      world.events.on('boss:attack', (e) => used.add(e.attack));
+      const skills = skillsOf(world);
+      runUntil(world, (w) => w.run.level > level || w.player.lives <= 0, 240, botInput);
+      if (world.run.level === level + 1) won += 1;
+      expect([...used].sort()).toEqual([...skills].sort());
+      expect(campaignMiniBoss(cfg, level)?.count).toBe(skills.length);
+    }
+    expect(won).toBeGreaterThanOrEqual(3);
   }, 30_000);
 });

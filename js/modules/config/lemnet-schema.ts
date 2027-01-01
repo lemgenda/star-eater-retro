@@ -27,6 +27,8 @@ export const lemnetFileSchema = z.object({
   /** Counted in the price of one ship: `start` of them in round 1, `perRound` more each round, up to a price of `most`. */
   budget: z.object({ unit: enemyTypeIdSchema, start: positive, perRound: positive, most: positive }),
   /** What a boss costs, and a mini boss with one of its skills: from test flights against ships of a known price. */
+  /** The share of a boss's hull an Azure Bomb removes; the prices were measured with it. */
+  bombShare: positive.max(1),
   bossPrices: z.record(bossIdSchema, z.object({ whole: positive, skills: z.partialRecord(bossAttackIdSchema, positive) })),
   /** Seconds the card of the strategy and the card of the result stay; nobody fights meanwhile. */
   cards: z.object({ before: positive, after: positive }),
