@@ -131,3 +131,39 @@ describe('a purchase by the model', () => {
     }
   });
 });
+
+describe('the report of the rounds', () => {
+  it('names every finished round when the fixed rules play both sides', () => {
+    const { info } = new AdmiralRun(c, { seed: 901, buyer: 'rules', commander: 'rules', round: 10, rounds: 4, ship: 4 }).observe();
+    expect(info.rounds.map(({ round }) => round)).toEqual([10, 11, 12, 13].slice(0, info.rounds.length));
+    expect(info.rounds.at(-1)?.round).toBe(info.round);
+    expect(info.rounds.at(-1)?.won).toBe(info.playerLost);
+    expect(info.rounds.slice(0, -1).every(({ won }) => !won)).toBe(true);
+    for (const { damage, budget, spent, strategy } of info.rounds) {
+      expect(damage).toBeGreaterThanOrEqual(0);
+      expect(spent).toBeLessThanOrEqual(budget + 1e-9);
+      expect(strategy).not.toBeNull();
+    }
+  }, 20_000);
+
+  it('pays the buyer for a round with bosses that the player wins', () => {
+    const run = new AdmiralRun(c, { seed: 2, commander: 'rules', round: 20, rounds: 1, ship: 4 });
+    run.step({ choice: 6 });
+    const firstBoss = run.observe().buyer?.mask.findIndex((yes, good) => yes === 1 && good >= 16) ?? -1;
+    run.step({ choice: firstBoss });
+    const last = run.observe().buyer?.mask.length;
+    const end = run.observe().turn === 'buyer' && last !== undefined ? run.step({ choice: last - 1 }) : run.observe();
+    expect(end.info).toMatchObject({ strategy: 'flagship', playerLost: false });
+    expect(end.truncated).toBe(true);
+    expect(end.info.rounds).toHaveLength(1);
+    expect(end.info.damage).toBeGreaterThan(0);
+    expect(end.rewards.buyer).toBeGreaterThan(0);
+  }, 20_000);
+
+  it('counts a round in which the player took no damage', () => {
+    const runs = [1, 2, 3].map((seed) => new AdmiralRun(c, { seed, buyer: 'rules', commander: 'rules', round: 1, rounds: 3, ship: 6 }).observe().info);
+    for (const { round, rounds } of runs) expect(rounds).toHaveLength(round);
+    const reports = runs.flatMap(({ rounds }) => rounds);
+    expect(reports.some(({ damage }) => damage === 0)).toBe(true);
+  }, 20_000);
+});

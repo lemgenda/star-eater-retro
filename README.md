@@ -40,6 +40,35 @@ is optional (Gamepad API).
 
 ## Changelog
 
+### [v1.1.4] - 2027-01-01
+
+#### Features & Architecture (v1.1.4)
+
+- **[FEAT] Build: The Admiral's Training Reports Every Finished Round**
+  (`tooling/admiral-run.ts`)
+  - **Mechanism**: `info.rounds` lists for each round that is over its number,
+    strategy, damage, budget, price and winner. `info.damage` holds the last
+    round alone, so a model and the fixed rules could not be measured over the
+    same rounds.
+  - **Control Planes**: `scripts/training-bridge.ts`, role `lemnet`.
+  - **Invariants & Config**: one entry a round; a fight broken off after 180
+    seconds is listed too. Described in `docs/training-bridge.md`.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v1.1.4)
+
+- **[PATHOLOGY-NEW] No Pay for a Boss Round the Player Won**
+  (`tooling/admiral-run.ts`)
+  - **Symptom / Recognition**: of three runs of three rounds by the fixed rules,
+    each left out one round from the new report.
+  - **Root Cause**: the training listened to `level:cleared`, but a round with
+    bosses ends with `boss:defeated`. The buyer got nothing for the damage its
+    bosses did, and an episode whose last round had bosses went on.
+  - **Remediation**: `onLevelWon` (`js/modules/progression/level-end.ts`), which
+    the game itself uses, covers both ends.
+  - **Verification**: `tests/unit/admiral-run.test.ts`, "pays the buyer for a
+    round with bosses that the player wins".
+
 ### [v1.1.3] - 2027-01-01
 
 #### Features & Architecture (v1.1.3)
