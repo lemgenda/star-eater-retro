@@ -84,7 +84,7 @@ questions about a file:
   `docs/tracking/completion-report.md`.
 
 The register covers the files it audited, not every file of a style folder: the
-37 pictures moved into the Modern and Retro folders in v1.0.1 keep source and
+37 pictures moved into the Modern and Retro folders in v1.1.1 keep source and
 licence in the manifest alone. It contains exactly 520 records: 33 badge SVGs, 292
 Futuristic files, 152 Modern files (110 SVG, 42 WebP), 18 Retro space objects
 and 25 films. It records a SHA-256 for each file and the exact evidence limits.

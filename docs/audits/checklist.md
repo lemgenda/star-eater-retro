@@ -8,7 +8,7 @@ commit as in its report.
 
 This list is the only place that says what is done and what is open. A test
 compares its boxes with those of the reports. "Full checks" are all gates
-together; they last ran on v1.0.2.
+together; they last ran on v1.1.2.
 
 | Stage      | Report                                | State              |
 | ---------- | ------------------------------------- | ------------------ |
@@ -23,7 +23,7 @@ together; they last ran on v1.0.2.
 
 - [x] Full checks and one pull request for all audit changes
 - [x] Time per frame (S1): 60 frames a second in every scene measured
-- [x] Browser gate (C7), v1.0.2
+- [x] Browser gate (C7), v1.1.2
 - [ ] Workbench page (C10)
 - [x] Rest of the looks (S2)
 - [x] Owner: listened on the live site
@@ -72,7 +72,7 @@ Found:
   - [x] Numbers of the beam and the extra guns were copies
 - [ ] **C10.** About 1,150 lines of script inside the workbench page, read by no
       check; four parts moved into modules in v0.128.16, five in v0.128.19, the
-      fight in v1.0.3. Next: the picture library, the painter of the ship
+      fight in v1.1.3. Next: the picture library, the painter of the ship
 - [x] **C11.** "Mini-boss" meant the big Survival bosses, in the code, the HUD,
       the perk window and the manual
 - [x] **Q1.** F8 recorded for every player; now only on the development server

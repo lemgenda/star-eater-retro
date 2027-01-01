@@ -172,6 +172,8 @@ export const stringsEn = {
   'item.purpleStar.text': 'Sends out a shock wave',
   'item.redRocket': 'Red Rocket',
   'item.redRocket.text': 'One more life',
+  'item.santaLife': 'Santa Life',
+  'item.santaLife.text': 'One more Santa life',
   'item.azureBomb': 'Azure Bomb',
   'item.azureBomb.text': 'Damages the boss',
   'item.saveToken': 'Save Token',

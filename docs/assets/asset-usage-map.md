@@ -11,7 +11,7 @@ this document describes how those files are loaded, selected and drawn.
 - **Inventory:** 56 files in `assets/images/styles/modern/`: `bosses/`,
   `enemies/`, `collectables/collectable-*`, `collectables/solid/`,
   `projectiles/projectile-*` and `ships/player-*`. They are the shared logical
-  sprite set. Until v1.0.1 they lay in `assets/images/design/`, from the time
+  sprite set. Until v1.1.1 they lay in `assets/images/design/`, from the time
   before the styles, with an older drawing of 25 collectables beside them.
 - **Registry:** `js/modules/render/asset-registry.ts` eagerly registers the
   base SVG URLs and registers style-specific files through separate Vite

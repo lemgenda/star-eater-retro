@@ -162,16 +162,19 @@ describe('fair play', () => {
     expect((await trimmed(run, { presents: 1000 })).presents).toBe(12);
   });
 
-  it('lets lives grow no faster than Red Rockets come, and fall at any time', async () => {
+  it('lets lives grow no faster than Red Rockets and Santa Lives come, and fall at any time', async () => {
     await player();
     const run = await start();
     expect((await trimmed(run, { lives: 9 })).lives).toBe(4);
     expect((await trimmed(run, { lives: 9 })).lives).toBe(4);
     expect((await send(run, { lives: 1 })).lives).toBe(1);
     expect((await trimmed(run, { lives: 3 })).lives).toBe(1);
-    h.deps.clock += 351_000;
+    // One life in 350 s and one in 450 s: together one every 197 s.
+    h.deps.clock += 196_000;
+    expect((await trimmed(run, { lives: 2 })).lives).toBe(1);
+    h.deps.clock += 2_000;
     expect((await trimmed(run, { lives: 3 })).lives).toBe(2);
-    h.deps.clock += 351_000;
+    h.deps.clock += 197_000;
     expect((await send(run, { lives: 3 })).lives).toBe(3);
   });
 

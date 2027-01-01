@@ -345,6 +345,7 @@ export const COLLECTABLE_KINDS = [
   'blueStar',
   'purpleStar',
   'redRocket',
+  'santaLife',
   'azureBomb',
   'starBlaster',
   'bullet',
@@ -373,7 +374,7 @@ export const COLLECTABLE_KINDS = [
 export const collectableKindSchema = z.enum(COLLECTABLE_KINDS);
 
 /** Kinds rolled by the timed spawn table on normal levels. */
-export const SPAWN_TABLE_KINDS = ['greenStar', 'blueStar', 'redRocket', 'bullet', 'ammoStorage'] as const;
+export const SPAWN_TABLE_KINDS = ['greenStar', 'blueStar', 'redRocket', 'bullet', 'ammoStorage', 'santaLife'] as const;
 
 /** A campaign spawn table item: its cooldown and recovery come from its rarity. */
 const spawnTableItem = z.object({
@@ -403,6 +404,7 @@ const spawnTableSchema = z.object({
     greenStar: spawnTableItem,
     blueStar: spawnTableItem,
     redRocket: spawnTableItem,
+    santaLife: spawnTableItem,
     bullet: spawnTableItem,
     ammoStorage: spawnTableItem,
   }),
@@ -482,6 +484,7 @@ export const gameFileSchema = z.object({
       blueStar: collectableDef,
       purpleStar: collectableDef,
       redRocket: collectableDef,
+      santaLife: collectableDef,
       azureBomb: collectableDef,
       starBlaster: collectableDef,
       bullet: amountCollectableDef,
