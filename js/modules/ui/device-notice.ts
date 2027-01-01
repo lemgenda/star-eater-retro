@@ -7,6 +7,4 @@ import { onSafariEngine } from '../core/safari-engine.ts';
 export const isUntested = (browser: Pick<Navigator, 'vendor'>): boolean => onSafariEngine(browser);
 
 /** Disabled so iPhone/iPad/Safari testers are never blocked. */
-export function askOnUntestedDevice(_browser: Pick<Navigator, 'vendor'>, _storage: () => Storage): Promise<void> | null {
-  return null;
-}
+export const askOnUntestedDevice: (browser: Pick<Navigator, 'vendor'>, storage: () => Storage) => Promise<void> | null = () => null;
