@@ -1427,12 +1427,20 @@ waits for.
 Read from the files of the trainer; no training of a game model was running.
 Results: `docs/tracking/ai-baseline-results.md`.
 
-- **Admiral.** Its first training, 200 epochs, ended on 2026-12-31. On seeds it
-  had not seen it beats the test pilot in 54 % of the runs, the fixed rules in
-  38 %, and the runs end earlier (round 27.4 against 28.2). It takes less off
-  the player in a round (0.15 against 0.22), which the readiness plan wants
-  higher. How many of the seven strategies it uses, and whether it gives invalid
-  orders, was not measured.
+- **Admiral.** Its first training, 200 epochs, ended on 2026-12-31. In 50 runs
+  it beat the test pilot in 54 %, the fixed rules in 38 %; with so few runs that
+  may still be chance. The two values for damage per round cannot be compared:
+  for the fixed rules the trainer counts only the last round, for the model
+  every round with damage.
+- **Why it learned little** (code of the trainer, read on 2027-01-01). In the
+  joint stages, 155 of 200 epochs, the buyer gets no reward for any round but
+  the last. The stages and the learning rate follow the best of four runs, so
+  the last stage began at epoch 10 and the rate was at its lowest in 163 epochs.
+  The stored best model is chosen by four runs as well.
+- **Campaign, levels 1 to 15.** Six runs of 750,000 steps ended on 2026-12-30.
+  Star levels cleared in tests rose from 18 % to between 24 and 43 %, mini
+  bosses beaten from 30 % to between 55 and 88 %. The big boss of level 15 is
+  beaten in 0 to 10 %.
 - **Wingmen.** Pirate 18.24 against 18.19 of the fixed rules (median reward).
   Berserker and Sentinel lie at 17.2 to 17.3. All were measured by reward, not
   yet by the measures of the readiness plan.
@@ -1447,8 +1455,9 @@ Results: `docs/tracking/ai-baseline-results.md`.
 ### 11.3 Order
 
 1. C10 in small steps, each with the whole browser gate.
-2. The trainer measures the Admiral by all five measures and trains Berserker
-   and Sentinel again.
+2. The trainer repairs the reward, the stages and the measuring of the Admiral,
+   trains it again and tests it by all five measures; Berserker and Sentinel
+   again.
 3. The first model that passes brings the runtime into the game.
 4. LemNet opens with its board, statistics and saves, as decided on 2026-12-31
    (`docs/architecture/lemnet-rollout-plan.md`).

@@ -16,8 +16,10 @@ checkpoint:
 | Strategy diversity   | Unknown  | Unknown | Uses all 7       |
 | Invalid orders       | 0        | Unknown | 0                |
 
-Measured by the trainer on 2026-12-31 over 50 runs on seeds it had not trained
-on. Damage per round does not pass yet; the last two rows were not measured.
+Measured by the trainer on 2026-12-31 over 50 runs for each side. The two values
+for damage cannot be compared: the baseline counts only the last round of a run,
+the other every round with damage. Measure both again over all rounds. The last
+two rows were not measured.
 
 ## 2. Public-Release Decisions (Owner, 2026-12-31)
 
