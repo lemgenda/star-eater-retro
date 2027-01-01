@@ -1,8 +1,8 @@
 /**
  * Art per presentation style, keyed by logical asset id (spec 20.1).
  *
- * Today's sprites (`assets/images/design/*.svg`) are the vector base art
- * every style can fall back to. Futuristic registers its own approved sprite
+ * The vector objects of Modern (`assets/images/styles/modern/`) are the base
+ * art every style can fall back to. Futuristic registers its own approved sprite
  * files, loaded with the style, and Modern its vector icons of projectiles and
  * collectables. Neither Retro nor Modern registers a raster sprite pack: Retro
  * draws its objects on the pixel grid. Any missing style asset falls back per
@@ -56,7 +56,12 @@ export class AssetRegistry {
 
 /** The game's registry: base art eagerly, a style's own art when the style loads. */
 export const assetRegistry = new AssetRegistry(
-  import.meta.glob<string>('../../../assets/images/design/*.svg', { query: '?url', import: 'default', eager: true }),
+  import.meta.glob<string>([
+    '../../../assets/images/styles/modern/{bosses,enemies}/*.svg',
+    '../../../assets/images/styles/modern/collectables/{,solid/}collectable-*.svg',
+    '../../../assets/images/styles/modern/projectiles/projectile-*.svg',
+    '../../../assets/images/styles/modern/ships/player-*.svg',
+  ], { query: '?url', import: 'default', eager: true }),
   {
     modern: async () => (await import('./modern-sprites.ts')).MODERN_SPRITES,
     futuristic: async () => (await import('./futuristic-sprites.ts')).FUTURISTIC_SPRITES,

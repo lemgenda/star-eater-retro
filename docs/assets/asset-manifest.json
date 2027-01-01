@@ -1,7 +1,7 @@
 {
   "$schema": "tooling/asset-manifest.ts",
   "version": 1,
-  "generated": "2026-12-29",
+  "generated": "2027-01-01",
   "assets": [
     {
       "id": "audio.silence",
@@ -2598,7 +2598,7 @@
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "keep",
-      "notes": "Byte-identical to assets/images/design/collectable-gold-star.svg. Both are loaded: this one by index.html, the other as a sprite."
+      "notes": "The gold star of the top scores, loaded by index.html."
     },
     {
       "id": "images.icon-512",
@@ -2746,9 +2746,9 @@
       "notes": "The origin of the logo is not recorded; see asset-licensing.md."
     },
     {
-      "id": "images.boss-biohazard-titan",
-      "name": "boss biohazard titan",
-      "path": "assets/images/design/boss-biohazard-titan.svg",
+      "id": "images.styles.modern.bosses.boss-biohazard-titan",
+      "name": "boss-biohazard-titan",
+      "path": "assets/images/styles/modern/bosses/boss-biohazard-titan.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "bosses",
@@ -2789,9 +2789,9 @@
       "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged."
     },
     {
-      "id": "images.boss-cosmic-horror",
-      "name": "boss cosmic horror",
-      "path": "assets/images/design/boss-cosmic-horror.svg",
+      "id": "images.styles.modern.bosses.boss-cosmic-horror",
+      "name": "boss-cosmic-horror",
+      "path": "assets/images/styles/modern/bosses/boss-cosmic-horror.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "bosses",
@@ -2832,9 +2832,9 @@
       "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged."
     },
     {
-      "id": "images.boss-meteor-commander",
-      "name": "boss meteor commander",
-      "path": "assets/images/design/boss-meteor-commander.svg",
+      "id": "images.styles.modern.bosses.boss-meteor-commander",
+      "name": "boss-meteor-commander",
+      "path": "assets/images/styles/modern/bosses/boss-meteor-commander.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "bosses",
@@ -2875,9 +2875,9 @@
       "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged."
     },
     {
-      "id": "images.boss-skull-reaper",
-      "name": "boss skull reaper",
-      "path": "assets/images/design/boss-skull-reaper.svg",
+      "id": "images.styles.modern.bosses.boss-skull-reaper",
+      "name": "boss-skull-reaper",
+      "path": "assets/images/styles/modern/bosses/boss-skull-reaper.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "bosses",
@@ -2918,9 +2918,9 @@
       "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged."
     },
     {
-      "id": "images.boss-the-machine",
-      "name": "boss the machine",
-      "path": "assets/images/design/boss-the-machine.svg",
+      "id": "images.styles.modern.bosses.boss-the-machine",
+      "name": "boss-the-machine",
+      "path": "assets/images/styles/modern/bosses/boss-the-machine.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "bosses",
@@ -2961,349 +2961,9 @@
       "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged."
     },
     {
-      "id": "images.collectable-alien-laser",
-      "name": "collectable alien laser",
-      "path": "assets/images/design/collectable-alien-laser.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "alien-laser",
-      "description": "Collectable sprite: alien laser",
-      "dimensions": {
-        "width": 640,
-        "height": 640,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 283,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Created in this repository (vector)",
-      "license": "project-owned",
-      "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/game.json",
-        "js/modules/render/sprite-cache.ts"
-      ],
-      "gameModes": [
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "collectable",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Single-colour vector drawn for this project, tinted at run time."
-    },
-    {
-      "id": "images.collectable-ammo-storage",
-      "name": "collectable ammo storage",
-      "path": "assets/images/design/collectable-ammo-storage.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "ammo-storage",
-      "description": "Collectable sprite: ammo storage",
-      "dimensions": {
-        "width": 640,
-        "height": 640,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 384,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Created in this repository (vector)",
-      "license": "project-owned",
-      "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/game.json",
-        "js/modules/render/sprite-cache.ts"
-      ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "collectable",
-      "progressionDependency": "StarBlaster unlocked",
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Single-colour vector drawn for this project, tinted at run time."
-    },
-    {
-      "id": "images.collectable-armour-plate",
-      "name": "collectable armour plate",
-      "path": "assets/images/design/collectable-armour-plate.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "armour-plate",
-      "description": "Collectable sprite: armour plate",
-      "dimensions": {
-        "width": 640,
-        "height": 640,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 262,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Created in this repository (vector)",
-      "license": "project-owned",
-      "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/game.json",
-        "js/modules/render/sprite-cache.ts"
-      ],
-      "gameModes": [
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "collectable",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Single-colour vector drawn for this project, tinted at run time."
-    },
-    {
-      "id": "images.collectable-azure-bomb",
-      "name": "collectable azure bomb",
-      "path": "assets/images/design/collectable-azure-bomb.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "azure-bomb",
-      "description": "Collectable sprite: azure bomb",
-      "dimensions": {
-        "width": 640,
-        "height": 640,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 1026,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Font Awesome Free 7.1.0",
-      "license": "CC-BY-4.0",
-      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/game.json",
-        "js/modules/render/sprite-cache.ts"
-      ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "collectable",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "adapt",
-      "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time."
-    },
-    {
-      "id": "images.collectable-battery-bank",
-      "name": "collectable battery bank",
-      "path": "assets/images/design/collectable-battery-bank.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "battery-bank",
-      "description": "Collectable sprite: battery bank",
-      "dimensions": {
-        "width": 640,
-        "height": 640,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 280,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Created in this repository (vector)",
-      "license": "project-owned",
-      "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/game.json",
-        "js/modules/render/sprite-cache.ts"
-      ],
-      "gameModes": [
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "collectable",
-      "progressionDependency": "Nose Beam (energy cell capacity above 0)",
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Single-colour vector drawn for this project, tinted at run time."
-    },
-    {
-      "id": "images.collectable-battery-pack",
-      "name": "collectable battery pack",
-      "path": "assets/images/design/collectable-battery-pack.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "battery-pack",
-      "description": "Collectable sprite: battery pack",
-      "dimensions": {
-        "width": 640,
-        "height": 640,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 256,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Created in this repository (vector)",
-      "license": "project-owned",
-      "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/game.json",
-        "js/modules/render/sprite-cache.ts"
-      ],
-      "gameModes": [
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "collectable",
-      "progressionDependency": "Nose Beam (energy cell capacity above 0)",
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Single-colour vector drawn for this project, tinted at run time."
-    },
-    {
-      "id": "images.design.collectable-berserker-support",
-      "name": "collectable berserker support",
-      "path": "assets/images/design/collectable-berserker-support.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "berserker-support",
-      "description": "Collectable sprite: Berserker support",
-      "dimensions": {
-        "width": 512,
-        "height": 512,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 1222,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Iconify icon game-icons:battle-axe (Game Icons, by Lorc), downloaded from the Iconify API on 2026-12-29. See asset-provenance.json.",
-      "license": "CC-BY-3.0",
-      "attribution": "Icon battle-axe by Lorc, game-icons.net, CC BY 3.0",
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/game.json",
-        "js/modules/render/sprite-cache.ts"
-      ],
-      "gameModes": [
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "collectable",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "The owner chose the icon on 2026-12-29. Geometry unchanged. Same file as in Modern; tinted at run time."
-    },
-    {
-      "id": "images.collectable-blue-star",
-      "name": "collectable blue star",
-      "path": "assets/images/design/collectable-blue-star.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "blue-star",
-      "description": "Collectable sprite: blue star",
-      "dimensions": {
-        "width": 640,
-        "height": 640,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 696,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Font Awesome Free 7.1.0",
-      "license": "CC-BY-4.0",
-      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/game.json",
-        "data/sounds.json",
-        "js/modules/render/sprite-cache.ts"
-      ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "collectable",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "adapt",
-      "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time."
-    },
-    {
-      "id": "images.collectable-bullet-pack",
-      "name": "collectable bullet pack",
-      "path": "assets/images/design/collectable-bullet-pack.svg",
+      "id": "images.styles.modern.collectables.collectable-bullet-pack",
+      "name": "collectable-bullet-pack",
+      "path": "assets/images/styles/modern/collectables/collectable-bullet-pack.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "collectibles",
@@ -3343,9 +3003,9 @@
       "notes": "Single-colour vector drawn for this project, tinted at run time."
     },
     {
-      "id": "images.collectable-bullet",
-      "name": "collectable bullet",
-      "path": "assets/images/design/collectable-bullet.svg",
+      "id": "images.styles.modern.collectables.collectable-bullet",
+      "name": "collectable-bullet",
+      "path": "assets/images/styles/modern/collectables/collectable-bullet.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "collectibles",
@@ -3386,56 +3046,14 @@
       "notes": "Single-colour vector drawn for this project, tinted at run time."
     },
     {
-      "id": "images.collectable-engine-parts",
-      "name": "collectable engine parts",
-      "path": "assets/images/design/collectable-engine-parts.svg",
+      "id": "images.branding.hud-player-freeze",
+      "name": "hud-player-freeze",
+      "path": "assets/images/branding/hud-player-freeze.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "engine-parts",
-      "description": "Collectable sprite: engine parts",
-      "dimensions": {
-        "width": 640,
-        "height": 640,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 333,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Created in this repository (vector)",
-      "license": "project-owned",
-      "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/game.json",
-        "js/modules/render/sprite-cache.ts"
-      ],
-      "gameModes": [
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "collectable",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Single-colour vector drawn for this project, tinted at run time."
-    },
-    {
-      "id": "images.collectable-gold-star",
-      "name": "collectable gold star",
-      "path": "assets/images/design/collectable-gold-star.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "gold-star",
-      "description": "Collectable sprite: gold star",
+      "category": "hud-and-gameplay-ui",
+      "subcategory": "top-star",
+      "description": "HUD icon of the freeze (green star), shared by Retro and Modern",
       "dimensions": {
         "width": 640,
         "height": 640,
@@ -3453,72 +3071,28 @@
       "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
       "usageStatus": "active",
       "usageReferences": [
-        "data/game.json",
-        "data/sounds.json",
-        "js/modules/render/sprite-cache.ts"
+        "index.html",
+        "js/modules/ui/modern-hud-icons.ts"
       ],
       "gameModes": [
         "campaign",
         "endless"
       ],
       "visualStyles": [
+        "retro",
         "modern"
       ],
-      "layer": "collectable",
+      "layer": "hud",
       "progressionDependency": null,
       "customizationDependency": null,
       "animationState": "static",
       "replacementStatus": "adapt",
-      "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time."
+      "notes": "Single-colour Font Awesome icon in its own colour."
     },
     {
-      "id": "images.collectable-green-star",
-      "name": "collectable green star",
-      "path": "assets/images/design/collectable-green-star.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "green-star",
-      "description": "Collectable sprite: green star",
-      "dimensions": {
-        "width": 640,
-        "height": 640,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 696,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Font Awesome Free 7.1.0",
-      "license": "CC-BY-4.0",
-      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/game.json",
-        "data/sounds.json",
-        "js/modules/render/sprite-cache.ts"
-      ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "collectable",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "adapt",
-      "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time."
-    },
-    {
-      "id": "images.collectable-hull-plate",
-      "name": "collectable hull plate",
-      "path": "assets/images/design/collectable-hull-plate.svg",
+      "id": "images.styles.modern.collectables.collectable-hull-plate",
+      "name": "collectable-hull-plate",
+      "path": "assets/images/styles/modern/collectables/collectable-hull-plate.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "collectibles",
@@ -3558,644 +3132,9 @@
       "notes": "Single-colour vector drawn for this project, tinted at run time."
     },
     {
-      "id": "images.collectable-load-token",
-      "name": "collectable load token",
-      "path": "assets/images/design/collectable-load-token.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "load-token",
-      "description": "Collectable sprite: load token",
-      "dimensions": {
-        "width": 576,
-        "height": 512,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 451,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Created in this repository (vector)",
-      "license": "project-owned",
-      "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/game.json",
-        "js/modules/render/sprite-cache.ts"
-      ],
-      "gameModes": [
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "collectable",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Single-colour vector drawn for this project, tinted at run time."
-    },
-    {
-      "id": "images.collectable-nick-changer-token",
-      "name": "collectable nick changer token",
-      "path": "assets/images/design/collectable-nick-changer-token.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "nickname-token",
-      "description": "Collectable sprite: nickname token",
-      "dimensions": {
-        "width": 640,
-        "height": 512,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 567,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Iconify icon fa6-solid:user-pen (Font Awesome 6 Solid). See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/game.json",
-        "js/modules/render/sprite-cache.ts"
-      ],
-      "gameModes": [
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "collectable",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "needs-licence",
-      "notes": "Single-colour icon, tinted at run time. The collection states CC BY 4.0; see asset-provenance.json."
-    },
-    {
-      "id": "images.design.collectable-pilot-token",
-      "name": "collectable pilot token",
-      "path": "assets/images/design/collectable-pilot-token.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "pilot-token",
-      "description": "Collectable sprite: Pilot Change Token",
-      "dimensions": {
-        "width": 100,
-        "height": 100,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 685,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Drawn in this project on 2026-12-27.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/game.json",
-        "js/modules/render/sprite-cache.ts"
-      ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "collectable",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "needs-licence",
-      "notes": "A helmet between two circling arrows, drawn for this project; tinted at run time. No licence is recorded for the original work of this project."
-    },
-    {
-      "id": "images.design.collectable-pirate-support",
-      "name": "collectable pirate support",
-      "path": "assets/images/design/collectable-pirate-support.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "pirate-support",
-      "description": "Collectable sprite: Pirate support",
-      "dimensions": {
-        "width": 512,
-        "height": 512,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 1836,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Iconify icon game-icons:pirate-skull (Game Icons, by Lorc), downloaded from the Iconify API on 2026-12-29. See asset-provenance.json.",
-      "license": "CC-BY-3.0",
-      "attribution": "Icon pirate-skull by Lorc, game-icons.net, CC BY 3.0",
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/game.json",
-        "js/modules/render/sprite-cache.ts"
-      ],
-      "gameModes": [
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "collectable",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "The owner chose the icon on 2026-12-29. Geometry unchanged. Same file as in Modern; tinted at run time."
-    },
-    {
-      "id": "images.collectable-present",
-      "name": "collectable present",
-      "path": "assets/images/design/collectable-present.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "present",
-      "description": "Collectable sprite: present",
-      "dimensions": {
-        "width": 1024,
-        "height": 1024,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 600,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Iconify icon ant-design:gift-filled (Ant Design Icons). See asset-provenance.json.",
-      "license": null,
-      "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/game.json",
-        "js/modules/render/sprite-cache.ts"
-      ],
-      "gameModes": [
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "collectable",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "needs-licence",
-      "notes": "Lid, bow and box coloured separately; geometry unchanged. The collection states MIT; see asset-provenance.json."
-    },
-    {
-      "id": "images.collectable-purple-star",
-      "name": "collectable purple star",
-      "path": "assets/images/design/collectable-purple-star.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "purple-star",
-      "description": "Collectable sprite: purple star",
-      "dimensions": {
-        "width": 640,
-        "height": 640,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 696,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Font Awesome Free 7.1.0",
-      "license": "CC-BY-4.0",
-      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/game.json",
-        "data/sounds.json",
-        "js/modules/render/sprite-cache.ts"
-      ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "collectable",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "adapt",
-      "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time."
-    },
-    {
-      "id": "images.collectable-red-rocket",
-      "name": "collectable red rocket",
-      "path": "assets/images/design/collectable-red-rocket.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "red-rocket",
-      "description": "Collectable sprite: red rocket",
-      "dimensions": {
-        "width": 640,
-        "height": 640,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 960,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Font Awesome Free 7.1.0",
-      "license": "CC-BY-4.0",
-      "attribution": "Font Awesome Free by Fonticons, Inc. (credited in legal.html and legal-hr.html)",
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/game.json",
-        "js/modules/render/sprite-cache.ts"
-      ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "collectable",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "adapt",
-      "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time."
-    },
-    {
-      "id": "images.collectable-save-token",
-      "name": "collectable save token",
-      "path": "assets/images/design/collectable-save-token.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "save-token",
-      "description": "Collectable sprite: save token",
-      "dimensions": {
-        "width": 448,
-        "height": 512,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 402,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Created in this repository (vector)",
-      "license": "project-owned",
-      "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/game.json",
-        "js/modules/render/sprite-cache.ts"
-      ],
-      "gameModes": [
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "collectable",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Single-colour vector drawn for this project, tinted at run time."
-    },
-    {
-      "id": "images.design.collectable-sentinel-support",
-      "name": "collectable sentinel support",
-      "path": "assets/images/design/collectable-sentinel-support.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "sentinel-support",
-      "description": "Collectable sprite: Sentinel support",
-      "dimensions": {
-        "width": 512,
-        "height": 512,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 1252,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Iconify icon game-icons:winged-shield (Game Icons, by Lorc), downloaded from the Iconify API on 2026-12-29. See asset-provenance.json.",
-      "license": "CC-BY-3.0",
-      "attribution": "Icon winged-shield by Lorc, game-icons.net, CC BY 3.0; core of the shield filled",
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/game.json",
-        "js/modules/render/sprite-cache.ts"
-      ],
-      "gameModes": [
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "collectable",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "The owner chose the icon on 2026-12-29. The core of the shield is filled with a second path. Same file as in Modern; tinted at run time."
-    },
-    {
-      "id": "images.collectable-shield-generator",
-      "name": "collectable shield generator",
-      "path": "assets/images/design/collectable-shield-generator.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "shield-generator",
-      "description": "Collectable sprite: shield generator",
-      "dimensions": {
-        "width": 640,
-        "height": 640,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 332,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Created in this repository (vector)",
-      "license": "project-owned",
-      "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/game.json",
-        "js/modules/render/sprite-cache.ts"
-      ],
-      "gameModes": [
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "collectable",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Single-colour vector drawn for this project, tinted at run time."
-    },
-    {
-      "id": "images.collectable-shield-upgrade",
-      "name": "collectable shield upgrade",
-      "path": "assets/images/design/collectable-shield-upgrade.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "shield-upgrade",
-      "description": "Collectable sprite: shield upgrade",
-      "dimensions": {
-        "width": 640,
-        "height": 640,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 210,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Created in this repository (vector)",
-      "license": "project-owned",
-      "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/game.json",
-        "js/modules/render/sprite-cache.ts"
-      ],
-      "gameModes": [
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "collectable",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Single-colour vector drawn for this project, tinted at run time."
-    },
-    {
-      "id": "images.collectable-star-blaster",
-      "name": "collectable star blaster",
-      "path": "assets/images/design/collectable-star-blaster.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "star-blaster",
-      "description": "Collectable sprite: star blaster",
-      "dimensions": {
-        "width": 640,
-        "height": 640,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 366,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Created in this repository (vector)",
-      "license": "project-owned",
-      "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/game.json",
-        "js/modules/render/sprite-cache.ts"
-      ],
-      "gameModes": [
-        "campaign",
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "collectable",
-      "progressionDependency": "StarBlaster unlock (campaign levels 61 to 74; Endless start kit)",
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Single-colour vector drawn for this project, tinted at run time."
-    },
-    {
-      "id": "images.collectable-star-energy",
-      "name": "collectable star energy",
-      "path": "assets/images/design/collectable-star-energy.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "star-energy",
-      "description": "Collectable sprite: star energy",
-      "dimensions": {
-        "width": 640,
-        "height": 640,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 263,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Created in this repository (vector)",
-      "license": "project-owned",
-      "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/game.json",
-        "js/modules/render/sprite-cache.ts"
-      ],
-      "gameModes": [
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "collectable",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Single-colour vector drawn for this project, tinted at run time."
-    },
-    {
-      "id": "images.collectable-structural-element",
-      "name": "collectable structural element",
-      "path": "assets/images/design/collectable-structural-element.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "structural-element",
-      "description": "Collectable sprite: structural element",
-      "dimensions": {
-        "width": 640,
-        "height": 640,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 405,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Created in this repository (vector)",
-      "license": "project-owned",
-      "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/game.json",
-        "js/modules/render/sprite-cache.ts"
-      ],
-      "gameModes": [
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "collectable",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Single-colour vector drawn for this project, tinted at run time."
-    },
-    {
-      "id": "images.collectable-welding-set",
-      "name": "collectable welding set",
-      "path": "assets/images/design/collectable-welding-set.svg",
-      "fileType": "svg",
-      "mediaType": "image/svg+xml",
-      "category": "collectibles",
-      "subcategory": "welding-set",
-      "description": "Collectable sprite: welding set",
-      "dimensions": {
-        "width": 640,
-        "height": 640,
-        "unit": "viewBox"
-      },
-      "frameCount": 1,
-      "frameRate": null,
-      "duration": null,
-      "format": "svg",
-      "fileSize": 260,
-      "transparency": true,
-      "colourSpace": "sRGB",
-      "source": "Created in this repository (vector)",
-      "license": "project-owned",
-      "attribution": null,
-      "usageStatus": "active",
-      "usageReferences": [
-        "data/game.json",
-        "js/modules/render/sprite-cache.ts"
-      ],
-      "gameModes": [
-        "endless"
-      ],
-      "visualStyles": [
-        "modern"
-      ],
-      "layer": "collectable",
-      "progressionDependency": null,
-      "customizationDependency": null,
-      "animationState": "static",
-      "replacementStatus": "keep",
-      "notes": "Single-colour vector drawn for this project, tinted at run time."
-    },
-    {
-      "id": "images.enemy-beam-shooter-blue",
-      "name": "enemy beam shooter blue",
-      "path": "assets/images/design/enemy-beam-shooter-blue.svg",
+      "id": "images.styles.modern.enemies.enemy-beam-shooter-blue",
+      "name": "enemy-beam-shooter-blue",
+      "path": "assets/images/styles/modern/enemies/enemy-beam-shooter-blue.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "enemies",
@@ -4236,9 +3175,9 @@
       "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged. Turned by a quarter so that it flies to the right. Colour family blue tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
     },
     {
-      "id": "images.enemy-beam-shooter-pink",
-      "name": "enemy beam shooter pink",
-      "path": "assets/images/design/enemy-beam-shooter-pink.svg",
+      "id": "images.styles.modern.enemies.enemy-beam-shooter-pink",
+      "name": "enemy-beam-shooter-pink",
+      "path": "assets/images/styles/modern/enemies/enemy-beam-shooter-pink.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "enemies",
@@ -4279,9 +3218,9 @@
       "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged. Turned by a quarter so that it flies to the right. Colour family pink tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
     },
     {
-      "id": "images.enemy-beam-shooter-silver",
-      "name": "enemy beam shooter silver",
-      "path": "assets/images/design/enemy-beam-shooter-silver.svg",
+      "id": "images.styles.modern.enemies.enemy-beam-shooter-silver",
+      "name": "enemy-beam-shooter-silver",
+      "path": "assets/images/styles/modern/enemies/enemy-beam-shooter-silver.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "enemies",
@@ -4322,9 +3261,9 @@
       "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged. Turned by a quarter so that it flies to the right. Colour family silver tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
     },
     {
-      "id": "images.enemy-beam-shooter-teal",
-      "name": "enemy beam shooter teal",
-      "path": "assets/images/design/enemy-beam-shooter-teal.svg",
+      "id": "images.styles.modern.enemies.enemy-beam-shooter-teal",
+      "name": "enemy-beam-shooter-teal",
+      "path": "assets/images/styles/modern/enemies/enemy-beam-shooter-teal.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "enemies",
@@ -4365,9 +3304,9 @@
       "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged. Turned by a quarter so that it flies to the right. Colour family teal tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
     },
     {
-      "id": "images.enemy-destroyer-blue",
-      "name": "enemy destroyer blue",
-      "path": "assets/images/design/enemy-destroyer-blue.svg",
+      "id": "images.styles.modern.enemies.enemy-destroyer-blue",
+      "name": "enemy-destroyer-blue",
+      "path": "assets/images/styles/modern/enemies/enemy-destroyer-blue.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "enemies",
@@ -4408,9 +3347,9 @@
       "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged. Turned by a quarter so that it flies to the right. Colour family blue tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
     },
     {
-      "id": "images.enemy-destroyer-pink",
-      "name": "enemy destroyer pink",
-      "path": "assets/images/design/enemy-destroyer-pink.svg",
+      "id": "images.styles.modern.enemies.enemy-destroyer-pink",
+      "name": "enemy-destroyer-pink",
+      "path": "assets/images/styles/modern/enemies/enemy-destroyer-pink.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "enemies",
@@ -4451,9 +3390,9 @@
       "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged. Turned by a quarter so that it flies to the right. Colour family pink tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
     },
     {
-      "id": "images.enemy-destroyer-silver",
-      "name": "enemy destroyer silver",
-      "path": "assets/images/design/enemy-destroyer-silver.svg",
+      "id": "images.styles.modern.enemies.enemy-destroyer-silver",
+      "name": "enemy-destroyer-silver",
+      "path": "assets/images/styles/modern/enemies/enemy-destroyer-silver.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "enemies",
@@ -4494,9 +3433,9 @@
       "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged. Turned by a quarter so that it flies to the right. Colour family silver tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
     },
     {
-      "id": "images.enemy-destroyer-teal",
-      "name": "enemy destroyer teal",
-      "path": "assets/images/design/enemy-destroyer-teal.svg",
+      "id": "images.styles.modern.enemies.enemy-destroyer-teal",
+      "name": "enemy-destroyer-teal",
+      "path": "assets/images/styles/modern/enemies/enemy-destroyer-teal.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "enemies",
@@ -4537,9 +3476,9 @@
       "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged. Turned by a quarter so that it flies to the right. Colour family teal tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
     },
     {
-      "id": "images.enemy-rammer-blue",
-      "name": "enemy rammer blue",
-      "path": "assets/images/design/enemy-rammer-blue.svg",
+      "id": "images.styles.modern.enemies.enemy-rammer-blue",
+      "name": "enemy-rammer-blue",
+      "path": "assets/images/styles/modern/enemies/enemy-rammer-blue.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "enemies",
@@ -4580,9 +3519,9 @@
       "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged. Colour family blue tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
     },
     {
-      "id": "images.enemy-rammer-pink",
-      "name": "enemy rammer pink",
-      "path": "assets/images/design/enemy-rammer-pink.svg",
+      "id": "images.styles.modern.enemies.enemy-rammer-pink",
+      "name": "enemy-rammer-pink",
+      "path": "assets/images/styles/modern/enemies/enemy-rammer-pink.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "enemies",
@@ -4623,9 +3562,9 @@
       "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged. Colour family pink tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
     },
     {
-      "id": "images.enemy-rammer-silver",
-      "name": "enemy rammer silver",
-      "path": "assets/images/design/enemy-rammer-silver.svg",
+      "id": "images.styles.modern.enemies.enemy-rammer-silver",
+      "name": "enemy-rammer-silver",
+      "path": "assets/images/styles/modern/enemies/enemy-rammer-silver.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "enemies",
@@ -4666,9 +3605,9 @@
       "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged. Colour family silver tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
     },
     {
-      "id": "images.enemy-rammer-teal",
-      "name": "enemy rammer teal",
-      "path": "assets/images/design/enemy-rammer-teal.svg",
+      "id": "images.styles.modern.enemies.enemy-rammer-teal",
+      "name": "enemy-rammer-teal",
+      "path": "assets/images/styles/modern/enemies/enemy-rammer-teal.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "enemies",
@@ -4709,9 +3648,9 @@
       "notes": "Chosen by the owner (2026-12-26). Single-colour Game-icons.net icon, tinted at run time; geometry unchanged. Colour family teal tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
     },
     {
-      "id": "images.enemy-shooter-blue",
-      "name": "enemy shooter blue",
-      "path": "assets/images/design/enemy-shooter-blue.svg",
+      "id": "images.styles.modern.enemies.enemy-shooter-blue",
+      "name": "enemy-shooter-blue",
+      "path": "assets/images/styles/modern/enemies/enemy-shooter-blue.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "enemies",
@@ -4752,9 +3691,9 @@
       "notes": "Chosen by the owner (2026-12-26). Single-colour Font Awesome icon, tinted at run time; geometry unchanged. Colour family blue tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
     },
     {
-      "id": "images.enemy-shooter-pink",
-      "name": "enemy shooter pink",
-      "path": "assets/images/design/enemy-shooter-pink.svg",
+      "id": "images.styles.modern.enemies.enemy-shooter-pink",
+      "name": "enemy-shooter-pink",
+      "path": "assets/images/styles/modern/enemies/enemy-shooter-pink.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "enemies",
@@ -4795,9 +3734,9 @@
       "notes": "Chosen by the owner (2026-12-26). Single-colour Font Awesome icon, tinted at run time; geometry unchanged. Colour family pink tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
     },
     {
-      "id": "images.enemy-shooter-silver",
-      "name": "enemy shooter silver",
-      "path": "assets/images/design/enemy-shooter-silver.svg",
+      "id": "images.styles.modern.enemies.enemy-shooter-silver",
+      "name": "enemy-shooter-silver",
+      "path": "assets/images/styles/modern/enemies/enemy-shooter-silver.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "enemies",
@@ -4838,9 +3777,9 @@
       "notes": "Chosen by the owner (2026-12-26). Single-colour Font Awesome icon, tinted at run time; geometry unchanged. Colour family silver tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
     },
     {
-      "id": "images.enemy-shooter-teal",
-      "name": "enemy shooter teal",
-      "path": "assets/images/design/enemy-shooter-teal.svg",
+      "id": "images.styles.modern.enemies.enemy-shooter-teal",
+      "name": "enemy-shooter-teal",
+      "path": "assets/images/styles/modern/enemies/enemy-shooter-teal.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "enemies",
@@ -4881,9 +3820,9 @@
       "notes": "Chosen by the owner (2026-12-26). Single-colour Font Awesome icon, tinted at run time; geometry unchanged. Colour family teal tells the enemy kind; every style must keep it. Same shape as the other three colour variants; only the fill differs."
     },
     {
-      "id": "images.player-avatar",
-      "name": "player avatar",
-      "path": "assets/images/design/player-avatar.svg",
+      "id": "images.styles.modern.ships.player-avatar",
+      "name": "player-avatar",
+      "path": "assets/images/styles/modern/ships/player-avatar.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "player-ship",
@@ -4925,9 +3864,9 @@
       "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time."
     },
     {
-      "id": "images.player-decal",
-      "name": "player decal",
-      "path": "assets/images/design/player-decal.svg",
+      "id": "images.styles.modern.ships.player-decal",
+      "name": "player-decal",
+      "path": "assets/images/styles/modern/ships/player-decal.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "player-ship",
@@ -4968,9 +3907,9 @@
       "notes": "Single-colour vector drawn for this project, tinted at run time."
     },
     {
-      "id": "images.projectile-big-meteor",
-      "name": "projectile big meteor",
-      "path": "assets/images/design/projectile-big-meteor.svg",
+      "id": "images.styles.modern.projectiles.projectile-big-meteor",
+      "name": "projectile-big-meteor",
+      "path": "assets/images/styles/modern/projectiles/projectile-big-meteor.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "projectiles",
@@ -5011,9 +3950,9 @@
       "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time."
     },
     {
-      "id": "images.projectile-burst",
-      "name": "projectile burst",
-      "path": "assets/images/design/projectile-burst.svg",
+      "id": "images.styles.modern.projectiles.projectile-burst",
+      "name": "projectile-burst",
+      "path": "assets/images/styles/modern/projectiles/projectile-burst.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "projectiles",
@@ -5054,9 +3993,9 @@
       "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time."
     },
     {
-      "id": "images.projectile-meteor",
-      "name": "projectile meteor",
-      "path": "assets/images/design/projectile-meteor.svg",
+      "id": "images.styles.modern.projectiles.projectile-meteor",
+      "name": "projectile-meteor",
+      "path": "assets/images/styles/modern/projectiles/projectile-meteor.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "projectiles",
@@ -5097,9 +4036,9 @@
       "notes": "Single-colour Font Awesome icon used as a stand-in sprite, tinted at run time."
     },
     {
-      "id": "images.manual.load-token-modern",
-      "name": "load-token-modern",
-      "path": "assets/images/manual/load-token-modern.svg",
+      "id": "images.styles.modern.manual.load-token",
+      "name": "load-token",
+      "path": "assets/images/styles/modern/manual/load-token.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "collectibles",
@@ -5139,9 +4078,9 @@
       "notes": "A coloured copy; origin and licence are those of the source file."
     },
     {
-      "id": "images.manual.load-token-retro",
-      "name": "load-token-retro",
-      "path": "assets/images/manual/load-token-retro.svg",
+      "id": "images.styles.retro.manual.load-token",
+      "name": "load-token",
+      "path": "assets/images/styles/retro/manual/load-token.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "collectibles",
@@ -5181,9 +4120,9 @@
       "notes": "Made from the bitmap in the code; it shares the open questions of that bitmap."
     },
     {
-      "id": "images.manual.nickname-token-modern",
-      "name": "nickname-token-modern",
-      "path": "assets/images/manual/nickname-token-modern.svg",
+      "id": "images.styles.modern.manual.nickname-token",
+      "name": "nickname-token",
+      "path": "assets/images/styles/modern/manual/nickname-token.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "collectibles",
@@ -5223,9 +4162,9 @@
       "notes": "A coloured copy; origin and licence are those of the source file."
     },
     {
-      "id": "images.manual.nickname-token-retro",
-      "name": "nickname-token-retro",
-      "path": "assets/images/manual/nickname-token-retro.svg",
+      "id": "images.styles.retro.manual.nickname-token",
+      "name": "nickname-token",
+      "path": "assets/images/styles/retro/manual/nickname-token.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "collectibles",
@@ -5265,9 +4204,9 @@
       "notes": "Made from the bitmap in the code; it shares the open questions of that bitmap."
     },
     {
-      "id": "images.manual.pilot-token-modern",
-      "name": "pilot-token-modern",
-      "path": "assets/images/manual/pilot-token-modern.svg",
+      "id": "images.styles.modern.manual.pilot-token",
+      "name": "pilot-token",
+      "path": "assets/images/styles/modern/manual/pilot-token.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "collectibles",
@@ -5308,9 +4247,9 @@
       "notes": "A coloured copy; origin and licence are those of the source file."
     },
     {
-      "id": "images.manual.pilot-token-retro",
-      "name": "pilot-token-retro",
-      "path": "assets/images/manual/pilot-token-retro.svg",
+      "id": "images.styles.retro.manual.pilot-token",
+      "name": "pilot-token",
+      "path": "assets/images/styles/retro/manual/pilot-token.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "collectibles",
@@ -5351,9 +4290,9 @@
       "notes": "Made from the bitmap in the code; it shares the open questions of that bitmap."
     },
     {
-      "id": "images.manual.save-token-modern",
-      "name": "save-token-modern",
-      "path": "assets/images/manual/save-token-modern.svg",
+      "id": "images.styles.modern.manual.save-token",
+      "name": "save-token",
+      "path": "assets/images/styles/modern/manual/save-token.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "collectibles",
@@ -5393,9 +4332,9 @@
       "notes": "A coloured copy; origin and licence are those of the source file."
     },
     {
-      "id": "images.manual.save-token-retro",
-      "name": "save-token-retro",
-      "path": "assets/images/manual/save-token-retro.svg",
+      "id": "images.styles.retro.manual.save-token",
+      "name": "save-token",
+      "path": "assets/images/styles/retro/manual/save-token.svg",
       "fileType": "svg",
       "mediaType": "image/svg+xml",
       "category": "collectibles",

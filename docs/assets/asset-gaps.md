@@ -1,11 +1,11 @@
 # Asset Gaps
 
-Genuine gaps, duplicates and owner decisions, checked on 2026-12-29 against 639
+Genuine gaps, duplicates and owner decisions, checked on 2027-01-01 against 636
 files under `assets/`. The manifest is the file-level source of truth.
 
 ## Broken or Missing Today
 
-- The manifest matches all 639 files exactly once, with exact sizes.
+- The manifest matches all 636 files exactly once, with exact sizes.
   `tests/unit/asset-manifest.test.ts` checks file presence, size, duplicate
   paths and ids, and references from game data. No referenced file is missing.
 - The 33 achievement badge icons are present and loaded by the statistics panel.
@@ -44,11 +44,6 @@ files under `assets/`. The manifest is the file-level source of truth.
 
 ## Duplicates and Near-Duplicates
 
-- `assets/images/branding/hud-top-star.svg` is byte-identical to
-  `assets/images/design/collectable-gold-star.svg`. The branding copy is
-  referenced from `index.html`; the design copy is part of the sprite registry.
-  They have separate runtime roles, so consolidation requires changing the HTML
-  and sprite references together.
 - The tree holds 27 groups of byte-identical files. Some are intended copies,
   such as the Modern mode icons in `hud-icons/` and `icon-buttons/`. Do not
   delete any without the owner's confirmation.
@@ -63,7 +58,8 @@ files under `assets/`. The manifest is the file-level source of truth.
 - `AssetRegistry` resolves style files by logical ID. Retro and Modern own no
   generic sprite; Futuristic owns 64 (five bosses, 16 enemies, 29 collectables,
   eight projectile sheets, eight enemy beams and two explosion strips).
-  Every other ID falls back to the base SVG file in `assets/images/design/`.
+  Every other ID falls back to the vector of Modern in
+  `assets/images/styles/modern/`.
   `SpriteCache` draws all of these as canvas rasters.
 - The former Retro set (49 sprites) and Modern set (32 WebP files) are no longer
   in the tree.

@@ -6,11 +6,9 @@ import { assetId } from './asset-id.ts';
 
 const byId = (files: Record<string, string>): [string, string][] => Object.entries(files).map(([path, svg]) => [assetId(path), svg]);
 
-/** The solid collectables replace the base art of the same id. */
 const ART: ReadonlyMap<string, string> = new Map([
-  ...byId(import.meta.glob<string>('../../../assets/images/design/{enemy,boss,collectable,projectile}-*.svg', { query: '?raw', import: 'default', eager: true })),
-  ...byId(import.meta.glob<string>('../../../assets/images/styles/modern/collectables/solid/*.svg', { query: '?raw', import: 'default', eager: true })),
-  ...byId(import.meta.glob<string>('../../../assets/images/styles/modern/{projectiles,ships/vfx}/*.svg', { query: '?raw', import: 'default', eager: true })),
+  ...byId(import.meta.glob<string>('../../../assets/images/styles/modern/{bosses,enemies,projectiles,ships/vfx}/*.svg', { query: '?raw', import: 'default', eager: true })),
+  ...byId(import.meta.glob<string>('../../../assets/images/styles/modern/collectables/{,solid/}collectable-*.svg', { query: '?raw', import: 'default', eager: true })),
   // An eye of the Cosmic Horror, as the canvas styles draw it.
   ['boss-eye', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#fff"/><circle cx="16" cy="16" r="7" fill="#c77dff"/></svg>'],
 ]);

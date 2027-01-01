@@ -76,10 +76,11 @@ describe('asset manifest', () => {
     expect(readme).toContain(`${manifest.assets.length} files, ${totalMiB} MiB`);
   });
 
-  it('lists every sprite the data names as an active design SVG', () => {
+  it('lists every sprite the data names as an active SVG of Modern', () => {
     const named = new Set(data.flatMap((d) => [...sprites(d)]));
     expect(named.size).toBeGreaterThan(0);
-    for (const name of named) expect(byPath.get(`assets/images/design/${name}.svg`)?.usageStatus, name).toBe('active');
+    const active = new Set(manifest.assets.filter((a) => a.usageStatus === 'active' && a.path.startsWith('assets/images/styles/modern/')).map((a) => a.path.split('/').at(-1)));
+    expect([...named].filter((name) => !active.has(`${name}.svg`))).toEqual([]);
   });
 
   it('holds no recording: the only sound file is the silent one', () => {

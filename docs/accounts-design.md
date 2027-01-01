@@ -330,7 +330,7 @@ best streak is kept. The day boundary is a single time zone (Decision 8).
 - Defined in `data/achievements.json` (id, icon, condition over stats,
   hidden or not), validated by Zod like the other data files.
 - Each has an original 8-bit SVG badge under
-  `assets/images/design/achievement-*.svg`.
+  `assets/images/badge-icons/*.svg`.
 - The server awards them when the stats it accepts meet the condition,
   so a forged client cannot award badges without forging stats too.
 - The player picks up to 3 earned badges to show on the profile.
@@ -776,7 +776,7 @@ entry, like the Survival evolution.
   contract) with conditions over stats, accuracy ratios, the best
   streak, the longest session or held tokens. The Worker awards them
   after stats, a streak day or a token gain; each has an original
-  8-bit badge `assets/images/design/achievement-*.svg`.
+  8-bit badge `assets/images/badge-icons/*.svg`.
 - Profile: the profile dialog shows the streak, the main numbers and every
   achievement (hidden ones masked until earned) and saves up to 3 shown badges;
   pressing an earned badge shows or hides it. A public profile adds kills, play
