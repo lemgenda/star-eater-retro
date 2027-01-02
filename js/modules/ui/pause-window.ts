@@ -35,10 +35,12 @@ export const reached = ({ run }: World): readonly [string, string] =>
 /** What the run has reached: Survival counts the hull, every other mode counts lives. */
 export function runFacts(world: World): readonly (readonly [string, string])[] {
   const { health, lives } = world.player;
+  const { lemnet } = world.run;
   return [
     reached(world),
     [t('pause.time'), duration(world.run.playTime)],
     [t('hud.score'), formatNumber(world.run.score)],
+    ...(lemnet === null ? [] : [[t('lemnet.admiral'), t(lemnet.admiral.trained ? 'lemnet.admiral.trained' : 'lemnet.admiral.rules')] as const]),
     health === null ? [t('hud.lives'), formatNumber(lives)] : [t('hud.hull'), `${formatNumber(Math.round((health.hull / health.hullMax) * 100))} %`],
   ];
 }

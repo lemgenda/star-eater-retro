@@ -21,6 +21,8 @@ export interface Orders {
 
 /** Fixed rules or a trained model may take each of the two decisions. */
 export interface Admiral {
+  /** A trained model, or the fixed rules. */
+  readonly trained: boolean;
   /** Once a round. */
   readonly buy: (world: World, state: LemnetState, round: number) => Purchase;
   /** Several times a second in the fight. */

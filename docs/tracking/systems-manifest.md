@@ -216,7 +216,9 @@ hazards apply these per second.
   for the mission, not for the score, the upgrades or the statistics.
 - **LemNet** (`data/lemnet.json`, v0.132.0) is a mode of its own on the ship of
   Survival: rounds against a fleet that the Admiral buys. It has no missions,
-  waves, perks or checkpoints, and saves nothing while only admins test it.
+  waves, perks or checkpoints, and saves nothing while only admins test it. The
+  trained Admiral commands it since v1.2.0 (`js/modules/ai/trained-admiral.ts`),
+  the fixed rules when its file does not arrive.
 
 ### 2.5 Hangar Profile
 

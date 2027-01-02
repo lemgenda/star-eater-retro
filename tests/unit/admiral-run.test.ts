@@ -1,8 +1,9 @@
 /** The training of the Admiral of LemNet: who decides when, what it sees, and what it is paid for. */
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { newBasket, choose, purchaseOf } from '../../js/modules/ai/admiral-view.ts';
 import { Rng } from '../../js/modules/core/rng.ts';
 import { allowedFleet } from '../../js/modules/lemnet/prices.ts';
+import { RULE_ADMIRAL } from '../../js/modules/lemnet/rule-admiral.ts';
 import { AdmiralRun, type AdmiralOptions } from '../../tooling/admiral-run.ts';
 import { config } from '../helpers/world.ts';
 
@@ -55,6 +56,31 @@ describe('the turns of the Admiral', () => {
     const turns = new Set<string>();
     play({ seed: 2, buyer: 'rules', rounds: 1, ship: 3 }, 400, (r) => turns.add(r.turn));
     expect(turns).toEqual(new Set(['commander']));
+  });
+
+  it('ask the buyer before every round, also after one with a boss', () => {
+    const buy = vi.fn(RULE_ADMIRAL.buy);
+    const run = new AdmiralRun(c, { seed: 4, round: 3, rounds: 4, ship: 10, commander: 'rules', rules: { ...RULE_ADMIRAL, buy } });
+    let r = run.observe();
+    const asked: number[] = [];
+    while (r.turn !== 'over') {
+      const mask = r.buyer?.mask ?? [];
+      if (mask.length === 7) asked.push(r.info.round);
+      // The flagship, then the dearest goods: a boss in every round.
+      r = run.step({ choice: mask.length === 7 ? 6 : mask.lastIndexOf(1, mask.length - 2) < 0 ? mask.length - 1 : mask.lastIndexOf(1, mask.length - 2) });
+    }
+    expect(r.info.rounds.length).toBeGreaterThan(1);
+    expect(r.info.rounds.every(({ strategy }) => strategy === 'flagship')).toBe(true);
+    expect(asked).toHaveLength(r.info.rounds.length);
+    expect(buy).not.toHaveBeenCalled();
+  });
+
+  it('never let the fixed rules give an order in place of the commander', () => {
+    const command = vi.fn(RULE_ADMIRAL.command);
+    const turns: string[] = [];
+    play({ seed: 2, buyer: 'rules', rounds: 2, ship: 3, rules: { ...RULE_ADMIRAL, command } }, 400, (r) => turns.push(r.turn));
+    expect(turns.length).toBeGreaterThan(10);
+    expect(command).not.toHaveBeenCalled();
   });
 
   it('leave the orders to the fixed rules', () => {
