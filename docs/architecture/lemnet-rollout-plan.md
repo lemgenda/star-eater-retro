@@ -8,18 +8,22 @@ the trained Admiral model beats the fixed-rules Admiral.
 Record the baseline from the fixed-rules Admiral before evaluating any trained
 checkpoint:
 
-| Metric               | Baseline | Trained | Pass Bar         |
-| -------------------- | -------- | ------- | ---------------- |
-| Mean round reached   | 28.24    | 27.38   | Lower than base  |
-| Runs the player wins | 62 %     | 46 %    | Lower than base  |
-| Damage / round       | 0.2239   | 0.1468  | Higher than base |
-| Strategy diversity   | Unknown  | Unknown | Uses all 7       |
-| Invalid orders       | 0        | Unknown | 0                |
+| Metric               | Baseline | Trained | Pass Bar         | Result |
+| -------------------- | -------- | ------- | ---------------- | ------ |
+| Mean round reached   | 27.05    | 24.83   | Lower than base  | Pass   |
+| Runs the player wins | 55 %     | 19 %    | Lower than base  | Pass   |
+| Damage / round       | 0.148    | 0.281   | Higher than base | Pass   |
+| Strategy diversity   | All 7    | All 7   | Uses all 7       | Pass   |
+| Invalid orders       | 0        | 0       | 0                | Pass   |
 
-Measured by the trainer on 2026-12-31 over 50 runs for each side. The two values
-for damage cannot be compared: the baseline counts only the last round of a run,
-the other every round with damage. Measure both again over all rounds. The last
-two rows were not measured.
+Measured on 2027-01-02 with the rules of v1.1.5, over 400 held-out runs for each
+side, after the trainer was repaired and the Admiral trained again (200 epochs;
+epoch 80 is the best). Damage counts every round on both sides. The lead in won
+runs is 36 points with a margin of 5. Invalid orders were counted in 60 runs of
+the trained Admiral: 1,165 purchases and 267,535 orders to single units. The
+fixed rules cannot give an invalid order. The opponent was the test pilot, not
+a person. A replay of all 400 runs with other random draws agreed: 282 wins in
+340 runs, and 41 to 45 in the other 60.
 
 ## 2. Public-Release Decisions (Owner, 2026-12-31)
 

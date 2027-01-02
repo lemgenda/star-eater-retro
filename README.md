@@ -40,6 +40,30 @@ is optional (Gamepad API).
 
 ## Changelog
 
+### [v1.1.7] - 2027-01-02
+
+#### Features & Architecture (v1.1.7)
+
+- **[FEAT] Build: Lessons of the Scripted Pilot for the Trainer**
+  (`scripts/training-lessons.ts`, `tooling/lesson-worlds.ts`)
+  - **Mechanism**: `LessonWorlds` runs up to 64 worlds flown by the trainer and
+    writes, for every step, what the model sees and what `botInput` would do
+    there. Blocks of 32-bit floats travel over standard input and output.
+  - **Control Planes**: `node scripts/training-lessons.ts` with one JSON
+    argument; described in `docs/training-bridge.md`.
+  - **Invariants & Config**: a row is 325 observed values, 7 of the pilot and 7
+    of the result; a lesson ends after 10,800 steps. The game does not load it.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Docs: The Trained Admiral Passes All Five Measures**
+  (`docs/architecture/lemnet-rollout-plan.md`, `docs/implementation-plan.md`)
+  - **Mechanism**: over 400 held-out runs the test pilot loses to the trained
+    Admiral in 81 % and to the fixed rules in 45 %. Lessons raised the wins
+    against the boss of level 15 from 9 to 60 of 100.
+  - **Control Planes**: None - Internal.
+  - **Invariants & Config**: no model flies in the game yet.
+  - **Status**: `ACTIVE`
+
 ### [v1.1.6] - 2027-01-02
 
 #### Pathologies & Remediations (v1.1.6)
