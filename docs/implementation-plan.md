@@ -1440,16 +1440,18 @@ Measured with the real game on worlds that no training used.
 - **Campaign, levels 1 to 15.** More practice by reward did not help with the
   bosses. Lessons do: the model flies, and the scripted pilot says at every step
   what it would do (`docs/training-bridge.md`, "Lessons of the Scripted
-  Pilot"). Wins in 100 fights each:
+  Pilot"). Since v1.1.8 it also says what every other move would cost, and that
+  made the difference. Wins in 100 fights each:
 
-  | Fight               | Before | Round 1 | Round 2 |
-  | ------------------- | ------ | ------- | ------- |
-  | Level 7, mini boss  | 45     | 87      | 83      |
-  | Level 11, mini boss | 6      | 42      | 47      |
-  | Level 15, big boss  | 9      | 60      | 50      |
+  | Fight               | Before | Round 1 | Round 2 | With costs |
+  | ------------------- | ------ | ------- | ------- | ---------- |
+  | Level 7, mini boss  | 45     | 87      | 83      | 99         |
+  | Level 11, mini boss | 6      | 42      | 47      | 88         |
+  | Level 15, big boss  | 9      | 60      | 50      | 93         |
 
-  The normal levels up to 14 rose from 108 to 143 of 240 cleared, 152 after
-  round 2. A second round is no gain for the bosses, so round 1 stays the best.
+  A second test on 300 other fights gave 272 wins against 184 of round 1. The
+  normal levels up to 14 rose from 108 to 143 and now 211 of 240 cleared;
+  levels 10 and 14 are the weakest with 12 of 20 each.
 - **Wingmen.** Berserker and Sentinel were trained again and lie far below the
   fixed rules: rewards of at most 1.0 against 12.7, and 0.1 against 9.7. More
   training from there is not worth it. The Pirate passes by little.
@@ -1465,8 +1467,8 @@ Measured with the real game on worlds that no training used.
 
 1. C10 in small steps, each with the whole browser gate.
 2. The Admiral brings the runtime into the game, for admins first.
-3. The lessons go on for the bosses of levels 11 and 15; if they hold, the same
-   method for Berserker and Sentinel.
+3. The same lessons for Berserker and Sentinel, with the fixed rules of the
+   wingmen as their pilot.
 4. LemNet opens with its board, statistics and saves, as decided on 2026-12-31
    (`docs/architecture/lemnet-rollout-plan.md`).
 5. The Android app once the owner has the developer account.

@@ -24,6 +24,23 @@ function follow(worlds: LessonWorlds, seats: number): void {
 }
 
 describe('lessons of the scripted pilot', () => {
+  it('says how much worse each other move would be, and nothing against the one of the pilot', () => {
+    const worlds = new LessonWorlds(config(), 1, [{ level: 15, seed: 5 }]);
+    let differs = 0;
+    for (let i = 0; i < 3000; i++) {
+      const values = row(worlds, 0);
+      const regret = values.slice(LESSON_ROW.regret);
+      expect(regret).toHaveLength(9);
+      expect(Math.min(...regret)).toBe(0);
+      if (regret.some((r) => r > 400)) differs += 1;
+      // The pilot has 16 directions, the model 8: its rounded move may be a little worse.
+      const own = regret[advice(values)[0] ?? -1] ?? Number.NaN;
+      if (Math.max(...regret) > 50) expect(own).toBeLessThan(Math.max(...regret));
+      follow(worlds, 1);
+    }
+    expect(differs).toBeGreaterThan(0);
+  }, 60_000);
+
   it('shows what the training bridge shows, with the action of the pilot behind it', () => {
     const values = row(new LessonWorlds(config(), 1, [{ level: 15, seed: 5 }]), 0);
     const seen = new TrainingRun(config(), { seed: 5, level: 15, mode: 'campaign' }).observe();

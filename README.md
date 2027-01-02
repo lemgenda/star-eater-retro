@@ -40,6 +40,23 @@ is optional (Gamepad API).
 
 ## Changelog
 
+### [v1.1.8] - 2027-01-02
+
+#### Features & Architecture (v1.1.8)
+
+- **[FEAT] Build: Lessons Say What Every Move Costs**
+  (`tooling/bot-pilot.ts`, `tooling/lesson-worlds.ts`)
+  - **Mechanism**: `moveScores` returns the danger score the pilot gives each of
+    the nine moves; a lesson row carries how far each is from the best. The
+    trainer so tells a harmless detour from a fatal one. `botInput` takes its
+    own move from the same scores.
+  - **Control Planes**: `node scripts/training-lessons.ts`; rows in
+    `docs/training-bridge.md`.
+  - **Invariants & Config**: a row has 348 values instead of 339. Over 300
+    unused boss fights the trained model wins 280 instead of 189, and it clears
+    211 instead of 143 of 240 normal levels. The game does not fly it yet.
+  - **Status**: `ACTIVE`
+
 ### [v1.1.7] - 2027-01-02
 
 #### Features & Architecture (v1.1.7)
