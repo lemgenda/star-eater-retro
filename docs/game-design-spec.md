@@ -295,7 +295,7 @@ tied to level progress, which keeps them predictable and testable. A
 collectable blinks at 2 Hz in its last 3 s and fades out on expiry. The
 kinds in `collectables.rareCue` (Red Rocket, Blue Star, StarBlaster) also
 chime when they appear and show a marker on the nearest arena edge while
-they are on the field.
+they are on the field: an open arrowhead, whole inside the field.
 
 | Item         | Sprite                     | Life | Max | Effect             |
 | ------------ | -------------------------- | ---- | --- | ------------------ |

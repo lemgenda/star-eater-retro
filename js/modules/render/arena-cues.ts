@@ -12,10 +12,15 @@ import type { World } from '../world/types.ts';
 import { COLLECTABLE_COLORS } from './collectable-painter.ts';
 import type { Flyer } from './effects.ts';
 
-const MARKER = 14;
 const RING_INSET = 3;
 const RING_COLOR = 'rgba(127, 212, 255, 0.7)';
 const FLYER_SIZE = 8;
+
+/**
+ * The marker, in arena units from the edge inwards: an open arrowhead, whole
+ * inside the field. A filled one in the edge looked like a pickup lying outside.
+ */
+export const MARKER_SHAPE: readonly (readonly [number, number])[] = [[24, 0], [12, -14], [5, -14], [15, 0], [5, 14], [12, 14]];
 
 export interface EdgeMark {
   /** The point on the arena edge nearest the pickup. */
@@ -114,9 +119,7 @@ export function drawRareMarkers(ctx: CanvasRenderingContext2D, world: World, tim
     ctx.strokeStyle = '#05060f';
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(MARKER, 0);
-    ctx.lineTo(0, -MARKER * 0.7);
-    ctx.lineTo(0, MARKER * 0.7);
+    for (const [x, y] of MARKER_SHAPE) ctx.lineTo(x, y);
     ctx.closePath();
     ctx.fill();
     ctx.stroke();

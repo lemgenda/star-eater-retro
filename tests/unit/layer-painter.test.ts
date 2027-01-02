@@ -62,10 +62,10 @@ describe('the tiles', () => {
     }
   });
 
-  it('cuts a Retro picture off at its tile', () => {
+  it('shows a Retro picture whole, in a square in the middle of its tile', () => {
     const { pictures } = composed('retro');
-    expect(pictures.stars[4]?.window?.(LAYER)).toEqual({ x: 300, y: 200, width: 300, height: 200 });
-    expect(pictures.stars[4]?.box(LAYER)).toEqual({ x: 300, y: 200, width: 300, height: 200 });
+    expect(pictures.stars[4]?.box(LAYER)).toEqual({ x: 300, y: 150, width: 300, height: 300 });
+    expect(pictures.stars[4]?.window).toBeUndefined();
   });
 
   it('keeps the objects whole and off the edges of their tile', () => {
@@ -89,11 +89,11 @@ describe('the tiles', () => {
     expect(layer.named('fillRect').map(({ mode, alpha }) => [mode, Number(alpha).toFixed(2)])).toEqual([['source-atop', '0.56']]);
   });
 
-  it('dims Retro as a whole and joins its tiles without light', () => {
+  it('fades the base of Retro on the spare canvas, then dims the layer', () => {
     const { layer, spare } = paint(composed('retro').pictures.base, TILE_LOOKS.retro.base);
-    expect(spare.named('drawImage')).toHaveLength(0);
-    expect(layer.named('drawImage').every(({ mode }) => mode === 'source-over')).toBe(true);
-    expect(layer.named('fillRect').map(({ mode, alpha }) => [mode, Number(alpha).toFixed(2)])).toEqual([['saturation', '0.18'], ['source-atop', '0.38']]);
+    expect(spare.named('drawImage')).toHaveLength(6);
+    expect(spare.named('fillRect').filter(({ mode }) => mode === 'saturation').map(({ alpha }) => Number(alpha).toFixed(2))).toEqual(Array.from({ length: 6 }, () => '0.18'));
+    expect(layer.named('fillRect').map(({ mode, alpha }) => [mode, Number(alpha).toFixed(2)])).toEqual([['source-atop', '0.38']]);
   });
 });
 

@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { connectAudio } from '../../js/modules/audio/audio-director.ts';
 import { spawnCollectable } from '../../js/modules/collectables/collectable-effects.ts';
 import { EventBus } from '../../js/modules/core/event-bus.ts';
-import { drawSurviveRing, drawFlyers, drawRareMarkers, edgeMark, surviveShare, flyerPos, outline } from '../../js/modules/render/arena-cues.ts';
+import { drawSurviveRing, drawFlyers, drawRareMarkers, edgeMark, MARKER_SHAPE, surviveShare, flyerPos, outline } from '../../js/modules/render/arena-cues.ts';
 import { Effects, FLY_TIME } from '../../js/modules/render/effects.ts';
 import type { GameEvents } from '../../js/modules/world/events.ts';
 import { installCanvas, loadIndexHtml, RecordingAudio } from '../helpers/dom-doubles.ts';
@@ -29,6 +29,14 @@ describe('rare pickup cue', () => {
     expect(edgeMark({ x: 600, y: H - 5 }, W, H).at).toEqual({ x: 600, y: H });
     expect(edgeMark({ x: 10, y: 300 }, W, H)).toEqual({ at: { x: 0, y: 300 }, angle: 0 });
     expect(edgeMark({ x: W - 10, y: 300 }, W, H).angle).toBe(Math.PI);
+  });
+
+  // Beta report of 2026-12-31: a marker cut off by the edge looked like a pickup outside the field.
+  it('lies whole inside the field, as an arrowhead that is open at the back', () => {
+    for (const [x] of MARKER_SHAPE) expect(x).toBeGreaterThan(2);
+    const back = MARKER_SHAPE.filter(([, y]) => y === 0).map(([x]) => x);
+    expect(back).toHaveLength(2);
+    expect(Math.min(...back)).toBeGreaterThan(Math.min(...MARKER_SHAPE.map(([x]) => x)));
   });
 
   it('draws a marker for each rare pickup on the field, lit with Reduce motion', () => {

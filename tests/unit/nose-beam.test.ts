@@ -78,6 +78,20 @@ function expectedBeamDamage(
 }
 
 describe('energy cell (design Sections 2.2 and 3.1)', () => {
+  // Beta report of 2026-12-31: "the laser clips to an enemy or vanishes".
+  it('keeps its length and spares an enemy that is behind the ship', () => {
+    const w = endlessWorld();
+    const behind = enemyAhead(w, -150);
+    w.enemies = [behind];
+    hold(w, true);
+    noseBeamSystem.update(w, 0);
+    noseBeamSystem.update(w, 0.3);
+    const beam = beamSegments(w)[0];
+    if (beam === undefined) throw new Error('Expected the active beam segment');
+    expect(Math.hypot(beam.to.x - beam.from.x, beam.to.y - beam.from.y)).toBeGreaterThan(100);
+    expect(behind.hp).toBe(behind.def.hp);
+  });
+
   it('comes with the Cosmic Horror as a full cell of 50', () => {
     const w = newWorld({ startLevel: 75 });
     expect(w.run.arsenal.energyCapacity).toBe(0);
