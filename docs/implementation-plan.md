@@ -1393,8 +1393,9 @@ can do none of this and is not trained any more.
 Readiness plan: `docs/architecture/lemnet-rollout-plan.md`.
 
 - [x] The Admiral trained, first round (2026-12-31).
-- [ ] It takes over only once it beats the fixed rules by every measure of the
-      readiness plan (section 11.2).
+- [x] It beats the fixed rules by every measure of the readiness plan
+      (2027-01-02, section 11.2).
+- [ ] It takes over in the game, for admins first.
 - [ ] The mode for every player, kept admin-only until the Admiral is trained
       (owner, 2026-12-30); then decide board, statistics and whether a round can
       be saved.
@@ -1413,8 +1414,8 @@ waits for.
 | C10: script of the workbench page  | 8.1        | Code | nothing             |
 | Exchange of Red Rockets (Santa)    | Santa plan | Code | owner: design       |
 | Wingmen flown by the model         | 9          | AI   | Berserker, Sentinel |
-| Trained Admiral in the game        | 10.2       | AI   | measures in 11.2    |
-| LemNet for every player            | 10.2       | Code | the trained Admiral |
+| Trained Admiral in the game        | 10.2       | Code | owner: site policy  |
+| LemNet for every player            | 10.2       | Code | Admiral in the game |
 | Autopilot by the model, for staff  | its plan   | AI   | a measured baseline |
 | Sign-in of every tier, live        | completion | You  | nothing             |
 | Developer account, trader (D1, D2) | 7.1        | You  | D2 by 1 February    |
@@ -1427,43 +1428,45 @@ waits for.
 `docs/tracking/completion-report.md` and
 `docs/architecture/godot4-native-plan.md`.
 
-### 11.2 State of the Training (2027-01-01)
+### 11.2 State of the Training (2027-01-02)
 
-Read from the files of the trainer; no training of a game model was running.
-Results: `docs/tracking/ai-baseline-results.md`.
+Measured with the real game on worlds that no training used.
 
-- **Admiral.** Its first training, 200 epochs, ended on 2026-12-31. In 50 runs
-  it beat the test pilot in 54 %, the fixed rules in 38 %; with so few runs that
-  may still be chance. The two values for damage per round cannot be compared:
-  for the fixed rules the trainer counts only the last round, for the model
-  every round with damage.
-- **Why it learned little** (code of the trainer, read on 2027-01-01). In the
-  joint stages, 155 of 200 epochs, the buyer gets no reward for any round but
-  the last. The stages and the learning rate follow the best of four runs, so
-  the last stage began at epoch 10 and the rate was at its lowest in 163 epochs.
-  The stored best model is chosen by four runs as well.
-- **Campaign, levels 1 to 15.** Six runs of 750,000 steps ended on 2026-12-30.
-  Star levels cleared in tests rose from 18 % to between 24 and 43 %, mini
-  bosses beaten from 30 % to between 55 and 88 %. The big boss of level 15 is
-  beaten in 0 to 10 %.
-- **Wingmen.** Pirate 18.24 against 18.19 of the fixed rules (median reward).
-  Berserker and Sentinel lie at 17.2 to 17.3. All were measured by reward, not
-  yet by the measures of the readiness plan.
+- **Admiral.** It passes all five measures. Over 400 runs the test pilot loses
+  to it in 81 %, to the fixed rules in 45 %. A replay with other random draws
+  gave the same: 282 of 340 runs, and 41 to 45 of the 60 harder ones, where the
+  fixed rules win 20. The trainer had five faults in its rewards, stages and
+  measuring; all are repaired. No person has played against it yet.
+- **Campaign, levels 1 to 15.** More practice by reward did not help with the
+  bosses. Lessons do: the model flies, and the scripted pilot says at every step
+  what it would do (`docs/training-bridge.md`, "Lessons of the Scripted
+  Pilot"). Wins in 100 fights each:
+
+  | Fight               | Before | Round 1 | Round 2 |
+  | ------------------- | ------ | ------- | ------- |
+  | Level 7, mini boss  | 45     | 87      | 83      |
+  | Level 11, mini boss | 6      | 42      | 47      |
+  | Level 15, big boss  | 9      | 60      | 50      |
+
+  The normal levels up to 14 rose from 108 to 143 of 240 cleared, 152 after
+  round 2. A second round is no gain for the bosses, so round 1 stays the best.
+- **Wingmen.** Berserker and Sentinel were trained again and lie far below the
+  fixed rules: rewards of at most 1.0 against 12.7, and 0.1 against 9.7. More
+  training from there is not worth it. The Pirate passes by little.
 - **Styles for the player's ship.** The suite (v16.9.352) has three new roles
   for it, numbers 10 to 12: Berserker, Sentinel and Pirate. The inputs are the
   same, so the game loads such a model, but its role list ends at 9. No result
   of a training with them was found.
 - **The game cannot fly either model yet.** It needs the runtime of about 29 MB,
-  loaded only when used, and a wider security policy. Both wait for a model that
-  passes.
+  loaded only when used, and a wider security policy, which the owner has to
+  approve. The Admiral is the first model that is worth it.
 
 ### 11.3 Order
 
 1. C10 in small steps, each with the whole browser gate.
-2. The trainer repairs the reward, the stages and the measuring of the Admiral,
-   trains it again and tests it by all five measures; Berserker and Sentinel
-   again.
-3. The first model that passes brings the runtime into the game.
+2. The Admiral brings the runtime into the game, for admins first.
+3. The lessons go on for the bosses of levels 11 and 15; if they hold, the same
+   method for Berserker and Sentinel.
 4. LemNet opens with its board, statistics and saves, as decided on 2026-12-31
    (`docs/architecture/lemnet-rollout-plan.md`).
 5. The Android app once the owner has the developer account.

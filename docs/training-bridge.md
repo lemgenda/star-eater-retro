@@ -126,6 +126,36 @@ penalties of the owner's newer copy. Where the real game differs:
 - A new power or component pays what a ship upgrade paid.
 - `hunter` and `assassin` do not start at a later wave; use `level`.
 
+## Lessons of the Scripted Pilot
+
+`scripts/training-lessons.ts` is the second way into the same game. The model
+flies several campaign levels side by side, and for every step the scripted
+pilot (`tooling/bot-pilot.ts`) says what it would have done there. The model
+learns that answer, so it practises in the trouble it gets itself into. The
+trainer of the suite is `training/rl/train_shooter_lessons.py`.
+
+The only argument is an order in JSON:
+
+- `{"seats":12,"seed":900000000,"levels":{"15":12,"7":4}}` is practice without
+  an end. A level comes up as often as its number says.
+- `{"seats":12,"lessons":[{"level":15,"seed":30001}]}` is a test: each lesson is
+  played once, then its seat answers zeros.
+
+`seats` is 1 to 64. A lesson ends with the level, with the last life or after
+three minutes of the game. Input and output are blocks of 32-bit floats, one
+row for each seat; the first block of rows comes without an action.
+
+| Row | Values |
+| --- | --- |
+| 0 to 324 | `ego`, `entities`, `entity_mask`, `status`, as above |
+| 325 to 331 | the pilot's action, in the order below |
+| 332 to 338 | `done`, `won`, `level`, lives lost, boss hull, seconds, `seed` |
+
+An action has seven values: `move_dir`, `aim_x`, `aim_y`, `fire`, `dash`, `ion`
+and `beam`. The last seven of a row describe a lesson that just ended and are
+zero until then; the same row already shows the next lesson. The hull is the
+share the boss had left, 0 after a win and -1 if it never came.
+
 ## Survival Rules Since v0.109.0
 
 The bridge runs the real game, so all of this reaches the training by itself.
