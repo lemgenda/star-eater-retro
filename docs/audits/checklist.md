@@ -28,7 +28,7 @@ together; they last ran on v1.1.2.
 - [x] Rest of the looks (S2)
 - [x] Owner: listened on the live site
 - [x] Release 1.0 (S6)
-- [ ] Trained Admiral in LemNet
+- [x] Trained Admiral in LemNet, for admins (v1.2.0)
 
 ## S1. Code
 

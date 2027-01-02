@@ -10,20 +10,22 @@ checkpoint:
 
 | Metric               | Baseline | Trained | Pass Bar         | Result |
 | -------------------- | -------- | ------- | ---------------- | ------ |
-| Mean round reached   | 27.05    | 24.83   | Lower than base  | Pass   |
-| Runs the player wins | 55 %     | 19 %    | Lower than base  | Pass   |
-| Damage / round       | 0.148    | 0.281   | Higher than base | Pass   |
+| Mean round reached   | 27.05    | 23.59   | Lower than base  | Pass   |
+| Runs the player wins | 55 %     | 7 %     | Lower than base  | Pass   |
+| Damage / round       | 0.148    | 0.378   | Higher than base | Pass   |
 | Strategy diversity   | All 7    | All 7   | Uses all 7       | Pass   |
 | Invalid orders       | 0        | 0       | 0                | Pass   |
 
-Measured on 2027-01-02 with the rules of v1.1.5, over 400 held-out runs for each
-side, after the trainer was repaired and the Admiral trained again (200 epochs;
-epoch 80 is the best). Damage counts every round on both sides. The lead in won
-runs is 36 points with a margin of 5. Invalid orders were counted in 60 runs of
-the trained Admiral: 1,165 purchases and 267,535 orders to single units. The
-fixed rules cannot give an invalid order. The opponent was the test pilot, not
-a person. A replay of all 400 runs with other random draws agreed: 282 wins in
-340 runs, and 41 to 45 in the other 60.
+The trained side was measured on 2027-01-02 as it plays in the game (v1.2.0),
+over the 400 held-out runs of the baseline: 373 wins against 179. The lead in won
+runs is 48 points. Damage counts every round on both sides. Invalid orders were
+counted in 60 runs by the trainer: 1,165 purchases and 267,535 orders to single
+units. The opponent was the test pilot, not a person.
+
+An earlier measurement said 81 %. In it, and in the whole training, the fixed
+rules bought the fleet after every round with a boss, because the run of the
+training did not ask the model there. That is repaired in v1.2.0; the model was
+not trained again.
 
 ## 2. Public-Release Decisions (Owner, 2026-12-31)
 

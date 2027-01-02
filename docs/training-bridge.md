@@ -413,3 +413,19 @@ allows.
 share of the player's whole shield and hull), `budget`, `spent` and `won`. A fight
 that is broken off after 180 seconds is listed too. Measure a model and the fixed
 rules over this list: `info.damage` alone is the damage of the last round.
+
+### From the Trainer into the Game
+
+`training/rl/export_admiral_game.py` of the training suite writes two files from
+a checkpoint: `public/models/lemnet_admiral.bin` with the numbers of both models,
+and `tests/fixtures/admiral-reference.json` with answers to made-up inputs.
+`tests/unit/trained-admiral.test.ts` compares the game with those answers, so
+both files change together. The layout of the first one is the length of a
+header (32 bits), the header (JSON, the shape of every tensor by name) and the
+numbers (32-bit floats, little endian). The heads that only the training needs
+are left out.
+
+In the game each decision is asked for a moment later than in the training.
+`js/modules/ai/trained-admiral.ts` gives the models what they know from there:
+the record of the strategies before the last round was judged, and the track of
+the player up to the order before.

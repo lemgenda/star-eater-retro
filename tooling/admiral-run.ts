@@ -33,6 +33,8 @@ export interface AdmiralOptions {
   readonly rounds?: number | undefined;
   /** Every part and weapon of the player at this level, 0 to 10; the seed draws one when left out. */
   readonly ship?: number | undefined;
+  /** Who takes the parts given to the rules: the fixed rules, or another Admiral to be measured. */
+  readonly rules?: Admiral | undefined;
 }
 
 /** What the sides are paid: the buyer when a round ends, the commander at every order. */
@@ -113,9 +115,10 @@ export class AdmiralRun {
     const lots = new Rng(options.seed);
     this.#config = config;
     this.#delay = lots.int(...REACTION);
-    this.#options = { seed: options.seed, buyer: options.buyer ?? 'model', commander: options.commander ?? 'model', opponent: options.opponent ?? 'bot', round: options.round ?? lots.int(1, LATEST_START), rounds: options.rounds ?? ROUNDS, ship: options.ship ?? lots.int(0, STRONGEST_START) };
+    this.#options = { seed: options.seed, buyer: options.buyer ?? 'model', commander: options.commander ?? 'model', opponent: options.opponent ?? 'bot', round: options.round ?? lots.int(1, LATEST_START), rounds: options.rounds ?? ROUNDS, ship: options.ship ?? lots.int(0, STRONGEST_START), rules: options.rules ?? RULE_ADMIRAL };
     this.#start = config.progression.endless.startLevel - 1;
     const admiral: Admiral = {
+      trained: true,
       buy: (world, state, round) => this.#bought(world, state, round),
       command: (world, state) => this.#commanded(world, state),
     };
@@ -202,7 +205,8 @@ export class AdmiralRun {
 
   #needsPurchase(world: World | null): boolean {
     if (this.#options.buyer !== 'model' || this.#purchase !== null) return false;
-    return world === null || world.flow.phase === 'clear';
+    // A round with a boss ends in a pause of its own.
+    return world === null || world.flow.phase === 'clear' || world.flow.phase === 'bossDefeat';
   }
 
   #needsOrders(): boolean {
@@ -281,7 +285,7 @@ export class AdmiralRun {
   }
 
   #bought(world: World, state: LemnetState, round: number): Purchase {
-    const purchase = this.#purchase ?? RULE_ADMIRAL.buy(world, state, round);
+    const purchase = this.#purchase ?? this.#options.rules.buy(world, state, round);
     this.#spent = fleetPrice(this.#config, purchase.fleet);
     this.#purchase = null;
     this.#orders = null;
@@ -290,8 +294,14 @@ export class AdmiralRun {
   }
 
   #commanded(world: World, state: LemnetState): Orders {
-    const orders = this.#options.commander === 'model' ? this.#orders : null;
+    if (this.#options.commander !== 'model') return this.#options.rules.command(world, state);
+    const orders = this.#orders;
     this.#orders = null;
-    return orders ?? RULE_ADMIRAL.command(world, state);
+    if (orders !== null) return orders;
+    // The fight began within this step, before the commander could be asked: it
+    // is asked at the next one, which writes the row of the track again.
+    state.nextOrders = 0;
+    state.watch.track.pop();
+    return { ships: new Map(), bosses: new Map(), callReserve: false };
   }
 }

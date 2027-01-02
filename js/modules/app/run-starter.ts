@@ -4,7 +4,9 @@
  * session and the server do the rest.
  */
 import { playerNameSchema } from '../../../shared/leaderboard-contract.ts';
+import { errorContext, logger } from '../core/logger.ts';
 import { loadEndlessRun } from '../endless/endless-run.ts';
+import type { Admiral } from '../lemnet/lemnet-state.ts';
 import { NO_ADMIN_PLAY, type AdminPlay, type Settings } from '../persistence/settings.ts';
 import type { StoragePort } from '../persistence/storage-port.ts';
 import { isSaveSlot, type CloudProgressView } from '../ui/cloud-progress-view.ts';
@@ -42,6 +44,8 @@ export interface RunStarterOptions {
   /** The run is about to begin for `name`. */
   readonly ready: (name: string) => void;
   readonly warp: Pick<WarpPrompt, 'enabled'>;
+  /** Fetches the trained Admiral of LemNet. */
+  readonly admiral: () => Promise<Admiral>;
   readonly cloud: () => Pick<CloudProgressView, 'resume' | 'tokensForRun'> | null;
   readonly santa: Pick<SantaDoor, 'start' | 'refused'>;
   readonly scenes: { readonly show: (scene: 'main-intro') => Promise<boolean> };
@@ -85,7 +89,7 @@ export class RunStarter {
       return;
     }
     if (choice === LEMNET_CHOICE) {
-      session.startLemnet({ name, options: { ...options(), invincible: dev.invincible || admin.indestructible, killerRam: admin.killerRam } });
+      session.startLemnet({ name, options: { ...options(), invincible: dev.invincible || admin.indestructible, killerRam: admin.killerRam } }, await this.#admiral());
       return;
     }
     const tokens = this.#o.cloud()?.tokensForRun();
@@ -114,6 +118,16 @@ export class RunStarter {
     });
     if (testing) this.#o.trialFlying();
     if (introduced) this.#o.introduced();
+  }
+
+  /** The trained Admiral; without it the fixed rules take its place. */
+  async #admiral(): Promise<Admiral | undefined> {
+    try {
+      return await this.#o.admiral();
+    } catch (error) {
+      logger.warning('lemnet.admiralFallback', errorContext(error));
+      return undefined;
+    }
   }
 
   /** The name of the run; what the start screen holds is kept in the settings. */

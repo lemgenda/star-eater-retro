@@ -1237,6 +1237,11 @@ still tested: only admins can start it, and nothing of a run is saved.
   course, turns, favourite area and flight of the player, and gives up a
   tactic that takes nothing off it for 6 s. Near a player with Star Power
   ships fall back without firing; from 300 px on they go on fighting.
+- **The trained Admiral** takes both decisions since v1.2.0, in place of the
+  preferences above: which fleet it buys and what each unit does. It has the
+  same budget, limits and orders, and it draws its choices at random, each as
+  likely as it rates it. The fixed rules take over when its file does not
+  arrive; the pause window names who commands.
 - **Fairness:** warnings, cooldowns, speeds and damage stay those of the unit.
   A boss flies only where its own movement allows and never uses an attack a
   third time in a row while it has another (section 15).

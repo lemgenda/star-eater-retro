@@ -21,7 +21,7 @@ import type { PlayRecorder } from '../recording/play-recorder.ts';
 import { worldOfPlay, type PlayStart } from '../recording/play-start.ts';
 import { applySantaSeason } from '../santa/santa-ship.ts';
 import type { SantaEntry, SantaSeason } from '../santa/santa-season.ts';
-import { newLemnet } from '../lemnet/lemnet-state.ts';
+import { newLemnet, type Admiral } from '../lemnet/lemnet-state.ts';
 import { RULE_ADMIRAL } from '../lemnet/rule-admiral.ts';
 import { startRun, stepWorld } from '../simulation/simulation.ts';
 import type { GameMode, InputSnapshot, SimulationOptions, World } from '../world/types.ts';
@@ -223,7 +223,7 @@ export class GameSession {
   }
 
   /** LemNet: round after round against the fleets of the Admiral. It is still tested, so it is a practice run. */
-  startLemnet(opts: Pick<StartOptions, 'name' | 'options'>): void {
+  startLemnet(opts: Pick<StartOptions, 'name' | 'options'>, admiral: Admiral = RULE_ADMIRAL): void {
     this.fsm.transition('starting');
     this.#ticket = null;
     this.#name = opts.name;
@@ -238,7 +238,7 @@ export class GameSession {
       bonusPerk: false,
       mode: 'endless',
       assist: false,
-      lemnet: newLemnet(RULE_ADMIRAL),
+      lemnet: newLemnet(admiral),
     }));
   }
 

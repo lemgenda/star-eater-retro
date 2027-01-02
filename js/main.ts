@@ -777,6 +777,7 @@ export async function boot(intro: HTMLDialogElement, startWindow: StartWindow, o
       byId('game', HTMLElement).focus();
     },
     warp,
+    admiral: async () => (await import('./modules/app/admiral-loader.ts')).loadAdmiral(),
     cloud: () => cloud,
     santa: santaDoor,
     scenes,

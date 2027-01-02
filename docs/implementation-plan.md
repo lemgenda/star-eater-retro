@@ -1395,7 +1395,10 @@ Readiness plan: `docs/architecture/lemnet-rollout-plan.md`.
 - [x] The Admiral trained, first round (2026-12-31).
 - [x] It beats the fixed rules by every measure of the readiness plan
       (2027-01-02, section 11.2).
-- [ ] It takes over in the game, for admins first.
+- [x] It takes over in the game, for admins first (v1.2.0). It runs in plain
+      TypeScript from a file of 2.2 MB, so the runtime of 29 MB and the wider
+      security policy, which the owner approved on 2027-01-02, are not needed.
+- [ ] Owner: play against it. No person has measured it yet.
 - [ ] The mode for every player, kept admin-only until the Admiral is trained
       (owner, 2026-12-30); then decide board, statistics and whether a round can
       be saved.
@@ -1414,8 +1417,8 @@ waits for.
 | C10: script of the workbench page  | 8.1        | Code | nothing             |
 | Exchange of Red Rockets (Santa)    | Santa plan | Code | owner: design       |
 | Wingmen flown by the model         | 9          | AI   | Berserker, Sentinel |
-| Trained Admiral in the game        | 10.2       | Code | owner: site policy  |
-| LemNet for every player            | 10.2       | Code | Admiral in the game |
+| Playing the trained Admiral        | 10.2       | You  | nothing             |
+| LemNet for every player            | 10.2       | Code | your verdict on it  |
 | Autopilot by the model, for staff  | its plan   | AI   | a measured baseline |
 | Sign-in of every tier, live        | completion | You  | nothing             |
 | Developer account, trader (D1, D2) | 7.1        | You  | D2 by 1 February    |
@@ -1433,10 +1436,10 @@ waits for.
 Measured with the real game on worlds that no training used.
 
 - **Admiral.** It passes all five measures. Over 400 runs the test pilot loses
-  to it in 81 %, to the fixed rules in 45 %. A replay with other random draws
-  gave the same: 282 of 340 runs, and 41 to 45 of the 60 harder ones, where the
-  fixed rules win 20. The trainer had five faults in its rewards, stages and
-  measuring; all are repaired. No person has played against it yet.
+  to it in 93 %, to the fixed rules in 45 %. The 81 % written here before came
+  from a run in which the fixed rules bought the fleet after every boss; the
+  training had the same fault. It is repaired (v1.2.0), the model is not trained
+  again. No person has played against it yet.
 - **Campaign, levels 1 to 15.** More practice by reward did not help with the
   bosses. Lessons do: the model flies, and the scripted pilot says at every step
   what it would do (`docs/training-bridge.md`, "Lessons of the Scripted
@@ -1459,14 +1462,15 @@ Measured with the real game on worlds that no training used.
   for it, numbers 10 to 12: Berserker, Sentinel and Pirate. The inputs are the
   same, so the game loads such a model, but its role list ends at 9. No result
   of a training with them was found.
-- **The game cannot fly either model yet.** It needs the runtime of about 29 MB,
-  loaded only when used, and a wider security policy, which the owner has to
-  approve. The Admiral is the first model that is worth it.
+- **In the game.** The Admiral commands LemNet since v1.2.0, in plain
+  TypeScript (`js/modules/ai/neural-layers.ts`). No model of the player's ship
+  or of a wingman flies in the game. They are made of other layers, so they need
+  either the same work or the runtime of 29 MB with a wider security policy.
 
 ### 11.3 Order
 
 1. C10 in small steps, each with the whole browser gate.
-2. The Admiral brings the runtime into the game, for admins first.
+2. The owner plays LemNet against the trained Admiral (in the game since v1.2.0).
 3. The same lessons for Berserker and Sentinel, with the fixed rules of the
    wingmen as their pilot.
 4. LemNet opens with its board, statistics and saves, as decided on 2026-12-31

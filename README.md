@@ -40,6 +40,60 @@ is optional (Gamepad API).
 
 ## Changelog
 
+### [v1.2.0] - 2027-01-02
+
+#### Features & Architecture (v1.2.0)
+
+- **[FEAT] LemNet: The Trained Admiral Commands, for Admins**
+  (`js/modules/ai/trained-admiral.ts`, `js/modules/ai/admiral-model.ts`,
+  `js/modules/ai/neural-layers.ts`, `js/modules/app/admiral-loader.ts`)
+  - **Mechanism**: `loadAdmiral` fetches the numbers of both models when a run
+    of LemNet begins; `trainedAdmiral` buys every fleet and orders every unit.
+    The layers are plain TypeScript, so there is no runtime of 29 MB and the
+    security policy stays as it is. The model draws its choices with random
+    numbers of its own.
+  - **Control Planes**: `#console-lemnet`, for admins only; the pause window
+    names who commands (`#pause-facts`).
+  - **Invariants & Config**: `public/models/lemnet_admiral.bin`, 2.2 MB, given up
+    after 15 s. Over 400 held-out runs the test pilot loses in 93 %, to the
+    fixed rules in 45 %. A decision takes 3 to 7 ms on the computer of the
+    tests, four times a second. `lemnet.admiral`, `lemnet.admiral.trained`,
+    `lemnet.admiral.rules`.
+  - **Status**: `ACTIVE`
+
+- **[FEAT] Build: The Browser Gate Plays LemNet**
+  (`scripts/gate/lemnet.ts`)
+  - **Mechanism**: an admin starts LemNet on the built site in both languages,
+    once with the trained Admiral and once with a broken file.
+  - **Control Planes**: `npm run validate:browser`.
+  - **Invariants & Config**: the start screen must not fetch the model.
+  - **Status**: `ACTIVE`
+
+#### Pathologies & Remediations (v1.2.0)
+
+- **[PATHOLOGY-NEW] Fixed Rules Bought for the Model in the Training**
+  (`tooling/admiral-run.ts`)
+  - **Symptom / Recognition**: the same model won 93 % of the runs in the game
+    and 81 % in the measurement of the trainer.
+  - **Root Cause**: the run asked the buyer in the pause `clear` only. A round
+    with a boss ends in `bossDefeat`, so the fixed rules bought the next fleet,
+    36 of 72 in a test. They also gave the first order of a round, because the
+    fight begins within the step that needs it.
+  - **Remediation**: the buyer is asked in both pauses. Without an order the
+    units fly as they always do, and the commander is asked at the next step.
+  - **Verification**: `tests/unit/admiral-run.test.ts`, "ask the buyer before
+    every round, also after one with a boss" and "never let the fixed rules
+    give an order in place of the commander".
+
+#### Boundaries & Negative Constraints (v1.2.0)
+
+- **[BOUNDARY] LemNet: Without Its Model the Fixed Rules Command**
+  (`js/modules/app/run-starter.ts`)
+  - **Limitation**: when the file does not arrive or is broken, the run begins
+    with the fixed rules; the next run asks for the file again.
+  - **Enforcement**: the log event `lemnet.admiralFallback`; `readWeights`
+    refuses a file that is cut off, of another shape or not finite.
+
 ### [v1.1.8] - 2027-01-02
 
 #### Features & Architecture (v1.1.8)

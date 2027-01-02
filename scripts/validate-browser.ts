@@ -5,6 +5,8 @@
  *   error, no failed request and no HTTP error, every same-site link and
  *   `<link>` resolves, and the game runs in English and Croatian (intro
  *   dialogs open and close, a run starts, pauses and quits to the title);
+ * - LemNet: an admin plays against the trained Admiral, and against the fixed
+ *   rules when its file is broken;
  * - accessibility: axe-core (WCAG 2.2 A and AA, best practices) on every
  *   page and dialog, including colour contrast, which needs a real layout;
  * - style themes and actual gameplay: a browser-test build supplies a mocked
@@ -22,6 +24,7 @@ import { FUTURISTIC_SHEET_LAYER_ORDER } from '../shared/ship-presentation.ts';
 import { documents } from './gate/documents.ts';
 import { bossFights, expectedWarnings, problems, root, SHOTS, stage1Scenarios, warnings, watch } from './gate/evidence.ts';
 import { game } from './gate/game.ts';
+import { lemnet } from './gate/lemnet.ts';
 import { phoneTurns, portraits, scenesOf, startScreens } from './gate/screens.ts';
 import { sandbox } from './gate/workbench/sandbox.ts';
 import { sandboxSite } from './sandbox-site.ts';
@@ -66,6 +69,7 @@ async function run(): Promise<void> {
       await portraits(browser, origin, locale, `index.html (${locale})`);
       await phoneTurns(browser, origin, locale, `index.html (${locale})`);
       await scenesOf(browser, origin, locale, `index.html (${locale})`);
+      await lemnet(browser, origin, locale);
       await game(browser, origin, locale);
     }
     await sandbox(browser);

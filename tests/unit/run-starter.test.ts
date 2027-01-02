@@ -2,6 +2,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { StartForm, RunStarterOptions } from '../../js/modules/app/run-starter.ts';
 import { RunStarter } from '../../js/modules/app/run-starter.ts';
+import { logger } from '../../js/modules/core/logger.ts';
+import type { Admiral } from '../../js/modules/lemnet/lemnet-state.ts';
+import { RULE_ADMIRAL } from '../../js/modules/lemnet/rule-admiral.ts';
 import { defaultSettings, type Settings } from '../../js/modules/persistence/settings.ts';
 import { saveEndlessRun } from '../../js/modules/endless/endless-run.ts';
 import { MemoryStore, VersionedStorage } from '../../js/modules/persistence/storage-port.ts';
@@ -19,6 +22,9 @@ beforeEach(() => {
   log = [];
   warp.enabled = false;
 });
+
+/** Stands for the trained Admiral; only who it is counts here. */
+const TRAINED: Admiral = { ...RULE_ADMIRAL, trained: true };
 
 const note = (word: string) => (): void => {
   log.push(word);
@@ -43,6 +49,7 @@ function starter(over: Partial<RunStarterOptions> = {}) {
     fallbackName: () => 'PILOT0001',
     ready: (name) => log.push(`ready ${name}`),
     warp,
+    admiral: () => Promise.resolve(TRAINED),
     cloud: () => null,
     santa: { start: () => Promise.resolve(true), refused: note('santa refused') },
     scenes: { show: () => Promise.resolve(false) },
@@ -68,6 +75,28 @@ describe('LemNet', () => {
     expect(warp.enabled).toBe(false);
     expect(startLemnet.mock.calls[0]?.[0]).toMatchObject({ name: 'ACE', options: { invincible: true } });
     expect(startLemnet.mock.calls[0]?.[0].options.warp).toBeUndefined();
+  });
+
+  it('is played against the trained Admiral', async () => {
+    const { runs, startLemnet } = starter({ admin: () => true });
+    await runs.play('lemnet');
+    expect(startLemnet.mock.calls[0]?.[1]).toBe(TRAINED);
+  });
+
+  it('begins with the fixed rules when the trained Admiral does not arrive, and says so in the log', async () => {
+    const warning = vi.spyOn(logger, 'warning').mockImplementation(() => undefined);
+    const { runs, startLemnet } = starter({ admin: () => true, admiral: () => Promise.reject(new TypeError('offline')) });
+    await runs.play('lemnet');
+    expect(startLemnet).toHaveBeenCalledOnce();
+    expect(startLemnet.mock.calls[0]?.[1]).toBeUndefined();
+    expect(warning).toHaveBeenCalledWith('lemnet.admiralFallback', expect.anything());
+    warning.mockRestore();
+  });
+
+  it('does not fetch the Admiral for any other game', async () => {
+    const admiral = vi.fn(() => Promise.resolve(TRAINED));
+    await starter({ admin: () => true, admiral }).runs.play('campaign');
+    expect(admiral).not.toHaveBeenCalled();
   });
 });
 
