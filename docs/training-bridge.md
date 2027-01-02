@@ -150,11 +150,16 @@ row for each seat; the first block of rows comes without an action.
 | 0 to 324 | `ego`, `entities`, `entity_mask`, `status`, as above |
 | 325 to 331 | the pilot's action, in the order below |
 | 332 to 338 | `done`, `won`, `level`, lives lost, boss hull, seconds, `seed` |
+| 339 to 347 | by how much the pilot likes each `move_dir` less than the best |
 
 An action has seven values: `move_dir`, `aim_x`, `aim_y`, `fire`, `dash`, `ion`
-and `beam`. The last seven of a row describe a lesson that just ended and are
-zero until then; the same row already shows the next lesson. The hull is the
+and `beam`. Values 332 to 338 describe a lesson that just ended and are zero
+until then; the same row already shows the next lesson. The hull is the
 share the boss had left, 0 after a win and -1 if it never came.
+
+The last nine values are the pilot's own danger scores. A harmless detour costs
+a few points, a live danger zone 800. They matter: with the pilot's move alone
+the model won 189 of 300 unused boss fights, with these costs 280.
 
 ## Survival Rules Since v0.109.0
 

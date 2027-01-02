@@ -219,7 +219,7 @@ export class StarEaterOnnxBot {
   }
 }
 
-const MOVE_VECTORS: readonly (readonly [number, number])[] = [
+export const MOVE_VECTORS: readonly (readonly [number, number])[] = [
   [0, 0],
   [0, -1],
   [0.7071, -0.7071],

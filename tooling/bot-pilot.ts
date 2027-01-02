@@ -176,8 +176,16 @@ function rayEscape(world: World): { x: number; y: number } | null {
   return len < 1e-6 ? { x: 0, y: 0 } : { x: steer.x / len, y: steer.y / len };
 }
 
-/** With `collects` off it leaves the collectables to others. */
-export function botInput(world: World, collects = true): InputSnapshot {
+/** What the pilot weighs in one moment; the lowest score is the move it makes. */
+interface Choice {
+  readonly escape: Vec2 | null;
+  /** Score of standing still. */
+  readonly stand: number;
+  /** Score of a direction of length 1. */
+  readonly score: (dir: Vec2) => number;
+}
+
+function choice(world: World, collects: boolean): Choice {
   const p = world.player;
   const escape = rayEscape(world);
   const target = escape === null && collects ? goal(world) : null;
@@ -186,22 +194,45 @@ export function botInput(world: World, collects = true): InputSnapshot {
     return target === null ? 0 : distance(at, target) * 0.5;
   };
   const step = world.config.rules.player.maxSpeed * LOOKAHEAD;
+  return {
+    escape,
+    stand: danger(world, p.pos) * 1.2 + pull(p.pos, { x: 0, y: 0 }),
+    score: (dir) => {
+      const at = { x: p.pos.x + dir.x * step, y: p.pos.y + dir.y * step };
+      return danger(world, at) + pull(at, dir);
+    },
+  };
+}
+
+/** How bad the pilot finds each move: one score for each direction, standing still for a zero vector. */
+export function moveScores(world: World, moves: readonly (readonly [number, number])[]): number[] {
+  const { stand, score } = choice(world, true);
+  return moves.map(([x, y]) => {
+    const length = Math.hypot(x, y);
+    return length === 0 ? stand : score({ x: x / length, y: y / length });
+  });
+}
+
+/** With `collects` off it leaves the collectables to others. */
+export function botInput(world: World, collects = true): InputSnapshot {
+  const { escape, stand, score } = choice(world, collects);
   let best = { x: 0, y: 0 };
-  let bestScore = danger(world, p.pos) * 1.2 + (escape === null ? pull(p.pos, best) : RAY_WEIGHT);
+  let bestScore = stand;
   for (let i = 0; i < DIRECTIONS; i++) {
     const a = (i / DIRECTIONS) * Math.PI * 2;
     const dir = { x: Math.cos(a), y: Math.sin(a) };
-    const at = { x: p.pos.x + dir.x * step, y: p.pos.y + dir.y * step };
-    const score = danger(world, at) + pull(at, dir);
-    if (score < bestScore) {
-      bestScore = score;
+    const found = score(dir);
+    if (found < bestScore) {
+      bestScore = found;
       best = dir;
     }
   }
   if (escape !== null && bestScore >= RAY_WEIGHT * 0.25) {
-    const exact = { x: p.pos.x + escape.x * step, y: p.pos.y + escape.y * step };
+    const at = world.player.pos;
+    const step = world.config.rules.player.maxSpeed * LOOKAHEAD;
+    const exact = { x: at.x + escape.x * step, y: at.y + escape.y * step };
     if (danger(world, exact) <= bestScore) best = escape;
   }
-  const threatened = danger(world, p.pos) > 200;
+  const threatened = danger(world, world.player.pos) > 200;
   return { moveX: best.x, moveY: best.y, shieldPressed: threatened, ionPressed: threatened, fireHeld: enemyAhead(world), beamHeld: beamTargetAhead(world) };
 }

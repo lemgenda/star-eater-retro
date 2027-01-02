@@ -5,12 +5,12 @@
  *
  * Everything is a row of numbers, because text is too slow for this many steps.
  */
-import { snapshotToAgentAction, type AgentAction } from '../js/ai-agent-bridge.ts';
+import { MOVE_VECTORS, snapshotToAgentAction, type AgentAction } from '../js/ai-agent-bridge.ts';
 import { STATUS } from '../js/modules/ai/world-view.ts';
 import type { GameConfig } from '../js/modules/config/game-config.ts';
 import { STEP } from '../js/modules/core/game-loop.ts';
 import type { World } from '../js/modules/world/types.ts';
-import { botInput } from './bot-pilot.ts';
+import { botInput, moveScores } from './bot-pilot.ts';
 import { newWorld, TrainingRun } from './training-run.ts';
 
 /** One level to play. */
@@ -34,7 +34,9 @@ export const LESSON_RESULT = ['done', 'won', 'level', 'livesLost', 'bossHull', '
 export const LESSON_ROW = {
   action: OBSERVATION,
   result: OBSERVATION + LESSON_ACTION.length,
-  length: OBSERVATION + LESSON_ACTION.length + LESSON_RESULT.length,
+  /** How much worse than the best move the pilot finds each `move_dir`. */
+  regret: OBSERVATION + LESSON_ACTION.length + LESSON_RESULT.length,
+  length: OBSERVATION + LESSON_ACTION.length + LESSON_RESULT.length + MOVE_VECTORS.length,
 } as const;
 
 /** A lesson ends after this many steps, three minutes of the game. */
@@ -123,6 +125,9 @@ export class LessonWorlds {
       row.set([...ego, ...entities.flat(), ...mask, ...status]);
       const pilot = snapshotToAgentAction(botInput(seat.world), seat.world.player.facing);
       row.set(LESSON_ACTION.map((key) => pilot[key] ?? 0), LESSON_ROW.action);
+      const scores = moveScores(seat.world, MOVE_VECTORS);
+      const best = Math.min(...scores);
+      row.set(scores.map((score) => score - best), LESSON_ROW.regret);
     }
     row.set(result, LESSON_ROW.result);
   }
